@@ -338,10 +338,13 @@ export const api = {
       agency_name?: string;
       city?: string;
     }) => {
-      const res = await fetcher<{ access_token: string; token_type: string; broker: Broker }>('/auth/callback', {
+      const res = await fetcher<{ access_token: string; token_type: string; broker: Broker }>('/auth/register', {
         method: 'POST',
         body: JSON.stringify(data)
-      });
+      }).catch(() => fetcher<{ access_token: string; token_type: string; broker: Broker }>('/auth/callback', {
+        method: 'POST',
+        body: JSON.stringify(data)
+      }));
       if (res.access_token) {
         setToken(res.access_token);
       }
@@ -1911,12 +1914,17 @@ export const api = {
 
     uploadImportFile: (formData: FormData) =>
       fetcher<{ batch_id: string; filename: string; total_records: number; processed_records: number; failed_records: number; status: string }>(
-        '/v1/ingest/import-file',
+        '/ingest/import-file',
         { method: 'POST', body: formData }
+      ).catch(() =>
+        fetcher<{ batch_id: string; filename: string; total_records: number; processed_records: number; failed_records: number; status: string }>(
+          '/v1/ingest/import-file',
+          { method: 'POST', body: formData }
+        )
       ),
 
     listImportBatches: () =>
-      fetcher<any[]>('/v1/ingest/imports'),
+      fetcher<any[]>('/ingest/imports').catch(() => fetcher<any[]>('/v1/ingest/imports')),
   },
 
   // ─── Part 29 — AI Lead ↔ Property Matching Engine ────────────────────────

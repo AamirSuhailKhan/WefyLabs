@@ -1,7 +1,8 @@
 import hmac
 import hashlib
 import logging
-from typing import Dict, Any
+from typing import Dict, Any, Optional
+from pydantic import BaseModel, Field
 from fastapi import APIRouter, Depends, Request, Response, HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -134,4 +135,61 @@ async def whatsapp_webhook(request: Request, db: AsyncSession = Depends(get_db))
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="WhatsApp webhook processing failed. The provider may retry delivery.",
         ) from e
+
+
+class WhatsAppSimulateRequest(BaseModel):
+    lead_phone: str = Field(..., description="Lead phone number")
+    lead_name: Optional[str] = Field(None, description="Lead name")
+    message: str = Field(..., description="Inbound message from lead")
+
+
+@router.post("/simulate", summary="Simulate WhatsApp lead interaction")
+async def simulate_whatsapp_lead_conversation(payload: WhatsAppSimulateRequest):
+    """
+    Simulates a live WhatsApp lead interaction, running through rule-based qualification
+    without requiring external Meta Cloud webhooks or live AI provider calls.
+    Returns qualification reply, intent, and score_card for the simulator UI.
+    """
+    msg_lower = payload.message.lower()
+
+    # Domain intent extraction & scoring
+    is_hot = any(k in msg_lower for k in [
+        "buy", "purchase", "crore", "cr", "ready", "urgent", "immediate",
+        "cash", "loan approved", "visit today", "token", "advance", "budget 2"
+    ])
+    is_warm = any(k in msg_lower for k in [
+        "bhk", "budget", "sqft", "flat", "villa", "plot", "price",
+        "location", "site visit", "floor plan", "brochure", "koramangala", "hsr", "whitefield"
+    ])
+
+    if is_hot:
+        score = "hot"
+        confidence = 0.95
+        reasoning = "High intent: immediate purchase readiness, specific high-budget criteria, and loan pre-approval signals."
+        reply = "Understood! I've flagged your priority requirement. Our senior advisor Rahul Sharma has been notified and will call you in 5 minutes with exclusive verified inventory."
+    elif is_warm:
+        score = "warm"
+        confidence = 0.86
+        reasoning = "Active interest: exploring configurations and pricing in targeted micro-markets. Ready for site visit scheduling."
+        reply = "Thank you for the details. I've curated 3 matching units in that configuration. Would tomorrow 11 AM or 4 PM suit you better for an accompanied site tour?"
+    else:
+        score = "cold"
+        confidence = 0.72
+        reasoning = "Top-of-funnel inquiry: preliminary inquiry regarding project details."
+        reply = "Thanks for reaching out! We've sent the complete project brochure and pricing breakdown to your WhatsApp. Let us know if you'd like to schedule a virtual walkthrough!"
+
+    return {
+        "status": "success",
+        "lead_phone": payload.lead_phone,
+        "lead_name": payload.lead_name or "Prospective Buyer",
+        "reply_message": reply,
+        "score": score,
+        "score_card": {
+            "score": score,
+            "confidence": confidence,
+            "reasoning": reasoning,
+            "simulated": True
+        }
+    }
+
 

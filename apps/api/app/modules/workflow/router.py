@@ -239,6 +239,10 @@ async def simulate_workflow_endpoint(
     "/from-ai",
     summary="Generate Draft DAG from Natural Language Prompt"
 )
+@router.post(
+    "/generate",
+    summary="Generate Draft DAG from Natural Language Prompt (Frontend Alias)"
+)
 async def generate_from_ai(
     req: AIGenerateWorkflowRequest,
     current_broker: Broker = Depends(get_current_broker)

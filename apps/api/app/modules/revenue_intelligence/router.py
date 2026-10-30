@@ -390,6 +390,12 @@ async def recompute_intelligence(
         "Returns 201 for both create and update."
     ),
 )
+@router.post(
+    "/snapshot",
+    response_model=FunnelSnapshotDTO,
+    status_code=status.HTTP_201_CREATED,
+    summary="Capture Funnel Snapshot (Frontend Alias)",
+)
 async def capture_snapshot(
     body: SnapshotCaptureRequestDTO,
     db: AsyncSession = Depends(get_db),

@@ -11,7 +11,7 @@ from app.models.lead import Lead
 from app.models.conversation import Conversation
 from app.models.score import Score
 from app.models.follow_up import FollowUp
-from app.schemas.lead import LeadCreate, LeadResponse, LeadListResponse, NoteCreate
+from app.schemas.lead import LeadCreate, LeadUpdate, LeadResponse, LeadListResponse, NoteCreate
 from app.services.followup_service import cancel_pending_followups
 
 async def list_leads(
@@ -248,6 +248,41 @@ async def update_lead_status(
 
     return await get_lead_by_id(db, lead_id, broker_id, organization_id=organization_id)
 
+async def update_lead_fields(
+    db: AsyncSession,
+    lead_id: uuid.UUID,
+    broker_id: uuid.UUID,
+    req: LeadUpdate,
+    organization_id: Optional[uuid.UUID] = None,
+) -> LeadResponse:
+    from app.infrastructure.tenancy.scope import tenant_lead_filter
+
+    tenant_filter = tenant_lead_filter(organization_id, broker_id) if organization_id else (Lead.broker_id == broker_id)
+    stmt = select(Lead).where(
+        Lead.id == lead_id,
+        tenant_filter,
+        Lead.deleted_at.is_(None)
+    )
+    result = await db.execute(stmt)
+    lead = result.scalars().first()
+
+    if not lead:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Lead not found."
+        )
+
+    update_data = req.model_dump(exclude_unset=True)
+    for field, value in update_data.items():
+        if hasattr(lead, field):
+            setattr(lead, field, value)
+
+    lead.updated_at = datetime.now(timezone.utc)
+    await db.commit()
+
+    return await get_lead_by_id(db, lead_id, broker_id, organization_id=organization_id)
+
+
 async def update_lead_stage(
     db: AsyncSession,
     lead_id: uuid.UUID,
@@ -281,6 +316,41 @@ async def update_lead_stage(
     await db.commit()
 
     return await get_lead_by_id(db, lead_id, broker_id, organization_id=organization_id)
+
+async def update_lead_fields(
+    db: AsyncSession,
+    lead_id: uuid.UUID,
+    broker_id: uuid.UUID,
+    req: LeadUpdate,
+    organization_id: Optional[uuid.UUID] = None,
+) -> LeadResponse:
+    from app.infrastructure.tenancy.scope import tenant_lead_filter
+
+    tenant_filter = tenant_lead_filter(organization_id, broker_id) if organization_id else (Lead.broker_id == broker_id)
+    stmt = select(Lead).where(
+        Lead.id == lead_id,
+        tenant_filter,
+        Lead.deleted_at.is_(None)
+    )
+    result = await db.execute(stmt)
+    lead = result.scalars().first()
+
+    if not lead:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Lead not found."
+        )
+
+    update_data = req.model_dump(exclude_unset=True)
+    for field, value in update_data.items():
+        if hasattr(lead, field):
+            setattr(lead, field, value)
+
+    lead.updated_at = datetime.now(timezone.utc)
+    await db.commit()
+
+    return await get_lead_by_id(db, lead_id, broker_id, organization_id=organization_id)
+
 
 async def add_lead_note(
     db: AsyncSession,

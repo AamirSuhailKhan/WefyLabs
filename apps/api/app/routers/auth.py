@@ -9,6 +9,7 @@ router = APIRouter(prefix="/auth", tags=["auth"])
 broker_router = APIRouter(prefix="/brokers", tags=["brokers"])
 
 @router.post("/register", response_model=BrokerResponse)
+@router.post("/callback", response_model=BrokerResponse, include_in_schema=False)
 def register_broker(broker_in: BrokerCreate, db: Session = Depends(get_db)):
     existing = db.query(Broker).filter(
         (Broker.email == broker_in.email) | (Broker.phone == broker_in.phone)

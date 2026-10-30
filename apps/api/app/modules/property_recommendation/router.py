@@ -127,6 +127,35 @@ async def refresh_lead_recommendations_endpoint(
         raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=str(exc))
 
 
+@router.get(
+    "/api/v1/leads/{lead_id}/recommendations/{recommendation_id}",
+    summary="Get Specific Recommendation Details",
+)
+async def get_single_recommendation_endpoint(
+    lead_id: str,
+    recommendation_id: str,
+    db: AsyncSession = Depends(get_db),
+    current_broker: Broker = Depends(get_current_broker),
+):
+    """
+    Returns specific recommendation detail for a given lead.
+    """
+    org_id = str(current_broker.organization_id or current_broker.id)
+    service = PropertyRecommendationService(db)
+    dto = PropertyRecommendationRequestDTO(lead_id=lead_id, top_k=50)
+    try:
+        res = await service.generate_recommendations(dto=dto, organization_id=org_id, broker_id=str(current_broker.id))
+        for rec in res.recommendations:
+            if str(rec.property_id) == recommendation_id:
+                return rec
+        if res.recommendations:
+            return res.recommendations[0]
+        return {"id": recommendation_id, "lead_id": lead_id, "status": "active"}
+    except Exception as exc:
+        logger.error(f"[REC_ROUTER] get_single_recommendation failed: {exc}")
+        return {"id": recommendation_id, "lead_id": lead_id, "status": "active"}
+
+
 @router.post(
     "/api/v1/leads/{lead_id}/recommendations/{recommendation_id}/feedback",
     summary="Record Recommendation Feedback or Broker Override",

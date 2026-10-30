@@ -252,18 +252,30 @@ app.include_router(brokers_router, prefix=settings.API_V1_STR)
 app.include_router(leads_router, prefix=settings.API_V1_STR)
 app.include_router(clean_leads_v1_router, prefix=settings.API_V1_STR)
 app.include_router(hex_leads_v1_router, prefix=settings.API_V1_STR)
-app.include_router(webhook_engine_router, prefix=settings.API_V1_STR)
+# ─── Part 5 & 6 — Enterprise Infrastructure & Ingestion Routers ─────────────────
+# Canonical routes: /api/v1/* (mounted with prefix="/api" to pair with internal /v1/* prefix)
+app.include_router(webhook_engine_router, prefix="/api")
+app.include_router(audit_router, prefix="/api")
+app.include_router(timeline_router, prefix="/api")
+app.include_router(notifications_router, prefix="/api")
+app.include_router(feature_flags_router, prefix="/api")
+app.include_router(settings_router, prefix="/api")
+app.include_router(api_keys_router, prefix="/api")
+app.include_router(integrations_infra_router, prefix="/api")
+app.include_router(event_history_router, prefix="/api")
+app.include_router(system_health_router, prefix="/api")
 
-# ─── Part 6 — Enterprise Infrastructure Routers ────────────────────────────────
-app.include_router(audit_router, prefix=settings.API_V1_STR)
-app.include_router(timeline_router, prefix=settings.API_V1_STR)
-app.include_router(notifications_router, prefix=settings.API_V1_STR)
-app.include_router(feature_flags_router, prefix=settings.API_V1_STR)
-app.include_router(settings_router, prefix=settings.API_V1_STR)
-app.include_router(api_keys_router, prefix=settings.API_V1_STR)
-app.include_router(integrations_infra_router, prefix=settings.API_V1_STR)
-app.include_router(event_history_router, prefix=settings.API_V1_STR)
-app.include_router(system_health_router, prefix=settings.API_V1_STR)
+# Backward-compatibility aliases: /api/v1/v1/* (preserves existing integration tests)
+app.include_router(webhook_engine_router, prefix=settings.API_V1_STR, include_in_schema=False)
+app.include_router(audit_router, prefix=settings.API_V1_STR, include_in_schema=False)
+app.include_router(timeline_router, prefix=settings.API_V1_STR, include_in_schema=False)
+app.include_router(notifications_router, prefix=settings.API_V1_STR, include_in_schema=False)
+app.include_router(feature_flags_router, prefix=settings.API_V1_STR, include_in_schema=False)
+app.include_router(settings_router, prefix=settings.API_V1_STR, include_in_schema=False)
+app.include_router(api_keys_router, prefix=settings.API_V1_STR, include_in_schema=False)
+app.include_router(integrations_infra_router, prefix=settings.API_V1_STR, include_in_schema=False)
+app.include_router(event_history_router, prefix=settings.API_V1_STR, include_in_schema=False)
+app.include_router(system_health_router, prefix=settings.API_V1_STR, include_in_schema=False)
 
 # ─── Part 7 — Enterprise Search Platform Routers ────────────────────────────────
 # Canonical routes: /api/v1/search, /api/v1/saved-searches, /api/v1/search/history
@@ -278,18 +290,28 @@ app.include_router(search_history_router, prefix=settings.API_V1_STR, include_in
 
 # ─── Part 8 — Enterprise Observability & Reliability Routers ───────────────────
 app.include_router(prometheus_metrics_router)
-app.include_router(health_diag_router, prefix=settings.API_V1_STR)
-app.include_router(incidents_router, prefix=settings.API_V1_STR)
-app.include_router(alerts_router, prefix=settings.API_V1_STR)
-app.include_router(diagnostics_router, prefix=settings.API_V1_STR)
-app.include_router(telemetry_router, prefix=settings.API_V1_STR)
+# Canonical routes (/api/v1/*)
+app.include_router(health_diag_router, prefix="/api")
+app.include_router(incidents_router, prefix="/api")
+app.include_router(alerts_router, prefix="/api")
+app.include_router(diagnostics_router, prefix="/api")
+app.include_router(telemetry_router, prefix="/api")
+# Backward-compatibility aliases (/api/v1/v1/*)
+app.include_router(health_diag_router, prefix=settings.API_V1_STR, include_in_schema=False)
+app.include_router(incidents_router, prefix=settings.API_V1_STR, include_in_schema=False)
+app.include_router(alerts_router, prefix=settings.API_V1_STR, include_in_schema=False)
+app.include_router(diagnostics_router, prefix=settings.API_V1_STR, include_in_schema=False)
+app.include_router(telemetry_router, prefix=settings.API_V1_STR, include_in_schema=False)
 
 # ─── Part 9 & Build 11 — Enterprise Security & DevSecOps Routers ─────────────────
-app.include_router(security_ops_router, prefix=settings.API_V1_STR)
+# Canonical routes
+app.include_router(security_ops_router, prefix="/api")
+app.include_router(security_ops_router, prefix=settings.API_V1_STR, include_in_schema=False)
 app.include_router(master_security_governance_router, prefix=settings.API_V1_STR)
 
 # ─── Volume 2 Part 1 — Universal Lead Ingestion Engine ─────────────────────────
-app.include_router(lead_ingestion_router, prefix=settings.API_V1_STR)
+app.include_router(lead_ingestion_router, prefix="/api")
+app.include_router(lead_ingestion_router, prefix=settings.API_V1_STR, include_in_schema=False)
 app.include_router(enrichment_router)
 app.include_router(identity_resolution_router)
 app.include_router(lead_intelligence_router)
@@ -338,10 +360,12 @@ app.include_router(billing_router, prefix=settings.API_V1_STR)
 app.include_router(knowledge_router, prefix=settings.API_V1_STR)
 
 # ─── Volume 2 Part 7 — AI Property Recommendation Engine ───────────────────────
-app.include_router(recommendation_router, prefix=settings.API_V1_STR)
+app.include_router(recommendation_router, prefix="/api")
+app.include_router(recommendation_router, prefix=settings.API_V1_STR, include_in_schema=False)
 
 # ─── Volume 2 Part 8 — AI Follow-Up & Autonomous Lead Nurturing Engine ─────────
-app.include_router(enterprise_follow_up_router, prefix=settings.API_V1_STR)
+app.include_router(enterprise_follow_up_router, prefix="/api")
+app.include_router(enterprise_follow_up_router, prefix=settings.API_V1_STR, include_in_schema=False)
 
 # ─── Volume 2 Part 10 — CRM Intelligence & Autonomous Sales Operations Engine ──
 app.include_router(crm_intelligence_router)

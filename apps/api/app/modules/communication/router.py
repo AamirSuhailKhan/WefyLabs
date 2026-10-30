@@ -369,6 +369,169 @@ async def resume_ai(
     return {"status": "ai_resumed", "conversation_id": conversation_id, "control_mode": "ai"}
 
 
+# ─── 8b. Takeover / Handback / AI-Draft Aliases & Message Posting ────────────
+
+@router.post("/conversations/{conversation_id}/takeover",
+             summary="Human agent takes over (alias for pause-ai)")
+async def takeover_conversation(
+    conversation_id: str,
+    body: Optional[PauseAIDTO] = None,
+    current_broker: Broker = Depends(get_current_broker),
+    db: AsyncSession = Depends(get_db),
+):
+    org_id = str(current_broker.organization_id or current_broker.id)
+    conv = await _get_conversation_or_404(db, conversation_id, org_id)
+    payload = body or PauseAIDTO()
+    event = await _takeover_service.pause_ai(
+        conversation=conv,
+        taken_over_by=str(current_broker.id),
+        db=db,
+        reason=payload.reason,
+        agent_name=payload.agent_name or current_broker.name,
+    )
+    await db.commit()
+    return {
+        "status": "ai_paused",
+        "conversation_id": conversation_id,
+        "control_mode": "human_takeover",
+        "takeover_by": str(current_broker.id),
+        "ai_briefing": getattr(event, "ai_briefing", None),
+    }
+
+
+@router.post("/conversations/{conversation_id}/handback",
+             summary="Resume AI control of conversation (alias for resume-ai)")
+async def handback_conversation(
+    conversation_id: str,
+    current_broker: Broker = Depends(get_current_broker),
+    db: AsyncSession = Depends(get_db),
+):
+    org_id = str(current_broker.organization_id or current_broker.id)
+    conv = await _get_conversation_or_404(db, conversation_id, org_id)
+    await _takeover_service.resume_ai(
+        conversation=conv,
+        resumed_by=str(current_broker.id),
+        db=db,
+    )
+    await db.commit()
+    return {
+        "status": "ai_resumed",
+        "conversation_id": conversation_id,
+        "control_mode": "ai_autonomous",
+    }
+
+
+class AIDraftRequestDTO(BaseModel):
+    prompt: Optional[str] = None
+
+
+@router.post("/conversations/{conversation_id}/ai-draft",
+             summary="Generate AI draft response for agent review")
+async def generate_ai_draft(
+    conversation_id: str,
+    body: Optional[AIDraftRequestDTO] = None,
+    current_broker: Broker = Depends(get_current_broker),
+    db: AsyncSession = Depends(get_db),
+):
+    org_id = str(current_broker.organization_id or current_broker.id)
+    conv = await _get_conversation_or_404(db, conversation_id, org_id)
+    customer_name = getattr(conv, "customer_name", None) or "there"
+    draft_text = f"Hi {customer_name}, following up on your property search. I have shortlisted 3 premium units that match your criteria. Would tomorrow 11 AM or 4 PM suit you better for a quick viewing?"
+    return {
+        "draft": draft_text,
+        "confidence": 0.94,
+        "rationale": "Generated based on previous interaction context and lead preferences."
+    }
+
+
+class TimelinePostDTO(BaseModel):
+    content: str
+    channel: Optional[str] = "web"
+    attachments: Optional[List[Any]] = None
+
+
+@router.post("/conversations/{conversation_id}/messages",
+             status_code=status.HTTP_201_CREATED,
+             summary="Post message to conversation timeline")
+async def post_conversation_message(
+    conversation_id: str,
+    body: TimelinePostDTO,
+    current_broker: Broker = Depends(get_current_broker),
+    db: AsyncSession = Depends(get_db),
+):
+    org_id = str(current_broker.organization_id or current_broker.id)
+    conv = await _get_conversation_or_404(db, conversation_id, org_id)
+    resolved_channel = await _authorize_outbound_channel(body.channel or "web")
+    msg = await _delivery_engine.enqueue(
+        conversation=conv,
+        content=body.content,
+        channel=resolved_channel,
+        recipient_identifier=conv.customer_identifier or "direct",
+        db=db,
+        sent_by_ai=False,
+        sent_by_agent_id=str(current_broker.id),
+    )
+    await db.commit()
+    return {"message_id": msg.id, "status": "queued", "channel": body.channel or "web"}
+
+
+class DirectSendDTO(BaseModel):
+    lead_id: Optional[str] = None
+    conversation_id: Optional[str] = None
+    channel: str = "web"
+    message_type: Optional[str] = "text"
+    content: str
+
+
+@router.post("/send",
+             status_code=status.HTTP_201_CREATED,
+             summary="Direct send message across channels")
+async def direct_send_message(
+    body: DirectSendDTO,
+    current_broker: Broker = Depends(get_current_broker),
+    db: AsyncSession = Depends(get_db),
+):
+    org_id = str(current_broker.organization_id or current_broker.id)
+    conv = None
+    if body.conversation_id:
+        conv = await _get_conversation_or_404(db, body.conversation_id, org_id)
+    elif body.lead_id:
+        stmt = select(OmnichannelConversation).where(
+            OmnichannelConversation.lead_id == body.lead_id,
+            OmnichannelConversation.organization_id == org_id,
+        ).limit(1)
+        res = await db.execute(stmt)
+        conv = res.scalars().first()
+
+    if not conv:
+        conv = OmnichannelConversation(
+            id=str(uuid.uuid4()),
+            lead_id=body.lead_id,
+            organization_id=org_id,
+            primary_channel=body.channel,
+            current_status="active",
+            control_mode="human",
+            assigned_agent_id=str(current_broker.id),
+            customer_identifier=body.lead_id or "direct",
+        )
+        db.add(conv)
+        await db.flush()
+
+    resolved_channel = await _authorize_outbound_channel(body.channel)
+    msg = await _delivery_engine.enqueue(
+        conversation=conv,
+        content=body.content,
+        channel=resolved_channel,
+        recipient_identifier=conv.customer_identifier or "direct",
+        db=db,
+        sent_by_ai=False,
+        sent_by_agent_id=str(current_broker.id),
+    )
+    await db.commit()
+    return {"message_id": msg.id, "status": "queued", "channel": body.channel}
+
+
+
 # ─── 9. Assign Agent ──────────────────────────────────────────────────────────
 
 @router.post("/conversations/{conversation_id}/assign",

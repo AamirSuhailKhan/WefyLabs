@@ -1,17 +1,20 @@
 import uuid
-from typing import Optional
+from typing import Optional, List
 from fastapi import APIRouter, Depends, Header, Query, status
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.dependencies import get_db, get_current_broker
 from app.infrastructure.tenancy.scope import resolve_organization_id_for_broker
 from app.models.broker import Broker
+from app.models.conversation import Conversation
+from app.schemas.conversation import ConversationResponse
 from app.schemas.lead import (
-    LeadCreate, LeadResponse, LeadListResponse, NoteCreate, StageUpdate, StatusUpdate
+    LeadCreate, LeadUpdate, LeadResponse, LeadListResponse, NoteCreate, StageUpdate, StatusUpdate
 )
 from app.modules.leads.service import (
     list_leads, create_lead, get_lead_by_id, update_lead_status,
-    update_lead_stage, add_lead_note, soft_delete_lead
+    update_lead_stage, add_lead_note, soft_delete_lead, update_lead_fields
 )
 
 router = APIRouter(prefix="/leads", tags=["Leads"])
@@ -67,6 +70,29 @@ async def get_lead_detail(
 ):
     org_id = await resolve_organization_id_for_broker(db, current_broker.id, requested_org_id, allow_fallback=True)
     return await get_lead_by_id(db=db, lead_id=lead_id, broker_id=current_broker.id, organization_id=org_id)
+
+
+@router.put("/{lead_id}", response_model=LeadResponse, summary="Update Lead Details (Full)")
+@router.patch("/{lead_id}", response_model=LeadResponse, summary="Update Lead Details (Partial)")
+async def update_lead(
+    lead_id: uuid.UUID,
+    lead_update: LeadUpdate,
+    requested_org_id: Optional[str] = Header(None, alias="X-WefyLabs-Organization-Id"),
+    current_broker: Broker = Depends(get_current_broker),
+    db: AsyncSession = Depends(get_db)
+):
+    """
+    Updates lead demographic and requirement attributes with strict tenant isolation.
+    """
+    org_id = await resolve_organization_id_for_broker(db, current_broker.id, requested_org_id, allow_fallback=True)
+    return await update_lead_fields(
+        db=db,
+        lead_id=lead_id,
+        broker_id=current_broker.id,
+        req=lead_update,
+        organization_id=org_id
+    )
+
 
 
 @router.patch("/{lead_id}/status", response_model=LeadResponse)
@@ -133,3 +159,23 @@ async def delete_lead(
     org_id = await resolve_organization_id_for_broker(db, current_broker.id, requested_org_id, allow_fallback=True)
     await soft_delete_lead(db=db, lead_id=lead_id, broker_id=current_broker.id, organization_id=org_id)
     return None
+
+
+@router.get("/{lead_id}/conversations", response_model=List[ConversationResponse])
+async def get_lead_conversations_endpoint(
+    lead_id: uuid.UUID,
+    requested_org_id: Optional[str] = Header(None, alias="X-WefyLabs-Organization-Id"),
+    current_broker: Broker = Depends(get_current_broker),
+    db: AsyncSession = Depends(get_db)
+):
+    """
+    Returns full chat history for a specific lead ordered by created_at ASC.
+    Enforces multi-tenant organization and broker isolation.
+    """
+    org_id = await resolve_organization_id_for_broker(db, current_broker.id, requested_org_id, allow_fallback=True)
+    await get_lead_by_id(db=db, lead_id=lead_id, broker_id=current_broker.id, organization_id=org_id)
+    stmt = select(Conversation).where(Conversation.lead_id == lead_id).order_by(Conversation.created_at.asc())
+    results = await db.execute(stmt)
+    items = results.scalars().all()
+    return [ConversationResponse.model_validate(item) for item in items]
+
