@@ -303,3 +303,24 @@ class TestDatabaseIsolationGuards:
             with pytest.raises(UnsafeDatabaseTargetError) as exc_info:
                 validate_test_database_target(url, env="testing")
             assert "not an approved test host" in str(exc_info.value)
+
+
+@pytest.mark.parametrize("url", [
+    "postgresql+asyncpg://user:password@prod.example/leadscore?label=:memory:",
+    "postgresql+asyncpg://user:password@prod.example/leadscore/:memory:",
+    "sqlite+aiosqlite:///customer.sqlite:memory:",
+    "postgresql+asyncpg://user:password@prod.internal/leadscore_test",
+])
+def test_memory_marker_and_internal_hostname_cannot_bypass_test_allowlist(url):
+    with pytest.raises(UnsafeDatabaseTargetError):
+        validate_test_database_target(url, env="testing")
+
+
+def test_rendered_sqlalchemy_memory_url_remains_an_approved_actual_memory_database():
+    from sqlalchemy.engine import make_url
+    assert validate_test_database_target(str(make_url("sqlite+aiosqlite:///:memory:")), env="testing") == ":memory:"
+
+
+def test_legacy_override_token_cannot_authorize_mutating_shared_database():
+    with pytest.raises(UnsafeDatabaseTargetError):
+        validate_test_database_target("postgresql+asyncpg://localhost/leadscore", env="testing", allow_override_token="EXPLICIT_OWNER_AUTHORIZED_LIVE_AUDIT_2026")

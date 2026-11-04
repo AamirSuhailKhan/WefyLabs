@@ -27,6 +27,8 @@ import html
 import io
 import logging
 import re
+import math
+import warnings
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional
@@ -60,6 +62,20 @@ class ParsedDocument:
     parse_errors: List[str] = field(default_factory=list)
 
 
+class DocumentParseError(ValueError):
+    """Permanent invalid/unsupported input must not advance the knowledge job."""
+
+
+def validate_parsed_document(parsed: ParsedDocument) -> None:
+    if parsed.parse_errors:
+        raise DocumentParseError('Document parsing failed; no extraction was queued.')
+    if (parsed.total_pages <= 0 or parsed.total_pages != len(parsed.pages)
+            or not math.isfinite(parsed.confidence) or not 0 <= parsed.confidence <= 1):
+        raise DocumentParseError('Document parser returned invalid results.')
+    if not parsed.full_text.strip() and not parsed.requires_ocr:
+        raise DocumentParseError('Document contains no extractable text.')
+
+
 # ─── Abstract Interface ────────────────────────────────────────────────────────
 
 class DocumentParser(ABC):
@@ -68,6 +84,10 @@ class DocumentParser(ABC):
     Each implementation handles one or more MIME types.
     """
     supported_mime_types: List[str] = []
+
+    @property
+    def parser_name(self) -> str:
+        return type(self).__name__
 
     @abstractmethod
     async def parse(
@@ -95,12 +115,12 @@ class PDFParser(DocumentParser):
             from pdfminer.high_level import extract_pages
             from pdfminer.layout import LTTextContainer, LTFigure, LTLayoutContainer
         except ImportError:
-            logger.warning("[PDF PARSER] pdfminer not installed, falling back to text")
+            logger.warning("[PDF PARSER] pdfminer is not installed")
             return ParsedDocument(
                 mime_type="application/pdf",
-                total_pages=1,
-                full_text=content.decode("utf-8", errors="replace"),
-                confidence=0.5,
+                total_pages=0,
+                full_text="",
+                confidence=0.0,
                 parse_errors=["pdfminer not installed"],
             )
 
@@ -134,7 +154,7 @@ class PDFParser(DocumentParser):
             logger.error(f"[PDF PARSER] Error: {exc}", exc_info=True)
 
         full_text = "\n\n".join(full_text_parts)
-        confidence = 0.9 if not requires_ocr else 0.4
+        confidence = 0.0 if parse_errors or not pages else (0.9 if not requires_ocr else 0.4)
 
         return ParsedDocument(
             mime_type="application/pdf",
@@ -160,14 +180,20 @@ class DOCXParser(DocumentParser):
     ]
 
     async def parse(self, content: bytes, filename: str = "") -> ParsedDocument:
+        from app.modules.security.services.office_archive import validate_office_archive, OfficeArchiveRejected
+        try:
+            validate_office_archive(content, 'docx')
+        except OfficeArchiveRejected:
+            return ParsedDocument(mime_type=self.supported_mime_types[0], total_pages=0, full_text='',
+                                  confidence=0.0, parse_errors=['Unsafe or malformed Office archive.'])
         try:
             import docx
         except ImportError:
             return ParsedDocument(
                 mime_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-                total_pages=1,
-                full_text=content.decode("utf-8", errors="replace"),
-                confidence=0.3,
+                total_pages=0,
+                full_text="",
+                confidence=0.0,
                 parse_errors=["python-docx not installed"],
             )
 
@@ -197,7 +223,8 @@ class DOCXParser(DocumentParser):
                     "caption": f"Table {i + 1}",
                 })
 
-            full_text = "\n".join(paragraphs)
+            table_text = [' | '.join(row) for table in tables for row in [table['headers'], *table['rows']]]
+            full_text = "\n".join([*paragraphs, *table_text])
             return ParsedDocument(
                 mime_type=self.supported_mime_types[0],
                 total_pages=1,
@@ -328,6 +355,35 @@ class MarkdownParser(DocumentParser):
 
 # ─── Parser Registry ──────────────────────────────────────────────────────────
 
+class ImageParser(DocumentParser):
+    """Validate an image and request the actual OCR stage without inventing text."""
+    supported_mime_types = ['image/jpeg', 'image/png', 'image/tiff']
+
+    async def parse(self, content: bytes, filename: str = '') -> ParsedDocument:
+        try:
+            from PIL import Image
+            with warnings.catch_warnings():
+                warnings.simplefilter('error', Image.DecompressionBombWarning)
+                with Image.open(io.BytesIO(content)) as image:
+                    mime = Image.MIME.get(image.format)
+                    width, height = image.size
+                    if mime not in self.supported_mime_types or not 0 < width * height <= 25000000:
+                        raise ValueError('Unsupported image type or dimensions.')
+                    try:
+                        image.seek(1)
+                    except EOFError:
+                        pass
+                    else:
+                        raise ValueError('Multi-frame images must be uploaded as separate images.')
+                    image.seek(0)
+                    image.verify()
+            return ParsedDocument(mime, 1, '', pages=[ParsedPage(1, '')], confidence=0.0, requires_ocr=True,
+                                  metadata={'width': width, 'height': height})
+        except Exception as error:
+            return ParsedDocument('application/octet-stream', 0, '', confidence=0.0,
+                                  parse_errors=[f'Image validation failed: {str(error)[:500]}'])
+
+
 _PARSERS: Dict[str, DocumentParser] = {
     "application/pdf": PDFParser(),
     "application/vnd.openxmlformats-officedocument.wordprocessingml.document": DOCXParser(),
@@ -337,6 +393,7 @@ _PARSERS: Dict[str, DocumentParser] = {
     "text/html": HTMLParser(),
     "text/markdown": MarkdownParser(),
     "text/x-markdown": MarkdownParser(),
+    'image/jpeg': ImageParser(), 'image/png': ImageParser(), 'image/tiff': ImageParser(),
 }
 
 _EXTENSION_MAP: Dict[str, str] = {
@@ -348,6 +405,7 @@ _EXTENSION_MAP: Dict[str, str] = {
     "htm": "text/html",
     "md": "text/markdown",
     "markdown": "text/markdown",
+    'jpg': 'image/jpeg', 'jpeg': 'image/jpeg', 'png': 'image/png', 'tif': 'image/tiff', 'tiff': 'image/tiff',
 }
 
 

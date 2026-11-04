@@ -19,9 +19,11 @@ class FileSecurityScanner:
     """Enterprise File Upload Security Scanner."""
 
     @classmethod
-    def scan_file(cls, filename: str, content: bytes) -> Tuple[bool, Optional[str]]:
+    def scan_file(cls, filename: str, content: bytes, *, allowed_extensions=None) -> Tuple[bool, Optional[str]]:
         """Scans file for security violations."""
         # 1. Size check
+        if not content:
+            return False, "Uploaded file is empty."
         if len(content) > MAX_FILE_SIZE_BYTES:
             return False, f"File exceeds maximum allowed size of {MAX_FILE_SIZE_BYTES // (1024*1024)}MB."
 
@@ -36,7 +38,7 @@ class FileSecurityScanner:
             logger.warning(f"[FILE SECURITY VIOLATION] Executable extension detected: '{ext}' in {filename}")
             return False, f"File extension '.{ext}' is strictly prohibited for security reasons."
 
-        if ext not in ALLOWED_EXTENSIONS:
+        if ext not in (ALLOWED_EXTENSIONS if allowed_extensions is None else allowed_extensions):
             return False, f"File extension '.{ext}' is not in the list of allowed file types."
 
         # 4. MIME Magic Bytes Check
@@ -44,14 +46,18 @@ class FileSecurityScanner:
             logger.warning(f"[FILE SECURITY VIOLATION] MIME spoofing detected for file '{filename}'")
             return False, "File content does not match the stated file extension (MIME mismatch)."
 
+        if ext in {"docx", "xlsx"}:
+            from app.modules.security.services.office_archive import OfficeArchiveRejected, validate_office_archive
+            try:
+                validate_office_archive(content, ext)
+            except OfficeArchiveRejected as error:
+                return False, str(error)
+
         return True, None
 
     @classmethod
     def _check_magic_bytes(cls, ext: str, content: bytes) -> bool:
         """Verifies file header magic bytes."""
-        if len(content) < 4:
-            return False
-
         headers = {
             "jpg": [b"\xFF\xD8\xFF"],
             "jpeg": [b"\xFF\xD8\xFF"],
@@ -60,6 +66,8 @@ class FileSecurityScanner:
             "pdf": [b"%PDF-"],
             "docx": [b"PK\x03\x04"],
             "xlsx": [b"PK\x03\x04"],
+            "tif": [b"II\x2a\x00", b"MM\x00\x2a"],
+            "tiff": [b"II\x2a\x00", b"MM\x00\x2a"],
         }
 
         expected = headers.get(ext)
@@ -69,6 +77,7 @@ class FileSecurityScanner:
         return any(content.startswith(h) for h in expected)
 
     @classmethod
-    def virus_scan(cls, content: bytes) -> bool:
-        """Antivirus Scanner Hook (e.g. ClamAV / AWS GuardDuty). Returns True if clean."""
-        return True
+    async def virus_scan(cls, content: bytes) -> bool:
+        """Compatibility helper: True only after an actual clean scanner reply."""
+        from app.modules.security.services.malware_scanner import scan_malware
+        return (await scan_malware(content)).status == 'CLEAN'

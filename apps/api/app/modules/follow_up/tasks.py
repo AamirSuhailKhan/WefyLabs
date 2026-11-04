@@ -16,10 +16,10 @@ Safety properties
 * **Claimed atomically** — the row is moved ``SCHEDULED → DISPATCHING`` with a
   compare-and-set update before any send, so two workers (or a worker plus a
   manual trigger) cannot both dispatch the same execution.
-* **Idempotent** — the Hub is always called with
+* **Idempotent persistence** — the Hub is always called with
   ``idempotency_key=f"followup:{execution_id}"``, and ``ChannelMessage`` has a
-  unique constraint on that key, so exactly one message can ever be persisted and
-  external duplicate sends are impossible even if a claim is retried.
+  unique constraint on that key. Ambiguous provider submissions require
+  reconciliation; database uniqueness alone cannot guarantee external delivery.
 * **Bounded** — ``limit`` caps each batch and the task is time-limited.
 * **Fail-safe** — a disabled/unconfigured channel *suppresses* the execution
   (with a reason) instead of silently sending on another channel.
@@ -46,7 +46,7 @@ DEFAULT_BATCH_LIMIT = 100
 # String column, so no migration is required.
 CLAIMED_STATUS = "DISPATCHING"
 SCHEDULED_STATUS = "SCHEDULED"
-# A claim older than this (measured against the execution's scheduled time) is
+# A claim older than this (measured against the last claim update) is
 # considered abandoned by a crashed worker and may be reclaimed.
 STALE_CLAIM_GRACE = timedelta(minutes=15)
 TASK_TIME_LIMIT_SECONDS = 300
@@ -79,6 +79,8 @@ async def dispatch_due_follow_up_executions(limit: int = DEFAULT_BATCH_LIMIT) ->
         "skipped": 0,
         "failed": 0,
     }
+    if not 1 <= limit <= 1000:
+        raise ValueError("Follow-up batch limit must be between 1 and 1000.")
 
     if not summary["enabled"]:
         summary["status"] = "SKIPPED_DISABLED"
@@ -93,7 +95,7 @@ async def dispatch_due_follow_up_executions(limit: int = DEFAULT_BATCH_LIMIT) ->
 
     async with _get_async_session() as session:
         stmt = (
-            select(FollowUpExecution)
+            select(FollowUpExecution.id, FollowUpExecution.channel, FollowUpExecution.organization_id, FollowUpExecution.status, FollowUpExecution.updated_at)
             .where(
                 or_(
                     and_(
@@ -102,35 +104,32 @@ async def dispatch_due_follow_up_executions(limit: int = DEFAULT_BATCH_LIMIT) ->
                     ),
                     and_(
                         FollowUpExecution.status == CLAIMED_STATUS,
-                        FollowUpExecution.scheduled_for_utc <= stale_before,
+                        FollowUpExecution.updated_at <= stale_before,
                     ),
                 )
             )
             .order_by(FollowUpExecution.scheduled_for_utc.asc())
             .limit(limit)
         )
-        due = list((await session.execute(stmt)).scalars().all())
+        due = list((await session.execute(stmt)).all())
         if not due:
             return summary
 
         service = FollowUpOrchestratorService(session)
 
-        for execution in due:
+        for execution_id, execution_channel, organization_id, observed_status, observed_update in due:
             # Snapshot the plain values we need up front: a rollback expires the ORM
             # instance, and reading expired attributes would trigger sync IO.
-            execution_id = execution.id
-            execution_channel = execution.channel
-            organization_id = execution.organization_id
-            observed_status = execution.status
-
             # ── Atomic claim: only the caller that flips the status wins. ─────
             claim = (
                 update(FollowUpExecution)
                 .where(
                     FollowUpExecution.id == execution_id,
+                    FollowUpExecution.organization_id == organization_id,
                     FollowUpExecution.status == observed_status,
+                    FollowUpExecution.updated_at == observed_update,
                 )
-                .values(status=CLAIMED_STATUS)
+                .values(status=CLAIMED_STATUS, updated_at=now_utc)
             )
             result = await session.execute(claim)
             await session.commit()
@@ -188,6 +187,8 @@ async def dispatch_due_follow_up_executions(limit: int = DEFAULT_BATCH_LIMIT) ->
             else:
                 if outcome.get("status") == "already_dispatched":
                     summary["duplicate"] += 1
+                elif outcome.get("status") == "deferred":
+                    summary["skipped"] += 1
                 else:
                     summary["dispatched"] += 1
 

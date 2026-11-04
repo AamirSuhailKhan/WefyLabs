@@ -8,6 +8,7 @@ import {
   DemoSessionResponse, CsvImportPreview, CsvImportResult, OnboardingTeamInvite,
   ActionQueueResponse, RevenueOpportunity, DemandIntelligenceResponse, RevenueBriefing, OutreachDraft
 } from '@/types';
+import type { WorkflowDefinition, WorkflowDraft, WorkflowGraph, WorkflowRun } from './workflow-types';
 
 export const getApiBase = (): string => {
   let base = process.env.NEXT_PUBLIC_API_URL ? process.env.NEXT_PUBLIC_API_URL.replace(/\/$/, '') : '';
@@ -242,7 +243,28 @@ export async function fetcher<T>(endpoint: string, options?: RequestInit): Promi
   }
 }
 
+async function workflowRequest<T>(endpoint: string, options?: RequestInit): Promise<T> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 30000);
+  try {
+    return await fetcher<T>(endpoint, { ...options, signal: controller.signal });
+  } catch (error) {
+    if (controller.signal.aborted) throw new Error('Workflow request timed out. Refresh run history before retrying an action.');
+    throw error;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export const api = {
+  conversationIntelligence: {
+    analyze: (leadId: string, text: string) => fetcher<any>(`/leads/${encodeURIComponent(leadId)}/conversation/analyze`, {
+      method: 'POST', body: JSON.stringify({ text, channel: 'webchat' }),
+    }),
+    approveReply: (leadId: string, message: string, channel: string) => fetcher<any>(`/leads/${encodeURIComponent(leadId)}/conversation/reply/approve`, {
+      method: 'POST', body: JSON.stringify({ approved_message_body: message, channel }),
+    }),
+  },
   // Auth
   auth: {
     register: async (data: {
@@ -361,6 +383,46 @@ export const api = {
       return fetcher<Broker>('/auth/onboard', {
         method: 'POST',
         body: JSON.stringify(data)
+      });
+    },
+
+    verifyInvitation: (token: string) => {
+      return fetcher<{ success: boolean; data: { valid: boolean; email: string; role: string; organization_id: string; organization_name: string; expires_at: string } }>(
+        `/invitations/verify?token=${encodeURIComponent(token)}`
+      );
+    },
+
+    acceptInvitation: async (data: { token: string; password?: string; name?: string; phone?: string }) => {
+      const res = await fetcher<{ success: boolean; data: { success: boolean; message: string; organization_id: string; role: string; access_token?: string; token_type?: string } }>(
+        '/invitations/accept',
+        {
+          method: 'POST',
+          body: JSON.stringify(data)
+        }
+      );
+      if (res?.data?.access_token) {
+        setToken(res.data.access_token);
+        if (res.data.organization_id) {
+          setOrganizationId(res.data.organization_id);
+        }
+      }
+      return res;
+    },
+
+    createOrganizationInvitation: (email: string, role: string = 'agent') => {
+      return fetcher<{ success: boolean; data: any }>('/organizations/invitations', {
+        method: 'POST',
+        body: JSON.stringify({ email, role })
+      });
+    },
+
+    listOrganizationInvitations: () => {
+      return fetcher<{ success: boolean; data: any[] }>('/organizations/invitations');
+    },
+
+    revokeOrganizationInvitation: (invitationId: string) => {
+      return fetcher<{ success: boolean; data: any }>(`/organizations/invitations/${invitationId}`, {
+        method: 'DELETE'
       });
     },
 
@@ -997,9 +1059,16 @@ export const api = {
 
   // Workflows & Visual Automation Engine
   workflows: {
-    list: () => fetcher<any>('/workflows').catch(() => []),
+    list: () => workflowRequest<WorkflowDefinition[]>('/workflows'),
+    get: (id: string) => workflowRequest<WorkflowGraph>(`/workflows/${encodeURIComponent(id)}`),
+    create: (draft: WorkflowDraft) => workflowRequest<WorkflowDefinition>('/workflows', { method: 'POST', body: JSON.stringify(draft) }),
+    publish: (id: string) => workflowRequest<WorkflowDefinition>(`/workflows/${encodeURIComponent(id)}/publish`, { method: 'POST' }),
+    execute: (id: string, leadId: string, test = false) => workflowRequest<WorkflowRun>(`/workflows/${encodeURIComponent(id)}/execute?entity_id=${encodeURIComponent(leadId)}&is_test_run=${test}`, { method: 'POST', body: JSON.stringify({}) }),
+    runs: (id: string) => workflowRequest<WorkflowRun[]>(`/workflows/runs?workflow_id=${encodeURIComponent(id)}`),
+    getRun: (id: string) => workflowRequest<WorkflowRun>(`/workflows/runs/${encodeURIComponent(id)}`),
+    decideApproval: (id: string, decision: 'APPROVED' | 'REJECTED') => workflowRequest<{ status: string }>(`/workflows/approvals/${encodeURIComponent(id)}/decide`, { method: 'POST', body: JSON.stringify({ decision }) }),
     generateAI: (prompt: string) =>
-      fetcher<any>('/workflows/generate', {
+      workflowRequest<any>('/workflows/generate', {
         method: 'POST',
         body: JSON.stringify({ prompt })
       })
@@ -1493,6 +1562,7 @@ export const api = {
       channel?: string;
     }) =>
       fetcher<{
+        query_id?: string;
         results: KnowledgeSearchResult[];
         query: string;
         total_vector_hits: number;
@@ -2568,7 +2638,7 @@ export interface SalesActionExecutionResultData {
   channel: string;
   provider: string;
   provider_message_id?: string | null;
-  executed_at: string;
+  executed_at?: string | null;
   details: Record<string, any>;
 }
 
@@ -3066,43 +3136,35 @@ export interface AIHumanReplyRequest {
   resolution_notes?: string;
 }
 
+export interface AIAgentSession { id: string; channel: string; current_state: string; escalated: boolean; is_active: boolean; turn_count: number; }
+export const aiGetLeadSessions = (leadId: string) => fetcher<AIAgentSession[]>(`/ai-agent/v1/leads/${encodeURIComponent(leadId)}/sessions`);
+
 /** Send a message to the AI Sales Agent (REST fallback) */
 export async function aiSendMessage(dto: AISendMessageRequest): Promise<AISendMessageResponse> {
-  const base = getApiBase();
-  const resp = await fetch(`${base}/ai-agent/v1/message`, {
+    const data = await fetcher<any>(`/ai-agent/v1/message`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ channel: 'web', ...dto }),
   });
-  if (!resp.ok) {
-    const err = await resp.text();
-    throw new Error(`AI message failed: ${resp.status} ${err}`);
-  }
-  return resp.json();
+  return data;
 }
 
 /** Get session status */
 export async function aiGetSession(sessionId: string): Promise<unknown> {
-  const base = getApiBase();
-  const resp = await fetch(`${base}/ai-agent/v1/sessions/${sessionId}`);
-  if (!resp.ok) throw new Error(`Session not found: ${sessionId}`);
-  return resp.json();
+    const data = await fetcher<any>(`/ai-agent/v1/sessions/${sessionId}`);
+  return data;
 }
 
 /** Get conversation history for a session */
 export async function aiGetHistory(sessionId: string, limit = 50): Promise<AIConversationTurn[]> {
-  const base = getApiBase();
-  const resp = await fetch(`${base}/ai-agent/v1/sessions/${sessionId}/history?limit=${limit}`);
-  if (!resp.ok) throw new Error(`History fetch failed: ${sessionId}`);
-  return resp.json();
+    const data = await fetcher<any>(`/ai-agent/v1/sessions/${sessionId}/history?limit=${limit}`);
+  return data;
 }
 
 /** Get buyer qualification profile for a session */
 export async function aiGetQualification(sessionId: string): Promise<AIQualificationProfile> {
-  const base = getApiBase();
-  const resp = await fetch(`${base}/ai-agent/v1/sessions/${sessionId}/qualification`);
-  if (!resp.ok) throw new Error(`Qualification not found: ${sessionId}`);
-  return resp.json();
+    const data = await fetcher<any>(`/ai-agent/v1/sessions/${sessionId}/qualification`);
+  return data;
 }
 
 /** Get the buyer's shortlist for a session */
@@ -3110,11 +3172,9 @@ export async function aiGetShortlist(
   sessionId: string,
   statusFilter?: string
 ): Promise<AIShortlistResponse> {
-  const base = getApiBase();
-  const qs = statusFilter ? `?status_filter=${statusFilter}` : '';
-  const resp = await fetch(`${base}/ai-agent/v1/sessions/${sessionId}/shortlist${qs}`);
-  if (!resp.ok) throw new Error(`Shortlist fetch failed: ${sessionId}`);
-  return resp.json();
+    const qs = statusFilter ? `?status_filter=${statusFilter}` : '';
+  const data = await fetcher<any>(`/ai-agent/v1/sessions/${sessionId}/shortlist${qs}`);
+  return data;
 }
 
 /** Add a property to the shortlist */
@@ -3124,14 +3184,11 @@ export async function aiAddToShortlist(
   status = 'shortlisted',
   notes?: string
 ): Promise<{ success: boolean; property_id: string; status: string }> {
-  const base = getApiBase();
-  const resp = await fetch(`${base}/ai-agent/v1/sessions/${sessionId}/shortlist`, {
+    const data = await fetcher<any>(`/ai-agent/v1/sessions/${sessionId}/shortlist`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ property_id: propertyId, status, notes }),
   });
-  if (!resp.ok) throw new Error(`Shortlist add failed`);
-  const data = await resp.json();
   if (!data.success) throw new Error(data.error || 'Shortlist add failed');
   return data;
 }
@@ -3141,11 +3198,9 @@ export async function aiGetAvailableSlots(
   orgId: string,
   propertyId?: string
 ): Promise<AIAvailableSlotsResponse> {
-  const base = getApiBase();
-  const qs = propertyId ? `?property_id=${propertyId}` : '';
-  const resp = await fetch(`${base}/ai-agent/v1/slots/${orgId}${qs}`);
-  if (!resp.ok) throw new Error(`Slots fetch failed`);
-  return resp.json();
+    const qs = propertyId ? `?property_id=${propertyId}` : '';
+  const data = await fetcher<any>(`/ai-agent/v1/slots/${orgId}${qs}`);
+  return data;
 }
 
 /** Compare multiple properties side-by-side */
@@ -3153,11 +3208,9 @@ export async function aiCompareProperties(
   sessionId: string,
   propertyIds: string[]
 ): Promise<AIComparisonResponse> {
-  const base = getApiBase();
-  const qs = propertyIds.map(id => `property_ids=${id}`).join('&');
-  const resp = await fetch(`${base}/ai-agent/v1/sessions/${sessionId}/comparison?${qs}`);
-  if (!resp.ok) throw new Error(`Comparison fetch failed`);
-  return resp.json();
+    const qs = propertyIds.map(id => `property_ids=${id}`).join('&');
+  const data = await fetcher<any>(`/ai-agent/v1/sessions/${sessionId}/comparison?${qs}`);
+  return data;
 }
 
 /** Force escalate a session to a human agent */
@@ -3165,14 +3218,12 @@ export async function aiForceEscalate(
   sessionId: string,
   dto: AIEscalateRequest
 ): Promise<unknown> {
-  const base = getApiBase();
-  const resp = await fetch(`${base}/ai-agent/v1/sessions/${sessionId}/escalate`, {
+    const data = await fetcher<any>(`/ai-agent/v1/sessions/${sessionId}/escalate`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(dto),
   });
-  if (!resp.ok) throw new Error(`Escalation failed`);
-  return resp.json();
+  return data;
 }
 
 /** Send a human agent reply into an escalated session */
@@ -3180,14 +3231,12 @@ export async function aiHumanReply(
   sessionId: string,
   dto: AIHumanReplyRequest
 ): Promise<unknown> {
-  const base = getApiBase();
-  const resp = await fetch(`${base}/ai-agent/v1/sessions/${sessionId}/human-reply`, {
+    const data = await fetcher<any>(`/ai-agent/v1/sessions/${sessionId}/human-reply`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(dto),
   });
-  if (!resp.ok) throw new Error(`Human reply failed`);
-  return resp.json();
+  return data;
 }
 
 /**
@@ -3205,8 +3254,8 @@ export function aiCreateChatWebSocket(
 ): WebSocket | null {
   try {
     const base = getApiBase();
-    const wsBase = base.replace(/^http/, 'ws');
-    const url = `${wsBase}/ai-agent/v1/ws/chat/${organizationId}/${leadId}`;
+    const wsBase = new URL(base, window.location.origin).href.replace(/^http/, 'ws');
+    const url = `${wsBase}/ai-agent/v1/ws/chat/${encodeURIComponent(organizationId)}/${encodeURIComponent(leadId)}?token=${encodeURIComponent(getToken())}`;
     return new WebSocket(url);
   } catch {
     return null;

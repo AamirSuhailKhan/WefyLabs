@@ -14,7 +14,7 @@ from typing import Optional, Dict, Any, List
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.dependencies import get_db, get_current_broker
+from app.dependencies import get_db, get_current_broker, get_current_tenant
 from app.models.broker import Broker
 from app.modules.prospect_intelligence.dto.prospect_intelligence_dto import (
     ProspectIntelligenceResponseDTO, AnalyzeProspectRequestDTO,
@@ -24,7 +24,7 @@ from app.modules.prospect_intelligence.services.prospect_intelligence_service im
 
 logger = logging.getLogger(__name__)
 
-router = APIRouter(prefix="/api/v1/leads", tags=["AI Prospect Intelligence"])
+router = APIRouter(prefix="/api/v1/leads", tags=["AI Prospect Intelligence"], dependencies=[Depends(get_current_tenant)])
 
 
 @router.get(
@@ -43,16 +43,13 @@ async def get_lead_intelligence_endpoint(
     """
     org_id = current_broker.organization_id
     service = ProspectIntelligenceService(db)
-    profile = await service.get_profile(org_id, lead_id)
-    if not profile:
-        # If not analyzed yet, run initial analysis on demand
-        try:
-            profile = await service.analyze_lead(org_id, lead_id, force_refresh=False)
-        except ValueError as ve:
-            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(ve))
-        except Exception as e:
-            logger.error(f"[PROSPECT_ROUTER] Analysis on retrieval failed for {lead_id}: {e}")
-            raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail="AI analysis is temporarily unavailable.")
+    try:
+        profile = await service.analyze_lead(org_id, lead_id, force_refresh=False)
+    except ValueError:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Lead not found in this organization")
+    except Exception as error:
+        logger.error("[PROSPECT_ROUTER] Analysis failed (%s)", type(error).__name__)
+        raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail="Prospect analysis is temporarily unavailable.")
 
     return profile
 
@@ -80,7 +77,7 @@ async def analyze_lead_intelligence_endpoint(
     except ValueError as ve:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(ve))
     except Exception as e:
-        logger.error(f"[PROSPECT_ROUTER] analyze_lead failed for {lead_id}: {e}")
+        logger.warning("[PROSPECT_ROUTER] Request failed (%s)", type(e).__name__)
         raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=f"Intelligence analysis failed: {str(e)}")
 
 
@@ -105,8 +102,8 @@ async def refresh_lead_intelligence_endpoint(
     except ValueError as ve:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(ve))
     except Exception as e:
-        logger.error(f"[PROSPECT_ROUTER] refresh_lead failed for {lead_id}: {e}")
-        raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=str(e))
+        logger.warning("[PROSPECT_ROUTER] Request failed (%s)", type(e).__name__)
+        raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail="Prospect intelligence is temporarily unavailable.")
 
 
 @router.get(
@@ -178,5 +175,5 @@ async def override_intelligence_endpoint(
     except ValueError as ve:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(ve))
     except Exception as e:
-        logger.error(f"[PROSPECT_ROUTER] override_intelligence failed for {lead_id}: {e}")
-        raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=str(e))
+        logger.warning("[PROSPECT_ROUTER] Request failed (%s)", type(e).__name__)
+        raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail="Prospect intelligence is temporarily unavailable.")

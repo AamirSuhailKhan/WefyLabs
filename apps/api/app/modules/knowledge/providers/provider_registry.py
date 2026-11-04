@@ -46,44 +46,28 @@ class ProviderRegistry:
         Resolve embedding provider for an organization.
         Falls back to Gemini or mock if no provider is configured in DB.
         """
+        from app.config import settings
         if db is not None:
-            try:
-                from sqlalchemy import text
-                result = await db.execute(
-                    text(
-                        "SELECT provider_name, model_name, api_key_encrypted, config "
-                        "FROM knowledge_providers "
-                        "WHERE (organization_id = :org_id OR organization_id IS NULL) "
-                        "AND provider_type = 'embedding' "
-                        "AND is_active = TRUE AND is_default = TRUE "
-                        "ORDER BY CASE WHEN organization_id = :org_id THEN 0 ELSE 1 END "
-                        "LIMIT 1"
-                    ),
-                    {"org_id": organization_id},
-                )
+            from sqlalchemy import text
+            async with db.begin_nested():
+                result = await db.execute(text(
+                    "SELECT provider_name, model_name, api_key_encrypted FROM knowledge_providers "
+                    "WHERE (organization_id = :org_id OR organization_id IS NULL) "
+                    "AND provider_type = 'embedding' AND is_active = TRUE AND is_default = TRUE "
+                    "ORDER BY CASE WHEN organization_id = :org_id THEN 0 ELSE 1 END LIMIT 1"),
+                    {"org_id": organization_id})
                 row = result.fetchone()
-                if row:
-                    api_key = None
-                    if row.api_key_encrypted:
-                        try:
-                            from app.modules.security.services.crypto_service import CryptoService
-                            api_key = CryptoService.decrypt(row.api_key_encrypted)
-                        except Exception:
-                            pass
-                    return get_embedding_provider(
-                        provider_name=row.provider_name,
-                        api_key=api_key,
-                        model=row.model_name,
-                    )
-            except Exception as exc:
-                logger.warning(f"[PROVIDER REGISTRY] Embedding lookup failed: {exc}")
-
-        # Fallback: check Gemini environment key
-        gemini_key = os.getenv("GEMINI_API_KEY")
-        if gemini_key and not gemini_key.startswith("AIzaSy_placeholder"):
-            return get_embedding_provider("gemini", api_key=gemini_key)
-
-        return get_embedding_provider("mock")
+            if row:
+                api_key = None
+                if row.api_key_encrypted:
+                    try:
+                        from app.modules.security.services.crypto_service import CryptoService
+                        api_key = CryptoService.decrypt(row.api_key_encrypted)
+                    except Exception:
+                        raise RuntimeError("Embedding provider credentials are unavailable") from None
+                return get_embedding_provider(row.provider_name, api_key=api_key, model=row.model_name)
+        return get_embedding_provider(settings.KNOWLEDGE_EMBEDDING_PROVIDER,
+                                      model=settings.KNOWLEDGE_EMBEDDING_MODEL)
 
     @staticmethod
     def get_vector_store_provider(
@@ -93,7 +77,10 @@ class ProviderRegistry:
         """Resolve vector store provider. PgVector is the default."""
         if provider_name == "pgvector" and db is not None:
             return PgVectorStoreProvider(db=db)
-        return MockVectorStoreProvider()
+        from app.config import settings
+        if provider_name == "mock" and settings.ENV in ("test", "testing"):
+            return MockVectorStoreProvider()
+        raise RuntimeError("A configured vector provider and database session are required")
 
     @staticmethod
     async def get_ocr_provider(

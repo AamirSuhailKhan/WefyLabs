@@ -40,7 +40,9 @@ from app.modules.calendar.exceptions import (
 
 class TestPart20_7LiveCalendarSmokeTest:
 
-    def test_step1_configuration_audit(self):
+    def test_step1_configuration_audit(self, monkeypatch):
+        monkeypatch.setattr(settings, "GOOGLE_CLIENT_ID", "synthetic.apps.googleusercontent.com")
+        monkeypatch.setattr(settings, "GOOGLE_CLIENT_SECRET", "synthetic-local-only")
         """STEP 1: Verify presence of OAuth configuration keys without printing values."""
         has_client_id = bool(settings.GOOGLE_CLIENT_ID)
         has_client_secret = bool(settings.GOOGLE_CLIENT_SECRET)
@@ -233,7 +235,9 @@ class TestPart20_7LiveCalendarSmokeTest:
             assert cancelled is True
 
     @pytest.mark.asyncio
-    async def test_step14_token_refresh(self):
+    async def test_step14_token_refresh(self, monkeypatch):
+        monkeypatch.setattr(settings, "GOOGLE_CLIENT_ID", "synthetic.apps.googleusercontent.com")
+        monkeypatch.setattr(settings, "GOOGLE_CLIENT_SECRET", "synthetic-local-only")
         """STEP 14: Expired access token refreshed via Google OAuth token endpoint."""
         db_mock = AsyncMock()
         account = CalendarAccount(

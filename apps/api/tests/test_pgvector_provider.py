@@ -102,6 +102,9 @@ class TestPgVectorStoreProviderLogic:
     async def test_json_scan_fallback_search(self):
         db = AsyncMock()
         db.add = MagicMock()
+        db.get_bind = MagicMock()
+        db.get_bind.return_value.dialect.name = "postgresql"
+        db.begin_nested = MagicMock(return_value=AsyncMock())
 
         # Simulate native pgvector raising operator error, falling back to JSON scan
         mock_row = MagicMock(

@@ -8,6 +8,7 @@ Deterministic supply & demand analysis aggregating internal CRM data:
 - Strict Principle: Never presents internal CRM statistics as market-wide data.
 """
 from collections import Counter, defaultdict
+from datetime import datetime, timezone, timedelta
 from typing import List, Dict, Any, Optional
 import re
 
@@ -191,13 +192,24 @@ class InventoryIntelligenceEngine:
         """
         Highlights freshly added properties and identifies immediate potential matching buyers.
         """
+        if not 1 <= days_threshold <= 365:
+            raise ValueError("Inventory opportunity window must be between 1 and 365 days.")
         opportunities: List[InventoryOpportunityDTO] = []
         available_props = [p for p in properties if (p.status or "").lower() == "available"]
 
+        def created_at_utc(prop):
+            value = prop.created_at or prop.updated_at
+            if value is None:
+                return datetime.min.replace(tzinfo=timezone.utc)
+            if value.tzinfo is None:
+                value = value.replace(tzinfo=timezone.utc)
+            return value.astimezone(timezone.utc)
+
         # Sort by creation date descending
+        cutoff = datetime.now(timezone.utc) - timedelta(days=days_threshold)
         recent_props = sorted(
-            available_props,
-            key=lambda x: x.created_at or x.updated_at or datetime.min,
+            [prop for prop in available_props if created_at_utc(prop) >= cutoff],
+            key=created_at_utc,
             reverse=True
         )[:8]
 

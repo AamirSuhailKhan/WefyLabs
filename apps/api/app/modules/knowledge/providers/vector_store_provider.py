@@ -142,72 +142,46 @@ class PgVectorStoreProvider(VectorStoreProvider):
         Upsert embeddings into knowledge_embeddings.
         Uses ON CONFLICT (chunk_id) DO UPDATE for idempotency.
         """
-        from app.models.knowledge_models import KnowledgeEmbedding
-
-        count = 0
+        import math
+        from sqlalchemy import select
+        from app.models.knowledge_models import KnowledgeEmbedding, KnowledgeChunk
+        native = self.db.get_bind().dialect.name == "postgresql"
+        dimensions = None
+        if native:
+            dimensions = await self.db.scalar(text("SELECT atttypmod FROM pg_attribute WHERE attrelid = 'knowledge_embeddings'::regclass AND attname = 'embedding' AND NOT attisdropped"))
+            if dimensions is None:
+                raise RuntimeError("Native vector schema is unavailable; apply reviewed migrations")
         for chunk in chunks:
-            vec_str = "[" + ",".join(str(v) for v in chunk.embedding) + "]"
-            # Check for existing embedding for this chunk
-            result = await self.db.execute(
-                text(
-                    "SELECT id FROM knowledge_embeddings "
-                    "WHERE chunk_id = :chunk_id AND is_active = TRUE"
-                ),
-                {"chunk_id": chunk.chunk_id},
-            )
-            existing = result.fetchone()
-
-            if existing:
-                # Update in-place (provider migration scenario)
-                try:
-                    await self.db.execute(
-                        text(
-                            "UPDATE knowledge_embeddings "
-                            "SET embedding_json = :emb, embedding = CAST(:vec AS vector), is_active = TRUE "
-                            "WHERE chunk_id = :chunk_id AND is_active = TRUE"
-                        ),
-                        {
-                            "emb": json.dumps(chunk.embedding),
-                            "vec": vec_str,
-                            "chunk_id": chunk.chunk_id,
-                        },
-                    )
-                except Exception:
-                    await self.db.execute(
-                        text(
-                            "UPDATE knowledge_embeddings "
-                            "SET embedding_json = :emb, is_active = TRUE "
-                            "WHERE chunk_id = :chunk_id AND is_active = TRUE"
-                        ),
-                        {
-                            "emb": json.dumps(chunk.embedding),
-                            "chunk_id": chunk.chunk_id,
-                        },
-                    )
-            else:
-                emb = KnowledgeEmbedding(
-                    chunk_id=chunk.chunk_id,
-                    organization_id=chunk.organization_id,
-                    provider="pgvector",
-                    model_name=chunk.metadata.get("model_name", "gemini-embedding-001"),
-                    embedding_dim=len(chunk.embedding),
-                    text_hash=chunk.metadata.get("text_hash", ""),
-                    token_count=chunk.metadata.get("token_count", 0),
-                    embedding_json=chunk.embedding,
-                )
-                self.db.add(emb)
-                await self.db.flush()
-                try:
-                    await self.db.execute(
-                        text("UPDATE knowledge_embeddings SET embedding = CAST(:vec AS vector) WHERE id = :id"),
-                        {"vec": vec_str, "id": emb.id},
-                    )
-                except Exception:
-                    pass
-            count += 1
-
+            if not chunk.organization_id or not chunk.embedding or not all(isinstance(v, (float, int)) and math.isfinite(v) for v in chunk.embedding):
+                raise ValueError("Tenant context and finite embedding values are required")
+            if native and dimensions > 0 and len(chunk.embedding) != dimensions:
+                raise ValueError("Embedding dimension does not match the native vector column")
+            parent = await self.db.scalar(select(KnowledgeChunk).where(
+                KnowledgeChunk.id == chunk.chunk_id, KnowledgeChunk.organization_id == chunk.organization_id,
+            ).with_for_update())
+            if parent is None or parent.document_id != chunk.document_id:
+                raise ValueError("Knowledge chunk is not available in this organization/document")
+            existing = await self.db.scalar(select(KnowledgeEmbedding).where(
+                KnowledgeEmbedding.chunk_id == chunk.chunk_id,
+                KnowledgeEmbedding.organization_id == chunk.organization_id,
+                KnowledgeEmbedding.is_active.is_(True),
+            ))
+            if existing is None:
+                existing = KnowledgeEmbedding(chunk_id=chunk.chunk_id, organization_id=chunk.organization_id)
+                self.db.add(existing)
+            existing.provider = chunk.metadata.get("provider", "pgvector")
+            existing.model_name = chunk.metadata.get("model_name", "gemini-embedding-001")
+            existing.embedding_dim = len(chunk.embedding)
+            existing.text_hash = chunk.metadata.get("text_hash", "")
+            existing.token_count = chunk.metadata.get("token_count", 0)
+            existing.embedding_json = chunk.embedding
+            existing.is_active = True
+            await self.db.flush()
+            if native:
+                await self.db.execute(text("UPDATE knowledge_embeddings SET embedding = CAST(:vec AS vector) WHERE id = :id AND organization_id = :org"),
+                    {"vec": json.dumps(chunk.embedding), "id": existing.id, "org": chunk.organization_id})
         await self.db.commit()
-        return count
+        return len(chunks)
 
     async def search(
         self,
@@ -225,116 +199,79 @@ class PgVectorStoreProvider(VectorStoreProvider):
 
         TENANT ISOLATION: organization_id always included in WHERE clause.
         """
+        import math
+        from sqlalchemy import bindparam
+        if not organization_id or not 1 <= top_k <= 1000 or not embedding or not all(isinstance(v, (float, int)) and math.isfinite(v) for v in embedding):
+            raise ValueError("Tenant, bounded result count and finite query vector are required")
         start = time.monotonic()
         f = filters or VectorSearchFilters(organization_id=organization_id)
+        if f.organization_id != organization_id:
+            raise ValueError("Vector filter organization does not match the query")
+        clauses = ["kc.organization_id = :org_id"]
+        filter_params = {}
+        expanding = []
+        for field, column in (("knowledge_types", "knowledge_type"), ("visibility_levels", "visibility"), ("exclude_chunk_ids", "id")):
+            values = getattr(f, field)
+            if values is not None:
+                clauses.append(f"kc.{column} {'NOT IN' if field == 'exclude_chunk_ids' else 'IN'} :{field}")
+                filter_params[field] = values
+                expanding.append(bindparam(field, expanding=True))
+        for field in ("project_id", "property_id", "language", "country"):
+            value = getattr(f, field)
+            if value is not None:
+                clauses.append(f"kc.{field} = :{field}")
+                filter_params[field] = value
+        extra_where = " AND " + " AND ".join(clauses)
+        def filtered_query(sql):
+            sql = sql.replace("WHERE ke.organization_id = :org_id", "WHERE ke.organization_id = :org_id" + extra_where)
+            return text(sql).bindparams(*expanding)
 
-        # ── Strategy 1: Native pgvector (production) ──────────────────────────
-        # Uses: ix_ke_vector_hnsw (HNSW index via pgvector_setup.sql)
-        try:
-            vec_str = "[" + ",".join(str(v) for v in embedding) + "]"
-            rows = await self.db.execute(
-                text("""
-                    SELECT ke.chunk_id, ke.organization_id, kc.document_id,
-                           kc.knowledge_type, kc.language, kc.visibility,
-                           kc.ai_allowed, kc.is_expired,
-                           1 - (ke.embedding <=> CAST(:query_vec AS vector)) AS score
-                    FROM knowledge_embeddings ke
-                    JOIN knowledge_chunks kc ON ke.chunk_id = kc.id
-                    WHERE ke.organization_id = :org_id
-                      AND ke.is_active = TRUE
-                      AND kc.is_expired = FALSE
-                      AND kc.ai_allowed = TRUE
-                    ORDER BY ke.embedding <=> CAST(:query_vec AS vector)
-                    LIMIT :top_k
-                """),
-                {
-                    "org_id": organization_id,
-                    "query_vec": vec_str,
-                    "top_k": top_k,
-                },
-            )
-            rows = rows.fetchall()
-
-            hits: List[VectorHit] = []
-            for row in rows:
-                hits.append(VectorHit(
-                    chunk_id=row.chunk_id,
-                    document_id=row.document_id,
-                    organization_id=row.organization_id,
-                    score=float(row.score or 0.0),
-                    metadata={
-                        "knowledge_type": row.knowledge_type,
-                        "language": row.language,
-                        "visibility": row.visibility,
-                    },
-                ))
-
-            latency_ms = int((time.monotonic() - start) * 1000)
-            logger.info(
-                f"[VECTOR SEARCH:native] org={organization_id} top_k={top_k} "
-                f"hits={len(hits)} {latency_ms}ms"
-            )
-            return hits
-
-        except Exception as pgvector_err:
-            # pgvector extension not installed or embedding column doesn't exist
-            # Fall through to JSON fallback
-            if "operator does not exist" not in str(pgvector_err) and \
-               "column" not in str(pgvector_err).lower() and \
-               "does not exist" not in str(pgvector_err).lower():
-                # Unexpected error — re-raise
-                raise
-
-            logger.info(
-                f"[VECTOR SEARCH] pgvector not available, using JSON fallback: {pgvector_err}"
-            )
-
-        # ── Strategy 2: JSON linear scan fallback (SQLite / dev) ─────────────
-        rows = await self.db.execute(
-            text("""
+        params = {"org_id": organization_id, "top_k": top_k, **filter_params}
+        rows = None
+        if self.db.get_bind().dialect.name != "sqlite":
+            try:
+                async with self.db.begin_nested():
+                    result = await self.db.execute(filtered_query("""
+                        SELECT ke.chunk_id, ke.organization_id, kc.document_id,
+                               kc.knowledge_type, kc.language, kc.visibility,
+                               1 - (ke.embedding <=> CAST(:query_vec AS vector)) AS score
+                        FROM knowledge_embeddings ke
+                        JOIN knowledge_chunks kc ON ke.chunk_id = kc.id
+                        WHERE ke.organization_id = :org_id
+                          AND ke.is_active = TRUE AND ke.embedding IS NOT NULL
+                          AND kc.is_expired = FALSE AND kc.ai_allowed = TRUE
+                        ORDER BY ke.embedding <=> CAST(:query_vec AS vector)
+                        LIMIT :top_k
+                    """), {**params, "query_vec": json.dumps(embedding)})
+                    rows = result.fetchall()
+            except Exception as exc:
+                from app.config import settings
+                message = str(exc).lower()
+                if settings.ENV in ("production", "prod", "staging") or not any(reason in message for reason in ("does not exist", "no such column", "undefined column")):
+                    raise
+                logger.info("[VECTOR SEARCH] Native index unavailable; using development JSON scan (%s)", type(exc).__name__)
+        native = rows is not None
+        if rows is None:
+            result = await self.db.execute(filtered_query("""
                 SELECT ke.chunk_id, ke.organization_id, ke.embedding_json,
-                       kc.document_id, kc.knowledge_type, kc.language,
-                       kc.visibility, kc.ai_allowed, kc.is_expired
+                       kc.document_id, kc.knowledge_type, kc.language, kc.visibility
                 FROM knowledge_embeddings ke
                 JOIN knowledge_chunks kc ON ke.chunk_id = kc.id
                 WHERE ke.organization_id = :org_id
-                  AND ke.is_active = TRUE
-                  AND kc.is_expired = FALSE
-                  AND kc.ai_allowed = TRUE
+                  AND ke.is_active = TRUE AND kc.is_expired = FALSE AND kc.ai_allowed = TRUE
                 LIMIT 1000
-            """),
-            {"org_id": organization_id},
-        )
-        rows = rows.fetchall()
-
-        hits: List[VectorHit] = []
+            """), params)
+            rows = result.fetchall()
+        hits = []
         for row in rows:
-            stored = row.embedding_json
-            if not stored:
+            if not native and not row.embedding_json:
                 continue
-            score = self._cosine_similarity(embedding, stored)
-            hits.append(VectorHit(
-                chunk_id=row.chunk_id,
-                document_id=row.document_id,
-                organization_id=row.organization_id,
-                score=score,
-                metadata={
-                    "knowledge_type": row.knowledge_type,
-                    "language": row.language,
-                    "visibility": row.visibility,
-                },
-            ))
-
-        hits.sort(key=lambda h: h.score, reverse=True)
-        hits = hits[:top_k]
-
-        latency_ms = int((time.monotonic() - start) * 1000)
-        logger.info(
-            f"[VECTOR SEARCH:json] org={organization_id} top_k={top_k} "
-            f"candidates={len(rows)} hits={len(hits)} {latency_ms}ms"
-        )
-        return hits
-
+            score = float(row.score) if native else self._cosine_similarity(embedding, row.embedding_json)
+            hits.append(VectorHit(chunk_id=row.chunk_id, document_id=row.document_id,
+                organization_id=row.organization_id, score=score,
+                metadata={"knowledge_type": row.knowledge_type, "language": row.language, "visibility": row.visibility}))
+        hits.sort(key=lambda hit: hit.score, reverse=True)
+        return hits[:top_k]
 
     async def delete(
         self,

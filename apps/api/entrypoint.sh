@@ -58,7 +58,7 @@ esac
 # In-process migrations on container boot are permanently disabled.
 # Ordinary pod auto-scaling, health-check reboots, or rolling restarts must NEVER execute DDL.
 # Any attempt to enable startup migrations via RUN_MIGRATIONS_ON_STARTUP=true is rejected.
-REQUIRED_ALEMBIC_HEAD="0050_broker_subscription_constraint_parity"
+REQUIRED_ALEMBIC_HEAD=$(python -c "from alembic.config import Config; from alembic.script import ScriptDirectory; print(ScriptDirectory.from_config(Config('alembic.ini')).get_current_head())")
 
 if [ "${RUN_MIGRATIONS_ON_STARTUP:-false}" = "true" ]; then
     echo "[FATAL] RUN_MIGRATIONS_ON_STARTUP=true is rejected."
@@ -120,12 +120,11 @@ PROXY_IPS="${TRUSTED_PROXY_IPS:-127.0.0.1}"
 
 # ─── Start Uvicorn ────────────────────────────────────────────────────────────
 # 4 workers for production (tune based on CPU count: 2 * CPU + 1)
-exec uvicorn app.main:app \
+exec uvicorn app.main:app --no-access-log \
     --host 0.0.0.0 \
     --port "${PORT:-8000}" \
     --workers "${WORKERS:-4}" \
     --loop auto \
-    --access-log \
     --log-level "${LOG_LEVEL:-info}" \
     --proxy-headers \
     --forwarded-allow-ips "${PROXY_IPS}"

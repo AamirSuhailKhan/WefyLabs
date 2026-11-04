@@ -149,7 +149,17 @@ class PipelineConfigService:
         pipeline_type: str = "RESIDENTIAL_SALES",
         description: Optional[str] = None,
         is_default: bool = False,
+        stages: Optional[List[Dict[str, Any]]] = None,
     ) -> SalesPipeline:
+        overrides = {}
+        for stage in stages or []:
+            key = stage.get("semantic_type") or stage.get("stage_key")
+            if key not in OpportunityStage.ORDERED or key in overrides:
+                raise SalesPipelineError("Stage definitions must use distinct canonical stage keys")
+            label = stage.get("name") or stage.get("display_name")
+            if label is not None and (not isinstance(label, str) or not 1 <= len(label.strip()) <= 100):
+                raise SalesPipelineError("Stage display names must contain 1–100 characters")
+            overrides[key] = label
         pipeline = SalesPipeline(
             organization_id=organization_id,
             name=name,
@@ -166,7 +176,7 @@ class PipelineConfigService:
                 pipeline_id=pipeline.id,
                 organization_id=organization_id,
                 position=position,
-                name=semantic_type.replace("_", " ").title(),
+                name=overrides.get(semantic_type) or semantic_type.replace("_", " ").title(),
                 semantic_type=semantic_type,
             )
             self.db.add(stage_config)
@@ -217,7 +227,7 @@ class OpportunityStageService:
                 Deal.id == deal_uuid,
                 Deal.organization_id == org_uuid,
                 Deal.deleted_at.is_(None),
-            )
+            ).with_for_update().execution_options(populate_existing=True)
         )
         deal = res.scalars().first()
         if not deal:
@@ -235,6 +245,7 @@ class OpportunityStageService:
         source: Optional[str] = "MANUAL",
         evidence: Optional[Dict] = None,
         pipeline_id: Optional[uuid.UUID] = None,
+        idempotency_key: Optional[str] = None,
     ) -> Deal:
         """
         Advance an opportunity to a new stage with full policy validation.
@@ -246,7 +257,19 @@ class OpportunityStageService:
         """
         deal = await self._get_deal(deal_id, organization_id)
         org_uuid = _safe_uuid(organization_id)
-        current_stage = deal.current_stage
+        current_stage = {DealStage.OPPORTUNITY: OpportunityStage.NEW,
+                         DealStage.NEGOTIATION: OpportunityStage.NEGOTIATION}.get(deal.current_stage, deal.current_stage)
+
+        if idempotency_key:
+            previous = (await self.db.execute(select(OpportunityStageHistory).where(
+                OpportunityStageHistory.deal_id == deal.id,
+                OpportunityStageHistory.organization_id == org_uuid,
+                OpportunityStageHistory.evidence["_idempotency_key"].as_string() == idempotency_key,
+            ))).scalars().first()
+            if previous:
+                if previous.to_stage != target_stage:
+                    raise StagePolicyViolation("Idempotency key was used for a different stage transition")
+                return deal
 
         # Terminal stages cannot be advanced
         if OpportunityStage.is_terminal(current_stage):
@@ -265,6 +288,18 @@ class OpportunityStageService:
                 f"Stage '{target_stage}' requires explicit commercial evidence. "
                 "Provide evidence dict with supporting records."
             )
+
+        if target_stage in OpportunityStage.EVIDENCE_REQUIRED:
+            try:
+                booking_id = uuid.UUID(str(evidence.get("booking_id", "")))
+            except (ValueError, TypeError, AttributeError):
+                raise StagePolicyViolation("Commercial evidence requires a valid booking_id")
+            booking = (await self.db.execute(select(DealBooking).where(
+                DealBooking.id == booking_id, DealBooking.deal_id == deal.id,
+                DealBooking.organization_id == org_uuid,
+            ).with_for_update())).scalars().first()
+            if booking is None or booking.status != "CONFIRMED" or booking.booked_price <= 0:
+                raise StagePolicyViolation("Commercial evidence must reference this opportunity's confirmed booking")
 
         now = _now()
         entered_at = deal.stage_entered_at
@@ -310,7 +345,7 @@ class OpportunityStageService:
             duration_hours_in_previous_stage=hours_in_stage,
             entered_at=entered_at,
             exited_at=now,
-            evidence=evidence,
+            evidence={**(evidence or {}), "_idempotency_key": idempotency_key} if idempotency_key else evidence,
             snapshot=snapshot,
         )
         self.db.add(stage_history)
@@ -421,12 +456,18 @@ class OpportunityStageService:
         lost_reason_detail: Optional[str] = None,
         lost_to_competitor: Optional[str] = None,
         reason: Optional[str] = None,
+        idempotency_key: Optional[str] = None,
     ) -> Deal:
         """
         Mark opportunity as LOST with a controlled reason vocabulary.
         Never fabricate a lost reason.
         """
         deal = await self._get_deal(deal_id, organization_id)
+        allowed_reasons = {value for key, value in vars(LostReasonType).items() if key.isupper() and isinstance(value, str)}
+        if lost_reason_type not in allowed_reasons:
+            raise StagePolicyViolation("Choose a supported lost reason")
+        if idempotency_key and deal.current_stage == OpportunityStage.LOST:
+            return await self.advance_stage(deal.id, organization_id, OpportunityStage.LOST, changed_by_id, idempotency_key=idempotency_key)
         if OpportunityStage.is_terminal(deal.current_stage):
             raise StagePolicyViolation(f"Already in terminal stage '{deal.current_stage}'")
 
@@ -434,6 +475,7 @@ class OpportunityStageService:
         deal.notes = (deal.notes or "") + f"\nLost reason detail: {lost_reason_detail or 'N/A'}"
         if lost_to_competitor:
             deal.metadata_json = {**(deal.metadata_json or {}), "lost_to_competitor": lost_to_competitor}
+        await self.db.flush()
 
         evidence = {
             "lost_reason_type": lost_reason_type,
@@ -449,6 +491,7 @@ class OpportunityStageService:
             reason=reason or lost_reason_detail,
             source="MANUAL",
             evidence=evidence,
+            idempotency_key=idempotency_key,
         )
 
     async def get_stage_history(
@@ -489,6 +532,43 @@ class PropertyShortlistService:
     ) -> PropertyShortlist:
         org_uuid = _safe_uuid(organization_id)
         deal_uuid = _safe_uuid(deal_id)
+
+        deal = await OpportunityStageService(self.db)._get_deal(deal_uuid, org_uuid)
+        from app.models.inventory_models import ProjectUnit, RealEstateProject, UnitInventoryStatus
+        from app.models.property_models import PropertyListing
+        from app.infrastructure.tenancy.scope import property_belongs_to_tenant
+        if not any((project_id, unit_id, property_listing_id)):
+            raise SalesPipelineError("Choose a property, project or unit to shortlist")
+        if unit_id:
+            unit = (await self.db.execute(select(ProjectUnit).where(
+                ProjectUnit.id == unit_id, ProjectUnit.organization_id == org_uuid,
+                ProjectUnit.deleted_at.is_(None),
+            ))).scalars().first()
+            if unit is None or unit.inventory_status != UnitInventoryStatus.AVAILABLE:
+                raise SalesPipelineError("An available unit in this organization is required")
+            if project_id and unit.project_id != project_id:
+                raise SalesPipelineError("Unit does not belong to the selected project")
+        if project_id:
+            project = (await self.db.execute(select(RealEstateProject).where(
+                RealEstateProject.id == project_id, RealEstateProject.organization_id == org_uuid,
+                RealEstateProject.deleted_at.is_(None),
+            ))).scalars().first()
+            if project is None:
+                raise SalesPipelineError("Project not found in this organization")
+        if property_listing_id:
+            listing = await self.db.get(PropertyListing, property_listing_id)
+            if listing is None or listing.deleted_at is not None or not property_belongs_to_tenant(listing, org_uuid, deal.broker_id):
+                raise SalesPipelineError("Property not found in this organization")
+        prior = await self.get_shortlist(deal_uuid, org_uuid)
+        if property_snapshot and property_snapshot.get("is_primary"):
+            for row in prior:
+                row.property_snapshot = {**(row.property_snapshot or {}), "is_primary": False}
+        for row in prior:
+            if row.status != PropertyShortlistStatus.DISMISSED and (row.project_id, row.unit_id, row.property_listing_id) == (project_id, unit_id, property_listing_id):
+                row.property_snapshot = property_snapshot or row.property_snapshot
+                row.notes = notes if notes is not None else row.notes
+                await self.db.flush()
+                return row
 
         shortlist = PropertyShortlist(
             deal_id=deal_uuid,
@@ -1131,199 +1211,166 @@ class BookingIntentService:
 # ---------------------------------------------------------------------------
 
 class UnitHoldService:
-    """
-    Manages canonical unit holds with exclusive locking.
-    Backend-driven expiry — never rely on browser timers.
-    Protects against race conditions: two concurrent bookings for same unit.
-    """
+    """Transactional inventory holds. Callers commit the hold, stock and audit together."""
 
     def __init__(self, db: AsyncSession):
         self.db = db
 
-    async def create_hold(
-        self,
-        organization_id: Any,
-        unit_id: uuid.UUID,
-        deal_id: Any,
-        created_by_id: str,
-        hold_hours: int = 24,
-        booking_intent_id: Optional[uuid.UUID] = None,
-        reason: Optional[str] = None,
-        idempotency_key: Optional[str] = None,
-    ) -> UnitHold:
-        org_uuid = _safe_uuid(organization_id)
-        deal_uuid = _safe_uuid(deal_id)
+    async def _locked_unit(self, unit_id, organization_id):
+        from app.models.inventory_models import ProjectUnit
+        result = await self.db.execute(
+            select(ProjectUnit).where(
+                ProjectUnit.id == _safe_uuid(unit_id),
+                ProjectUnit.organization_id == _safe_uuid(organization_id),
+                ProjectUnit.deleted_at.is_(None),
+            ).with_for_update().execution_options(populate_existing=True)
+        )
+        unit = result.scalars().first()
+        if unit is None:
+            raise SalesPipelineError("Unit not found in this organization")
+        return unit
 
-        # Idempotency
+    def _change_inventory(self, unit, new_status, actor_id, reason, deal_id):
+        from app.models.inventory_models import ProjectUnitStatusLog
+        old_status = unit.inventory_status
+        if old_status == new_status:
+            return
+        unit.inventory_status = new_status
+        unit.updated_at = _now()
+        actor = None if actor_id == "SYSTEM" else _safe_uuid(actor_id)
+        self.db.add(ProjectUnitStatusLog(
+            unit_id=unit.id, organization_id=unit.organization_id,
+            previous_status=old_status, new_status=new_status,
+            changed_by_id=actor, changed_by_type="system" if actor is None else "user",
+            reason=reason, deal_id=deal_id, source="sales_pipeline",
+        ))
+
+    async def create_hold(
+        self, organization_id: Any, unit_id: uuid.UUID, deal_id: Any,
+        created_by_id: str, hold_hours: float = 24,
+        booking_intent_id: Optional[uuid.UUID] = None, reason: Optional[str] = None,
+        idempotency_key: Optional[str] = None,
+        property_id: Optional[uuid.UUID] = None,
+    ) -> UnitHold:
+        from app.models.inventory_models import UnitInventoryStatus
+        org_uuid, deal_uuid = _safe_uuid(organization_id), _safe_uuid(deal_id)
+        if not 0 < hold_hours <= 720:
+            raise SalesPipelineError("Hold duration must be positive and at most 30 days")
+        # The unit row serializes create/release/expiry and the inventory service.
+        unit = await self._locked_unit(unit_id, org_uuid)
+        deal = (await self.db.execute(select(Deal).where(
+            Deal.id == deal_uuid, Deal.organization_id == org_uuid,
+            Deal.deleted_at.is_(None),
+        ))).scalars().first()
+        if deal is None or deal.is_closed:
+            raise SalesPipelineError("An active deal in this organization is required")
+        if property_id and (unit.property_listing_id != _safe_uuid(property_id) or deal.property_id != _safe_uuid(property_id)):
+            raise SalesPipelineError("The property must belong to both the unit and the deal")
+        if booking_intent_id:
+            intent = (await self.db.execute(select(BookingIntent).where(
+                BookingIntent.id == booking_intent_id,
+                BookingIntent.organization_id == org_uuid,
+                BookingIntent.deal_id == deal_uuid,
+            ))).scalars().first()
+            if intent is None:
+                raise SalesPipelineError("Booking intent not found for this deal")
         if idempotency_key:
-            res = await self.db.execute(
-                select(UnitHold).where(UnitHold.idempotency_key == idempotency_key)
-            )
-            existing = res.scalars().first()
+            existing = (await self.db.execute(select(UnitHold).where(
+                UnitHold.organization_id == org_uuid,
+                UnitHold.idempotency_key == idempotency_key,
+            ))).scalars().first()
             if existing:
+                if existing.unit_id != unit.id or existing.deal_id != deal_uuid:
+                    raise SalesPipelineError("Idempotency key is already used for a different hold")
                 return existing
 
         now = _now()
-
-        # Check for existing active hold on this unit in this org
-        existing_res = await self.db.execute(
-            select(UnitHold).where(
-                UnitHold.organization_id == org_uuid,
-                UnitHold.unit_id == unit_id,
-                UnitHold.status == UnitHoldStatus.ACTIVE,
-                UnitHold.expires_at > now,
-            )
-        )
-        existing_hold = existing_res.scalars().first()
-        if existing_hold and existing_hold.deal_id != deal_uuid:
-            raise SalesPipelineError(
-                f"Unit {unit_id} already has an active hold until {existing_hold.expires_at.isoformat()}. "
-                "Cannot create concurrent hold."
-            )
-
+        existing = (await self.db.execute(select(UnitHold).where(
+            UnitHold.unit_id == unit.id, UnitHold.status == UnitHoldStatus.ACTIVE,
+        ).with_for_update().execution_options(populate_existing=True))).scalars().first()
+        if existing:
+            expires_at = existing.expires_at
+            if expires_at.tzinfo is None:
+                expires_at = expires_at.replace(tzinfo=timezone.utc)
+            if expires_at > now:
+                raise SalesPipelineError("Unit already has an active hold")
+            existing.status = UnitHoldStatus.EXPIRED
+            existing.released_at = now
+            existing.released_by_id = "SYSTEM"
+            existing.release_reason = "TTL expired"
+            await self.db.flush()  # Free the partial unique index before insert.
+            if unit.inventory_status == UnitInventoryStatus.HOLD:
+                self._change_inventory(unit, UnitInventoryStatus.AVAILABLE, "SYSTEM", "TTL expired", existing.deal_id)
+            expired_deal = (await self.db.execute(select(Deal).where(
+                Deal.id == existing.deal_id, Deal.organization_id == org_uuid,
+            ))).scalars().first()
+            if expired_deal:
+                _emit_outbox(self.db, expired_deal, RevenueEventType.UNIT_HOLD_RELEASED,
+                             {"hold_id": str(existing.id), "reason": "TTL expired"})
+        if unit.inventory_status != UnitInventoryStatus.AVAILABLE:
+            raise SalesPipelineError("Unit is not available for a hold")
         hold = UnitHold(
-            organization_id=org_uuid,
-            unit_id=unit_id,
-            deal_id=deal_uuid,
-            booking_intent_id=booking_intent_id,
-            status=UnitHoldStatus.ACTIVE,
-            created_by_id=created_by_id,
-            reason=reason,
-            expires_at=now + timedelta(hours=hold_hours),
-            idempotency_key=idempotency_key,
+            organization_id=org_uuid, unit_id=unit.id, deal_id=deal_uuid,
+            booking_intent_id=booking_intent_id, status=UnitHoldStatus.ACTIVE,
+            created_by_id=created_by_id, reason=reason,
+            expires_at=now + timedelta(hours=hold_hours), idempotency_key=idempotency_key,
         )
         self.db.add(hold)
-
-        # Update unit status in inventory
-        try:
-            from app.models.inventory_models import ProjectUnit, UnitInventoryStatus
-            unit_res = await self.db.execute(select(ProjectUnit).where(ProjectUnit.id == unit_id))
-            unit = unit_res.scalars().first()
-            if unit and unit.status == UnitInventoryStatus.AVAILABLE:
-                unit.status = UnitInventoryStatus.HOLD
-                unit.updated_at = now
-
-                from app.models.inventory_models import ProjectUnitStatusLog
-                log = ProjectUnitStatusLog(
-                    unit_id=unit_id,
-                    organization_id=org_uuid,
-                    from_status=UnitInventoryStatus.AVAILABLE,
-                    to_status=UnitInventoryStatus.HOLD,
-                    changed_by=created_by_id,
-                    reason=f"Unit hold created for deal {deal_uuid}",
-                )
-                self.db.add(log)
-        except (ImportError, Exception) as e:
-            logger.warning(f"[UnitHold] Could not update inventory status: {e}")
-
+        self._change_inventory(unit, UnitInventoryStatus.HOLD, created_by_id,
+                               "Unit hold created", deal_uuid)
         await self.db.flush()
-
-        # Emit revenue event
-        deal_res = await self.db.execute(select(Deal).where(Deal.id == deal_uuid))
-        deal = deal_res.scalars().first()
-        if deal:
-            _emit_outbox(self.db, deal, RevenueEventType.UNIT_HELD, {
-                "hold_id": str(hold.id),
-                "unit_id": str(unit_id),
-                "deal_id": str(deal_uuid),
-                "expires_at": hold.expires_at.isoformat(),
-                "timestamp": now.isoformat(),
-            }, idempotency_key=idempotency_key)
-            _emit_revenue_event(
-                self.db, org_uuid,
-                RevenueEventType.UNIT_HELD,
-                deal=deal, unit_id=unit_id,
-                payload={"hold_id": str(hold.id), "expires_at": hold.expires_at.isoformat()},
-                actor_id=created_by_id,
-                idempotency_key=idempotency_key,
-            )
-
-        logger.info(f"[UnitHold] Held unit {unit_id} for deal {deal_id} until {hold.expires_at}")
+        event_key = f"hold:{hold.id}"
+        payload = {"hold_id": str(hold.id), "unit_id": str(unit.id),
+                   "deal_id": str(deal.id), "expires_at": hold.expires_at.isoformat()}
+        _emit_outbox(self.db, deal, RevenueEventType.UNIT_HELD, payload, idempotency_key=event_key)
+        _emit_revenue_event(self.db, org_uuid, RevenueEventType.UNIT_HELD,
+                            payload=payload, deal=deal, unit_id=unit.id,
+                            actor_id=created_by_id, idempotency_key=event_key)
+        await self.db.flush()
         return hold
 
     async def release_hold(
-        self,
-        hold_id: Any,
-        organization_id: Any,
-        released_by_id: str,
+        self, hold_id: Any, organization_id: Any, released_by_id: str,
         release_reason: Optional[str] = None,
     ) -> UnitHold:
+        from app.models.inventory_models import UnitInventoryStatus
         org_uuid = _safe_uuid(organization_id)
-        res = await self.db.execute(
-            select(UnitHold).where(
-                UnitHold.id == _safe_uuid(hold_id),
-                UnitHold.organization_id == org_uuid,
-            )
-        )
-        hold = res.scalars().first()
-        if not hold:
-            raise SalesPipelineError(f"UnitHold {hold_id} not found")
+        query = select(UnitHold).where(UnitHold.id == _safe_uuid(hold_id), UnitHold.organization_id == org_uuid)
+        hold = (await self.db.execute(query)).scalars().first()
+        if hold is None:
+            raise SalesPipelineError("Hold not found in this organization")
+        # Same lock order as create: unit, then hold.
+        unit = await self._locked_unit(hold.unit_id, org_uuid)
+        hold = (await self.db.execute(query.with_for_update().execution_options(populate_existing=True))).scalars().first()
         if hold.status != UnitHoldStatus.ACTIVE:
-            return hold  # Already released
-
+            return hold
         now = _now()
-        hold.status = UnitHoldStatus.RELEASED
-        hold.released_at = now
-        hold.released_by_id = released_by_id
-        hold.release_reason = release_reason
-        hold.updated_at = now
-
-        # Release inventory status
-        try:
-            from app.models.inventory_models import ProjectUnit, UnitInventoryStatus, ProjectUnitStatusLog
-            unit_res = await self.db.execute(select(ProjectUnit).where(ProjectUnit.id == hold.unit_id))
-            unit = unit_res.scalars().first()
-            if unit and unit.status == UnitInventoryStatus.HOLD:
-                unit.status = UnitInventoryStatus.AVAILABLE
-                unit.updated_at = now
-                log = ProjectUnitStatusLog(
-                    unit_id=hold.unit_id,
-                    organization_id=org_uuid,
-                    from_status=UnitInventoryStatus.HOLD,
-                    to_status=UnitInventoryStatus.AVAILABLE,
-                    changed_by=released_by_id,
-                    reason=f"Hold released: {release_reason or 'explicit release'}",
-                )
-                self.db.add(log)
-        except (ImportError, Exception) as e:
-            logger.warning(f"[UnitHold] Could not update inventory on release: {e}")
-
-        await self.db.flush()
-
-        deal_res = await self.db.execute(select(Deal).where(Deal.id == hold.deal_id))
-        deal = deal_res.scalars().first()
+        hold.status = UnitHoldStatus.EXPIRED if release_reason == "TTL expired" else UnitHoldStatus.RELEASED
+        hold.released_at, hold.updated_at = now, now
+        hold.released_by_id, hold.release_reason = released_by_id, release_reason
+        if unit.inventory_status == UnitInventoryStatus.HOLD:
+            self._change_inventory(unit, UnitInventoryStatus.AVAILABLE, released_by_id,
+                                   release_reason or "Hold released", hold.deal_id)
+        deal = (await self.db.execute(select(Deal).where(
+            Deal.id == hold.deal_id, Deal.organization_id == org_uuid,
+        ))).scalars().first()
         if deal:
-            _emit_outbox(self.db, deal, RevenueEventType.UNIT_HOLD_RELEASED, {
-                "hold_id": str(hold.id),
-                "unit_id": str(hold.unit_id),
-                "deal_id": str(hold.deal_id),
-                "released_by_id": released_by_id,
-                "reason": release_reason,
-                "timestamp": now.isoformat(),
-            })
-
+            _emit_outbox(self.db, deal, RevenueEventType.UNIT_HOLD_RELEASED,
+                         {"hold_id": str(hold.id), "unit_id": str(hold.unit_id), "reason": release_reason})
+        await self.db.flush()
         return hold
 
-    async def expire_hold_if_due(
-        self, hold_id: Any, organization_id: Any
-    ) -> UnitHold:
-        """Backend worker calls this — never browser timers."""
-        res = await self.db.execute(
-            select(UnitHold).where(
-                UnitHold.id == _safe_uuid(hold_id),
-                UnitHold.organization_id == _safe_uuid(organization_id),
-            )
-        )
-        hold = res.scalars().first()
-        if not hold or hold.status != UnitHoldStatus.ACTIVE:
+    async def expire_hold_if_due(self, hold_id: Any, organization_id: Any) -> Optional[UnitHold]:
+        hold = (await self.db.execute(select(UnitHold).where(
+            UnitHold.id == _safe_uuid(hold_id), UnitHold.organization_id == _safe_uuid(organization_id),
+        ))).scalars().first()
+        if hold is None or hold.status != UnitHoldStatus.ACTIVE:
             return hold
-
-        if hold.expires_at <= _now():
-            return await self.release_hold(
-                hold_id, organization_id,
-                released_by_id="SYSTEM",
-                release_reason="TTL expired"
-            )
+        expires_at = hold.expires_at
+        if expires_at.tzinfo is None:
+            expires_at = expires_at.replace(tzinfo=timezone.utc)
+        if expires_at <= _now():
+            return await self.release_hold(hold_id, organization_id, "SYSTEM", "TTL expired")
         return hold
 
 

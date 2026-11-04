@@ -1,0 +1,20 @@
+{
+  "invalid_docx_structural_result": [
+    true,
+    null
+  ],
+  "invalid_xlsx_structural_result": [
+    true,
+    null
+  ],
+  "antivirus_hook_result_without_scanner_call": true,
+  "invalid_pdf": {
+    "pages": 1,
+    "text": "%PDF-1.7\ninvalid PDF body",
+    "confidence": 0.5,
+    "requires_ocr": false,
+    "parse_errors": [
+      "pdfminer not installed"
+    ]
+  }
+}

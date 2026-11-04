@@ -119,6 +119,7 @@ class KnowledgeSearchResultDTO(BaseModel):
 
 class KnowledgeSearchResponse(BaseModel):
     """Hybrid search response."""
+    query_id: Optional[str] = None
     results: List[KnowledgeSearchResultDTO]
     query: str
     total_vector_hits: int

@@ -23,11 +23,16 @@ async def event_history_subscriber(event: DomainEvent) -> None:
                 "organization_id": event.organization_id,
                 "correlation_id": event.correlation_id,
                 "actor_id": event.actor.user_id,
+                "actor_type": event.actor.actor_type,
+                "payload": event.payload,
+                "timestamp": event.timestamp,
+                "version": event.version,
             }},
             queue="analytics_queue",
         )
     except Exception as exc:
         logger.warning(f"[EVENT HISTORY SUBSCRIBER] Failed to queue persistence: {exc}")
+        raise
 
 async def search_index_subscriber(event: DomainEvent) -> None:
     """Trigger incremental search indexing on entity mutations."""
@@ -61,6 +66,7 @@ async def ai_subscriber(event: DomainEvent) -> None:
                 )
             except Exception as exc:
                 logger.warning(f"[AI SUBSCRIBER] Failed to queue auto-qualification: {exc}")
+                raise
 
 async def workflow_subscriber(event: DomainEvent) -> None:
     """Executes automated workflow engines and multi-channel drip campaigns."""
@@ -80,6 +86,8 @@ async def notification_subscriber(event: DomainEvent) -> None:
 
 def register_default_subscribers() -> None:
     """Registers all core decoupled domain event subscribers at application startup."""
+    if event_history_subscriber in event_bus._wildcard_handlers:
+        return
     # Wildcard subscribers — receive ALL events (including all Knowledge events)
     event_bus.subscribe_all(analytics_subscriber)
     event_bus.subscribe_all(audit_subscriber)
@@ -179,6 +187,7 @@ def _register_autonomous_loop_subscribers() -> None:
             )
         except Exception as exc:
             logger.warning(f"[AUTONOMOUS_LOOP_BRIDGE] LeadCreated dispatch error: {exc}")
+            raise
 
     async def qualification_completed_loop_subscriber(event: DomainEvent) -> None:
         """Bridge: AIQualificationCompleted → QUALIFICATION_COMPLETED event in autonomous loop."""

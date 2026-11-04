@@ -66,6 +66,8 @@ export default function Navbar() {
           className="md:hidden text-[#1A1A1A] p-2 rounded-lg hover:bg-black/5"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Toggle Navigation Menu"
+          aria-expanded={mobileOpen}
+          aria-controls="mobile-navigation"
         >
           {mobileOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
@@ -73,7 +75,7 @@ export default function Navbar() {
 
       {/* Mobile Nav Dropdown */}
       {mobileOpen && (
-        <div className="md:hidden bg-[#FAF7F2] border-b border-[#D4D0C8] p-5 space-y-4 shadow-md">
+        <div id="mobile-navigation" className="md:hidden bg-[#FAF7F2] border-b border-[#D4D0C8] p-5 space-y-4 shadow-md">
           <Link href="#features" onClick={() => setMobileOpen(false)} className="block text-sm font-medium text-[#4A4A4A] hover:text-[#1A1A1A]">Features</Link>
           <Link href="#how-it-works" onClick={() => setMobileOpen(false)} className="block text-sm font-medium text-[#4A4A4A] hover:text-[#1A1A1A]">How it works</Link>
           <Link href="#pricing" onClick={() => setMobileOpen(false)} className="block text-sm font-medium text-[#4A4A4A] hover:text-[#1A1A1A]">Pricing</Link>

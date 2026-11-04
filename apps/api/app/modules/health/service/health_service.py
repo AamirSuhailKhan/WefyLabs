@@ -105,30 +105,18 @@ class DeepHealthService:
 
     async def check_ai(self) -> Dict[str, Any]:
         """Truthfully evaluates AI reasoning engine configuration."""
-        gemini_key = getattr(settings, "GEMINI_API_KEY", "") or ""
-        model = getattr(settings, "GEMINI_MODEL", "gemini-3.5-flash")
-        is_placeholder = any([
-            not gemini_key,
-            gemini_key.startswith("placeholder"),
-            gemini_key.startswith("AIzaSy_placeholder"),
-        ])
-
-        if is_placeholder:
-            return {
-                "subsystem": "ai",
-                "status": "CONFIGURATION_REQUIRED",
-                "provider": "google_gemini",
-                "model": model,
-                "details": "GEMINI_API_KEY is not configured.",
-            }
-
-        return {
-            "subsystem": "ai",
-            "status": "LIVE",
-            "provider": "google_gemini",
-            "model": model,
-            "details": "Google Gemini AI provider configured with real credentials.",
-        }
+        from app.modules.ai_agent.llm_router.provider_factory import configured_router
+        provider = getattr(settings, "AI_PROVIDER", "gemini")
+        try:
+            router = configured_router(settings)
+            if router is None:
+                raise ValueError("Missing provider configuration")
+        except ValueError:
+            return {"subsystem": "ai", "status": "CONFIGURATION_REQUIRED", "provider": provider,
+                    "details": "Selected AI provider credentials and model are required."}
+        return {"subsystem": "ai", "status": "CONFIGURED", "provider": provider,
+                "model": getattr(settings, "AI_MODEL", None) or getattr(settings, "GEMINI_MODEL", None),
+                "details": "Provider configuration is present. Network access and credential validity have not been checked."}
 
     async def check_integrations(self) -> Dict[str, Any]:
         """Truthfully audits external provider integration operational readiness."""

@@ -1,0 +1,9 @@
+{
+  "valid_dto_cases": 8,
+  "invalid_dto_cases_rejected": 24,
+  "actual_staged_range_cases": 4,
+  "explicit_zero_preserved": true,
+  "big_integer_exact": true,
+  "database_used": false,
+  "production_applied": false
+}

@@ -18,15 +18,12 @@ async def test_integration_provider_abstraction(db_session: AsyncSession, test_b
 
     async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as ac:
         # 1. List active integration providers
-        res_providers = await ac.get("/api/v1/integrations/providers")
+        res_providers = await ac.get("/api/v1/integrations/providers", headers=headers)
         assert res_providers.status_code == 200
-        providers = res_providers.json()
-        assert len(providers) >= 5
-        ids = [p["provider_id"] for p in providers]
-        assert "google_calendar" in ids
-        assert "stripe" in ids
-        assert "docusign" in ids
-        assert "property_finder" in ids
+        providers = res_providers.json()["data"]
+        assert providers
+        ids = [p["provider"] for p in providers]
+        assert "google_calendar" in ids and "stripe" in ids
 
         # 2. Test Calendar Provider (Google Calendar)
         cal_payload = {
@@ -37,9 +34,9 @@ async def test_integration_provider_abstraction(db_session: AsyncSession, test_b
             "attendees": ["client@example.com"]
         }
         res_cal = await ac.post("/api/v1/integrations/calendar/events", json=cal_payload, headers=headers)
-        assert res_cal.status_code == 200
-        assert res_cal.json()["status"] == "success"
-        assert res_cal.json()["provider"] == "google_calendar"
+        assert res_cal.status_code == 503
+        assert res_cal.json()["detail"]["code"] == "ADAPTER_REQUIRED"
+        assert "event_id" not in res_cal.json()
 
         # 3. Test E-Signature Provider (DocuSign)
         sig_payload = {
@@ -48,9 +45,8 @@ async def test_integration_provider_abstraction(db_session: AsyncSession, test_b
             "signer_email": "tenant@example.com"
         }
         res_sig = await ac.post("/api/v1/integrations/signature/request", json=sig_payload, headers=headers)
-        assert res_sig.status_code == 200
-        assert res_sig.json()["status"] == "sent"
-        assert res_sig.json()["provider"] == "docusign"
+        assert res_sig.status_code == 503
+        assert res_sig.json()["detail"]["code"] == "ADAPTER_REQUIRED"
 
         # 4. Test Portal Syndication Provider (Property Finder)
         portal_payload = {
@@ -61,8 +57,7 @@ async def test_integration_provider_abstraction(db_session: AsyncSession, test_b
             "location": "Dubai Marina"
         }
         res_portal = await ac.post("/api/v1/integrations/portal/publish", json=portal_payload, headers=headers)
-        assert res_portal.status_code == 200
-        assert res_portal.json()["status"] == "published"
-        assert res_portal.json()["provider"] == "property_finder"
+        assert res_portal.status_code == 503
+        assert res_portal.json()["detail"]["code"] == "ADAPTER_REQUIRED"
 
     app.dependency_overrides.clear()

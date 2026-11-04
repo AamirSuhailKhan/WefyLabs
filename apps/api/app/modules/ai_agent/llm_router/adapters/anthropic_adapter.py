@@ -41,7 +41,7 @@ class AnthropicAdapter(BaseLLMAdapter):
                                error="anthropic package not installed",
                                provider=self.provider_name, model=self._model)
 
-        client = anthropic.AsyncAnthropic(api_key=self._api_key)
+        client = anthropic.AsyncAnthropic(api_key=self._api_key, max_retries=0, timeout=25.0)
 
         # Anthropic separates system from messages
         system_content = ""
@@ -76,8 +76,10 @@ class AnthropicAdapter(BaseLLMAdapter):
         try:
             response = await client.messages.create(**kwargs)
         except Exception as exc:
-            return LLMResponse(content="", success=False, error=str(exc),
+            return LLMResponse(content="", success=False, error=f"Anthropic request failed ({type(exc).__name__})",
                                provider=self.provider_name, model=self._model)
+        finally:
+            await client.close()
         latency_ms = int((time.monotonic() - t0) * 1000)
 
         content = ""
@@ -109,12 +111,13 @@ class AnthropicAdapter(BaseLLMAdapter):
 
     async def is_available(self) -> bool:
         try:
-            import anthropic  # type: ignore
-            client = anthropic.AsyncAnthropic(api_key=self._api_key)
-            await client.messages.create(
-                model=self._model, max_tokens=5,
-                messages=[{"role": "user", "content": "ping"}]
-            )
-            return True
+            import anthropic
+            client = anthropic.AsyncAnthropic(api_key=self._api_key, max_retries=0, timeout=25.0)
+            try:
+                await client.messages.create(model=self._model, max_tokens=5,
+                    messages=[{"role": "user", "content": "ping"}])
+                return True
+            finally:
+                await client.close()
         except Exception:
             return False

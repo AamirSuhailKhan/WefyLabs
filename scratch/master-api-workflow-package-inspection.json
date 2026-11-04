@@ -1,0 +1,9 @@
+{
+  "package_files": 1084,
+  "source_matches": true,
+  "source_tree_sha256": "3ae4b7379f062286d33f4bafac85ad721c1561475d4f5fdc8591b578af384a22",
+  "differences": [],
+  "uid": 999,
+  "pip_check": "No broken requirements found.",
+  "alembic_heads": "0058_explicit_schema_defaults (head)"
+}

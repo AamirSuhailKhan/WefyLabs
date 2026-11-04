@@ -9,9 +9,10 @@ NEVER: candidate, job, resume, CV, vacancy, employment.
 """
 from __future__ import annotations
 from typing import Optional, List, Dict, Any, Union
+from app.common.budget_parser import parse_budget as _strict_budget, resolve_budget_currency as _resolve_budget_currency
 from decimal import Decimal
 from datetime import datetime
-from pydantic import BaseModel, Field, EmailStr, field_validator
+from pydantic import BaseModel, Field, EmailStr, field_validator, model_validator
 import re
 
 
@@ -201,7 +202,35 @@ class WebsiteLeadAcquisitionDTO(BaseModel):
         return bool(self.phone or self.email)
 
 
-class PublicLeadCaptureDTO(BaseModel):
+class _BudgetInputModel(BaseModel):
+    @field_validator("budget", "budget_min", "budget_max", mode="before", check_fields=False)
+    @classmethod
+    def validate_budget_input(cls, value):
+        value = value.strip() or None if isinstance(value, str) else value
+        _strict_budget(value)
+        return value
+
+    @field_validator("currency", mode="before", check_fields=False)
+    @classmethod
+    def normalize_budget_currency(cls, value):
+        return value.strip().upper() or None if isinstance(value, str) else value
+
+    @model_validator(mode="after")
+    def validate_budget_profile(self):
+        values = [self.budget, self.budget_min, self.budget_max]
+        explicit_currency = self.currency if "currency" in self.model_fields_set else None
+        resolved = _resolve_budget_currency(values, explicit_currency)
+        if resolved:
+            self.currency = resolved
+        overall, minimum, maximum = [_strict_budget(value) for value in values]
+        minimum = overall if minimum is None else minimum
+        maximum = overall if maximum is None else maximum
+        if minimum is not None and maximum is not None and minimum > maximum:
+            raise ValueError("Minimum budget cannot exceed maximum budget.")
+        return self
+
+
+class PublicLeadCaptureDTO(_BudgetInputModel):
     """
     Public website / embeddable form / API capture payload.
     Supports flexible budget types (number or string like '50L', '1.5 Cr', '₹50,000,000').
@@ -270,59 +299,7 @@ class PublicLeadCaptureDTO(BaseModel):
 
 
 def _parse_flexible_budget(val: Optional[Union[str, Decimal, int, float]]) -> Optional[Decimal]:
-    """
-    Normalizes Indian and International budget representations:
-      '50L', '50 lakhs', '1.5 Cr', '1.5 crore', '₹5,000,000', 5000000 -> Decimal(5000000)
-    """
-    if val is None:
-        return None
-    if isinstance(val, (int, float, Decimal)):
-        return Decimal(str(int(val)))
-
-    text = str(val).strip().replace(",", "").replace("₹", "").replace("$", "").replace("AED", "").strip()
-    if not text:
-        return None
-
-    # Check for Lakhs
-    lakh_match = re.search(r"^([\d\.]+)\s*(?:l|lakh|lakhs|lac|lacs)$", text, re.IGNORECASE)
-    if lakh_match:
-        try:
-            return Decimal(str(int(float(lakh_match.group(1)) * 100000)))
-        except ValueError:
-            pass
-
-    # Check for Crores
-    cr_match = re.search(r"^([\d\.]+)\s*(?:cr|crore|crores)$", text, re.IGNORECASE)
-    if cr_match:
-        try:
-            return Decimal(str(int(float(cr_match.group(1)) * 10000000)))
-        except ValueError:
-            pass
-
-    # Check for k / M
-    k_match = re.search(r"^([\d\.]+)\s*k$", text, re.IGNORECASE)
-    if k_match:
-        try:
-            return Decimal(str(int(float(k_match.group(1)) * 1000)))
-        except ValueError:
-            pass
-
-    m_match = re.search(r"^([\d\.]+)\s*m$", text, re.IGNORECASE)
-    if m_match:
-        try:
-            return Decimal(str(int(float(m_match.group(1)) * 1000000)))
-        except ValueError:
-            pass
-
-    # Plain digits
-    digits_only = re.sub(r"[^\d.]", "", text)
-    if digits_only:
-        try:
-            return Decimal(str(int(float(digits_only))))
-        except ValueError:
-            pass
-
-    return None
+    return _strict_budget(val)
 
 
 def _sanitize_text(text: Optional[str], max_chars: int = 1000) -> Optional[str]:
@@ -487,7 +464,7 @@ class UniversalSourceType:
         }
 
 
-class CanonicalLeadIntakeDTO(BaseModel):
+class CanonicalLeadIntakeDTO(_BudgetInputModel):
     """
     Universal Lead Intake Contract for WefyLabs Revenue Growth Layer (Part 9).
     Single authoritative contract ingested from:

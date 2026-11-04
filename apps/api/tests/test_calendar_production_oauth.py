@@ -104,6 +104,23 @@ class TestTokenEncryptionAtRest:
 
 class TestTokenRefreshEngine:
     @pytest.mark.asyncio
+    async def test_expired_token_without_credentials_never_returns_stale_token(self, monkeypatch):
+        monkeypatch.setattr(settings, "GOOGLE_CLIENT_ID", None)
+        monkeypatch.setattr(settings, "GOOGLE_CLIENT_SECRET", None)
+        account = CalendarAccount(
+            id=str(uuid.uuid4()), organization_id=str(uuid.uuid4()), broker_id=uuid.uuid4(),
+            provider="GOOGLE", account_email="synthetic@example.com",
+            encrypted_access_token=encrypt_token("expired_token"),
+            encrypted_refresh_token=encrypt_token("refresh_token"),
+            token_expires_at=datetime.now(timezone.utc) - timedelta(minutes=5), is_connected=True,
+        )
+        with patch("httpx.AsyncClient.post", new=AsyncMock()) as request:
+            with pytest.raises(CalendarProviderUnavailable, match="not configured"):
+                await TokenRefreshService.get_valid_access_token(AsyncMock(), account)
+            request.assert_not_awaited()
+        assert decrypt_token(account.encrypted_access_token) == "expired_token"
+
+    @pytest.mark.asyncio
     async def test_7_valid_token_returned_without_refresh(self):
         db_mock = AsyncMock()
         future_exp = datetime.now(timezone.utc) + timedelta(hours=1)
@@ -123,7 +140,9 @@ class TestTokenRefreshEngine:
         assert token == "current_valid_token"
 
     @pytest.mark.asyncio
-    async def test_8_expired_token_automatically_refreshes_via_google_api(self):
+    async def test_8_expired_token_automatically_refreshes_via_google_api(self, monkeypatch):
+        monkeypatch.setattr(settings, "GOOGLE_CLIENT_ID", "synthetic-client")
+        monkeypatch.setattr(settings, "GOOGLE_CLIENT_SECRET", "synthetic-secret")
         db_mock = AsyncMock()
         past_exp = datetime.now(timezone.utc) - timedelta(minutes=5)
         account = CalendarAccount(
@@ -153,7 +172,9 @@ class TestTokenRefreshEngine:
         assert decrypt_token(account.encrypted_access_token) == "fresh_new_google_access_token"
 
     @pytest.mark.asyncio
-    async def test_9_revoked_refresh_token_marks_connection_inactive(self):
+    async def test_9_revoked_refresh_token_marks_connection_inactive(self, monkeypatch):
+        monkeypatch.setattr(settings, "GOOGLE_CLIENT_ID", "synthetic-client")
+        monkeypatch.setattr(settings, "GOOGLE_CLIENT_SECRET", "synthetic-secret")
         db_mock = AsyncMock()
         past_exp = datetime.now(timezone.utc) - timedelta(minutes=5)
         account = CalendarAccount(

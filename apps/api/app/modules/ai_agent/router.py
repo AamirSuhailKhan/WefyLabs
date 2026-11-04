@@ -211,6 +211,36 @@ async def websocket_chat(
     await websocket_chat_handler(websocket, organization_id, lead_id, db)
 
 
+@router.get("/leads/{lead_id}/sessions")
+async def list_lead_sessions(
+    lead_id: str,
+    tenant: TenantContext = Depends(get_current_tenant),
+    db: AsyncSession = Depends(get_db),
+):
+    """Return recorded sessions only, scoped to the authenticated organization."""
+    import uuid
+    from app.models.lead import Lead
+    from app.infrastructure.tenancy.scope import tenant_lead_filter
+    try:
+        lead_uuid = uuid.UUID(lead_id)
+        org_uuid = uuid.UUID(tenant.organization_id)
+    except (ValueError, TypeError):
+        raise HTTPException(status_code=404, detail="Lead not found")
+    lead = await db.scalar(select(Lead.id).where(
+        Lead.id == lead_uuid, Lead.deleted_at.is_(None),
+        tenant_lead_filter(org_uuid, tenant.broker_id or org_uuid),
+    ))
+    if lead is None:
+        raise HTTPException(status_code=404, detail="Lead not found")
+    result = await db.execute(select(AgentSession).where(
+        AgentSession.lead_id == lead_id,
+        AgentSession.organization_id == tenant.organization_id,
+    ).order_by(desc(AgentSession.updated_at)).limit(50))
+    return [{"id": s.id, "channel": s.channel, "current_state": s.current_state,
+             "escalated": s.escalated, "is_active": s.is_active,
+             "turn_count": s.turn_count} for s in result.scalars()]
+
+
 # ─── 3. GET /sessions/{session_id} ──────────────────────────────────────────
 
 @router.get("/sessions/{session_id}")

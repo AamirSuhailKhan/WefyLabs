@@ -33,6 +33,7 @@ from unittest.mock import AsyncMock, MagicMock, patch
 from sqlalchemy import select, and_, func
 
 from app.models.broker import Broker
+from app.models.organization import Organization, OrganizationMember
 from app.models.lead import Lead
 from app.models.acquisition_models import (
     LeadSource, LeadCampaign, LeadAcquisitionEvent, SourceAttribution
@@ -86,6 +87,12 @@ async def brokers(db_session, tenant_a_id, tenant_b_id):
         city="Dubai"
     )
     db_session.add_all([broker_a, broker_b])
+    await db_session.flush()
+    for broker in (broker_a, broker_b):
+        db_session.add(Organization(id=broker.id, name="Synthetic persisted tenant", slug="intake-" + broker.id.hex))
+    await db_session.flush()
+    for broker in (broker_a, broker_b):
+        db_session.add(OrganizationMember(organization_id=broker.id, broker_id=broker.id, role="owner"))
     await db_session.commit()
     return broker_a, broker_b
 
@@ -536,15 +543,15 @@ async def test_cross_provider_identity_resolution(db_session, brokers):
     )
     google_res = await service.ingest_lead(str(broker_a.id), google_dto)
     assert google_res.status == "ACCEPTED"
-    assert google_res.is_new_lead is False  # Existing lead updated
+    assert google_res.is_new_lead is False  # Potential contact match, not verified identity.
     assert google_res.lead_id == first_lead_id  # Same lead ID!
-    assert google_res.identity_outcome == "UPDATE_EXISTING_LEAD"
+    assert google_res.identity_outcome == "UNVERIFIED_CONTACT_MATCH"
 
-    # 3. Verify lead updated without losing history
+    # 3. Contact reuse does not authorize changes to canonical requirements.
     lead_stmt = select(Lead).where(Lead.id == uuid.UUID(first_lead_id))
     lead = (await db_session.execute(lead_stmt)).scalars().first()
-    assert lead.budget_max == 20000000  # Upgraded to 2.0 Cr
-    assert lead.property_type == "3 BHK Luxury"
+    assert lead.budget_max == 15000000  # Unverified form cannot overwrite the first inquiry.
+    assert lead.property_type is None
 
     # 4. Verify SourceAttribution immutability: first-touch preserved
     attr_recheck = (await db_session.execute(attr1_stmt)).scalars().first()

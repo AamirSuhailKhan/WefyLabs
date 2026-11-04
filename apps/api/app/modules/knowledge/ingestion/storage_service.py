@@ -91,24 +91,30 @@ class LocalStorageProvider(StorageProvider):
     provider_name = "local"
 
     def __init__(self, root: str = _DEFAULT_ROOT):
-        self._root = Path(root)
+        self._root = Path(root).resolve()
         self._root.mkdir(parents=True, exist_ok=True)
 
+    def _resolve(self, storage_key: str) -> Path:
+        target = (self._root / storage_key).resolve()
+        if not target.is_relative_to(self._root) or target == self._root:
+            raise ValueError("Storage key escapes the configured root")
+        return target
+
     async def store(self, content: bytes, storage_key: str) -> str:
-        target = self._root / storage_key
+        target = self._resolve(storage_key)
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(content)
         logger.info(f"[STORAGE:local] Stored {len(content)} bytes at {storage_key}")
         return storage_key
 
     async def retrieve(self, storage_key: str) -> bytes:
-        target = self._root / storage_key
+        target = self._resolve(storage_key)
         if not target.exists():
             raise FileNotFoundError(f"Storage key not found: {storage_key}")
         return target.read_bytes()
 
     async def delete(self, storage_key: str) -> bool:
-        target = self._root / storage_key
+        target = self._resolve(storage_key)
         if target.exists():
             target.unlink()
             logger.info(f"[STORAGE:local] Deleted {storage_key}")
@@ -118,9 +124,7 @@ class LocalStorageProvider(StorageProvider):
     def generate_signed_url(
         self, storage_key: str, expires_in_seconds: int = 3600
     ) -> str:
-        # Local storage: return internal path reference (not a real signed URL)
-        expires_at = datetime.now(timezone.utc) + timedelta(seconds=expires_in_seconds)
-        return f"/internal/storage/{storage_key}?expires={expires_at.isoformat()}"
+        raise NotImplementedError("Local knowledge files require an authenticated download endpoint")
 
 
 # ─── Mock Storage Provider (Tests) ────────────────────────────────────────────
@@ -173,72 +177,34 @@ class S3StorageProvider(StorageProvider):
         self._region = region
         self._prefix = prefix
 
+    def _backend(self):
+        from app.config import settings
+        from app.infrastructure.storage.object_storage import S3StorageBackend
+        if not hasattr(self, "_storage_backend"):
+            self._storage_backend = S3StorageBackend(self._bucket,
+                endpoint_url=settings.STORAGE_ENDPOINT_URL, region=self._region,
+                access_key_id=settings.STORAGE_ACCESS_KEY_ID or os.getenv("AWS_ACCESS_KEY_ID"),
+                secret_access_key=settings.STORAGE_SECRET_ACCESS_KEY or os.getenv("AWS_SECRET_ACCESS_KEY"))
+        return self._storage_backend
+
     def _client(self):
-        try:
-            import boto3
-            return boto3.client("s3", region_name=self._region)
-        except ImportError:
-            raise RuntimeError("boto3 is required for S3StorageProvider. Install with: pip install boto3")
+        return self._backend()._client()
 
     async def store(self, content: bytes, storage_key: str) -> str:
-        import asyncio
-        s3 = self._client()
-        full_key = storage_key  # Storage key already includes prefix from make_storage_key
-        loop = asyncio.get_event_loop()
-        await loop.run_in_executor(
-            None,
-            lambda: s3.put_object(
-                Bucket=self._bucket,
-                Key=full_key,
-                Body=content,
-                ServerSideEncryption="AES256",
-            ),
-        )
-        logger.info(
-            f"[STORAGE:S3] Stored {len(content):,} bytes at s3://{self._bucket}/{full_key}"
-        )
+        await self._backend().write(storage_key, content, "application/octet-stream")
         return storage_key
 
     async def retrieve(self, storage_key: str) -> bytes:
-        import asyncio
-        s3 = self._client()
-        loop = asyncio.get_event_loop()
-        try:
-            response = await loop.run_in_executor(
-                None,
-                lambda: s3.get_object(Bucket=self._bucket, Key=storage_key),
-            )
-            return response["Body"].read()
-        except Exception as exc:
-            raise FileNotFoundError(
-                f"S3 object not found: s3://{self._bucket}/{storage_key}: {exc}"
-            ) from exc
+        return await self._backend().read(storage_key)
 
     async def delete(self, storage_key: str) -> bool:
-        import asyncio
-        s3 = self._client()
-        loop = asyncio.get_event_loop()
-        try:
-            await loop.run_in_executor(
-                None,
-                lambda: s3.delete_object(Bucket=self._bucket, Key=storage_key),
-            )
-            logger.info(f"[STORAGE:S3] Deleted s3://{self._bucket}/{storage_key}")
-            return True
-        except Exception as exc:
-            logger.error(f"[STORAGE:S3] Delete failed: {exc}")
-            return False
+        return await self._backend().delete(storage_key)
 
-    def generate_signed_url(
-        self, storage_key: str, expires_in_seconds: int = 3600
-    ) -> str:
-        s3 = self._client()
-        url = s3.generate_presigned_url(
-            "get_object",
-            Params={"Bucket": self._bucket, "Key": storage_key},
-            ExpiresIn=expires_in_seconds,
-        )
-        return url
+    def generate_signed_url(self, storage_key: str, expires_in_seconds: int = 3600) -> str:
+        if not 1 <= expires_in_seconds <= 3600:
+            raise ValueError("Signed storage links must expire within one hour")
+        return self._client().generate_presigned_url("get_object",
+            Params={"Bucket": self._bucket, "Key": storage_key}, ExpiresIn=expires_in_seconds)
 
 
 # ─── Factory ──────────────────────────────────────────────────────────────────
@@ -248,6 +214,10 @@ def get_storage_provider(provider_name: str = "local") -> StorageProvider:
     Resolve storage provider by name.
     Provider name comes from KNOWLEDGE_STORAGE_PROVIDER env var or per-org config.
     """
+    from app.config import settings
+    if settings.ENV.lower() in ("production", "prod", "staging") and provider_name in ("mock", "local"):
+        if provider_name == "mock" or not settings.ALLOW_LOCAL_STORAGE_IN_PROD:
+            raise ValueError("A configured durable knowledge storage provider is required")
     if provider_name == "local":
         root = os.getenv("KNOWLEDGE_STORAGE_ROOT", _DEFAULT_ROOT)
         return LocalStorageProvider(root=root)
@@ -255,11 +225,9 @@ def get_storage_provider(provider_name: str = "local") -> StorageProvider:
         return MockStorageProvider()
     if provider_name == "s3":
         import os as _os
-        bucket = _os.getenv("KNOWLEDGE_S3_BUCKET", "beetlelabs-knowledge")
+        bucket = _os.getenv("KNOWLEDGE_S3_BUCKET") or settings.STORAGE_BUCKET_NAME
+        if not bucket:
+            raise ValueError("A configured knowledge storage bucket is required")
         region = _os.getenv("KNOWLEDGE_S3_REGION", "us-east-1")
         return S3StorageProvider(bucket=bucket, region=region)
-    # Future: "gcs" (Google Cloud Storage), "azure_blob"
-    logger.warning(
-        f"[STORAGE FACTORY] Unknown provider '{provider_name}', falling back to local"
-    )
-    return LocalStorageProvider()
+    raise ValueError(f"Unsupported knowledge storage provider: {provider_name}")

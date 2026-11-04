@@ -11,7 +11,7 @@ import uuid
 from datetime import datetime
 from decimal import Decimal
 from typing import Any, Dict, List, Optional
-from pydantic import BaseModel, Field, ConfigDict
+from pydantic import BaseModel, Field, ConfigDict, field_validator
 
 from app.models.intelligence_models import (
     OutcomeEventType,
@@ -437,19 +437,25 @@ class IntelligenceSnapshotResponse(BaseModel):
 
     id: str
     organization_id: str
-    snapshot_date: datetime
     period_type: str
-    total_leads: int
-    qualified_leads: int
-    site_visits_completed: int
-    bookings_completed: int
-    conversion_rate: Optional[Decimal]
-    total_revenue_realized: Optional[Decimal]
-    ai_actions_count: int
-    ai_acceptance_rate: Optional[Decimal]
-    data_quality_score: Optional[Decimal]
-    metrics_payload: Dict[str, Any]
-    created_at: datetime
+    period_start: datetime
+    period_end: datetime
+    funnel_metrics: Dict[str, Any]
+    channel_metrics: Dict[str, Any]
+    ai_metrics: Dict[str, Any]
+    revenue_metrics: Dict[str, Any]
+    data_quality_metrics: Dict[str, Any]
+    trend_direction: Optional[str]
+    anomaly_count: Optional[int]
+    source_event_count: int
+    source_event_min_id: Optional[str]
+    source_event_max_id: Optional[str]
+    computed_at: datetime
+
+    @field_validator("anomaly_count", mode="before")
+    @classmethod
+    def unmeasured_anomalies_are_unknown(cls, value, info):
+        return value if info.data.get("data_quality_metrics", {}).get("anomaly_detection_performed") else None
 
 
 class InsightRecordResponse(BaseModel):
@@ -488,11 +494,15 @@ class DataQualityIssueResponse(BaseModel):
 
 
 class DataQualityReportResponse(BaseModel):
-    overall_quality_score: float
+    overall_quality_score: Optional[float]
     total_issues: int
     unresolved_issues: int
     issues_by_severity: Dict[str, int]
     recent_issues: List[DataQualityIssueResponse]
+    evaluated_checks: int = 0
+    failed_checks: int = 0
+    measurement_method: str = "not_measured"
+    check_counts: Dict[str, int] = Field(default_factory=dict)
 
 
 class DriftAlertResponse(BaseModel):
@@ -595,14 +605,21 @@ class OrganizationLearningProfileResponse(BaseModel):
     id: str
     organization_id: str
     total_learning_events: int
-    verified_learning_events: int
-    high_intent_signals: Dict[str, Any]
-    property_affinity_rules: Dict[str, Any]
-    objection_playbook: Dict[str, Any]
-    optimal_contact_times: Dict[str, Any]
-    velocity_benchmarks: Dict[str, Any]
-    last_profile_refresh: Optional[datetime]
-    profile_version: int
+    preferred_channels: Dict[str, Any]
+    response_patterns: Dict[str, Any]
+    property_preferences: Dict[str, Any]
+    sales_cadence: Dict[str, Any]
+    conversion_patterns: Dict[str, Any]
+    ai_usage_patterns: Dict[str, Any]
+    workflow_patterns: Dict[str, Any]
+    objection_patterns: Dict[str, Any]
+    data_coverage_score: Optional[Decimal]
+    outcome_density_score: Optional[Decimal]
+    learning_loop_maturity: str
+    total_outcomes_sampled: int
+    derived_from_period_start: Optional[datetime]
+    derived_from_period_end: Optional[datetime]
+    last_computed_at: Optional[datetime]
     created_at: datetime
     updated_at: datetime
 

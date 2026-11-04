@@ -1,0 +1,173 @@
+{
+  "timestamp": "2026-10-31T06:21:51Z",
+  "baseline_single_shot": {
+    "Liveness Probe": {
+      "status": 200,
+      "latency_ms": 23.19
+    },
+    "Readiness Probe (DB + Redis)": {
+      "status": 200,
+      "latency_ms": 68.71
+    },
+    "Deep Health Diagnostic": {
+      "status": 200,
+      "latency_ms": 74.72
+    },
+    "Authenticated Lead Read": {
+      "status": 200,
+      "latency_ms": 183.08
+    }
+  },
+  "concurrency_matrix": {
+    "Readiness Probe (/health/readiness)": [
+      {
+        "concurrency": 5,
+        "total_requests": 50,
+        "completed": 49,
+        "errors": 1,
+        "error_rate_pct": 2.0,
+        "total_time_sec": 1.085,
+        "rps": 45.18,
+        "p50_ms": 28.86,
+        "p95_ms": 295.45,
+        "p99_ms": 329.62
+      },
+      {
+        "concurrency": 10,
+        "total_requests": 100,
+        "completed": 99,
+        "errors": 1,
+        "error_rate_pct": 1.0,
+        "total_time_sec": 0.516,
+        "rps": 191.89,
+        "p50_ms": 50.71,
+        "p95_ms": 62.37,
+        "p99_ms": 64.18
+      },
+      {
+        "concurrency": 25,
+        "total_requests": 150,
+        "completed": 148,
+        "errors": 2,
+        "error_rate_pct": 1.33,
+        "total_time_sec": 0.782,
+        "rps": 189.19,
+        "p50_ms": 126.33,
+        "p95_ms": 150.28,
+        "p99_ms": 166.37
+      },
+      {
+        "concurrency": 50,
+        "total_requests": 200,
+        "completed": 197,
+        "errors": 3,
+        "error_rate_pct": 1.5,
+        "total_time_sec": 2.749,
+        "rps": 71.65,
+        "p50_ms": 242.99,
+        "p95_ms": 2086.13,
+        "p99_ms": 2159.29
+      }
+    ],
+    "Deep Diagnostics (/health/deep)": [
+      {
+        "concurrency": 5,
+        "total_requests": 50,
+        "completed": 50,
+        "errors": 0,
+        "error_rate_pct": 0.0,
+        "total_time_sec": 0.356,
+        "rps": 140.64,
+        "p50_ms": 32.85,
+        "p95_ms": 48.3,
+        "p99_ms": 56.26
+      },
+      {
+        "concurrency": 10,
+        "total_requests": 100,
+        "completed": 100,
+        "errors": 0,
+        "error_rate_pct": 0.0,
+        "total_time_sec": 0.707,
+        "rps": 141.42,
+        "p50_ms": 65.58,
+        "p95_ms": 87.03,
+        "p99_ms": 119.71
+      },
+      {
+        "concurrency": 25,
+        "total_requests": 150,
+        "completed": 150,
+        "errors": 0,
+        "error_rate_pct": 0.0,
+        "total_time_sec": 1.25,
+        "rps": 119.98,
+        "p50_ms": 151.66,
+        "p95_ms": 436.98,
+        "p99_ms": 559.15
+      },
+      {
+        "concurrency": 50,
+        "total_requests": 200,
+        "completed": 200,
+        "errors": 0,
+        "error_rate_pct": 0.0,
+        "total_time_sec": 1.647,
+        "rps": 121.47,
+        "p50_ms": 296.05,
+        "p95_ms": 949.51,
+        "p99_ms": 1416.72
+      }
+    ],
+    "Authenticated Leads Query (/api/v1/leads)": [
+      {
+        "concurrency": 5,
+        "total_requests": 50,
+        "completed": 50,
+        "errors": 0,
+        "error_rate_pct": 0.0,
+        "total_time_sec": 0.835,
+        "rps": 59.92,
+        "p50_ms": 74.53,
+        "p95_ms": 119.15,
+        "p99_ms": 123.11
+      },
+      {
+        "concurrency": 10,
+        "total_requests": 100,
+        "completed": 100,
+        "errors": 0,
+        "error_rate_pct": 0.0,
+        "total_time_sec": 1.437,
+        "rps": 69.57,
+        "p50_ms": 135.73,
+        "p95_ms": 182.26,
+        "p99_ms": 185.72
+      },
+      {
+        "concurrency": 25,
+        "total_requests": 150,
+        "completed": 150,
+        "errors": 0,
+        "error_rate_pct": 0.0,
+        "total_time_sec": 2.03,
+        "rps": 73.91,
+        "p50_ms": 328.88,
+        "p95_ms": 386.76,
+        "p99_ms": 411.69
+      },
+      {
+        "concurrency": 50,
+        "total_requests": 200,
+        "completed": 200,
+        "errors": 0,
+        "error_rate_pct": 0.0,
+        "total_time_sec": 4.225,
+        "rps": 47.33,
+        "p50_ms": 713.35,
+        "p95_ms": 2418.59,
+        "p99_ms": 2571.6
+      }
+    ]
+  }
+}

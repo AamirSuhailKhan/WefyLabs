@@ -91,7 +91,7 @@ class DomainEventBus:
         self._wildcard_handlers.append(handler)
         logger.info("[EVENT BUS] Subscribed wildcard handler for all domain events")
 
-    async def publish(self, event: DomainEvent) -> None:
+    async def publish(self, event: DomainEvent, *, raise_errors: bool = False, exclude_handlers=()) -> None:
         """Publishes a domain event asynchronously to all subscribed listeners."""
         logger.info(
             f"[EVENT PUBLISHED] [{event.event_type}] EventID: {event.event_id} | "
@@ -100,20 +100,28 @@ class DomainEventBus:
         
         # Collect topic-specific and wildcard handlers
         handlers = list(self._handlers.get(event.event_type, [])) + list(self._wildcard_handlers)
+        handlers = [handler for handler in handlers if handler not in exclude_handlers]
         if not handlers:
+            if raise_errors:
+                raise RuntimeError("No domain event subscribers are registered")
             return
 
         tasks = []
+        errors = []
         for handler in handlers:
             try:
                 tasks.append(handler(event))
             except Exception as exc:
+                errors.append(exc)
                 logger.error(f"[EVENT BUS ERROR] Error scheduling handler for {event.event_type}: {exc}", exc_info=True)
 
         if tasks:
             results = await asyncio.gather(*tasks, return_exceptions=True)
             for res in results:
-                if isinstance(res, Exception):
+                if isinstance(res, BaseException):
+                    errors.append(res)
                     logger.error(f"[EVENT BUS HANDLER FAILURE] Execution error: {res}", exc_info=res)
+        if raise_errors and errors:
+            raise RuntimeError("Domain event subscriber dispatch failed") from errors[0]
 
 event_bus = DomainEventBus()

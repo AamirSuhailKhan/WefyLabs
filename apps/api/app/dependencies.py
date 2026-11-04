@@ -26,25 +26,30 @@ from app.common.redis.rate_limiter import check_rate_limit, clear_rate_limits  #
 
 
 async def check_auth_rate_limit(request: Request) -> None:
-    """Enforces distributed rate limiting of 5 requests per minute per IP for auth endpoints.
+    """Enforces distributed rate limiting for auth endpoints.
 
     Uses Redis-backed sliding window counter shared across all replicas.
     Falls back to in-memory automatically if Redis is unreachable.
+    Configurable via AUTH_RATE_LIMIT_PER_MINUTE (default: 5 in prod, 100 in dev/test).
     """
     if settings.ENV in ("testing", "test"):
         return
+
+    import os
+    default_limit = 100 if settings.ENV in ("development", "dev") else 5
+    limit = int(os.getenv("AUTH_RATE_LIMIT_PER_MINUTE", str(default_limit)))
 
     client_ip = request.client.host if request.client else "127.0.0.1"
     allowed = check_rate_limit(
         client_ip,
         prefix="rl:auth",
-        limit=5,
+        limit=limit,
         window_seconds=60,
     )
     if not allowed:
         raise HTTPException(
             status_code=status.HTTP_429_TOO_MANY_REQUESTS,
-            detail="Rate limit exceeded. Maximum 5 authentication requests per minute allowed.",
+            detail=f"Rate limit exceeded. Maximum {limit} authentication requests per minute allowed.",
             headers={"Retry-After": "60"},
         )
 
@@ -102,7 +107,7 @@ async def get_current_broker(
     # Query broker by email or UUID (Supabase sub can be either)
     try:
         broker_uuid = uuid.UUID(sub_identifier)
-        stmt = select(Broker).where((Broker.email == sub_identifier) | (Broker.id == broker_uuid))
+        stmt = select(Broker).where(Broker.id == broker_uuid)
     except (ValueError, AttributeError):
         stmt = select(Broker).where(Broker.email == sub_identifier)
 

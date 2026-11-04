@@ -15,6 +15,7 @@ Main service orchestrating:
 import uuid
 import hashlib
 import logging
+import json
 from typing import Optional, Dict, Any, List
 from datetime import datetime, timezone
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -42,8 +43,13 @@ def compute_evidence_hash(lead: Lead, conversations: List[Conversation]) -> str:
     """Deterministic hash of conversation and lead notes to prevent redundant AI re-analysis."""
     hasher = hashlib.sha256()
     hasher.update(str(lead.id).encode("utf-8"))
-    hasher.update(str(lead.phone or "").encode("utf-8"))
-    hasher.update(str(lead.name or "").encode("utf-8"))
+    hasher.update(b"prospect-evidence-v2")
+    hasher.update(json.dumps({
+        "name": lead.name, "phone": lead.phone,
+        "notes": lead.notes or [], "property_type": lead.property_type,
+        "budget_min": lead.budget_min, "budget_max": lead.budget_max,
+        "budget_currency": lead.budget_currency, "locations": lead.preferred_locations or [],
+    }, sort_keys=True, default=str).encode("utf-8"))
     for conv in conversations:
         hasher.update(str(conv.id).encode("utf-8"))
         hasher.update(str(conv.message or "").encode("utf-8"))
@@ -83,13 +89,13 @@ class ProspectIntelligenceService:
         """
         # 1. Fetch Lead (enforcing tenant access)
         # Lead.broker_id corresponds to the tenant broker/organization
-        lead_uuid = uuid.UUID(lead_id) if isinstance(lead_id, str) and len(lead_id) == 36 else lead_id
+        from app.infrastructure.tenancy.scope import require_organization_id, tenant_lead_filter
+        org_uuid = require_organization_id(organization_id)
+        lead_uuid = uuid.UUID(str(lead_id))
         stmt_lead = select(Lead).where(
-            or_(
-                and_(Lead.id == lead_uuid, Lead.broker_id == organization_id),
-                and_(Lead.id == lead_uuid, Lead.broker_id == uuid.UUID(organization_id))
-            ) if isinstance(organization_id, str) and len(organization_id) == 36 else (Lead.id == lead_uuid)
-        )
+            Lead.id == lead_uuid, Lead.deleted_at.is_(None),
+            tenant_lead_filter(org_uuid, org_uuid),
+        ).with_for_update().execution_options(populate_existing=True)
         res_lead = await self.db.execute(stmt_lead)
         lead = res_lead.scalars().first()
         if not lead:
@@ -112,25 +118,44 @@ class ProspectIntelligenceService:
 
         # 4. Synthesize Full Text Corpus from Real Evidence
         corpus_parts = []
-        if lead.name and lead.name != "New Lead":
-            corpus_parts.append(f"Lead Name: {lead.name}")
         if lead.property_type:
             corpus_parts.append(f"Initial Stated Property: {lead.property_type}")
-        if lead.budget_max:
-            corpus_parts.append(f"Initial Stated Budget: {lead.budget_max} {lead.budget_currency or ''}")
+        if lead.budget_min is not None and lead.budget_max is not None:
+            corpus_parts.append(f"Stated budget: {lead.budget_min} to {lead.budget_max} {lead.budget_currency or ''}")
+        elif lead.budget_max is not None:
+            corpus_parts.append(f"Maximum budget: {lead.budget_max} {lead.budget_currency or ''}")
+        elif lead.budget_min is not None:
+            corpus_parts.append(f"Minimum budget: {lead.budget_min} {lead.budget_currency or ''}")
+        if lead.preferred_locations:
+            corpus_parts.append("Stated locations: " + ", ".join(lead.preferred_locations))
+        for note in lead.notes or []:
+            content = None
+            if isinstance(note, str):
+                content = note
+            elif isinstance(note, dict):
+                content = note.get("text") or note.get("note") or note.get("content")
+            if content:
+                corpus_parts.append("Recorded requirements: " + str(content))
 
         for msg in conversations:
-            speaker = "Lead" if msg.direction == "inbound" else "Broker"
-            corpus_parts.append(f"{speaker}: {msg.message}")
+            if msg.direction == "inbound" and msg.sender_type == "lead":
+                corpus_parts.append(f"Customer response: {msg.message}")
 
         full_text = "\n".join(corpus_parts)
 
         # 5. Execute Structured AI Extraction (Gemini primary)
         extraction = await ProspectAIExtractor.extract_prospect_intelligence(
             text_corpus=full_text,
-            country_code=lead.country_code or "AE",
+            country_code=lead.country_code,
             lead_metadata={"lead_id": lead_id, "organization_id": organization_id},
         )
+
+        if existing_profile and existing_profile.human_overrides:
+            allowed = set(type(extraction).model_fields)
+            values = {key: value for key, value in existing_profile.human_overrides.items() if key in allowed}
+            extraction = type(extraction).model_validate({**extraction.model_dump(), **values})
+            extraction._extraction_provider = "human_verified"
+            extraction._extraction_model = "manual-override"
 
         # 6. Detect Preference Conflicts & Supersessions
         conflicts = ConflictDetector.detect_conflicts(existing_profile, extraction)
@@ -222,14 +247,16 @@ class ProspectIntelligenceService:
                 provenance=extraction.evidence_snippets,
                 conflicts=conflicts,
                 human_overrides={},
-                model_provider="gemini",
-                model_name="gemini-3.5-flash",
+                model_provider=extraction._extraction_provider,
+                model_name=extraction._extraction_model,
                 prompt_version="v1.0.0",
                 analyzed_at=datetime.now(timezone.utc),
             )
             self.db.add(profile)
         else:
             profile = existing_profile
+            profile.model_provider = extraction._extraction_provider
+            profile.model_name = extraction._extraction_model
             profile.status = IntelligenceStatus.READY.value
             profile.content_hash = content_hash
             profile.name = lead.name

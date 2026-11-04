@@ -466,17 +466,27 @@ async def test_message_normalization_and_idempotency(
 @pytest.mark.asyncio
 async def test_delivery_lifecycle(
     db: AsyncSession, channel_manager: ChannelManager,
-    test_conversation: OmnichannelConversation
+    test_conversation: OmnichannelConversation, monkeypatch, outbound_business_hours,
 ):
     """Full delivery lifecycle: enqueue → process → status update."""
     engine = DeliveryEngine(channel_manager)
+    from tests.test_master_delivery_replay import fixture
+    from app.config import settings
+    org, _, lead, _ = await fixture(db)
+    test_conversation.organization_id = str(org.id)
+    test_conversation.lead_id = str(lead.id)
+    monkeypatch.setattr(settings, "WHATSAPP_ENABLED", True)
+    # Explicit provider-readiness boundary; send remains mocked below.
+    from unittest.mock import AsyncMock
+    from app.modules.communication.provider_adapters.base_provider import ProviderStatusEnum
+    monkeypatch.setattr(channel_manager.get_provider("whatsapp"), "verify_configuration", AsyncMock(return_value=ProviderStatusEnum.READY))
 
     # Enqueue a message
     msg = await engine.enqueue(
         conversation=test_conversation,
         content="Hello, your property inquiry has been received.",
         channel="whatsapp",
-        recipient_identifier="+919876543210",
+        recipient_identifier=lead.phone,
         db=db,
         sent_by_ai=True,
     )

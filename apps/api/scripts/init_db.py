@@ -5,11 +5,11 @@ Certified database initialization procedure for fresh deployments and staging.
 
 Valid execution pattern:
 - Asynchronous context manager (`async with engine.begin() as connection:`)
-- Complete model registry import (`import app.models`) -> 410 tables
-- Base.metadata.create_all via `run_sync`
+- Complete model registry import (`import app.models`)
+- Reviewed Alembic migrations via an injected transaction connection
 - Verification of PostgreSQL extensions (uuid-ossp, pgcrypto, vector)
 - Application of migration-only / out-of-band objects (pgvector HNSW index, webhook claims seed)
-- Authoritative Alembic head registration ('0047_webhook_event_claims')
+- Alembic head determined from the current migration graph
 - Clean engine resource disposal (`await engine.dispose()`)
 """
 import sys
@@ -34,7 +34,15 @@ import app.models  # Guarantees all 410 ORM models are registered in Base.metada
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger("wefylabs.init_db")
 
-AUTHORITATIVE_HEAD = "0050_broker_subscription_constraint_parity"
+from alembic.config import Config
+from alembic.script import ScriptDirectory
+
+def _migration_config():
+    config = Config(os.path.join(API_ROOT, "alembic.ini"))
+    config.set_main_option("script_location", os.path.join(API_ROOT, "alembic"))
+    return config
+
+AUTHORITATIVE_HEAD = ScriptDirectory.from_config(_migration_config()).get_current_head()
 ALLOWED_ENVIRONMENTS = {"development", "dev", "test", "testing", "local", "staging", "preview", "ci", "production", "prod"}
 
 
@@ -114,7 +122,7 @@ async def initialize_database(
                         summary["details"] = f"Schema '{target_schema}' does not exist."
                         logger.info(summary["details"])
                         return summary
-                    await conn.execute(text(f"SET search_path TO {target_schema}, extensions"))
+                    await conn.execute(text(f"SET LOCAL search_path TO {target_schema}, public, extensions"))
                 else:
                     if not schema_exists:
                         await conn.execute(text(f"CREATE SCHEMA {target_schema}"))
@@ -171,90 +179,23 @@ async def initialize_database(
                 logger.info(f"Check result: status={summary['status']}, tables={summary['table_count']}, head={summary.get('recorded_head')}")
                 return summary
 
-            # 3. Check / initialize PostgreSQL extensions
-            if is_postgres:
-                logger.info("Verifying PostgreSQL extensions (uuid-ossp, pgcrypto, vector)...")
-                try:
-                    await conn.execute(text('CREATE EXTENSION IF NOT EXISTS "uuid-ossp"'))
-                    await conn.execute(text('CREATE EXTENSION IF NOT EXISTS "pgcrypto"'))
-                    await conn.execute(text('CREATE EXTENSION IF NOT EXISTS "vector"'))
-                    logger.info("PostgreSQL extensions verified successfully.")
-                except Exception as ext_err:
-                    logger.warning(f"Extension verification notice: {ext_err}")
-
-            # 4. Create all tables from SQLAlchemy metadata (idempotent)
-            schema_to_use = target_schema or ("public" if is_postgres else "main")
-            if is_postgres:
-                count_res = await conn.execute(text(f"""
-                    SELECT count(*) FROM information_schema.tables 
-                    WHERE table_schema = '{schema_to_use}' AND table_type = 'BASE TABLE'
-                """))
-                existing_table_count = count_res.scalar()
-            else:
-                existing_table_count = 0
-
-            if existing_table_count == 0:
-                logger.info("Creating application schema via Base.metadata.create_all...")
-                if target_schema:
-                    await conn.run_sync(lambda s_conn: Base.metadata.create_all(s_conn, checkfirst=False))
-                else:
-                    await conn.run_sync(Base.metadata.create_all)
-                logger.info("Base.metadata.create_all completed.")
-            else:
-                logger.info(f"Target schema already contains {existing_table_count} tables; applying missing objects idempotently...")
-                await conn.run_sync(Base.metadata.create_all)
-
-            # 5. Apply migration-only / out-of-band database operations
-            if is_postgres:
-                logger.info("Applying out-of-band and migration-only operations...")
-                # 5a. Native vector column & HNSW index on knowledge_embeddings
-                try:
-                    await conn.execute(text(f"ALTER TABLE {schema_to_use}.knowledge_embeddings ADD COLUMN IF NOT EXISTS embedding vector(1536)"))
-                    await conn.execute(text(f"CREATE INDEX IF NOT EXISTS ix_ke_vector_hnsw ON {schema_to_use}.knowledge_embeddings USING hnsw (embedding vector_cosine_ops)"))
-                    logger.info("pgvector HNSW index applied on knowledge_embeddings.")
-                except Exception as vec_err:
-                    logger.info(f"pgvector index notice: {vec_err}")
-
-                # 5b. Webhook event claims idempotency seed (parity with 0047)
-                try:
-                    await conn.execute(text(f"""
-                        INSERT INTO {schema_to_use}.webhook_event_claims (id, provider, provider_event_id, organization_id, claimed_at)
-                        SELECT md5(provider || ':' || COALESCE(organization_id, 'global') || ':' || provider_event_id),
-                               provider, provider_event_id, COALESCE(organization_id, 'global'), MIN(received_at)
-                        FROM {schema_to_use}.raw_communication_events
-                        WHERE provider_event_id IS NOT NULL
-                          AND processing_status IN ('PROCESSED', 'DUPLICATE_IGNORED')
-                        GROUP BY provider, COALESCE(organization_id, 'global'), provider_event_id
-                        ON CONFLICT (provider, organization_id, provider_event_id) DO NOTHING
-                    """))
-                    logger.info("Webhook event claims historical seed executed.")
-                except Exception as seed_err:
-                    logger.info(f"Webhook seed notice: {seed_err}")
-
-            # 6. Verify table creation count BEFORE stamping
-            if is_postgres:
-                post_count = (await conn.execute(text(f"""
-                    SELECT count(*) FROM information_schema.tables 
-                    WHERE table_schema = '{schema_to_use}' AND table_type = 'BASE TABLE'
-                """))).scalar()
-                if post_count < 410:
-                    raise RuntimeError(f"Database bootstrap incomplete: expected at least 410 tables, found {post_count}. Aborting without stamping.")
-
-            # 7. Record authoritative Alembic head revision
-            logger.info(f"Stamping alembic_version at authoritative head '{AUTHORITATIVE_HEAD}'...")
-            await conn.execute(text(f"""
-                CREATE TABLE IF NOT EXISTS {schema_to_use}.alembic_version (
-                    version_num VARCHAR(64) NOT NULL PRIMARY KEY
-                )
-            """))
-            await conn.execute(text(f"DELETE FROM {schema_to_use}.alembic_version"))
-            await conn.execute(text(f"INSERT INTO {schema_to_use}.alembic_version (version_num) VALUES ('{AUTHORITATIVE_HEAD}')"))
-            current_head = (await conn.execute(text(f"SELECT version_num FROM {schema_to_use}.alembic_version"))).scalar()
-            logger.info(f"Alembic revision recorded: {current_head}")
-            assert current_head == AUTHORITATIVE_HEAD, "Alembic revision mismatch"
+            # Schema mutation is performed exclusively by reviewed migrations.
+            if not is_postgres:
+                raise ValueError("Schema initialization requires PostgreSQL. SQLite fixtures use isolated test metadata.")
+            from alembic import command
+            def migrate(connection):
+                config = _migration_config()
+                config.attributes["connection"] = connection
+                config.attributes["target_schema"] = target_schema
+                command.upgrade(config, "head")
+            await conn.run_sync(migrate)
+            schema_to_use = target_schema or "public"
+            summary["recorded_head"] = (await conn.execute(text(f"SELECT version_num FROM {schema_to_use}.alembic_version"))).scalar_one()
+            if summary["recorded_head"] != AUTHORITATIVE_HEAD:
+                raise RuntimeError("Migration head verification failed")
 
         summary["status"] = "initialized"
-        logger.info("Database bootstrap completed successfully with zero schema drift.")
+        logger.info("Database migrations completed. Column/type/index parity requires separate verification.")
         return summary
 
     finally:

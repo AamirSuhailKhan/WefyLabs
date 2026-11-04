@@ -12,6 +12,7 @@ celery_app = Celery(
     include=[
         "app.tasks.followup_tasks",
         "app.tasks.queue_workers",
+        "app.tasks.domain_event_tasks",
         # Knowledge Intelligence Platform workers
         "app.modules.knowledge.workers.knowledge_tasks",
         # Calendar & Scheduling Intelligence Engine workers
@@ -105,6 +106,16 @@ task_queues = [
 ]
 
 celery_app.conf.update(
+    # HTTP producers must fail within a bounded interval when Redis is down.
+    # Durable business/outbox rows remain the recovery source of truth.
+    broker_connection_timeout=2,
+    broker_transport_options={"socket_connect_timeout": 2, "socket_timeout": 2, "retry_on_timeout": False, "max_retries": 0},
+    task_publish_retry=True,
+    task_publish_retry_policy={"max_retries": 1, "interval_start": 0.1, "interval_step": 0.1, "interval_max": 0.2},
+    redis_socket_connect_timeout=2,
+    redis_socket_timeout=2,
+    result_backend_always_retry=False,
+    result_backend_transport_options={"retry_policy": {"max_retries": 0, "timeout": 2}},
     task_serializer="json",
     accept_content=["json"],
     result_serializer="json",
@@ -172,6 +183,11 @@ celery_app.conf.update(
         "autonomous_loop.generate_daily_pilot_snapshots": {"queue": "pilot-snapshot"},
     },
     beat_schedule={
+        "dispatch-domain-event-outbox": {
+            "task": "domain_events.dispatch_outbox",
+            "schedule": 10.0,
+            "options": {"queue": "analytics_queue"},
+        },
         # ── Existing schedules (unchanged) ────────────────────────────────
         "check-hourly-followups": {
             "task": "app.tasks.followup_tasks.check_and_schedule_followups",

@@ -78,7 +78,7 @@ class SalesActionExecutionResultDTO(BaseModel):
     channel: str
     provider: str
     provider_message_id: Optional[str] = None
-    executed_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    executed_at: Optional[datetime] = None
     details: Dict[str, Any] = Field(default_factory=dict)
 
 

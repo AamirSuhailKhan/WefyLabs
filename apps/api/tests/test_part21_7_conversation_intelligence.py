@@ -674,6 +674,7 @@ async def test_api_analyze_customer_message(db_session: AsyncSession):
 
 
 @pytest.mark.asyncio
+@pytest.mark.usefixtures("outbound_business_hours")
 async def test_api_generate_and_approve_draft_reply(db_session: AsyncSession):
     """POST /reply/draft and POST /reply/approve execute seamlessly."""
     broker = Broker(id=uuid.uuid4(), name="Draft Broker", email=f"draft_{uuid.uuid4()}@example.com")
@@ -716,7 +717,8 @@ async def test_api_generate_and_approve_draft_reply(db_session: AsyncSession):
         )
         assert approve_resp.status_code == 200
         approve_data = approve_resp.json()
-        assert approve_data["status"] == "APPROVED"
+        assert approve_data["status"] == approve_data["execution"]["status"] == "FAILED"
+        assert approve_data["execution"].get("provider_message_id") is None
         assert "execution" in approve_data
 
     app.dependency_overrides.clear()

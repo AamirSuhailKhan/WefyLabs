@@ -1,0 +1,26 @@
+{
+  "asgi_requests": [
+    {
+      "method": "GET",
+      "path": "/configuration",
+      "handler": "current-config"
+    },
+    {
+      "method": "POST",
+      "path": "/compare",
+      "handler": "current-compare"
+    },
+    {
+      "method": "GET",
+      "path": "/demand-intelligence",
+      "handler": "legacy-demand"
+    },
+    {
+      "method": "GET",
+      "path": "/synthetic-lead",
+      "handler": "legacy-lead"
+    }
+  ],
+  "unique_operations": 4,
+  "original_legacy_routes_preserved": true
+}

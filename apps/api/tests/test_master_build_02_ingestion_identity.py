@@ -23,7 +23,9 @@ from datetime import datetime, timezone
 from sqlalchemy import select, and_, func
 
 from app.models.broker import Broker
+from app.models.organization import Organization, OrganizationMember
 from app.models.lead import Lead
+from app.models.crm_models import Activity
 from app.models.acquisition_models import (
     LeadSource, LeadAcquisitionEvent, SourceAttribution
 )
@@ -37,6 +39,7 @@ from app.modules.lead_acquisition.services.normalization_service import (
     normalize_phone, normalize_email, PhoneNormalizationResult
 )
 from app.modules.lead_acquisition.services.universal_intake_service import UniversalIntakeService
+from app.modules.lead_acquisition.services.property_reference_service import resolve_property_reference
 from app.modules.lead_acquisition.connectors.indiamart_connector import IndiaMartConnector
 from app.modules.lead_acquisition.connectors.ninety_nine_acres_connector import NinetyNineAcresConnector
 
@@ -72,6 +75,12 @@ async def setup_brokers(db_session, tenant_1_id, tenant_2_id):
         city="Mumbai"
     )
     db_session.add_all([broker_1, broker_2])
+    await db_session.flush()
+    for broker in (broker_1, broker_2):
+        db_session.add(Organization(id=broker.id, name="Synthetic persisted tenant", slug="intake-" + broker.id.hex))
+    await db_session.flush()
+    for broker in (broker_1, broker_2):
+        db_session.add(OrganizationMember(organization_id=broker.id, broker_id=broker.id, role="owner"))
     await db_session.commit()
     return broker_1, broker_2
 
@@ -434,18 +443,25 @@ class TestCrossChannelIdentityDeduplication:
         assert res_indiamart.lead_id == lead_id_meta
 
         # ── Step 4: 99acres Ingestion with 91 prefix ──
+        reference = await resolve_property_reference(db_session, tenant_1_id, "PROP-DLF-01")
+        assert reference.status == "unresolved" and reference.property_id is None
         dto_99acres = CanonicalLeadIntakeDTO(
             source_type=UniversalSourceType.NINETY_NINE_ACRES,
             external_source="99acres",
             external_lead_id="99a_enq_004",
             name="Arjun Kapoor",
             phone="919876599999",  # 91 prefix
-            property_id="PROP-DLF-01",
+            property_id=reference.property_id,
+            property_interest=reference.submitted_reference,
             idempotency_key="99acres:99a_enq_004",
         )
         res_99acres = await u_svc.ingest_lead(organization_id=tenant_1_id, dto=dto_99acres)
         assert res_99acres.is_duplicate is True
         assert res_99acres.lead_id == lead_id_meta
+        inquiries = list((await db_session.scalars(select(Activity).where(
+            Activity.lead_id == uuid.UUID(lead_id_meta), Activity.activity_type == "unverified_inquiry",
+        ))).all())
+        assert any(row.activity_data.get("property_interest") == "PROP-DLF-01" and row.activity_data.get("property_id") is None for row in inquiries)
 
         # Re-check identity node
         await db_session.refresh(identity_node)
@@ -645,18 +661,25 @@ class TestSection47GoldenPathE2E:
         assert res_im.lead_id == golden_lead_id
 
         # ── Stage 5: 99acres Ingestion with 91 prefix ──
+        reference = await resolve_property_reference(db_session, tenant_1_id, "PROP-DLF-PRIVANA")
+        assert reference.status == "unresolved" and reference.property_id is None
         acres_dto = CanonicalLeadIntakeDTO(
             source_type=UniversalSourceType.NINETY_NINE_ACRES,
             external_source="99acres",
             external_lead_id="99a_lead_005",
             name="Kabir Khan",
             phone="919900112233",  # 91 prefix
-            property_id="PROP-DLF-PRIVANA",
+            property_id=reference.property_id,
+            property_interest=reference.submitted_reference,
             idempotency_key="99acres:99a_lead_005",
         )
         res_acres = await u_svc.ingest_lead(organization_id=tenant_1_id, dto=acres_dto)
         assert res_acres.is_duplicate is True
         assert res_acres.lead_id == golden_lead_id
+        inquiries = list((await db_session.scalars(select(Activity).where(
+            Activity.lead_id == uuid.UUID(golden_lead_id), Activity.activity_type == "unverified_inquiry",
+        ))).all())
+        assert any(row.activity_data.get("property_interest") == "PROP-DLF-PRIVANA" and row.activity_data.get("property_id") is None for row in inquiries)
 
         # ── Final Invariant Verifications ──
         # 1. Single Lead in Database for this tenant
@@ -683,5 +706,6 @@ class TestSection47GoldenPathE2E:
         assert len(outbox_events) >= 2  # Created + reengaged
         event_types = [e.event_type for e in outbox_events]
         assert "lead.ingested" in event_types
-        assert "lead.reengaged" in event_types
+        assert "lead.unverified_inquiry_received" in event_types
+        assert "lead.reengaged" not in event_types
 

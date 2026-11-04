@@ -21,7 +21,8 @@ import pytest
 from sqlalchemy import select
 
 from app.models.communication_models import ChannelMessage, OutboundQueue
-from app.models.follow_up_models import FollowUpExecution
+from app.models.follow_up_models import FollowUpExecution, CommunicationConsent
+from app.models.organization import Organization
 from app.modules.follow_up import tasks as followup_tasks
 
 
@@ -36,6 +37,15 @@ class _SessionCtx:
 
     async def __aexit__(self, exc_type, exc, tb):
         return False
+
+
+@pytest.fixture(autouse=True)
+async def scoped_followup_lead(db_session, test_broker, test_lead, outbound_business_hours):
+    org = Organization(id=test_broker.id, name="Synthetic worker tenant", slug="worker-" + uuid.uuid4().hex)
+    db_session.add(org)
+    test_lead.organization_id = org.id
+    db_session.add(CommunicationConsent(lead_id=str(test_lead.id), organization_id=str(org.id), channel="WHATSAPP", status="OPTED_IN"))
+    await db_session.commit()
 
 
 @pytest.fixture
@@ -120,7 +130,7 @@ async def test_worker_dispatches_due_execution_through_hub(worker_multiplexer, t
 
     refreshed = await _reload(worker_multiplexer, execution_id)
     assert refreshed.status == "DISPATCHED"
-    assert refreshed.executed_at is not None
+    assert refreshed.executed_at is None  # Queued through the Hub, not yet sent.
 
     messages = await _all_messages(worker_multiplexer)
     assert len(messages) == 1
@@ -207,6 +217,7 @@ async def test_stale_claim_is_reclaimed(worker_multiplexer, test_broker, test_le
         worker_multiplexer, test_broker, test_lead,
         status=followup_tasks.CLAIMED_STATUS,
         scheduled_for_utc=datetime.now(timezone.utc) - (followup_tasks.STALE_CLAIM_GRACE + timedelta(minutes=5)),
+        updated_at=datetime.now(timezone.utc) - (followup_tasks.STALE_CLAIM_GRACE + timedelta(minutes=5)),
     )
     execution_id = execution.id
 
@@ -228,6 +239,25 @@ async def test_future_execution_is_not_dispatched(worker_multiplexer, test_broke
 
     assert summary["claimed"] == 0
     assert await _all_messages(worker_multiplexer) == []
+
+
+async def test_overdue_schedule_does_not_make_a_fresh_claim_stale(worker_multiplexer, test_broker, test_lead, monkeypatch):
+    _set_dispatch_flag(monkeypatch, True)
+    await _make_execution(worker_multiplexer, test_broker, test_lead,
+        status=followup_tasks.CLAIMED_STATUS,
+        scheduled_for_utc=datetime.now(timezone.utc) - timedelta(days=2))
+    summary = await followup_tasks.dispatch_due_follow_up_executions()
+    assert summary["claimed"] == summary["dispatched"] == 0
+
+
+async def test_rollback_for_invalid_first_row_does_not_expire_remaining_batch(worker_multiplexer, test_broker, test_lead, monkeypatch):
+    _set_dispatch_flag(monkeypatch, True)
+    await _make_execution(worker_multiplexer, test_broker, test_lead, message_body="",
+        scheduled_for_utc=datetime.now(timezone.utc) - timedelta(minutes=10))
+    await _make_execution(worker_multiplexer, test_broker, test_lead)
+    summary = await followup_tasks.dispatch_due_follow_up_executions()
+    assert summary["claimed"] == 2 and summary["suppressed"] == 1 and summary["dispatched"] == 1
+    assert len(await _all_messages(worker_multiplexer)) == 1
 
 
 # ─── 5. Celery registration ───────────────────────────────────────────────────

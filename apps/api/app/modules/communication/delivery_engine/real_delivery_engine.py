@@ -16,6 +16,7 @@ import logging
 import random
 import time
 import uuid
+import weakref
 from datetime import datetime, timezone, timedelta
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -75,15 +76,17 @@ from app.modules.communication.monitoring.delivery_metrics import (
 logger = logging.getLogger("wefylabs.communication.delivery_engine")
 
 # In-memory execution lease lock registry to prevent race conditions across concurrent workers
-_execution_locks: Dict[str, asyncio.Lock] = {}
-_locks_mutex = asyncio.Lock()
+_execution_locks = weakref.WeakValueDictionary()
 
 
 async def _get_execution_lock(idempotency_key: str) -> asyncio.Lock:
-    async with _locks_mutex:
-        if idempotency_key not in _execution_locks:
-            _execution_locks[idempotency_key] = asyncio.Lock()
-        return _execution_locks[idempotency_key]
+    # Event-loop scoped and released when callers no longer hold the lock.
+    key = (asyncio.get_running_loop(), idempotency_key)
+    lock = _execution_locks.get(key)
+    if lock is None:
+        lock = asyncio.Lock()
+        _execution_locks[key] = lock
+    return lock
 
 
 class RealDeliveryEngine:
@@ -102,6 +105,28 @@ class RealDeliveryEngine:
         self.channel_manager = channel_manager or get_channel_manager()
         self.consent_guard = ConsentGuard(db)
         self.fatigue_guard = FatigueGuard(db)
+
+    @staticmethod
+    def _replay_status(status: str) -> SalesActionStatus:
+        value = (status or "").upper()
+        if value in ("SCHEDULED", "PENDING", "PROCESSING", "DISPATCHING", "DISPATCHED", "ACCEPTED", "SUBMITTED"):
+            return SalesActionStatus.QUEUED
+        try:
+            return SalesActionStatus(value)
+        except ValueError:
+            return SalesActionStatus.HUMAN_REVIEW
+
+    async def _conversation_id(self, lead: Lead, organization_id: str) -> str:
+        conversation = await self.db.scalar(select(OmnichannelConversation).where(
+            OmnichannelConversation.organization_id == organization_id,
+            OmnichannelConversation.lead_id == str(lead.id),
+            OmnichannelConversation.status == "active",
+        ).order_by(OmnichannelConversation.created_at).limit(1))
+        if conversation is None:
+            conversation = OmnichannelConversation(organization_id=organization_id, lead_id=str(lead.id))
+            self.db.add(conversation)
+            await self.db.flush()
+        return conversation.id
 
     @classmethod
     def compute_idempotency_key(
@@ -151,6 +176,15 @@ class RealDeliveryEngine:
 
 
         # ── 1. Non-outbound Actions (NO_ACTION, PAUSE_OUTREACH, MARK_DORMANT) ──
+        persisted = await self.db.scalar(select(Lead).where(Lead.id == lead.id).with_for_update().execution_options(populate_existing=True))
+        if persisted is None or persisted.deleted_at is not None or str(decision.lead_id) != str(lead.id) or (
+            persisted.organization_id is not None and str(persisted.organization_id) != str(org_id)
+        ) or (
+            persisted.organization_id is None and (persisted.broker_id != broker.id or str(org_id) != str(broker.id))
+        ):
+            raise ValueError("Lead is not available in this organization")
+        lead = persisted
+
         if action_type in (SalesActionType.NO_ACTION, SalesActionType.PAUSE_OUTREACH, SalesActionType.MARK_DORMANT):
             return SalesActionExecutionResultDTO(
                 action_id=decision.action_id,
@@ -195,8 +229,8 @@ class RealDeliveryEngine:
                     f"[RealDeliveryEngine] Duplicate execution detected for key={idempotency_key}. "
                     f"Returning existing status={existing_msg.delivery_status} provider_msg_id={existing_msg.provider_message_id}"
                 )
-                status_mapped = SalesActionStatus.SENT if existing_msg.delivery_status in ("sent", "delivered", "read") else SalesActionStatus.COMPLETED
-                return SalesActionExecutionResultDTO(
+                status_mapped = self._replay_status(existing_msg.delivery_status)
+                replay = SalesActionExecutionResultDTO(
                     action_id=decision.action_id,
                     lead_id=str(lead.id),
                     organization_id=org_id,
@@ -205,15 +239,36 @@ class RealDeliveryEngine:
                     channel=existing_msg.channel,
                     provider=existing_msg.provider_name or "unknown",
                     provider_message_id=existing_msg.provider_message_id,
-                    executed_at=existing_msg.created_at or datetime.now(timezone.utc),
+                    executed_at=None if status_mapped == SalesActionStatus.QUEUED else (existing_msg.sent_at or existing_msg.failed_at or existing_msg.created_at),
                     details={"deduplicated": True, "existing_message_id": existing_msg.id},
                 )
+                await self.db.commit()
+                return replay
+
+            delayed_id = str(uuid.uuid5(uuid.NAMESPACE_URL, f"wefylabs:sales-delay:{idempotency_key}"))
+            delayed = await self.db.scalar(select(FollowUpExecution).where(
+                FollowUpExecution.id == delayed_id,
+                FollowUpExecution.organization_id == org_id,
+                FollowUpExecution.lead_id == str(lead.id),
+            ))
+            if delayed is not None:
+                replay = SalesActionExecutionResultDTO(
+                    action_id=decision.action_id, lead_id=str(lead.id), organization_id=org_id,
+                    action_type=action_type, status=self._replay_status(delayed.status),
+                    channel=channel_str, provider="scheduler", executed_at=delayed.executed_at,
+                    details={"deduplicated": True, "execution_id": delayed.id,
+                             "scheduled_for_utc": delayed.scheduled_for_utc.isoformat()},
+                )
+                await self.db.commit()
+                return replay
 
             # ── 5. EXECUTION-TIME SAFETY RE-CHECKS (Precedence-Ordered Guards) ─
 
             # 5.1. Terminal Lead State Re-check
-            stage = (lead.pipeline_stage or lead.status or "new").upper()
-            if stage in ("CONVERTED", "LOST", "DO_NOT_CONTACT", "CLOSED"):
+            stages = {(value or "").upper() for value in (lead.pipeline_stage, lead.status)}
+            terminal = stages.intersection({"CONVERTED", "LOST", "DO_NOT_CONTACT", "CLOSED", "CLOSED_WON", "CLOSED_LOST", "WON", "ARCHIVED"})
+            stage = next(iter(sorted(terminal)), "")
+            if terminal:
                 logger.warning(f"[RealDeliveryEngine] Execution-time TERMINAL STATE BLOCK for lead {lead.id} ({stage}).")
                 return await self._record_blocked_execution(
                     decision=decision,
@@ -318,21 +373,11 @@ class RealDeliveryEngine:
                     f"[RealDeliveryEngine] Delivery of action {action_type.value} BLOCKED by Phase 2 Governance: "
                     f"{policy_decision.block_reason}"
                 )
-                await self._record_execution_audit(
-                    decision=decision,
-                    lead=lead,
-                    broker=broker,
-                    channel=channel_enum,
-                    status=SalesActionStatus.BLOCKED,
-                    provider_name="PHASE2_GOVERNANCE_BLOCKED",
-                    idempotency_key=idempotency_key,
-                    message_text=message_text,
-                    details={
-                        "governance_blocked": True,
-                        "reason": policy_decision.block_reason,
-                        "execution_mode": policy_decision.execution_mode.value,
-                        "provider_called": False,
-                    },
+                await self._record_blocked_execution(
+                    decision=decision, lead=lead, broker=broker, channel=channel_enum,
+                    idempotency_key=idempotency_key, message_text=message_text,
+                    blocked_reason=policy_decision.block_reason or "Governance policy denied delivery",
+                    delivery_status=DeliveryStatusEnum.BLOCKED,
                 )
                 return SalesActionExecutionResultDTO(
                     action_id=decision.action_id,
@@ -395,7 +440,7 @@ class RealDeliveryEngine:
             outbound_msg_id = str(uuid.uuid4())
             outbound_dto = OutboundMessageDTO(
                 message_id=outbound_msg_id,
-                conversation_id=str(lead.id),
+                conversation_id=await self._conversation_id(lead, org_id),
                 organization_id=org_id,
                 channel=provider_key,
                 provider_name=provider.provider_name,
@@ -408,11 +453,43 @@ class RealDeliveryEngine:
 
             # ── 7. Dispatch via Real Provider ──────────────────────────────────
             start_time = time.time()
-            provider_resp: ProviderResponse = await provider.send(outbound_dto)
+            try:
+                provider_resp: ProviderResponse = await asyncio.wait_for(provider.send(outbound_dto), timeout=25.0)
+            except Exception as error:
+                logger.warning("Provider outcome unconfirmed (%s)", type(error).__name__)
+                return await self._record_failed_execution(
+                    decision=decision, lead=lead, broker=broker, channel=channel_enum,
+                    provider_name=provider.provider_name, idempotency_key=idempotency_key,
+                    message_text=message_text, error_code="UNCONFIRMED_DELIVERY",
+                    error_msg="Provider outcome could not be confirmed; review before retrying",
+                    delivery_status=DeliveryStatusEnum.UNKNOWN, uncertain=True,
+                )
             latency_seconds = time.time() - start_time
             COMMUNICATION_LATENCY_HISTOGRAM.labels(org_hash=org_hash, channel=channel_str).observe(latency_seconds)
 
             # ── 8. Process & Persist Truthful Result ───────────────────────────
+            if provider_resp.success and provider_resp.provider_message_id and provider_resp.delivery_status in (
+                DeliveryStatusEnum.PENDING, DeliveryStatusEnum.QUEUED, DeliveryStatusEnum.SUBMITTED, DeliveryStatusEnum.ACCEPTED,
+            ):
+                return await self._record_failed_execution(
+                    decision=decision, lead=lead, broker=broker, channel=channel_enum,
+                    provider_name=provider.provider_name, idempotency_key=idempotency_key,
+                    message_text=message_text, error_code="", error_msg="",
+                    delivery_status=provider_resp.delivery_status, provider_message_id=provider_resp.provider_message_id,
+                    pending=True,
+                )
+            if provider_resp.success and (
+                not provider_resp.provider_message_id or provider_resp.delivery_status not in (
+                    DeliveryStatusEnum.SENT, DeliveryStatusEnum.DELIVERED, DeliveryStatusEnum.READ,
+                )
+            ):
+                return await self._record_failed_execution(
+                    decision=decision, lead=lead, broker=broker, channel=channel_enum,
+                    provider_name=provider.provider_name, idempotency_key=idempotency_key,
+                    message_text=message_text, error_code="UNCONFIRMED_DELIVERY",
+                    error_msg="Provider did not confirm a sent message; review before retrying",
+                    delivery_status=DeliveryStatusEnum.UNKNOWN, uncertain=True, provider_message_id=provider_resp.provider_message_id,
+                )
             if provider_resp.success:
                 return await self._record_successful_execution(
                     decision=decision,
@@ -551,7 +628,7 @@ class RealDeliveryEngine:
         # 3. Persist ChannelMessage for unified timeline & deduplication
         channel_msg = ChannelMessage(
             id=msg_id,
-            conversation_id=str(lead.id),
+            conversation_id=await self._conversation_id(lead, org_id),
             organization_id=org_id,
             lead_id=str(lead.id),
             channel=channel.value.lower(),
@@ -620,6 +697,9 @@ class RealDeliveryEngine:
         error_msg: str,
         delivery_status: DeliveryStatusEnum,
         retryable: bool = False,
+        uncertain: bool = False,
+        pending: bool = False,
+        provider_message_id: Optional[str] = None,
     ) -> SalesActionExecutionResultDTO:
         org_id = decision.organization_id
         org_hash = mask_org_id(org_id)
@@ -627,7 +707,7 @@ class RealDeliveryEngine:
         exec_id = str(uuid.uuid4())
         msg_id = str(uuid.uuid4())
 
-        status_val = SalesActionStatus.FAILED.value
+        status_val = SalesActionStatus.QUEUED.value if pending else (SalesActionStatus.HUMAN_REVIEW.value if uncertain else SalesActionStatus.FAILED.value)
 
         execution = FollowUpExecution(
             id=exec_id,
@@ -638,7 +718,7 @@ class RealDeliveryEngine:
             reason_type=decision.action_type.value,
             status=status_val,
             scheduled_for_utc=now_utc,
-            executed_at=now_utc,
+            executed_at=None if pending else now_utc,
             recipient_identifier=lead.phone or lead.email or "customer",
             message_subject=decision.draft_message_subject,
             message_body=message_text,
@@ -649,11 +729,12 @@ class RealDeliveryEngine:
         # Record failed ChannelMessage
         channel_msg = ChannelMessage(
             id=msg_id,
-            conversation_id=str(lead.id),
+            conversation_id=await self._conversation_id(lead, org_id),
             organization_id=org_id,
             lead_id=str(lead.id),
             channel=channel.value.lower(),
             provider_name=provider_name,
+            provider_message_id=provider_message_id,
             direction="outbound",
             message_type="text",
             content=message_text,
@@ -662,35 +743,39 @@ class RealDeliveryEngine:
             recipient_identifier=lead.phone or lead.email or "customer",
             sent_by_ai=True,
             idempotency_key=idempotency_key,
-            delivery_status="failed",
-            failed_at=now_utc,
-            failure_reason=error_msg,
+            delivery_status=delivery_status.value.lower() if pending else ("unknown" if uncertain else "failed"),
+            failed_at=None if pending or uncertain else now_utc,
+            failure_reason=None if pending else error_msg,
         )
         self.db.add(channel_msg)
 
         await self.db.commit()
 
-        COMMUNICATION_SEND_FAILURE_TOTAL.labels(
-            org_hash=org_hash,
-            channel=channel.value.lower(),
-            provider=provider_name,
-            error_code=error_code[:32],
-        ).inc()
+        if not pending:
+            COMMUNICATION_SEND_FAILURE_TOTAL.labels(
+                org_hash=org_hash,
+                channel=channel.value.lower(),
+                provider=provider_name,
+                error_code=error_code[:32],
+            ).inc()
 
         return SalesActionExecutionResultDTO(
             action_id=decision.action_id,
             lead_id=str(lead.id),
             organization_id=org_id,
             action_type=decision.action_type,
-            status=SalesActionStatus.FAILED,
+            status=SalesActionStatus(status_val),
+            provider_message_id=provider_message_id,
             channel=channel.value,
             provider=provider_name,
-            executed_at=now_utc,
+            executed_at=None if pending else now_utc,
             details={
                 "error": error_msg,
                 "error_code": error_code,
                 "delivery_status": delivery_status.value,
-                "retryable": retryable,
+                "retryable": False if uncertain or pending else retryable,
+                "delivery_unknown": uncertain,
+                "provider_accepted": pending,
                 "configuration_required": delivery_status == DeliveryStatusEnum.CONFIGURATION_REQUIRED,
             },
         )
@@ -759,15 +844,15 @@ class RealDeliveryEngine:
         now_utc = datetime.now(timezone.utc)
 
         execution = FollowUpExecution(
-            id=str(uuid.uuid4()),
+            id=str(uuid.uuid5(uuid.NAMESPACE_URL, f"wefylabs:sales-delay:{idempotency_key}")),
             lead_id=str(lead.id),
             organization_id=org_id,
             broker_id=str(broker.id),
             channel=channel.value,
             reason_type=decision.action_type.value,
-            status=SalesActionStatus.QUEUED.value,
+            status="SCHEDULED",
             scheduled_for_utc=scheduled_utc,
-            executed_at=now_utc,
+            executed_at=None,
             recipient_identifier=lead.phone or "customer",
             message_body=message_text,
             grounded_facts=[{"idempotency_key": idempotency_key, "scheduled_reason": scheduled_reason}],
@@ -787,6 +872,6 @@ class RealDeliveryEngine:
             status=SalesActionStatus.QUEUED,
             channel=channel.value,
             provider="scheduler",
-            executed_at=now_utc,
-            details={"scheduled_for_utc": scheduled_utc.isoformat(), "reason": scheduled_reason},
+            executed_at=None,
+            details={"execution_id": execution.id, "scheduled_for_utc": scheduled_utc.isoformat(), "reason": scheduled_reason},
         )

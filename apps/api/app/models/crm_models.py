@@ -196,7 +196,7 @@ class Commitment(Base):
 
     id = Column(String(36), primary_key=True, default=_gen_uuid)
     organization_id = Column(String(36), nullable=False, index=True)
-    lead_id = Column(String(36), nullable=False, index=True)
+    lead_id = Column(UUIDType, ForeignKey("leads.id", ondelete="CASCADE"), nullable=False, index=True)
     conversation_id = Column(String(36), nullable=True, index=True)
     source_message_id = Column(String(100), nullable=True)
 
@@ -221,8 +221,8 @@ class Commitment(Base):
     fulfilled_at = Column(DateTime(timezone=True), nullable=True)
     cancelled_at = Column(DateTime(timezone=True), nullable=True)
     notes = Column(Text, nullable=True)
-    created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
-    updated_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), onupdate=lambda: datetime.now(timezone.utc))
+    created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
+    updated_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), onupdate=lambda: datetime.now(timezone.utc), nullable=False)
 
     __table_args__ = (
         Index("ix_commitments_lead_status", "lead_id", "status"),

@@ -15,7 +15,7 @@ from typing import Any, Dict, List, Optional, Union
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.infrastructure.tenancy.scope import as_organization_uuid, require_organization_id
-from app.modules.ai_agent.llm_router.adapters.google_adapter import GoogleAdapter
+from app.modules.ai_agent.llm_router.provider_factory import configured_router
 from app.modules.ai_agent.llm_router.base_adapter import LLMResponse
 from app.modules.ai_agent.llm_router.router import LLMRouter
 
@@ -101,6 +101,10 @@ class ModelRouter:
 
     def select(self, task_type: str, *, structured: bool = False, tool_calling: bool = False) -> str:
         from app.config import settings
+        if settings.AI_PROVIDER != "gemini":
+            return settings.AI_MODEL or ""
+        if settings.AI_MODEL:
+            return settings.AI_MODEL
         full_model = getattr(settings, "GEMINI_MODEL", "gemini-2.5-flash") or "gemini-2.5-flash"
 
         # Tool calling always requires the full model
@@ -122,11 +126,7 @@ class AIGateway:
 
     def _build_router(self, model: str) -> Optional[LLMRouter]:
         from app.config import settings
-        api_key = (getattr(settings, "GEMINI_API_KEY", None) or "").strip()
-        if not api_key or api_key.startswith("placeholder") or api_key == "mock-gemini-key":
-            return None
-        primary = GoogleAdapter(api_key=api_key, model=model)
-        return LLMRouter(primary=primary)
+        return configured_router(settings, model)
 
     async def complete(
         self,
@@ -156,13 +156,14 @@ class AIGateway:
         model = self.model_router.select(task_type, structured=expect_json, tool_calling=bool(tools))
         router = self._build_router(model)
         if router is None:
+            from app.config import settings
             result = AIGatewayResult(
                 status=OperationStatus.CONFIGURATION_REQUIRED,
                 request_id=request_id,
-                provider="google",
+                provider=settings.AI_PROVIDER,
                 model=model,
                 error_code="CONFIGURATION_REQUIRED",
-                error_message="GEMINI_API_KEY is not configured for production AI calls.",
+                error_message="The selected AI provider requires server credentials and a model configuration.",
             )
             await self._persist(org_uuid, actor_id, feature, task_type, result, prompt_version)
             return result
@@ -173,7 +174,7 @@ class AIGateway:
             max_tokens=max_tokens,
             temperature=temperature,
         )
-        if not llm.success:
+        if not llm.success or llm.provider == "rule_fallback" or not (llm.content or llm.tool_calls):
             status = OperationStatus.PROVIDER_UNAVAILABLE
             if llm.error and "not configured" in llm.error.lower():
                 status = OperationStatus.CONFIGURATION_REQUIRED
@@ -273,7 +274,8 @@ class AIGateway:
                 tool_count=len(result.tool_calls),
                 request_id=result.request_id,
             )
-            self.db.add(record)
-            await self.db.flush()
+            async with self.db.begin_nested():
+                self.db.add(record)
+                await self.db.flush()
         except Exception as exc:
-            logger.warning("[AIGateway] failed to persist AIRequestRecord: %s", exc)
+            logger.warning("[AIGateway] failed to persist AIRequestRecord (%s)", type(exc).__name__)

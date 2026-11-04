@@ -102,15 +102,14 @@ async def get_buying_signals(
     """
     org_id = tenant.organization_id
     service = ResponseIntelligenceService(db)
-    await service._validate_lead_tenant(lead_id, org_id, current_broker)
-
-    from app.modules.conversation_intelligence.taxonomies import BuyingSignalLevel
-    return BuyingSignalDTO(
-        level=BuyingSignalLevel.MEDIUM,
-        indicators=[],
-        evidence="Active CRM interaction history",
-        confidence=0.75,
-    )
+    lead = await service._validate_lead_tenant(lead_id, org_id, current_broker)
+    from sqlalchemy import select
+    from app.models.conversation import Conversation
+    from app.modules.conversation_intelligence.buying_signal_detector import BuyingSignalDetector
+    message = (await db.execute(select(Conversation.message).where(
+        Conversation.lead_id == lead.id, Conversation.direction == "inbound", Conversation.sender_type == "lead",
+    ).order_by(Conversation.created_at.desc()).limit(1))).scalar_one_or_none()
+    return BuyingSignalDetector.detect_signals(message or "")
 
 
 @router.get("/objections", response_model=List[ObjectionDTO], summary="Get detected customer objections")
@@ -214,8 +213,8 @@ async def approve_draft_reply(
     )
 
     return {
-        "status": "APPROVED",
+        "status": exec_res.status.value,
         "lead_id": lead_id,
-        "channel": channel,
+        "channel": exec_res.channel,
         "execution": exec_res.model_dump(),
     }

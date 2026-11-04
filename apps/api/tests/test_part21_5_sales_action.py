@@ -28,6 +28,7 @@ from app.dependencies import get_db
 from app.models.broker import Broker
 from app.models.lead import Lead
 from app.models.property_models import PropertyListing
+from app.models.organization import Organization, OrganizationMember
 from app.models.conversation import Conversation
 from app.models.calendar_models import SchedulingMeeting as Meeting
 from app.models.follow_up_models import (
@@ -76,21 +77,28 @@ from app.modules.sales_action.message_generator import SalesActionMessageGenerat
 async def test_nba_qualified_lead_offers_viewing(db_session: AsyncSession):
     """A qualified lead with verified matching properties must trigger OFFER_VIEWING."""
     broker = Broker(id=uuid.uuid4(), name="Agent Sarah", email=f"sarah_{uuid.uuid4()}@example.com")
-    org_id = str(broker.id)
+    organization = Organization(name="Synthetic viewing tenant", slug="viewing-" + uuid.uuid4().hex)
+    db_session.add_all([organization, broker])
+    await db_session.flush()
+    db_session.add(OrganizationMember(organization_id=organization.id, broker_id=broker.id, role="owner"))
+    org_id = str(organization.id)
     lead = Lead(
         id=uuid.uuid4(),
         broker_id=broker.id,
+        organization_id=organization.id,
         name="Tariq Mansour",
         phone="+971501112233",
         status="qualified",
         pipeline_stage="QUALIFIED",
         budget_max=3500000,
+        budget_currency="AED",
         preferred_locations=["Downtown Dubai"],
         property_type="Apartment",
     )
     property_item = PropertyListing(
         id=uuid.uuid4(),
         broker_id=broker.id,
+        organization_id=organization.id,
         title="Downtown Luxury 2BR",
         description="Spacious luxury apartment in Downtown Dubai",
         property_type="Apartment",
@@ -818,6 +826,7 @@ async def test_idempotent_evaluation_maintains_consistent_action(db_session: Asy
 
 
 @pytest.mark.asyncio
+@pytest.mark.usefixtures("outbound_business_hours")
 async def test_duplicate_execution_protection(db_session: AsyncSession):
     """Executing an action updates database records correctly."""
     broker = Broker(id=uuid.uuid4(), name="Agent Dan", email=f"dan_{uuid.uuid4()}@example.com")
@@ -920,6 +929,7 @@ async def test_message_generation_multilingual_arabic_hindi_english():
 # ─── SECTION I: Provider Truthfulness & Human Handoff Sales Brief ─────────────
 
 @pytest.mark.asyncio
+@pytest.mark.usefixtures("outbound_business_hours")
 async def test_truthful_execution_reporting_without_fabrication(db_session: AsyncSession):
     """Executor reports real provider attribution without mock fabrication."""
     broker = Broker(id=uuid.uuid4(), name="Agent Tara", email=f"tara_{uuid.uuid4()}@example.com")
@@ -932,8 +942,12 @@ async def test_truthful_execution_reporting_without_fabrication(db_session: Asyn
     service = SalesActionDomainService(db_session)
     res = await service.execute_sales_action("act-em", str(lead.id), org_id, custom_message="Email body", broker=broker)
 
-    assert res.channel == "WHATSAPP" or res.channel == "EMAIL"
-    assert res.provider is not None
+    # The isolated configuration has no enabled outbound provider and this lead
+    # has no email. A first-party recommendation must never claim an email/WA send.
+    assert res.channel == "IN_APP"
+    assert res.status == SalesActionStatus.FAILED
+    assert res.provider not in {"mock", "simulation", "whatsapp", "email"}
+    assert res.provider_message_id is None
 
 
 @pytest.mark.asyncio
@@ -1064,6 +1078,7 @@ async def test_api_evaluate_sales_action(db_session: AsyncSession):
 
 
 @pytest.mark.asyncio
+@pytest.mark.usefixtures("outbound_business_hours")
 async def test_api_approve_and_execute_sales_action(db_session: AsyncSession):
     """POST /approve and POST /execute work seamlessly via REST."""
     broker = Broker(id=uuid.uuid4(), name="Exec Agent", email=f"exec_{uuid.uuid4()}@example.com")

@@ -22,11 +22,15 @@ End-to-End Orchestrator Pipeline:
 """
 import time
 import uuid
+import hashlib
+import json
 import logging
 from typing import Dict, Any, Optional, List
 from datetime import datetime, timezone
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, and_, or_
+from app.infrastructure.tenancy.scope import require_organization_id
+from app.models.organization import OrganizationMember
 
 from app.models.lead import Lead
 from app.models.property_models import PropertyListing
@@ -102,25 +106,13 @@ class PropertyRecommendationService:
             if isinstance(dto.lead_id, str) and len(dto.lead_id) == 36
             else dto.lead_id
         )
-        broker_uuid = (
-            uuid.UUID(organization_id)
-            if isinstance(organization_id, str) and len(organization_id) == 36
-            else organization_id
+        broker_uuid = require_organization_id(organization_id)
+        members = select(OrganizationMember.broker_id).where(OrganizationMember.organization_id == broker_uuid)
+        stmt_lead = select(Lead).where(
+            Lead.id == lead_uuid, Lead.deleted_at.is_(None),
+            or_(Lead.organization_id == broker_uuid,
+                and_(Lead.organization_id.is_(None), Lead.broker_id.in_(members))),
         )
-
-        if isinstance(broker_uuid, uuid.UUID):
-            stmt_lead = select(Lead).where(
-                and_(
-                    Lead.id == lead_uuid,
-                    or_(
-                        Lead.organization_id == broker_uuid,
-                        Lead.broker_id == broker_uuid,
-                    ),
-                    Lead.deleted_at.is_(None)
-                )
-            )
-        else:
-            stmt_lead = select(Lead).where(Lead.id == lead_uuid, Lead.deleted_at.is_(None))
         res_lead = await self.db.execute(stmt_lead)
         lead = res_lead.scalars().first()
         if not lead:
@@ -155,6 +147,7 @@ class PropertyRecommendationService:
 
         # Check Cache if not force_refresh
         intel_hash = intelligence.content_hash if intelligence and intelligence.content_hash else "nohash"
+        intel_hash += hashlib.sha256(json.dumps(requirements.model_dump(), sort_keys=True).encode()).hexdigest()
         cache_key = compute_recommendation_cache_key(
             organization_id=organization_id,
             lead_id=str(dto.lead_id),
@@ -178,7 +171,7 @@ class PropertyRecommendationService:
         )
 
         # ── 6. 8-Dimensional Compatibility Scoring ───────────────────────────
-        eval_candidates = valid_candidates if valid_candidates else raw_candidates
+        eval_candidates = valid_candidates
         scored_items: List[Dict[str, Any]] = []
 
         if eval_candidates:

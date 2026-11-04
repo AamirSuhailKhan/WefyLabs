@@ -1,0 +1,14 @@
+{
+  "intake": {
+    "path": "apps\\api\\app\\modules\\lead_acquisition\\services\\universal_intake_service.py",
+    "sha256": "83d37e909c04f721a69a740954a00475e1cd1fcaf2e0f74f18cd75054e19b1fc"
+  },
+  "customer": {
+    "path": "apps\\api\\app\\modules\\customer_intelligence\\service.py",
+    "sha256": "9248346e9b940227007936c5c78cd7cb9c6249f949dba38b602c3d542dcca37e"
+  },
+  "provenance": {
+    "path": "apps\\api\\app\\modules\\memory\\provenance\\provenance_tracker.py",
+    "sha256": "85be9a9c16cdeabe0158226445ebf817975f2989ea65ffcac7d50c8368d1ad67"
+  }
+}

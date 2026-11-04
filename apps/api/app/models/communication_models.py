@@ -844,8 +844,12 @@ class CanonicalMessageStatus:
 # Valid state transitions enforced by the canonical communication engine
 VALID_STATUS_TRANSITIONS: dict[str, set[str]] = {
     "created": {"queued", "sending", "failed"},
-    "queued": {"sending", "sent", "failed"},
-    "sending": {"sent", "failed"},
+    "queued": {"sending", "sent", "delivered", "read", "failed"},
+    "sending": {"sent", "delivered", "read", "failed"},
+    "pending": {"sent", "delivered", "read", "failed"},
+    "submitted": {"sent", "delivered", "read", "failed"},
+    "accepted": {"sent", "delivered", "read", "failed"},
+    "unknown": {"sent", "delivered", "read", "failed"},
     "sent": {"delivered", "read", "failed"},
     "delivered": {"read", "failed"},
     "read": set(),  # Terminal delivery success
@@ -914,6 +918,7 @@ class WebhookEventClaim(Base):
         UniqueConstraint(
             "provider", "organization_id", "provider_event_id",
             name="uq_webhook_event_claim_provider_org_event",
+            postgresql_nulls_not_distinct=True,
         ),
     )
 

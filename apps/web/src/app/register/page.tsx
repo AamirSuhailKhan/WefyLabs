@@ -181,12 +181,12 @@ function RegisterContent() {
 
         <form onSubmit={handleSubmit} className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           <div className="sm:col-span-2">
-            <label className="block text-xs font-bold text-[#1A1A1A] uppercase tracking-wider mb-2 font-mono">
+            <label htmlFor="register-name" className="block text-xs font-bold text-[#1A1A1A] uppercase tracking-wider mb-2 font-mono">
               Full Name <span className="text-[#DC2626]">*</span>
             </label>
             <div className="relative group">
               <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#A0A0A0] group-focus-within:text-[#1A1A1A] transition-colors" />
-              <input
+              <input id="register-name" name="name" autoComplete="name"
                 type="text"
                 required
                 value={formData.name}
@@ -198,12 +198,12 @@ function RegisterContent() {
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#1A1A1A] uppercase tracking-wider mb-2 font-mono">
+            <label htmlFor="register-email" className="block text-xs font-bold text-[#1A1A1A] uppercase tracking-wider mb-2 font-mono">
               Email Address <span className="text-[#DC2626]">*</span>
             </label>
             <div className="relative group">
               <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#A0A0A0] group-focus-within:text-[#1A1A1A] transition-colors" />
-              <input
+              <input id="register-email" name="email" autoComplete="email"
                 type="email"
                 required
                 value={formData.email}
@@ -215,12 +215,12 @@ function RegisterContent() {
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#1A1A1A] uppercase tracking-wider mb-2 font-mono">
+            <label htmlFor="register-password" className="block text-xs font-bold text-[#1A1A1A] uppercase tracking-wider mb-2 font-mono">
               Password <span className="text-[#DC2626]">*</span>
             </label>
             <div className="relative group">
               <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#A0A0A0] group-focus-within:text-[#1A1A1A] transition-colors" />
-              <input
+              <input id="register-password" name="password" autoComplete="new-password"
                 type="password"
                 required
                 value={formData.password}
@@ -232,12 +232,12 @@ function RegisterContent() {
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#1A1A1A] uppercase tracking-wider mb-2 font-mono">
+            <label htmlFor="register-phone" className="block text-xs font-bold text-[#1A1A1A] uppercase tracking-wider mb-2 font-mono">
               Phone Number <span className="text-[#DC2626]">*</span>
             </label>
             <div className="relative group">
               <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#A0A0A0] group-focus-within:text-[#1A1A1A] transition-colors" />
-              <input
+              <input id="register-phone" name="phone" autoComplete="tel"
                 type="tel"
                 required
                 value={formData.phone}
@@ -249,12 +249,12 @@ function RegisterContent() {
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#1A1A1A] uppercase tracking-wider mb-2 font-mono">
+            <label htmlFor="register-whatsapp_number" className="block text-xs font-bold text-[#1A1A1A] uppercase tracking-wider mb-2 font-mono">
               WhatsApp
             </label>
             <div className="relative group">
               <MessageSquare className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#A0A0A0] group-focus-within:text-[#1A1A1A] transition-colors" />
-              <input
+              <input id="register-whatsapp_number" name="whatsapp_number" autoComplete="tel"
                 type="tel"
                 value={formData.whatsapp_number}
                 onChange={(e) => setFormData({ ...formData, whatsapp_number: e.target.value })}
@@ -265,12 +265,12 @@ function RegisterContent() {
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#1A1A1A] uppercase tracking-wider mb-2 font-mono">
+            <label htmlFor="register-agency_name" className="block text-xs font-bold text-[#1A1A1A] uppercase tracking-wider mb-2 font-mono">
               Agency Name
             </label>
             <div className="relative group">
               <Building className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#A0A0A0] group-focus-within:text-[#1A1A1A] transition-colors" />
-              <input
+              <input id="register-agency_name" name="agency_name" autoComplete="organization"
                 type="text"
                 value={formData.agency_name}
                 onChange={(e) => setFormData({ ...formData, agency_name: e.target.value })}
@@ -281,12 +281,12 @@ function RegisterContent() {
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#1A1A1A] uppercase tracking-wider mb-2 font-mono">
+            <label htmlFor="register-city" className="block text-xs font-bold text-[#1A1A1A] uppercase tracking-wider mb-2 font-mono">
               City
             </label>
             <div className="relative group">
               <MapPin className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#A0A0A0] group-focus-within:text-[#1A1A1A] transition-colors" />
-              <input
+              <input id="register-city" name="city" autoComplete="address-level2"
                 type="text"
                 value={formData.city}
                 onChange={(e) => setFormData({ ...formData, city: e.target.value })}

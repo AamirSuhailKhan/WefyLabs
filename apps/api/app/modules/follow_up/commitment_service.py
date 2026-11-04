@@ -19,14 +19,12 @@ INVARIANTS:
 
 import logging
 import uuid
-from datetime import datetime, timezone, timedelta
-from typing import Optional, List
-
-from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select, and_
+from datetime import UTC, datetime, timedelta
 
 from app.models.crm_models import Commitment, Task
 from app.modules.follow_up.work_item_service import WorkItemService
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
 
 logger = logging.getLogger(__name__)
 
@@ -49,61 +47,21 @@ class CommitmentService:
         broker_id: str,
         commitment_text: str,
         commitment_type: str = "OTHER",
-        due_at: Optional[datetime] = None,
-        conversation_id: Optional[str] = None,
-        source_message_id: Optional[str] = None,
+        due_at: datetime | None = None,
+        conversation_id: str | None = None,
+        source_message_id: str | None = None,
     ) -> Commitment:
-        """
-        Record a commitment made by the company/agent to the customer.
-        Automatically creates a linked work item.
-
-        Example: "I'll send the brochure in 10 minutes."
-        """
-        now = datetime.now(timezone.utc)
-        effective_due = due_at or (now + timedelta(hours=1))
-
-        # Idempotency key prevents double-recording if same message is processed twice
-        idem_key = f"commitment:company:{source_message_id}" if source_message_id else None
-
-        # 1. Create the work item so there's an accountable task
-        work_item = await self.work_item_svc.create(
-            organization_id=organization_id,
-            broker_id=broker_id,
-            task_type=_commitment_type_to_task_type(commitment_type),
-            source="CUSTOMER_REQUEST",
-            title=f"Company commitment: {commitment_text[:80]}",
-            lead_id=lead_id,
-            reason=f"Company commitment recorded: {commitment_text}",
-            priority="high",
-            due_at=effective_due,
-            conversation_id=conversation_id,
-            source_message_id=source_message_id,
-            idempotency_key=idem_key,
+        return await self._record(
+            "COMPANY",
+            organization_id,
+            lead_id,
+            broker_id,
+            commitment_text,
+            commitment_type,
+            due_at,
+            conversation_id,
+            source_message_id,
         )
-        await self.db.flush()
-
-        # 2. Record the commitment
-        commitment = Commitment(
-            id=str(uuid.uuid4()),
-            organization_id=organization_id,
-            lead_id=lead_id,
-            conversation_id=conversation_id,
-            source_message_id=source_message_id,
-            owner="COMPANY",
-            commitment=commitment_text,
-            commitment_type=commitment_type,
-            due_at=effective_due,
-            status="PENDING",
-            work_item_id=work_item.id,
-        )
-        self.db.add(commitment)
-        await self.db.flush()
-
-        logger.info(
-            f"[Commitment] Company commitment recorded for lead {lead_id}: "
-            f"'{commitment_text[:60]}' due {effective_due.isoformat()}"
-        )
-        return commitment
 
     async def record_customer_commitment(
         self,
@@ -112,92 +70,227 @@ class CommitmentService:
         broker_id: str,
         commitment_text: str,
         commitment_type: str = "OTHER",
-        due_at: Optional[datetime] = None,
-        conversation_id: Optional[str] = None,
-        source_message_id: Optional[str] = None,
+        due_at: datetime | None = None,
+        conversation_id: str | None = None,
+        source_message_id: str | None = None,
     ) -> Commitment:
-        """
-        Record a commitment made by the CUSTOMER.
-
-        Example: "I'll send my salary documents tomorrow."
-
-        This creates a WAIT work item (not a sales task). The system
-        monitors whether the customer follows through.
-        """
-        now = datetime.now(timezone.utc)
-        effective_due = due_at or (now + timedelta(days=1))
-
-        # Create a WAIT work item — not a company action
-        work_item = await self.work_item_svc.create(
-            organization_id=organization_id,
-            broker_id=broker_id,
-            task_type="FOLLOW_UP",  # Monitor customer's promise
-            source="CUSTOMER_REQUEST",
-            title=f"Monitor customer commitment: {commitment_text[:80]}",
-            lead_id=lead_id,
-            reason=f"Customer committed: {commitment_text}. Monitor for follow-through.",
-            priority="normal",
-            due_at=effective_due + timedelta(hours=2),  # Check 2h after due
-            conversation_id=conversation_id,
-            source_message_id=source_message_id,
+        return await self._record(
+            "CUSTOMER",
+            organization_id,
+            lead_id,
+            broker_id,
+            commitment_text,
+            commitment_type,
+            due_at,
+            conversation_id,
+            source_message_id,
         )
-        await self.db.flush()
 
-        commitment = Commitment(
-            id=str(uuid.uuid4()),
+    async def _record(
+        self,
+        owner,
+        organization_id,
+        lead_id,
+        broker_id,
+        commitment_text,
+        commitment_type,
+        due_at,
+        conversation_id,
+        source_message_id,
+    ):
+        from hashlib import sha256
+
+        from app.models.lead import Lead
+
+        organization_id = str(uuid.UUID(str(organization_id)))
+        lead_pk, broker_pk = uuid.UUID(str(lead_id)), uuid.UUID(str(broker_id))
+        if (
+            not commitment_text
+            or not commitment_text.strip()
+            or len(commitment_text) > 4000
+        ):
+            raise ValueError(
+                "Commitment text must contain between 1 and 4000 characters."
+            )
+        if source_message_id is not None and (
+            not source_message_id.strip() or len(source_message_id) > 100
+        ):
+            raise ValueError(
+                "Source message reference must contain between 1 and 100 characters."
+            )
+        if due_at is not None:
+            if due_at.tzinfo is None:
+                raise ValueError("A commitment deadline must include a timezone.")
+            due_at = due_at.astimezone(UTC)
+        parent = await self.db.scalar(
+            select(Lead)
+            .where(
+                Lead.id == lead_pk,
+                Lead.organization_id == uuid.UUID(organization_id),
+                Lead.broker_id == broker_pk,
+                Lead.deleted_at.is_(None),
+            )
+            .with_for_update()
+            .execution_options(populate_existing=True)
+        )
+        if parent is None:
+            raise ValueError(
+                "Lead is not available in this organization for this broker."
+            )
+        if conversation_id:
+            from app.models.communication_models import OmnichannelConversation
+
+            conversation = await self.db.scalar(
+                select(OmnichannelConversation.id).where(
+                    OmnichannelConversation.id == conversation_id,
+                    OmnichannelConversation.organization_id == organization_id,
+                    OmnichannelConversation.lead_id == str(lead_pk),
+                )
+            )
+            if conversation is None:
+                raise ValueError("Conversation is not available for this lead.")
+        key = None
+        record_id = str(uuid.uuid4())
+        if source_message_id:
+            fingerprint = sha256(
+                f"{owner}:{commitment_type}:{commitment_text}".encode()
+            ).hexdigest()
+            key = f"commitment:{organization_id}:{lead_pk}:{source_message_id}:{fingerprint}"
+            record_id = str(uuid.uuid5(uuid.NAMESPACE_URL, key))
+            existing = await self.db.scalar(
+                select(Commitment)
+                .where(
+                    Commitment.id == record_id,
+                    Commitment.organization_id == organization_id,
+                )
+                .execution_options(populate_existing=True)
+            )
+            if existing is not None:
+                previous_due = existing.due_at
+                if previous_due is not None and previous_due.tzinfo is None:
+                    previous_due = previous_due.replace(tzinfo=UTC)
+                if previous_due != due_at:
+                    raise ValueError(
+                        "This source promise already has a different recorded deadline."
+                    )
+                return existing
+        now = datetime.now(UTC)
+        # Internal review timing is separate from the customer's stated deadline.
+        review_at = (
+            due_at + timedelta(hours=2) if owner == "CUSTOMER" and due_at else due_at
+        )
+        if review_at is None:
+            review_at = now + timedelta(hours=1 if owner == "COMPANY" else 24)
+        title = (
+            "Company commitment: "
+            if owner == "COMPANY"
+            else "Monitor customer commitment: "
+        ) + commitment_text[:80]
+        reason = f"{owner.title()} commitment recorded. " + (
+            "Review against the explicitly supplied deadline."
+            if due_at
+            else "No deadline was stated. Task timing is an internal review reminder; confirm the deadline."
+        )
+        item = await self.work_item_svc.create(
             organization_id=organization_id,
-            lead_id=lead_id,
+            broker_id=str(broker_pk),
+            lead_id=str(lead_pk),
+            task_type=_commitment_type_to_task_type(commitment_type)
+            if owner == "COMPANY" and due_at
+            else "INTERNAL_REVIEW",
+            source="CUSTOMER_REQUEST" if due_at else "WORKFLOW",
+            title=title,
+            reason=reason,
+            priority="high" if owner == "COMPANY" else "normal",
+            due_at=review_at,
             conversation_id=conversation_id,
             source_message_id=source_message_id,
-            owner="CUSTOMER",
+            idempotency_key=sha256(key.encode()).hexdigest() if key else None,
+        )
+        if (
+            str(item.lead_id) != str(lead_pk)
+            or str(item.broker_id) != str(broker_pk)
+            or item.organization_id != organization_id
+        ):
+            raise ValueError("Work item identity conflicts with the scoped commitment.")
+        commitment = Commitment(
+            id=record_id,
+            organization_id=organization_id,
+            lead_id=lead_pk,
+            conversation_id=conversation_id,
+            source_message_id=source_message_id,
+            owner=owner,
             commitment=commitment_text,
             commitment_type=commitment_type,
-            due_at=effective_due,
+            due_at=due_at,
             status="PENDING",
-            work_item_id=work_item.id,
+            work_item_id=item.id,
         )
         self.db.add(commitment)
         await self.db.flush()
-
         logger.info(
-            f"[Commitment] Customer commitment recorded for lead {lead_id}: "
-            f"'{commitment_text[:60]}' expected by {effective_due.isoformat()}"
+            "[Commitment] Recorded %s promise %s; explicit_deadline=%s",
+            owner,
+            record_id,
+            due_at is not None,
         )
         return commitment
-
-    # ─── Fulfillment ───────────────────────────────────────────────────────────
 
     async def mark_fulfilled(
         self,
         commitment_id: str,
         organization_id: str,
-        notes: Optional[str] = None,
+        notes: str | None = None,
     ) -> Commitment:
         """Mark a commitment as fulfilled."""
-        commitment = await self.get(commitment_id, organization_id)
+        commitment = await self.db.scalar(
+            select(Commitment)
+            .where(
+                Commitment.id == commitment_id,
+                Commitment.organization_id == organization_id,
+            )
+            .with_for_update()
+            .execution_options(populate_existing=True)
+        )
         if not commitment:
             raise ValueError(f"Commitment '{commitment_id}' not found.")
+        if commitment.status == "FULFILLED":
+            return commitment
         if commitment.status not in ("PENDING",):
             raise ValueError(
                 f"Cannot fulfill commitment in status '{commitment.status}'."
             )
 
+        # Complete the linked work item
+        if not commitment.work_item_id:
+            raise ValueError(
+                "A linked work item is required before recording fulfillment."
+            )
+        item = await self.db.scalar(
+            select(Task)
+            .where(
+                Task.id == commitment.work_item_id,
+                Task.organization_id == organization_id,
+                Task.lead_id == commitment.lead_id,
+            )
+            .with_for_update()
+            .execution_options(populate_existing=True)
+        )
+        if item is None:
+            raise ValueError(
+                "The linked work item is not available for this commitment."
+            )
+        if item.status != "completed":
+            await self.work_item_svc.transition(
+                item_id=commitment.work_item_id,
+                organization_id=organization_id,
+                new_status="completed",
+                reason="Commitment explicitly marked fulfilled",
+            )
         commitment.status = "FULFILLED"
-        commitment.fulfilled_at = datetime.now(timezone.utc)
+        commitment.fulfilled_at = datetime.now(UTC)
         if notes:
             commitment.notes = notes
-
-        # Complete the linked work item
-        if commitment.work_item_id:
-            try:
-                await self.work_item_svc.transition(
-                    item_id=commitment.work_item_id,
-                    organization_id=organization_id,
-                    new_status="completed",
-                    reason="Commitment fulfilled",
-                )
-            except Exception as exc:
-                logger.warning(f"[Commitment] Could not complete work item: {exc}")
 
         await self.db.flush()
         return commitment
@@ -208,32 +301,41 @@ class CommitmentService:
         self,
         organization_id: str,
         limit: int = 50,
-    ) -> List[Commitment]:
+    ) -> list[Commitment]:
         """Returns PENDING commitments past their due_at — likely missed."""
-        now = datetime.now(timezone.utc)
-        stmt = select(Commitment).where(
-            Commitment.organization_id == organization_id,
-            Commitment.status == "PENDING",
-            Commitment.due_at <= now,
-        ).order_by(Commitment.due_at.asc()).limit(limit)
+        now = datetime.now(UTC)
+        stmt = (
+            select(Commitment)
+            .where(
+                Commitment.organization_id == organization_id,
+                Commitment.status == "PENDING",
+                Commitment.due_at <= now,
+            )
+            .order_by(Commitment.due_at.asc())
+            .limit(limit)
+        )
         return list((await self.db.execute(stmt)).scalars().all())
 
     async def get_pending_for_lead(
         self,
         lead_id: str,
         organization_id: str,
-    ) -> List[Commitment]:
+    ) -> list[Commitment]:
         """All pending commitments for a lead."""
-        stmt = select(Commitment).where(
-            Commitment.lead_id == lead_id,
-            Commitment.organization_id == organization_id,
-            Commitment.status == "PENDING",
-        ).order_by(Commitment.due_at.asc())
+        stmt = (
+            select(Commitment)
+            .where(
+                Commitment.lead_id == lead_id,
+                Commitment.organization_id == organization_id,
+                Commitment.status == "PENDING",
+            )
+            .order_by(Commitment.due_at.asc())
+        )
         return list((await self.db.execute(stmt)).scalars().all())
 
     async def expire_overdue(self, organization_id: str) -> int:
         """Expire PENDING commitments significantly past due."""
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         cutoff = now - timedelta(days=7)  # 7 days past due → EXPIRED
         stmt = select(Commitment).where(
             Commitment.organization_id == organization_id,
@@ -249,7 +351,7 @@ class CommitmentService:
 
     # ─── Queries ───────────────────────────────────────────────────────────────
 
-    async def get(self, commitment_id: str, organization_id: str) -> Optional[Commitment]:
+    async def get(self, commitment_id: str, organization_id: str) -> Commitment | None:
         stmt = select(Commitment).where(
             Commitment.id == commitment_id,
             Commitment.organization_id == organization_id,

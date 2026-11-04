@@ -144,6 +144,25 @@ async def seeded_deal(session, org_and_broker):
 
 
 @pytest.fixture
+async def seeded_unit(session, seeded_deal):
+    from app.models.inventory_models import RealEstateProject, ProjectUnit
+    deal, org_id, broker_id = seeded_deal
+    project = RealEstateProject(
+        organization_id=org_id, broker_id=broker_id,
+        project_code=f"TEST-{uuid.uuid4().hex[:8]}", project_name="Synthetic project",
+    )
+    session.add(project)
+    await session.flush()
+    unit = ProjectUnit(
+        organization_id=org_id, broker_id=broker_id, project_id=project.id,
+        unit_code="A-101", unit_number="101", unit_type="apartment",
+    )
+    session.add(unit)
+    await session.commit()
+    return unit
+
+
+@pytest.fixture
 async def pipeline_svc(session):
     return PipelineConfigService(session)
 
@@ -283,6 +302,11 @@ async def test_advance_to_won_emits_revenue_event(seeded_deal, stage_svc, sessio
     """Advancing to BOOKED then WON must emit a revenue event."""
     deal, org_id, broker_id = seeded_deal
 
+    from app.models.deal_models import DealBooking
+    booking = DealBooking(deal_id=deal.id, organization_id=org_id,
+        booking_reference="TEST-" + uuid.uuid4().hex, booked_price=Decimal("500000"),
+        currency="AED", status="CONFIRMED")
+    session.add(booking)
     deal.current_stage = OpportunityStage.BOOKED
     await session.commit()
 
@@ -293,7 +317,7 @@ async def test_advance_to_won_emits_revenue_event(seeded_deal, stage_svc, sessio
         changed_by_id=str(broker_id),
         reason="Deal signed",
         source="MANUAL",
-        evidence={"booking_id": str(uuid.uuid4()), "payment_confirmed": True},
+        evidence={"booking_id": str(booking.id)},
     )
     await session.commit()
 
@@ -395,12 +419,16 @@ async def test_mark_lost_with_controlled_reason(seeded_deal, stage_svc, session)
 # ---------------------------------------------------------------------------
 
 @pytest.mark.asyncio
-async def test_shortlist_tracks_multiple_properties(seeded_deal, shortlist_svc, session):
+async def test_shortlist_tracks_multiple_properties(seeded_deal, shortlist_svc, session, seeded_unit):
     """An opportunity can have multiple shortlisted properties."""
     deal, org_id, broker_id = seeded_deal
 
-    unit_a = uuid.uuid4()
-    unit_b = uuid.uuid4()
+    from app.models.inventory_models import ProjectUnit
+    unit_a = seeded_unit.id
+    second_unit = ProjectUnit(organization_id=org_id, broker_id=broker_id, project_id=seeded_unit.project_id, unit_code="A-102", unit_number="102", unit_type="apartment")
+    session.add(second_unit)
+    await session.commit()
+    unit_b = second_unit.id
 
     sl_a = await shortlist_svc.add_to_shortlist(
         deal_id=deal.id, organization_id=org_id,
@@ -422,11 +450,11 @@ async def test_shortlist_tracks_multiple_properties(seeded_deal, shortlist_svc, 
 
 
 @pytest.mark.asyncio
-async def test_shortlist_dismiss_preserves_history(seeded_deal, shortlist_svc, session):
+async def test_shortlist_dismiss_preserves_history(seeded_deal, shortlist_svc, session, seeded_unit):
     """Dismissing a shortlisted property preserves the record — never deletes."""
     deal, org_id, broker_id = seeded_deal
 
-    unit_id = uuid.uuid4()
+    unit_id = seeded_unit.id
     sl = await shortlist_svc.add_to_shortlist(
         deal_id=deal.id, organization_id=org_id,
         added_by_id=str(broker_id), unit_id=unit_id,
@@ -762,10 +790,10 @@ async def test_booking_intent_ttl_expiry(seeded_deal, intent_svc, session):
 # ---------------------------------------------------------------------------
 
 @pytest.mark.asyncio
-async def test_unit_hold_created(seeded_deal, hold_svc, session):
+async def test_unit_hold_created(seeded_deal, hold_svc, session, seeded_unit):
     """Unit hold created with correct status and TTL."""
     deal, org_id, broker_id = seeded_deal
-    unit_id = uuid.uuid4()
+    unit_id = seeded_unit.id
 
     hold = await hold_svc.create_hold(
         organization_id=org_id,
@@ -784,10 +812,10 @@ async def test_unit_hold_created(seeded_deal, hold_svc, session):
 
 
 @pytest.mark.asyncio
-async def test_unit_hold_concurrent_rejection(seeded_deal, hold_svc, session):
+async def test_unit_hold_concurrent_rejection(seeded_deal, hold_svc, session, seeded_unit):
     """Second hold for same unit by different deal is rejected."""
     deal, org_id, broker_id = seeded_deal
-    unit_id = uuid.uuid4()
+    unit_id = seeded_unit.id
 
     # First hold
     await hold_svc.create_hold(
@@ -821,10 +849,10 @@ async def test_unit_hold_concurrent_rejection(seeded_deal, hold_svc, session):
 
 
 @pytest.mark.asyncio
-async def test_unit_hold_release(seeded_deal, hold_svc, session):
+async def test_unit_hold_release(seeded_deal, hold_svc, session, seeded_unit):
     """Releasing a hold updates status to RELEASED."""
     deal, org_id, broker_id = seeded_deal
-    unit_id = uuid.uuid4()
+    unit_id = seeded_unit.id
 
     hold = await hold_svc.create_hold(
         organization_id=org_id, unit_id=unit_id,
@@ -845,10 +873,10 @@ async def test_unit_hold_release(seeded_deal, hold_svc, session):
 
 
 @pytest.mark.asyncio
-async def test_unit_hold_idempotency(seeded_deal, hold_svc, session):
+async def test_unit_hold_idempotency(seeded_deal, hold_svc, session, seeded_unit):
     """Creating a hold with same idempotency key returns same record."""
     deal, org_id, broker_id = seeded_deal
-    unit_id = uuid.uuid4()
+    unit_id = seeded_unit.id
     idem_key = f"hold-idem-{uuid.uuid4()}"
 
     h1 = await hold_svc.create_hold(
@@ -869,6 +897,84 @@ async def test_unit_hold_idempotency(seeded_deal, hold_svc, session):
 # ---------------------------------------------------------------------------
 # 10. REVENUE EVENTS
 # ---------------------------------------------------------------------------
+
+@pytest.mark.asyncio
+async def test_hold_history_allows_multiple_releases(seeded_deal, seeded_unit, hold_svc, session):
+    deal, org_id, broker_id = seeded_deal
+    ids = []
+    for _ in range(3):
+        hold = await hold_svc.create_hold(org_id, seeded_unit.id, deal.id, str(broker_id))
+        await session.commit()
+        ids.append(hold.id)
+        await hold_svc.release_hold(hold.id, org_id, str(broker_id))
+        await session.commit()
+    rows = (await session.execute(select(UnitHold).where(UnitHold.unit_id == seeded_unit.id))).scalars().all()
+    assert len(rows) == 3
+    assert all(row.status == UnitHoldStatus.RELEASED for row in rows)
+    await session.refresh(seeded_unit)
+    assert seeded_unit.inventory_status == "available"
+    from app.models.inventory_models import ProjectUnitStatusLog
+    logs = (await session.execute(select(ProjectUnitStatusLog).where(ProjectUnitStatusLog.unit_id == seeded_unit.id))).scalars().all()
+    assert len(logs) == 6
+
+
+@pytest.mark.asyncio
+async def test_hold_expiry_reconciles_inventory_before_rehold(seeded_deal, seeded_unit, hold_svc, session):
+    deal, org_id, broker_id = seeded_deal
+    original = await hold_svc.create_hold(org_id, seeded_unit.id, deal.id, str(broker_id))
+    original.expires_at = datetime.now(timezone.utc) - timedelta(seconds=1)
+    await session.commit()
+    renewed = await hold_svc.create_hold(org_id, seeded_unit.id, deal.id, str(broker_id))
+    await session.commit()
+    assert original.status == UnitHoldStatus.EXPIRED
+    assert renewed.id != original.id
+    assert renewed.status == UnitHoldStatus.ACTIVE
+    await session.refresh(seeded_unit)
+    assert seeded_unit.inventory_status == "hold"
+
+
+@pytest.mark.asyncio
+async def test_hold_rejects_foreign_inventory_and_unavailable_stock(seeded_deal, seeded_unit, hold_svc, session):
+    deal, org_id, broker_id = seeded_deal
+    with pytest.raises(SalesPipelineError, match="Unit not found"):
+        await hold_svc.create_hold(uuid.uuid4(), seeded_unit.id, deal.id, str(broker_id))
+    seeded_unit.inventory_status = "booked"
+    await session.commit()
+    with pytest.raises(SalesPipelineError, match="not available"):
+        await hold_svc.create_hold(org_id, seeded_unit.id, deal.id, str(broker_id))
+    assert not (await session.execute(select(UnitHold))).scalars().all()
+
+
+@pytest.mark.asyncio
+async def test_hold_retry_key_never_returns_another_tenants_record(seeded_deal, seeded_unit, hold_svc, session):
+    deal, org_id, broker_id = seeded_deal
+    hold = await hold_svc.create_hold(org_id, seeded_unit.id, deal.id, str(broker_id), idempotency_key="shared-retry-key")
+    await session.commit()
+    with pytest.raises(SalesPipelineError, match="Unit not found"):
+        await hold_svc.create_hold(uuid.uuid4(), seeded_unit.id, deal.id, str(broker_id), idempotency_key="shared-retry-key")
+    assert hold.organization_id == org_id
+
+
+@pytest.mark.asyncio
+async def test_hold_api_contract_commits_and_serializes(seeded_deal, seeded_unit, session, monkeypatch):
+    from types import SimpleNamespace
+    from app.modules.sales_pipeline.router import create_unit_hold, release_unit_hold
+    from app.modules.sales_pipeline.dto import UnitHoldCreateRequest, UnitHoldResponse
+    deal, org_id, broker_id = seeded_deal
+    broker = SimpleNamespace(id=broker_id, organization_id=org_id)
+    created = await create_unit_hold(
+        UnitHoldCreateRequest(unit_id=seeded_unit.id, ttl_minutes=5),
+        opportunity_id=deal.id, db=session, broker=broker,
+    )
+    assert isinstance(created, UnitHoldResponse)
+    assert created.opportunity_id == str(deal.id)
+    await session.refresh(seeded_unit)
+    assert seeded_unit.inventory_status == "hold"
+    assert not session.new
+    released = await release_unit_hold(uuid.UUID(created.id), db=session, broker=broker)
+    assert released.status == UnitHoldStatus.RELEASED
+    await session.refresh(seeded_unit)
+    assert seeded_unit.inventory_status == "available"
 
 @pytest.mark.asyncio
 async def test_outbox_event_emitted_on_stage_advance(seeded_deal, stage_svc, session):
@@ -1099,3 +1205,25 @@ async def test_stage_history_contains_snapshot(seeded_deal, stage_svc, session):
     h = history[0]
     assert h.snapshot is not None
     assert "stage" in h.snapshot
+
+
+@pytest.mark.asyncio
+async def test_new_legacy_deal_can_enter_canonical_pipeline(seeded_deal, stage_svc, session):
+    deal, org_id, broker_id = seeded_deal
+    assert deal.current_stage == DealStage.OPPORTUNITY
+    await stage_svc.advance_stage(deal.id, org_id, OpportunityStage.QUALIFIED, str(broker_id))
+    await session.commit()
+    assert deal.current_stage == OpportunityStage.QUALIFIED
+    history = await stage_svc.get_stage_history(deal.id, org_id)
+    assert history[-1].from_stage == OpportunityStage.NEW
+
+
+@pytest.mark.asyncio
+async def test_fabricated_booking_evidence_cannot_close_deal(seeded_deal, stage_svc, session):
+    deal, org_id, broker_id = seeded_deal
+    deal.current_stage = OpportunityStage.BOOKED
+    await session.commit()
+    with pytest.raises(StagePolicyViolation, match="confirmed booking"):
+        await stage_svc.advance_stage(deal.id, org_id, OpportunityStage.WON, str(broker_id),
+            evidence={"booking_id": str(uuid.uuid4()), "payment_confirmed": True})
+    assert deal.status == "ACTIVE"

@@ -17,7 +17,7 @@ from sqlalchemy.orm import selectinload
 from app.celery_app import celery_app
 from app.database import AsyncSessionLocal
 from app.models.follow_up import FollowUp
-from app.models.follow_up_models import FollowUpRule
+from app.models.follow_up_models import FollowUpRule, FollowUpExecution
 from app.models.lead import Lead
 from app.models.broker import Broker
 from app.modules.follow_up.service import FollowUpOrchestratorService
@@ -31,14 +31,14 @@ from app.core.async_runner import run_async
 # ── Backward Compatible Legacy Helpers ─────────────────────────────────────────
 
 async def async_send_follow_up(follow_up_id_str: str, session: Optional[AsyncSession] = None) -> bool:
-    """Legacy helper preserving backward compatibility."""
+    """Bridge legacy schedules to the Hub and report only confirmed sends."""
     try:
         follow_up_uuid = uuid.UUID(follow_up_id_str)
     except Exception:
         return False
 
     async def _execute(sess: AsyncSession) -> bool:
-        stmt = select(FollowUp).where(FollowUp.id == follow_up_uuid).options(selectinload(FollowUp.lead))
+        stmt = select(FollowUp).where(FollowUp.id == follow_up_uuid).options(selectinload(FollowUp.lead)).with_for_update()
         result = await sess.execute(stmt)
         follow_up = result.scalars().first()
 
@@ -51,11 +51,52 @@ async def async_send_follow_up(follow_up_id_str: str, session: Optional[AsyncSes
             await sess.commit()
             return False
 
-        # WhatsApp is DISABLED in Part 27 — mark completed/logged
-        follow_up.sent_at = datetime.now(timezone.utc)
-        follow_up.status = "sent"
+        if not lead.organization_id:
+            follow_up.status = "failed"
+            await sess.commit()
+            return False
+
+        execution_id = str(uuid.uuid5(uuid.NAMESPACE_URL, f"wefylabs:legacy-followup:{follow_up.id}"))
+        execution = await sess.get(FollowUpExecution, execution_id)
+        if execution is None:
+            execution = FollowUpExecution(
+                id=execution_id, lead_id=str(lead.id), organization_id=str(lead.organization_id),
+                broker_id=str(lead.broker_id), channel="WHATSAPP", status="SCHEDULED",
+                scheduled_for_utc=follow_up.scheduled_at,
+                recipient_identifier=lead.phone or "", message_body=follow_up.message,
+                reason_type="LEGACY_FOLLOWUP",
+            )
+            sess.add(execution)
+            await sess.flush()
+
+        from app.modules.communication.channels import ChannelNotSendableError
+        try:
+            await FollowUpOrchestratorService(sess).dispatch_execution(execution_id, str(lead.organization_id))
+        except (ValueError, ChannelNotSendableError):
+            execution.status = "SUPPRESSED"
+            execution.suppression_reason = "LEGACY_DISPATCH_NOT_PERMITTED"
+            follow_up.status = "failed"
+            follow_up.sent_at = None
+            await sess.commit()
+            return False
+
+        from app.models.communication_models import ChannelMessage
+        message = await sess.scalar(select(ChannelMessage).where(
+            ChannelMessage.organization_id == str(lead.organization_id),
+            ChannelMessage.lead_id == str(lead.id),
+            ChannelMessage.idempotency_key == f"followup:{execution_id}",
+        ))
+        if message and message.provider_message_id and message.sent_at and (message.delivery_status or "").upper() in {"SENT", "DELIVERED", "READ"}:
+            follow_up.status = "sent"
+            follow_up.sent_at = message.sent_at
+            await sess.commit()
+            return True
+        if message and (message.delivery_status or "").upper() in {"FAILED", "CANCELLED"}:
+            follow_up.status = "failed"
+        # A queued message remains pending in the legacy schedule until reconciled.
+        follow_up.sent_at = None
         await sess.commit()
-        return True
+        return False
 
     if session:
         return await _execute(session)
@@ -173,16 +214,22 @@ async def async_process_followup_rule(rule_id: str, lead_id: str, trigger_event:
     async with AsyncSessionLocal() as session:
         service = FollowUpOrchestratorService(session)
 
-        stmt_r = select(FollowUpRule).where(FollowUpRule.id == rule_id)
+        stmt_r = select(FollowUpRule).where(FollowUpRule.id == rule_id, FollowUpRule.enabled.is_(True))
         res_r = await session.execute(stmt_r)
         rule = res_r.scalar_one_or_none()
+        if rule is None:
+            return False
 
         try:
             lead_pk = uuid.UUID(str(lead_id))
         except Exception:
             lead_pk = lead_id
 
-        stmt_l = select(Lead).where(Lead.id == lead_pk)
+        try:
+            rule_org = uuid.UUID(rule.organization_id)
+        except ValueError:
+            return False
+        stmt_l = select(Lead).where(Lead.id == lead_pk, Lead.organization_id == rule_org, Lead.deleted_at.is_(None))
         res_l = await session.execute(stmt_l)
         lead = res_l.scalar_one_or_none()
 
@@ -215,14 +262,19 @@ def process_followup_rule(self, rule_id: str, lead_id: str, trigger_event: str):
 async def async_send_daily_briefing() -> int:
     """Generates daily CRM briefing for all active brokers."""
     async with AsyncSessionLocal() as session:
-        stmt = select(Broker).where(Broker.subscription_status.in_(["active", "trial"]))
+        from app.models.organization import Organization, OrganizationMember
+        stmt = select(Broker, OrganizationMember.organization_id).join(
+            OrganizationMember, OrganizationMember.broker_id == Broker.id,
+        ).join(Organization, Organization.id == OrganizationMember.organization_id).where(
+            Broker.subscription_status.in_(["active", "trial"]), Organization.deleted_at.is_(None),
+        )
         res = await session.execute(stmt)
-        brokers = res.scalars().all()
+        brokers = res.all()
 
         service = FollowUpOrchestratorService(session)
         count = 0
-        for b in brokers:
-            await service.briefing_service.get_daily_briefing_data(b.id, str(b.id))
+        for b, organization_id in brokers:
+            await service.briefing_service.get_daily_briefing_data(b.id, str(organization_id))
             count += 1
         return count
 

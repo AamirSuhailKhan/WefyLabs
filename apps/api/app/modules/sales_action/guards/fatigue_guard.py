@@ -26,8 +26,10 @@ class FatigueGuard:
     async def get_or_create_fatigue(self, lead_id: str, organization_id: str) -> ContactFatigue:
         """Loads or initializes a fatigue tracking record for a lead."""
         stmt = select(ContactFatigue).where(ContactFatigue.lead_id == lead_id)
-        res = await self.db.execute(stmt)
+        res = await self.db.execute(stmt.with_for_update().execution_options(populate_existing=True))
         record = res.scalars().first()
+        if record and record.organization_id != organization_id:
+            raise ValueError("Contact history is not available in this organization.")
 
         if not record:
             record = ContactFatigue(
@@ -70,6 +72,7 @@ class FatigueGuard:
             select(FollowUpExecution)
             .where(
                 FollowUpExecution.lead_id == lead_id,
+                FollowUpExecution.organization_id == organization_id,
                 FollowUpExecution.status.in_(["SENT", "DELIVERED", "READ", "DISPATCHED"])
             )
             .order_by(desc(FollowUpExecution.executed_at))
@@ -78,8 +81,13 @@ class FatigueGuard:
         res_last = await self.db.execute(stmt_last)
         last_exec = res_last.scalars().first()
 
-        if last_exec and last_exec.executed_at:
-            delta = datetime.now(timezone.utc) - last_exec.executed_at
+        contact_times = [value for value in (last_exec.executed_at if last_exec else None, record.last_contacted_at) if value is not None]
+        if contact_times:
+            contact_times = [value if value.tzinfo else value.replace(tzinfo=timezone.utc) for value in contact_times]
+            last_sent = max(contact_times)
+            if last_sent.tzinfo is None:
+                last_sent = last_sent.replace(tzinfo=timezone.utc)
+            delta = datetime.now(timezone.utc) - last_sent
             if delta < timedelta(hours=min_hours):
                 hours_left = min_hours - (delta.total_seconds() / 3600.0)
                 reason = f"Minimum interval between messages not met. Next outreach allowed in {hours_left:.1f}h."

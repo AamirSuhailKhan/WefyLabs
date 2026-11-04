@@ -21,13 +21,13 @@ from datetime import datetime, timezone
 from typing import Dict, Any, Optional, List, Tuple
 
 import razorpay
-from sqlalchemy import select, and_, func
+from sqlalchemy import select, and_, or_, func, desc
 from sqlalchemy.ext.asyncio import AsyncSession
 from fastapi import HTTPException, status
 
 from app.config import settings
 from app.models.broker import Broker
-from app.models.billing_models import Plan, PlanVersion
+from app.models.billing_models import Plan, PlanVersion, PlanInterval
 from app.models.subscription import Subscription
 from app.models.payment_models import (
     PaymentOrder,
@@ -126,11 +126,11 @@ class RazorpayProductionService:
         try:
             from app.common.redis.rate_limiter import _get_redis
             r = _get_redis()
-            if r and r.get("payments:emergency_pause") == "1":
-                return True
+            if r is None:
+                return settings.ENV in ("production", "prod", "staging")
+            return r.get("payments:emergency_pause") == "1"
         except Exception:
-            pass
-        return False
+            return settings.ENV in ("production", "prod", "staging")
 
     @staticmethod
     def set_emergency_pause(enabled: bool, reason: Optional[str] = None) -> bool:
@@ -163,8 +163,7 @@ class RazorpayProductionService:
         key_id = (settings.RAZORPAY_KEY_ID or "").strip()
         return (
             settings.ENV in ("testing", "test")
-            or key_id == "rzp_test_placeholder"
-            or "placeholder" in key_id.lower()
+
         )
 
     async def _resolve_amount_from_catalog(self, plan_id: str) -> Optional[int]:
@@ -182,7 +181,14 @@ class RazorpayProductionService:
         catalog_code = {"starter": "starter", "professional": "pro", "enterprise": "enterprise", "pilot": "pilot"}.get(plan_code)
         if not catalog_code:
             return None
-        interval = PlanInterval.CUSTOM.value if plan_info.get("period") == "14_days" else ("monthly" if plan_info.get("period") == "monthly" else "annual")
+        interval = {
+            "14_days": PlanInterval.CUSTOM.value,
+            "monthly": PlanInterval.MONTHLY.value,
+            "annual": PlanInterval.ANNUAL.value,
+        }.get(plan_info.get("period"))
+        if interval is None:
+            return None
+        now = datetime.now(timezone.utc)
         try:
             stmt = (
                 select(Plan, PlanVersion)
@@ -192,6 +198,10 @@ class RazorpayProductionService:
                         Plan.code == catalog_code,
                         Plan.is_active.is_(True),
                         PlanVersion.interval == interval,
+                        PlanVersion.is_active.is_(True),
+                        PlanVersion.currency == "INR",
+                        PlanVersion.effective_from <= now,
+                        or_(PlanVersion.effective_to.is_(None), PlanVersion.effective_to > now),
                     )
                 )
                 .order_by(desc(PlanVersion.version))

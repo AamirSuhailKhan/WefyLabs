@@ -17,6 +17,40 @@ from app.database import engine, Base
 from scripts.init_db import initialize_database, AUTHORITATIVE_HEAD
 
 
+@pytest.fixture
+async def bootstrap_database(monkeypatch):
+    """Native PostgreSQL acceptance in a newly allocated local database only."""
+    import sys
+    from sqlalchemy.engine import make_url
+    from sqlalchemy.ext.asyncio import create_async_engine
+    from sqlalchemy.pool import NullPool
+    import scripts.init_db as bootstrap
+    from app.config import settings
+    url = make_url(settings.DATABASE_URL)
+    if not url.drivername.startswith("postgresql"):
+        pytest.skip("Native PostgreSQL bootstrap; run with isolated local PostgreSQL ENV_FILE")
+    if url.host != "127.0.0.1" or url.port != 55432 or url.database != "wefylabs_master_test":
+        pytest.skip("Bootstrap mutations are restricted to the dedicated local acceptance database")
+    name = "wefylabs_bootstrap_" + uuid.uuid4().hex
+    admin = create_async_engine(url, poolclass=NullPool)
+    async with admin.connect() as conn:
+        conn = await conn.execution_options(isolation_level="AUTOCOMMIT")
+        await conn.execute(text(f'CREATE DATABASE "{name}"'))
+    isolated_url = url.set(database=name)
+    isolated = create_async_engine(isolated_url, poolclass=NullPool)
+    monkeypatch.setattr(bootstrap, "engine", isolated)
+    monkeypatch.setattr(sys.modules[__name__], "engine", isolated)
+    monkeypatch.setattr(settings, "DATABASE_URL", isolated_url.render_as_string(hide_password=False))
+    try:
+        yield
+    finally:
+        await isolated.dispose()
+        async with admin.connect() as conn:
+            conn = await conn.execution_options(isolation_level="AUTOCOMMIT")
+            await conn.execute(text(f'DROP DATABASE "{name}" WITH (FORCE)'))
+        await admin.dispose()
+
+
 @pytest.fixture(autouse=True)
 async def cleanup_engine():
     yield
@@ -24,7 +58,7 @@ async def cleanup_engine():
 
 
 @pytest.mark.asyncio
-async def test_database_check_only_on_missing_schema():
+async def test_database_check_only_on_missing_schema(bootstrap_database):
     """Verify that --check-only on a nonexistent schema reports schema_missing without modifying database."""
     unique_schema = f"test_missing_{uuid.uuid4().hex[:8]}"
     res = await initialize_database(target_schema=unique_schema, check_only=True)
@@ -33,10 +67,13 @@ async def test_database_check_only_on_missing_schema():
 
 
 @pytest.mark.asyncio
-async def test_database_bootstrap_and_idempotence():
+async def test_database_bootstrap_and_idempotence(bootstrap_database):
     """Verify bootstrap verification, idempotence, pgvector index, and webhook deduplication."""
     test_schema = "phase7_test_disposable"
 
+    # Build a genuinely empty database through the reviewed migration graph.
+    initialized = await initialize_database(target_schema=test_schema, check_only=False)
+    assert initialized["status"] == "initialized"
     # 1. Check-only verification
     res_check = await initialize_database(target_schema=test_schema, check_only=True)
     assert res_check["status"] == "verified"
@@ -79,7 +116,7 @@ async def test_database_bootstrap_and_idempotence():
 
 
 @pytest.mark.asyncio
-async def test_transaction_rollback_safety():
+async def test_transaction_rollback_safety(bootstrap_database):
     """Verify that a failing transaction rolls back cleanly without leaving hanging mutations."""
     test_schema = f"test_rb_{uuid.uuid4().hex[:8]}"
 
@@ -122,8 +159,9 @@ async def test_production_mutation_strictly_rejected():
 
 
 @pytest.mark.asyncio
-async def test_production_check_only_allowed_and_read_only():
+async def test_production_check_only_allowed_and_read_only(bootstrap_database):
     """Verify that --check-only in production remains possible and read-only."""
+    await initialize_database(target_schema="phase9_fresh_disposable", check_only=False)
     res = await initialize_database(target_schema="phase9_fresh_disposable", check_only=True, env="production")
     assert res["status"] == "verified"
     assert res["table_count"] >= 410

@@ -17,6 +17,8 @@ from sqlalchemy import select, and_, or_
 from app.models.property_models import PropertyListing
 from app.modules.property_recommendation.dto import NormalizedRequirementsDTO
 from app.modules.global_.currencies.money import Money
+from app.infrastructure.tenancy.scope import require_organization_id
+from app.models.organization import OrganizationMember
 
 logger = logging.getLogger(__name__)
 
@@ -52,15 +54,12 @@ class CandidateRetrievalService:
         Returns: (candidate_listings, inventory_hash)
         """
         # Convert organization_id / broker_id to UUID if valid 36-char string
-        broker_uuid = (
-            uuid.UUID(organization_id)
-            if isinstance(organization_id, str) and len(organization_id) == 36
-            else organization_id
-        )
+        broker_uuid = require_organization_id(organization_id)
+        members = select(OrganizationMember.broker_id).where(OrganizationMember.organization_id == broker_uuid)
 
         tenant_filter = or_(
             PropertyListing.organization_id == broker_uuid,
-            PropertyListing.broker_id == broker_uuid
+            and_(PropertyListing.organization_id.is_(None), PropertyListing.broker_id.in_(members)),
         )
 
         conditions = [
@@ -85,24 +84,6 @@ class CandidateRetrievalService:
 
         result = await self.db.execute(stmt)
         listings = list(result.scalars().all())
-
-        # If zero candidates match exact transaction filter, relax transaction filter within tenant scope
-        if not listings:
-            fallback_stmt = (
-                select(PropertyListing)
-                .where(
-                    and_(
-                        tenant_filter,
-                        PropertyListing.deleted_at.is_(None),
-                        PropertyListing.status.in_(["available", "active", "ready"]),
-                    )
-                )
-                .order_by(PropertyListing.created_at.desc())
-                .limit(limit * 3)
-            )
-            fallback_res = await self.db.execute(fallback_stmt)
-            listings = list(fallback_res.scalars().all())
-
 
         # Optional AVM overpriced filter
         if filter_overpriced:

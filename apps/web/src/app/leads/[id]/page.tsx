@@ -117,11 +117,11 @@ export default function LeadDetailPage({ params }: { params: Promise<{ id: strin
     ? `₹${(lead.budget_max / 10000000).toFixed(2)} Cr`
     : lead.budget_min
     ? `₹${(lead.budget_min / 10000000).toFixed(2)} Cr+`
-    : 'Flexible Budget';
+    : 'Budget not recorded';
 
   const locationDisplay = lead.preferred_locations && lead.preferred_locations.length > 0
     ? lead.preferred_locations.join(', ')
-    : 'Prime Corridor';
+    : 'Location not recorded';
 
   return (
     <div className="min-h-screen bg-[#F0EDE8] text-[#1A1A1A] font-sans pb-16">
@@ -223,14 +223,14 @@ export default function LeadDetailPage({ params }: { params: Promise<{ id: strin
             </div>
             <div className="p-2.5 bg-white rounded-xl border border-[#D4D0C8]">
               <span className="text-[10px] text-gray-400 font-mono uppercase block">Property Type</span>
-              <span className="font-bold text-[#1A1A1A] capitalize">{lead.property_type || 'Residential Apartment'}</span>
+              <span className="font-bold text-[#1A1A1A] capitalize">{lead.property_type || 'Property type not recorded'}</span>
             </div>
             <div className="p-2.5 bg-emerald-50 rounded-xl border border-emerald-200">
               <span className="text-[10px] text-emerald-700 font-mono uppercase block font-bold flex items-center gap-1">
                 <Zap className="w-3 h-3 fill-emerald-500" /> Next Best Action
               </span>
               <span className="font-bold text-emerald-950 truncate block text-[11px]">
-                {lead.latest_score?.reasoning ? 'Review AI Briefing' : 'Schedule walkthrough'}
+                {lead.latest_score?.reasoning ? 'Review qualification' : 'Confirm requirements'}
               </span>
             </div>
           </div>

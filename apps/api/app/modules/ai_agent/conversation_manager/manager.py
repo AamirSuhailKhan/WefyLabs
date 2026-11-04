@@ -373,14 +373,19 @@ class ConversationManager:
         # organization. Resolve ownership from the canonical CRM record before
         # creating or resuming a conversation session.
         from app.models.lead import Lead
+        from app.infrastructure.tenancy.scope import tenant_lead_filter
         import uuid as _uuid
         try:
             l_uuid = _uuid.UUID(str(incoming.lead_id))
-        except Exception:
-            l_uuid = incoming.lead_id
-        lead_result = await db.execute(select(Lead).where(Lead.id == l_uuid))
+            org_uuid = _uuid.UUID(str(incoming.organization_id))
+        except (ValueError, TypeError):
+            raise PermissionError("Lead is not available in this organization")
+        lead_result = await db.execute(select(Lead).where(
+            Lead.id == l_uuid, Lead.deleted_at.is_(None),
+            tenant_lead_filter(org_uuid, org_uuid),
+        ).with_for_update())
         lead = lead_result.scalar_one_or_none()
-        if not lead or str(lead.broker_id) != str(incoming.organization_id):
+        if not lead:
             raise PermissionError("Lead is not available in this organization")
 
         result = await db.execute(

@@ -41,11 +41,17 @@ from app.models.knowledge_models import (
 from app.modules.knowledge.ingestion.storage_service import (
     StorageProvider, get_storage_provider
 )
-from app.modules.security.services.file_security import FileSecurityScanner
+from app.modules.knowledge.ingestion.document_upload_validation import KNOWLEDGE_MIME_TYPES, validate_document_upload
 from app.infrastructure.events.event_bus import event_bus, DomainEvent, ActorContext
 from app.modules.knowledge.events.knowledge_events import KnowledgeEvents
 
 logger = logging.getLogger(__name__)
+
+
+class KnowledgeQueueUnavailable(RuntimeError):
+    def __init__(self, document_id, job_id):
+        super().__init__("Document stored; processing queue confirmation is unavailable")
+        self.document_id, self.job_id = document_id, job_id
 
 
 class KnowledgeIngestionService:
@@ -55,19 +61,7 @@ class KnowledgeIngestionService:
     version management, and pipeline job dispatch.
     """
 
-    ALLOWED_MIME_TYPES = {
-        "application/pdf",
-        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-        "text/plain",
-        "text/csv",
-        "text/html",
-        "text/markdown",
-        "text/x-markdown",
-        "application/csv",
-        "image/jpeg",
-        "image/png",
-        "image/tiff",
-    }
+    ALLOWED_MIME_TYPES = KNOWLEDGE_MIME_TYPES
 
     def __init__(
         self,
@@ -75,9 +69,8 @@ class KnowledgeIngestionService:
         storage: Optional[StorageProvider] = None,
     ):
         self.db = db
-        self.storage = storage or get_storage_provider(
-            "local"  # Override via env: KNOWLEDGE_STORAGE_PROVIDER
-        )
+        from app.config import settings
+        self.storage = storage or get_storage_provider(settings.KNOWLEDGE_STORAGE_PROVIDER)
 
     async def ingest_document(
         self,
@@ -124,25 +117,8 @@ class KnowledgeIngestionService:
         doc_id = str(uuid.uuid4())
         version_id = str(uuid.uuid4())
 
-        # ── 1. Security Scan (reuses existing FileSecurityScanner) ───────────
-        passed, reason = FileSecurityScanner.scan_file(filename, content)
-        if not passed:
-            logger.warning(
-                f"[INGEST] Security scan failed: org={organization_id} "
-                f"file={filename} reason={reason}"
-            )
-            raise ValueError(f"Document rejected by security scanner: {reason}")
-
-        # ── 2. Virus Scan Hook ───────────────────────────────────────────────
-        virus_clean = FileSecurityScanner.virus_scan(content)
-        if not virus_clean:
-            raise ValueError("Document failed virus scan.")
-
-        # ── 3. Validate MIME type ────────────────────────────────────────────
-        if mime_type not in self.ALLOWED_MIME_TYPES:
-            raise ValueError(
-                f"MIME type '{mime_type}' is not supported for knowledge ingestion."
-            )
+        # Validate actual format and require a clean scan before storage or writes.
+        mime_type, malware_scan = await validate_document_upload(filename, content, mime_type)
 
         # ── 4. Compute checksum ──────────────────────────────────────────────
         checksum = hashlib.sha256(content).hexdigest()
@@ -242,7 +218,7 @@ class KnowledgeIngestionService:
             status="pending",
             retry_count=0,
             max_retries=3,
-            result_summary={},
+            result_summary={"document_version_id": version_id, "sha256": checksum, "malware_scan": malware_scan.evidence()},
             idempotency_key=idem_key,
             priority=5,
             created_at=now,
@@ -252,23 +228,7 @@ class KnowledgeIngestionService:
         await self.db.commit()
 
         # ── 11. Queue Celery task ─────────────────────────────────────────────
-        try:
-            from app.modules.knowledge.workers.knowledge_tasks import process_document
-            process_document.apply_async(
-                kwargs={
-                    "document_id": doc_id,
-                    "organization_id": organization_id,
-                    "job_id": job_id,
-                },
-                queue="knowledge-parser",
-                task_id=job_id,
-                countdown=0,
-            )
-        except Exception as exc:
-            # Celery may not be running in test environments
-            logger.warning(
-                f"[INGEST] Could not queue Celery task (non-fatal): {exc}"
-            )
+        await self._queue_parse_job(doc_id, organization_id, job)
 
         # ── 12. Emit domain event ────────────────────────────────────────────
         await event_bus.publish(DomainEvent(
@@ -318,32 +278,46 @@ class KnowledgeIngestionService:
         """
         # Load existing document
         doc = await self.db.get(KnowledgeDocument, document_id)
-        if not doc or doc.organization_id != organization_id:
+        if not doc or doc.organization_id != organization_id or doc.status == 'DELETED':
             raise ValueError("Document not found or access denied.")
 
-        # Security checks
-        passed, reason = FileSecurityScanner.scan_file(filename, content)
-        if not passed:
-            raise ValueError(f"Security scan failed: {reason}")
+        mime_type, malware_scan = await validate_document_upload(filename, content, mime_type)
 
         checksum = hashlib.sha256(content).hexdigest()
         now = datetime.now(timezone.utc)
 
+        # Scanning awaits external IO. Refresh and lock the actual parent after
+        # it finishes so deletion/version changes cannot use the earlier cache.
+        doc = await self.db.scalar(select(KnowledgeDocument).where(
+            KnowledgeDocument.id == document_id, KnowledgeDocument.organization_id == organization_id,
+            KnowledgeDocument.status != 'DELETED',
+        ).with_for_update().execution_options(populate_existing=True))
+        if doc is None:
+            raise ValueError('Document not found or access denied.')
+        current = None
+        if doc.current_version_id:
+            current = await self.db.scalar(select(KnowledgeDocumentVersion).where(
+                KnowledgeDocumentVersion.id == doc.current_version_id,
+                KnowledgeDocumentVersion.document_id == document_id,
+                KnowledgeDocumentVersion.organization_id == organization_id,
+            ).with_for_update().execution_options(populate_existing=True))
+            if current is None:
+                raise ValueError('Current document version is unavailable.')
+
         # Get next version number
         result = await self.db.execute(
             select(func.max(KnowledgeDocumentVersion.version_number)).where(
-                KnowledgeDocumentVersion.document_id == document_id
+                KnowledgeDocumentVersion.document_id == document_id,
+                KnowledgeDocumentVersion.organization_id == organization_id,
             )
         )
         max_version = result.scalar() or 0
         new_version_num = max_version + 1
 
         # Archive current version
-        if doc.current_version_id:
-            current = await self.db.get(KnowledgeDocumentVersion, doc.current_version_id)
-            if current:
-                current.is_active = False
-                current.status = "archived"
+        if current is not None:
+            current.is_active = False
+            current.status = "archived"
 
         # Store new file
         storage_key = self.storage.make_storage_key(
@@ -377,6 +351,14 @@ class KnowledgeIngestionService:
         doc.checksum_sha256 = checksum
         doc.storage_key = storage_key
         doc.file_size_bytes = len(content)
+        doc.file_name = filename
+        doc.mime_type = mime_type
+        doc.file_type = self._detect_file_type(mime_type, filename)
+        doc.storage_provider = self.storage.provider_name
+        doc.processing_error = None
+        doc.ocr_used = False
+        doc.ocr_provider = None
+        doc.ocr_confidence = None
         doc.status = "UPLOADED"
         doc.updated_at = now
         if effective_at:
@@ -394,13 +376,15 @@ class KnowledgeIngestionService:
             status="pending",
             retry_count=0,
             max_retries=3,
-            result_summary={},
+            result_summary={"document_version_id": new_version_id, "sha256": checksum, "malware_scan": malware_scan.evidence()},
             idempotency_key=f"parse:{document_id}:v{new_version_num}",
             priority=5,
             created_at=now,
         )
         self.db.add(job)
         await self.db.commit()
+
+        await self._queue_parse_job(document_id, organization_id, job)
 
         await event_bus.publish(DomainEvent(
             event_type=KnowledgeEvents.UPDATED,
@@ -426,6 +410,21 @@ class KnowledgeIngestionService:
             "job_id": job_id,
             "message": f"Version {new_version_num} uploaded successfully. Processing queued.",
         }
+
+    async def _queue_parse_job(self, document_id, organization_id, job):
+        try:
+            from app.modules.knowledge.workers.knowledge_tasks import process_document
+            process_document.apply_async(
+                kwargs={"document_id": document_id, "organization_id": organization_id, "job_id": job.id},
+                queue="knowledge-parser", task_id=job.id, countdown=0,
+            )
+        except Exception as error:
+            job.status = 'failed'
+            job.last_error = 'Queue publication not confirmed'
+            job.completed_at = datetime.now(timezone.utc)
+            await self.db.commit()
+            logger.warning('Knowledge queue confirmation unavailable (%s)', type(error).__name__)
+            raise KnowledgeQueueUnavailable(document_id, job.id) from None
 
     async def _find_by_checksum(
         self, organization_id: str, checksum: str

@@ -1,0 +1,4142 @@
+{
+  "read_only": true,
+  "counts": {
+    "equivalent_cast": 15,
+    "database_vs_client_random_uuid": 1,
+    "database_default_matches_client": 453,
+    "database_transaction_clock_vs_client_wall_clock": 55,
+    "database_collection_matches_client": 58
+  },
+  "defaults": [
+    {
+      "table": "brokers",
+      "column": "subscription_status",
+      "model": "'trial'",
+      "database": "'trial'::character varying",
+      "classification": "equivalent_cast"
+    },
+    {
+      "table": "brokers",
+      "column": "onboarding_status",
+      "model": "'AUTHENTICATED_NOT_ONBOARDED'",
+      "database": "'AUTHENTICATED_NOT_ONBOARDED'::character varying",
+      "classification": "equivalent_cast"
+    },
+    {
+      "table": "brokers",
+      "column": "trial_ends_at",
+      "model": "now() + interval '7 days'",
+      "database": "(now() + '7 days'::interval)",
+      "classification": "equivalent_cast"
+    },
+    {
+      "table": "users",
+      "column": "id",
+      "model": null,
+      "database": "gen_random_uuid()",
+      "classification": "database_vs_client_random_uuid",
+      "client_default": "uuid4"
+    },
+    {
+      "table": "users",
+      "column": "timezone",
+      "model": null,
+      "database": "'Asia/Kolkata'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "users",
+      "column": "locale",
+      "model": null,
+      "database": "'en'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "users",
+      "column": "auth_provider",
+      "model": null,
+      "database": "'supabase'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "users",
+      "column": "subscription_status",
+      "model": null,
+      "database": "'active'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "users",
+      "column": "is_active",
+      "model": null,
+      "database": "true",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "users",
+      "column": "version",
+      "model": null,
+      "database": "1",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "leads",
+      "column": "source",
+      "model": "'manual'",
+      "database": "'manual'::character varying",
+      "classification": "equivalent_cast"
+    },
+    {
+      "table": "leads",
+      "column": "score",
+      "model": "'pending'",
+      "database": "'pending'::character varying",
+      "classification": "equivalent_cast"
+    },
+    {
+      "table": "leads",
+      "column": "preferred_locations",
+      "model": "'{}'",
+      "database": "'{}'::character varying[]",
+      "classification": "equivalent_cast"
+    },
+    {
+      "table": "leads",
+      "column": "status",
+      "model": "'pending'",
+      "database": "'pending'::character varying",
+      "classification": "equivalent_cast"
+    },
+    {
+      "table": "leads",
+      "column": "pipeline_stage",
+      "model": "'new'",
+      "database": "'new'::character varying",
+      "classification": "equivalent_cast"
+    },
+    {
+      "table": "leads",
+      "column": "country_confidence",
+      "model": "0.0",
+      "database": "'0'::double precision",
+      "classification": "equivalent_cast"
+    },
+    {
+      "table": "leads",
+      "column": "notes",
+      "model": "'[]'",
+      "database": "'[]'::jsonb",
+      "classification": "equivalent_cast"
+    },
+    {
+      "table": "conversations",
+      "column": "message_type",
+      "model": "'text'",
+      "database": "'text'::character varying",
+      "classification": "equivalent_cast"
+    },
+    {
+      "table": "scores",
+      "column": "extracted_data",
+      "model": "'{}'",
+      "database": "'{}'::jsonb",
+      "classification": "equivalent_cast"
+    },
+    {
+      "table": "follow_ups",
+      "column": "status",
+      "model": "'scheduled'",
+      "database": "'scheduled'::character varying",
+      "classification": "equivalent_cast"
+    },
+    {
+      "table": "subscriptions",
+      "column": "currency",
+      "model": "'INR'",
+      "database": "'INR'::character varying",
+      "classification": "equivalent_cast"
+    },
+    {
+      "table": "subscriptions",
+      "column": "status",
+      "model": "'created'",
+      "database": "'created'::character varying",
+      "classification": "equivalent_cast"
+    },
+    {
+      "table": "commitments",
+      "column": "status",
+      "model": null,
+      "database": "'PENDING'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "commitments",
+      "column": "created_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "commitments",
+      "column": "updated_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "organizations",
+      "column": "currency_code",
+      "model": null,
+      "database": "'INR'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "organizations",
+      "column": "is_demo",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "organization_invitations",
+      "column": "role",
+      "model": null,
+      "database": "'agent'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "organization_invitations",
+      "column": "status",
+      "model": null,
+      "database": "'pending'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "webhook_event_claims",
+      "column": "claimed_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "property_listings",
+      "column": "listing_type",
+      "model": null,
+      "database": "'exclusive'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "property_listings",
+      "column": "balconies",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "property_listings",
+      "column": "furnishing",
+      "model": null,
+      "database": "'unfurnished'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "property_listings",
+      "column": "construction_status",
+      "model": null,
+      "database": "'ready_to_move'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "property_listings",
+      "column": "marketing_highlights",
+      "model": null,
+      "database": "('[]'::json)::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "property_media",
+      "column": "sort_order",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "property_media",
+      "column": "is_private",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "property_media",
+      "column": "verification_status",
+      "model": null,
+      "database": "'uploaded'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "property_price_history",
+      "column": "currency",
+      "model": null,
+      "database": "'INR'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "property_price_history",
+      "column": "price_type",
+      "model": null,
+      "database": "'LIST_PRICE'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "property_price_history",
+      "column": "source",
+      "model": null,
+      "database": "'manual'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "property_price_history",
+      "column": "observed_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "lead_property_interests",
+      "column": "status",
+      "model": null,
+      "database": "'INTERESTED'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "lead_property_interests",
+      "column": "interest_level",
+      "model": null,
+      "database": "'medium'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "lead_property_interests",
+      "column": "first_matched_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "lead_property_interests",
+      "column": "interested_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "lead_property_interests",
+      "column": "visit_count",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "lead_property_interests",
+      "column": "match_score",
+      "model": null,
+      "database": "'0'::double precision",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "lead_property_interests",
+      "column": "deterministic_score",
+      "model": null,
+      "database": "'0'::double precision",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "lead_property_interests",
+      "column": "confidence",
+      "model": null,
+      "database": "'1'::double precision",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "lead_property_interests",
+      "column": "reasons",
+      "model": null,
+      "database": "'[]'::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "lead_property_interests",
+      "column": "mismatches",
+      "model": null,
+      "database": "'[]'::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "lead_property_interests",
+      "column": "score_breakdown",
+      "model": null,
+      "database": "'{}'::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "lead_property_interests",
+      "column": "source_of_match",
+      "model": null,
+      "database": "'manual'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "command_center_dismissals",
+      "column": "action_type",
+      "model": null,
+      "database": "'dismissed'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "command_center_dismissals",
+      "column": "created_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "command_center_dismissals",
+      "column": "updated_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "onboarding_states",
+      "column": "current_step",
+      "model": null,
+      "database": "'ORGANIZATION_SETUP'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "onboarding_states",
+      "column": "completed_steps",
+      "model": null,
+      "database": "'[]'::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "onboarding_states",
+      "column": "skipped_steps",
+      "model": null,
+      "database": "'[]'::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "onboarding_states",
+      "column": "is_completed",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "onboarding_states",
+      "column": "step_data",
+      "model": null,
+      "database": "'{}'::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "tenant_activations",
+      "column": "is_activated",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "tenant_activations",
+      "column": "activation_score",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "tenant_activations",
+      "column": "completed_milestones",
+      "model": null,
+      "database": "'[]'::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "demo_sessions",
+      "column": "status",
+      "model": null,
+      "database": "'active'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "demo_sessions",
+      "column": "metadata_json",
+      "model": null,
+      "database": "'{}'::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "pilot_tenants",
+      "column": "current_stage",
+      "model": null,
+      "database": "'STAGE_1_SHADOW'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "pilot_tenants",
+      "column": "pilot_status",
+      "model": null,
+      "database": "'ACTIVE'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "pilot_tenants",
+      "column": "configured_autonomy_level",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "pilot_tenants",
+      "column": "policy_version",
+      "model": null,
+      "database": "'phase2-v1.0'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "pilot_tenants",
+      "column": "enrolled_agent_ids",
+      "model": null,
+      "database": "'[]'::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "pilot_stage_transitions",
+      "column": "transition_type",
+      "model": null,
+      "database": "'ADVANCE'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "pilot_observations",
+      "column": "agent_version",
+      "model": null,
+      "database": "'v2c.1.0'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "pilot_observations",
+      "column": "revenue_linked",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "pilot_observations",
+      "column": "policy_version",
+      "model": null,
+      "database": "'phase2-v1.0'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "pilot_metric_snapshots",
+      "column": "minimum_sample",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "pilot_metric_snapshots",
+      "column": "numerator",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "pilot_metric_snapshots",
+      "column": "denominator",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "pilot_metric_snapshots",
+      "column": "source",
+      "model": null,
+      "database": "'pilot_observations'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "pilot_metric_snapshots",
+      "column": "calculation_version",
+      "model": null,
+      "database": "'v2c.1.0'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "pilot_metric_snapshots",
+      "column": "is_synthetic",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "pilot_evidence_records",
+      "column": "calculation_version",
+      "model": null,
+      "database": "'v2c.1.0'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "pilot_evidence_records",
+      "column": "policy_version",
+      "model": null,
+      "database": "'phase2-v1.0'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "pilot_audit_events",
+      "column": "payload",
+      "model": null,
+      "database": "'{}'::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "pilot_action_records",
+      "column": "state_history",
+      "model": null,
+      "database": "'[]'::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "pilot_approval_items",
+      "column": "policy_version",
+      "model": null,
+      "database": "'phase2-v1.0'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "pilot_approval_items",
+      "column": "urgency",
+      "model": null,
+      "database": "'MEDIUM'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "pilot_approval_items",
+      "column": "approval_status",
+      "model": null,
+      "database": "'PENDING'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "pilot_approval_items",
+      "column": "is_approved",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "agent_sessions",
+      "column": "current_state",
+      "model": null,
+      "database": "'new'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "agent_sessions",
+      "column": "turn_count",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "agent_sessions",
+      "column": "is_active",
+      "model": null,
+      "database": "true",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "agent_sessions",
+      "column": "escalated",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "qualification_profiles",
+      "column": "fields_collected",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "qualification_profiles",
+      "column": "fields_total",
+      "model": null,
+      "database": "18",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "qualification_profiles",
+      "column": "completion_pct",
+      "model": null,
+      "database": "'0'::double precision",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "qualification_profiles",
+      "column": "is_qualified",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "agent_memories",
+      "column": "confidence",
+      "model": null,
+      "database": "'0.5'::double precision",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "agent_memories",
+      "column": "source",
+      "model": null,
+      "database": "'conversation'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "agent_memories",
+      "column": "is_active",
+      "model": null,
+      "database": "true",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "tool_executions",
+      "column": "success",
+      "model": null,
+      "database": "true",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "tool_executions",
+      "column": "source_verified",
+      "model": null,
+      "database": "true",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "prompt_versions",
+      "column": "version",
+      "model": null,
+      "database": "1",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "prompt_versions",
+      "column": "is_active",
+      "model": null,
+      "database": "true",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "decision_records",
+      "column": "confidence",
+      "model": null,
+      "database": "'0.5'::double precision",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "escalations",
+      "column": "priority",
+      "model": null,
+      "database": "'medium'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "escalations",
+      "column": "status",
+      "model": null,
+      "database": "'pending'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "llm_usage",
+      "column": "prompt_tokens",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "llm_usage",
+      "column": "completion_tokens",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "llm_usage",
+      "column": "total_tokens",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "llm_usage",
+      "column": "cost_usd",
+      "model": null,
+      "database": "'0'::double precision",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "llm_usage",
+      "column": "latency_ms",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "llm_usage",
+      "column": "success",
+      "model": null,
+      "database": "true",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "agent_configurations",
+      "column": "agent_name",
+      "model": null,
+      "database": "'WefyLabs AI Agent'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "agent_configurations",
+      "column": "llm_provider",
+      "model": null,
+      "database": "'openai'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "agent_configurations",
+      "column": "llm_model",
+      "model": null,
+      "database": "'gpt-4o'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "agent_configurations",
+      "column": "max_turns",
+      "model": null,
+      "database": "30",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "agent_configurations",
+      "column": "max_tokens_per_turn",
+      "model": null,
+      "database": "4096",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "agent_configurations",
+      "column": "context_window_turns",
+      "model": null,
+      "database": "10",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "agent_configurations",
+      "column": "summary_every_n_turns",
+      "model": null,
+      "database": "8",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "agent_configurations",
+      "column": "escalation_confidence_threshold",
+      "model": null,
+      "database": "'0.3'::double precision",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "agent_configurations",
+      "column": "escalation_high_value_score",
+      "model": null,
+      "database": "'85'::double precision",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "agent_configurations",
+      "column": "allow_price_disclosure",
+      "model": null,
+      "database": "true",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "agent_configurations",
+      "column": "require_tool_grounding",
+      "model": null,
+      "database": "true",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "agent_configurations",
+      "column": "is_active",
+      "model": null,
+      "database": "true",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "follow_up_policies",
+      "column": "first_contact_sla_minutes",
+      "model": null,
+      "database": "15",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "follow_up_policies",
+      "column": "stale_lead_days",
+      "model": null,
+      "database": "7",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "follow_up_policies",
+      "column": "reengagement_days",
+      "model": null,
+      "database": "14",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "follow_up_policies",
+      "column": "escalation_delay_hours",
+      "model": null,
+      "database": "2",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "follow_up_policies",
+      "column": "manager_escalation_hours",
+      "model": null,
+      "database": "24",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "follow_up_policies",
+      "column": "hot_lead_sla_minutes",
+      "model": null,
+      "database": "30",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "follow_up_policies",
+      "column": "working_hours_start",
+      "model": null,
+      "database": "'09:00'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "follow_up_policies",
+      "column": "working_hours_end",
+      "model": null,
+      "database": "'18:00'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "follow_up_policies",
+      "column": "auto_send_email",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "follow_up_policies",
+      "column": "automation_settings",
+      "model": null,
+      "database": "('{}'::json)::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "follow_up_rules",
+      "column": "enabled",
+      "model": null,
+      "database": "true",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "follow_up_rules",
+      "column": "delay_minutes",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "follow_up_rules",
+      "column": "action_config",
+      "model": null,
+      "database": "('{}'::json)::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "follow_up_rules",
+      "column": "conditions",
+      "model": null,
+      "database": "('{}'::json)::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "follow_up_rules",
+      "column": "priority",
+      "model": null,
+      "database": "'normal'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "follow_up_rules",
+      "column": "max_runs",
+      "model": null,
+      "database": "1",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "follow_up_rules",
+      "column": "cooldown_hours",
+      "model": null,
+      "database": "24",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "follow_up_automation_events",
+      "column": "status",
+      "model": null,
+      "database": "'COMPLETED'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "follow_up_automation_events",
+      "column": "execution_details",
+      "model": null,
+      "database": "('{}'::json)::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "follow_up_automation_events",
+      "column": "retry_count",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "countries",
+      "column": "is_rtl",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "countries",
+      "column": "date_format",
+      "model": null,
+      "database": "'DD/MM/YYYY'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "countries",
+      "column": "launch_status",
+      "model": null,
+      "database": "'PLANNED'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "countries",
+      "column": "is_enabled",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "markets",
+      "column": "launch_status",
+      "model": null,
+      "database": "'PLANNED'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "markets",
+      "column": "is_enabled",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "market_configurations",
+      "column": "is_enabled",
+      "model": null,
+      "database": "true",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "market_configurations",
+      "column": "version",
+      "model": null,
+      "database": "1",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "currencies",
+      "column": "decimal_digits",
+      "model": null,
+      "database": "2",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "currencies",
+      "column": "is_active",
+      "model": null,
+      "database": "true",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "exchange_rates",
+      "column": "rate_type",
+      "model": null,
+      "database": "'MARKET'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "exchange_rates",
+      "column": "is_active",
+      "model": null,
+      "database": "true",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "holiday_calendars",
+      "column": "is_active",
+      "model": null,
+      "database": "true",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "property_schemas",
+      "column": "version",
+      "model": null,
+      "database": "1",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "property_schemas",
+      "column": "is_active",
+      "model": null,
+      "database": "true",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "property_fields",
+      "column": "is_required",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "property_fields",
+      "column": "display_order",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "provider_configurations",
+      "column": "priority",
+      "model": null,
+      "database": "1",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "provider_configurations",
+      "column": "is_active",
+      "model": null,
+      "database": "true",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "provider_health",
+      "column": "status",
+      "model": null,
+      "database": "'UNKNOWN'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "compliance_policies",
+      "column": "version",
+      "model": null,
+      "database": "1",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "compliance_policies",
+      "column": "status",
+      "model": null,
+      "database": "'ACTIVE'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "regional_pipelines",
+      "column": "is_default",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "regional_pipelines",
+      "column": "is_active",
+      "model": null,
+      "database": "true",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "market_feature_flags",
+      "column": "is_enabled",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "market_feature_flags",
+      "column": "rollout_percentage",
+      "model": null,
+      "database": "100",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "market_rollouts",
+      "column": "rollout_status",
+      "model": null,
+      "database": "'INTERNAL'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "lead_sources",
+      "column": "is_active",
+      "model": null,
+      "database": "true",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "sales_pipelines",
+      "column": "pipeline_type",
+      "model": null,
+      "database": "'RESIDENTIAL_SALES'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "sales_pipelines",
+      "column": "is_active",
+      "model": null,
+      "database": "true",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "sales_pipelines",
+      "column": "is_default",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "sales_pipelines",
+      "column": "version",
+      "model": null,
+      "database": "1",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "pipeline_stage_configs",
+      "column": "color",
+      "model": null,
+      "database": "'#3B82F6'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "pipeline_stage_configs",
+      "column": "is_active",
+      "model": null,
+      "database": "true",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "opportunity_stage_history",
+      "column": "changed_by_type",
+      "model": null,
+      "database": "'HUMAN'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "opportunity_stage_history",
+      "column": "changed_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "property_shortlists",
+      "column": "status",
+      "model": null,
+      "database": "'SHORTLISTED'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "property_shortlists",
+      "column": "added_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "property_shortlists",
+      "column": "added_by_type",
+      "model": null,
+      "database": "'HUMAN'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "site_visits",
+      "column": "timezone",
+      "model": null,
+      "database": "'UTC'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "site_visits",
+      "column": "location_type",
+      "model": null,
+      "database": "'PHYSICAL'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "site_visits",
+      "column": "status",
+      "model": null,
+      "database": "'REQUESTED'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "site_visits",
+      "column": "visit_number",
+      "model": null,
+      "database": "1",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "site_visit_outcomes",
+      "column": "recorded_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "negotiation_rounds",
+      "column": "currency",
+      "model": null,
+      "database": "'AED'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "negotiation_rounds",
+      "column": "requires_approval",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "negotiation_rounds",
+      "column": "occurred_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "booking_intents",
+      "column": "currency",
+      "model": null,
+      "database": "'AED'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "booking_intents",
+      "column": "status",
+      "model": null,
+      "database": "'CREATED'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "booking_intents",
+      "column": "created_by_type",
+      "model": null,
+      "database": "'HUMAN'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "unit_holds",
+      "column": "status",
+      "model": null,
+      "database": "'ACTIVE'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "property_payment_transactions",
+      "column": "recorded_by_type",
+      "model": null,
+      "database": "'SYSTEM'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "revenue_events",
+      "column": "actor_type",
+      "model": null,
+      "database": "'SYSTEM'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "revenue_events",
+      "column": "payload",
+      "model": null,
+      "database": "'{}'::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "revenue_events",
+      "column": "schema_version",
+      "model": null,
+      "database": "'v1'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "revenue_events",
+      "column": "occurred_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "booking_reconciliation_tasks",
+      "column": "status",
+      "model": null,
+      "database": "'OPEN'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "booking_reconciliation_tasks",
+      "column": "severity",
+      "model": null,
+      "database": "'MEDIUM'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "token_blacklist",
+      "column": "reason",
+      "model": null,
+      "database": "'logout'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "token_blacklist",
+      "column": "revoked_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "sales_loop_events",
+      "column": "schema_version",
+      "model": null,
+      "database": "'1.0'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "sales_loop_events",
+      "column": "actor_type",
+      "model": null,
+      "database": "'SYSTEM'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "sales_loop_events",
+      "column": "payload",
+      "model": null,
+      "database": "('{}'::json)::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "sales_loop_events",
+      "column": "processing_state",
+      "model": null,
+      "database": "'RECEIVED'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "sales_loop_events",
+      "column": "retry_count",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "sales_loop_events",
+      "column": "max_retries",
+      "model": null,
+      "database": "3",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "sales_loop_audit_entries",
+      "column": "matched_properties_count",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "sales_loop_audit_entries",
+      "column": "guard_results",
+      "model": null,
+      "database": "('[]'::json)::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "sales_loop_audit_entries",
+      "column": "actor_type",
+      "model": null,
+      "database": "'SYSTEM'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "sales_loop_dead_letters",
+      "column": "retry_count",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "sales_loop_dead_letters",
+      "column": "is_resolved",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "lead_automation_states",
+      "column": "is_paused",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "lead_automation_states",
+      "column": "is_broker_takeover",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "lead_automation_states",
+      "column": "current_lifecycle_state",
+      "model": null,
+      "database": "'NEW'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "lead_automation_states",
+      "column": "daily_action_count",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "lead_automation_states",
+      "column": "orchestration_depth",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "lead_automation_states",
+      "column": "consecutive_failures",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "payment_orders",
+      "column": "currency",
+      "model": null,
+      "database": "'INR'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "payment_orders",
+      "column": "status",
+      "model": null,
+      "database": "'ORDER_CREATED'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "payment_transactions",
+      "column": "currency",
+      "model": null,
+      "database": "'INR'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "payment_refunds",
+      "column": "currency",
+      "model": null,
+      "database": "'INR'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "payment_refunds",
+      "column": "status",
+      "model": null,
+      "database": "'REFUND_REQUESTED'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "payment_webhook_events",
+      "column": "status",
+      "model": null,
+      "database": "'RECEIVED'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "payment_audit_logs",
+      "column": "actor_type",
+      "model": null,
+      "database": "'SYSTEM'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "copilot_conversations",
+      "column": "title",
+      "model": null,
+      "database": "'New Conversation'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "copilot_conversations",
+      "column": "route_context",
+      "model": null,
+      "database": "'/dashboard'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "copilot_conversations",
+      "column": "is_active",
+      "model": null,
+      "database": "true",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "copilot_messages",
+      "column": "confidence_score",
+      "model": null,
+      "database": "'0.98'::double precision",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "revenue_opportunities",
+      "column": "priority",
+      "model": null,
+      "database": "'MEDIUM'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "revenue_opportunities",
+      "column": "urgency",
+      "model": null,
+      "database": "'MEDIUM'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "revenue_opportunities",
+      "column": "opportunity_score",
+      "model": null,
+      "database": "'50'::double precision",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "revenue_opportunities",
+      "column": "match_score",
+      "model": null,
+      "database": "'0'::double precision",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "revenue_opportunities",
+      "column": "confidence",
+      "model": null,
+      "database": "'0.8'::double precision",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "revenue_opportunities",
+      "column": "status",
+      "model": null,
+      "database": "'NEW'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "revenue_opportunities",
+      "column": "recommended_action",
+      "model": null,
+      "database": "'CALL_LEAD'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "revenue_opportunities",
+      "column": "recommended_channel",
+      "model": null,
+      "database": "'CALL'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "revenue_opportunities",
+      "column": "scoring_version",
+      "model": null,
+      "database": "'v1'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "revenue_funnel_snapshots",
+      "column": "period_type",
+      "model": null,
+      "database": "'DAILY'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "revenue_funnel_snapshots",
+      "column": "total_leads",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "revenue_funnel_snapshots",
+      "column": "leads_new",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "revenue_funnel_snapshots",
+      "column": "leads_contacted",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "revenue_funnel_snapshots",
+      "column": "leads_qualified",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "revenue_funnel_snapshots",
+      "column": "leads_site_visit",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "revenue_funnel_snapshots",
+      "column": "leads_negotiation",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "revenue_funnel_snapshots",
+      "column": "leads_converted",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "revenue_funnel_snapshots",
+      "column": "leads_lost",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "revenue_funnel_snapshots",
+      "column": "active_opportunities",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "revenue_leakage_events",
+      "column": "leakage_reason",
+      "model": null,
+      "database": "'UNKNOWN'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "revenue_leakage_events",
+      "column": "had_open_opportunity",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "outbox_events",
+      "column": "status",
+      "model": null,
+      "database": "'PENDING'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "outbox_events",
+      "column": "retry_count",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "outbox_events",
+      "column": "max_retries",
+      "model": null,
+      "database": "5",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "deals",
+      "column": "current_stage",
+      "model": null,
+      "database": "'opportunity'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "deals",
+      "column": "stage_entered_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "deals",
+      "column": "currency",
+      "model": null,
+      "database": "'AED'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "deals",
+      "column": "closing_probability_pct",
+      "model": null,
+      "database": "80.00",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "deals",
+      "column": "risk_level",
+      "model": null,
+      "database": "'medium'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "deals",
+      "column": "status",
+      "model": null,
+      "database": "'ACTIVE'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "deal_stage_history",
+      "column": "transitioned_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "deal_stage_history",
+      "column": "transitioned_by_type",
+      "model": null,
+      "database": "'HUMAN'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "deal_offers",
+      "column": "currency",
+      "model": null,
+      "database": "'AED'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "deal_offers",
+      "column": "status",
+      "model": null,
+      "database": "'DRAFT'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "deal_offers",
+      "column": "version",
+      "model": null,
+      "database": "1",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "deal_reservations",
+      "column": "currency",
+      "model": null,
+      "database": "'AED'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "deal_reservations",
+      "column": "reserved_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "deal_reservations",
+      "column": "status",
+      "model": null,
+      "database": "'ACTIVE'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "deal_bookings",
+      "column": "currency",
+      "model": null,
+      "database": "'AED'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "deal_bookings",
+      "column": "status",
+      "model": null,
+      "database": "'PENDING_PAYMENT'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "deal_commissions",
+      "column": "currency",
+      "model": null,
+      "database": "'AED'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "deal_commissions",
+      "column": "status",
+      "model": null,
+      "database": "'PENDING'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "deal_closings",
+      "column": "status",
+      "model": null,
+      "database": "'IN_PROGRESS'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "deal_post_sales",
+      "column": "referral_given",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "deal_documents",
+      "column": "is_required",
+      "model": null,
+      "database": "true",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "deal_documents",
+      "column": "status",
+      "model": null,
+      "database": "'REQUIRED'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "deal_approval_requests",
+      "column": "requested_by_type",
+      "model": null,
+      "database": "'HUMAN'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "deal_approval_requests",
+      "column": "status",
+      "model": null,
+      "database": "'PENDING'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "deal_commercial_audit_logs",
+      "column": "actor_type",
+      "model": null,
+      "database": "'HUMAN'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "real_estate_developers",
+      "column": "country_code",
+      "model": null,
+      "database": "'IN'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "real_estate_developers",
+      "column": "total_projects",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "real_estate_developers",
+      "column": "completed_projects",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "real_estate_developers",
+      "column": "ongoing_projects",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "real_estate_developers",
+      "column": "status",
+      "model": null,
+      "database": "'active'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "real_estate_projects",
+      "column": "project_type",
+      "model": null,
+      "database": "'residential'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "real_estate_projects",
+      "column": "transaction_type",
+      "model": null,
+      "database": "'primary_sale'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "real_estate_projects",
+      "column": "status",
+      "model": null,
+      "database": "'announced'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "real_estate_projects",
+      "column": "country_code",
+      "model": null,
+      "database": "'IN'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "real_estate_projects",
+      "column": "currency",
+      "model": null,
+      "database": "'INR'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "real_estate_projects",
+      "column": "total_units",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "real_estate_projects",
+      "column": "available_units",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "real_estate_projects",
+      "column": "sold_units",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "real_estate_projects",
+      "column": "reserved_units",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "project_phases",
+      "column": "phase_number",
+      "model": null,
+      "database": "1",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "project_phases",
+      "column": "phase_type",
+      "model": null,
+      "database": "'tower'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "project_phases",
+      "column": "status",
+      "model": null,
+      "database": "'announced'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "project_phases",
+      "column": "total_units",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "project_phases",
+      "column": "available_units",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "project_buildings",
+      "column": "total_units",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "project_buildings",
+      "column": "available_units",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "project_buildings",
+      "column": "construction_status",
+      "model": null,
+      "database": "'under_construction'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "project_floors",
+      "column": "total_units",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "project_floors",
+      "column": "available_units",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "project_units",
+      "column": "area_unit",
+      "model": null,
+      "database": "'sqft'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "project_units",
+      "column": "bedrooms",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "project_units",
+      "column": "bathrooms",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "project_units",
+      "column": "balconies",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "project_units",
+      "column": "parking_slots",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "project_units",
+      "column": "study_rooms",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "project_units",
+      "column": "servant_quarters",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "project_units",
+      "column": "currency",
+      "model": null,
+      "database": "'INR'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "project_units",
+      "column": "inventory_status",
+      "model": null,
+      "database": "'available'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "project_unit_status_logs",
+      "column": "changed_by_type",
+      "model": null,
+      "database": "'user'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "project_price_books",
+      "column": "version",
+      "model": null,
+      "database": "1",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "project_price_books",
+      "column": "status",
+      "model": null,
+      "database": "'draft'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "project_price_books",
+      "column": "currency",
+      "model": null,
+      "database": "'INR'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "project_media",
+      "column": "is_primary",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "project_media",
+      "column": "sort_order",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "project_media",
+      "column": "is_private",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "channel_partners",
+      "column": "kyc_verified",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "channel_partners",
+      "column": "country_code",
+      "model": null,
+      "database": "'IN'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "channel_partners",
+      "column": "tier",
+      "model": null,
+      "database": "'standard'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "channel_partners",
+      "column": "status",
+      "model": null,
+      "database": "'pending_kyc'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "channel_partners",
+      "column": "total_deals_sourced",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "channel_partners",
+      "column": "total_deals_closed",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "cp_project_agreements",
+      "column": "is_active",
+      "model": null,
+      "database": "true",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "cp_project_agreements",
+      "column": "is_exclusive",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "cp_commissions",
+      "column": "currency",
+      "model": null,
+      "database": "'INR'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "cp_commissions",
+      "column": "payment_status",
+      "model": null,
+      "database": "'pending'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "inventory_availability_snapshots",
+      "column": "snapshot_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "inventory_availability_snapshots",
+      "column": "total_units",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "inventory_availability_snapshots",
+      "column": "available_units",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "inventory_availability_snapshots",
+      "column": "reserved_units",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "inventory_availability_snapshots",
+      "column": "booked_units",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "inventory_availability_snapshots",
+      "column": "sold_units",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "inventory_availability_snapshots",
+      "column": "blocked_units",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "inventory_availability_snapshots",
+      "column": "under_offer_units",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "marketing_campaigns",
+      "column": "objective",
+      "model": null,
+      "database": "'lead_generation'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "marketing_campaigns",
+      "column": "status",
+      "model": null,
+      "database": "'draft'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "marketing_campaigns",
+      "column": "unit_status_scope",
+      "model": null,
+      "database": "'available'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "marketing_campaigns",
+      "column": "budget_spent",
+      "model": null,
+      "database": "'0'::numeric",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "marketing_campaigns",
+      "column": "currency",
+      "model": null,
+      "database": "'INR'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "marketing_campaigns",
+      "column": "is_ai_assisted",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "marketing_campaigns",
+      "column": "approval_status",
+      "model": null,
+      "database": "'pending'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "campaign_approvals",
+      "column": "requested_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "campaign_approvals",
+      "column": "decision",
+      "model": null,
+      "database": "'pending'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "campaign_audit_logs",
+      "column": "performed_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "marketing_assets",
+      "column": "status",
+      "model": null,
+      "database": "'draft'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "marketing_assets",
+      "column": "version",
+      "model": null,
+      "database": "1",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "marketing_assets",
+      "column": "is_ai_generated",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "marketing_assets",
+      "column": "is_public",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "property_listing_publications",
+      "column": "listing_title_ai",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "property_listing_publications",
+      "column": "short_description_ai",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "property_listing_publications",
+      "column": "full_description_ai",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "property_listing_publications",
+      "column": "highlights_ai",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "property_listing_publications",
+      "column": "faq_ai",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "property_listing_publications",
+      "column": "indexing_state",
+      "model": null,
+      "database": "'noindex'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "property_listing_publications",
+      "column": "status",
+      "model": null,
+      "database": "'draft'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "property_listing_publications",
+      "column": "is_stale",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "property_listing_publications",
+      "column": "version",
+      "model": null,
+      "database": "1",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "listing_distributions",
+      "column": "status",
+      "model": null,
+      "database": "'pending'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "marketing_landing_pages",
+      "column": "indexing_state",
+      "model": null,
+      "database": "'noindex'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "marketing_landing_pages",
+      "column": "status",
+      "model": null,
+      "database": "'draft'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "marketing_landing_pages",
+      "column": "form_enabled",
+      "model": null,
+      "database": "true",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "tracking_links",
+      "column": "click_count",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "tracking_links",
+      "column": "is_active",
+      "model": null,
+      "database": "true",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "campaign_events",
+      "column": "occurred_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "campaign_events",
+      "column": "recorded_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "project_launches",
+      "column": "status",
+      "model": null,
+      "database": "'draft'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "project_launches",
+      "column": "gate_project_configured",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "project_launches",
+      "column": "gate_inventory_ready",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "project_launches",
+      "column": "gate_pricing_ready",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "project_launches",
+      "column": "gate_media_ready",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "project_launches",
+      "column": "gate_landing_page_ready",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "project_launches",
+      "column": "gate_lead_form_ready",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "project_launches",
+      "column": "gate_tracking_ready",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "project_launches",
+      "column": "gate_partner_distribution_ready",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "project_launches",
+      "column": "gate_campaign_ready",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "project_launches",
+      "column": "gate_approval_complete",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "campaign_listing_links",
+      "column": "is_primary",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "campaign_listing_links",
+      "column": "created_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "customer_portal_invites",
+      "column": "status",
+      "model": null,
+      "database": "'active'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "customer_portal_invites",
+      "column": "access_count",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "customer_support_requests",
+      "column": "status",
+      "model": null,
+      "database": "'OPEN'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "customer_support_requests",
+      "column": "priority",
+      "model": null,
+      "database": "'NORMAL'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "customer_payment_proofs",
+      "column": "currency",
+      "model": null,
+      "database": "'AED'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "customer_payment_proofs",
+      "column": "status",
+      "model": null,
+      "database": "'REPORTED'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "customer_transaction_acknowledgements",
+      "column": "item_version",
+      "model": null,
+      "database": "'v1.0'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "customer_transaction_acknowledgements",
+      "column": "acknowledged_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "ai_request_records",
+      "column": "task_type",
+      "model": null,
+      "database": "'completion'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "ai_request_records",
+      "column": "model",
+      "model": null,
+      "database": "''::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "ai_request_records",
+      "column": "provider",
+      "model": null,
+      "database": "''::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "ai_request_records",
+      "column": "input_tokens",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "ai_request_records",
+      "column": "output_tokens",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "ai_request_records",
+      "column": "latency_ms",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "ai_request_records",
+      "column": "cost",
+      "model": null,
+      "database": "'0'::double precision",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "ai_request_records",
+      "column": "status",
+      "model": null,
+      "database": "'FAILED'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "ai_request_records",
+      "column": "retrieval_count",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "ai_request_records",
+      "column": "tool_count",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "ai_request_records",
+      "column": "human_override",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "ai_action_authorizations",
+      "column": "status",
+      "model": null,
+      "database": "'pending'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "ai_action_authorizations",
+      "column": "confirmation_method",
+      "model": null,
+      "database": "'human'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "ai_action_authorizations",
+      "column": "safety_level",
+      "model": null,
+      "database": "'CONFIRM'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "attribution_touchpoints",
+      "column": "actor_type",
+      "model": null,
+      "database": "'SYSTEM'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "attribution_touchpoints",
+      "column": "payload",
+      "model": null,
+      "database": "'{}'::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "attribution_results",
+      "column": "model_version",
+      "model": null,
+      "database": "'v1'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "attribution_results",
+      "column": "window_days",
+      "model": null,
+      "database": "30",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "attribution_results",
+      "column": "touchpoint_count",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "attribution_results",
+      "column": "touchpoint_breakdown",
+      "model": null,
+      "database": "'{}'::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "attribution_results",
+      "column": "calculation_inputs",
+      "model": null,
+      "database": "'{}'::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "attribution_results",
+      "column": "calculated_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "forecast_snapshots_v2",
+      "column": "timezone_name",
+      "model": null,
+      "database": "'UTC'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "forecast_snapshots_v2",
+      "column": "method_version",
+      "model": null,
+      "database": "'v1'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "forecast_snapshots_v2",
+      "column": "scenario",
+      "model": null,
+      "database": "'BASE'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "forecast_snapshots_v2",
+      "column": "reporting_currency",
+      "model": null,
+      "database": "'AED'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "forecast_snapshots_v2",
+      "column": "quality",
+      "model": null,
+      "database": "'UNKNOWN'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "forecast_snapshots_v2",
+      "column": "opportunity_count",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "forecast_snapshots_v2",
+      "column": "stage_distribution",
+      "model": null,
+      "database": "'{}'::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "forecast_snapshots_v2",
+      "column": "probability_assumptions",
+      "model": null,
+      "database": "'{}'::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "forecast_snapshots_v2",
+      "column": "opportunity_ids_included",
+      "model": null,
+      "database": "'[]'::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "forecast_snapshots_v2",
+      "column": "created_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "forecast_snapshots_v2",
+      "column": "is_reconciled",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "revenue_leakage_events_v2",
+      "column": "age_days",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "revenue_leakage_events_v2",
+      "column": "evidence",
+      "model": null,
+      "database": "'{}'::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "revenue_leakage_events_v2",
+      "column": "owner_type",
+      "model": null,
+      "database": "'AGENT'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "revenue_leakage_events_v2",
+      "column": "detected_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "revenue_leakage_events_v2",
+      "column": "suppression_count",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "revenue_leakage_events_v2",
+      "column": "is_resolved",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "revenue_anomalies",
+      "column": "evidence",
+      "model": null,
+      "database": "'{}'::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "revenue_anomalies",
+      "column": "detected_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "revenue_anomalies",
+      "column": "is_resolved",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "metric_definitions",
+      "column": "metric_version",
+      "model": null,
+      "database": "'v1'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "metric_definitions",
+      "column": "source_tables",
+      "model": null,
+      "database": "'[]'::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "metric_definitions",
+      "column": "filters",
+      "model": null,
+      "database": "'{}'::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "metric_definitions",
+      "column": "requires_currency",
+      "model": null,
+      "database": "true",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "metric_definitions",
+      "column": "requires_date_range",
+      "model": null,
+      "database": "true",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "metric_definitions",
+      "column": "timezone_sensitive",
+      "model": null,
+      "database": "true",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "metric_definitions",
+      "column": "is_active",
+      "model": null,
+      "database": "true",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "unit_economics_records",
+      "column": "reporting_currency",
+      "model": null,
+      "database": "'AED'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "unit_economics_records",
+      "column": "data_quality_notes",
+      "model": null,
+      "database": "'{}'::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "unit_economics_records",
+      "column": "created_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "revenue_reconciliation_records",
+      "column": "evidence",
+      "model": null,
+      "database": "'{}'::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "revenue_reconciliation_records",
+      "column": "is_resolved",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "ai_contribution_records",
+      "column": "payload",
+      "model": null,
+      "database": "'{}'::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "billing_customers",
+      "column": "country_code",
+      "model": null,
+      "database": "'IN'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "billing_accounts",
+      "column": "provider",
+      "model": null,
+      "database": "'razorpay'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "billing_accounts",
+      "column": "currency",
+      "model": null,
+      "database": "'INR'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "billing_accounts",
+      "column": "status",
+      "model": null,
+      "database": "'ACTIVE'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "billing_accounts",
+      "column": "tax_exempt",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "billing_accounts",
+      "column": "metadata_payload",
+      "model": null,
+      "database": "('{}'::json)::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "plans",
+      "column": "is_active",
+      "model": null,
+      "database": "true",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "plans",
+      "column": "sort_order",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "plan_versions",
+      "column": "version",
+      "model": null,
+      "database": "1",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "plan_versions",
+      "column": "interval",
+      "model": null,
+      "database": "'MONTHLY'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "plan_versions",
+      "column": "currency",
+      "model": null,
+      "database": "'INR'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "plan_versions",
+      "column": "trial_days",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "plan_versions",
+      "column": "is_active",
+      "model": null,
+      "database": "true",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "plan_versions",
+      "column": "effective_from",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "plan_entitlements",
+      "column": "enforcement_policy",
+      "model": null,
+      "database": "'HARD_LIMIT'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "plan_entitlements",
+      "column": "overage_allowed",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "plan_entitlements",
+      "column": "reset_period",
+      "model": null,
+      "database": "'MONTHLY'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "canonical_subscriptions",
+      "column": "status",
+      "model": null,
+      "database": "'TRIALING'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "canonical_subscriptions",
+      "column": "cancel_at_period_end",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "canonical_subscriptions",
+      "column": "started_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "canonical_subscriptions",
+      "column": "metadata_payload",
+      "model": null,
+      "database": "('{}'::json)::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "subscription_items",
+      "column": "item_type",
+      "model": null,
+      "database": "'SEAT'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "subscription_items",
+      "column": "quantity",
+      "model": null,
+      "database": "1",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "subscription_items",
+      "column": "currency",
+      "model": null,
+      "database": "'INR'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "billing_periods",
+      "column": "status",
+      "model": null,
+      "database": "'OPEN'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "usage_meters",
+      "column": "aggregation_type",
+      "model": null,
+      "database": "'COUNT'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "usage_meters",
+      "column": "is_billable",
+      "model": null,
+      "database": "true",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "usage_meters",
+      "column": "reset_policy",
+      "model": null,
+      "database": "'BILLING_PERIOD'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "usage_events",
+      "column": "received_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "usage_events",
+      "column": "metadata_payload",
+      "model": null,
+      "database": "('{}'::json)::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "usage_aggregates",
+      "column": "quantity",
+      "model": null,
+      "database": "0.0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "usage_aggregates",
+      "column": "last_aggregated_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "canonical_invoices",
+      "column": "status",
+      "model": null,
+      "database": "'DRAFT'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "canonical_invoices",
+      "column": "currency",
+      "model": null,
+      "database": "'INR'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "canonical_invoices",
+      "column": "subtotal",
+      "model": null,
+      "database": "0.0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "canonical_invoices",
+      "column": "discount_amount",
+      "model": null,
+      "database": "0.0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "canonical_invoices",
+      "column": "tax_amount",
+      "model": null,
+      "database": "0.0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "canonical_invoices",
+      "column": "credit_amount",
+      "model": null,
+      "database": "0.0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "canonical_invoices",
+      "column": "total",
+      "model": null,
+      "database": "0.0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "canonical_invoices",
+      "column": "amount_paid",
+      "model": null,
+      "database": "0.0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "canonical_invoices",
+      "column": "amount_due",
+      "model": null,
+      "database": "0.0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "canonical_invoices",
+      "column": "metadata_payload",
+      "model": null,
+      "database": "('{}'::json)::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "canonical_invoice_lines",
+      "column": "quantity",
+      "model": null,
+      "database": "1.0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "canonical_invoice_lines",
+      "column": "discount",
+      "model": null,
+      "database": "0.0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "canonical_invoice_lines",
+      "column": "tax_amount",
+      "model": null,
+      "database": "0.0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "canonical_invoice_lines",
+      "column": "currency",
+      "model": null,
+      "database": "'INR'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "credit_balances",
+      "column": "currency",
+      "model": null,
+      "database": "'INR'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "credit_balances",
+      "column": "balance",
+      "model": null,
+      "database": "0.0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "credit_ledger_entries",
+      "column": "currency",
+      "model": null,
+      "database": "'INR'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "credit_ledger_entries",
+      "column": "created_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "credit_notes",
+      "column": "currency",
+      "model": null,
+      "database": "'INR'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "credit_notes",
+      "column": "status",
+      "model": null,
+      "database": "'ISSUED'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "billing_adjustments",
+      "column": "currency",
+      "model": null,
+      "database": "'INR'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "entitlement_grants",
+      "column": "source",
+      "model": null,
+      "database": "'MANUAL_OVERRIDE'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "entitlement_grants",
+      "column": "is_active",
+      "model": null,
+      "database": "true",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "entitlement_consumptions",
+      "column": "quantity",
+      "model": null,
+      "database": "1",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "entitlement_consumptions",
+      "column": "consumed_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "cost_events",
+      "column": "currency",
+      "model": null,
+      "database": "'USD'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "cost_events",
+      "column": "metadata_payload",
+      "model": null,
+      "database": "('{}'::json)::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "unit_economics_snapshots",
+      "column": "currency",
+      "model": null,
+      "database": "'INR'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "unit_economics_snapshots",
+      "column": "mrr",
+      "model": null,
+      "database": "0.0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "unit_economics_snapshots",
+      "column": "arr",
+      "model": null,
+      "database": "0.0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "unit_economics_snapshots",
+      "column": "gross_revenue",
+      "model": null,
+      "database": "0.0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "unit_economics_snapshots",
+      "column": "net_revenue",
+      "model": null,
+      "database": "0.0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "unit_economics_snapshots",
+      "column": "refunds",
+      "model": null,
+      "database": "0.0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "unit_economics_snapshots",
+      "column": "credits",
+      "model": null,
+      "database": "0.0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "unit_economics_snapshots",
+      "column": "payment_fees",
+      "model": null,
+      "database": "0.0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "unit_economics_snapshots",
+      "column": "ai_cost",
+      "model": null,
+      "database": "0.0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "unit_economics_snapshots",
+      "column": "messaging_cost",
+      "model": null,
+      "database": "0.0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "unit_economics_snapshots",
+      "column": "storage_cost",
+      "model": null,
+      "database": "0.0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "unit_economics_snapshots",
+      "column": "other_cost",
+      "model": null,
+      "database": "0.0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "unit_economics_snapshots",
+      "column": "total_variable_cost",
+      "model": null,
+      "database": "0.0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "unit_economics_snapshots",
+      "column": "gross_profit",
+      "model": null,
+      "database": "0.0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "unit_economics_snapshots",
+      "column": "gross_margin_pct",
+      "model": null,
+      "database": "0.0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "unit_economics_snapshots",
+      "column": "data_quality_notes",
+      "model": null,
+      "database": "('{}'::json)::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "outcome_events",
+      "column": "is_human_override",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "outcome_events",
+      "column": "currency",
+      "model": null,
+      "database": "'AED'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "outcome_events",
+      "column": "captured_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "outcome_events",
+      "column": "metadata_json",
+      "model": null,
+      "database": "'{}'::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "learning_events",
+      "column": "is_verified",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "learning_events",
+      "column": "captured_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "learning_events",
+      "column": "metadata_json",
+      "model": null,
+      "database": "'{}'::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "sales_outcome_edges",
+      "column": "captured_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "ai_action_outcomes",
+      "column": "human_override",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "ai_action_outcomes",
+      "column": "currency",
+      "model": null,
+      "database": "'AED'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "ai_action_outcomes",
+      "column": "captured_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "recommendation_quality_snapshots",
+      "column": "computed_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "objection_records",
+      "column": "is_resolved",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "objection_records",
+      "column": "captured_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "funnel_transition_records",
+      "column": "captured_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "experiments",
+      "column": "secondary_metrics",
+      "model": null,
+      "database": "'[]'::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "experiments",
+      "column": "population_definition",
+      "model": null,
+      "database": "'{}'::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "experiments",
+      "column": "status",
+      "model": null,
+      "database": "'DRAFT'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "experiments",
+      "column": "created_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "experiments",
+      "column": "updated_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "experiment_variants",
+      "column": "is_control",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "experiment_variants",
+      "column": "configuration",
+      "model": null,
+      "database": "'{}'::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "experiment_assignments",
+      "column": "assigned_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "experiment_conversions",
+      "column": "captured_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "benchmark_definitions",
+      "column": "minimum_cohort_size",
+      "model": null,
+      "database": "10",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "benchmark_definitions",
+      "column": "is_active",
+      "model": null,
+      "database": "true",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "benchmark_definitions",
+      "column": "created_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "benchmark_snapshots",
+      "column": "computed_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "data_quality_issues",
+      "column": "is_resolved",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "data_quality_issues",
+      "column": "detected_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "policy_registry_entries",
+      "column": "status",
+      "model": null,
+      "database": "'CANDIDATE'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "policy_registry_entries",
+      "column": "created_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "drift_alert_records",
+      "column": "acknowledged",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "drift_alert_records",
+      "column": "detected_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "intelligence_snapshots",
+      "column": "funnel_metrics",
+      "model": null,
+      "database": "'{}'::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "intelligence_snapshots",
+      "column": "channel_metrics",
+      "model": null,
+      "database": "'{}'::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "intelligence_snapshots",
+      "column": "ai_metrics",
+      "model": null,
+      "database": "'{}'::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "intelligence_snapshots",
+      "column": "revenue_metrics",
+      "model": null,
+      "database": "'{}'::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "intelligence_snapshots",
+      "column": "data_quality_metrics",
+      "model": null,
+      "database": "'{}'::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "intelligence_snapshots",
+      "column": "anomaly_count",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "intelligence_snapshots",
+      "column": "computed_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "insight_records",
+      "column": "source_event_ids",
+      "model": null,
+      "database": "'[]'::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "insight_records",
+      "column": "supporting_evidence",
+      "model": null,
+      "database": "'[]'::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "insight_records",
+      "column": "is_acknowledged",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "insight_records",
+      "column": "is_dismissed",
+      "model": null,
+      "database": "false",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "insight_records",
+      "column": "generated_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "organization_learning_profiles",
+      "column": "preferred_channels",
+      "model": null,
+      "database": "'{}'::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "organization_learning_profiles",
+      "column": "response_patterns",
+      "model": null,
+      "database": "'{}'::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "organization_learning_profiles",
+      "column": "property_preferences",
+      "model": null,
+      "database": "'{}'::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "organization_learning_profiles",
+      "column": "sales_cadence",
+      "model": null,
+      "database": "'{}'::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "organization_learning_profiles",
+      "column": "conversion_patterns",
+      "model": null,
+      "database": "'{}'::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "organization_learning_profiles",
+      "column": "ai_usage_patterns",
+      "model": null,
+      "database": "'{}'::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "organization_learning_profiles",
+      "column": "workflow_patterns",
+      "model": null,
+      "database": "'{}'::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "organization_learning_profiles",
+      "column": "objection_patterns",
+      "model": null,
+      "database": "'{}'::jsonb",
+      "classification": "database_collection_matches_client"
+    },
+    {
+      "table": "organization_learning_profiles",
+      "column": "learning_loop_maturity",
+      "model": null,
+      "database": "'INITIAL'::character varying",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "organization_learning_profiles",
+      "column": "total_outcomes_sampled",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "organization_learning_profiles",
+      "column": "total_learning_events",
+      "model": null,
+      "database": "0",
+      "classification": "database_default_matches_client"
+    },
+    {
+      "table": "organization_learning_profiles",
+      "column": "created_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    },
+    {
+      "table": "organization_learning_profiles",
+      "column": "updated_at",
+      "model": null,
+      "database": "now()",
+      "classification": "database_transaction_clock_vs_client_wall_clock",
+      "client_default": "<lambda>"
+    }
+  ]
+}

@@ -1,0 +1,622 @@
+{
+  "commitments": {
+    "legacy_columns": [
+      "statement",
+      "missed_at",
+      "evidence"
+    ],
+    "missing": [
+      {
+        "name": "commitment",
+        "nullable": false,
+        "python_default": null
+      },
+      {
+        "name": "notes",
+        "nullable": true,
+        "python_default": null
+      }
+    ]
+  },
+  "countries": {
+    "legacy_columns": [],
+    "missing": [
+      {
+        "name": "address_format",
+        "nullable": true,
+        "python_default": null
+      }
+    ]
+  },
+  "markets": {
+    "legacy_columns": [
+      "metadata_json"
+    ],
+    "missing": [
+      {
+        "name": "business_hours",
+        "nullable": true,
+        "python_default": null
+      }
+    ]
+  },
+  "market_configurations": {
+    "legacy_columns": [
+      "override_currency_code",
+      "override_timezone",
+      "override_property_types",
+      "override_lead_sources",
+      "additional_config"
+    ],
+    "missing": [
+      {
+        "name": "config_json",
+        "nullable": true,
+        "python_default": null
+      },
+      {
+        "name": "effective_from",
+        "nullable": false,
+        "python_default": "<function MarketConfiguration.<lambda> at 0x00000192B7F1CA90>"
+      }
+    ]
+  },
+  "currencies": {
+    "legacy_columns": [
+      "id",
+      "is_enabled"
+    ],
+    "missing": [
+      {
+        "name": "rounding",
+        "nullable": false,
+        "python_default": "0"
+      },
+      {
+        "name": "is_active",
+        "nullable": false,
+        "python_default": "True"
+      }
+    ]
+  },
+  "exchange_rates": {
+    "legacy_columns": [],
+    "missing": [
+      {
+        "name": "updated_at",
+        "nullable": false,
+        "python_default": "<function TimestampMixin.<lambda> at 0x00000192B6D7AFB0>"
+      }
+    ]
+  },
+  "holiday_calendars": {
+    "legacy_columns": [],
+    "missing": [
+      {
+        "name": "country_id",
+        "nullable": true,
+        "python_default": null
+      },
+      {
+        "name": "version",
+        "nullable": false,
+        "python_default": "1"
+      }
+    ]
+  },
+  "holidays": {
+    "legacy_columns": [
+      "is_public",
+      "holiday_type",
+      "created_at"
+    ],
+    "missing": [
+      {
+        "name": "name_native",
+        "nullable": true,
+        "python_default": null
+      },
+      {
+        "name": "is_full_day",
+        "nullable": false,
+        "python_default": "True"
+      },
+      {
+        "name": "is_recurring_annual",
+        "nullable": false,
+        "python_default": "False"
+      }
+    ]
+  },
+  "translations": {
+    "legacy_columns": [
+      "key",
+      "is_active"
+    ],
+    "missing": [
+      {
+        "name": "translation_key",
+        "nullable": false,
+        "python_default": null
+      },
+      {
+        "name": "fallback_locale",
+        "nullable": true,
+        "python_default": null
+      },
+      {
+        "name": "version",
+        "nullable": false,
+        "python_default": "1"
+      },
+      {
+        "name": "status",
+        "nullable": false,
+        "python_default": "active"
+      }
+    ]
+  },
+  "property_fields": {
+    "legacy_columns": [
+      "sort_order"
+    ],
+    "missing": [
+      {
+        "name": "validation_rules",
+        "nullable": true,
+        "python_default": null
+      },
+      {
+        "name": "is_searchable",
+        "nullable": false,
+        "python_default": "False"
+      },
+      {
+        "name": "is_filterable",
+        "nullable": false,
+        "python_default": "False"
+      },
+      {
+        "name": "display_order",
+        "nullable": false,
+        "python_default": "0"
+      },
+      {
+        "name": "updated_at",
+        "nullable": false,
+        "python_default": "<function TimestampMixin.<lambda> at 0x00000192B6D7AFB0>"
+      }
+    ]
+  },
+  "provider_health": {
+    "legacy_columns": [
+      "provider_configuration_id",
+      "error_message",
+      "checked_at"
+    ],
+    "missing": [
+      {
+        "name": "provider_config_id",
+        "nullable": false,
+        "python_default": null
+      },
+      {
+        "name": "error_count_1h",
+        "nullable": false,
+        "python_default": "0"
+      },
+      {
+        "name": "success_count_1h",
+        "nullable": false,
+        "python_default": "0"
+      },
+      {
+        "name": "last_success_at",
+        "nullable": true,
+        "python_default": null
+      },
+      {
+        "name": "last_error_at",
+        "nullable": true,
+        "python_default": null
+      },
+      {
+        "name": "last_error_message",
+        "nullable": true,
+        "python_default": null
+      },
+      {
+        "name": "last_checked_at",
+        "nullable": true,
+        "python_default": null
+      },
+      {
+        "name": "created_at",
+        "nullable": false,
+        "python_default": "<function TimestampMixin.<lambda> at 0x00000192B6D7AE50>"
+      },
+      {
+        "name": "updated_at",
+        "nullable": false,
+        "python_default": "<function TimestampMixin.<lambda> at 0x00000192B6D7AFB0>"
+      }
+    ]
+  },
+  "compliance_policies": {
+    "legacy_columns": [],
+    "missing": [
+      {
+        "name": "owner",
+        "nullable": true,
+        "python_default": null
+      }
+    ]
+  },
+  "data_residency_policies": {
+    "legacy_columns": [
+      "country_id",
+      "policy_key",
+      "storage_region",
+      "allowed_transfer_regions",
+      "pii_fields",
+      "retention_days",
+      "requires_encryption",
+      "is_active"
+    ],
+    "missing": [
+      {
+        "name": "primary_region",
+        "nullable": false,
+        "python_default": null
+      },
+      {
+        "name": "backup_region",
+        "nullable": true,
+        "python_default": null
+      },
+      {
+        "name": "allowed_processing_regions",
+        "nullable": false,
+        "python_default": "<function list at 0x00000192B7FFC720>"
+      },
+      {
+        "name": "sensitive_data_restrictions",
+        "nullable": true,
+        "python_default": null
+      },
+      {
+        "name": "version",
+        "nullable": false,
+        "python_default": "1"
+      },
+      {
+        "name": "updated_at",
+        "nullable": false,
+        "python_default": "<function TimestampMixin.<lambda> at 0x00000192B6D7AFB0>"
+      }
+    ]
+  },
+  "regional_pipelines": {
+    "legacy_columns": [
+      "slug"
+    ],
+    "missing": [
+      {
+        "name": "country_id",
+        "nullable": true,
+        "python_default": null
+      },
+      {
+        "name": "version",
+        "nullable": false,
+        "python_default": "1"
+      }
+    ]
+  },
+  "regional_pipeline_stages": {
+    "legacy_columns": [
+      "label",
+      "sort_order",
+      "is_terminal",
+      "is_won",
+      "allowed_next_stages"
+    ],
+    "missing": [
+      {
+        "name": "stage_label",
+        "nullable": false,
+        "python_default": null
+      },
+      {
+        "name": "stage_label_native",
+        "nullable": true,
+        "python_default": null
+      },
+      {
+        "name": "order_index",
+        "nullable": false,
+        "python_default": null
+      },
+      {
+        "name": "allowed_next_stage_keys",
+        "nullable": false,
+        "python_default": "<function list at 0x00000192B7FFD590>"
+      },
+      {
+        "name": "required_field_keys",
+        "nullable": false,
+        "python_default": "<function list at 0x00000192B7FFD900>"
+      },
+      {
+        "name": "sla_hours",
+        "nullable": true,
+        "python_default": null
+      },
+      {
+        "name": "forecast_weight",
+        "nullable": true,
+        "python_default": null
+      },
+      {
+        "name": "stage_type",
+        "nullable": false,
+        "python_default": "open"
+      },
+      {
+        "name": "updated_at",
+        "nullable": false,
+        "python_default": "<function TimestampMixin.<lambda> at 0x00000192B6D7AFB0>"
+      }
+    ]
+  },
+  "market_rollouts": {
+    "legacy_columns": [],
+    "missing": [
+      {
+        "name": "notes",
+        "nullable": true,
+        "python_default": null
+      }
+    ]
+  },
+  "sales_pipelines": {
+    "legacy_columns": [],
+    "missing": [
+      {
+        "name": "deleted_by",
+        "nullable": true,
+        "python_default": null
+      }
+    ]
+  },
+  "site_visits": {
+    "legacy_columns": [],
+    "missing": [
+      {
+        "name": "deleted_by",
+        "nullable": true,
+        "python_default": null
+      }
+    ]
+  },
+  "real_estate_developers": {
+    "legacy_columns": [],
+    "missing": [
+      {
+        "name": "deleted_by",
+        "nullable": true,
+        "python_default": null
+      }
+    ]
+  },
+  "real_estate_projects": {
+    "legacy_columns": [],
+    "missing": [
+      {
+        "name": "deleted_by",
+        "nullable": true,
+        "python_default": null
+      }
+    ]
+  },
+  "project_phases": {
+    "legacy_columns": [],
+    "missing": [
+      {
+        "name": "deleted_by",
+        "nullable": true,
+        "python_default": null
+      }
+    ]
+  },
+  "project_buildings": {
+    "legacy_columns": [],
+    "missing": [
+      {
+        "name": "deleted_by",
+        "nullable": true,
+        "python_default": null
+      }
+    ]
+  },
+  "project_units": {
+    "legacy_columns": [],
+    "missing": [
+      {
+        "name": "deleted_by",
+        "nullable": true,
+        "python_default": null
+      }
+    ]
+  },
+  "project_unit_status_logs": {
+    "legacy_columns": [],
+    "missing": [
+      {
+        "name": "source",
+        "nullable": false,
+        "python_default": "crm"
+      },
+      {
+        "name": "observed_at",
+        "nullable": false,
+        "python_default": "<function ProjectUnitStatusLog.<lambda> at 0x00000192B88FEE50>"
+      }
+    ]
+  },
+  "project_price_books": {
+    "legacy_columns": [],
+    "missing": [
+      {
+        "name": "deleted_by",
+        "nullable": true,
+        "python_default": null
+      }
+    ]
+  },
+  "channel_partners": {
+    "legacy_columns": [],
+    "missing": [
+      {
+        "name": "deleted_by",
+        "nullable": true,
+        "python_default": null
+      }
+    ]
+  },
+  "cp_project_agreements": {
+    "legacy_columns": [],
+    "missing": [
+      {
+        "name": "deleted_by",
+        "nullable": true,
+        "python_default": null
+      }
+    ]
+  },
+  "marketing_campaigns": {
+    "legacy_columns": [],
+    "missing": [
+      {
+        "name": "deleted_by",
+        "nullable": true,
+        "python_default": null
+      }
+    ]
+  },
+  "marketing_assets": {
+    "legacy_columns": [],
+    "missing": [
+      {
+        "name": "deleted_by",
+        "nullable": true,
+        "python_default": null
+      }
+    ]
+  },
+  "property_listing_publications": {
+    "legacy_columns": [],
+    "missing": [
+      {
+        "name": "deleted_by",
+        "nullable": true,
+        "python_default": null
+      }
+    ]
+  },
+  "marketing_landing_pages": {
+    "legacy_columns": [],
+    "missing": [
+      {
+        "name": "deleted_by",
+        "nullable": true,
+        "python_default": null
+      }
+    ]
+  },
+  "project_launches": {
+    "legacy_columns": [],
+    "missing": [
+      {
+        "name": "deleted_by",
+        "nullable": true,
+        "python_default": null
+      }
+    ]
+  },
+  "customer_support_requests": {
+    "legacy_columns": [],
+    "missing": [
+      {
+        "name": "deleted_by",
+        "nullable": true,
+        "python_default": null
+      }
+    ]
+  },
+  "ai_action_outcomes": {
+    "legacy_columns": [],
+    "missing": [
+      {
+        "name": "override_category",
+        "nullable": true,
+        "python_default": null
+      },
+      {
+        "name": "override_feedback",
+        "nullable": true,
+        "python_default": null
+      }
+    ]
+  },
+  "data_quality_issues": {
+    "legacy_columns": [],
+    "missing": [
+      {
+        "name": "status",
+        "nullable": false,
+        "python_default": "DataQualityIssueStatus.OPEN"
+      },
+      {
+        "name": "owner",
+        "nullable": true,
+        "python_default": null
+      },
+      {
+        "name": "suggested_remediation",
+        "nullable": true,
+        "python_default": null
+      },
+      {
+        "name": "acknowledged_at",
+        "nullable": true,
+        "python_default": null
+      },
+      {
+        "name": "acknowledged_by",
+        "nullable": true,
+        "python_default": null
+      },
+      {
+        "name": "in_review_at",
+        "nullable": true,
+        "python_default": null
+      },
+      {
+        "name": "in_review_by",
+        "nullable": true,
+        "python_default": null
+      },
+      {
+        "name": "ignored_reason",
+        "nullable": true,
+        "python_default": null
+      },
+      {
+        "name": "reopened_at",
+        "nullable": true,
+        "python_default": null
+      }
+    ]
+  }
+}

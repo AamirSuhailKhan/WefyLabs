@@ -215,8 +215,8 @@ class MarketFlagService:
         if flag.rollout_percentage <= 0:
             return False
 
-        # Deterministic bucket assignment via hash
+        # Non-security bucketing preserves existing rollout assignments.
         seed = f"{flag.flag_key}:{user_id or 'anonymous'}"
-        hash_int = int(hashlib.md5(seed.encode()).hexdigest(), 16)
+        hash_int = int(hashlib.md5(seed.encode(), usedforsecurity=False).hexdigest(), 16)
         bucket = hash_int % 100
         return bucket < flag.rollout_percentage

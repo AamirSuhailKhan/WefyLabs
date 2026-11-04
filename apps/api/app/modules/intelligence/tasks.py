@@ -7,18 +7,141 @@ Celery tasks for:
 - Actionable insight detection
 - Async outcome event recording
 """
+
 import logging
-from typing import Dict, Any, Optional
-from datetime import datetime, timezone
+import uuid
+from datetime import UTC, datetime
+from typing import Any
 
 from app.celery_app import celery_app
 from app.database import AsyncSessionLocal
 from app.modules.intelligence.service import IntelligenceService
+from sqlalchemy.exc import SQLAlchemyError
 
 logger = logging.getLogger(__name__)
 
 
 from app.core.async_runner import run_async as _run_async
+
+
+async def process_periodic_page(
+    mode: str, cursor: str | None, cutoff: datetime, batch_size: int = 25
+) -> dict[str, Any]:
+    """Bounded tenant page, with one committed transaction per real organization."""
+    from app.models.organization import Organization
+    from app.modules.intelligence.periodic import (
+        OrganizationUnavailable,
+        generate_snapshot,
+        scan_quality,
+        summarize_verified_feedback,
+    )
+    from sqlalchemy import select
+
+    if mode not in ("quality", "verified_feedback") or not 1 <= batch_size <= 100:
+        raise ValueError("Invalid periodic analytics operation or batch size.")
+    if cutoff.tzinfo is None or cutoff > datetime.now(UTC):
+        raise ValueError("Analytics cutoff must be an elapsed timezone-aware time.")
+    async with AsyncSessionLocal() as session:
+        stmt = select(Organization.id).where(
+            Organization.deleted_at.is_(None), Organization.created_at <= cutoff
+        )
+        if cursor:
+            stmt = stmt.where(Organization.id > uuid.UUID(cursor))
+        keys = list(
+            (
+                await session.execute(
+                    stmt.order_by(Organization.id).limit(batch_size + 1)
+                )
+            )
+            .scalars()
+            .all()
+        )
+        processed = []
+        for key in keys[:batch_size]:
+            organization_id = str(key)
+            try:
+                if mode == "quality":
+                    report = await scan_quality(session, organization_id)
+                    evidence = {
+                        "evaluated_checks": report.evaluated_checks,
+                        "failed_checks": report.failed_checks,
+                    }
+                else:
+                    snapshot = await generate_snapshot(
+                        session, organization_id, "DAILY", cutoff
+                    )
+                    profile = await summarize_verified_feedback(
+                        session, organization_id, cutoff
+                    )
+                    evidence = {
+                        "snapshot_id": snapshot.id,
+                        "verified_signal_count": profile.total_learning_events,
+                        "summary_period_end": profile.derived_from_period_end.isoformat(),
+                    }
+            except OrganizationUnavailable:
+                await session.rollback()
+                processed.append(
+                    {
+                        "organization_id": organization_id,
+                        "status": "SKIPPED_REMOVED_ORGANIZATION",
+                    }
+                )
+                continue
+            await session.commit()
+            processed.append({"organization_id": organization_id, **evidence})
+        return {
+            "status": "SUCCESS",
+            "operation": mode,
+            "cutoff": cutoff.isoformat(),
+            "processed": processed,
+            "next_cursor": str(keys[batch_size - 1])
+            if len(keys) > batch_size
+            else None,
+            "model_trained": False,
+            "policy_promoted": False,
+        }
+
+
+def _run_periodic_task(task, mode, cursor=None, cutoff=None, batch_size=25):
+    # Freeze the cutoff before retry/pagination so every page uses the same period.
+    as_of = datetime.fromisoformat(cutoff) if cutoff else datetime.now(UTC)
+    kwargs = {"cursor": cursor, "cutoff": as_of.isoformat(), "batch_size": batch_size}
+    try:
+        result = _run_async(process_periodic_page(mode, cursor, as_of, batch_size))
+        if result["next_cursor"]:
+            task.apply_async(
+                kwargs={**kwargs, "cursor": result["next_cursor"]},
+                queue="analytics_queue",
+            )
+        result["continuation_scheduled"] = bool(result["next_cursor"])
+        return result
+    except Exception as exc:  # noqa: BLE001 - Celery boundary retries the frozen page.
+        # Committed tenants are safe to replay: snapshots and DQ issue identities
+        # are deterministic; verified feedback summaries do not train policy.
+        raise task.retry(exc=exc, args=(), kwargs=kwargs, countdown=30)
+
+
+@celery_app.task(
+    name="intelligence.run_data_quality_scan",
+    bind=True,
+    max_retries=3,
+    soft_time_limit=240,
+    time_limit=300,
+)
+def run_data_quality_scan(self, cursor=None, cutoff=None, batch_size=25):
+    return _run_periodic_task(self, "quality", cursor, cutoff, batch_size)
+
+
+@celery_app.task(
+    name="intelligence.run_nightly_learning_cycle",
+    bind=True,
+    max_retries=3,
+    soft_time_limit=240,
+    time_limit=300,
+)
+def run_nightly_learning_cycle(self, cursor=None, cutoff=None, batch_size=25):
+    """Refresh measured snapshots and verified feedback counts; no model training."""
+    return _run_periodic_task(self, "verified_feedback", cursor, cutoff, batch_size)
 
 
 @celery_app.task(
@@ -28,9 +151,11 @@ from app.core.async_runner import run_async as _run_async
     retry_backoff=True,
     autoretry_for=(Exception,),
 )
-def scan_data_quality_task(self, organization_id: str) -> Dict[str, Any]:
+def scan_data_quality_task(self, organization_id: str) -> dict[str, Any]:
     """Runs data quality verification scan for an organization in the background."""
-    logger.info(f"[CELERY_INTELLIGENCE] Starting data quality scan for org={organization_id}")
+    logger.info(
+        f"[CELERY_INTELLIGENCE] Starting data quality scan for org={organization_id}"
+    )
 
     async def _run():
         async with AsyncSessionLocal() as session:
@@ -47,7 +172,7 @@ def scan_data_quality_task(self, organization_id: str) -> Dict[str, Any]:
 
     try:
         return _run_async(_run())
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001 - Celery boundary records and retries failure.
         logger.error(f"[CELERY_INTELLIGENCE] Data quality scan failed: {exc}")
         raise self.retry(exc=exc)
 
@@ -61,7 +186,7 @@ def scan_data_quality_task(self, organization_id: str) -> Dict[str, Any]:
 )
 def generate_intelligence_snapshot_task(
     self, organization_id: str, period_type: str = "DAILY"
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """Computes and persists an immutable intelligence snapshot."""
     logger.info(
         f"[CELERY_INTELLIGENCE] Generating snapshot ({period_type}) for org={organization_id}"
@@ -84,7 +209,7 @@ def generate_intelligence_snapshot_task(
 
     try:
         return _run_async(_run())
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001 - Celery boundary records and retries failure.
         logger.error(f"[CELERY_INTELLIGENCE] Snapshot generation failed: {exc}")
         raise self.retry(exc=exc)
 
@@ -96,14 +221,16 @@ def generate_intelligence_snapshot_task(
     retry_backoff=True,
     autoretry_for=(Exception,),
 )
-def generate_actionable_insights_task(self, organization_id: str) -> Dict[str, Any]:
+def generate_actionable_insights_task(self, organization_id: str) -> dict[str, Any]:
     """Evaluates telemetry and creates actionable insight records."""
     logger.info(f"[CELERY_INTELLIGENCE] Generating insights for org={organization_id}")
 
     async def _run():
         async with AsyncSessionLocal() as session:
             service = IntelligenceService()
-            insights = await service.generate_actionable_insights(session, organization_id)
+            insights = await service.generate_actionable_insights(
+                session, organization_id
+            )
             await session.commit()
             return {
                 "status": "success",
@@ -113,7 +240,7 @@ def generate_actionable_insights_task(self, organization_id: str) -> Dict[str, A
 
     try:
         return _run_async(_run())
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001 - Celery boundary records and retries failure.
         logger.error(f"[CELERY_INTELLIGENCE] Insight generation failed: {exc}")
         raise self.retry(exc=exc)
 
@@ -125,7 +252,7 @@ def generate_actionable_insights_task(self, organization_id: str) -> Dict[str, A
     retry_backoff=True,
     name="intelligence.advance_policy_rollouts",
 )
-def advance_policy_rollouts_task(self) -> Dict[str, Any]:
+def advance_policy_rollouts_task(self) -> dict[str, Any]:
     """
     Sprint 1F — Progressive Rollout Controller.
 
@@ -140,12 +267,18 @@ def advance_policy_rollouts_task(self) -> Dict[str, Any]:
 
     Sprint 1F Gate: G-02
     """
-    logger.info("[CELERY_INTELLIGENCE] [Sprint 1F] Starting policy rollout advancement scan.")
+    logger.info(
+        "[CELERY_INTELLIGENCE] [Sprint 1F] Starting policy rollout advancement scan."
+    )
 
     async def _run():
+        from app.models.intelligence_models import (
+            AdaptivePolicyRollout,
+        )
+        from app.modules.intelligence.adaptive_policy_service import (
+            AdaptivePolicyService,
+        )
         from sqlalchemy import select
-        from app.models.intelligence_models import AdaptivePolicyRollout, PolicyRegistryEntry, RegistryEntryStatus
-        from app.modules.intelligence.adaptive_policy_service import AdaptivePolicyService
 
         adaptive_service = AdaptivePolicyService()
         advanced_count = 0
@@ -177,7 +310,7 @@ def advance_policy_rollouts_task(self) -> Dict[str, Any]:
                         advanced_count += 1
                     else:
                         skipped_count += 1
-                except Exception as exc:
+                except (SQLAlchemyError, ValueError) as exc:
                     logger.error(
                         f"[CELERY_INTELLIGENCE] Rollout advance failed for "
                         f"policy={rollout.policy_entry_id}: {exc}"
@@ -191,7 +324,7 @@ def advance_policy_rollouts_task(self) -> Dict[str, Any]:
             f"advanced={advanced_count} skipped={skipped_count} errors={error_count}"
         )
         return {
-            "status": "success",
+            "status": "partial" if error_count else "success",
             "advanced_count": advanced_count,
             "skipped_count": skipped_count,
             "error_count": error_count,
@@ -199,6 +332,6 @@ def advance_policy_rollouts_task(self) -> Dict[str, Any]:
 
     try:
         return _run_async(_run())
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001 - Celery boundary records and retries failure.
         logger.error(f"[CELERY_INTELLIGENCE] Policy rollout advancement failed: {exc}")
         raise self.retry(exc=exc)

@@ -685,7 +685,7 @@ export default function InboxPage() {
                     </div>
                     <div>
                       <span className="text-[9px] text-gray-400 font-mono uppercase block">Location</span>
-                      <p className="font-bold text-[#1A1A1A] truncate">{activeLead.preferred_locations?.join(', ') || 'Prime Corridor'}</p>
+                      <p className="font-bold text-[#1A1A1A] truncate">{activeLead.preferred_locations?.join(', ') || 'Location not recorded'}</p>
                     </div>
                   </div>
 

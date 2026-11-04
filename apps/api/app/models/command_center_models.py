@@ -70,8 +70,8 @@ class CommandCenterDismissal(Base):
     entity_id = Column(String(64), nullable=False)
     action_type = Column(String(30), default="dismissed", nullable=False)  # dismissed | snoozed
     snoozed_until = Column(DateTime(timezone=True), nullable=True)
-    created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
-    updated_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), onupdate=lambda: datetime.now(timezone.utc))
+    created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
+    updated_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), onupdate=lambda: datetime.now(timezone.utc), nullable=False)
 
     __table_args__ = (
         UniqueConstraint("organization_id", "broker_id", "item_key", name="uq_cmd_center_dismissal"),

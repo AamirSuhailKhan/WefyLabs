@@ -12,7 +12,8 @@ interface ComparisonModalProps {
 }
 
 function formatPrice(p?: number | null, c?: string | null): string {
-  if (!p) return '—';
+  if (p == null) return '—';
+  if (!c) return `${p.toLocaleString()} (currency unspecified)`;
   if (!c || c === 'INR' || c === '₹') {
     if (p >= 10_000_000) return `₹${(p / 10_000_000).toFixed(2)} Cr`;
     if (p >= 100_000) return `₹${(p / 100_000).toFixed(1)} L`;
@@ -56,12 +57,18 @@ export function ComparisonModal({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  const propertyKey = JSON.stringify(propertyIds);
   useEffect(() => {
-    aiCompareProperties(sessionId, propertyIds)
-      .then(r => setProperties(r.properties))
-      .catch(() => setError('Could not load comparison data'))
-      .finally(() => setLoading(false));
-  }, [sessionId, propertyIds.join(',')]);
+    let active = true;
+    setLoading(true);
+    setError(null);
+    setProperties([]);
+    aiCompareProperties(sessionId, JSON.parse(propertyKey))
+      .then(r => { if (active) setProperties(r.properties); })
+      .catch(() => { if (active) setError('Could not load comparison data. Please try again.'); })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, [sessionId, propertyKey]);
 
   return (
     <div
@@ -74,8 +81,8 @@ export function ComparisonModal({
           <div>
             <h3 className="text-base font-black text-slate-900">Property Comparison</h3>
             <p className="text-xs text-slate-400 mt-0.5">
-              Verified data from our listings database
-              {properties.some(p => p.source_verified) && (
+              Property details from the listing records
+              {properties.length > 0 && properties.every(p => p.source_verified) && (
                 <span className="ml-2 text-emerald-600 font-semibold">✓ All data verified</span>
               )}
             </p>
@@ -119,6 +126,7 @@ export function ComparisonModal({
                       {onRemove && (
                         <button
                           id={`remove-compare-${p.id}`}
+                          aria-label={`Remove ${p.name} from comparison`}
                           onClick={() => onRemove(p.id)}
                           className="flex-shrink-0 w-4 h-4 rounded-full bg-white/20 hover:bg-white/40 flex items-center justify-center transition-colors"
                         >

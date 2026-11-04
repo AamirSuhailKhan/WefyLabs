@@ -56,9 +56,59 @@ class EnterpriseSettings(BaseSettings):
     DB_SCHEMA: Optional[str] = None
     REDIS_URL: str = "redis://localhost:6379/0"
 
-    # AI Engine Keys (Google Gemini is the Primary & Sole AI Provider)
+    # Optional private ClamD service. Unset means scanning is unavailable.
+    CLAMAV_HOST: Optional[str] = None
+    CLAMAV_PORT: int = 3310
+    CLAMAV_TIMEOUT_SECONDS: float = 10.0
+
+    @field_validator("CLAMAV_HOST", mode="before")
+    def validate_clamav_host(cls, value):
+        return str(value).strip() or None if value is not None else None
+
+    @field_validator("CLAMAV_PORT")
+    def validate_clamav_port(cls, value):
+        if not 1 <= value <= 65535:
+            raise ValueError("CLAMAV_PORT must be between 1 and 65535")
+        return value
+
+    @field_validator("CLAMAV_TIMEOUT_SECONDS")
+    def validate_clamav_timeout(cls, value):
+        if not 0 < value <= 30:
+            raise ValueError("CLAMAV_TIMEOUT_SECONDS must be greater than zero and at most 30")
+        return value
+
+    # Provider selection is server-side; credentials never enter browser bundles.
+    AI_PROVIDER: str = "gemini"
+    AI_MODEL: Optional[str] = None
+    AI_FALLBACK_PROVIDER: Optional[str] = None
+    AI_FALLBACK_MODEL: Optional[str] = None
+    AI_TIMEOUT_SECONDS: float = 25.0
+    AI_MAX_RETRIES: int = 1
+    OPENAI_API_KEY: Optional[str] = None
+    ANTHROPIC_API_KEY: Optional[str] = None
     GEMINI_API_KEY: Optional[str] = None
     GEMINI_MODEL: str = "gemini-3.6-flash"
+
+    @field_validator("AI_PROVIDER", "AI_FALLBACK_PROVIDER", mode="before")
+    def validate_ai_provider(cls, value, info):
+        if value is None or not str(value).strip():
+            return "gemini" if info.field_name == "AI_PROVIDER" else None
+        provider = str(value).strip().lower()
+        if provider not in {"gemini", "openai", "anthropic"}:
+            raise ValueError("AI provider must be gemini, openai, or anthropic")
+        return provider
+
+    @field_validator("AI_TIMEOUT_SECONDS")
+    def validate_ai_timeout(cls, value):
+        if not 0 < value <= 120:
+            raise ValueError("AI_TIMEOUT_SECONDS must be greater than zero and at most 120")
+        return value
+
+    @field_validator("AI_MAX_RETRIES")
+    def validate_ai_retries(cls, value):
+        if not 0 <= value <= 2:
+            raise ValueError("AI_MAX_RETRIES must be between zero and two")
+        return value
 
     # WhatsApp Meta Cloud Direct / 360Dialog
     # STRICT SAFETY POLICY: WhatsApp remains hard-disabled until explicitly
@@ -292,14 +342,18 @@ class EnterpriseSettings(BaseSettings):
                     "Schema DDL must be managed authoritatively via Alembic migrations."
                 )
             
-            # 3. AI Provider: Google Gemini
+            # 3. Selected AI provider; do not require an unused vendor's key.
             has_gemini = bool(
                 self.GEMINI_API_KEY 
                 and not self.GEMINI_API_KEY.startswith("placeholder") 
                 and not self.GEMINI_API_KEY.startswith("AIzaSy_placeholder")
             )
-            if not has_gemini:
+            if self.AI_PROVIDER == "gemini" and not has_gemini:
                 errors.append("GEMINI_API_KEY is not configured with production credentials!")
+            elif self.AI_PROVIDER != "gemini":
+                selected_key = self.OPENAI_API_KEY if self.AI_PROVIDER == "openai" else self.ANTHROPIC_API_KEY
+                if not selected_key or "placeholder" in selected_key.lower() or not self.AI_MODEL:
+                    errors.append("The selected AI provider requires production credentials and AI_MODEL!")
             
             # 4. WhatsApp Webhook Token
             known_dummy_tokens = {"beetlelabs_webhook_secret_123", "leadscore_webhook_secret_123", "placeholder", "wa-placeholder"}

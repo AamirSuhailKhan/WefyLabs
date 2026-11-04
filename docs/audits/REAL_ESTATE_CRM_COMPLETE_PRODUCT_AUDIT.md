@@ -13,12 +13,12 @@ In this second-stage forensic verification, every claim made during the initial 
 
 ### Verified Architectural Baselines
 - **FastAPI Operations:** 847 URL paths exposing **943 verified operations** across 50+ domain routers.
-- **SQLAlchemy Schema:** Exactly **410 database tables** registered on `Base.metadata` (verified via `scratch/reconcile_database_metadata.py`), matching Alembic migration head `0050_broker_subscription_constraint_parity`.
-- **Frontend App Router:** 58 Next.js 15 pages in `apps/web/src/app`.
+- **SQLAlchemy Schema:** Exactly **410 database tables** registered on `Base.metadata` (verified via `scratch/reconcile_database_metadata.py`), matching Alembic migration head `0051_add_leads_org_deleted_created_index` (additive composite index forward migration on `0050`).
+- **Frontend App Router:** 59 Next.js 15 pages in `apps/web/src/app` (including dedicated `/invite/accept` invitation acceptance route).
 - **Frontend Spec Suite:** 38 suites, 129 specs, **129 passed, 0 failed** in `apps/web/tests`.
-- **Static Typecheck:** TypeScript `tsc --noEmit` passed with **0 errors**.
-- **Frontend Production Build:** `next build` compiled **58/58 static and dynamic routes cleanly with Exit Code 0**.
-- **API Client Contract Parity:** 331 unique client functions in `apps/web/src/lib/api-client.ts`; **331 verified matching operations** on FastAPI backend (329 direct exact paths + 2 query-param variants; 0 unmatched).
+- **Static Typecheck:** TypeScript 5.9.3 `tsc --noEmit` passed with **0 errors**.
+- **Frontend Production Build:** `next build` compiled **59/59 static and dynamic routes cleanly with Exit Code 0**.
+- **API Client Contract Parity:** 336 unique client functions in `apps/web/src/lib/api-client.ts`; **336 verified matching operations** on FastAPI backend (336 exact matches, 0 unmatched, verified via AST-level forensic regex parser `scratch/forensic_api_contract_audit.py`).
 
 ---
 

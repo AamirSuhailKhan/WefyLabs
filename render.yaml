@@ -2,9 +2,10 @@ services:
   # ── 1. WefyLabs FastAPI REST API ──────────────────────────────────────────
   - type: web
     name: wefylabs-api
+    numInstances: 1
     env: python
     rootDir: apps/api
-    buildCommand: pip install -r requirements.txt
+    buildCommand: pip install -r requirements.lock.txt
     startCommand: ./entrypoint.sh
     healthCheckPath: /health/readiness
     autoDeploy: false
@@ -30,7 +31,7 @@ services:
       - key: SMTP_PASSWORD
         sync: false
       - key: RAZORPAY_ENVIRONMENT
-        value: test
+        sync: false
       - key: RAZORPAY_KEY_ID
         sync: false
       - key: RAZORPAY_KEY_SECRET
@@ -56,14 +57,41 @@ services:
         value: "4"
       - key: SUPER_ADMIN_EMAILS
         sync: false
+      - key: DATABASE_POOL_SIZE
+        value: "3"
+      - key: DATABASE_MAX_OVERFLOW
+        value: "2"
 
+      - key: AI_PROVIDER
+        value: gemini
+      - key: AI_MODEL
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: STORAGE_BACKEND
+        value: s3
+      - key: STORAGE_BUCKET_NAME
+        sync: false
+      - key: STORAGE_ENDPOINT_URL
+        sync: false
+      - key: STORAGE_REGION
+        sync: false
+      - key: STORAGE_ACCESS_KEY_ID
+        sync: false
+      - key: STORAGE_SECRET_ACCESS_KEY
+        sync: false
+      - key: KNOWLEDGE_STORAGE_PROVIDER
+        value: s3
 
   # ── 2. WefyLabs Celery Worker ──────────────────────────────────────────────
   - type: worker
     name: wefylabs-celery-worker
+    numInstances: 1
     env: python
     rootDir: apps/api
-    buildCommand: pip install -r requirements.txt
+    buildCommand: pip install -r requirements.lock.txt
     startCommand: >
       celery -A app.celery_app.celery_app worker
       --loglevel=info
@@ -74,16 +102,25 @@ services:
       - key: ENV
         value: production
       - key: DATABASE_URL
-        sync: false
+        fromService:
+          type: web
+          name: wefylabs-api
+          envVarKey: DATABASE_URL
       - key: REDIS_URL
-        sync: false
+        fromService:
+          type: web
+          name: wefylabs-api
+          envVarKey: REDIS_URL
       - key: SECRET_KEY
         fromService:
           type: web
           name: wefylabs-api
           envVarKey: SECRET_KEY
       - key: GEMINI_API_KEY
-        sync: false
+        fromService:
+          type: web
+          name: wefylabs-api
+          envVarKey: GEMINI_API_KEY
       - key: SMTP_HOST
         value: smtp-relay.brevo.com
       - key: SMTP_PORT
@@ -92,7 +129,106 @@ services:
         sync: false
       - key: SMTP_PASSWORD
         sync: false
+      - key: DATABASE_POOL_SIZE
+        value: "2"
+      - key: DATABASE_MAX_OVERFLOW
+        value: "1"
 
+      - key: SUPABASE_JWT_SECRET
+        fromService:
+          type: web
+          name: wefylabs-api
+          envVarKey: SUPABASE_JWT_SECRET
+      - key: AI_PROVIDER
+        fromService:
+          type: web
+          name: wefylabs-api
+          envVarKey: AI_PROVIDER
+      - key: AI_MODEL
+        fromService:
+          type: web
+          name: wefylabs-api
+          envVarKey: AI_MODEL
+      - key: OPENAI_API_KEY
+        fromService:
+          type: web
+          name: wefylabs-api
+          envVarKey: OPENAI_API_KEY
+      - key: ANTHROPIC_API_KEY
+        fromService:
+          type: web
+          name: wefylabs-api
+          envVarKey: ANTHROPIC_API_KEY
+      - key: RAZORPAY_ENVIRONMENT
+        fromService:
+          type: web
+          name: wefylabs-api
+          envVarKey: RAZORPAY_ENVIRONMENT
+      - key: RAZORPAY_KEY_ID
+        fromService:
+          type: web
+          name: wefylabs-api
+          envVarKey: RAZORPAY_KEY_ID
+      - key: RAZORPAY_KEY_SECRET
+        fromService:
+          type: web
+          name: wefylabs-api
+          envVarKey: RAZORPAY_KEY_SECRET
+      - key: RAZORPAY_WEBHOOK_SECRET
+        fromService:
+          type: web
+          name: wefylabs-api
+          envVarKey: RAZORPAY_WEBHOOK_SECRET
+      - key: GOOGLE_CLIENT_ID
+        fromService:
+          type: web
+          name: wefylabs-api
+          envVarKey: GOOGLE_CLIENT_ID
+      - key: GOOGLE_CLIENT_SECRET
+        fromService:
+          type: web
+          name: wefylabs-api
+          envVarKey: GOOGLE_CLIENT_SECRET
+      - key: GOOGLE_OAUTH_REDIRECT_URI
+        fromService:
+          type: web
+          name: wefylabs-api
+          envVarKey: GOOGLE_OAUTH_REDIRECT_URI
+      - key: STORAGE_BACKEND
+        fromService:
+          type: web
+          name: wefylabs-api
+          envVarKey: STORAGE_BACKEND
+      - key: STORAGE_BUCKET_NAME
+        fromService:
+          type: web
+          name: wefylabs-api
+          envVarKey: STORAGE_BUCKET_NAME
+      - key: STORAGE_ENDPOINT_URL
+        fromService:
+          type: web
+          name: wefylabs-api
+          envVarKey: STORAGE_ENDPOINT_URL
+      - key: STORAGE_REGION
+        fromService:
+          type: web
+          name: wefylabs-api
+          envVarKey: STORAGE_REGION
+      - key: STORAGE_ACCESS_KEY_ID
+        fromService:
+          type: web
+          name: wefylabs-api
+          envVarKey: STORAGE_ACCESS_KEY_ID
+      - key: STORAGE_SECRET_ACCESS_KEY
+        fromService:
+          type: web
+          name: wefylabs-api
+          envVarKey: STORAGE_SECRET_ACCESS_KEY
+      - key: KNOWLEDGE_STORAGE_PROVIDER
+        fromService:
+          type: web
+          name: wefylabs-api
+          envVarKey: KNOWLEDGE_STORAGE_PROVIDER
 
   # ── 3. WefyLabs Celery Beat Scheduler ──────────────────────────────────────
   # CRITICAL: Without this service, ALL scheduled tasks never fire on Render.
@@ -100,9 +236,10 @@ services:
   # prediction refresh, memory decay, workflow timers, and all cron-based automations.
   - type: worker
     name: wefylabs-celery-beat
+    numInstances: 1
     env: python
     rootDir: apps/api
-    buildCommand: pip install -r requirements.txt
+    buildCommand: pip install -r requirements.lock.txt
     startCommand: >
       celery -A app.celery_app.celery_app beat
       --loglevel=info
@@ -114,13 +251,121 @@ services:
       - key: ENV
         value: production
       - key: DATABASE_URL
-        sync: false
+        fromService:
+          type: web
+          name: wefylabs-api
+          envVarKey: DATABASE_URL
       - key: REDIS_URL
-        sync: false
+        fromService:
+          type: web
+          name: wefylabs-api
+          envVarKey: REDIS_URL
       - key: SECRET_KEY
         fromService:
           type: web
           name: wefylabs-api
           envVarKey: SECRET_KEY
       - key: GEMINI_API_KEY
-        sync: false
+        fromService:
+          type: web
+          name: wefylabs-api
+          envVarKey: GEMINI_API_KEY
+      - key: DATABASE_POOL_SIZE
+        value: "1"
+      - key: DATABASE_MAX_OVERFLOW
+        value: "0"
+      - key: SUPABASE_JWT_SECRET
+        fromService:
+          type: web
+          name: wefylabs-api
+          envVarKey: SUPABASE_JWT_SECRET
+      - key: AI_PROVIDER
+        fromService:
+          type: web
+          name: wefylabs-api
+          envVarKey: AI_PROVIDER
+      - key: AI_MODEL
+        fromService:
+          type: web
+          name: wefylabs-api
+          envVarKey: AI_MODEL
+      - key: OPENAI_API_KEY
+        fromService:
+          type: web
+          name: wefylabs-api
+          envVarKey: OPENAI_API_KEY
+      - key: ANTHROPIC_API_KEY
+        fromService:
+          type: web
+          name: wefylabs-api
+          envVarKey: ANTHROPIC_API_KEY
+      - key: RAZORPAY_ENVIRONMENT
+        fromService:
+          type: web
+          name: wefylabs-api
+          envVarKey: RAZORPAY_ENVIRONMENT
+      - key: RAZORPAY_KEY_ID
+        fromService:
+          type: web
+          name: wefylabs-api
+          envVarKey: RAZORPAY_KEY_ID
+      - key: RAZORPAY_KEY_SECRET
+        fromService:
+          type: web
+          name: wefylabs-api
+          envVarKey: RAZORPAY_KEY_SECRET
+      - key: RAZORPAY_WEBHOOK_SECRET
+        fromService:
+          type: web
+          name: wefylabs-api
+          envVarKey: RAZORPAY_WEBHOOK_SECRET
+      - key: GOOGLE_CLIENT_ID
+        fromService:
+          type: web
+          name: wefylabs-api
+          envVarKey: GOOGLE_CLIENT_ID
+      - key: GOOGLE_CLIENT_SECRET
+        fromService:
+          type: web
+          name: wefylabs-api
+          envVarKey: GOOGLE_CLIENT_SECRET
+      - key: GOOGLE_OAUTH_REDIRECT_URI
+        fromService:
+          type: web
+          name: wefylabs-api
+          envVarKey: GOOGLE_OAUTH_REDIRECT_URI
+      - key: STORAGE_BACKEND
+        fromService:
+          type: web
+          name: wefylabs-api
+          envVarKey: STORAGE_BACKEND
+      - key: STORAGE_BUCKET_NAME
+        fromService:
+          type: web
+          name: wefylabs-api
+          envVarKey: STORAGE_BUCKET_NAME
+      - key: STORAGE_ENDPOINT_URL
+        fromService:
+          type: web
+          name: wefylabs-api
+          envVarKey: STORAGE_ENDPOINT_URL
+      - key: STORAGE_REGION
+        fromService:
+          type: web
+          name: wefylabs-api
+          envVarKey: STORAGE_REGION
+      - key: STORAGE_ACCESS_KEY_ID
+        fromService:
+          type: web
+          name: wefylabs-api
+          envVarKey: STORAGE_ACCESS_KEY_ID
+      - key: STORAGE_SECRET_ACCESS_KEY
+        fromService:
+          type: web
+          name: wefylabs-api
+          envVarKey: STORAGE_SECRET_ACCESS_KEY
+      - key: KNOWLEDGE_STORAGE_PROVIDER
+        fromService:
+          type: web
+          name: wefylabs-api
+          envVarKey: KNOWLEDGE_STORAGE_PROVIDER

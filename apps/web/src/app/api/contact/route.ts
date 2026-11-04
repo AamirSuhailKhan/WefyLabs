@@ -16,6 +16,9 @@ import { NextRequest, NextResponse } from 'next/server';
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return NextResponse.json({ success: false, error: 'Please provide valid contact details.' }, { status: 422 });
+    }
 
     // 1. Bot Honeypot Check
     if (body._hp_trap || body.website_url_hp) {
@@ -30,6 +33,9 @@ export async function POST(req: NextRequest) {
     const name = typeof body.name === 'string' ? body.name.trim() : '';
     const email = typeof body.email === 'string' ? body.email.trim() : '';
     const phone = typeof body.phone === 'string' ? body.phone.trim() : '';
+    const company = typeof body.company === 'string' ? body.company.trim() : '';
+    const message = typeof body.message === 'string' ? body.message.trim() : '';
+    const volume = typeof body.leadsPerMonth === 'string' ? body.leadsPerMonth.trim() : '';
 
     if (!name) {
       return NextResponse.json(
@@ -44,6 +50,9 @@ export async function POST(req: NextRequest) {
         { status: 422 }
       );
     }
+    if (name.length > 255 || email.length > 254 || phone.length > 32 || company.length > 255 || message.length > 4000 || volume.length > 50 || (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) {
+      return NextResponse.json({ success: false, error: 'Please check your contact details and message length.' }, { status: 422 });
+    }
 
     // 3. Resolve Server-Side Source Token
     const sourceToken = process.env.WEBSITE_LEAD_SOURCE_TOKEN;
@@ -51,7 +60,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         {
           success: false,
-          error: 'Website lead source token is not configured on the server environment.',
+          error: 'Quote requests are temporarily unavailable. Please try again later.',
         },
         { status: 503 }
       );
@@ -59,17 +68,18 @@ export async function POST(req: NextRequest) {
 
     // 4. Resolve API Base URL
     const rawApiUrl =
-      process.env.INTERNAL_API_URL ||
+      process.env.BACKEND_INTERNAL_URL || process.env.INTERNAL_API_URL ||
       process.env.NEXT_PUBLIC_API_URL ||
       'http://localhost:8000/api/v1';
-    const apiBase = rawApiUrl.replace(/\/$/, '');
+    const cleanBase = rawApiUrl.replace(/\/$/, '');
+    const apiBase = cleanBase.endsWith('/api/v1') ? cleanBase : `${cleanBase}/api/v1`;
     const targetUrl = `${apiBase}/public/lead-capture/${encodeURIComponent(sourceToken)}`;
 
     // 5. Construct Normalized Payload
     const requirementSummary = [
-      body.company ? `Agency: ${body.company}` : '',
-      body.leadsPerMonth ? `Volume: ${body.leadsPerMonth}` : '',
-      body.message ? `Notes: ${body.message}` : '',
+      company ? `Agency: ${company}` : '',
+      volume ? `Volume: ${volume}` : '',
+      message ? `Notes: ${message}` : '',
     ]
       .filter(Boolean)
       .join(' | ') || 'Website Enterprise Pricing Inquiry';
@@ -79,21 +89,21 @@ export async function POST(req: NextRequest) {
       email: email || null,
       phone: phone || null,
       requirement: requirementSummary,
-      message: body.message?.trim() || null,
+      message: message || null,
       property_type: 'commercial',
       transaction_type: 'subscription',
       currency: 'INR',
       custom_fields: {
-        company: body.company || null,
-        leads_per_month: body.leadsPerMonth || null,
+        company: company || null,
+        leads_per_month: volume || null,
         inquiry_type: 'enterprise_custom_pricing',
       },
       utm_source: body.utm_source || 'website',
       utm_medium: body.utm_medium || 'pricing_modal',
       utm_campaign: body.utm_campaign || 'enterprise_quote',
-      marketing_consent: true,
-      email_consent: Boolean(email),
-      whatsapp_consent: Boolean(phone),
+      marketing_consent: false,
+      email_consent: body.allow_contact === true && Boolean(email),
+      whatsapp_consent: false,
       idempotency_key: body.idempotency_key || undefined,
     };
 
@@ -113,13 +123,14 @@ export async function POST(req: NextRequest) {
       },
       body: JSON.stringify(capturePayload),
       cache: 'no-store',
+      signal: AbortSignal.timeout(10000),
     });
 
     const responseData = await backendResponse.json().catch(() => null);
 
     if (!backendResponse.ok) {
       const errorMessage =
-        (responseData && (responseData.detail || responseData.message)) ||
+        (responseData && (typeof responseData.detail === 'string' ? responseData.detail : typeof responseData.message === 'string' ? responseData.message : null)) ||
         `Submission failed with status ${backendResponse.status}.`;
 
       return NextResponse.json(
@@ -137,7 +148,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(
       {
         success: false,
-        error: error?.message || 'An unexpected error occurred processing your submission.',
+        error: 'Your request could not be saved. Please try again.',
       },
       { status: 500 }
     );

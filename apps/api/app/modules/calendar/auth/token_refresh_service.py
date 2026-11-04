@@ -23,6 +23,13 @@ from app.modules.calendar.exceptions import (
 
 logger = logging.getLogger(__name__)
 
+
+def _token_is_valid(account, now, buffer_seconds):
+    expiry = account.token_expires_at
+    if expiry is not None and expiry.tzinfo is None:
+        expiry = expiry.replace(tzinfo=timezone.utc)
+    return expiry is not None and expiry > now + timedelta(seconds=buffer_seconds)
+
 # In-memory lock registry per account ID to prevent concurrent refresh races within the process
 _REFRESH_LOCKS: Dict[str, asyncio.Lock] = {}
 _REGISTRY_LOCK = asyncio.Lock()
@@ -60,7 +67,7 @@ class TokenRefreshService:
         now = datetime.now(timezone.utc)
 
         # 1. Check if existing access token is still valid
-        if calendar_account.token_expires_at and calendar_account.token_expires_at > (now + timedelta(seconds=safety_buffer_seconds)):
+        if _token_is_valid(calendar_account, now, safety_buffer_seconds):
             token = decrypt_token(calendar_account.encrypted_access_token)
             if token:
                 return token
@@ -68,8 +75,11 @@ class TokenRefreshService:
         # 2. Acquire lock to prevent concurrent refresh token exchanges
         lock = await _get_account_lock(calendar_account.id)
         async with lock:
+            # Coordinate refresh-token rotation across API/worker processes too.
+            await db.refresh(calendar_account, with_for_update=True)
+            now = datetime.now(timezone.utc)
             # Re-check expiration in case another coroutine refreshed it while we were waiting
-            if calendar_account.token_expires_at and calendar_account.token_expires_at > (now + timedelta(seconds=safety_buffer_seconds)):
+            if _token_is_valid(calendar_account, now, safety_buffer_seconds):
                 token = decrypt_token(calendar_account.encrypted_access_token)
                 if token:
                     return token
@@ -88,12 +98,7 @@ class TokenRefreshService:
             client_secret = settings.GOOGLE_CLIENT_SECRET
 
             if not client_id or not client_secret:
-                if settings.ENV in ("production", "prod"):
-                    raise RuntimeError("Production Google OAuth credentials missing.")
-                # In test / dev with placeholder, return decrypted existing or mock token if not expired
-                token = decrypt_token(calendar_account.encrypted_access_token)
-                if token:
-                    return token
+                raise CalendarProviderUnavailable("Calendar OAuth credentials are not configured.")
 
             payload = {
                 "client_id": client_id,
@@ -106,13 +111,18 @@ class TokenRefreshService:
                 async with httpx.AsyncClient(timeout=10.0) as client:
                     resp = await client.post(cls.GOOGLE_TOKEN_URL, data=payload)
             except Exception as exc:
-                logger.error(f"[Calendar] Token refresh network error for account {calendar_account.id}: {exc}")
-                raise CalendarProviderUnavailable(f"Failed to connect to Google OAuth service: {exc}")
+                logger.error("[Calendar] Token refresh network error for account %s (%s)", calendar_account.id, type(exc).__name__)
+                raise CalendarProviderUnavailable("Failed to connect to Google OAuth service.") from None
 
             if resp.status_code == 200:
-                data = resp.json()
-                new_access_token = data.get("access_token")
-                expires_in = int(data.get("expires_in", 3600))
+                try:
+                    data = resp.json()
+                    new_access_token = data.get("access_token")
+                    expires_in = int(data.get("expires_in", 3600))
+                    if not isinstance(new_access_token, str) or not new_access_token or expires_in <= 0:
+                        raise ValueError("Invalid OAuth response")
+                except (ValueError, TypeError, AttributeError):
+                    raise CalendarProviderUnavailable("Calendar provider returned an invalid token response.") from None
 
                 if not new_access_token:
                     raise CalendarAuthorizationExpired("Google token response omitted access_token.")

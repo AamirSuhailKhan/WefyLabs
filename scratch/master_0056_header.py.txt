@@ -1,0 +1,19 @@
+"""Reconcile native types and declared integrity without fabricating legacy data.
+
+Frozen specifications follow 0055. Required values, uniqueness and parent rows
+are checked before DDL. Incompatible existing data aborts the upgrade for review.
+JSON/array values are preserved as JSONB, string/numeric capacities only widen,
+and audit timestamps stay required. Run in a reviewed migration window: these
+transactional changes acquire table locks. No hosted execution is implied.
+"""
+import json
+import re
+
+import sqlalchemy as sa
+from alembic import op
+
+revision = "0056_runtime_schema_integrity"
+down_revision = "0055_native_knowledge_vectors"
+branch_labels = None
+depends_on = None
+

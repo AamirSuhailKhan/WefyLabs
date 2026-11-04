@@ -50,6 +50,7 @@ class ConsentGuard:
         # Check global opt-out first
         stmt_optout = select(CommunicationConsent).where(
             CommunicationConsent.lead_id == lead_id,
+            CommunicationConsent.organization_id == organization_id,
             CommunicationConsent.status.in_(["OPTED_OUT", "DENIED", "REVOKED"])
         )
         res_opt = await self.db.execute(stmt_optout)
@@ -61,10 +62,15 @@ class ConsentGuard:
         # Check channel-specific consent record
         stmt_ch = select(CommunicationConsent).where(
             CommunicationConsent.lead_id == lead_id,
-            CommunicationConsent.channel == ch_str
+            CommunicationConsent.organization_id == organization_id,
+            CommunicationConsent.channel == ch_str,
+            CommunicationConsent.purpose.in_([purpose, "ALL"]),
         )
         res_ch = await self.db.execute(stmt_ch)
-        consent = res_ch.scalars().first()
+        consents = res_ch.scalars().all()
+        # A pending/expired record cannot be hidden behind another granted purpose.
+        consent = next((row for row in consents if (row.status or "").upper() not in ("OPTED_IN", "GRANTED")), None)
+        consent = consent or next(iter(consents), None)
 
         if not consent:
             if ch_str in FIRST_PARTY_CHANNELS:

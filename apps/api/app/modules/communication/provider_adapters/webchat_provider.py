@@ -5,7 +5,9 @@ Implements CommunicationProvider for real-time web chat via WebSocket / In-App m
 """
 from __future__ import annotations
 
+import asyncio
 import hashlib
+import hmac
 import time
 import uuid
 from typing import Any, Dict, List, Optional, Set
@@ -22,7 +24,8 @@ from app.modules.communication.provider_adapters.base_provider import (
 )
 
 _active_sessions: Dict[str, Any] = {}
-_SUPPORTED_TYPES = ["text", "image", "video", "audio", "document", "button", "quick_reply", "interactive"]
+_SUPPORTED_TYPES = ["text"]
+_sent_message_ids: Set[str] = set()
 
 
 class WebChatProvider(CommunicationProvider):
@@ -48,19 +51,19 @@ class WebChatProvider(CommunicationProvider):
 
     @property
     def supports_typing_indicator(self) -> bool:
-        return True
+        return False
 
     @property
     def supports_read_receipts(self) -> bool:
-        return True
+        return False
 
     def capabilities(self) -> CommunicationCapabilities:
         return CommunicationCapabilities(
             supports_text=True,
-            supports_templates=True,
-            supports_media=True,
-            supports_typing_indicator=True,
-            supports_read_receipts=True,
+            supports_templates=False,
+            supports_media=False,
+            supports_typing_indicator=False,
+            supports_read_receipts=False,
             supports_webhooks=True,
             max_text_length=10000,
         )
@@ -77,9 +80,9 @@ class WebChatProvider(CommunicationProvider):
 
     async def verify_webhook_signature(self, raw_body: bytes, headers: Dict[str, str]) -> bool:
         if not self._widget_secret:
-            return True
+            return False
         token = headers.get("x-widget-secret", "")
-        return token == self._widget_secret
+        return hmac.compare_digest(token, self._widget_secret)
 
     async def receive(self, payload: Dict[str, Any]) -> InboundMessageDTO:
         session_id = payload.get("session_id", str(uuid.uuid4()))
@@ -88,8 +91,6 @@ class WebChatProvider(CommunicationProvider):
         msg_type = payload.get("message_type", "text")
         msg_id = payload.get("message_id", str(uuid.uuid4()))
 
-        if session_id and session_id not in _active_sessions:
-            _active_sessions[session_id] = {"session_id": session_id, "connected_at": time.time()}
 
         attachments = []
         if payload.get("attachment"):
@@ -118,44 +119,65 @@ class WebChatProvider(CommunicationProvider):
         )
 
     async def send(self, message: OutboundMessageDTO) -> ProviderResponse:
-        session_id = message.recipient_identifier
-        inapp_id = f"inapp_{message.message_id[:12]}"
-
-        return ProviderResponse(
-            success=True,
-            provider_message_id=inapp_id,
-            status="sent",
-            delivery_status=DeliveryStatusEnum.SENT,
-            latency_ms=2,
-        )
+        sessions = []
+        for identifier in {message.conversation_id, message.recipient_identifier}:
+            state = _active_sessions.get((str(message.organization_id), str(identifier)))
+            if state:
+                sessions.extend(state["connections"])
+        sessions = list(set(sessions))
+        if not sessions:
+            return ProviderResponse(success=False, status="failed", delivery_status=DeliveryStatusEnum.PROVIDER_UNAVAILABLE,
+                                    error_code="WEBCHAT_SESSION_OFFLINE", error_message="No connected session in this organization", retryable=True)
+        message_id = "inapp_" + message.message_id
+        payload = {"type": "message", "message_id": message_id, "conversation_id": message.conversation_id,
+                   "content": message.content, "timestamp": time.time()}
+        async def deliver(connection):
+            try:
+                await asyncio.wait_for(connection.send_json(payload), timeout=3)
+                return True
+            except Exception:
+                return False
+        delivered = await asyncio.gather(*(deliver(connection) for connection in sessions))
+        if not any(delivered):
+            return ProviderResponse(success=False, status="failed", delivery_status=DeliveryStatusEnum.PROVIDER_UNAVAILABLE,
+                                    error_code="WEBCHAT_DELIVERY_FAILED", error_message="Connected sessions could not receive the message", retryable=True)
+        if len(_sent_message_ids) >= 4096:
+            _sent_message_ids.pop()
+        _sent_message_ids.add(message_id)
+        return ProviderResponse(success=True, provider_message_id=message_id, status="sent", delivery_status=DeliveryStatusEnum.SENT)
 
     async def upload_media(self, file_bytes: bytes, mime_type: str, file_name: str) -> str:
-        return f"inapp_media_{hashlib.sha256(file_bytes[:64]).hexdigest()[:16]}"
+        raise ValueError("Web chat media requires authorized document storage")
 
     async def download_media(self, provider_media_id: str) -> bytes:
-        return b""
+        raise ValueError("Use the authorized document download endpoint")
 
     async def mark_read(self, provider_message_id: str) -> None:
-        pass
+        raise NotImplementedError("Web chat read receipts are not supported")
 
     async def send_typing(self, recipient_identifier: str) -> None:
-        pass
+        raise NotImplementedError("Web chat typing notifications are not supported")
 
     async def get_delivery_status(self, provider_message_id: str) -> ProviderDeliveryStatus:
-        return ProviderDeliveryStatus(
-            provider_message_id=provider_message_id,
-            status="delivered",
-            delivery_status=DeliveryStatusEnum.DELIVERED,
-        )
+        state = DeliveryStatusEnum.SENT if provider_message_id in _sent_message_ids else DeliveryStatusEnum.UNKNOWN
+        return ProviderDeliveryStatus(provider_message_id=provider_message_id, status=state.value.lower(), delivery_status=state)
 
     @classmethod
-    def register_session(cls, session_id: str, connection: Any) -> None:
-        _active_sessions[session_id] = {"connection": connection, "connected_at": time.time()}
+    def register_session(cls, session_id: str, connection: Any, organization_id: str) -> None:
+        key = (str(organization_id), str(session_id))
+        state = _active_sessions.setdefault(key, {"connections": set(), "connected_at": time.time()})
+        state["connections"].add(connection)
 
     @classmethod
-    def unregister_session(cls, session_id: str) -> None:
-        _active_sessions.pop(session_id, None)
+    def unregister_session(cls, session_id: str, organization_id: str, connection=None) -> None:
+        key = (str(organization_id), str(session_id))
+        state = _active_sessions.get(key)
+        if state and connection is not None:
+            state["connections"].discard(connection)
+            if state["connections"]:
+                return
+        _active_sessions.pop(key, None)
 
     @classmethod
     def get_active_session_count(cls) -> int:
-        return len(_active_sessions)
+        return sum(len(state["connections"]) for state in _active_sessions.values())

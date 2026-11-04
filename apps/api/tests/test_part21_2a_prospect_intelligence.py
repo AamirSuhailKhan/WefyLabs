@@ -469,11 +469,16 @@ class TestProspectIntelligenceServiceE2E:
         mock_lead.phone = "+971501112233"
         mock_lead.property_type = None
         mock_lead.budget_max = None
+        mock_lead.budget_min = None
+        mock_lead.budget_currency = None
+        mock_lead.notes = []
+        mock_lead.preferred_locations = []
         mock_lead.country_code = "AE"
 
         mock_conv = MagicMock()
         mock_conv.id = uuid.uuid4()
         mock_conv.direction = "inbound"
+        mock_conv.sender_type = "lead"
         mock_conv.message = "I want to buy a 3BHK villa in Dubai Hills for 4M AED with mortgage financing within 3 months."
 
         # Setup mock db query responses
@@ -552,5 +557,5 @@ class TestTenantPenetrationSecurity:
 
         svc = ProspectIntelligenceService(mock_db)
         with pytest.raises(ValueError) as exc_info:
-            await svc.analyze_lead("org-a-uuid", str(mock_lead.id))
+            await svc.analyze_lead(str(uuid.uuid4()), str(mock_lead.id))
         assert "not found in organization" in str(exc_info.value)

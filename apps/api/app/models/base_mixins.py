@@ -93,10 +93,12 @@ class TenantMixin:
     workspace_id is optional for sub-tenant partitioning.
     """
     organization_id: Mapped[Optional[str]] = mapped_column(
+        String(36),
         nullable=True,
         index=True
     )
     workspace_id: Mapped[Optional[str]] = mapped_column(
+        String(36),
         nullable=True,
         index=True
     )

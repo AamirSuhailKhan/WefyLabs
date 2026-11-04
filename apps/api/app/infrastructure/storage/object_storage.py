@@ -12,6 +12,7 @@ Enforces:
 from __future__ import annotations
 
 import abc
+import asyncio
 import base64
 import hashlib
 import hmac
@@ -24,6 +25,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, Optional, Tuple, Union
+from urllib.parse import urlencode
 
 import httpx
 
@@ -106,7 +108,7 @@ class LocalStorageBackend(BaseStorageBackend):
 
     def _resolve(self, key: str) -> Path:
         resolved = (self.base_dir / Path(key)).resolve()
-        if not str(resolved).startswith(str(self.base_dir)):
+        if not resolved.is_relative_to(self.base_dir):
             raise PermissionError("Path traversal violation detected in storage key.")
         return resolved
 
@@ -139,86 +141,96 @@ class LocalStorageBackend(BaseStorageBackend):
         target = self._resolve(key)
         if not target.exists() or not target.is_file():
             raise FileNotFoundError(f"Storage object '{key}' not found.")
-        st = target.stat()
+        def inspect_file():
+            with target.open("rb") as handle:
+                st = os.fstat(handle.fileno())
+                digest = hashlib.file_digest(handle, "sha256").hexdigest()
+            return st, digest
+        st, digest = await asyncio.to_thread(inspect_file)
         return {
             "size_bytes": st.st_size,
-            "etag": hashlib.md5(f"{key}:{st.st_mtime}".encode("utf-8")).hexdigest(),
+            "etag": digest,
             "created_at": datetime.fromtimestamp(st.st_ctime, tz=timezone.utc),
             "content_type": "application/octet-stream",
         }
 
 
 class S3StorageBackend(BaseStorageBackend):
-    """
-    S3-compatible durable object storage backend.
-    Supports AWS S3, Cloudflare R2, MinIO, Backblaze B2, Google Cloud Storage.
-    """
+    """Private S3-compatible storage using authenticated SigV4 SDK requests."""
 
-    def __init__(
-        self,
-        bucket_name: str,
-        endpoint_url: Optional[str] = None,
-        region: str = "us-east-1",
-        access_key_id: Optional[str] = None,
-        secret_access_key: Optional[str] = None,
-    ):
+    def __init__(self, bucket_name: str, endpoint_url: Optional[str] = None,
+                 region: str = "us-east-1", access_key_id: Optional[str] = None,
+                 secret_access_key: Optional[str] = None):
+        import threading
+        if not bucket_name:
+            raise ValueError("A configured storage bucket is required")
         self.bucket = bucket_name
-        self.endpoint_url = (endpoint_url or f"https://s3.{region}.amazonaws.com").rstrip("/")
+        self.endpoint_url = endpoint_url
         self.region = region
         self.access_key = access_key_id or ""
         self.secret_key = secret_access_key or ""
+        self._s3 = None
+        self._client_lock = threading.Lock()
 
-    def _get_url(self, key: str) -> str:
-        return f"{self.endpoint_url}/{self.bucket}/{key}"
+    def _client(self):
+        if self._s3 is None:
+            with self._client_lock:
+                if self._s3 is None:
+                    if not self.access_key or not self.secret_key:
+                        raise RuntimeError("Storage access credentials are not configured")
+                    import boto3
+                    from botocore.config import Config
+                    self._s3 = boto3.client("s3", endpoint_url=self.endpoint_url,
+                        region_name=self.region, aws_access_key_id=self.access_key,
+                        aws_secret_access_key=self.secret_key,
+                        config=Config(signature_version="s3v4", connect_timeout=3,
+                            read_timeout=20, retries={"total_max_attempts": 1},
+                            max_pool_connections=10, s3={"addressing_style": "path"}))
+        return self._s3
+
+    async def _call(self, operation, key, **kwargs):
+        import asyncio
+        def execute():
+            try:
+                result = getattr(self._client(), operation)(Bucket=self.bucket, Key=key, **kwargs)
+                if operation == "get_object":
+                    body = result["Body"]
+                    try:
+                        return body.read()
+                    finally:
+                        body.close()
+                return result
+            except Exception as exc:
+                code = str(getattr(exc, "response", {}).get("Error", {}).get("Code", ""))
+                if operation in ("get_object", "head_object") and code in ("NoSuchKey", "NotFound", "404"):
+                    raise FileNotFoundError("Storage object not found") from None
+                raise RuntimeError(f"Storage {operation} failed ({type(exc).__name__})") from None
+        return await asyncio.to_thread(execute)
 
     async def write(self, key: str, content: bytes, content_type: str) -> None:
-        url = self._get_url(key)
-        headers = {"Content-Type": content_type}
-        async with httpx.AsyncClient(timeout=30.0) as client:
-            resp = await client.put(url, content=content, headers=headers)
-            if resp.status_code not in (200, 201, 204):
-                raise RuntimeError(f"S3 upload failed for '{key}' with HTTP {resp.status_code}: {resp.text}")
+        await self._call("put_object", key, Body=content, ContentType=content_type)
 
     async def read(self, key: str) -> bytes:
-        url = self._get_url(key)
-        async with httpx.AsyncClient(timeout=30.0) as client:
-            resp = await client.get(url)
-            if resp.status_code == 404:
-                raise FileNotFoundError(f"Storage object '{key}' not found in S3 bucket.")
-            if resp.status_code != 200:
-                raise RuntimeError(f"S3 download failed for '{key}' with HTTP {resp.status_code}")
-            return resp.content
+        return await self._call("get_object", key)
 
     async def delete(self, key: str) -> bool:
-        url = self._get_url(key)
-        async with httpx.AsyncClient(timeout=15.0) as client:
-            resp = await client.delete(url)
-            return resp.status_code in (200, 204)
+        await self._call("delete_object", key)
+        return True
 
     async def exists(self, key: str) -> bool:
-        url = self._get_url(key)
-        async with httpx.AsyncClient(timeout=10.0) as client:
-            resp = await client.head(url)
-            return resp.status_code == 200
+        try:
+            await self._call("head_object", key)
+            return True
+        except FileNotFoundError:
+            return False
 
     async def get_stat(self, key: str) -> Dict[str, Any]:
-        url = self._get_url(key)
-        async with httpx.AsyncClient(timeout=10.0) as client:
-            resp = await client.head(url)
-            if resp.status_code == 404:
-                raise FileNotFoundError(f"Storage object '{key}' not found.")
-            headers = resp.headers
-            return {
-                "size_bytes": int(headers.get("content-length", 0)),
-                "etag": headers.get("etag", "").strip('"'),
-                "created_at": datetime.now(timezone.utc),
-                "content_type": headers.get("content-type", "application/octet-stream"),
-            }
+        response = await self._call("head_object", key)
+        if response.get("LastModified") is None:
+            raise RuntimeError("Storage modification timestamp is unavailable")
+        return {"size_bytes": response["ContentLength"], "etag": response.get("ETag", "").strip('"'),
+                "created_at": response["LastModified"], "content_type": response.get("ContentType", "application/octet-stream")}
 
-
-# ─────────────────────────────────────────────────────────────────────────────
-# 2. CANONICAL MULTI-TENANT OBJECT STORAGE SERVICE
-# ─────────────────────────────────────────────────────────────────────────────
 
 class ObjectStorageService:
     """
@@ -256,7 +268,7 @@ class ObjectStorageService:
         if isinstance(backend, BaseStorageBackend):
             self.backend = backend
         elif backend_name == "s3":
-            bucket = getattr(settings, "STORAGE_BUCKET_NAME", None) or "wefylabs-customer-documents"
+            bucket = getattr(settings, "STORAGE_BUCKET_NAME", None)
             self.backend = S3StorageBackend(
                 bucket_name=bucket,
                 endpoint_url=getattr(settings, "STORAGE_ENDPOINT_URL", None),
@@ -264,9 +276,13 @@ class ObjectStorageService:
                 access_key_id=getattr(settings, "STORAGE_ACCESS_KEY_ID", None),
                 secret_access_key=getattr(settings, "STORAGE_SECRET_ACCESS_KEY", None),
             )
-        else:
+        elif backend_name in ("local", "test"):
+            if is_prod and backend_name == "test":
+                raise RuntimeError("Test storage is prohibited in production")
             local_path = base_dir or getattr(settings, "STORAGE_LOCAL_DIR", "storage_data")
             self.backend = LocalStorageBackend(local_path)
+        else:
+            raise ValueError("Unsupported storage backend")
 
         self.base_dir = getattr(self.backend, "base_dir", Path("storage_data"))
 
@@ -298,7 +314,8 @@ class ObjectStorageService:
     def _validate_tenant_containment(self, organization_id: Union[str, uuid.UUID], object_key: str) -> None:
         org_uuid = require_organization_id(organization_id)
         expected_prefix = f"organizations/{org_uuid}/"
-        if not object_key.startswith(expected_prefix):
+        if (not object_key.startswith(expected_prefix) or "\\" in object_key
+                or any(part in ("", ".", "..") for part in object_key.split("/"))):
             raise PermissionError(
                 f"Cross-tenant access violation: key '{object_key}' does not belong to tenant '{org_uuid}'"
             )
@@ -436,14 +453,15 @@ class ObjectStorageService:
         Never exposes permanent public URLs for private customer data.
         """
         org_uuid = require_organization_id(organization_id)
-        if not object_key.startswith(f"organizations/{org_uuid}/"):
-            raise PermissionError("Cross-tenant signing prohibited.")
+        self._validate_tenant_containment(org_uuid, object_key)
 
+        if not 1 <= expires_in_seconds <= 3600:
+            raise ValueError("Private file links must expire within one hour")
         expires_at = int(time.time()) + expires_in_seconds
         message = f"{org_uuid}:{object_key}:{expires_at}".encode("utf-8")
         signature = hmac.new(self.signing_secret, message, hashlib.sha256).hexdigest()
 
-        return f"/api/v1/storage/download?key={object_key}&org={org_uuid}&expires={expires_at}&sig={signature}"
+        return "/api/v1/storage/download?" + urlencode({"key": object_key, "org": str(org_uuid), "expires": expires_at, "sig": signature})
 
     def verify_signed_url(
         self,

@@ -16,6 +16,7 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
+import math
 import os
 import time
 from abc import ABC, abstractmethod
@@ -95,6 +96,9 @@ class EmbeddingProvider(ABC):
         """Return the default model name."""
         ...
 
+    async def embed_query(self, query: str) -> BatchEmbeddingResult:
+        return await self.embed_texts([query])
+
     @staticmethod
     def compute_text_hash(text: str) -> str:
         """Stable SHA-256 hash of text content for deduplication."""
@@ -122,101 +126,48 @@ class GeminiEmbeddingProvider(EmbeddingProvider):
         self._api_key = api_key
         self._default_model = model or default_model or self._DEFAULT_MODEL
 
-    async def embed_texts(
-        self,
-        texts: List[str],
-        model: Optional[str] = None,
-    ) -> BatchEmbeddingResult:
+    async def embed_query(self, query: str) -> BatchEmbeddingResult:
+        return await self.embed_texts([query], task_type="RETRIEVAL_QUERY")
+
+    async def embed_texts(self, texts: List[str], model: Optional[str] = None,
+                         task_type: str = "RETRIEVAL_DOCUMENT") -> BatchEmbeddingResult:
         model = model or self._default_model
+        if model not in self._MODEL_DIMS:
+            raise ValueError("Unsupported embedding model configuration")
+        if task_type not in ("RETRIEVAL_DOCUMENT", "RETRIEVAL_QUERY"):
+            raise ValueError("Unsupported embedding task")
         start = time.monotonic()
-        all_results: List[EmbeddingResult] = []
-        total_tokens = 0
-        BATCH_SIZE = 50
-
-        # Try direct async REST call first (fast, resilient, no SDK lock-in)
-        for i in range(0, len(texts), BATCH_SIZE):
-            batch = texts[i : i + BATCH_SIZE]
-            batch_tokens = sum(len(t.split()) for t in batch)
-            
-            try:
-                # Gemini batchEmbedContents REST endpoint
-                endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:batchEmbedContents?key={self._api_key}"
-                requests_payload = [
-                    {
-                        "model": f"models/{model}",
-                        "content": {"parts": [{"text": t}]},
-                        "taskType": "RETRIEVAL_DOCUMENT",
-                        "outputDimensionality": 768
-                    }
-                    for t in batch
-                ]
-                
-                async with httpx.AsyncClient(timeout=20.0) as client:
-                    res = await client.post(endpoint, json={"requests": requests_payload})
-                    
-                    if res.status_code == 200:
-                        data = res.json()
-                        embeddings_list = data.get("embeddings", [])
-                        for j, emb_item in enumerate(embeddings_list):
-                            values = emb_item.get("values", [])
-                            t_text = batch[j] if j < len(batch) else ""
-                            all_results.append(EmbeddingResult(
-                                text=t_text,
-                                embedding=values,
-                                provider=self.provider_name,
-                                model=model,
-                                token_count=len(t_text.split()),
-                                text_hash=self.compute_text_hash(t_text),
-                            ))
-                        total_tokens += batch_tokens
-                        continue
-                    else:
-                        logger.warning(f"[EMBED:Gemini REST API Failed: {res.status_code}] {res.text}. Trying single embed / SDK fallback.")
-            except Exception as e:
-                logger.warning(f"[EMBED:Gemini REST Request Error] {e}. Trying SDK fallback.")
-
-            # SDK Fallback if direct REST encounters an issue
-            try:
-                from google import genai
-                client = genai.Client(api_key=self._api_key)
-                response = client.models.embed_content(
-                    model=model,
-                    contents=batch,
-                )
-                embeddings = []
-                if hasattr(response, "embeddings") and response.embeddings:
-                    embeddings = [getattr(e, "values", []) for e in response.embeddings]
-                elif hasattr(response, "embedding"):
-                    raw = getattr(response, "embedding")
-                    embeddings = [getattr(raw, "values", raw)]
-
-                for j, embedding in enumerate(embeddings):
-                    text = batch[j] if j < len(batch) else ""
-                    all_results.append(EmbeddingResult(
-                        text=text,
-                        embedding=embedding,
-                        provider=self.provider_name,
-                        model=model,
-                        token_count=len(text.split()),
-                        text_hash=self.compute_text_hash(text),
-                    ))
-                total_tokens += batch_tokens
-            except Exception as exc:
-                logger.error(f"[EMBED:Gemini] Batch embedding failed completely: {exc}")
-                raise
-
-        latency_ms = int((time.monotonic() - start) * 1000)
-        logger.info(
-            f"[EMBED:Gemini] {len(texts)} texts → {len(all_results)} embeddings, "
-            f"{total_tokens} tokens, {latency_ms}ms"
-        )
-        return BatchEmbeddingResult(
-            results=all_results,
-            provider=self.provider_name,
-            model=model,
-            total_tokens=total_tokens,
-            latency_ms=latency_ms,
-        )
+        results = []
+        # One bounded async REST boundary; no blocking SDK retry or secret-bearing URL.
+        async with httpx.AsyncClient(timeout=httpx.Timeout(20.0, connect=3.0)) as client:
+            for offset in range(0, len(texts), 50):
+                batch = texts[offset:offset + 50]
+                requests = []
+                for content in batch:
+                    if model == "gemini-embedding-2":
+                        content = ("task: search result | query: " + content if task_type == "RETRIEVAL_QUERY"
+                                   else "title: none | text: " + content)
+                    request = {"model": f"models/{model}", "content": {"parts": [{"text": content}]}, "outputDimensionality": 768}
+                    if model != "gemini-embedding-2": request["taskType"] = task_type
+                    requests.append(request)
+                try:
+                    response = await client.post(
+                        f"https://generativelanguage.googleapis.com/v1beta/models/{model}:batchEmbedContents",
+                        headers={"x-goog-api-key": self._api_key}, json={"requests": requests})
+                    response.raise_for_status()
+                    embeddings = response.json().get("embeddings", [])
+                    if len(embeddings) != len(batch): raise ValueError("Incomplete embedding batch")
+                    for content, item in zip(batch, embeddings):
+                        values = item.get("values", [])
+                        if (len(values) != 768 or not all(isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) for v in values)
+                                or not any(v != 0 for v in values)):
+                            raise ValueError("Invalid embedding vector")
+                        results.append(EmbeddingResult(content, values, self.provider_name, model,
+                                                       len(content.split()), self.compute_text_hash(content)))
+                except (httpx.HTTPError, ValueError, TypeError, AttributeError):
+                    raise RuntimeError("Embedding provider failed or returned invalid vectors") from None
+        return BatchEmbeddingResult(results, self.provider_name, model,
+                                    sum(r.token_count for r in results), int((time.monotonic() - start) * 1000))
 
     def get_dimensions(self, model: Optional[str] = None) -> int:
         return self._MODEL_DIMS.get(model or self._default_model, 768)
@@ -272,37 +223,17 @@ class MockEmbeddingProvider(EmbeddingProvider):
 
 # ─── Provider Factory ─────────────────────────────────────────────────────────
 
-def get_embedding_provider(
-    provider_name: str = "gemini",
-    api_key: Optional[str] = None,
-    model: Optional[str] = None,
-) -> EmbeddingProvider:
-    """
-    Factory: resolve embedding provider by name.
-    Defaults to Gemini (gemini-embedding-001).
-    """
-    if provider_name in ("auto", None, "gemini"):
-        key = api_key or os.getenv("GEMINI_API_KEY")
-        if not key:
-            try:
-                from app.common.config.validated_settings import load_settings
-                key = load_settings().GEMINI_API_KEY
-            except Exception:
-                pass
-        if not key or key.startswith("AIzaSy_placeholder"):
-            # If in testing without key, fallback to mock
-            logger.warning("[EMBED FACTORY] GEMINI_API_KEY not found, falling back to mock provider.")
-            return MockEmbeddingProvider()
-        default_model = model or os.getenv("KNOWLEDGE_EMBEDDING_MODEL", "gemini-embedding-001")
-        return GeminiEmbeddingProvider(api_key=key, default_model=default_model)
-
+def get_embedding_provider(provider_name: str = "gemini", api_key: Optional[str] = None,
+                           model: Optional[str] = None) -> EmbeddingProvider:
+    from app.config import settings
+    is_test = settings.ENV in ("test", "testing")
     if provider_name == "mock":
+        if not is_test: raise RuntimeError("Mock embeddings are prohibited outside tests")
         return MockEmbeddingProvider()
-
-    logger.warning(
-        f"[EMBED FACTORY] Unknown provider '{provider_name}', falling back to Gemini or mock."
-    )
-    key = api_key or os.getenv("GEMINI_API_KEY")
-    if key:
-        return GeminiEmbeddingProvider(api_key=key, default_model=model)
-    return MockEmbeddingProvider()
+    if provider_name not in ("auto", None, "gemini"):
+        raise ValueError("Unsupported embedding provider")
+    key = api_key or settings.GEMINI_API_KEY
+    if not key or key.startswith("AIzaSy_placeholder"):
+        if is_test: return MockEmbeddingProvider()
+        raise RuntimeError("Embedding provider is not configured")
+    return GeminiEmbeddingProvider(key, default_model=model or settings.KNOWLEDGE_EMBEDDING_MODEL)

@@ -8,7 +8,9 @@ without creating real-world side effects (e.g. sending real messages or bookings
 import logging
 from typing import Dict, Any, List
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select, and_
+from sqlalchemy import select, and_, or_
+from app.infrastructure.tenancy.scope import require_organization_id
+from app.models.organization import OrganizationMember
 
 from app.models.lead import Lead
 from app.modules.workflow.expressions.expression_evaluator import ExpressionEvaluator
@@ -26,6 +28,7 @@ ACTION_ESTIMATED_COST: Dict[str, float] = {
     "predictive.predict_conversion": 0.01,
 }
 
+
 class WorkflowSimulator:
     """
     Evaluates workflow executions non-destructively.
@@ -38,13 +41,36 @@ class WorkflowSimulator:
         self,
         nodes: List[Dict[str, Any]],
         edges: List[Dict[str, Any]],
-        sample_size: int = 50
+        sample_size: int = 50,
+        *,
+        organization_id: str,
     ) -> Dict[str, Any]:
         """
         Simulates workflow execution across past historical leads and estimates path choices,
         action counts, and estimated cost.
         """
-        stmt = select(Lead).limit(sample_size)
+        org_uuid = require_organization_id(organization_id)
+        if not 1 <= sample_size <= 500:
+            raise ValueError("Simulation sample size must be between 1 and 500.")
+        from app.modules.workflow.dag.dag_validator import DAGValidator
+
+        if not DAGValidator.validate_graph(nodes, edges).is_valid:
+            raise ValueError("Cannot simulate an invalid workflow graph.")
+        members = select(OrganizationMember.broker_id).where(
+            OrganizationMember.organization_id == org_uuid
+        )
+        stmt = (
+            select(Lead)
+            .where(
+                Lead.deleted_at.is_(None),
+                or_(
+                    Lead.organization_id == org_uuid,
+                    and_(Lead.organization_id.is_(None), Lead.broker_id.in_(members)),
+                ),
+            )
+            .order_by(Lead.created_at.desc(), Lead.id)
+            .limit(sample_size)
+        )
         res = await self.db.execute(stmt)
         leads = res.scalars().all()
 
@@ -56,10 +82,9 @@ class WorkflowSimulator:
                 edges_map[src] = []
             edges_map[src].append(e)
 
-        total_simulated = len(leads) or sample_size
+        total_simulated = len(leads)
         triggered_count = total_simulated
         actions_triggered: Dict[str, int] = {}
-        total_estimated_cost = 0.0
 
         for l in leads:
             lead_ctx = {
@@ -67,12 +92,14 @@ class WorkflowSimulator:
                 "lead": {
                     "id": str(l.id),
                     "name": l.name,
-                    "score": 80.0 if l.score == "hot" else 50.0 if l.score == "warm" else 20.0,
-                    "budget_max": float(l.budget_max or 2_000_000.0),
-                    "pipeline_stage": l.pipeline_stage or "new"
+                    "score": l.score,
+                    "budget_max": float(l.budget_max)
+                    if l.budget_max is not None
+                    else None,
+                    "pipeline_stage": l.pipeline_stage,
                 },
-                "lead_score": 80.0 if l.score == "hot" else 50.0 if l.score == "warm" else 20.0,
-                "has_budget": bool(l.budget_max and l.budget_max > 0)
+                "lead_score": None,
+                "has_budget": bool(l.budget_max and l.budget_max > 0),
             }
 
             # Trace path
@@ -90,14 +117,29 @@ class WorkflowSimulator:
                 if ntype == "ACTION":
                     akey = n.get("action_key", "general_action")
                     actions_triggered[akey] = actions_triggered.get(akey, 0) + 1
-                    total_estimated_cost += ACTION_ESTIMATED_COST.get(akey, 0.01)
 
                 if ntype == "CONDITION":
                     conds = n.get("conditions", [])
-                    res_cond = ExpressionEvaluator.evaluate_composite_conditions(conds, "AND", lead_ctx)
-                    # Branch
+                    res_cond = ExpressionEvaluator.evaluate_composite_conditions(
+                        conds, n.get("logical_operator", "AND"), lead_ctx
+                    )
                     branch_edges = edges_map.get(curr, [])
-                    curr = branch_edges[0].get("target") if branch_edges else None
+                    label = "true" if res_cond else "false"
+                    matched = [
+                        edge
+                        for edge in branch_edges
+                        if str(edge.get("label") or edge.get("condition") or "").lower()
+                        == label
+                    ]
+                    unlabelled = [
+                        edge
+                        for edge in branch_edges
+                        if not edge.get("label") and not edge.get("condition")
+                    ]
+                    selected = (
+                        matched[0] if matched else unlabelled[0] if unlabelled else None
+                    )
+                    curr = selected.get("target") if selected else None
                 else:
                     out_edges = edges_map.get(curr, [])
                     curr = out_edges[0].get("target") if out_edges else None
@@ -106,6 +148,8 @@ class WorkflowSimulator:
             "total_leads_simulated": total_simulated,
             "triggered_count": triggered_count,
             "actions_triggered": actions_triggered,
-            "total_estimated_cost_usd": round(total_estimated_cost, 2),
-            "simulation_status": "COMPLETED"
+            "total_estimated_cost_usd": None,
+            "cost_estimate_status": "UNAVAILABLE",
+            "evaluation_method": "HISTORICAL_RULE_SIMULATION",
+            "simulation_status": "COMPLETED",
         }

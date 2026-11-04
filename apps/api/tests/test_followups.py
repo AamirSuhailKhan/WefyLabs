@@ -73,7 +73,14 @@ async def test_auto_cancel_on_stage_update(db_session: AsyncSession, test_broker
     assert len(pending) == 0
 
 @pytest.mark.asyncio
-async def test_celery_task_dispatch(db_session: AsyncSession, test_broker: Broker, test_lead: Lead):
+async def test_disabled_legacy_dispatch_cannot_claim_sent(db_session: AsyncSession, test_broker: Broker, test_lead: Lead, outbound_business_hours):
+    from app.models.organization import Organization
+    org = Organization(name="Synthetic legacy follow-up tenant", slug="legacy-followup")
+    db_session.add(org)
+    await db_session.flush()
+    test_lead.organization_id = org.id
+    from app.models.follow_up_models import CommunicationConsent
+    db_session.add(CommunicationConsent(lead_id=str(test_lead.id), organization_id=str(org.id), channel="WHATSAPP", status="OPTED_IN"))
     # Create due follow-up (scheduled in the past)
     due_followup = FollowUp(
         lead_id=test_lead.id,
@@ -88,8 +95,8 @@ async def test_celery_task_dispatch(db_session: AsyncSession, test_broker: Broke
 
     # Execute async send follow-up helper directly with session context
     success = await async_send_follow_up(str(due_followup.id), session=db_session)
-    assert success is True
+    assert success is False
 
     await db_session.refresh(due_followup)
-    assert due_followup.status == "sent"
-    assert due_followup.sent_at is not None
+    assert due_followup.status == "failed"
+    assert due_followup.sent_at is None

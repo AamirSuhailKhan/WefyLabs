@@ -23,7 +23,7 @@ from sqlalchemy import select, and_, desc
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import settings
-from app.dependencies import get_db, get_current_broker
+from app.dependencies import get_db, get_current_broker, require_super_admin
 from app.models.broker import Broker
 from app.models.subscription import Subscription
 from app.models.payment_models import (
@@ -304,12 +304,13 @@ async def reconcile_order_status(
 @router.post("/emergency-pause", response_model=EmergencyPauseResponse, status_code=status.HTTP_200_OK)
 async def toggle_emergency_pause(
     req: EmergencyPauseRequest,
-    current_broker: Broker = Depends(get_current_broker),
+    current_broker: Broker = Depends(require_super_admin),
 ):
     """
     Emergency pause toggle for payment processing.
     """
-    RazorpayProductionService.set_emergency_pause(req.enabled, req.reason)
+    if not RazorpayProductionService.set_emergency_pause(req.enabled, req.reason):
+        raise HTTPException(status_code=503, detail="Payment pause could not be saved. Shared state is unavailable.")
     return EmergencyPauseResponse(
         emergency_pause_active=req.enabled,
         message=f"Emergency payment pause {'activated' if req.enabled else 'deactivated'}.",

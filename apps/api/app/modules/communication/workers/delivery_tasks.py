@@ -30,6 +30,8 @@ if celery_app:
         """
         Background task processing pending OutboundQueue entries.
         """
+        if not 1 <= batch_size <= 100:
+            raise ValueError("Outbound queue batch size must be between 1 and 100.")
         async def _run():
             async with _get_async_session() as session:
                 from sqlalchemy import select, and_
@@ -55,19 +57,18 @@ if celery_app:
                 for item in items:
                     try:
                         await delivery_engine.process_queue_item(item, session)
+                        await session.commit()
                         processed += 1
-                    except Exception as e:
-                        logger.error(f"[OutboundQueueTask] Error processing item {item.id}: {e}")
+                    except Exception:
+                        await session.rollback()
+                        logger.error("[OutboundQueueTask] Queue item requires retry or reconciliation.")
 
                 await session.commit()
                 return {"status": "SUCCESS", "processed_count": processed}
 
         try:
-            loop = asyncio.get_event_loop()
-            if loop.is_running():
-                import nest_asyncio
-                nest_asyncio.apply()
-            return loop.run_until_complete(_run())
+            from app.core.async_runner import run_async
+            return run_async(_run())
         except Exception as exc:
             logger.error(f"[OutboundQueueTask] Unhandled exception: {exc}")
             raise self.retry(exc=exc, countdown=10)

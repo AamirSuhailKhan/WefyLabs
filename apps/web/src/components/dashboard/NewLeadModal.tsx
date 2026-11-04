@@ -1,165 +1,44 @@
 'use client';
-
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { X, UserPlus, Phone, User, FileText } from 'lucide-react';
+import { useEffect, useId, useRef, useState } from 'react';
+import { X, UserPlus } from 'lucide-react';
 import { api } from '@/lib/api-client';
-
-interface NewLeadModalProps {
-  isOpen: boolean;
-  onClose: () => void;
-  onSuccess: () => void;
-}
-
+interface NewLeadModalProps { isOpen: boolean; onClose: () => void; onSuccess: () => void; }
 export default function NewLeadModal({ isOpen, onClose, onSuccess }: NewLeadModalProps) {
+  const id = useId();
+  const dialog = useRef<HTMLDialogElement>(null);
+  const submitting = useRef(false);
   const [phone, setPhone] = useState('');
   const [name, setName] = useState('');
   const [notes, setNotes] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!phone) {
-      setError('Please enter a valid phone number');
-      return;
-    }
-
-    setLoading(true);
-    setError('');
-
+  useEffect(() => {
+    if (isOpen && !dialog.current?.open) { setError(''); dialog.current?.showModal(); }
+    if (!isOpen && dialog.current?.open) dialog.current?.close();
+  }, [isOpen]);
+  const close = () => { if (!submitting.current) onClose(); };
+  async function handleSubmit(event: React.FormEvent) {
+    event.preventDefault();
+    if (submitting.current) return;
+    if (!phone.trim()) { setError('Please enter a phone number.'); return; }
+    submitting.current = true; setLoading(true); setError('');
     try {
-      await api.createLead({
-        phone,
-        name: name || undefined,
-        source: 'manual',
-        notes: notes || undefined,
-      });
-      onSuccess();
-      onClose();
-      setPhone('');
-      setName('');
-      setNotes('');
-    } catch (err: any) {
-      setError(err.message || 'Failed to create lead');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  return (
-    <AnimatePresence>
-      {isOpen && (
-        <>
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/30 backdrop-blur-sm z-40"
-            onClick={onClose}
-          />
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.9, y: 20 }}
-            transition={{ type: 'spring', stiffness: 300, damping: 25 }}
-            className="fixed inset-0 flex items-center justify-center p-4 z-50 pointer-events-none"
-          >
-            <div className="bg-[#FAF7F2] border border-[#D4D0C8] w-full max-w-md rounded-2xl shadow-2xl p-6 relative pointer-events-auto">
-              <button
-                onClick={onClose}
-                className="absolute top-4 right-4 p-2 text-[#6B6B6B] hover:text-[#1A1A1A] rounded-lg transition-colors"
-              >
-                <X className="w-5 h-5" />
-              </button>
-
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 rounded-lg bg-[#CCFBF1] text-[#0D9488] flex items-center justify-center border border-[#99F6E4]">
-                  <UserPlus className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="text-lg font-extrabold text-[#0F172A]">Add New Lead</h3>
-                  <p className="text-xs text-[#64748B]">Trigger AI Qualification via WhatsApp</p>
-                </div>
-              </div>
-
-              {error && (
-                <div className="mb-4 p-3 rounded-lg bg-[#FEE2E2] border border-[#FECACA] text-[#B91C1C] text-xs font-semibold">
-                  {error}
-                </div>
-              )}
-
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div>
-                  <label className="block text-xs font-bold text-[#64748B] uppercase mb-1.5">
-                    Phone Number (WhatsApp) *
-                  </label>
-                  <div className="relative">
-                    <Phone className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#94A3B8]" />
-                    <input
-                      type="text"
-                      placeholder="+91 98765 43210"
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      required
-                      className="w-full bg-[#FAFAF9] border border-[#E2E8F0] rounded-lg pl-10 pr-4 py-2.5 text-sm text-[#0F172A] focus:outline-none focus:border-[#0D9488] transition-colors"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-[#64748B] uppercase mb-1.5">
-                    Lead Full Name
-                  </label>
-                  <div className="relative">
-                    <User className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#94A3B8]" />
-                    <input
-                      type="text"
-                      placeholder="e.g. Rajesh Kumar"
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      className="w-full bg-[#FAFAF9] border border-[#E2E8F0] rounded-lg pl-10 pr-4 py-2.5 text-sm text-[#0F172A] focus:outline-none focus:border-[#0D9488] transition-colors"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-[#64748B] uppercase mb-1.5">
-                    Broker Initial Notes
-                  </label>
-                  <div className="relative">
-                    <FileText className="w-4 h-4 absolute left-3.5 top-3 text-[#94A3B8]" />
-                    <textarea
-                      placeholder="Met at property expo, interested in 2BHK..."
-                      value={notes}
-                      onChange={(e) => setNotes(e.target.value)}
-                      rows={3}
-                      className="w-full bg-[#FAFAF9] border border-[#E2E8F0] rounded-lg pl-10 pr-4 py-2 text-sm text-[#0F172A] focus:outline-none focus:border-[#0D9488] transition-colors"
-                    />
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-end gap-3 pt-2">
-                  <button
-                    type="button"
-                    onClick={onClose}
-                    className="px-4 py-2 rounded-lg text-xs font-semibold text-[#64748B] hover:text-[#0F172A] transition-colors"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="submit"
-                    disabled={loading}
-                    className="bg-[#0D9488] hover:bg-[#0F766E] text-white px-5 py-2.5 rounded-lg text-xs font-bold transition-all shadow-sm disabled:opacity-50"
-                  >
-                    {loading ? 'Creating...' : 'Create & Qualify Lead'}
-                  </button>
-                </div>
-              </form>
-            </div>
-          </motion.div>
-        </>
-      )}
-    </AnimatePresence>
-  );
+      await api.createLead({ phone: phone.trim(), name: name.trim() || undefined, source: 'manual', notes: notes.trim() || undefined });
+      onSuccess(); onClose(); setPhone(''); setName(''); setNotes('');
+    } catch (failure) { setError(failure instanceof Error ? failure.message : 'The lead could not be saved. Please try again.'); }
+    finally { submitting.current = false; setLoading(false); }
+  }
+  return <dialog ref={dialog} onCancel={event => { event.preventDefault(); close(); }} onClose={close} aria-labelledby={`${id}-title`} aria-describedby={`${id}-description`} className="w-[calc(100%_-_2rem)] max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl border border-[var(--warm-border)] p-6 bg-[var(--card)] text-[var(--ink)] backdrop:bg-black/40">
+    <button type="button" onClick={close} disabled={loading} aria-label="Close new lead" className="absolute top-3 right-3 p-3 disabled:opacity-50"><X size={20} /></button>
+    <UserPlus size={23} className="mb-4" aria-hidden="true" />
+    <h2 id={`${id}-title`} className="text-xl font-semibold pr-8">Add New Lead</h2>
+    <p id={`${id}-description`} className="text-sm leading-6 text-[var(--ink-secondary)] mt-2 mb-6">Save contact details and requirements. AI and messaging depend on your workspace configuration.</p>
+    {error && <div id={`${id}-error`} role="alert" className="mb-4 p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm">{error}</div>}
+    <form onSubmit={handleSubmit} className="space-y-4" aria-busy={loading}>
+      <div><label htmlFor={`${id}-phone`} className="block text-sm font-medium">Phone number *</label><input id={`${id}-phone`} type="tel" autoComplete="tel" placeholder="+91 98765 43210" value={phone} onChange={event => setPhone(event.target.value)} required maxLength={32} className="mt-2 w-full rounded-lg border border-[var(--warm-border)] p-3 bg-white" /></div>
+      <div><label htmlFor={`${id}-name`} className="block text-sm font-medium">Lead full name</label><input id={`${id}-name`} type="text" autoComplete="name" placeholder="e.g. Rajesh Kumar" value={name} onChange={event => setName(event.target.value)} maxLength={255} className="mt-2 w-full rounded-lg border border-[var(--warm-border)] p-3 bg-white" /></div>
+      <div><label htmlFor={`${id}-notes`} className="block text-sm font-medium">Initial notes</label><textarea id={`${id}-notes`} placeholder="Met at property expo, interested in 2BHK..." value={notes} onChange={event => setNotes(event.target.value)} rows={3} maxLength={4000} className="mt-2 w-full rounded-lg border border-[var(--warm-border)] p-3 bg-white" /></div>
+      <div className="flex justify-end items-center gap-3 pt-2"><button type="button" disabled={loading} onClick={close} className="btn-outline disabled:opacity-50">CANCEL</button><button type="submit" disabled={loading} className="btn-lime disabled:opacity-50">{loading ? 'Creating...' : 'Create lead'}</button></div>
+    </form>
+  </dialog>;
 }

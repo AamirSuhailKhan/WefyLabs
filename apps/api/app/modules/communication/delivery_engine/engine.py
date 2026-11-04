@@ -17,6 +17,7 @@ Every outbound message is:
 from __future__ import annotations
 
 import hashlib
+import asyncio
 import logging
 import time
 import uuid
@@ -27,7 +28,7 @@ from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.modules.communication.provider_adapters.base_provider import (
-    OutboundMessageDTO, ProviderResponse
+    OutboundMessageDTO, ProviderResponse, DeliveryStatusEnum
 )
 from app.modules.communication.channel_manager.manager import ChannelManager
 from app.models.communication_models import (
@@ -189,25 +190,81 @@ class DeliveryEngine:
         Process a single OutboundQueue item.
         Called by OutboundWorker.
         """
-        payload = queue_item.payload
+        queue_item = await db.scalar(select(OutboundQueue).where(
+            OutboundQueue.id == queue_item.id,
+        ).with_for_update().execution_options(populate_existing=True))
+        if queue_item is None:
+            return ProviderResponse(success=False, delivery_status=DeliveryStatusEnum.BLOCKED, error_code="QUEUE_NOT_FOUND")
+        if queue_item.status not in ("pending", "retry"):
+            return ProviderResponse(success=False, delivery_status=DeliveryStatusEnum.UNKNOWN, error_code="QUEUE_ALREADY_CLAIMED", retryable=False)
+        now = datetime.now(timezone.utc)
+        next_attempt = queue_item.next_attempt_at
+        if next_attempt and (next_attempt.replace(tzinfo=timezone.utc) if next_attempt.tzinfo is None else next_attempt) > now:
+            return ProviderResponse(success=False, delivery_status=DeliveryStatusEnum.QUEUED, error_code="NOT_DUE")
+        message = await db.scalar(select(ChannelMessage).where(
+            ChannelMessage.id == queue_item.message_id,
+            ChannelMessage.organization_id == queue_item.organization_id,
+        ).with_for_update().execution_options(populate_existing=True))
+        if message is None:
+            queue_item.status = "failed"
+            queue_item.last_error = "MESSAGE_PARENT_NOT_AVAILABLE"
+            return ProviderResponse(success=False, delivery_status=DeliveryStatusEnum.BLOCKED, error_code="MESSAGE_PARENT_NOT_AVAILABLE")
+        message_state = (message.delivery_status or "").lower()
+        if message.provider_message_id and message_state in ("sent", "delivered", "read", "accepted", "submitted", "pending"):
+            queue_item.status = "sent" if message_state in ("sent", "delivered", "read") else "accepted"
+            return ProviderResponse(success=True, provider_message_id=message.provider_message_id, delivery_status=DeliveryStatusEnum(message_state.upper()))
+        if message_state in ("sending", "unknown"):
+            queue_item.status = "unknown"
+            queue_item.last_error = "PROVIDER_OUTCOME_UNCONFIRMED"
+            return ProviderResponse(success=False, delivery_status=DeliveryStatusEnum.UNKNOWN, error_code="PROVIDER_OUTCOME_UNCONFIRMED")
+        payload = queue_item.payload or {}
         channel = queue_item.channel
         provider_name = queue_item.provider_name
 
+        from app.modules.communication.channels import Channel, ChannelStatusService, ChannelNotSendableError, ensure_channel_sendable
+        try:
+            if payload.get("organization_id", queue_item.organization_id) != queue_item.organization_id or payload.get("message_id", message.id) != message.id:
+                raise ValueError("Queue payload parent mismatch.")
+            conversation = await db.scalar(select(OmnichannelConversation).where(
+                OmnichannelConversation.id == message.conversation_id,
+                OmnichannelConversation.organization_id == queue_item.organization_id,
+                OmnichannelConversation.lead_id == message.lead_id,
+            ))
+            if conversation is None:
+                raise ValueError("Queue conversation parent mismatch.")
+            canonical = Channel.normalize(channel)
+            if message.sent_by_ai or message.sender_type in ("AI_AGENT", "AUTOMATION"):
+                from app.modules.communication.automation_policy import validate_automated_contact
+                lead, permitted, next_time = await validate_automated_contact(db, message.lead_id, queue_item.organization_id, canonical)
+                expected_recipient = lead.email if canonical is Channel.EMAIL else lead.phone if canonical in (Channel.WHATSAPP, Channel.SMS) else queue_item.recipient_identifier
+                if not expected_recipient or expected_recipient != queue_item.recipient_identifier:
+                    raise ValueError("Queue recipient no longer matches current lead.")
+                if not permitted:
+                    queue_item.status = "retry"
+                    queue_item.next_attempt_at = next_time
+                    queue_item.last_error = "DEFERRED_CONTACT_WINDOW"
+                    return ProviderResponse(success=False, delivery_status=DeliveryStatusEnum.QUEUED, error_code="DEFERRED_CONTACT_WINDOW")
+            await ensure_channel_sendable(canonical, ChannelStatusService(self._channel_manager))
+        except (ValueError, ChannelNotSendableError):
+            await self._mark_failed(db, queue_item, "OUTBOUND_POLICY_BLOCKED")
+            return ProviderResponse(success=False, delivery_status=DeliveryStatusEnum.BLOCKED, error_code="OUTBOUND_POLICY_BLOCKED")
+
         try:
             provider = self._channel_manager.get_provider(channel, provider_name)
-        except ValueError as e:
-            await self._mark_failed(db, queue_item, f"no_provider: {e}")
+        except ValueError:
+            await self._mark_failed(db, queue_item, "NO_PROVIDER")
             return ProviderResponse(success=False, status="failed",
-                                    error_code="no_provider", error_message=str(e))
+                                    delivery_status=DeliveryStatusEnum.CONFIGURATION_REQUIRED,
+                                    error_code="NO_PROVIDER")
 
         outbound_dto = OutboundMessageDTO(
             message_id=payload.get("message_id", queue_item.message_id),
-            conversation_id=payload.get("conversation_id", ""),
-            organization_id=payload.get("organization_id", queue_item.organization_id),
+            conversation_id=message.conversation_id,
+            organization_id=message.organization_id,
             channel=channel,
             provider_name=provider_name,
             recipient_identifier=queue_item.recipient_identifier,
-            content=payload.get("content", ""),
+            content=message.content,
             message_type=payload.get("message_type", "text"),
             content_structured=payload.get("content_structured"),
             template_id=payload.get("template_id"),
@@ -215,14 +272,40 @@ class DeliveryEngine:
             idempotency_key=queue_item.idempotency_key,
         )
 
+        # Commit the claim before external I/O. A crashed/ambiguous send stays
+        # processing for reconciliation and is never blindly replayed by the worker.
+        queue_item.status = "processing"
+        message.delivery_status = "sending"
+        await db.commit()
         start_ms = int(time.time() * 1000)
-        result = await provider.send(outbound_dto)
+        try:
+            result = await asyncio.wait_for(provider.send(outbound_dto), timeout=25)
+        except Exception:
+            result = ProviderResponse(success=False, delivery_status=DeliveryStatusEnum.UNKNOWN, error_code="PROVIDER_OUTCOME_UNCONFIRMED", retryable=False)
         latency_ms = int(time.time() * 1000) - start_ms
 
-        if result.success:
+        state = result.delivery_status.value.lower()
+        if result.success and result.provider_message_id and state in ("sent", "delivered", "read"):
             await self._mark_sent(db, queue_item, result, latency_ms)
-        else:
+        elif result.success or result.delivery_status is DeliveryStatusEnum.UNKNOWN:
+            pending = result.success and result.provider_message_id and state in ("pending", "queued", "submitted", "accepted")
+            queue_item.status = "accepted" if pending else "unknown"
+            queue_item.last_error = None if pending else "PROVIDER_OUTCOME_UNCONFIRMED"
+            queue_item.processed_at = datetime.now(timezone.utc)
+            await db.execute(update(ChannelMessage).where(ChannelMessage.id == queue_item.message_id).values(
+                delivery_status=state if pending else "unknown", provider_message_id=result.provider_message_id,
+                sent_at=None, failed_at=None,
+            ))
+            db.add(DeliveryStatusRecord(message_id=queue_item.message_id, organization_id=queue_item.organization_id,
+                status=state if pending else "unknown", provider_name=provider_name, provider_message_id=result.provider_message_id,
+                error_code=None if pending else "PROVIDER_OUTCOME_UNCONFIRMED", latency_ms=latency_ms))
+            if not pending:
+                result = ProviderResponse(success=False, delivery_status=DeliveryStatusEnum.UNKNOWN, error_code="PROVIDER_OUTCOME_UNCONFIRMED", retryable=False)
+                await self._sync_followup(db, queue_item.message_id, "HUMAN_REVIEW", None)
+        elif result.retryable:
             await self._schedule_retry(db, queue_item, result)
+        else:
+            await self._mark_failed(db, queue_item, result.error_code or "PROVIDER_REJECTED")
 
         return result
 
@@ -234,6 +317,7 @@ class DeliveryEngine:
         provider_name: str,
         error_code: Optional[str] = None,
         error_message: Optional[str] = None,
+        organization_id: Optional[str] = None,
     ) -> None:
         """
         Called when provider sends a delivery webhook (delivered/read/failed).
@@ -241,13 +325,21 @@ class DeliveryEngine:
         """
         # Find message by provider_message_id
         stmt = select(ChannelMessage).where(
-            ChannelMessage.provider_message_id == provider_message_id
+            ChannelMessage.provider_message_id == provider_message_id,
+            ChannelMessage.provider_name == provider_name,
+            ChannelMessage.channel == channel,
         )
-        result = await db.execute(stmt)
-        msg = result.scalars().first()
-        if not msg:
+        if organization_id:
+            stmt = stmt.where(ChannelMessage.organization_id == organization_id)
+        result = await db.execute(stmt.with_for_update().execution_options(populate_existing=True).limit(2))
+        matches = result.scalars().all()
+        if len(matches) != 1:
             logger.warning(f"[DeliveryEngine] Cannot find message for provider_id={provider_message_id}")
             return
+        msg = matches[0]
+        status = status.lower()
+        if (msg.delivery_status or "").lower() == status:
+            return  # Duplicate provider receipt is not a new transition.
 
         from app.models.communication_models import validate_message_status_transition
         if not validate_message_status_transition(msg.delivery_status, status):
@@ -258,10 +350,16 @@ class DeliveryEngine:
             return
 
         now = datetime.now(timezone.utc)
+        first_confirmed_contact = status in ("sent", "delivered", "read") and msg.sent_at is None
         msg.delivery_status = status
+        if status in ("sent", "delivered", "read") and msg.sent_at is None:
+            msg.sent_at = now
+        if status == "sent":
+            msg.failed_at = None
         if status == "delivered":
             msg.delivered_at = now
         elif status == "read":
+            msg.delivered_at = msg.delivered_at or now
             msg.read_at = now
         elif status == "failed":
             msg.failed_at = now
@@ -278,6 +376,10 @@ class DeliveryEngine:
             error_message=error_message,
         )
         db.add(status_rec)
+        if first_confirmed_contact and (msg.sent_by_ai or msg.sender_type in ("AI_AGENT", "AUTOMATION")):
+            from app.modules.sales_action.guards.fatigue_guard import FatigueGuard
+            await FatigueGuard(db).record_outbound_sent(msg.lead_id, msg.organization_id)
+        await self._sync_followup(db, msg.id, status.upper(), msg.sent_at)
 
         # Emit OutboxEvent for delivery state transition
         from app.models.outbox_models import OutboxEvent, OutboxStatus
@@ -294,7 +396,7 @@ class DeliveryEngine:
                 "error": error_message,
             },
             status=OutboxStatus.PENDING,
-            idempotency_key=f"outbox_status_{provider_message_id}_{status}",
+            idempotency_key=f"outbox_status_{msg.id}_{status}",
         ))
         await db.flush()
 
@@ -302,6 +404,11 @@ class DeliveryEngine:
 
     async def _mark_sent(self, db: AsyncSession, queue_item: OutboundQueue,
                          result: ProviderResponse, latency_ms: int) -> None:
+        message = await db.scalar(select(ChannelMessage).where(
+            ChannelMessage.id == queue_item.message_id,
+            ChannelMessage.organization_id == queue_item.organization_id,
+        ).with_for_update().execution_options(populate_existing=True))
+        first_confirmed_contact = message is not None and message.sent_at is None and (message.sent_by_ai or message.sender_type in ("AI_AGENT", "AUTOMATION"))
         now = datetime.now(timezone.utc)
         queue_item.status = "sent"
         queue_item.processed_at = now
@@ -311,8 +418,10 @@ class DeliveryEngine:
             update(ChannelMessage)
             .where(ChannelMessage.id == queue_item.message_id)
             .values(
-                delivery_status="sent",
+                delivery_status=result.delivery_status.value.lower(),
                 sent_at=now,
+                delivered_at=now if result.delivery_status in (DeliveryStatusEnum.DELIVERED, DeliveryStatusEnum.READ) else None,
+                read_at=now if result.delivery_status is DeliveryStatusEnum.READ else None,
                 provider_message_id=result.provider_message_id,
             )
         )
@@ -321,11 +430,15 @@ class DeliveryEngine:
         db.add(DeliveryStatusRecord(
             message_id=queue_item.message_id,
             organization_id=queue_item.organization_id,
-            status="sent",
+            status=result.delivery_status.value.lower(),
             provider_name=queue_item.provider_name,
             provider_message_id=result.provider_message_id,
             latency_ms=latency_ms,
         ))
+        if first_confirmed_contact:
+            from app.modules.sales_action.guards.fatigue_guard import FatigueGuard
+            await FatigueGuard(db).record_outbound_sent(message.lead_id, message.organization_id)
+        await self._sync_followup(db, queue_item.message_id, result.delivery_status.value, now)
         await db.flush()
 
     async def _mark_failed(self, db: AsyncSession, queue_item: OutboundQueue,
@@ -337,9 +450,26 @@ class DeliveryEngine:
         await db.execute(
             update(ChannelMessage)
             .where(ChannelMessage.id == queue_item.message_id)
-            .values(delivery_status="failed", failure_reason=error)
+            .values(delivery_status="failed", failure_reason=error, failed_at=datetime.now(timezone.utc))
         )
+        await self._sync_followup(db, queue_item.message_id, "FAILED", None)
         await db.flush()
+
+    async def _sync_followup(self, db, message_id, status, sent_at):
+        """Reflect actual Hub outcomes on the originating scheduled execution."""
+        from app.models.follow_up_models import FollowUpExecution
+        message = await db.get(ChannelMessage, message_id)
+        if message is None or not (message.idempotency_key or "").startswith("followup:"):
+            return
+        execution = await db.scalar(select(FollowUpExecution).where(
+            FollowUpExecution.id == message.idempotency_key.removeprefix("followup:"),
+            FollowUpExecution.organization_id == message.organization_id,
+            FollowUpExecution.lead_id == message.lead_id,
+        ))
+        if execution:
+            execution.status = status
+            if sent_at and execution.executed_at is None:
+                execution.executed_at = sent_at
 
     async def _schedule_retry(self, db: AsyncSession, queue_item: OutboundQueue,
                               result: ProviderResponse) -> None:

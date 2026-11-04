@@ -9,6 +9,7 @@ Never use print() or plain string formatters in production.
 import sys
 import json
 import logging
+import os
 import time
 from datetime import datetime, timezone
 from contextvars import ContextVar
@@ -98,7 +99,7 @@ class JSONFormatter(logging.Formatter):
             "logger": record.name,
             "service": ctx.get("service", "wefylabs-api"),
             "module": ctx.get("module", record.module),
-            "environment": "production",
+            "environment": os.environ.get("ENV", "development"),
             "request_id": ctx.get("request_id"),
             "correlation_id": ctx.get("correlation_id"),
             "trace_id": ctx.get("trace_id"),

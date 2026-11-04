@@ -40,7 +40,7 @@ from sqlalchemy import select, desc, func
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_db
-from app.dependencies import get_current_broker
+from app.dependencies import get_current_broker, get_current_tenant
 from app.models.broker import Broker
 from app.models.communication_models import (
     OmnichannelConversation, ConversationChannelLink, ConversationControl,
@@ -65,6 +65,8 @@ from app.modules.communication.channels.gate import (
 from app.modules.communication.channels.status import provider_key_for
 
 router = APIRouter(prefix="/communication/v2", tags=["Omnichannel Communication Engine v2"])
+from app.services.rbac_service import require_permission
+private_router = APIRouter(dependencies=[Depends(get_current_tenant), Depends(require_permission("conversations:read"))])
 
 # ─── Service Singletons ───────────────────────────────────────────────────────
 
@@ -72,7 +74,7 @@ _channel_manager = get_channel_manager()
 _delivery_engine = DeliveryEngine(_channel_manager)
 _template_engine = TemplateEngine()
 _takeover_service = HumanTakeoverService()
-_media_handler = MediaHandler(storage_backend="mock")
+_media_handler = MediaHandler()
 _presence_service = PresenceService()
 _monitor = CommunicationMonitor()
 _conv_router = ConversationRouter()
@@ -132,7 +134,7 @@ class ConfigureChannelDTO(BaseModel):
 
 # ─── 1. Unified Inbox ─────────────────────────────────────────────────────────
 
-@router.get("/inbox", summary="Unified omnichannel inbox")
+@private_router.get("/inbox", summary="Unified omnichannel inbox")
 async def list_inbox(
     channel: Optional[str] = Query(None),
     status: Optional[str] = Query(None),
@@ -174,7 +176,7 @@ async def list_inbox(
 
 # ─── 2. List Conversations ────────────────────────────────────────────────────
 
-@router.get("/conversations", summary="List all conversations")
+@private_router.get("/conversations", summary="List all conversations")
 async def list_conversations(
     lead_id: Optional[str] = Query(None),
     page: int = Query(1, ge=1),
@@ -195,7 +197,7 @@ async def list_conversations(
 
 # ─── 3. Conversation Detail ───────────────────────────────────────────────────
 
-@router.get("/conversations/{conversation_id}", summary="Conversation detail")
+@private_router.get("/conversations/{conversation_id}", summary="Conversation detail")
 async def get_conversation(
     conversation_id: str,
     current_broker: Broker = Depends(get_current_broker),
@@ -233,7 +235,7 @@ async def get_conversation(
 
 # ─── 4. Conversation Messages (Unified Timeline) ──────────────────────────────
 
-@router.get("/conversations/{conversation_id}/messages", summary="Unified message timeline")
+@private_router.get("/conversations/{conversation_id}/messages", summary="Unified message timeline")
 async def get_timeline(
     conversation_id: str,
     channel: Optional[str] = Query(None),
@@ -259,7 +261,7 @@ async def get_timeline(
 
 # ─── 5. Send Message ──────────────────────────────────────────────────────────
 
-@router.post("/conversations/{conversation_id}/send",
+@private_router.post("/conversations/{conversation_id}/send", dependencies=[Depends(require_permission("conversations:send"))],
              status_code=status.HTTP_201_CREATED,
              summary="Send message on any channel")
 async def send_message(
@@ -291,7 +293,7 @@ async def send_message(
 
 # ─── 6. Human Reply ───────────────────────────────────────────────────────────
 
-@router.post("/conversations/{conversation_id}/human-reply",
+@private_router.post("/conversations/{conversation_id}/human-reply", dependencies=[Depends(require_permission("conversations:send"))],
              status_code=status.HTTP_201_CREATED,
              summary="Human agent sends a reply")
 async def human_reply(
@@ -320,7 +322,7 @@ async def human_reply(
 
 # ─── 7. Pause AI (Human Takeover) ────────────────────────────────────────────
 
-@router.post("/conversations/{conversation_id}/pause-ai",
+@private_router.post("/conversations/{conversation_id}/pause-ai", dependencies=[Depends(require_permission("conversations:send"))],
              summary="Human agent takes over from AI")
 async def pause_ai(
     conversation_id: str,
@@ -350,7 +352,7 @@ async def pause_ai(
 
 # ─── 8. Resume AI ─────────────────────────────────────────────────────────────
 
-@router.post("/conversations/{conversation_id}/resume-ai",
+@private_router.post("/conversations/{conversation_id}/resume-ai", dependencies=[Depends(require_permission("conversations:send"))],
              summary="Resume AI control of conversation")
 async def resume_ai(
     conversation_id: str,
@@ -371,7 +373,7 @@ async def resume_ai(
 
 # ─── 8b. Takeover / Handback / AI-Draft Aliases & Message Posting ────────────
 
-@router.post("/conversations/{conversation_id}/takeover",
+@private_router.post("/conversations/{conversation_id}/takeover", dependencies=[Depends(require_permission("conversations:send"))],
              summary="Human agent takes over (alias for pause-ai)")
 async def takeover_conversation(
     conversation_id: str,
@@ -399,7 +401,7 @@ async def takeover_conversation(
     }
 
 
-@router.post("/conversations/{conversation_id}/handback",
+@private_router.post("/conversations/{conversation_id}/handback", dependencies=[Depends(require_permission("conversations:send"))],
              summary="Resume AI control of conversation (alias for resume-ai)")
 async def handback_conversation(
     conversation_id: str,
@@ -425,7 +427,7 @@ class AIDraftRequestDTO(BaseModel):
     prompt: Optional[str] = None
 
 
-@router.post("/conversations/{conversation_id}/ai-draft",
+@private_router.post("/conversations/{conversation_id}/ai-draft", dependencies=[Depends(require_permission("conversations:send"))],
              summary="Generate AI draft response for agent review")
 async def generate_ai_draft(
     conversation_id: str,
@@ -450,7 +452,7 @@ class TimelinePostDTO(BaseModel):
     attachments: Optional[List[Any]] = None
 
 
-@router.post("/conversations/{conversation_id}/messages",
+@private_router.post("/conversations/{conversation_id}/messages", dependencies=[Depends(require_permission("conversations:send"))],
              status_code=status.HTTP_201_CREATED,
              summary="Post message to conversation timeline")
 async def post_conversation_message(
@@ -483,7 +485,7 @@ class DirectSendDTO(BaseModel):
     content: str
 
 
-@router.post("/send",
+@private_router.post("/send", dependencies=[Depends(require_permission("conversations:send"))],
              status_code=status.HTTP_201_CREATED,
              summary="Direct send message across channels")
 async def direct_send_message(
@@ -534,7 +536,7 @@ async def direct_send_message(
 
 # ─── 9. Assign Agent ──────────────────────────────────────────────────────────
 
-@router.post("/conversations/{conversation_id}/assign",
+@private_router.post("/conversations/{conversation_id}/assign", dependencies=[Depends(require_permission("conversations:send"))],
              summary="Assign conversation to a human agent")
 async def assign_agent(
     conversation_id: str,
@@ -551,7 +553,7 @@ async def assign_agent(
 
 # ─── 10. Transfer Agent ───────────────────────────────────────────────────────
 
-@router.post("/conversations/{conversation_id}/transfer",
+@private_router.post("/conversations/{conversation_id}/transfer", dependencies=[Depends(require_permission("conversations:send"))],
              summary="Transfer conversation to another agent")
 async def transfer_agent(
     conversation_id: str,
@@ -568,7 +570,7 @@ async def transfer_agent(
 
 # ─── 11. Internal Note ────────────────────────────────────────────────────────
 
-@router.post("/conversations/{conversation_id}/note",
+@private_router.post("/conversations/{conversation_id}/note", dependencies=[Depends(require_permission("conversations:send"))],
              status_code=status.HTTP_201_CREATED,
              summary="Add internal note to conversation")
 async def add_internal_note(
@@ -604,7 +606,7 @@ async def add_internal_note(
 
 # ─── 12. Upload Attachment ────────────────────────────────────────────────────
 
-@router.post("/attachments/upload",
+@private_router.post("/attachments/upload", dependencies=[Depends(require_permission("conversations:send"))],
              status_code=status.HTTP_201_CREATED,
              summary="Upload media attachment")
 async def upload_attachment(
@@ -616,10 +618,17 @@ async def upload_attachment(
     db: AsyncSession = Depends(get_db),
 ):
     org_id = str(current_broker.organization_id or current_broker.id)
-    file_bytes = await request.body()
+    from app.modules.security.services.file_security import MAX_FILE_SIZE_BYTES
+    incoming = bytearray()
+    async for chunk in request.stream():
+        if len(incoming) + len(chunk) > MAX_FILE_SIZE_BYTES:
+            raise HTTPException(413, "Attachment exceeds the upload limit")
+        incoming.extend(chunk)
+    file_bytes = bytes(incoming)
     if not file_bytes:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="No file content")
 
+    attachment = None
     try:
         attachment = await _media_handler.upload(
             file_bytes=file_bytes,
@@ -636,13 +645,21 @@ async def upload_attachment(
             "file_type": attachment.file_type,
             "file_size_bytes": attachment.file_size_bytes,
         }
-    except ValueError as e:
-        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(e))
+    except Exception as error:
+        await db.rollback()
+        if attachment is not None:
+            try:
+                await _media_handler.delete(attachment.storage_key, org_id)
+            except Exception:
+                pass
+        if isinstance(error, ValueError):
+            raise HTTPException(422, str(error)) from None
+        raise HTTPException(503, "Attachment could not be saved") from None
 
 
 # ─── 13. List Templates ───────────────────────────────────────────────────────
 
-@router.get("/templates", summary="List message templates")
+@private_router.get("/templates", summary="List message templates")
 async def list_templates(
     channel: Optional[str] = Query(None),
     language: Optional[str] = Query(None),
@@ -678,7 +695,7 @@ async def list_templates(
 
 # ─── 14. Create Template ──────────────────────────────────────────────────────
 
-@router.post("/templates",
+@private_router.post("/templates", dependencies=[Depends(require_permission("integration.manage"))],
              status_code=status.HTTP_201_CREATED,
              summary="Create message template")
 async def create_template(
@@ -707,7 +724,7 @@ async def create_template(
 
 # ─── 15. Delivery Status ──────────────────────────────────────────────────────
 
-@router.get("/delivery/status/{message_id}", summary="Get delivery status for a message")
+@private_router.get("/delivery/status/{message_id}", summary="Get delivery status for a message")
 async def get_delivery_status(
     message_id: str,
     current_broker: Broker = Depends(get_current_broker),
@@ -747,7 +764,7 @@ async def get_delivery_status(
 
 # ─── 16. Supported Channels ───────────────────────────────────────────────────
 
-@router.get("/channels", summary="List supported channels and provider config")
+@private_router.get("/channels", summary="List supported channels and provider config")
 async def list_channels(
     current_broker: Broker = Depends(get_current_broker),
 ):
@@ -769,7 +786,7 @@ async def list_channels(
 
 # ─── 17. Configure Channel ────────────────────────────────────────────────────
 
-@router.post("/channels/{channel}/configure",
+@private_router.post("/channels/{channel}/configure", dependencies=[Depends(require_permission("integration.manage"))],
              summary="Configure provider credentials for a channel")
 async def configure_channel(
     channel: str,
@@ -816,7 +833,7 @@ async def configure_channel(
 
 # ─── 18. Monitoring Dashboard ────────────────────────────────────────────────
 
-@router.get("/monitoring/stats", summary="Communication KPI dashboard")
+@private_router.get("/monitoring/stats", summary="Communication KPI dashboard")
 async def get_monitoring_stats(
     hours: int = Query(24, ge=1, le=168),
     current_broker: Broker = Depends(get_current_broker),
@@ -855,23 +872,35 @@ async def websocket_chat(
         await websocket.close(code=4001, reason="Invalid or expired token")
         return
 
+    try:
+        org_uuid = uuid.UUID(org_id)
+    except (ValueError, TypeError):
+        await websocket.close(code=4003, reason="Organization access denied")
+        return
+
     # Validate that caller belongs to this organization
     from sqlalchemy import select as sa_select
     from app.models.organization import OrganizationMember
     result = await db.execute(
         sa_select(OrganizationMember.organization_id).where(
             OrganizationMember.broker_id == broker.id,
-            OrganizationMember.organization_id == org_id,
+            OrganizationMember.organization_id == org_uuid,
         )
     )
     if not result.scalar_one_or_none():
-        if str(getattr(broker, "organization_id", "")) != org_id and str(broker.id) != org_id:
-            await websocket.close(code=4003, reason="Organization access denied")
-            return
+        await websocket.close(code=4003, reason="Organization access denied")
+        return
 
+    conversation = (await db.execute(sa_select(OmnichannelConversation).where(
+        OmnichannelConversation.id == conversation_id,
+        OmnichannelConversation.organization_id == org_id,
+    ))).scalars().first()
+    if conversation is None:
+        await websocket.close(code=4003, reason="Conversation access denied")
+        return
     await websocket.accept()
     from app.modules.communication.provider_adapters.webchat_provider import WebChatProvider
-    WebChatProvider.register_session(conversation_id, websocket)
+    WebChatProvider.register_session(conversation_id, websocket, org_id)
 
     try:
         while True:
@@ -880,23 +909,39 @@ async def websocket_chat(
             content = data.get("content", "")
             sender_name = data.get("sender_name", broker.name or "Agent")
 
-            # Echo confirmation back to client
+            if not isinstance(content, str) or not content.strip() or len(content) > 10000:
+                await websocket.send_json({"type": "error", "message": "A message of 1–10000 characters is required"})
+                continue
+            message_key = None
+            if data.get("message_id"):
+                try:
+                    message_key = f"ws:{org_id}:{conversation_id}:{uuid.UUID(str(data['message_id']))}"
+                except (ValueError, TypeError):
+                    await websocket.send_json({"type": "error", "message": "message_id must be a UUID"})
+                    continue
+            message = await _delivery_engine.enqueue(
+                conversation=conversation, content=content.strip(), channel="webchat",
+                recipient_identifier=conversation_id, db=db, sent_by_ai=False,
+                sent_by_agent_id=str(broker.id),
+                idempotency_key=message_key,
+            )
+            await db.commit()
             await websocket.send_json({
                 "type": "message_received",
-                "message_id": str(uuid.uuid4()),
+                "message_id": str(message.id),
                 "content": content,
                 "timestamp": datetime.now(timezone.utc).isoformat(),
-                "status": "processing",
+                "status": "queued",
             })
     except Exception:
         pass
     finally:
-        WebChatProvider.unregister_session(conversation_id)
+        WebChatProvider.unregister_session(conversation_id, org_id, websocket)
 
 
 # ─── 20. Provider Health & Configuration Status ───────────────────────────────
 
-@router.get("/providers/status", summary="Get operational readiness of all communication providers")
+@private_router.get("/providers/status", summary="Get operational readiness of all communication providers")
 async def get_providers_status(
     current_broker: Broker = Depends(get_current_broker),
     db: AsyncSession = Depends(get_db),
@@ -910,7 +955,7 @@ async def get_providers_status(
     return {"providers": [h.__dict__ for h in health_list]}
 
 
-@router.get("/providers/{channel}/health", summary="Get health of a specific channel provider")
+@private_router.get("/providers/{channel}/health", summary="Get health of a specific channel provider")
 async def get_single_provider_health(
     channel: str,
     current_broker: Broker = Depends(get_current_broker),
@@ -1095,3 +1140,7 @@ def _serialize_message(msg: ChannelMessage) -> dict:
         "read_at": msg.read_at.isoformat() if msg.read_at else None,
         "created_at": msg.created_at.isoformat(),
     }
+
+
+# Public signed webhooks and authenticated WebSockets retain their own gates.
+router.include_router(private_router)

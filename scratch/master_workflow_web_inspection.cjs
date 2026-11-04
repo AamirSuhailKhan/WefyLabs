@@ -1,0 +1,13 @@
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+const root = '/app/apps/web';
+const paths = JSON.parse(fs.readFileSync(`${root}/.next/server/app-paths-manifest.json`, 'utf8'));
+const routes = JSON.parse(fs.readFileSync(`${root}/.next/routes-manifest.json`, 'utf8'));
+assert(fs.existsSync(`${root}/server.js`));
+assert(fs.existsSync(`${root}/.next/static`));
+assert(paths['/dashboard/automations/page']);
+assert(JSON.stringify(routes.rewrites).includes('http://api:8000/api/v1'));
+assert.equal(process.getuid(), 1001);
+const result = { node: process.version, uid: process.getuid(), automation_route: paths['/dashboard/automations/page'], server_and_static_assets: true, internal_proxy: 'http://api:8000/api/v1', server_started: false };
+fs.writeFileSync('/verification/master-web-workflow-package-inspection.json', JSON.stringify(result, null, 2));
+process.stdout.write(JSON.stringify(result));

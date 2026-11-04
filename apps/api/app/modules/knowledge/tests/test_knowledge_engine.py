@@ -253,6 +253,7 @@ class TestKnowledgePermissionService:
     def _make_result(self, **kwargs) -> Dict[str, Any]:
         defaults = {
             "chunk_id": "chunk-001",
+            "organization_id": self.org_id,
             "document_id": "doc-001",
             "text": "Some knowledge content.",
             "rrf_score": 0.9,
@@ -574,8 +575,9 @@ class TestKnowledgeIngestionService:
         with patch.object(svc, "_find_by_checksum", return_value=existing_doc):
             with patch("app.modules.security.services.file_security.FileSecurityScanner.scan_file",
                        return_value=(True, None)):
-                with patch("app.modules.security.services.file_security.FileSecurityScanner.virus_scan",
-                           return_value=True):
+                from app.modules.security.services.malware_scanner import MalwareScanResult
+                with patch("app.modules.knowledge.ingestion.document_upload_validation.require_clean_scan",
+                           new=AsyncMock(return_value=MalwareScanResult('CLEAN', hashlib.sha256(content).hexdigest()))):
                     result = await svc.ingest_document(
                         organization_id="org-test-001",
                         filename="brochure.pdf",

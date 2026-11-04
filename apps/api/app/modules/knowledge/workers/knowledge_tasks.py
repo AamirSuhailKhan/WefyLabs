@@ -30,6 +30,7 @@ import asyncio
 import logging
 import time
 import uuid
+import hashlib
 from datetime import datetime, timezone
 from typing import Any, Dict, Optional
 
@@ -41,6 +42,22 @@ logger = logging.getLogger(__name__)
 # ─── Async runner helper ──────────────────────────────────────────────────────
 
 from app.core.async_runner import run_async as _run_async
+
+
+
+async def _require_scoped_document(db, document_id, organization_id):
+    from sqlalchemy import select
+    from app.models.knowledge_models import KnowledgeDocument
+    from app.infrastructure.tenancy.scope import require_organization_id
+    organization_id = str(require_organization_id(organization_id))
+    doc = await db.scalar(select(KnowledgeDocument).where(
+        KnowledgeDocument.id == document_id,
+        KnowledgeDocument.organization_id == organization_id,
+        KnowledgeDocument.status != "DELETED",
+    ))
+    if not doc:
+        raise ValueError("Document is not available in this organization")
+    return doc
 
 
 # ─── Base task with retry config ──────────────────────────────────────────────
@@ -89,22 +106,39 @@ async def _async_process_document(
 ):
     from app.database import AsyncSessionLocal
     from app.models.knowledge_models import KnowledgeDocument, KnowledgeProcessingJob
-    from app.modules.knowledge.providers.document_parser import get_parser
+    from app.modules.knowledge.providers.document_parser import get_parser, validate_parsed_document, DocumentParseError
+    from app.modules.security.services.malware_scanner import require_clean_scan, MalwareDetectedError
     from app.modules.knowledge.ingestion.storage_service import get_storage_provider
     from sqlalchemy import select, update
 
     async with AsyncSessionLocal() as db:
+        initial_document = await _require_scoped_document(db, document_id, organization_id)
         now = datetime.now(timezone.utc)
+
+        job = await db.scalar(select(KnowledgeProcessingJob).where(
+            KnowledgeProcessingJob.id == job_id,
+            KnowledgeProcessingJob.organization_id == organization_id,
+            KnowledgeProcessingJob.document_id == document_id,
+        ))
+        if not job:
+            raise ValueError("Processing job is not available for this document")
+        expected_version = (job.result_summary or {}).get('document_version_id')
+        if expected_version and expected_version != initial_document.current_version_id:
+            job.status = 'superseded'
+            job.last_error = 'A newer document version superseded this parse job.'
+            job.completed_at = now
+            await db.commit()
+            return
 
         # Mark document PROCESSING
         await db.execute(
             update(KnowledgeDocument)
-            .where(KnowledgeDocument.id == document_id)
+            .where(KnowledgeDocument.id == document_id, KnowledgeDocument.organization_id == organization_id)
             .values(status="PROCESSING", updated_at=now)
         )
         await db.execute(
             update(KnowledgeProcessingJob)
-            .where(KnowledgeProcessingJob.id == job_id)
+            .where(KnowledgeProcessingJob.id == job_id, KnowledgeProcessingJob.organization_id == organization_id, KnowledgeProcessingJob.document_id == document_id)
             .values(status="running", started_at=now)
         )
         await db.commit()
@@ -112,7 +146,7 @@ async def _async_process_document(
         try:
             # Load document record
             result = await db.execute(
-                select(KnowledgeDocument).where(KnowledgeDocument.id == document_id)
+                select(KnowledgeDocument).where(KnowledgeDocument.id == document_id, KnowledgeDocument.organization_id == organization_id)
             )
             doc = result.scalars().first()
             if not doc:
@@ -122,33 +156,42 @@ async def _async_process_document(
             # Retrieve file from storage
             storage = get_storage_provider(doc.storage_provider or "local")
             content = await storage.retrieve(doc.storage_key)
+            checksum = hashlib.sha256(content).hexdigest()
+            if not doc.checksum_sha256 or checksum != doc.checksum_sha256:
+                raise DocumentParseError('Stored document checksum does not match its recorded bytes.')
+            proof = (job.result_summary or {}).get('malware_scan') or {}
+            if proof.get('status') != 'CLEAN' or proof.get('sha256') != checksum:
+                scan = await require_clean_scan(content)
+                job.result_summary = {**(job.result_summary or {}), 'malware_scan': scan.evidence()}
 
             # Resolve parser
             parser = get_parser(doc.mime_type or "", doc.file_name or "")
             if not parser:
-                raise ValueError(f"No parser for MIME type: {doc.mime_type}")
+                raise DocumentParseError(f"No parser for MIME type: {doc.mime_type}")
 
             # Parse
             parsed = await parser.parse(content, doc.file_name or "")
+            validate_parsed_document(parsed)
 
             # Update document with parsing results
             await db.execute(
                 update(KnowledgeDocument)
-                .where(KnowledgeDocument.id == document_id)
+                .where(KnowledgeDocument.id == document_id, KnowledgeDocument.organization_id == organization_id)
                 .values(
                     status="PARSED",
                     total_pages=parsed.total_pages,
-                    ocr_used=parsed.requires_ocr,
+                    ocr_used=False,
                     updated_at=datetime.now(timezone.utc),
                 )
             )
             await db.execute(
                 update(KnowledgeProcessingJob)
-                .where(KnowledgeProcessingJob.id == job_id)
+                .where(KnowledgeProcessingJob.id == job_id, KnowledgeProcessingJob.organization_id == organization_id, KnowledgeProcessingJob.document_id == document_id)
                 .values(
                     status="completed",
                     completed_at=datetime.now(timezone.utc),
                     result_summary={
+                        **(job.result_summary or {}),
                         "total_pages": parsed.total_pages,
                         "requires_ocr": parsed.requires_ocr,
                         "confidence": parsed.confidence,
@@ -198,7 +241,7 @@ async def _async_process_document(
             logger.error(f"[PARSE FAILED] doc={document_id}: {exc}", exc_info=True)
             await db.execute(
                 update(KnowledgeDocument)
-                .where(KnowledgeDocument.id == document_id)
+                .where(KnowledgeDocument.id == document_id, KnowledgeDocument.organization_id == organization_id)
                 .values(
                     status="FAILED",
                     processing_error=str(exc)[:2000],
@@ -207,7 +250,7 @@ async def _async_process_document(
             )
             await db.execute(
                 update(KnowledgeProcessingJob)
-                .where(KnowledgeProcessingJob.id == job_id)
+                .where(KnowledgeProcessingJob.id == job_id, KnowledgeProcessingJob.organization_id == organization_id, KnowledgeProcessingJob.document_id == document_id)
                 .values(
                     status="failed",
                     last_error=str(exc)[:2000],
@@ -215,7 +258,8 @@ async def _async_process_document(
                 )
             )
             await db.commit()
-            raise task.retry(exc=exc, countdown=60)
+            if not isinstance(exc, (DocumentParseError, MalwareDetectedError)):
+                raise task.retry(exc=exc, countdown=60)
 
 
 # ─── 2. run_ocr ──────────────────────────────────────────────────────────────
@@ -239,8 +283,9 @@ async def _async_run_ocr(task, document_id: str, organization_id: str):
     from sqlalchemy import select, update
 
     async with AsyncSessionLocal() as db:
+        await _require_scoped_document(db, document_id, organization_id)
         result = await db.execute(
-            select(KnowledgeDocument).where(KnowledgeDocument.id == document_id)
+            select(KnowledgeDocument).where(KnowledgeDocument.id == document_id, KnowledgeDocument.organization_id == organization_id)
         )
         doc = result.scalars().first()
         if not doc:
@@ -249,12 +294,33 @@ async def _async_run_ocr(task, document_id: str, organization_id: str):
         storage = get_storage_provider(doc.storage_provider or "local")
         content = await storage.retrieve(doc.storage_key)
 
-        ocr_provider = await ProviderRegistry.get_ocr_provider(organization_id, db)
-        ocr_result = await ocr_provider.extract(content, doc.mime_type or "application/pdf")
+        from app.modules.knowledge.providers.document_parser import DocumentParseError
+        from app.modules.security.services.malware_scanner import require_clean_scan
+        try:
+            if not doc.checksum_sha256 or hashlib.sha256(content).hexdigest() != doc.checksum_sha256:
+                raise DocumentParseError('Stored document checksum does not match its recorded bytes.')
+            await require_clean_scan(content)
+            ocr_provider = await ProviderRegistry.get_ocr_provider(organization_id, db)
+            ocr_result = await ocr_provider.extract(content, doc.mime_type or "application/pdf")
+        except Exception as error:
+            doc.status = 'FAILED'
+            doc.processing_error = f'OCR processing failed ({type(error).__name__}).'
+            await db.commit()
+            raise
+
+        import math
+        if (ocr_result.total_pages <= 0 or ocr_result.total_pages != len(ocr_result.pages)
+                or not ocr_result.full_text.strip() or not math.isfinite(ocr_result.average_confidence)
+                or not 0 <= ocr_result.average_confidence <= 1
+                or (isinstance(ocr_result.raw_response, dict) and ocr_result.raw_response.get('error'))):
+            doc.status = 'FAILED'
+            doc.processing_error = 'OCR did not produce a complete valid result.'
+            await db.commit()
+            raise DocumentParseError(doc.processing_error)
 
         await db.execute(
             update(KnowledgeDocument)
-            .where(KnowledgeDocument.id == document_id)
+            .where(KnowledgeDocument.id == document_id, KnowledgeDocument.organization_id == organization_id)
             .values(
                 status="PARSED",
                 ocr_used=True,
@@ -264,6 +330,13 @@ async def _async_run_ocr(task, document_id: str, organization_id: str):
             )
         )
         await db.commit()
+
+        extract_facts.apply_async(
+            kwargs={'document_id': document_id, 'organization_id': organization_id,
+                    'parsed_text': ocr_result.full_text[:50000],
+                    'tables': [table for page in ocr_result.pages for table in page.tables]},
+            queue='knowledge-extraction',
+        )
 
         # Chain to chunking
         chunk_document_task.apply_async(
@@ -319,8 +392,9 @@ async def _async_extract_facts(
     from sqlalchemy import select, update
 
     async with AsyncSessionLocal() as db:
+        await _require_scoped_document(db, document_id, organization_id)
         result = await db.execute(
-            select(KnowledgeDocument).where(KnowledgeDocument.id == document_id)
+            select(KnowledgeDocument).where(KnowledgeDocument.id == document_id, KnowledgeDocument.organization_id == organization_id)
         )
         doc = result.scalars().first()
         if not doc:
@@ -400,7 +474,7 @@ async def _async_extract_facts(
         now = datetime.now(timezone.utc)
         await db.execute(
             update(KnowledgeDocument)
-            .where(KnowledgeDocument.id == document_id)
+            .where(KnowledgeDocument.id == document_id, KnowledgeDocument.organization_id == organization_id)
             .values(
                 status="EXTRACTED",
                 total_facts=len(facts),
@@ -449,8 +523,9 @@ async def _async_chunk_document(
     from sqlalchemy import select, update
 
     async with AsyncSessionLocal() as db:
+        await _require_scoped_document(db, document_id, organization_id)
         result = await db.execute(
-            select(KnowledgeDocument).where(KnowledgeDocument.id == document_id)
+            select(KnowledgeDocument).where(KnowledgeDocument.id == document_id, KnowledgeDocument.organization_id == organization_id)
         )
         doc = result.scalars().first()
         if not doc:
@@ -523,7 +598,7 @@ async def _async_chunk_document(
         now = datetime.now(timezone.utc)
         await db.execute(
             update(KnowledgeDocument)
-            .where(KnowledgeDocument.id == document_id)
+            .where(KnowledgeDocument.id == document_id, KnowledgeDocument.organization_id == organization_id)
             .values(
                 total_chunks=len(chunk_data_list),
                 updated_at=now,
@@ -560,6 +635,7 @@ async def _async_generate_embeddings(task, document_id: str, organization_id: st
     from sqlalchemy import select
 
     async with AsyncSessionLocal() as db:
+        await _require_scoped_document(db, document_id, organization_id)
         # Load all chunks for this document
         result = await db.execute(
             select(KnowledgeChunk).where(
@@ -576,51 +652,39 @@ async def _async_generate_embeddings(task, document_id: str, organization_id: st
             organization_id, db
         )
 
-        # Check for existing embeddings (dedup by content_hash)
-        existing_hashes = set()
-        existing_result = await db.execute(
-            select(KnowledgeEmbedding.text_hash).where(
-                KnowledgeEmbedding.organization_id == organization_id,
-                KnowledgeEmbedding.is_active == True,
-            )
-        )
-        for row in existing_result:
-            existing_hashes.add(row.text_hash)
-
-        # Batch chunks that need new embeddings
-        BATCH_SIZE = 20
-        new_chunks = [c for c in chunks if c.content_hash not in existing_hashes]
-
-        logger.info(
-            f"[EMBED] doc={document_id} total={len(chunks)} "
-            f"new={len(new_chunks)} cached={len(chunks)-len(new_chunks)}"
-        )
-
-        for i in range(0, len(new_chunks), BATCH_SIZE):
-            batch = new_chunks[i : i + BATCH_SIZE]
-            texts = [c.content for c in batch]
-
-            batch_result = await embed_provider.embed_texts(texts)
-
-            for j, chunk in enumerate(batch):
-                emb_result = batch_result.results[j]
-                embedding_record = KnowledgeEmbedding(
-                    id=str(uuid.uuid4()),
-                    chunk_id=chunk.id,
-                    organization_id=organization_id,
-                    provider=embed_provider.provider_name,
-                    model_name=embed_provider.get_default_model(),
-                    embedding_dim=emb_result.dimensions,
-                    text_hash=emb_result.text_hash,
-                    token_count=emb_result.token_count,
-                    cost_tokens=emb_result.token_count,
-                    embedding_json=emb_result.embedding,
-                    is_active=True,
-                    created_at=datetime.now(timezone.utc),
-                )
-                db.add(embedding_record)
-
-        await db.commit()
+        from app.modules.knowledge.providers.vector_store_provider import ChunkVector
+        provider_name = embed_provider.provider_name
+        model_name = embed_provider.get_default_model()
+        existing = (await db.execute(select(KnowledgeEmbedding).where(
+            KnowledgeEmbedding.organization_id == organization_id,
+            KnowledgeEmbedding.provider == provider_name,
+            KnowledgeEmbedding.model_name == model_name,
+            KnowledgeEmbedding.embedding_dim == embed_provider.get_dimensions(),
+            KnowledgeEmbedding.is_active.is_(True),
+        ))).scalars().all()
+        cached = {record.text_hash: record.embedding_json for record in existing if record.embedding_json}
+        store = ProviderRegistry.get_vector_store_provider(provider_name="pgvector", db=db)
+        for offset in range(0, len(chunks), 20):
+            batch = chunks[offset:offset + 20]
+            missing = {}
+            for chunk in batch:
+                digest = embed_provider.compute_text_hash(chunk.content)
+                if digest not in cached: missing.setdefault(digest, chunk.content)
+            if missing:
+                generated = await embed_provider.embed_texts(list(missing.values()))
+                if len(generated.results) != len(missing):
+                    raise RuntimeError("Embedding provider returned an incomplete batch")
+                for digest, result in zip(missing, generated.results):
+                    cached[digest] = result.embedding
+            vectors = []
+            for chunk in batch:
+                digest = embed_provider.compute_text_hash(chunk.content)
+                vectors.append(ChunkVector(chunk.id, organization_id, document_id, cached[digest], {
+                    "provider": provider_name, "model_name": model_name, "text_hash": digest,
+                    "token_count": len(chunk.content.split()),
+                }))
+            # Persist every chunk's link, including duplicate text; write native vectors too.
+            await store.upsert(vectors)
 
         # Queue indexing
         index_document.apply_async(
@@ -650,6 +714,7 @@ async def _async_index_document(task, document_id: str, organization_id: str):
     from sqlalchemy import select, update
 
     async with AsyncSessionLocal() as db:
+        await _require_scoped_document(db, document_id, organization_id)
         result = await db.execute(
             select(KnowledgeChunk).where(
                 KnowledgeChunk.document_id == document_id,
@@ -657,6 +722,24 @@ async def _async_index_document(task, document_id: str, organization_id: str):
             )
         )
         chunks = result.scalars().all()
+        if not chunks:
+            raise ValueError("Cannot index a document without chunks")
+        from app.models.knowledge_models import KnowledgeEmbedding
+        embedded = set((await db.execute(select(KnowledgeEmbedding.chunk_id).where(
+            KnowledgeEmbedding.organization_id == organization_id,
+            KnowledgeEmbedding.chunk_id.in_([chunk.id for chunk in chunks]),
+            KnowledgeEmbedding.is_active.is_(True),
+            KnowledgeEmbedding.embedding_json.is_not(None),
+        ))).scalars().all())
+        if db.get_bind().dialect.name == "postgresql":
+            from sqlalchemy import text, bindparam
+            embedded = set((await db.execute(text(
+                "SELECT chunk_id FROM knowledge_embeddings WHERE organization_id = :org "
+                "AND chunk_id IN :ids AND is_active = TRUE AND embedding IS NOT NULL"
+            ).bindparams(bindparam("ids", expanding=True)),
+                {"org": organization_id, "ids": [chunk.id for chunk in chunks]})).scalars().all())
+        if embedded != {chunk.id for chunk in chunks}:
+            raise ValueError("Cannot mark document indexed before all vectors persist")
         now = datetime.now(timezone.utc)
 
         for chunk in chunks:
@@ -665,6 +748,7 @@ async def _async_index_document(task, document_id: str, organization_id: str):
                 select(KnowledgeIndex).where(
                     KnowledgeIndex.chunk_id == chunk.id,
                     KnowledgeIndex.index_provider == "pgvector",
+                    KnowledgeIndex.organization_id == organization_id,
                 )
             )
             existing_idx = idx_result.scalars().first()
@@ -696,7 +780,7 @@ async def _async_index_document(task, document_id: str, organization_id: str):
         # Default: INDEXED (requires human to publish)
         await db.execute(
             update(KnowledgeDocument)
-            .where(KnowledgeDocument.id == document_id)
+            .where(KnowledgeDocument.id == document_id, KnowledgeDocument.organization_id == organization_id)
             .values(status="INDEXED", updated_at=now)
         )
         await db.commit()
@@ -729,6 +813,7 @@ async def _async_reindex_document(task, document_id: str, organization_id: str):
     from sqlalchemy import select, delete as sql_delete
 
     async with AsyncSessionLocal() as db:
+        await _require_scoped_document(db, document_id, organization_id)
         # Delete existing embeddings for this document's chunks
         chunk_result = await db.execute(
             select(KnowledgeChunk.id).where(
@@ -741,12 +826,14 @@ async def _async_reindex_document(task, document_id: str, organization_id: str):
         if chunk_ids:
             await db.execute(
                 sql_delete(KnowledgeEmbedding).where(
-                    KnowledgeEmbedding.chunk_id.in_(chunk_ids)
+                    KnowledgeEmbedding.chunk_id.in_(chunk_ids),
+                    KnowledgeEmbedding.organization_id == organization_id,
                 )
             )
             await db.execute(
                 sql_delete(KnowledgeIndex).where(
-                    KnowledgeIndex.chunk_id.in_(chunk_ids)
+                    KnowledgeIndex.chunk_id.in_(chunk_ids),
+                    KnowledgeIndex.organization_id == organization_id,
                 )
             )
         await db.commit()
@@ -804,11 +891,20 @@ async def _async_delete_document(
     from sqlalchemy import select, update, delete as sql_delete
 
     async with AsyncSessionLocal() as db:
+        await _require_scoped_document(db, document_id, organization_id)
         now = datetime.now(timezone.utc)
+
+        job = await db.scalar(select(KnowledgeDeletionJob).where(
+            KnowledgeDeletionJob.id == deletion_job_id,
+            KnowledgeDeletionJob.organization_id == organization_id,
+            KnowledgeDeletionJob.document_id == document_id,
+        ))
+        if not job:
+            raise ValueError("Deletion job is not available for this document")
 
         # Step 1: Load and mark document deleted
         doc_result = await db.execute(
-            select(KnowledgeDocument).where(KnowledgeDocument.id == document_id)
+            select(KnowledgeDocument).where(KnowledgeDocument.id == document_id, KnowledgeDocument.organization_id == organization_id)
         )
         doc = doc_result.scalars().first()
         if not doc or doc.organization_id != organization_id:
@@ -823,7 +919,7 @@ async def _async_delete_document(
 
         await db.execute(
             update(KnowledgeDocument)
-            .where(KnowledgeDocument.id == document_id)
+            .where(KnowledgeDocument.id == document_id, KnowledgeDocument.organization_id == organization_id)
             .values(status="DELETED", updated_at=now)
         )
 
@@ -841,31 +937,35 @@ async def _async_delete_document(
         if chunk_ids:
             emb_result = await db.execute(
                 select(KnowledgeEmbedding).where(
-                    KnowledgeEmbedding.chunk_id.in_(chunk_ids)
+                    KnowledgeEmbedding.chunk_id.in_(chunk_ids),
+                    KnowledgeEmbedding.organization_id == organization_id,
                 )
             )
             embeddings_deleted = len(emb_result.scalars().all())
 
             await db.execute(
                 sql_delete(KnowledgeEmbedding).where(
-                    KnowledgeEmbedding.chunk_id.in_(chunk_ids)
+                    KnowledgeEmbedding.chunk_id.in_(chunk_ids),
+                    KnowledgeEmbedding.organization_id == organization_id,
                 )
             )
             await db.execute(
                 sql_delete(KnowledgeIndex).where(
-                    KnowledgeIndex.chunk_id.in_(chunk_ids)
+                    KnowledgeIndex.chunk_id.in_(chunk_ids),
+                    KnowledgeIndex.organization_id == organization_id,
                 )
             )
             await db.execute(
                 sql_delete(KnowledgeChunk).where(
-                    KnowledgeChunk.document_id == document_id
+                    KnowledgeChunk.document_id == document_id,
+                    KnowledgeChunk.organization_id == organization_id
                 )
             )
 
         # Step 6: Update deletion job with audit metadata
         await db.execute(
             update(KnowledgeDeletionJob)
-            .where(KnowledgeDeletionJob.id == deletion_job_id)
+            .where(KnowledgeDeletionJob.id == deletion_job_id, KnowledgeDeletionJob.organization_id == organization_id, KnowledgeDeletionJob.document_id == document_id)
             .values(
                 status="completed",
                 completed_at=now,

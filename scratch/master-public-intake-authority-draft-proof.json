@@ -1,0 +1,53 @@
+{
+  "draft_only": true,
+  "synthetic_sqlite_only": true,
+  "before": {
+    "budget_max": 1000000,
+    "property_type": "villa",
+    "memory_source": "CRM_VERIFIED",
+    "memory_budget": 1000000
+  },
+  "cases": [
+    {
+      "case": "anonymous_website_preserves_verified_facts",
+      "after": {
+        "budget_max": 1000000,
+        "property_type": "villa",
+        "memory_source": "CRM_VERIFIED",
+        "memory_budget": 1000000
+      },
+      "identity_outcome": "UNVERIFIED_CONTACT_MATCH"
+    },
+    {
+      "case": "authenticated_csv_cannot_override_higher_provenance",
+      "after": {
+        "budget_max": 1000000,
+        "property_type": "villa",
+        "memory_source": "CRM_VERIFIED",
+        "memory_budget": 1000000
+      },
+      "identity_outcome": "UPDATE_EXISTING_LEAD"
+    },
+    {
+      "case": "authenticated_owner_can_record_authorized_crm_edit",
+      "after": {
+        "budget_max": 600000,
+        "property_type": "apartment",
+        "memory_source": "AGENT_CONFIRMED",
+        "memory_budget": 600000
+      },
+      "identity_outcome": "UPDATE_EXISTING_LEAD"
+    },
+    {
+      "case": "ordinary_member_cannot_edit_another_owner",
+      "after": {
+        "budget_max": 600000,
+        "property_type": "apartment",
+        "memory_source": "AGENT_CONFIRMED",
+        "memory_budget": 600000
+      },
+      "identity_outcome": "UNVERIFIED_CONTACT_MATCH"
+    }
+  ],
+  "public_authority_bypass_blocked": true
+}

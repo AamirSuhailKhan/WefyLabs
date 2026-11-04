@@ -136,13 +136,17 @@ class TestHealthDiagnosticsTruthfulness:
     """Verifies that DeepHealthService never reports fake or dummy provider status."""
 
     @pytest.mark.asyncio
-    async def test_check_ai_reports_live_with_real_credentials(self, db_session):
+    async def test_check_ai_reports_configured_with_explicit_credentials(self, db_session, monkeypatch):
+        from app.config import settings
+        monkeypatch.setattr(settings, "AI_PROVIDER", "gemini")
+        monkeypatch.setattr(settings, "GEMINI_API_KEY", "synthetic-offline-key")
+        monkeypatch.setattr(settings, "AI_FALLBACK_PROVIDER", None)
         """check_ai reports LIVE when real Gemini API key is configured."""
         svc = DeepHealthService(db_session)
         res = await svc.check_ai()
         assert res["subsystem"] == "ai"
-        assert res["status"] == "LIVE"
-        assert res["provider"] == "google_gemini"
+        assert res["status"] == "CONFIGURED"
+        assert res["provider"] == "gemini"
 
     @pytest.mark.asyncio
     async def test_check_integrations_truthfully_identifies_gaps(self, db_session):

@@ -114,15 +114,28 @@ class QuietHoursGuard:
         eval_utc = desired_time_utc or datetime.now(timezone.utc)
         local_dt = eval_utc.astimezone(tz)
 
-        if cls.is_within_quiet_hours(eval_utc, tz_name, quiet_start, quiet_end):
-            # Compute next valid morning window at 09:30 AM local time
-            if local_dt.hour >= 21:
-                target_local = (local_dt + timedelta(days=1)).replace(hour=9, minute=30, second=0, microsecond=0)
-            else:
-                target_local = local_dt.replace(hour=9, minute=30, second=0, microsecond=0)
-
-            scheduled_utc = target_local.astimezone(timezone.utc)
-            reason = f"Current time is in customer quiet hours ({quiet_start}-{quiet_end} in {tz_name}). Scheduled for {target_local.strftime('%Y-%m-%d %H:%M')} local time."
-            return False, scheduled_utc, tz_name, reason
-
-        return True, eval_utc, tz_name, None
+        working_days = set(policy.working_days or range(1, 8)) if policy else set(range(1, 8))
+        if not working_days.issubset(set(range(1, 8))):
+            raise ValueError("Working days must use ISO weekdays 1 through 7.")
+        target = local_dt
+        q_start = time.fromisoformat(quiet_start)
+        q_end = time.fromisoformat(quiet_end)
+        for _ in range(16):
+            if target.isoweekday() not in working_days:
+                target = (target + timedelta(days=1)).replace(hour=9, minute=30, second=0, microsecond=0)
+                continue
+            if cls.is_within_quiet_hours(target.astimezone(timezone.utc), tz_name, quiet_start, quiet_end):
+                if q_start > q_end and target.time() >= q_start:
+                    target += timedelta(days=1)
+                target = target.replace(hour=q_end.hour, minute=q_end.minute, second=0, microsecond=0)
+                preferred = target.replace(hour=9, minute=30)
+                if preferred >= target and not cls.is_within_quiet_hours(preferred.astimezone(timezone.utc), tz_name, quiet_start, quiet_end):
+                    target = preferred
+                # Normalize DST gaps through UTC before checking the next window.
+                target = target.astimezone(timezone.utc).astimezone(tz)
+                continue
+            scheduled_utc = target.astimezone(timezone.utc)
+            if scheduled_utc == eval_utc:
+                return True, eval_utc, tz_name, None
+            return False, scheduled_utc, tz_name, f"Scheduled outside quiet hours on an allowed working day in {tz_name}."
+        raise ValueError("No permitted contact window found for organization policy.")

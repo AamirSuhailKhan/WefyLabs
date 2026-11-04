@@ -57,7 +57,24 @@ async def list_leads(
             )
         )
 
-    count_stmt = select(func.count()).select_from(query.subquery())
+    count_stmt = select(func.count(Lead.id)).where(
+        tenant_filter,
+        Lead.deleted_at.is_(None)
+    )
+    if score:
+        count_stmt = count_stmt.where(Lead.score == score)
+    if stage:
+        count_stmt = count_stmt.where(Lead.pipeline_stage == stage)
+    if source:
+        count_stmt = count_stmt.where(Lead.source == source)
+    if search:
+        search_pattern = f"%{search.strip()}%"
+        count_stmt = count_stmt.where(
+            or_(
+                Lead.phone.ilike(search_pattern),
+                Lead.name.ilike(search_pattern)
+            )
+        )
     total_res = await db.execute(count_stmt)
     total = total_res.scalar_one()
 

@@ -18,7 +18,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request, status, B
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_db
-from app.dependencies import get_current_broker
+from app.dependencies import get_current_broker, get_current_tenant
 from app.models.broker import Broker
 from app.common.redis.rate_limiter import check_rate_limit
 from app.modules.onboarding.dto import (
@@ -197,6 +197,7 @@ async def reset_demo_session_endpoint(
 
 @router.post(
     "/import/preview",
+    dependencies=[Depends(get_current_tenant)],
     response_model=CsvImportPreviewDTO,
     summary="Preview & Validate CSV Data with Formula Sanitization"
 )
@@ -223,6 +224,7 @@ async def preview_csv_import_endpoint(
 
 @router.post(
     "/import/commit",
+    dependencies=[Depends(get_current_tenant)],
     response_model=CsvImportResultDTO,
     summary="Commit Sanitized CSV Records to Database"
 )
@@ -239,6 +241,10 @@ async def commit_csv_import_endpoint(
     try:
         result = await svc.commit_import(broker=current_broker, dto=dto)
         
+        if result.imported_count == 0:
+            await db.commit()
+            return result
+
         # Trigger onboarding step progression
         step_name = "LEAD_SETUP" if dto.entity_type == "leads" else "PROPERTY_SETUP"
         await onboarding_svc.update_step(
@@ -249,14 +255,20 @@ async def commit_csv_import_endpoint(
                 payload={"imported_count": result.imported_count}
             )
         )
+        await db.commit()
         return result
+    except HTTPException:
+        await db.rollback()
+        raise
     except Exception as exc:
-        logger.error(f"[ONBOARDING_ROUTER] commit_csv failed: {exc}")
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc))
+        await db.rollback()
+        logger.warning("[ONBOARDING_ROUTER] commit_csv failed (%s)", type(exc).__name__)
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc) if isinstance(exc, ValueError) else "CSV import failed. Review the data and retry.")
 
 
 @router.post(
     "/invite-team",
+    dependencies=[Depends(get_current_tenant)],
     summary="Invite Team Member during Onboarding"
 )
 async def invite_team_member_endpoint(

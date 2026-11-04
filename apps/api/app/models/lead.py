@@ -152,6 +152,7 @@ class Lead(Base):
         Index("ix_leads_broker_deleted_created", "broker_id", "deleted_at", "created_at"),
         Index("ix_leads_country_market", "country_code", "market_id"),
         Index("ix_leads_org_status", "organization_id", "status"),
+        Index("ix_leads_org_deleted_created", "organization_id", "deleted_at", "created_at"),
     )
 
     broker: Mapped["Broker"] = relationship("Broker", back_populates="leads")

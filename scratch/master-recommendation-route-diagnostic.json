@@ -1,0 +1,87 @@
+{
+  "static_cross_module_duplicates": [
+    [
+      {
+        "path": "/api/v1/recommendations/compare",
+        "method": "POST",
+        "source": "apps/api/app/modules/recommendation/router.py",
+        "line": 84,
+        "handler": "compare_properties_endpoint"
+      },
+      {
+        "path": "/api/v1/recommendations/compare",
+        "method": "POST",
+        "source": "apps/api/app/modules/property_recommendation/router.py",
+        "line": 194,
+        "handler": "compare_properties_endpoint"
+      }
+    ],
+    [
+      {
+        "path": "/api/v1/recommendations/simulate",
+        "method": "POST",
+        "source": "apps/api/app/modules/recommendation/router.py",
+        "line": 100,
+        "handler": "simulate_recommendation_endpoint"
+      },
+      {
+        "path": "/api/v1/recommendations/simulate",
+        "method": "POST",
+        "source": "apps/api/app/modules/property_recommendation/router.py",
+        "line": 216,
+        "handler": "simulate_recommendation_endpoint"
+      }
+    ],
+    [
+      {
+        "path": "/api/v1/recommendations/properties/{property_id}/matching-leads",
+        "method": "GET",
+        "source": "apps/api/app/modules/recommendation/router.py",
+        "line": 136,
+        "handler": "reverse_property_lead_matching_endpoint"
+      },
+      {
+        "path": "/api/v1/recommendations/properties/{property_id}/matching-leads",
+        "method": "GET",
+        "source": "apps/api/app/modules/property_recommendation/router.py",
+        "line": 240,
+        "handler": "reverse_matching_endpoint"
+      }
+    ],
+    [
+      {
+        "path": "/api/v1/recommendations/configuration",
+        "method": "GET",
+        "source": "apps/api/app/modules/recommendation/router.py",
+        "line": 172,
+        "handler": "get_recommendation_config_endpoint"
+      },
+      {
+        "path": "/api/v1/recommendations/configuration",
+        "method": "GET",
+        "source": "apps/api/app/modules/property_recommendation/router.py",
+        "line": 264,
+        "handler": "get_configuration_endpoint"
+      }
+    ]
+  ],
+  "earlier_dynamic_route_shadows": [
+    [
+      {
+        "path": "/api/v1/recommendations/{lead_id}",
+        "method": "GET",
+        "source": "apps/api/app/modules/recommendation/router.py",
+        "line": 46,
+        "handler": "get_latest_recommendations_endpoint"
+      },
+      {
+        "path": "/api/v1/recommendations/configuration",
+        "method": "GET",
+        "source": "apps/api/app/modules/property_recommendation/router.py",
+        "line": 264,
+        "handler": "get_configuration_endpoint"
+      }
+    ]
+  ],
+  "basis": "Actual source declarations and current public mounts; no app, database or network loaded."
+}

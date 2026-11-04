@@ -10,7 +10,7 @@ import uuid
 from datetime import datetime, timezone, timedelta
 from typing import Dict, Any, Optional, List
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select, update, desc, and_
+from sqlalchemy import select, update, desc, and_, func
 
 from app.models.lead import Lead
 from app.models.broker import Broker
@@ -123,7 +123,7 @@ class FollowUpOrchestratorService:
         stmt = select(FollowUpExecution).where(
             FollowUpExecution.id == execution_id,
             FollowUpExecution.organization_id == organization_id,
-        )
+        ).with_for_update().execution_options(populate_existing=True)
         execution = (await self.db.execute(stmt)).scalars().first()
         if not execution:
             raise ValueError(f"Follow-up execution '{execution_id}' not found.")
@@ -140,19 +140,29 @@ class FollowUpOrchestratorService:
                 "channel": execution.channel,
                 "delivery_status": execution.status,
             }
+        if execution.status not in ("SCHEDULED", "DISPATCHING"):
+            raise ValueError("Follow-up execution is not approved for dispatch.")
 
-        try:
-            lead_pk = uuid.UUID(str(execution.lead_id))
-        except Exception:
-            lead_pk = execution.lead_id
-        lead = (await self.db.execute(select(Lead).where(Lead.id == lead_pk))).scalars().first()
-        if not lead:
-            raise ValueError(f"Lead '{execution.lead_id}' not found for execution '{execution_id}'.")
-
+        if execution.response_detected:
+            raise ValueError("Follow-up blocked because a response was already recorded.")
         if not execution.message_body:
             raise ValueError("Follow-up execution has no message body to dispatch.")
-
         canonical = Channel.normalize(execution.channel)
+        from app.modules.communication.automation_policy import validate_automated_contact
+        lead, immediately_permitted, next_time = await validate_automated_contact(
+            self.db, execution.lead_id, organization_id, canonical, execution.broker_id,
+        )
+        now = datetime.now(timezone.utc)
+        scheduled = execution.scheduled_for_utc
+        if scheduled.tzinfo is None:
+            scheduled = scheduled.replace(tzinfo=timezone.utc)
+        if scheduled > now or not immediately_permitted:
+            execution.status = "SCHEDULED"
+            execution.scheduled_for_utc = max(scheduled, next_time)
+            execution.executed_at = None
+            await self.db.commit()
+            return {"status": "deferred", "execution_id": execution.id, "scheduled_for_utc": execution.scheduled_for_utc.isoformat()}
+
         recipient = self._recipient_identifier_for(canonical, lead)
         if not recipient:
             raise ValueError(f"No recipient identifier available for channel '{canonical.value}'.")
@@ -174,7 +184,8 @@ class FollowUpOrchestratorService:
         )
 
         execution.status = "DISPATCHED"
-        execution.executed_at = datetime.now(timezone.utc)
+        # Hub acceptance means queued; only a confirmed provider outcome is sent.
+        execution.executed_at = None
         facts = list(execution.grounded_facts or [])
         facts.append({
             "dispatch": "communication_hub",
@@ -507,105 +518,10 @@ class FollowUpOrchestratorService:
         return await self.snooze_task(broker_id, task_id, new_due_at, reason=reason)
 
     # ── Follow-Up Dashboard Summary ───────────────────────────────────────────
-    async def get_dashboard_summary(
-        self,
-        broker_id: uuid.UUID,
-        organization_id: str
-    ) -> Dict[str, Any]:
-        """
-        Returns full CRM Follow-Up Dashboard metrics:
-        - Today's tasks (due today, overdue, SLA breaches, high priority)
-        - Upcoming tasks (tomorrow, next 7 days)
-        - Pipeline counts (new leads awaiting contact, active follow-ups, re-engagement candidates)
-        """
-        now = datetime.now(timezone.utc)
-        today_start = now.replace(hour=0, minute=0, second=0, microsecond=0)
-        today_end = now.replace(hour=23, minute=59, second=59, microsecond=999999)
-        tomorrow_end = today_end + timedelta(days=1)
-        next_7_days_end = today_end + timedelta(days=7)
+    async def get_dashboard_summary(self, broker_id: uuid.UUID, organization_id: str) -> Dict[str, Any]:
+        from app.modules.follow_up.dashboard import dashboard_summary
+        return await dashboard_summary(self.db, broker_id, organization_id)
 
-        # 1. Due Today Tasks
-        stmt_due_today = select(Task).where(
-            Task.broker_id == broker_id,
-            Task.status.in_(["pending", "in_progress"]),
-            Task.due_at >= today_start,
-            Task.due_at <= today_end
-        ).order_by(Task.due_at.asc())
-        res_dt = await self.db.execute(stmt_due_today)
-        due_today_tasks = list(res_dt.scalars().all())
-
-        # 2. Overdue Tasks
-        stmt_overdue = select(Task).where(
-            Task.broker_id == broker_id,
-            Task.status.in_(["pending", "in_progress"]),
-            Task.due_at < now
-        ).order_by(Task.due_at.asc())
-        res_ov = await self.db.execute(stmt_overdue)
-        overdue_tasks = list(res_ov.scalars().all())
-
-        # 3. Upcoming Tasks (Tomorrow to next 7 days)
-        stmt_upcoming = select(Task).where(
-            Task.broker_id == broker_id,
-            Task.status.in_(["pending", "in_progress"]),
-            Task.due_at > today_end,
-            Task.due_at <= next_7_days_end
-        ).order_by(Task.due_at.asc())
-        res_up = await self.db.execute(stmt_upcoming)
-        upcoming_tasks = list(res_up.scalars().all())
-
-        # 4. Active SLA Breaches
-        stmt_breaches = select(SlaBreach).where(
-            SlaBreach.organization_id == organization_id
-        ).order_by(SlaBreach.breached_at_utc.desc()).limit(20)
-        res_br = await self.db.execute(stmt_breaches)
-        sla_breaches = list(res_br.scalars().all())
-
-        # 5. Pipeline Counts
-        stmt_awaiting_contact = select(func.count(Lead.id)).where(
-            Lead.broker_id == broker_id,
-            Lead.pipeline_stage.in_(["new", "lead_captured"]),
-            Lead.status.in_(["pending", "active"]),
-            Lead.deleted_at.is_(None)
-        )
-        res_aw = await self.db.execute(stmt_awaiting_contact)
-        awaiting_contact_count = res_aw.scalar() or 0
-
-        # Helper serialize
-        def _fmt_task(t: Task) -> Dict[str, Any]:
-            return {
-                "id": str(t.id),
-                "title": t.title,
-                "description": t.description,
-                "due_at": t.due_at.isoformat() if t.due_at else None,
-                "priority": t.priority,
-                "status": t.status,
-                "lead_id": str(t.lead_id) if t.lead_id else None
-            }
-
-        return {
-            "counts": {
-                "due_today": len(due_today_tasks),
-                "overdue": len(overdue_tasks),
-                "upcoming": len(upcoming_tasks),
-                "sla_breaches": len(sla_breaches),
-                "awaiting_first_contact": awaiting_contact_count
-            },
-            "tasks_due_today": [_fmt_task(t) for t in due_today_tasks],
-            "tasks_overdue": [_fmt_task(t) for t in overdue_tasks],
-            "tasks_upcoming": [_fmt_task(t) for t in upcoming_tasks],
-            "sla_breaches": [
-                {
-                    "id": str(b.id),
-                    "lead_id": b.lead_id,
-                    "sla_type": b.sla_type,
-                    "overdue_minutes": b.overdue_minutes,
-                    "breached_at": b.breached_at_utc.isoformat() if b.breached_at_utc else None
-                }
-                for b in sla_breaches
-            ]
-        }
-
-    # ── Performance Analytics ─────────────────────────────────────────────────
     async def get_performance_analytics(self, organization_id: str) -> Dict[str, Any]:
         """
         Calculates aggregate follow-up performance metrics:
@@ -641,8 +557,12 @@ class FollowUpOrchestratorService:
         )
         met_slas = (await self.db.execute(stmt_met_sla)).scalar() or 0
 
-        sla_compliance_rate = round((met_slas / total_slas * 100.0), 1) if total_slas > 0 else 100.0
-        completion_rate = round((completed_tasks / total_tasks * 100.0), 1) if total_tasks > 0 else 100.0
+        breached_slas = await self.db.scalar(select(func.count(SlaInstance.id)).where(
+            SlaInstance.organization_id == organization_id, SlaInstance.status == "BREACHED",
+        )) or 0
+        evaluated_slas = met_slas + breached_slas
+        sla_compliance_rate = round((met_slas / evaluated_slas * 100.0), 1) if evaluated_slas else None
+        completion_rate = round((completed_tasks / total_tasks * 100.0), 1) if total_tasks > 0 else None
 
         # Automation events count
         stmt_auto_events = select(func.count(FollowUpAutomationEvent.id)).where(
@@ -658,6 +578,7 @@ class FollowUpOrchestratorService:
             "completion_rate_pct": completion_rate,
             "total_slas": total_slas,
             "met_slas": met_slas,
+            "evaluated_slas": evaluated_slas,
             "sla_compliance_rate_pct": sla_compliance_rate,
             "automated_actions_executed": automated_actions,
             "generated_at": now.isoformat()

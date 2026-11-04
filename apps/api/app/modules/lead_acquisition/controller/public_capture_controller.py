@@ -23,6 +23,7 @@ import json
 import logging
 import re
 import time
+from app.common.budget_parser import parse_budget as _strict_budget, resolve_budget_currency as _resolve_budget_currency
 from decimal import Decimal
 from typing import Optional, Dict, Any, Union
 from datetime import datetime, timezone
@@ -91,59 +92,7 @@ def _sanitize_untrusted_text(text: Optional[str], max_chars: int = 1000) -> Opti
 
 
 def _parse_flexible_budget(val: Optional[Union[str, Decimal, int, float]]) -> Optional[Decimal]:
-    """
-    Normalizes Indian and International budget representations:
-      '50L', '50 lakhs', '1.5 Cr', '1.5 crore', '₹5,000,000', 5000000 -> Decimal(5000000)
-    """
-    if val is None:
-        return None
-    if isinstance(val, (int, float, Decimal)):
-        return Decimal(str(int(val)))
-
-    text = str(val).strip().replace(",", "").replace("₹", "").replace("$", "").replace("AED", "").strip()
-    if not text:
-        return None
-
-    # Check for Lakhs
-    lakh_match = re.search(r"^([\d\.]+)\s*(?:l|lakh|lakhs|lac|lacs)$", text, re.IGNORECASE)
-    if lakh_match:
-        try:
-            return Decimal(str(int(float(lakh_match.group(1)) * 100000)))
-        except ValueError:
-            pass
-
-    # Check for Crores
-    cr_match = re.search(r"^([\d\.]+)\s*(?:cr|crore|crores)$", text, re.IGNORECASE)
-    if cr_match:
-        try:
-            return Decimal(str(int(float(cr_match.group(1)) * 10000000)))
-        except ValueError:
-            pass
-
-    # Check for k / M
-    k_match = re.search(r"^([\d\.]+)\s*k$", text, re.IGNORECASE)
-    if k_match:
-        try:
-            return Decimal(str(int(float(k_match.group(1)) * 1000)))
-        except ValueError:
-            pass
-
-    m_match = re.search(r"^([\d\.]+)\s*m$", text, re.IGNORECASE)
-    if m_match:
-        try:
-            return Decimal(str(int(float(m_match.group(1)) * 1000000)))
-        except ValueError:
-            pass
-
-    # Plain digits
-    digits_only = re.sub(r"[^\d.]", "", text)
-    if digits_only:
-        try:
-            return Decimal(str(int(float(digits_only))))
-        except ValueError:
-            pass
-
-    return None
+    return _strict_budget(val)
 
 
 @router.post("/{token}", response_model=APIResponse, status_code=status.HTTP_200_OK)
@@ -268,22 +217,8 @@ async def public_capture_lead(
     })
 
 
-class PublicConversationLeadCaptureDTO(BaseModel):
+class PublicConversationLeadCaptureDTO(PublicLeadCaptureDTO):
     conversation_id: str = Field(..., description="Active omnichannel conversation ID")
-    phone: Optional[str] = None
-    email: Optional[str] = None
-    name: Optional[str] = None
-    message: Optional[str] = None
-    budget: Optional[Union[str, int, float, Decimal]] = None
-    city: Optional[str] = None
-    property_type: Optional[str] = None
-    transaction_type: Optional[str] = None
-    timeline: Optional[str] = None
-    utm_source: Optional[str] = None
-    utm_medium: Optional[str] = None
-    utm_campaign: Optional[str] = None
-    landing_page: Optional[str] = None
-    referrer: Optional[str] = None
 
 
 @router.post("/conversation/{token}", response_model=APIResponse, status_code=status.HTTP_200_OK)
@@ -296,8 +231,8 @@ async def public_capture_lead_from_conversation(
     """
     Public conversational lead capture endpoint (Part 9 / Phase 22–24).
     Enables anonymous web visitors conversing with the AI agent to submit contact
-    information, seamlessly linking the existing conversation to the canonical Lead
-    and Customer Intelligence node.
+    information as an inquiry. A source token does not prove visitor identity;
+    existing conversation associations remain unchanged until verified.
     """
     client_ip = request.client.host if request.client else "unknown"
     if not _check_rate_limit(f"ip:{client_ip}", _IP_RATE_CACHE, limit=60, window_seconds=60):
@@ -333,6 +268,9 @@ async def public_capture_lead_from_conversation(
         property_type=payload.property_type,
         transaction_type=payload.transaction_type,
         budget=payload.budget,
+        budget_min=payload.budget_min,
+        budget_max=payload.budget_max,
+        currency=payload.currency or "INR",
         city=payload.city,
         timeline=payload.timeline,
         landing_page=payload.landing_page,
@@ -361,7 +299,8 @@ async def public_capture_lead_from_conversation(
         "conversation_id": result.conversation_id,
         "is_duplicate": result.is_duplicate,
         "identity_outcome": result.identity_outcome,
-        "message": "Conversational inquiry linked to canonical lead.",
+        "association_status": "linked" if result.conversation_id else "pending_verification",
+        "message": "Conversation association confirmed." if result.conversation_id else "Inquiry received. Conversation association requires identity verification.",
     })
 
 

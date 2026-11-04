@@ -157,6 +157,10 @@ async def test_broker_morning_briefing_with_timezone_and_approvals(stage_f_db: A
         name="Rajesh Sharma",
     )
     stage_f_db.add(broker)
+    from app.models.organization import Organization, OrganizationMember
+    stage_f_db.add(Organization(id=org_id, name="Synthetic stage F tenant", slug="stage-f-" + org_id.hex))
+    await stage_f_db.flush()
+    stage_f_db.add(OrganizationMember(organization_id=org_id, broker_id=broker_id, role="owner"))
 
     # Add a scheduled site visit meeting today
     now = datetime.now(timezone.utc)
@@ -164,8 +168,9 @@ async def test_broker_morning_briefing_with_timezone_and_approvals(stage_f_db: A
         broker_id=broker_id,
         meeting_type="site_visit",
         title="Site Visit - DLF Phase 5",
+        organization_id=str(org_id),
         status="scheduled",
-        scheduled_at=now + timedelta(hours=2),
+        scheduled_at=now,
     )
     stage_f_db.add(meeting)
 
@@ -173,6 +178,7 @@ async def test_broker_morning_briefing_with_timezone_and_approvals(stage_f_db: A
     task = Task(
         broker_id=broker_id,
         title="Follow up with Vikram",
+        organization_id=str(org_id),
         status="pending",
         due_at=now - timedelta(hours=3),
     )
@@ -207,7 +213,7 @@ async def test_broker_morning_briefing_with_timezone_and_approvals(stage_f_db: A
     assert "Good morning" in data["summary_text"]
     assert "overdue task(s)" in data["summary_text"]
     assert "awaiting your approval" in data["summary_text"]
-    assert data["briefing_period_key"].startswith(str(broker_id))
+    assert data["briefing_period_key"].startswith(f"{org_id}::{broker_id}::")
 
 
 # ─── 4. PDF BROCHURE INVENTORY EXTRACTION ─────────────────────────────────────

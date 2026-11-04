@@ -1,0 +1,114 @@
+
+NULL_SCOPE_UNIQUES = [
+    ("webhook_event_claims", "uq_webhook_event_claim_provider_org_event", ["provider", "organization_id", "provider_event_id"]),
+    ("market_feature_flags", "uq_market_flag", ["organization_id", "market_id", "flag_key"]),
+]
+
+
+def _q(value):
+    if not re.fullmatch(r"[a-z_][a-z0-9_]*", value):
+        raise ValueError("Unexpected frozen schema identifier")
+    return '"' + value + '"'
+
+
+def _columns(values):
+    return ", ".join(_q(value) for value in values)
+
+
+def _duplicate_exists(bind, table, columns, include_nulls=False):
+    fields = _columns(columns)
+    where = "" if include_nulls else " WHERE " + " AND ".join(_q(column) + " IS NOT NULL" for column in columns)
+    return bind.execute(sa.text(f"SELECT 1 FROM {_q(table)}{where} GROUP BY {fields} HAVING count(*) > 1 LIMIT 1")).first() is not None
+
+
+def _preflight(bind):
+    if int(bind.execute(sa.text("SHOW server_version_num")).scalar_one()) < 150000:
+        raise RuntimeError("Schema integrity migration requires PostgreSQL 15 or newer")
+    for row in NULLABILITY:
+        if not row["model_nullable"] and bind.execute(sa.text(
+            f"SELECT 1 FROM {_q(row['table'])} WHERE {_q(row['column'])} IS NULL LIMIT 1"
+        )).first() is not None:
+            raise RuntimeError(f"Required field has unresolved NULL data: {row['table']}.{row['column']}")
+    for row in UNIQUES + UNIQUE_INDEXES:
+        if _duplicate_exists(bind, row["table"], row["columns"]):
+            raise RuntimeError(f"Duplicate data prevents declared uniqueness: {row['table']}")
+    for table, _, columns in NULL_SCOPE_UNIQUES:
+        if _duplicate_exists(bind, table, columns, include_nulls=True):
+            raise RuntimeError(f"Duplicate nullable-scope identities require review: {table}")
+    for row in FOREIGN_KEYS:
+        child, parent = _q(row["columns"][0]), _q(row["targets"][0])
+        query = f"SELECT 1 FROM {_q(row['table'])} child LEFT JOIN {_q(row['target'])} parent ON child.{child}=parent.{parent} WHERE child.{child} IS NOT NULL AND parent.{parent} IS NULL LIMIT 1"
+        if bind.execute(sa.text(query)).first() is not None:
+            raise RuntimeError(f"Orphan data prevents declared parent reference: {row['table']}")
+
+
+def _column_state(bind, table, column):
+    return bind.execute(sa.text("""SELECT format_type(a.atttypid,a.atttypmod) AS data_type,
+        pg_get_expr(d.adbin,d.adrelid) AS default_expression
+        FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
+        JOIN pg_attribute a ON a.attrelid=c.oid
+        LEFT JOIN pg_attrdef d ON d.adrelid=c.oid AND d.adnum=a.attnum
+        WHERE n.nspname='public' AND c.relname=:table AND a.attname=:column AND NOT a.attisdropped"""),
+        {"table":table,"column":column}).mappings().one()
+
+
+def _has_unique(bind, table, columns):
+    inspector = sa.inspect(bind)
+    return any(set(row["column_names"]) == set(columns) for row in inspector.get_unique_constraints(table)) or any(
+        row["unique"] and set(row["column_names"]) == set(columns) and not row.get("dialect_options", {}).get("postgresql_where")
+        for row in inspector.get_indexes(table)
+    )
+
+
+def upgrade():
+    bind = op.get_bind()
+    if bind.dialect.name != "postgresql":
+        return
+    _preflight(bind)
+    for row in JSONB_COLUMNS:
+        table, column = _q(row["table"]), _q(row["column"])
+        current = _column_state(bind, row["table"], row["column"])
+        if current["data_type"] == "jsonb":
+            continue
+        if current["data_type"] != row["old_type"]:
+            raise RuntimeError(f"Unreviewed native type for {row['table']}.{row['column']}")
+        old_default = current["default_expression"]
+        if old_default is not None:
+            op.execute(sa.text(f"ALTER TABLE {table} ALTER COLUMN {column} DROP DEFAULT"))
+        expression = f"to_jsonb({column})" if row["array"] else f"{column}::jsonb"
+        op.execute(sa.text(f"ALTER TABLE {table} ALTER COLUMN {column} TYPE jsonb USING {expression}"))
+        if old_default is not None:
+            converted = f"to_jsonb(({old_default}))" if row["array"] else f"({old_default})::jsonb"
+            op.execute(sa.text(f"ALTER TABLE {table} ALTER COLUMN {column} SET DEFAULT {converted}"))
+    for row in WIDEN_COLUMNS:
+        op.execute(sa.text(f"ALTER TABLE {_q(row['table'])} ALTER COLUMN {_q(row['column'])} TYPE {row['type']}"))
+    for row in NULLABILITY:
+        operation = "DROP NOT NULL" if row["model_nullable"] else "SET NOT NULL"
+        op.execute(sa.text(f"ALTER TABLE {_q(row['table'])} ALTER COLUMN {_q(row['column'])} {operation}"))
+    for row in FOREIGN_KEYS:
+        existing = [fk for fk in sa.inspect(bind).get_foreign_keys(row["table"]) if fk["constrained_columns"] == row["columns"]]
+        if any(fk["referred_table"] == row["target"] and fk["referred_columns"] == row["targets"] and
+               (fk.get("options", {}).get("ondelete") or "NO ACTION").upper() == row["ondelete"] for fk in existing):
+            continue
+        for previous in existing:
+            op.drop_constraint(previous["name"], row["table"], type_="foreignkey")
+        statement = f"ALTER TABLE {_q(row['table'])} ADD CONSTRAINT {_q(row['name'])} FOREIGN KEY ({_columns(row['columns'])}) REFERENCES {_q(row['target'])} ({_columns(row['targets'])}) ON DELETE {row['ondelete']} NOT VALID"
+        op.execute(sa.text(statement))
+        op.execute(sa.text(f"ALTER TABLE {_q(row['table'])} VALIDATE CONSTRAINT {_q(row['name'])}"))
+    for row in UNIQUES:
+        if not _has_unique(bind, row["table"], row["columns"]):
+            op.create_unique_constraint(row["name"], row["table"], row["columns"])
+    for row in UNIQUE_INDEXES:
+        if not _has_unique(bind, row["table"], row["columns"]):
+            op.create_index(row["name"], row["table"], row["columns"], unique=True)
+    for table, name, columns in NULL_SCOPE_UNIQUES:
+        existing = [row for row in sa.inspect(bind).get_unique_constraints(table) if set(row["column_names"]) == set(columns)]
+        if any(row.get("dialect_options", {}).get("postgresql_nulls_not_distinct") for row in existing):
+            continue
+        for previous in existing:
+            op.drop_constraint(previous["name"], table, type_="unique")
+        op.execute(sa.text(f"ALTER TABLE {_q(table)} ADD CONSTRAINT {_q(name)} UNIQUE NULLS NOT DISTINCT ({_columns(columns)})"))
+
+
+def downgrade():
+    raise RuntimeError("Preserve reconciled business data; use a reviewed forward migration or an authorized backup restore")

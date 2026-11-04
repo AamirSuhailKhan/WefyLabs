@@ -78,6 +78,11 @@ const TABS: { id: Tab; label: string; icon: any }[] = [
 
 export default function KnowledgePage() {
   const [activeTab, setActiveTab] = useState<Tab>('overview');
+  const [loadErrors, setLoadErrors] = useState<Record<string, string>>({});
+  const [actionError, setActionError] = useState('');
+  const [notice, setNotice] = useState('');
+  const clearLoadError = useCallback((area: string) => setLoadErrors(previous => ({ ...previous, [area]: '' })), []);
+  const showLoadError = useCallback((area: string, error: unknown) => setLoadErrors(previous => ({ ...previous, [area]: error instanceof Error ? error.message : 'Could not load this data. Please retry.' })), []);
   const [health, setHealth] = useState<any>(null);
   const [documents, setDocuments] = useState<KnowledgeDocument[]>([]);
   const [totalDocs, setTotalDocs] = useState(0);
@@ -93,6 +98,7 @@ export default function KnowledgePage() {
   const [typeFilter, setTypeFilter] = useState('');
   const [uploading, setUploading] = useState(false);
   const [uploadMsg, setUploadMsg] = useState('');
+  const [uploadError, setUploadError] = useState(false);
   const [selectedDoc, setSelectedDoc] = useState<KnowledgeDocument | null>(null);
   const [actionLoading, setActionLoading] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -101,6 +107,13 @@ export default function KnowledgePage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState<any[]>([]);
   const [searching, setSearching] = useState(false);
+  const [hasSearched, setHasSearched] = useState(false);
+  const [queryId, setQueryId] = useState('');
+  const [searchedQuery, setSearchedQuery] = useState('');
+  const [feedbackSaving, setFeedbackSaving] = useState(false);
+  const feedbackBusy = useRef(false);
+  const currentQuery = useRef('');
+  const searchBusy = useRef(false);
   const [searchLatency, setSearchLatency] = useState(0);
 
   // Upload form state
@@ -114,18 +127,21 @@ export default function KnowledgePage() {
 
   const loadHealth = useCallback(async () => {
     setLoadingHealth(true);
+    clearLoadError('overview');
     try {
       const h = await api.knowledge.getHealth();
       setHealth(h);
-    } catch {
+    } catch (error) {
+      showLoadError('overview', error);
       setHealth(null);
     } finally {
       setLoadingHealth(false);
     }
-  }, []);
+  }, [clearLoadError, showLoadError]);
 
   const loadDocuments = useCallback(async () => {
     setLoadingDocs(true);
+    clearLoadError('documents');
     try {
       const res = await api.knowledge.listDocuments({
         status: statusFilter || undefined,
@@ -136,42 +152,49 @@ export default function KnowledgePage() {
       setDocuments(res.documents);
       setTotalDocs(res.total);
       setTotalPages(res.total_pages);
-    } catch {
+    } catch (error) {
+      showLoadError('documents', error);
       setDocuments([]);
     } finally {
       setLoadingDocs(false);
     }
-  }, [statusFilter, typeFilter, page]);
+  }, [statusFilter, typeFilter, page, clearLoadError, showLoadError]);
 
   const loadConflicts = useCallback(async () => {
     setLoadingConflicts(true);
+    clearLoadError('conflicts');
     try {
       const res = await api.knowledge.listConflicts({ resolution_status: 'OPEN' });
       setConflicts(res);
-    } catch {
+    } catch (error) {
+      showLoadError('conflicts', error);
       setConflicts([]);
     } finally {
       setLoadingConflicts(false);
     }
-  }, []);
+  }, [clearLoadError, showLoadError]);
 
   const loadPolicies = useCallback(async () => {
+    clearLoadError('settings');
     try {
       const res = await api.knowledge.listFreshnessPolicies();
       setPolicies(res);
-    } catch {
+    } catch (error) {
+      showLoadError('settings', error);
       setPolicies([]);
     }
-  }, []);
+  }, [clearLoadError, showLoadError]);
 
   const loadJobs = useCallback(async () => {
+    clearLoadError('jobs');
     try {
       const res = await api.knowledge.listJobs({ status: 'failed' });
       setJobs(res);
-    } catch {
+    } catch (error) {
+      showLoadError('jobs', error);
       setJobs([]);
     }
-  }, []);
+  }, [clearLoadError, showLoadError]);
 
   useEffect(() => { loadHealth(); }, [loadHealth]);
   useEffect(() => { if (activeTab === 'documents') { loadDocuments(); } }, [activeTab, loadDocuments, statusFilter, typeFilter, page]);
@@ -183,8 +206,10 @@ export default function KnowledgePage() {
   const handleUpload = async (e: React.FormEvent) => {
     e.preventDefault();
     const file = fileRef.current?.files?.[0];
-    if (!file) return;
-    if (!uploadForm.title.trim()) { setUploadMsg('Title is required.'); return; }
+    setUploadError(false);
+    if (!file) { setUploadError(true); setUploadMsg('Choose a file to upload.'); return; }
+    if (file.size > 25 * 1024 * 1024) { setUploadError(true); setUploadMsg('Choose a file smaller than 25 MB.'); return; }
+    if (!uploadForm.title.trim()) { setUploadError(true); setUploadMsg('Title is required.'); return; }
 
     setUploading(true);
     setUploadMsg('');
@@ -201,7 +226,7 @@ export default function KnowledgePage() {
       setUploadMsg(
         res.is_duplicate
           ? `⚠ Duplicate detected. Existing ID: ${res.document_id}`
-          : `✓ Uploaded! Processing job: ${res.job_id || 'queued'}`
+          : res.job_id ? `Uploaded. Processing job: ${res.job_id}` : res.message
       );
       if (!res.is_duplicate) {
         setUploadForm({ title: '', knowledge_type: 'PROJECT', language: 'en', visibility: 'INTERNAL', description: '' });
@@ -210,6 +235,7 @@ export default function KnowledgePage() {
         if (activeTab === 'documents') loadDocuments();
       }
     } catch (err: any) {
+      setUploadError(true);
       setUploadMsg(`✗ Upload failed: ${err.message || 'Unknown error'}`);
     } finally {
       setUploading(false);
@@ -219,53 +245,70 @@ export default function KnowledgePage() {
   // ── Document actions ──────────────────────────────────────────────────────
 
   const handlePublish = async (docId: string) => {
+    setActionError('');
+    setNotice('');
     setActionLoading(docId + ':publish');
     try {
       await api.knowledge.publishDocument(docId);
       await loadDocuments();
       setSelectedDoc(null);
-    } catch { } finally { setActionLoading(null); }
+    } catch (error) { setActionError(error instanceof Error ? error.message : 'The action could not be completed.'); } finally { setActionLoading(null); }
   };
 
   const handleReindex = async (docId: string) => {
+    setActionError('');
+    setNotice('');
     setActionLoading(docId + ':reindex');
     try {
       await api.knowledge.reindexDocument(docId);
-    } catch { } finally { setActionLoading(null); }
+      setNotice('Document reindex queued.');
+    } catch (error) { setActionError(error instanceof Error ? error.message : 'The action could not be completed.'); } finally { setActionLoading(null); }
   };
 
   const handleArchive = async (docId: string) => {
+    setActionError('');
+    setNotice('');
     setActionLoading(docId + ':archive');
     try {
       await api.knowledge.archiveDocument(docId);
       await loadDocuments();
       setSelectedDoc(null);
-    } catch { } finally { setActionLoading(null); }
+    } catch (error) { setActionError(error instanceof Error ? error.message : 'The action could not be completed.'); } finally { setActionLoading(null); }
   };
 
   const handleDelete = async (docId: string) => {
     if (!confirm('Delete this document? This will remove all embeddings and index entries.')) return;
+    setActionError('');
+    setNotice('');
     setActionLoading(docId + ':delete');
     try {
       await api.knowledge.deleteDocument(docId, 'admin_delete');
       await loadDocuments();
       setSelectedDoc(null);
-    } catch { } finally { setActionLoading(null); }
+    } catch (error) { setActionError(error instanceof Error ? error.message : 'The action could not be completed.'); } finally { setActionLoading(null); }
   };
 
   const handleFullReindex = async () => {
     if (!confirm('Queue a full reindex for all published documents? This may take time.')) return;
+    setActionError('');
+    setNotice('');
     try {
       const res = await api.knowledge.fullReindex();
-      alert(`Full reindex queued: ${res.documents_queued} documents`);
-    } catch { }
+      setNotice(`Reindex queued for ${res.documents_queued} documents.`);
+    } catch (error) { setActionError(error instanceof Error ? error.message : 'Reindex could not be queued.'); }
   };
 
   // ── Search handler ────────────────────────────────────────────────────────
 
   const handleSearch = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!searchQuery.trim()) return;
+    if (!searchQuery.trim() || searchBusy.current) return;
+    searchBusy.current = true;
+    currentQuery.current = '';
+    setQueryId('');
+    setNotice('');
+    clearLoadError('search');
+    setHasSearched(false);
     setSearching(true);
     setSearchResults([]);
     try {
@@ -276,17 +319,38 @@ export default function KnowledgePage() {
         channel: 'internal',
       });
       setSearchResults(res.results);
+      currentQuery.current = res.query_id || '';
+      setQueryId(res.query_id || '');
+      setSearchedQuery(res.query);
+      setHasSearched(true);
       setSearchLatency(res.retrieval_latency_ms);
-    } catch { } finally { setSearching(false); }
+    } catch (error) { showLoadError('search', error); } finally { searchBusy.current = false; setSearching(false); }
   };
 
   // ── Conflict resolution ───────────────────────────────────────────────────
+
+  const submitSearchFeedback = async (feedbackType: 'POSITIVE' | 'NEGATIVE') => {
+    if (!queryId || feedbackBusy.current) return;
+    const sourceQuery = queryId;
+    feedbackBusy.current = true;
+    setFeedbackSaving(true);
+    setActionError('');
+    try {
+      await api.knowledge.submitFeedback({ query_id: sourceQuery, feedback_type: feedbackType });
+      if (currentQuery.current === sourceQuery) setNotice('Search feedback saved.');
+    } catch (error) {
+      if (currentQuery.current === sourceQuery) setActionError(error instanceof Error ? error.message : 'Feedback could not be saved.');
+    } finally {
+      feedbackBusy.current = false;
+      setFeedbackSaving(false);
+    }
+  };
 
   const handleResolveConflict = async (conflictId: string, winningFactId: string) => {
     try {
       await api.knowledge.resolveConflict(conflictId, winningFactId, 'Resolved via admin UI');
       await loadConflicts();
-    } catch { }
+    } catch (error) { setActionError(error instanceof Error ? error.message : 'The conflict could not be resolved.'); }
   };
 
   // ─── Render ───────────────────────────────────────────────────────────────
@@ -334,6 +398,20 @@ export default function KnowledgePage() {
               </button>
             </div>
           </div>
+
+          {(actionError || loadErrors[activeTab] || (activeTab === 'settings' && loadErrors.jobs)) && (
+            <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+              {actionError || loadErrors[activeTab] || loadErrors.jobs}
+              <button type="button" className="ml-3 font-semibold underline" onClick={() => {
+                setActionError('');
+                if (activeTab === 'overview') void loadHealth();
+                if (activeTab === 'documents') void loadDocuments();
+                if (activeTab === 'conflicts') void loadConflicts();
+                if (activeTab === 'settings') { void loadPolicies(); void loadJobs(); }
+              }}>Reload data</button>
+            </div>
+          )}
+          {notice && <p role="status" className="rounded-xl border border-teal-200 bg-teal-50 p-4 text-sm text-teal-900">{notice}</p>}
 
           {/* ── Health Banner ── */}
           {!loadingHealth && health && (
@@ -412,11 +490,10 @@ export default function KnowledgePage() {
                   </h2>
                   <form id="knowledge-upload-form" onSubmit={handleUpload} className="space-y-3.5">
                     <div>
-                      <label className="text-[11px] text-[#6B6B6B] font-bold uppercase tracking-wider mb-1 block" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
+                      <label htmlFor="knowledge-upload-title" className="text-[11px] text-[#6B6B6B] font-bold uppercase tracking-wider mb-1 block" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
                         Title *
                       </label>
-                      <input
-                        id="knowledge-upload-title"
+                        <input id="knowledge-upload-title"
                         type="text"
                         value={uploadForm.title}
                         onChange={e => setUploadForm(f => ({ ...f, title: e.target.value }))}
@@ -428,11 +505,10 @@ export default function KnowledgePage() {
 
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <label className="text-[11px] text-[#6B6B6B] font-bold uppercase tracking-wider mb-1 block" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
+                        <label htmlFor="knowledge-upload-type" className="text-[11px] text-[#6B6B6B] font-bold uppercase tracking-wider mb-1 block" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
                           Knowledge Type
                         </label>
-                        <select
-                          id="knowledge-upload-type"
+                        <select id="knowledge-upload-type"
                           value={uploadForm.knowledge_type}
                           onChange={e => setUploadForm(f => ({ ...f, knowledge_type: e.target.value }))}
                           className="w-full bg-white border border-[#D4D0C8] rounded-lg px-3.5 py-2 text-sm text-[#1A1A1A] focus:outline-none focus:border-[#1A1A1A]"
@@ -441,11 +517,10 @@ export default function KnowledgePage() {
                         </select>
                       </div>
                       <div>
-                        <label className="text-[11px] text-[#6B6B6B] font-bold uppercase tracking-wider mb-1 block" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
+                        <label htmlFor="knowledge-upload-visibility" className="text-[11px] text-[#6B6B6B] font-bold uppercase tracking-wider mb-1 block" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
                           Visibility
                         </label>
-                        <select
-                          id="knowledge-upload-visibility"
+                        <select id="knowledge-upload-visibility"
                           value={uploadForm.visibility}
                           onChange={e => setUploadForm(f => ({ ...f, visibility: e.target.value }))}
                           className="w-full bg-white border border-[#D4D0C8] rounded-lg px-3.5 py-2 text-sm text-[#1A1A1A] focus:outline-none focus:border-[#1A1A1A]"
@@ -458,11 +533,10 @@ export default function KnowledgePage() {
                     </div>
 
                     <div>
-                      <label className="text-[11px] text-[#6B6B6B] font-bold uppercase tracking-wider mb-1 block" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
+                      <label htmlFor="knowledge-upload-description" className="text-[11px] text-[#6B6B6B] font-bold uppercase tracking-wider mb-1 block" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
                         Description
                       </label>
-                      <textarea
-                        id="knowledge-upload-description"
+                        <textarea id="knowledge-upload-description"
                         value={uploadForm.description}
                         onChange={e => setUploadForm(f => ({ ...f, description: e.target.value }))}
                         placeholder="Optional: describe this document's content and scope"
@@ -472,20 +546,19 @@ export default function KnowledgePage() {
                     </div>
 
                     <div>
-                      <label className="text-[11px] text-[#6B6B6B] font-bold uppercase tracking-wider mb-1 block" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
-                        File (PDF, DOCX, TXT, CSV, MD, HTML)
+                      <label htmlFor="knowledge-upload-file" className="text-[11px] text-[#6B6B6B] font-bold uppercase tracking-wider mb-1 block" style={{ fontFamily: 'JetBrains Mono, monospace' }}>
+                        File (PDF, DOCX, XLSX, TXT or CSV; up to 25 MB)
                       </label>
-                      <input
-                        id="knowledge-upload-file"
+                        <input id="knowledge-upload-file"
                         ref={fileRef}
                         type="file"
-                        accept=".pdf,.docx,.doc,.txt,.csv,.xlsx,.md,.html,.htm"
+                        accept=".pdf,.docx,.txt,.csv,.xlsx"
                         className="w-full text-sm text-[#4A4A4A] file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#1A1A1A] file:text-white hover:file:bg-[#333333] cursor-pointer"
                       />
                     </div>
 
                     {uploadMsg && (
-                      <p className={`text-xs font-semibold ${uploadMsg.startsWith('✓') ? 'text-[#0D9488]' : 'text-[#B45309]'}`}>
+                      <p role={uploadError ? 'alert' : 'status'} className={`text-xs font-semibold ${uploadError ? 'text-red-700' : 'text-[#0D9488]'}`}>
                         {uploadMsg}
                       </p>
                     )}
@@ -564,7 +637,7 @@ export default function KnowledgePage() {
                     <span>Filters:</span>
                   </div>
                   <select
-                    id="knowledge-filter-status"
+                    id="knowledge-filter-status" aria-label="Filter by document status"
                     value={statusFilter}
                     onChange={e => { setStatusFilter(e.target.value); setPage(1); }}
                     className="bg-white border border-[#D4D0C8] rounded-lg px-3 py-1.5 text-xs text-[#1A1A1A] focus:outline-none focus:border-[#1A1A1A]"
@@ -573,7 +646,7 @@ export default function KnowledgePage() {
                     {Object.keys(STATUS_COLORS).map(s => <option key={s} value={s}>{s}</option>)}
                   </select>
                   <select
-                    id="knowledge-filter-type"
+                    id="knowledge-filter-type" aria-label="Filter by knowledge type"
                     value={typeFilter}
                     onChange={e => { setTypeFilter(e.target.value); setPage(1); }}
                     className="bg-white border border-[#D4D0C8] rounded-lg px-3 py-1.5 text-xs text-[#1A1A1A] focus:outline-none focus:border-[#1A1A1A]"
@@ -740,15 +813,15 @@ export default function KnowledgePage() {
                 <div className="bg-[#FAF7F2] border border-[#D4D0C8] rounded-2xl p-6 space-y-4 shadow-sm">
                   <h2 className="font-bold text-[#1A1A1A] text-base flex items-center gap-2">
                     <Search className="w-4 h-4 text-[#0D9488]" />
-                    Hybrid Knowledge Search
+                    Search published documents
                     <span className="text-xs text-[#6B6B6B] font-normal">
-                      (Vector + Keyword + RRF fusion + Reranking)
+                      Accessible sources from your organization
                     </span>
                   </h2>
 
                   <form id="knowledge-search-form" onSubmit={handleSearch} className="flex gap-3">
                     <input
-                      id="knowledge-search-input"
+                      id="knowledge-search-input" aria-label="Search published documents"
                       type="text"
                       value={searchQuery}
                       onChange={e => setSearchQuery(e.target.value)}
@@ -798,7 +871,15 @@ export default function KnowledgePage() {
                     </div>
                   )}
 
-                  {!searching && searchQuery && searchResults.length === 0 && (
+                  {!searching && hasSearched && queryId && (
+                    <div className="flex flex-wrap items-center gap-3 border-t border-[#D4D0C8] pt-4 text-sm">
+                      <p className="grow text-[#6B6B6B]">Was the search for “{searchedQuery}” useful?</p>
+                      <button type="button" disabled={feedbackSaving} onClick={() => void submitSearchFeedback('POSITIVE')} className="rounded-lg border border-[#D4D0C8] px-4 py-2 disabled:opacity-50">Helpful</button>
+                      <button type="button" disabled={feedbackSaving} onClick={() => void submitSearchFeedback('NEGATIVE')} className="rounded-lg border border-[#D4D0C8] px-4 py-2 disabled:opacity-50">Not helpful</button>
+                    </div>
+                  )}
+
+                  {!searching && hasSearched && !loadErrors.search && searchResults.length === 0 && (
                     <div className="text-center py-8 text-[#6B6B6B] text-sm">
                       No results found. Try a different query or upload more documents.
                     </div>

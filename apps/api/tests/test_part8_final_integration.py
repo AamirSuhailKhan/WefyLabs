@@ -65,15 +65,16 @@ def client(db_session):
 class TestPhaseASystemStartup:
     def test_health_endpoint_returns_200(self, client):
         """VERIFIED: API process-level health check passes."""
-        res = client.get("/health")
+        res = client.get("/health/live")
         assert res.status_code == 200, f"Health check failed: {res.status_code}"
 
     def test_health_returns_ok_status(self, client):
-        """VERIFIED: Health response contains status ok or healthy."""
+        """Deep health distinguishes healthy dependencies from an isolated outage."""
         res = client.get("/health")
         data = res.json()
         status_val = str(data.get("status", "")).lower()
-        assert status_val in ("ok", "healthy", "running"), f"Bad health status: {data}"
+        assert status_val in ("healthy", "degraded"), f"Bad health status: {data}"
+        assert res.status_code == (200 if status_val == "healthy" else 207)
 
     def test_api_v1_openapi_spec_loads(self, client):
         """VERIFIED: OpenAPI spec generates without error — confirms all routers mount cleanly."""
@@ -195,8 +196,8 @@ class TestPhaseEQualificationMatching:
 
     def test_recommendation_endpoint_exists(self, client):
         """VERIFIED: Property recommendation engine is mounted."""
-        res = client.get("/api/v1/recommendations/")
-        assert res.status_code in (200, 401, 403, 404, 422), f"Recommendation missing: {res.status_code}"
+        res = client.get("/api/v1/recommendations/configuration")
+        assert res.status_code in (200, 401, 403), f"Recommendation route or auth failed: {res.status_code}"
 
     def test_matching_intelligence_endpoint_exists(self, client):
         """VERIFIED: Matching intelligence module is accessible."""
@@ -372,7 +373,10 @@ class TestPhaseLObservability:
     def test_health_readiness_endpoint_exists(self, client):
         """VERIFIED: Render health check path /health/readiness exists."""
         res = client.get("/health/readiness")
-        assert res.status_code in (200, 404), f"Health readiness unavailable: {res.status_code}"
+        assert res.status_code in (200, 503), f"Readiness contract failed: {res.status_code}"
+        data = res.json()
+        assert data["status"] == ("ready" if res.status_code == 200 else "not_ready")
+        assert (data["database"] == "ok" and data["cache"] == "ok") == (res.status_code == 200)
 
     def test_audit_logs_endpoint_exists(self, client):
         """VERIFIED: Audit log endpoint is mounted."""
@@ -496,50 +500,15 @@ class TestPhaseNFullJourney:
 # ═══════════════════════════════════════════════════════════════════════════════
 
 class TestPhaseOSystemContracts:
-    def test_alembic_head_is_0027(self):
-        """VERIFIED: Alembic migration head is at or beyond 0027 (currently 0029_native_crm_indexes)."""
-        import pathlib
-        # Resolve the apps/api directory regardless of test runner CWD
-        api_root = pathlib.Path(__file__).parent.parent  # apps/api
-        import sys
-        result = subprocess.run(
-            [sys.executable, "-m", "alembic", "heads"],
-            capture_output=True, text=True, cwd=str(api_root),
-            stdin=subprocess.DEVNULL
-        )
-        output = result.stdout + result.stderr
-        # Accept 0027 or any later migration head as valid
-        has_valid_head = any(
-            marker in output
-            for marker in [
-                "0027_customer_identity_canonical",
-                "0028_revenue_intelligence",
-                "0029_native_crm_indexes",
-                "0030_enterprise_runtime",
-                "0031_tenant_observability",
-                "0032_ai_agent_governance",
-                "0033_marketing_os",
-                "0034_security_governance",
-                "0035_canonical_tenant_foundation",
-                "0036_build07_workitem_commitment",
-                "0038_build08_sales_pipeline",
-                "0039_build09_revenue_intelligence",
-                "0040_master_build_13_billing",
-                "0041_master_build_14_intelligence",
-                "0042_phase2c_pilot_tables",
-                "0043_schema_drift_remediation",
-                "0044_token_blacklist_revocation",
-                "0045_broker_auth_version",
-                "0046_broker_google_subject",
-                "0047_webhook_event_claims",
-                "0048_schema_reconciliation_parity",
-                "0049_source_attribution_uuid_parity",
-                "0050_broker_subscription_constraint_parity",
-            ]
-        )
-        assert has_valid_head, (
-            f"Alembic head is not at expected migration. Output: {output[:300]}"
-        )
+    def test_alembic_has_one_resolvable_descendant_of_supported_baseline(self):
+        from pathlib import Path
+        from alembic.script import ScriptDirectory
+        script = ScriptDirectory(str(Path(__file__).parent.parent / "alembic"))
+        heads = script.get_heads()
+        assert len(heads) == 1
+        ancestry = {revision.revision for revision in script.walk_revisions(base="base", head=heads[0])}
+        assert "0027_customer_identity_canonical" in ancestry
+        assert "0051_add_leads_org_deleted_created_index" in ancestry
 
     def test_model_table_count_is_substantial(self):
         """VERIFIED: Model metadata contains 200+ tables."""

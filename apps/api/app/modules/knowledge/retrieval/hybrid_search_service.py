@@ -122,7 +122,7 @@ class HybridSearchService:
         embed_provider = await ProviderRegistry.get_embedding_provider(
             organization_id, self.db
         )
-        embed_result = await embed_provider.embed_texts([query])
+        embed_result = await embed_provider.embed_query(query)
         query_embedding = embed_result.results[0].embedding if embed_result.results else []
 
         # ── 2. Vector search ─────────────────────────────────────────────────
@@ -264,6 +264,7 @@ class HybridSearchService:
             results.append({
                 "chunk_id": hit.chunk_id,
                 "document_id": hit.document_id,
+                "organization_id": organization_id,
                 "text": "",  # Text is loaded below from chunk join
                 "vector_score": hit.score,
                 "vector_rank": rank,
@@ -276,30 +277,40 @@ class HybridSearchService:
             chunk_ids = [r["chunk_id"] for r in results]
             rows = await self.db.execute(
                 text("""
-                    SELECT kc.id, kc.content, kc.heading, kc.section, kc.page_number,
-                           kc.knowledge_type, kc.visibility, kc.ai_allowed,
+                    SELECT kc.id, kc.document_id, kc.content, kc.heading, kc.section, kc.page_number,
+                           kc.knowledge_type, kd.visibility, kd.ai_allowed, kd.customer_facing_allowed,
                            kc.language, kc.is_expired, kd.title as doc_title,
-                           kc.effective_at, kc.expires_at
+                           kd.effective_at, kd.expires_at
                     FROM knowledge_chunks kc
                     JOIN knowledge_documents kd ON kc.document_id = kd.id
                     WHERE kc.id = ANY(:ids)
                     AND kc.organization_id = :org_id
+                    AND kd.organization_id = :org_id
+                    AND kd.status = 'PUBLISHED'
+                    AND kd.ai_allowed = TRUE
+                    AND kc.ai_allowed = TRUE
+                    AND (kd.expires_at IS NULL OR kd.expires_at > CURRENT_TIMESTAMP)
+                    AND (kd.effective_at IS NULL OR kd.effective_at <= CURRENT_TIMESTAMP)
+                    AND (kc.expires_at IS NULL OR kc.expires_at > CURRENT_TIMESTAMP)
                 """),
                 {"ids": chunk_ids, "org_id": organization_id},
             )
             chunk_map = {}
             for row in rows:
-                chunk_map[row.id] = row
+                chunk_map[str(row.id)] = row
 
             enriched = []
             for r in results:
-                row = chunk_map.get(r["chunk_id"])
+                row = chunk_map.get(str(r["chunk_id"]))
                 if row and not row.is_expired:
                     r["text"] = row.content
+                    r["document_id"] = str(row.document_id)
                     r["metadata"].update({
                         "knowledge_type": row.knowledge_type,
                         "visibility": row.visibility,
                         "ai_allowed": row.ai_allowed,
+                        "customer_facing_allowed": row.customer_facing_allowed,
+                        "organization_id": organization_id,
                         "language": row.language,
                         "page_number": row.page_number,
                         "heading": row.heading,
@@ -327,6 +338,11 @@ class HybridSearchService:
             "kc.ai_allowed = TRUE",
             "kc.is_expired = FALSE",
             "kd.status = 'PUBLISHED'",
+            "kd.organization_id = :org_id",
+            "kd.ai_allowed = TRUE",
+            "(kd.expires_at IS NULL OR kd.expires_at > CURRENT_TIMESTAMP)",
+            "(kd.effective_at IS NULL OR kd.effective_at <= CURRENT_TIMESTAMP)",
+            "(kc.expires_at IS NULL OR kc.expires_at > CURRENT_TIMESTAMP)",
             "plainto_tsquery('english', :query) @@ to_tsvector('english', kc.content)",
         ]
         params: Dict[str, Any] = {
@@ -360,8 +376,9 @@ class HybridSearchService:
                 kc.section,
                 kc.page_number,
                 kc.knowledge_type,
-                kc.visibility,
-                kc.ai_allowed,
+                kd.visibility,
+                kd.ai_allowed,
+                kd.customer_facing_allowed,
                 kc.language,
                 kd.title as doc_title,
                 ts_rank_cd(to_tsvector('english', kc.content), plainto_tsquery('english', :query)) as rank_score
@@ -379,6 +396,7 @@ class HybridSearchService:
                 results.append({
                     "chunk_id": row.chunk_id,
                     "document_id": row.document_id,
+                    "organization_id": organization_id,
                     "text": row.content,
                     "keyword_score": float(row.rank_score),
                     "keyword_rank": rank,
@@ -387,6 +405,8 @@ class HybridSearchService:
                         "knowledge_type": row.knowledge_type,
                         "visibility": row.visibility,
                         "ai_allowed": row.ai_allowed,
+                        "customer_facing_allowed": row.customer_facing_allowed,
+                        "organization_id": organization_id,
                         "language": row.language,
                         "page_number": row.page_number,
                         "heading": row.heading,

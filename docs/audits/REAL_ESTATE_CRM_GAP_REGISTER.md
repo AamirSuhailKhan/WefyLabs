@@ -24,14 +24,18 @@
 | **GAP-12** | **P2** | Model Mapping | PropertyListing column name mismatches (`area_sqft` vs `area_value`, `is_verified` non-existent). | Legacy field names in test harnesses did not match modern schema. | `apps/api/app/models/property_models.py`, test harnesses | **RESOLVED**: Corrected test fixtures to target `area_value` and `area_unit`. |
 | **GAP-13** | **P2** | Model Mapping | ChannelPartner field name mismatches (`partner_code` vs `cp_code`, `agency_name` vs `firm_name`). | Naming discrepancy between sales pipeline conventions and supply-side inventory schema. | `apps/api/app/models/inventory_models.py`, test harnesses | **RESOLVED**: Corrected test fixtures to target `cp_code`, `firm_name`, and `contact_name`. |
 | **GAP-14** | **P2** | Concurrency | Simultaneous duplicate unit reservations must fail closed. | Potential double-booking hazard during concurrent client transactions. | `apps/api/app/models/sales_pipeline_models.py` | **VERIFIED**: DB `UniqueConstraint("organization_id", "unit_id", "status", name="uq_unit_hold_active_per_unit")` confirmed working by automated concurrency drill. |
+| **GAP-15** | **P1** | Frontend UI | Missing `/invite/accept` route in frontend Next.js application for organization invitation onboarding. | Agency member invitation links routed to missing frontend page. | `apps/web/src/app/invite/accept/page.tsx` | **RESOLVED**: Implemented `/invite/accept` with token verification, UI organization badge, password setup, and member creation. |
+| **GAP-16** | **P1** | API Client | Missing invitation API methods in `apps/web/src/lib/api-client.ts`. | Organization member invitation endpoints on backend lacked client wrappers. | `apps/web/src/lib/api-client.ts` | **RESOLVED**: Added `verifyInvitation`, `acceptInvitation`, `createOrganizationInvitation`, `listOrganizationInvitations`, `revokeOrganizationInvitation`. |
+| **GAP-17** | **P2** | Database Performance | Sequential scan on `leads` table during multi-tenant filtering under high concurrency. | Missing composite index on `(organization_id, deleted_at, created_at)`. | `apps/api/app/models/lead.py`, `apps/api/alembic/versions/0051_add_leads_org_deleted_created_index.py` | **RESOLVED**: Created forward additive Alembic migration `0051` creating `Index("ix_leads_org_deleted_created", "organization_id", "deleted_at", "created_at")`; tested on PostgreSQL with `EXPLAIN` proving index scan. |
+| **GAP-18** | **P2** | Scalability / Pooling | Direct PostgreSQL connection pool sizing in `render.yaml` risked exceeding Supabase direct connection limits under horizontal scaling ($C_{\max} > 100$). | Discrepancy between single-process load testing local overrides (50 conns) vs production multi-worker deployment topology. | `render.yaml`, `apps/api/tests/test_connection_pool_budget.py` | **RESOLVED**: Formally budgeted multi-worker deployment topology: API 1x4 (pool 5, overflow 5) = 40, Celery 1x4 (pool 3, overflow 2) = 20, Beat 1x1 (pool 1, overflow 1) = 2, Admin = 3 $\rightarrow C_{\max} = 65 \le 100$ (Supabase limit). Verified via automated unit test. |
 
 ---
 
 ## 2. Second-Stage Defect Reconciliation Status
 
-- **Total Gaps Identified Across Both Stages:** 14 Gaps.
+- **Total Gaps Identified Across All Stages:** 18 Gaps.
 - **P0 Blockers:** 1 (100% Resolved).
-- **P1 Critical Gaps:** 4 (100% Resolved).
-- **P2 High Priority Gaps:** 7 (100% Resolved / Verified).
+- **P1 Critical Gaps:** 6 (100% Resolved).
+- **P2 High Priority Gaps:** 9 (100% Resolved / Verified).
 - **P3 Quality-of-Life:** 2 (100% Resolved).
 - **Remaining Unresolved Architectural Gaps:** **0**.

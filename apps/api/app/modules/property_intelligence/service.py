@@ -437,7 +437,7 @@ class PropertyIntelligenceService:
             )
 
         # Check Cache
-        criteria_hash = hashlib.md5(
+        criteria_hash = hashlib.sha256(
             json.dumps(criteria.model_dump(), sort_keys=True, default=str).encode()
         ).hexdigest()
         cache_key = f"tenant:{t_uuid}:property-search:{actor_role}:{criteria_hash}"

@@ -13,8 +13,9 @@ import csv
 import re
 import uuid
 import logging
+import math
 from typing import Optional, List, Dict, Any, Tuple
-from sqlalchemy import select, and_
+from sqlalchemy import select, and_, or_
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.broker import Broker
@@ -26,6 +27,8 @@ from app.modules.onboarding.dto import (
     CsvImportResultDTO,
 )
 from app.services.audit_service import AuditLogService
+from app.infrastructure.tenancy.scope import resolve_organization_id_for_broker, tenant_lead_filter
+from app.models.organization import Organization
 
 logger = logging.getLogger("beetlelabs.onboarding.csv_import")
 
@@ -68,6 +71,11 @@ class OnboardingCsvImportService:
         Parses CSV, checks for formula injection, validates schema, and detects duplicates.
         Does not write to database.
         """
+        if entity_type not in ("leads", "properties"):
+            raise ValueError("entity_type must be leads or properties")
+        if len(raw_csv_text.encode("utf-8")) > 2 * 1024 * 1024:
+            raise ValueError("CSV exceeds the 2 MB limit")
+        org_id = await self._organization(broker)
         clean_text = raw_csv_text.strip()
         if not clean_text:
             return CsvImportPreviewDTO(
@@ -102,13 +110,13 @@ class OnboardingCsvImportService:
 
         if entity_type == "leads":
             stmt = select(Lead.phone).where(
-                and_(Lead.broker_id == broker.id, Lead.deleted_at.is_(None))
+                and_(tenant_lead_filter(org_id, broker.id), Lead.deleted_at.is_(None))
             )
             res = await self.db.execute(stmt)
             existing_phones = set(res.scalars().all())
         else:
             stmt = select(PropertyListing.title).where(
-                and_(PropertyListing.broker_id == broker.id, PropertyListing.deleted_at.is_(None))
+                and_(or_(PropertyListing.organization_id == org_id, and_(PropertyListing.organization_id.is_(None), PropertyListing.broker_id == broker.id)), PropertyListing.deleted_at.is_(None))
             )
             res = await self.db.execute(stmt)
             existing_titles = set(res.scalars().all())
@@ -140,28 +148,33 @@ class OnboardingCsvImportService:
                 # Parse optional budget
                 budget_min = self._safe_int(sanitized_row.get("budget_min"))
                 budget_max = self._safe_int(sanitized_row.get("budget_max"))
-                prop_type = sanitized_row.get("property_type", "apartment")
+                prop_type = sanitized_row.get("property_type") or None
                 locations = [
                     loc.strip() for loc in sanitized_row.get("locations", "").split(";") if loc.strip()
-                ] or ["Bengaluru"]
+                ]
 
                 valid_items.append({
-                    "name": name or "Unnamed Lead",
+                    "name": name or None,
                     "phone": phone,
                     "budget_min": budget_min,
                     "budget_max": budget_max,
                     "property_type": prop_type,
                     "preferred_locations": locations,
-                    "source": "csv_import"
+                    "source": "csv_import",
+                    "consent": str(row.get("consent", "")).strip().lower() == "true"
                 })
                 existing_phones.add(phone)  # prevent intra-file duplicates
 
             elif entity_type == "properties":
                 title = sanitized_row.get("title", "").strip()
                 price = self._safe_float(sanitized_row.get("price"))
-                bedrooms = self._safe_int(sanitized_row.get("bedrooms")) or 2
-                bathrooms = self._safe_int(sanitized_row.get("bathrooms")) or 2
-                area_value = self._safe_float(sanitized_row.get("area")) or 1200.0
+                bedrooms = self._safe_int(sanitized_row.get("bedrooms"))
+                bathrooms = self._safe_int(sanitized_row.get("bathrooms"))
+                area_value = self._safe_float(sanitized_row.get("area") or sanitized_row.get("area_value"))
+                if bedrooms is None or bathrooms is None or area_value is None or area_value <= 0:
+                    errors.append(f"Row {idx}: Area, bedrooms and bathrooms must be explicitly recorded.")
+                    invalid_count += 1
+                    continue
 
                 if not title or len(title) < 3:
                     errors.append(f"Row {idx}: Missing or invalid property title.")
@@ -183,9 +196,9 @@ class OnboardingCsvImportService:
                     "bedrooms": bedrooms,
                     "bathrooms": bathrooms,
                     "area_value": area_value,
-                    "city": sanitized_row.get("city", "Bengaluru"),
-                    "locality": sanitized_row.get("locality", "Central"),
-                    "property_type": sanitized_row.get("property_type", "apartment"),
+                    "city": sanitized_row.get("city") or None,
+                    "locality": sanitized_row.get("locality") or None,
+                    "property_type": sanitized_row.get("property_type") or "unspecified",
                     "description": sanitized_row.get("description", title)
                 })
                 existing_titles.add(title)
@@ -204,6 +217,34 @@ class OnboardingCsvImportService:
     async def commit_import(
         self,
         broker: Broker,
+        dto: CsvImportCommitDTO,
+    ) -> CsvImportResultDTO:
+        """Stage one atomic batch; only the caller commits the parent transaction.
+
+        Legacy intake helpers commit internally. A connection-bound session in
+        rollback_only mode flushes those writes without committing our caller's
+        transaction. Any row failure rolls back the complete batch.
+        """
+        try:
+            await self.db.flush()
+            connection = await self.db.connection()
+            async with AsyncSession(
+                bind=connection, join_transaction_mode="rollback_only",
+                expire_on_commit=False,
+            ) as batch_db:
+                scoped_broker = await batch_db.get(Broker, broker.id)
+                if scoped_broker is None:
+                    raise ValueError("Import broker is unavailable")
+                result = await OnboardingCsvImportService(batch_db)._write_import(scoped_broker, dto)
+                await batch_db.flush()
+                return result
+        except Exception:
+            await self.db.rollback()
+            raise
+
+    async def _write_import(
+        self,
+        broker: Broker,
         dto: CsvImportCommitDTO
     ) -> CsvImportResultDTO:
         """
@@ -211,6 +252,32 @@ class OnboardingCsvImportService:
         """
         if len(dto.items) > MAX_IMPORT_ROWS:
             raise ValueError(f"Batch size exceeds limit of {MAX_IMPORT_ROWS} items.")
+
+        org_id = await self._organization(broker)
+        organization = await self.db.scalar(select(Organization).where(
+            Organization.id == org_id, Organization.deleted_at.is_(None),
+        ).with_for_update())
+        if not organization:
+            raise ValueError("Organization not found")
+        from app.infrastructure.tenancy.scope import TenantIsolationError
+        from app.services.rbac_service import RBACPermissionEvaluator
+
+        permission = "lead.write" if dto.entity_type == "leads" else "property.write"
+        permissions = await RBACPermissionEvaluator.get_user_permissions(self.db, broker.id, org_id)
+        if broker.onboarding_status == "SUSPENDED" or not RBACPermissionEvaluator.matches_permission(permissions, permission):
+            raise TenantIsolationError("IMPORT_WRITE_FORBIDDEN", "Your role cannot import these records.")
+        if dto.entity_type == "properties":
+            for item in dto.items:
+                if not str(item.get("title", "")).strip():
+                    raise ValueError("Every property requires a title")
+                for key in ("price", "area_value", "bedrooms", "bathrooms"):
+                    value = item.get(key)
+                    try:
+                        numeric = float(value)
+                    except (ValueError, TypeError):
+                        raise ValueError(f"Every property requires a numeric {key}")
+                    if not math.isfinite(numeric) or numeric < 0 or (key in ("price", "area_value") and numeric == 0) or (key in ("bedrooms", "bathrooms") and not numeric.is_integer()):
+                        raise ValueError(f"Invalid property {key}")
 
         imported_ids: List[str] = []
         skipped_count = 0
@@ -224,9 +291,13 @@ class OnboardingCsvImportService:
                 UniversalIntakeService,
             )
 
-            intake_service = UniversalIntakeService(self.db)
+            from app.infrastructure.outbox.domain_events import TransactionalEventPublisher
+
+            intake_service = UniversalIntakeService(
+                self.db, domain_publisher=TransactionalEventPublisher(self.db, str(org_id)),
+            )
             for item in dto.items:
-                name = sanitize_csv_cell(item.get("name", "Unnamed Lead"))
+                name = sanitize_csv_cell(item.get("name") or "") or None
                 phone = item.get("phone")
                 email = item.get("email")
                 intake_dto = CanonicalLeadIntakeDTO(
@@ -237,47 +308,54 @@ class OnboardingCsvImportService:
                     phone=phone,
                     email=email,
                     requirements={
-                        "property_type": sanitize_csv_cell(item.get("property_type", "apartment")),
-                        "preferred_locations": item.get("preferred_locations", ["Bengaluru"]),
+                        "property_type": sanitize_csv_cell(item.get("property_type") or "") or None,
+                        "preferred_locations": item.get("preferred_locations") or [],
                         "budget_min": item.get("budget_min"),
                         "budget_max": item.get("budget_max"),
                     },
                     landing_page="csv_bulk_import",
-                    consent=True,
+                    consent=item.get("consent") is True,
                 )
-                try:
-                    res = await intake_service.ingest_lead(
-                        organization_id=str(broker.id),
-                        dto=intake_dto,
-                        actor_id=str(broker.id),
-                    )
-                    if res.lead_id:
-                        imported_ids.append(str(res.lead_id))
-                    else:
-                        skipped_count += 1
-                except Exception as ex:
-                    logger.error(f"[CSV IMPORT] Failed to ingest lead row: {ex}")
+                res = await intake_service.ingest_lead(
+                    organization_id=str(org_id),
+                    dto=intake_dto,
+                    actor_id=str(broker.id),
+                )
+                if not res.lead_id:
+                    raise ValueError("Lead import did not produce an accepted record")
+                if res.is_duplicate:
                     skipped_count += 1
+                else:
+                    imported_ids.append(str(res.lead_id))
 
         elif dto.entity_type == "properties":
             for item in dto.items:
                 title = sanitize_csv_cell(item.get("title", ""))
                 prop = PropertyListing(
                     broker_id=broker.id,
+                    organization_id=org_id,
                     title=title,
                     description=sanitize_csv_cell(item.get("description", title)),
-                    price=float(item.get("price", 1000000.0)),
-                    currency_code="INR",
-                    area_value=float(item.get("area_value", 1000.0)),
+                    price=float(item["price"]),
+                    currency_code=item.get("currency_code") or organization.currency_code,
+                    area_value=float(item["area_value"]),
                     area_unit="sqft",
-                    bedrooms=int(item.get("bedrooms", 2)),
-                    bathrooms=int(item.get("bathrooms", 2)),
-                    city=sanitize_csv_cell(item.get("city", "Bengaluru")),
-                    locality=sanitize_csv_cell(item.get("locality", "Central")),
-                    property_type=sanitize_csv_cell(item.get("property_type", "apartment")),
+                    bedrooms=int(item["bedrooms"]),
+                    bathrooms=int(item["bathrooms"]),
+                    city=sanitize_csv_cell(item.get("city") or "") or None,
+                    locality=sanitize_csv_cell(item.get("locality") or "") or None,
+                    property_type=sanitize_csv_cell(item.get("property_type") or "unspecified"),
                     status="available"
                 )
+                existing = await self.db.scalar(select(PropertyListing.id).where(
+                    PropertyListing.organization_id == org_id,
+                    PropertyListing.title == title, PropertyListing.deleted_at.is_(None),
+                ))
+                if existing:
+                    skipped_count += 1
+                    continue
                 self.db.add(prop)
+                await self.db.flush()
                 imported_ids.append(str(prop.id))
 
         await self.db.flush()
@@ -287,12 +365,13 @@ class OnboardingCsvImportService:
             action=f"onboarding.csv_imported_{dto.entity_type}",
             resource_type=dto.entity_type,
             actor_id=broker.id,
+            organization_id=org_id,
             resource_id=f"batch_{len(imported_ids)}",
             changes={"imported_count": len(imported_ids), "entity_type": dto.entity_type}
         )
 
         return CsvImportResultDTO(
-            status="success",
+            status="partial" if skipped_count else "success",
             entity_type=dto.entity_type,
             imported_count=len(imported_ids),
             skipped_count=skipped_count,
@@ -300,11 +379,22 @@ class OnboardingCsvImportService:
             message=f"Successfully imported {len(imported_ids)} {dto.entity_type}."
         )
 
+    async def _organization(self, broker: Broker):
+        from app.dependencies import get_ambient_tenant
+        tenant = get_ambient_tenant()
+        requested = tenant.organization_id if tenant and tenant.broker_id == broker.id else None
+        return await resolve_organization_id_for_broker(
+            self.db, broker.id, requested_organization_id=requested,
+            allow_fallback=False,
+        )
+
     def _safe_int(self, val: Any) -> Optional[int]:
         try:
             if val is None:
                 return None
-            clean = re.sub(r"[^\d]", "", str(val))
+            clean = re.sub(r"[,\s₹$€£]", "", str(val))
+            if not re.fullmatch(r"\d+", clean):
+                return None
             return int(clean) if clean else None
         except (ValueError, TypeError):
             return None
@@ -313,7 +403,9 @@ class OnboardingCsvImportService:
         try:
             if val is None:
                 return None
-            clean = re.sub(r"[^\d.]", "", str(val))
+            clean = re.sub(r"[,\s₹$€£]", "", str(val))
+            if not re.fullmatch(r"\d+(?:\.\d+)?", clean):
+                return None
             return float(clean) if clean else None
         except (ValueError, TypeError):
             return None

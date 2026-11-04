@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="1.364" timestamp="2026-11-01T11:08:34.851388+05:30" hostname="LAPTOP-MCIDT71B"><testcase classname="tests.test_master_native_explicit_defaults" name="test_native_default_upgrade_does_not_invent_measurements_or_consent" time="0.200"><failure message="RuntimeError: Unreviewed default: provider_health.status">apps\api\tests\test_master_native_explicit_defaults.py:75: in test_native_default_upgrade_does_not_invent_measurements_or_consent
+    await connection.run_sync(upgrade)
+..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\ext\asyncio\engine.py:888: in run_sync
+    return await greenlet_spawn(
+..\..\..\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:203: in greenlet_spawn
+    result = context.switch(value)
+             ^^^^^^^^^^^^^^^^^^^^^
+apps\api\tests\test_master_native_explicit_defaults.py:53: in upgrade
+    migration.upgrade()
+apps\api\alembic\versions\0058_explicit_schema_defaults.py:320: in upgrade
+    raise RuntimeError(f"Unreviewed default: {row['table']}.{row['column']}")
+E   RuntimeError: Unreviewed default: provider_health.status</failure></testcase></testsuite></testsuites>

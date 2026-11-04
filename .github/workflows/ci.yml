@@ -58,13 +58,14 @@ jobs:
         uses: actions/cache@v4
         with:
           path: apps/api/.venv
-          key: venv-${{ runner.os }}-${{ steps.setup-python.outputs.python-version }}-${{ hashFiles('**/poetry.lock') }}
+          key: venv-${{ runner.os }}-${{ steps.setup-python.outputs.python-version }}-${{ hashFiles('apps/api/requirements.lock.txt', 'apps/api/requirements-test.txt', 'apps/api/pyproject.toml') }}
 
       - name: Install Dependencies
         if: steps.cached-poetry-dependencies.outputs.cache-hit != 'true'
         run: |
           cd apps/api
-          poetry install --no-interaction --no-root
+          poetry run python -m pip install -r requirements.lock.txt -r requirements-test.txt
+          poetry run python -m pip check
 
       # ── Phase 0 P0.6: secret scan FAILS CI. The previous step swallowed the
       # exit code with '|| true', so committed secrets never failed the build.
@@ -88,10 +89,10 @@ jobs:
         run: |
           cd apps/api
           echo "[CI] Checking Alembic migration head consistency..."
-          HEAD_COUNT=$(poetry run python -m alembic heads 2>/dev/null | grep "(head)" | wc -l)
+          HEAD_COUNT=$(poetry run python -m alembic heads | grep "(head)" | wc -l)
           echo "[CI] Alembic heads found: ${HEAD_COUNT}"
-          if [ "${HEAD_COUNT}" -gt 1 ]; then
-            echo "[FAIL] Multiple Alembic heads detected! Run 'alembic merge' to resolve."
+          if [ "${HEAD_COUNT}" -ne 1 ]; then
+            echo "[FAIL] Exactly one Alembic head is required; inspect the graph before release."
             exit 1
           fi
           echo "[OK] Single Alembic head confirmed."
@@ -146,9 +147,18 @@ jobs:
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: ── GIT INTEGRITY ── Check for whitespace errors or merge conflict markers
-        run: git diff --check HEAD~1 || true
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          CHECK_BASE="$BASE_SHA"
+          if [[ -z "$CHECK_BASE" || "$CHECK_BASE" =~ ^0+$ ]]; then
+            CHECK_BASE=$(git hash-object -t tree /dev/null)
+          fi
+          git diff --check "$CHECK_BASE" HEAD
 
       - name: Set up Python 3.11
         uses: actions/setup-python@v5
@@ -156,7 +166,7 @@ jobs:
           python-version: "3.11"
 
       - name: Install Ruff + Bandit
-        run: pip install ruff bandit
+        run: pip install ruff==0.17.3 bandit==1.9.4
 
       - name: Run Python Linter (Ruff)
         run: ruff check apps/api
@@ -176,7 +186,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "24"
           cache: "npm"
           cache-dependency-path: apps/web/package-lock.json
 
@@ -189,6 +199,11 @@ jobs:
         run: |
           cd apps/web
           npm audit --audit-level=critical
+
+      - name: Frontend regression specs
+        run: |
+          cd apps/web
+          npm test
 
       - name: TypeScript Check
         run: |

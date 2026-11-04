@@ -1,0 +1,378 @@
+{
+  "read_only": true,
+  "required_null_counts": [
+    {
+      "table": "property_price_history",
+      "column": "currency",
+      "null_count": 0
+    },
+    {
+      "table": "property_price_history",
+      "column": "price_type",
+      "null_count": 0
+    },
+    {
+      "table": "property_price_history",
+      "column": "source",
+      "null_count": 0
+    },
+    {
+      "table": "property_price_history",
+      "column": "observed_at",
+      "null_count": 0
+    },
+    {
+      "table": "pilot_tenants",
+      "column": "created_at",
+      "null_count": 0
+    },
+    {
+      "table": "pilot_tenants",
+      "column": "updated_at",
+      "null_count": 0
+    },
+    {
+      "table": "pilot_stage_transitions",
+      "column": "created_at",
+      "null_count": 0
+    },
+    {
+      "table": "pilot_stage_transitions",
+      "column": "updated_at",
+      "null_count": 0
+    },
+    {
+      "table": "pilot_observations",
+      "column": "created_at",
+      "null_count": 0
+    },
+    {
+      "table": "pilot_observations",
+      "column": "updated_at",
+      "null_count": 0
+    },
+    {
+      "table": "pilot_metric_snapshots",
+      "column": "created_at",
+      "null_count": 0
+    },
+    {
+      "table": "pilot_metric_snapshots",
+      "column": "updated_at",
+      "null_count": 0
+    },
+    {
+      "table": "pilot_evidence_records",
+      "column": "created_at",
+      "null_count": 0
+    },
+    {
+      "table": "pilot_evidence_records",
+      "column": "updated_at",
+      "null_count": 0
+    },
+    {
+      "table": "pilot_audit_events",
+      "column": "created_at",
+      "null_count": 0
+    },
+    {
+      "table": "pilot_audit_events",
+      "column": "updated_at",
+      "null_count": 0
+    },
+    {
+      "table": "pilot_action_records",
+      "column": "created_at",
+      "null_count": 0
+    },
+    {
+      "table": "pilot_action_records",
+      "column": "updated_at",
+      "null_count": 0
+    },
+    {
+      "table": "pilot_human_decisions",
+      "column": "created_at",
+      "null_count": 0
+    },
+    {
+      "table": "pilot_human_decisions",
+      "column": "updated_at",
+      "null_count": 0
+    },
+    {
+      "table": "pilot_approval_items",
+      "column": "created_at",
+      "null_count": 0
+    },
+    {
+      "table": "pilot_approval_items",
+      "column": "updated_at",
+      "null_count": 0
+    },
+    {
+      "table": "countries",
+      "column": "iso_alpha3",
+      "null_count": 0
+    },
+    {
+      "table": "countries",
+      "column": "numeric_code",
+      "null_count": 0
+    },
+    {
+      "table": "countries",
+      "column": "native_name",
+      "null_count": 0
+    },
+    {
+      "table": "countries",
+      "column": "supported_currency_codes",
+      "null_count": 0
+    },
+    {
+      "table": "countries",
+      "column": "supported_timezones",
+      "null_count": 0
+    },
+    {
+      "table": "countries",
+      "column": "supported_language_codes",
+      "null_count": 0
+    },
+    {
+      "table": "countries",
+      "column": "phone_country_code",
+      "null_count": 0
+    },
+    {
+      "table": "markets",
+      "column": "display_name",
+      "null_count": 0
+    },
+    {
+      "table": "markets",
+      "column": "language_codes",
+      "null_count": 0
+    },
+    {
+      "table": "markets",
+      "column": "weekend_days",
+      "null_count": 0
+    },
+    {
+      "table": "markets",
+      "column": "property_type_codes",
+      "null_count": 0
+    },
+    {
+      "table": "markets",
+      "column": "lead_source_codes",
+      "null_count": 0
+    },
+    {
+      "table": "currencies",
+      "column": "native_name",
+      "null_count": 0
+    },
+    {
+      "table": "currencies",
+      "column": "symbol_native",
+      "null_count": 0
+    },
+    {
+      "table": "currencies",
+      "column": "display_unit",
+      "null_count": 0
+    },
+    {
+      "table": "property_schemas",
+      "column": "property_type_codes",
+      "null_count": 0
+    },
+    {
+      "table": "property_schemas",
+      "column": "area_units",
+      "null_count": 0
+    },
+    {
+      "table": "consent_records",
+      "column": "source",
+      "null_count": 0
+    },
+    {
+      "table": "data_residency_policies",
+      "column": "organization_id",
+      "null_count": 0
+    },
+    {
+      "table": "regional_pipelines",
+      "column": "organization_id",
+      "null_count": 0
+    },
+    {
+      "table": "market_feature_flags",
+      "column": "organization_id",
+      "null_count": 0
+    },
+    {
+      "table": "lead_sources",
+      "column": "channel",
+      "null_count": 0
+    }
+  ],
+  "duplicate_group_counts": [
+    {
+      "table": "countries",
+      "columns": [
+        "iso_alpha3"
+      ],
+      "duplicate_groups": 0
+    },
+    {
+      "table": "exchange_rate_snapshots",
+      "columns": [
+        "base_currency",
+        "quote_currency",
+        "snapshot_date",
+        "provider"
+      ],
+      "duplicate_groups": 0
+    },
+    {
+      "table": "consent_records",
+      "columns": [
+        "organization_id",
+        "lead_id",
+        "channel",
+        "purpose"
+      ],
+      "duplicate_groups": 0
+    },
+    {
+      "table": "provider_health",
+      "columns": [
+        "provider_config_id"
+      ],
+      "duplicate_groups": 0
+    },
+    {
+      "table": "data_residency_policies",
+      "columns": [
+        "organization_id"
+      ],
+      "duplicate_groups": 0
+    }
+  ],
+  "foreign_key_orphan_counts": [
+    {
+      "table": "property_listings",
+      "column": "assigned_agent_id",
+      "target_table": "brokers",
+      "orphan_rows": 0
+    },
+    {
+      "table": "market_configurations",
+      "column": "organization_id",
+      "target_table": "organizations",
+      "orphan_rows": 0
+    },
+    {
+      "table": "holiday_calendars",
+      "column": "organization_id",
+      "target_table": "organizations",
+      "orphan_rows": 0
+    },
+    {
+      "table": "holiday_calendars",
+      "column": "country_id",
+      "target_table": "countries",
+      "orphan_rows": 0
+    },
+    {
+      "table": "property_schemas",
+      "column": "organization_id",
+      "target_table": "organizations",
+      "orphan_rows": 0
+    },
+    {
+      "table": "provider_configurations",
+      "column": "organization_id",
+      "target_table": "organizations",
+      "orphan_rows": 0
+    },
+    {
+      "table": "compliance_policies",
+      "column": "country_id",
+      "target_table": "countries",
+      "orphan_rows": 0
+    },
+    {
+      "table": "compliance_policies",
+      "column": "organization_id",
+      "target_table": "organizations",
+      "orphan_rows": 0
+    },
+    {
+      "table": "compliance_policies",
+      "column": "market_id",
+      "target_table": "markets",
+      "orphan_rows": 0
+    },
+    {
+      "table": "consent_records",
+      "column": "lead_id",
+      "target_table": "leads",
+      "orphan_rows": 0
+    },
+    {
+      "table": "consent_records",
+      "column": "organization_id",
+      "target_table": "organizations",
+      "orphan_rows": 0
+    },
+    {
+      "table": "data_residency_policies",
+      "column": "organization_id",
+      "target_table": "organizations",
+      "orphan_rows": 0
+    },
+    {
+      "table": "regional_pipelines",
+      "column": "market_id",
+      "target_table": "markets",
+      "orphan_rows": 0
+    },
+    {
+      "table": "regional_pipelines",
+      "column": "country_id",
+      "target_table": "countries",
+      "orphan_rows": 0
+    },
+    {
+      "table": "regional_pipelines",
+      "column": "organization_id",
+      "target_table": "organizations",
+      "orphan_rows": 0
+    },
+    {
+      "table": "market_feature_flags",
+      "column": "market_id",
+      "target_table": "markets",
+      "orphan_rows": 0
+    },
+    {
+      "table": "market_feature_flags",
+      "column": "organization_id",
+      "target_table": "organizations",
+      "orphan_rows": 0
+    },
+    {
+      "table": "market_rollouts",
+      "column": "organization_id",
+      "target_table": "organizations",
+      "orphan_rows": 0
+    }
+  ]
+}

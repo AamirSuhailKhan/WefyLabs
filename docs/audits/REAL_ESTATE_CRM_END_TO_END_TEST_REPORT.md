@@ -12,16 +12,17 @@
 |---|---|---|---|---|---|---|
 | **Frontend Component Specs** | `apps/web/tests` | Node.js Test Runner | 129 specs (38 suites) | **129** | **0** | **PASS** |
 | **Static Typecheck** | `apps/web` | TypeScript 5.9.3 (`tsc --noEmit`) | Whole project | **0 Errors** | **0** | **PASS** |
-| **Next.js Production Build** | `apps/web` | Next.js 15.5.24 (`next build`) | 58 Routes | **58 Compiled** | **0** | **PASS** |
-| **Backend Lead Isolation** | `apps/api/tests/test_leads.py` | Pytest | 2 integration scenarios | **2** | **0** | **PASS** |
-| **Backend WhatsApp Webhook** | `apps/api/tests/test_whatsapp_webhook.py` | Pytest | 13 security/HMAC scenarios | **13** | **0** | **PASS** |
-| **Backend AI Sales Agent E2E**| `apps/api/tests/test_conversation_e2e.py` | Pytest | 5 revenue loop scenarios | **5** | **0** | **PASS** |
-| **Solo Agent Journey** | `scratch/forensic_e2e_verification_harness.py` | Async Python Harness | 7-step transactional pipeline | **7** | **0** | **PASS** |
-| **Agency & Team Journey** | `scratch/forensic_e2e_verification_harness.py` | Async Python Harness | 5-step collaborative pipeline | **5** | **0** | **PASS** |
-| **Developer Inventory Journey**| `scratch/forensic_e2e_verification_harness.py` | Async Python Harness | 7-step inventory & hold pipeline | **7** | **0** | **PASS** |
-| **Inventory Concurrency Drill**| `scratch/forensic_e2e_verification_harness.py` | Async Python Harness | Simultaneous double reservation | **1** | **0** | **PASS** |
-| **Multi-Tenant Security Audit**| `scratch/forensic_e2e_verification_harness.py` | Async Python Harness | Scoped filter & direct IDOR | **2** | **0** | **PASS** |
-| **API Contract Validation** | `scratch/forensic_api_contract_audit.py` | AST Regex / Ledger Audit | 331 client functions | **331** | **0** | **PASS** |
+| **Next.js Production Build** | `apps/web` | Next.js 15.5.24 (`next build`) | 59 Routes (incl. `/invite/accept`) | **59 Compiled** | **0** | **PASS** |
+| **Backend Integration Suite** | `apps/api/tests` | Pytest 9.1.1 (Asyncio) | 53 comprehensive tests | **53** | **0** | **PASS** |
+| **Real Browser E2E Workflows**| `apps/web/tests/e2e/browser_workflows.e2e.js` | Playwright Core (Google Chrome) | 3 Complete Journeys (54 API calls) | **3 Journeys** | **0** | **PASS** |
+| **Agency Invitation Lifecycle**| UI `/invite/accept` + DB Member Check | Playwright + PostgreSQL Assertion | 8-step invitation & RBAC flow | **8 Steps** | **0** | **PASS** |
+| **Invitation Security Suite** | `apps/api/tests/test_invitation_security.py` | Pytest (Asyncio) | 11 attack vectors | **11 Vectors**| **0** | **PASS** |
+| **Extended Security Boundaries**| `apps/api/tests/test_extended_core_security_boundaries.py` | Pytest (Asyncio) | 6 cross-tenant domains | **6 Domains** | **0** | **PASS** |
+| **Connection Pool Budget** | `apps/api/tests/test_connection_pool_budget.py` | Pytest (Unit) | Topology arithmetic & limits | **2 Tests** | **0** | **PASS** |
+| **True PG Concurrency Race** | `apps/api/tests/test_true_pg_concurrency_race.py` | Pytest (Dual async sessions) | Simultaneous duplicate hold race | **1** | **0** | **PASS** |
+| **Multi-Tenant Domain Isolation**| `apps/api/tests/test_exhaustive_domain_multitenancy.py`| Pytest (7 Tenant Domains) | Scoped filters & IDOR rejection | **1** | **0** | **PASS** |
+| **Lead Count Correctness** | `apps/api/tests/test_lead_count_correctness.py` | Pytest (Direct vs Subquery parity) | 6 filter dimensions | **1** | **0** | **PASS** |
+| **API Contract Validation** | `scratch/forensic_api_contract_audit.py` | AST Regex / Ledger Audit | 336 client functions | **336** | **0** | **PASS** |
 
 ---
 

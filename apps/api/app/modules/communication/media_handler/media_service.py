@@ -3,9 +3,8 @@ Media Handler — Secure Attachment Processing
 =============================================
 Handles upload, download, validation, and storage of message attachments.
 
-Current storage: Mock (returns deterministic URLs, no real storage).
-Future storage: S3-compatible (AWS S3, Cloudflare R2, MinIO).
-The storage abstraction is defined here; implementation is swappable.
+Attachments persist through the canonical tenant-scoped object storage service.
+An explicit in-memory provider is available only in the testing environment.
 """
 from __future__ import annotations
 
@@ -34,6 +33,7 @@ _ALLOWED_MIME_TYPES = {
         "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         "application/zip",
         "text/plain",
+        "text/csv",
     },
     "floor_plan": {"application/pdf", "image/png", "image/jpeg"},
     "brochure": {"application/pdf"},
@@ -52,92 +52,85 @@ _MAX_FILE_SIZES = {
 
 
 class MediaHandler:
-    """
-    Secure media upload/download/validation service.
+    """Persist attachment bytes and metadata with tenant ownership validation."""
 
-    Storage is abstracted — swap mock → S3 by changing _storage_backend
-    without touching any business logic.
-    """
+    def __init__(self, storage_backend: Optional[str] = None, object_storage=None):
+        from app.config import settings
+        self._storage_backend = storage_backend or settings.STORAGE_BACKEND
+        if self._storage_backend == "mock" and settings.ENV not in ("testing", "test"):
+            raise RuntimeError("Mock attachment storage is prohibited outside tests")
+        self._service = object_storage
+        self._mock_objects = {}
 
-    def __init__(self, storage_backend: str = "mock"):
-        self._storage_backend = storage_backend
-        logger.info(f"[MediaHandler] Initialized with storage_backend={storage_backend}")
+    def _storage_service(self):
+        if self._service is None:
+            from app.presentation.api.v1.storage import get_object_storage_service
+            self._service = get_object_storage_service()
+        return self._service
 
-    async def upload(
-        self,
-        file_bytes: bytes,
-        mime_type: str,
-        file_name: str,
-        organization_id: str,
-        message_id: str,
-        db: AsyncSession,
-        file_type: Optional[str] = None,
-    ) -> MessageAttachment:
-        """
-        Upload a file and create a MessageAttachment record.
-
-        1. Validate MIME type and size
-        2. Detect file_type from mime_type if not provided
-        3. Upload to storage backend
-        4. Create and persist MessageAttachment
-        5. Return attachment
-        """
-        # Detect file type
-        detected_type = file_type or self._detect_file_type(mime_type)
-
-        # Validate
-        self._validate(file_bytes, mime_type, detected_type)
-
-        # Upload to storage
-        storage_key, public_url = await self._upload_to_storage(
-            file_bytes, mime_type, file_name, organization_id
-        )
-
-        # Create attachment record
-        attachment = MessageAttachment(
-            message_id=message_id,
-            organization_id=organization_id,
-            file_name=file_name,
-            mime_type=mime_type,
-            file_size_bytes=len(file_bytes),
-            file_type=detected_type,
-            storage_provider=self._storage_backend,
-            storage_key=storage_key,
-            public_url=public_url,
-            is_virus_scanned=False,  # Async virus scan queued separately
-            is_safe=None,
-        )
-        db.add(attachment)
-        await db.flush()
-
-        logger.info(
-            f"[MediaHandler] Uploaded attachment={attachment.id} "
-            f"type={detected_type} size={len(file_bytes)} bytes"
-        )
+    async def upload(self, file_bytes: bytes, mime_type: str, file_name: str,
+                     organization_id: str, message_id: str, db: AsyncSession,
+                     file_type: Optional[str] = None) -> MessageAttachment:
+        from sqlalchemy import select
+        from app.models.communication_models import ChannelMessage
+        from app.infrastructure.tenancy.scope import require_organization_id
+        organization_id = str(require_organization_id(organization_id))
+        parent = await db.scalar(select(ChannelMessage.id).where(
+            ChannelMessage.id == message_id, ChannelMessage.organization_id == organization_id))
+        if not parent:
+            raise ValueError("Message is not available in this organization")
+        verified_mime = mimetypes.guess_type(file_name)[0] or mime_type
+        detected_type = file_type or self._detect_file_type(verified_mime)
+        self._validate(file_bytes, verified_mime, detected_type)
+        if self._storage_backend == "mock":
+            from app.modules.security.services.file_security import FileSecurityScanner
+            valid, error = FileSecurityScanner.scan_file(file_name, file_bytes)
+            if not valid: raise ValueError(error)
+            key = f"organizations/{organization_id}/media/{message_id}/{hashlib.sha256(file_bytes).hexdigest()}"
+            self._mock_objects[key] = file_bytes
+            url = "mock://media/" + key
+        else:
+            metadata = await self._storage_service().upload(organization_id=organization_id,
+                resource_type="media", resource_id=message_id, filename=file_name,
+                content=file_bytes, content_type=verified_mime, is_private=True)
+            key, url = metadata.object_key, metadata.signed_url
+        attachment = MessageAttachment(message_id=message_id, organization_id=organization_id,
+            file_name=file_name, mime_type=verified_mime, file_size_bytes=len(file_bytes),
+            file_type=detected_type, storage_provider=self._storage_backend,
+            storage_key=key, public_url=url, is_virus_scanned=False, is_safe=None)
+        try:
+            async with db.begin_nested():
+                db.add(attachment)
+                await db.flush()
+        except Exception:
+            try: await self.delete(key, organization_id)
+            except Exception as error: logger.warning("Attachment compensation failed (%s)", type(error).__name__)
+            raise
         return attachment
 
-    async def download(self, storage_key: str) -> bytes:
-        """Download a file from storage by key."""
+    async def download(self, storage_key: str, organization_id: Optional[str] = None) -> bytes:
         if self._storage_backend == "mock":
-            return b""  # Mock: return empty bytes
+            return self._mock_objects[storage_key]
+        if not organization_id: raise ValueError("Organization context is required")
+        content, _ = await self._storage_service().download(organization_id=organization_id, object_key=storage_key)
+        return content
 
-        # Production: download from S3/R2
-        # async with s3_client.get_object(Bucket=bucket, Key=storage_key) as response:
-        #     return await response["Body"].read()
-        return b""
-
-    async def get_public_url(self, storage_key: str, expires_seconds: int = 3600) -> str:
-        """Generate a (optionally pre-signed) URL for a stored file."""
+    async def delete(self, storage_key: str, organization_id: str) -> bool:
         if self._storage_backend == "mock":
-            return f"https://mock-cdn.wefylabs.com/{storage_key}"
-        # Production: generate pre-signed URL from S3
-        return f"https://cdn.wefylabs.com/{storage_key}"
+            return self._mock_objects.pop(storage_key, None) is not None
+        return await self._storage_service().delete(organization_id=organization_id, object_key=storage_key)
 
-    # ─── Internal ─────────────────────────────────────────────────────────────
+    async def get_public_url(self, storage_key: str, expires_seconds: int = 3600,
+                             organization_id: Optional[str] = None) -> str:
+        if self._storage_backend == "mock": return "mock://media/" + storage_key
+        if not organization_id: raise ValueError("Organization context is required")
+        return self._storage_service().generate_signed_url(organization_id, storage_key, expires_seconds)
 
     def _validate(self, file_bytes: bytes, mime_type: str, file_type: str) -> None:
         """Validate file size and MIME type."""
-        allowed = _ALLOWED_MIME_TYPES.get(file_type, set())
+        if file_type not in _ALLOWED_MIME_TYPES or not file_bytes:
+            raise ValueError("An allowed file type and nonempty content are required")
+        allowed = _ALLOWED_MIME_TYPES[file_type]
         if allowed and mime_type not in allowed:
             raise ValueError(
                 f"MIME type {mime_type!r} not allowed for file_type={file_type}. "
@@ -165,32 +158,3 @@ class MediaHandler:
         if "word" in mime_type or "excel" in mime_type or "sheet" in mime_type:
             return "document"
         return "document"
-
-    async def _upload_to_storage(
-        self, file_bytes: bytes, mime_type: str,
-        file_name: str, organization_id: str
-    ) -> Tuple[str, str]:
-        """
-        Upload to storage backend.
-        Returns (storage_key, public_url).
-        """
-        file_hash = hashlib.sha256(file_bytes).hexdigest()[:32]
-        ext = mimetypes.guess_extension(mime_type) or ""
-        storage_key = f"{organization_id}/media/{file_hash}{ext}"
-
-        if self._storage_backend == "mock":
-            public_url = f"https://mock-cdn.wefylabs.com/{storage_key}"
-            return storage_key, public_url
-
-        # Production (S3-compatible):
-        # async with s3_client.put_object(
-        #     Bucket=settings.S3_BUCKET,
-        #     Key=storage_key,
-        #     Body=file_bytes,
-        #     ContentType=mime_type,
-        # ) as _:
-        #     pass
-        # public_url = f"https://{settings.CDN_DOMAIN}/{storage_key}"
-
-        public_url = f"https://cdn.wefylabs.com/{storage_key}"
-        return storage_key, public_url

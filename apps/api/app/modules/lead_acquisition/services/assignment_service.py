@@ -12,7 +12,7 @@ Strategies:
 Safety Guarantees:
   - Strictly tenant-isolated: only queries brokers who belong to the same organization
   - Verifies broker status: excludes suspended or inactive brokers
-  - Guaranteed fallback: falls back safely to owner or primary broker without failing lead ingestion
+  - Fails closed when no active member exists; matching broker/organization UUIDs confer no membership
 """
 from __future__ import annotations
 
@@ -56,10 +56,6 @@ class LeadAssignmentService:
         """
         eligible_brokers = await self.get_eligible_brokers(organization_id)
         if not eligible_brokers:
-            # Check if organization_id itself is a broker ID (single-broker workspace)
-            single_broker = await self._find_single_broker(organization_id)
-            if single_broker:
-                return single_broker.id
             raise ValueError(f"No active, eligible brokers found for organization {organization_id}")
 
         if len(eligible_brokers) == 1:
@@ -88,44 +84,22 @@ class LeadAssignmentService:
             stmt = (
                 select(Broker)
                 .join(OrganizationMember, OrganizationMember.broker_id == Broker.id)
+                .join(Organization, Organization.id == OrganizationMember.organization_id)
                 .where(
                     and_(
                         OrganizationMember.organization_id == org_uuid,
+                        Organization.deleted_at.is_(None),
                         or_(
                             Broker.onboarding_status != "SUSPENDED",
                             Broker.onboarding_status.is_(None),
                         ),
                     )
-                )
+                ).order_by(Broker.id)
             )
             res = await self.db.execute(stmt)
             brokers = list(res.scalars().all())
 
-        if not brokers:
-            # Check if organization_id matches a broker ID directly
-            single = await self._find_single_broker(organization_id)
-            if single:
-                brokers = [single]
-
         return brokers
-
-    async def _find_single_broker(self, broker_or_org_id: str) -> Optional[Broker]:
-        try:
-            b_uuid = uuid.UUID(str(broker_or_org_id))
-        except (ValueError, AttributeError):
-            return None
-
-        stmt = select(Broker).where(
-            and_(
-                Broker.id == b_uuid,
-                or_(
-                    Broker.onboarding_status != "SUSPENDED",
-                    Broker.onboarding_status.is_(None),
-                ),
-            )
-        )
-        res = await self.db.execute(stmt)
-        return res.scalars().first()
 
     async def _assign_by_round_robin(
         self, organization_id: str, brokers: List[Broker]
@@ -145,7 +119,11 @@ class LeadAssignmentService:
 
         # DB-based fallback: count total leads across these brokers mod len(brokers)
         broker_ids = [b.id for b in brokers]
-        stmt = select(func.count(Lead.id)).where(Lead.broker_id.in_(broker_ids))
+        org_uuid = uuid.UUID(str(organization_id))
+        stmt = select(func.count(Lead.id)).where(
+            Lead.broker_id.in_(broker_ids), Lead.deleted_at.is_(None),
+            or_(Lead.organization_id == org_uuid, Lead.organization_id.is_(None)),
+        )
         total_leads = (await self.db.execute(stmt)).scalar() or 0
         selected = brokers[total_leads % len(brokers)]
         return selected.id
@@ -164,6 +142,7 @@ class LeadAssignmentService:
             .where(
                 and_(
                     Lead.broker_id.in_(broker_ids),
+                    or_(Lead.organization_id == uuid.UUID(str(organization_id)), Lead.organization_id.is_(None)),
                     Lead.created_at >= since,
                     Lead.deleted_at.is_(None),
                 )

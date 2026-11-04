@@ -1,0 +1,33 @@
+{
+  "total_calls": 17,
+  "matched_count": 5,
+  "unmatched_count": 12,
+  "unmatched_paths": {
+    "/api/v1/lead-acquisition/public-capture": [
+      "app/page.tsx"
+    ],
+    "/api/v1/public/lead-capture/{token}": [
+      "app/api/contact/route.ts"
+    ],
+    "/api/v1/marketing": [
+      "app/dashboard/marketing/page.tsx",
+      "app/dashboard/marketing/assets/page.tsx",
+      "app/dashboard/marketing/campaigns/page.tsx",
+      "app/dashboard/marketing/landing-pages/page.tsx",
+      "app/dashboard/marketing/launches/page.tsx",
+      "app/dashboard/marketing/listings/page.tsx"
+    ],
+    "/api/v1/portal/auth/token": [
+      "app/portal/page.tsx"
+    ],
+    "/api/contact": [
+      "components/landing/GlobalPricing.tsx"
+    ],
+    "/api/v1/autonomous-loop/leads/{param}/{param}": [
+      "components/leads/AutonomousSalesTimeline.tsx"
+    ],
+    "/api/v1/predictions": [
+      "lib/api/predictions.ts"
+    ]
+  }
+}

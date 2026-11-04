@@ -9,6 +9,7 @@ import logging
 import uuid
 from datetime import datetime, timezone, timedelta
 from typing import Dict, Any, List, Optional
+from zoneinfo import ZoneInfo
 from sqlalchemy import select, and_, or_, func, desc
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -30,7 +31,7 @@ class BriefingService:
         self,
         broker_id: uuid.UUID,
         organization_id: Optional[str] = None,
-        tenant_tz: Optional[str] = "Asia/Kolkata",
+        tenant_tz: Optional[str] = None,
     ) -> Dict[str, Any]:
         """
         Calculates live metrics for the broker:
@@ -41,16 +42,31 @@ class BriefingService:
         - pending approvals
         - top priority lead recommendation
         """
+        from app.models.organization import Organization, OrganizationMember
+        if not organization_id:
+            raise ValueError("Organization is required for a daily briefing.")
+        org_pk = uuid.UUID(str(organization_id))
+        org = await self.db.scalar(select(Organization).join(OrganizationMember).where(
+            Organization.id == org_pk, Organization.deleted_at.is_(None), OrganizationMember.broker_id == broker_id,
+        ))
+        if org is None:
+            raise ValueError("Daily briefing is not available in this organization.")
+        organization_id = str(org_pk)
+        tenant_tz = tenant_tz or org.default_timezone or "UTC"
+        tz = ZoneInfo(tenant_tz)
         now = datetime.now(timezone.utc)
-        today_start = now.replace(hour=0, minute=0, second=0, microsecond=0)
-        today_end = now.replace(hour=23, minute=59, second=59, microsecond=999999)
+        local_now = now.astimezone(tz)
+        local_start = local_now.replace(hour=0, minute=0, second=0, microsecond=0)
+        today_start = local_start.astimezone(timezone.utc)
+        today_end = (local_start + timedelta(days=1)).astimezone(timezone.utc)
 
         # 1. Tasks Due Today
         stmt_due_today = select(func.count(Task.id)).where(
             Task.broker_id == broker_id,
+            Task.organization_id == organization_id,
             Task.status.in_(["pending", "in_progress"]),
             Task.due_at >= today_start,
-            Task.due_at <= today_end
+            Task.due_at < today_end
         )
         res_due = await self.db.execute(stmt_due_today)
         due_today_count = res_due.scalar() or 0
@@ -58,6 +74,7 @@ class BriefingService:
         # 2. Tasks Overdue
         stmt_overdue = select(func.count(Task.id)).where(
             Task.broker_id == broker_id,
+            Task.organization_id == organization_id,
             Task.status.in_(["pending", "in_progress"]),
             Task.due_at < now
         )
@@ -67,9 +84,10 @@ class BriefingService:
         # 3. Meetings / Site Visits Today
         stmt_meetings = select(func.count(Meeting.id)).where(
             Meeting.broker_id == broker_id,
+            Meeting.organization_id == organization_id,
             Meeting.status == "scheduled",
             Meeting.scheduled_at >= today_start,
-            Meeting.scheduled_at <= today_end
+            Meeting.scheduled_at < today_end
         )
         res_meetings = await self.db.execute(stmt_meetings)
         meetings_today_count = res_meetings.scalar() or 0
@@ -77,7 +95,9 @@ class BriefingService:
         # 4. Pending Approvals
         from app.models.follow_up_models import FollowUpExecution
         stmt_approvals = select(func.count(FollowUpExecution.id)).where(
-            FollowUpExecution.status == "PENDING_APPROVAL"
+            FollowUpExecution.status == "PENDING_APPROVAL",
+            FollowUpExecution.broker_id == str(broker_id),
+            FollowUpExecution.organization_id == organization_id,
         )
         if organization_id:
             stmt_approvals = stmt_approvals.where(FollowUpExecution.organization_id == str(organization_id))
@@ -88,6 +108,7 @@ class BriefingService:
         forty_eight_h_ago = now - timedelta(hours=48)
         stmt_hot = select(Lead).where(
             Lead.broker_id == broker_id,
+            Lead.organization_id == org_pk,
             Lead.score == "hot",
             Lead.status.in_(["pending", "active"]),
             Lead.deleted_at.is_(None),
@@ -98,7 +119,9 @@ class BriefingService:
         ).order_by(desc(Lead.budget_max)).limit(5)
         res_hot = await self.db.execute(stmt_hot)
         hot_uncontacted_leads = res_hot.scalars().all()
-        hot_uncontacted_count = len(hot_uncontacted_leads)
+        hot_uncontacted_count = await self.db.scalar(select(func.count()).select_from(
+            stmt_hot.limit(None).order_by(None).subquery()
+        )) or 0
 
         # 6. Top Priority Lead
         top_priority_lead = None
@@ -116,13 +139,14 @@ class BriefingService:
             # Check next upcoming task lead
             stmt_next_task = select(Task).where(
                 Task.broker_id == broker_id,
+                Task.organization_id == organization_id,
                 Task.status.in_(["pending", "in_progress"]),
                 Task.due_at >= now
             ).order_by(Task.due_at.asc()).limit(1)
             res_nt = await self.db.execute(stmt_next_task)
             next_task = res_nt.scalar_one_or_none()
             if next_task and next_task.lead_id:
-                stmt_lead = select(Lead).where(Lead.id == next_task.lead_id)
+                stmt_lead = select(Lead).where(Lead.id == next_task.lead_id, Lead.broker_id == broker_id, Lead.organization_id == org_pk, Lead.deleted_at.is_(None))
                 res_l = await self.db.execute(stmt_lead)
                 tl = res_l.scalar_one_or_none()
                 if tl:
@@ -152,7 +176,7 @@ class BriefingService:
             briefing_lines.append("\nYou have no critical urgent pending items at this time.")
 
         summary_text = "\n".join(briefing_lines)
-        briefing_period_key = f"{broker_id}::{now.strftime('%Y-%m-%d')}"
+        briefing_period_key = f"{organization_id}::{broker_id}::{local_now.strftime('%Y-%m-%d')}"
 
         return {
             "due_today_count": due_today_count,
@@ -163,6 +187,6 @@ class BriefingService:
             "top_priority_lead": top_priority_lead,
             "summary_text": summary_text,
             "briefing_period_key": briefing_period_key,
-            "tenant_timezone": tenant_tz or "Asia/Kolkata",
+            "tenant_timezone": tenant_tz,
             "generated_at": now.isoformat()
         }

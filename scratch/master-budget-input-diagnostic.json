@@ -1,0 +1,38 @@
+{
+  "apps/api/app/modules/lead_acquisition/services/universal_intake_service.py": {
+    "source_sha256": "fc0358a41aa9a1d54c4cabf8c4dbf05532cee6f18cf5958acb90172609d53de7",
+    "outputs": {
+      "negative_text": "500000",
+      "negative_suffix": "50",
+      "garbage": "500000",
+      "scientific_text": "13",
+      "boolean": "1",
+      "valid_suffix": "15000000",
+      "valid_indian_grouping": "5000000"
+    }
+  },
+  "apps/api/app/modules/lead_acquisition/dto/acquisition_dto.py": {
+    "source_sha256": "63d6b4a9615204e98595f1b63736db2b7307e9c5a54e84bfe9db502013775455",
+    "outputs": {
+      "negative_text": "500000",
+      "negative_suffix": "50",
+      "garbage": "500000",
+      "scientific_text": "13",
+      "boolean": "1",
+      "valid_suffix": "15000000",
+      "valid_indian_grouping": "5000000"
+    }
+  },
+  "apps/api/app/modules/lead_acquisition/controller/public_capture_controller.py": {
+    "source_sha256": "c7245886a29b191eff2d50d9b5d18541771f08d8da3d1fe0f0f1926bb3ece315",
+    "outputs": {
+      "negative_text": "500000",
+      "negative_suffix": "50",
+      "garbage": "500000",
+      "scientific_text": "13",
+      "boolean": "1",
+      "valid_suffix": "15000000",
+      "valid_indian_grouping": "5000000"
+    }
+  }
+}

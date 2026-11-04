@@ -27,6 +27,7 @@ from app.database import get_db
 from app.dependencies import get_current_broker
 from app.common.response import APIResponse, create_success_response
 from app.models.organization import Organization, OrganizationMember
+from app.models.broker import Broker
 from app.modules.autonomous_loop.phase2c3a_readiness import (
     Phase2C3AReadinessService,
     CANONICAL_SPECIALIST_AGENTS,

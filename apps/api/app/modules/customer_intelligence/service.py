@@ -354,7 +354,8 @@ class CustomerIntelligenceService:
     async def get_requirement_profile(
         self,
         organization_id: str,
-        customer_id: str
+        customer_id: str,
+        expected_broker_id: Optional[str] = None,
     ) -> RequirementProfileDTO:
         """
         Compiles the normalized requirement profile from Lead attributes and
@@ -364,7 +365,9 @@ class CustomerIntelligenceService:
         cust_uuid = _to_uuid(customer_id)
 
         stmt_lead = select(Lead).where(
-            and_(Lead.id == cust_uuid, Lead.broker_id == org_uuid, Lead.deleted_at.is_(None))
+            and_(Lead.id == cust_uuid, Lead.deleted_at.is_(None),
+                and_(Lead.organization_id == org_uuid, Lead.broker_id == _to_uuid(expected_broker_id))
+                if expected_broker_id is not None else Lead.broker_id == org_uuid)
         )
         lead = (await self.db.execute(stmt_lead)).scalar_one_or_none()
         if not lead:
@@ -465,7 +468,8 @@ class CustomerIntelligenceService:
         organization_id: str,
         customer_id: str,
         dto: RequirementUpdateDTO,
-        actor: str = "system"
+        actor: str = "system",
+        expected_broker_id: Optional[str] = None,
     ) -> RequirementProfileDTO:
         """
         Applies deterministic update semantics enforcing the Provenance Priority Rule:
@@ -477,9 +481,11 @@ class CustomerIntelligenceService:
         cust_uuid = _to_uuid(customer_id)
 
         stmt_lead = select(Lead).where(
-            and_(Lead.id == cust_uuid, Lead.broker_id == org_uuid, Lead.deleted_at.is_(None))
+            and_(Lead.id == cust_uuid, Lead.deleted_at.is_(None),
+                and_(Lead.organization_id == org_uuid, Lead.broker_id == _to_uuid(expected_broker_id))
+                if expected_broker_id is not None else Lead.broker_id == org_uuid)
         )
-        lead = (await self.db.execute(stmt_lead)).scalar_one_or_none()
+        lead = (await self.db.execute(stmt_lead.with_for_update().execution_options(populate_existing=True))).scalar_one_or_none()
         if not lead:
             raise KeyError(f"Customer '{customer_id}' not found.")
 
@@ -487,6 +493,14 @@ class CustomerIntelligenceService:
         incoming_rank = ProvenanceTracker.get_source_rank(incoming_source)
         calc_confidence = dto.confidence if dto.confidence is not None else ProvenanceTracker.get_default_confidence(incoming_source)
         now = datetime.now(timezone.utc)
+
+        accepted_keys = set()
+        canonical = {
+            "budget_max": lead.budget_max, "budget_min": lead.budget_min,
+            "preferred_locations": list(lead.preferred_locations or []),
+            "property_types": [lead.property_type] if lead.property_type else [],
+            "timeline": lead.timeline, "financing_required": lead.loan_status,
+        }
 
         # Helper to update or reject a key based on provenance
         async def _apply_field(key: str, mem_type: str, val_json: Dict[str, Any], val_text: Optional[str] = None):
@@ -500,12 +514,20 @@ class CustomerIntelligenceService:
             )
             existing = (await self.db.execute(stmt_exist)).scalar_one_or_none()
 
+            if existing is None and incoming_rank < 85:
+                known = canonical.get(key)
+                incoming = val_json.get("locations" if key == "preferred_locations" else key)
+                equal = (set(known) == set(incoming)) if isinstance(known, list) and isinstance(incoming, list) else known == incoming
+                if known not in (None, "", [], {}) and not equal:
+                    return
             if existing:
                 existing_rank = ProvenanceTracker.get_source_rank(existing.source_type)
                 if incoming_rank < existing_rank:
                     logger.info(f"[PROVENANCE_REJECTED] Source '{incoming_source}' (Rank {incoming_rank}) cannot override '{existing.source_type}' (Rank {existing_rank}) for key '{key}'.")
                     return  # Reject lower rank override
 
+                if existing.value_json == val_json and existing.source_type == incoming_source and existing.confidence == calc_confidence:
+                    return
                 # Supersede and archive old version
                 archived = MemoryVersion(
                     id=str(uuid.uuid4()),
@@ -544,35 +566,39 @@ class CustomerIntelligenceService:
                     is_customer_safe=True
                 )
                 self.db.add(new_rec)
+            accepted_keys.add(key)
 
         # 1. Budget Max
         if dto.budget_max is not None:
             await _apply_field("budget_max", "BUDGET", {"budget_max": dto.budget_max, "currency": dto.currency or lead.budget_currency or "INR"}, str(dto.budget_max))
             # Sync to Lead only if incoming rank >= current lead baseline
-            if incoming_rank >= 80:
+            if incoming_rank >= 80 and "budget_max" in accepted_keys:
                 lead.budget_max = dto.budget_max
 
         # 2. Budget Min
         if dto.budget_min is not None:
             await _apply_field("budget_min", "BUDGET", {"budget_min": dto.budget_min, "currency": dto.currency or lead.budget_currency or "INR"}, str(dto.budget_min))
-            if incoming_rank >= 80:
+            if incoming_rank >= 80 and "budget_min" in accepted_keys:
                 lead.budget_min = dto.budget_min
 
         # 3. Currency
-        if dto.currency:
-            if incoming_rank >= 80:
+        if dto.currency and dto.currency != lead.budget_currency:
+            budget_requested = dto.budget_max is not None or dto.budget_min is not None
+            budget_accepted = bool(accepted_keys & {"budget_max", "budget_min"})
+            if incoming_rank >= 85 and (not budget_requested or budget_accepted):
                 lead.budget_currency = dto.currency
+                accepted_keys.add("currency")
 
         # 4. Locations
         if dto.locations is not None:
             await _apply_field("preferred_locations", "LOCATION", {"locations": dto.locations}, ", ".join(dto.locations))
-            if incoming_rank >= 80:
+            if incoming_rank >= 80 and "preferred_locations" in accepted_keys:
                 lead.preferred_locations = dto.locations
 
         # 5. Property Types
         if dto.property_types is not None:
             await _apply_field("property_types", "PREFERENCE", {"property_types": dto.property_types}, ", ".join(dto.property_types))
-            if incoming_rank >= 80 and dto.property_types:
+            if incoming_rank >= 80 and "property_types" in accepted_keys and dto.property_types:
                 lead.property_type = dto.property_types[0]
 
         # 6. BHK (Single or Multi-select configuration preference)
@@ -583,7 +609,7 @@ class CustomerIntelligenceService:
         # 7. Timeline
         if dto.timeline is not None:
             await _apply_field("timeline", "TIMELINE", {"timeline": dto.timeline}, dto.timeline)
-            if incoming_rank >= 80:
+            if incoming_rank >= 80 and "timeline" in accepted_keys:
                 lead.timeline = dto.timeline
 
         # 8. Amenities
@@ -605,7 +631,7 @@ class CustomerIntelligenceService:
         # 12. Financing
         if dto.financing_required is not None:
             await _apply_field("financing_required", "INTENT", {"financing": dto.financing_required}, dto.financing_required)
-            if incoming_rank >= 80:
+            if incoming_rank >= 80 and "financing_required" in accepted_keys:
                 lead.loan_status = dto.financing_required
 
         # 13. Urgency
@@ -623,6 +649,8 @@ class CustomerIntelligenceService:
                     val_text=neg_pref_text
                 )
 
+        if not accepted_keys:
+            return await self.get_requirement_profile(organization_id, customer_id, expected_broker_id=expected_broker_id)
         lead.updated_at = now
         await self.db.commit()
 
@@ -644,7 +672,7 @@ class CustomerIntelligenceService:
         except Exception as e:
             logger.warning(f"Failed to invalidate matching cache for tenant {org_uuid}: {e}")
 
-        return await self.get_requirement_profile(organization_id, customer_id)
+        return await self.get_requirement_profile(organization_id, customer_id, expected_broker_id=expected_broker_id)
 
     # ─── 4. Conversation Domain ───────────────────────────────────────────────
 

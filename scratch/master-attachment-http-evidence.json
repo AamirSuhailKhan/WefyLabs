@@ -1,0 +1,12 @@
+{
+  "conversation_id": "99ae9b29-b32b-429b-b660-8f05f00f4a03",
+  "message_id": "98fb9979-76e7-4aa9-83d8-abcc4602cbef",
+  "organization_id": "40e21c9f-6923-4b22-a1f0-422ff37e82a9",
+  "attachment_id": "88180ab4-8960-4beb-b23d-b702c34d8d7d",
+  "upload_status": 201,
+  "download_status": 200,
+  "bytes_match": true,
+  "size_bytes": 68,
+  "cross_tenant_signed_link_status": 403,
+  "cache_control": "private, no-store"
+}

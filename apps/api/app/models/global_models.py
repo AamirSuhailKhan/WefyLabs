@@ -94,7 +94,7 @@ class Market(Base, TimestampMixin):
     )
     name: Mapped[str] = mapped_column(String(100), nullable=False)             # "Dubai"
     slug: Mapped[str] = mapped_column(String(100), unique=True, nullable=False, index=True)  # "dubai"
-    display_name: Mapped[str] = mapped_column(String(100), nullable=False)    # "Dubai, UAE"
+    display_name: Mapped[str] = mapped_column(String(200), nullable=False)    # "Dubai, UAE"
 
     # Locale (may differ from country default)
     timezone: Mapped[str] = mapped_column(String(100), nullable=False)        # "Asia/Dubai"
@@ -272,7 +272,7 @@ class HolidayCalendar(Base, TimestampMixin):
     country_id: Mapped[Optional[uuid.UUID]] = mapped_column(
         UUID(as_uuid=True), ForeignKey("countries.id", ondelete="CASCADE"), nullable=True, index=True
     )
-    name: Mapped[str] = mapped_column(String(100), nullable=False)           # "UAE Public Holidays 2026"
+    name: Mapped[str] = mapped_column(String(200), nullable=False)           # "UAE Public Holidays 2026"
     year: Mapped[int] = mapped_column(Integer, nullable=False)
     version: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
@@ -296,7 +296,7 @@ class Holiday(Base):
         UUID(as_uuid=True), ForeignKey("holiday_calendars.id", ondelete="CASCADE"), nullable=False, index=True
     )
     holiday_date: Mapped[date] = mapped_column(Date, nullable=False, index=True)
-    name: Mapped[str] = mapped_column(String(100), nullable=False)           # "Eid Al Fitr"
+    name: Mapped[str] = mapped_column(String(200), nullable=False)           # "Eid Al Fitr"
     name_native: Mapped[Optional[str]] = mapped_column(String(100), nullable=True)
     is_full_day: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
     is_recurring_annual: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
@@ -319,7 +319,7 @@ class Translation(Base, TimestampMixin):
     __tablename__ = "translations"
 
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
-    namespace: Mapped[str] = mapped_column(String(50), nullable=False, index=True)  # "common", "crm"
+    namespace: Mapped[str] = mapped_column(String(100), nullable=False, index=True)  # "common", "crm"
     translation_key: Mapped[str] = mapped_column(String(255), nullable=False, index=True)
     locale: Mapped[str] = mapped_column(String(10), nullable=False, index=True)     # "en-AE", "ar-AE"
     value: Mapped[str] = mapped_column(Text, nullable=False)
@@ -357,7 +357,7 @@ class PropertySchema(Base, TimestampMixin):
     organization_id: Mapped[Optional[uuid.UUID]] = mapped_column(
         UUID(as_uuid=True), ForeignKey("organizations.id", ondelete="CASCADE"), nullable=True, index=True
     )
-    name: Mapped[str] = mapped_column(String(100), nullable=False)  # "UAE Residential Schema v2"
+    name: Mapped[str] = mapped_column(String(200), nullable=False)  # "UAE Residential Schema v2"
     # Canonical property type codes for this schema
     # e.g. ["apartment", "villa", "studio", "penthouse", "townhouse"]
     property_type_codes: Mapped[list] = mapped_column(JSONBType, default=list, nullable=False)
@@ -387,7 +387,7 @@ class PropertyField(Base, TimestampMixin):
         UUID(as_uuid=True), ForeignKey("property_schemas.id", ondelete="CASCADE"), nullable=False, index=True
     )
     field_key: Mapped[str] = mapped_column(String(100), nullable=False)      # "rera_permit_number"
-    field_label: Mapped[str] = mapped_column(String(100), nullable=False)    # "RERA Permit No."
+    field_label: Mapped[str] = mapped_column(String(200), nullable=False)    # "RERA Permit No."
     # text | number | date | boolean | select | multi_select | json
     field_type: Mapped[str] = mapped_column(String(30), nullable=False)
     select_options: Mapped[Optional[list]] = mapped_column(JSONBType, nullable=True)
@@ -452,8 +452,8 @@ class ProviderHealth(Base, TimestampMixin):
         UUID(as_uuid=True), ForeignKey("provider_configurations.id", ondelete="CASCADE"),
         nullable=False, unique=True, index=True
     )
-    # HEALTHY | WARNING | DEGRADED | FAILED
-    status: Mapped[str] = mapped_column(String(20), default="HEALTHY", nullable=False)
+    # UNKNOWN until a real check; HEALTHY | WARNING | DEGRADED | FAILED
+    status: Mapped[str] = mapped_column(String(20), default="UNKNOWN", nullable=False)
     latency_ms: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
     error_count_1h: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     success_count_1h: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
@@ -590,7 +590,7 @@ class RegionalPipeline(Base, TimestampMixin):
     country_id: Mapped[Optional[uuid.UUID]] = mapped_column(
         UUID(as_uuid=True), ForeignKey("countries.id", ondelete="SET NULL"), nullable=True, index=True
     )
-    name: Mapped[str] = mapped_column(String(100), nullable=False)            # "UAE Standard Pipeline"
+    name: Mapped[str] = mapped_column(String(200), nullable=False)            # "UAE Standard Pipeline"
     version: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
     is_default: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
@@ -609,8 +609,8 @@ class RegionalPipelineStage(Base, TimestampMixin):
     pipeline_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True), ForeignKey("regional_pipelines.id", ondelete="CASCADE"), nullable=False, index=True
     )
-    stage_key: Mapped[str] = mapped_column(String(50), nullable=False)        # "site_visit", "viewing"
-    stage_label: Mapped[str] = mapped_column(String(100), nullable=False)     # "Site Visit", "Viewing"
+    stage_key: Mapped[str] = mapped_column(String(100), nullable=False)        # "site_visit", "viewing"
+    stage_label: Mapped[str] = mapped_column(String(200), nullable=False)     # "Site Visit", "Viewing"
     stage_label_native: Mapped[Optional[str]] = mapped_column(String(100), nullable=True)  # Arabic/Hindi label
     order_index: Mapped[int] = mapped_column(Integer, nullable=False)
     allowed_next_stage_keys: Mapped[list] = mapped_column(JSONBType, default=list, nullable=False)
@@ -647,7 +647,7 @@ class MarketFeatureFlag(Base, TimestampMixin):
     rollout_percentage: Mapped[int] = mapped_column(Integer, default=100, nullable=False)  # 0-100
 
     __table_args__ = (
-        UniqueConstraint("organization_id", "market_id", "flag_key", name="uq_market_flag"),
+        UniqueConstraint("organization_id", "market_id", "flag_key", name="uq_market_flag", postgresql_nulls_not_distinct=True),
     )
 
 

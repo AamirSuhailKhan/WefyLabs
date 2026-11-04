@@ -1,0 +1,557 @@
+{
+  "model_tables": 410,
+  "database_tables": 411,
+  "missing_tables": [],
+  "missing_columns": {
+    "commitments": [
+      {
+        "column": "commitment",
+        "type": "TEXT",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "column": "notes",
+        "type": "TEXT",
+        "nullable": true,
+        "default": null
+      }
+    ],
+    "countries": [
+      {
+        "column": "address_format",
+        "type": "JSONB",
+        "nullable": true,
+        "default": null
+      }
+    ],
+    "markets": [
+      {
+        "column": "business_hours",
+        "type": "JSONB",
+        "nullable": true,
+        "default": null
+      }
+    ],
+    "market_configurations": [
+      {
+        "column": "config_json",
+        "type": "JSONB",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "column": "effective_from",
+        "type": "DATETIME",
+        "nullable": false,
+        "default": null
+      }
+    ],
+    "currencies": [
+      {
+        "column": "rounding",
+        "type": "INTEGER",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "column": "is_active",
+        "type": "BOOLEAN",
+        "nullable": false,
+        "default": null
+      }
+    ],
+    "exchange_rates": [
+      {
+        "column": "updated_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "holiday_calendars": [
+      {
+        "column": "country_id",
+        "type": "UUID",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "column": "version",
+        "type": "INTEGER",
+        "nullable": false,
+        "default": null
+      }
+    ],
+    "holidays": [
+      {
+        "column": "name_native",
+        "type": "VARCHAR(100)",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "column": "is_full_day",
+        "type": "BOOLEAN",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "column": "is_recurring_annual",
+        "type": "BOOLEAN",
+        "nullable": false,
+        "default": null
+      }
+    ],
+    "translations": [
+      {
+        "column": "translation_key",
+        "type": "VARCHAR(255)",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "column": "fallback_locale",
+        "type": "VARCHAR(10)",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "column": "version",
+        "type": "INTEGER",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "column": "status",
+        "type": "VARCHAR(20)",
+        "nullable": false,
+        "default": null
+      }
+    ],
+    "property_fields": [
+      {
+        "column": "validation_rules",
+        "type": "JSONB",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "column": "is_searchable",
+        "type": "BOOLEAN",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "column": "is_filterable",
+        "type": "BOOLEAN",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "column": "display_order",
+        "type": "INTEGER",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "column": "updated_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "provider_health": [
+      {
+        "column": "provider_config_id",
+        "type": "UUID",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "column": "error_count_1h",
+        "type": "INTEGER",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "column": "success_count_1h",
+        "type": "INTEGER",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "column": "last_success_at",
+        "type": "DATETIME",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "column": "last_error_at",
+        "type": "DATETIME",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "column": "last_error_message",
+        "type": "TEXT",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "column": "last_checked_at",
+        "type": "DATETIME",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "column": "created_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "default": "now()"
+      },
+      {
+        "column": "updated_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "compliance_policies": [
+      {
+        "column": "owner",
+        "type": "VARCHAR(255)",
+        "nullable": true,
+        "default": null
+      }
+    ],
+    "data_residency_policies": [
+      {
+        "column": "primary_region",
+        "type": "VARCHAR(50)",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "column": "backup_region",
+        "type": "VARCHAR(50)",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "column": "allowed_processing_regions",
+        "type": "JSONB",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "column": "sensitive_data_restrictions",
+        "type": "JSONB",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "column": "version",
+        "type": "INTEGER",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "column": "updated_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "regional_pipelines": [
+      {
+        "column": "country_id",
+        "type": "UUID",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "column": "version",
+        "type": "INTEGER",
+        "nullable": false,
+        "default": null
+      }
+    ],
+    "regional_pipeline_stages": [
+      {
+        "column": "stage_label",
+        "type": "VARCHAR(100)",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "column": "stage_label_native",
+        "type": "VARCHAR(100)",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "column": "order_index",
+        "type": "INTEGER",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "column": "allowed_next_stage_keys",
+        "type": "JSONB",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "column": "required_field_keys",
+        "type": "JSONB",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "column": "sla_hours",
+        "type": "INTEGER",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "column": "forecast_weight",
+        "type": "NUMERIC(5, 2)",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "column": "stage_type",
+        "type": "VARCHAR(20)",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "column": "updated_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "default": "now()"
+      }
+    ],
+    "market_rollouts": [
+      {
+        "column": "notes",
+        "type": "TEXT",
+        "nullable": true,
+        "default": null
+      }
+    ],
+    "sales_pipelines": [
+      {
+        "column": "deleted_by",
+        "type": "VARCHAR(36)",
+        "nullable": true,
+        "default": null
+      }
+    ],
+    "site_visits": [
+      {
+        "column": "deleted_by",
+        "type": "VARCHAR(36)",
+        "nullable": true,
+        "default": null
+      }
+    ],
+    "real_estate_developers": [
+      {
+        "column": "deleted_by",
+        "type": "VARCHAR(36)",
+        "nullable": true,
+        "default": null
+      }
+    ],
+    "real_estate_projects": [
+      {
+        "column": "deleted_by",
+        "type": "VARCHAR(36)",
+        "nullable": true,
+        "default": null
+      }
+    ],
+    "project_phases": [
+      {
+        "column": "deleted_by",
+        "type": "VARCHAR(36)",
+        "nullable": true,
+        "default": null
+      }
+    ],
+    "project_buildings": [
+      {
+        "column": "deleted_by",
+        "type": "VARCHAR(36)",
+        "nullable": true,
+        "default": null
+      }
+    ],
+    "project_units": [
+      {
+        "column": "deleted_by",
+        "type": "VARCHAR(36)",
+        "nullable": true,
+        "default": null
+      }
+    ],
+    "project_unit_status_logs": [
+      {
+        "column": "source",
+        "type": "VARCHAR(50)",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "column": "observed_at",
+        "type": "DATETIME",
+        "nullable": false,
+        "default": null
+      }
+    ],
+    "project_price_books": [
+      {
+        "column": "deleted_by",
+        "type": "VARCHAR(36)",
+        "nullable": true,
+        "default": null
+      }
+    ],
+    "channel_partners": [
+      {
+        "column": "deleted_by",
+        "type": "VARCHAR(36)",
+        "nullable": true,
+        "default": null
+      }
+    ],
+    "cp_project_agreements": [
+      {
+        "column": "deleted_by",
+        "type": "VARCHAR(36)",
+        "nullable": true,
+        "default": null
+      }
+    ],
+    "marketing_campaigns": [
+      {
+        "column": "deleted_by",
+        "type": "VARCHAR(36)",
+        "nullable": true,
+        "default": null
+      }
+    ],
+    "marketing_assets": [
+      {
+        "column": "deleted_by",
+        "type": "VARCHAR(36)",
+        "nullable": true,
+        "default": null
+      }
+    ],
+    "property_listing_publications": [
+      {
+        "column": "deleted_by",
+        "type": "VARCHAR(36)",
+        "nullable": true,
+        "default": null
+      }
+    ],
+    "marketing_landing_pages": [
+      {
+        "column": "deleted_by",
+        "type": "VARCHAR(36)",
+        "nullable": true,
+        "default": null
+      }
+    ],
+    "project_launches": [
+      {
+        "column": "deleted_by",
+        "type": "VARCHAR(36)",
+        "nullable": true,
+        "default": null
+      }
+    ],
+    "customer_support_requests": [
+      {
+        "column": "deleted_by",
+        "type": "VARCHAR(36)",
+        "nullable": true,
+        "default": null
+      }
+    ],
+    "ai_action_outcomes": [
+      {
+        "column": "override_category",
+        "type": "VARCHAR(50)",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "column": "override_feedback",
+        "type": "TEXT",
+        "nullable": true,
+        "default": null
+      }
+    ],
+    "data_quality_issues": [
+      {
+        "column": "status",
+        "type": "VARCHAR(20)",
+        "nullable": false,
+        "default": null
+      },
+      {
+        "column": "owner",
+        "type": "VARCHAR(36)",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "column": "suggested_remediation",
+        "type": "TEXT",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "column": "acknowledged_at",
+        "type": "DATETIME",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "column": "acknowledged_by",
+        "type": "VARCHAR(36)",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "column": "in_review_at",
+        "type": "DATETIME",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "column": "in_review_by",
+        "type": "VARCHAR(36)",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "column": "ignored_reason",
+        "type": "TEXT",
+        "nullable": true,
+        "default": null
+      },
+      {
+        "column": "reopened_at",
+        "type": "DATETIME",
+        "nullable": true,
+        "default": null
+      }
+    ]
+  }
+}

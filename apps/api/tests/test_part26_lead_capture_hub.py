@@ -70,8 +70,12 @@ class TestBudgetNormalization:
         assert _parse_flexible_budget("5000000") == Decimal("5000000")
         assert _parse_flexible_budget(12500000) == Decimal("12500000")
 
-    def test_invalid_budget_returns_none(self):
-        assert _parse_flexible_budget("not a budget") is None
+    def test_invalid_supplied_budget_is_rejected(self):
+        for value in ["not a budget", "-500000", "1e3", True]:
+            with pytest.raises(ValueError):
+                _parse_flexible_budget(value)
+
+    def test_omitted_budget_remains_none(self):
         assert _parse_flexible_budget("") is None
         assert _parse_flexible_budget(None) is None
 
@@ -298,21 +302,14 @@ class TestPhase56MandatoryScenarios:
     async def test_scenario_7_assignment_target_is_inactive(self):
         """
         SCENARIO 7: Assignment target is inactive.
-        Expected: Safe fallback/single broker or organization owner assignment.
+        Expected: No assignment without an active organization member.
         """
         mock_db = AsyncMock()
         org_id = str(uuid.uuid4())
-        single_broker_id = uuid.uuid4()
-
         assign_svc = LeadAssignmentService(mock_db)
-        mock_single_broker = Broker(id=single_broker_id, email="owner@brokerage.com", name="Owner")
-
-        # When get_eligible_brokers returns empty, falls back to single_broker
-        with patch.object(assign_svc, "get_eligible_brokers", return_value=[]), \
-             patch.object(assign_svc, "_find_single_broker", return_value=mock_single_broker):
-
-            assigned_id = await assign_svc.assign_lead(organization_id=org_id, strategy="round_robin")
-            assert assigned_id == single_broker_id
+        with patch.object(assign_svc, "get_eligible_brokers", return_value=[]):
+            with pytest.raises(ValueError, match="No active, eligible brokers"):
+                await assign_svc.assign_lead(organization_id=org_id, strategy="round_robin")
 
     @pytest.mark.asyncio
     async def test_scenario_8_webhook_replay_protection(self):

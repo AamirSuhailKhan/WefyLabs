@@ -17,3 +17,6 @@ tests
 *.test.ts
 run-specs.mjs
 tsconfig.tsbuildinfo
+
+.next-master
+.env.*

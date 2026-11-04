@@ -23,13 +23,19 @@ from __future__ import annotations
 
 import logging
 import time
+import hashlib
 from typing import Any, Dict, List, Optional
 
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy import select
+from app.models.knowledge_models import KnowledgeDocument
+from app.models.organization import Organization
+from app.infrastructure.tenancy.scope import require_organization_id, TenantIsolationError
 
 from app.modules.knowledge.providers.document_parser import (
-    DocumentParser, ParsedDocument, get_parser
+    DocumentParser, ParsedDocument, get_parser, validate_parsed_document, DocumentParseError
 )
+from app.modules.security.services.malware_scanner import require_clean_scan
 from app.modules.knowledge.ingestion.storage_service import get_storage_provider
 
 logger = logging.getLogger(__name__)
@@ -73,6 +79,18 @@ class DocumentParsingService:
         """
         start = time.monotonic()
 
+        organization_id = str(require_organization_id(organization_id))
+        active = await self.db.scalar(select(Organization.id).where(
+            Organization.id == require_organization_id(organization_id), Organization.deleted_at.is_(None),
+        ))
+        doc = await self.db.scalar(select(KnowledgeDocument).where(
+            KnowledgeDocument.id == document_id, KnowledgeDocument.organization_id == organization_id,
+            KnowledgeDocument.status != 'DELETED',
+        )) if active is not None else None
+        if (doc is None or doc.storage_key != storage_key or doc.storage_provider != storage_provider_name
+                or doc.mime_type != mime_type or doc.file_name != file_name):
+            raise TenantIsolationError('KNOWLEDGE_DOCUMENT_UNAVAILABLE', 'Knowledge document is unavailable.', http_status=404)
+
         # ── Step 1: Retrieve file ─────────────────────────────────────────────
         storage = get_storage_provider(storage_provider_name)
         try:
@@ -81,6 +99,9 @@ class DocumentParsingService:
             raise ValueError(
                 f"Document file not found in storage: key={storage_key}"
             )
+        if not doc.checksum_sha256 or hashlib.sha256(content).hexdigest() != doc.checksum_sha256:
+            raise DocumentParseError('Stored document checksum does not match its recorded bytes.')
+        scan = await require_clean_scan(content)
 
         logger.info(
             f"[PARSING] doc={document_id} file={file_name} "
@@ -103,6 +124,8 @@ class DocumentParsingService:
         # ── Step 3: Parse ─────────────────────────────────────────────────────
         try:
             parsed = await parser.parse(content, file_name)
+            validate_parsed_document(parsed)
+            parsed.metadata = {**parsed.metadata, 'malware_scan': scan.evidence()}
         except Exception as exc:
             logger.error(
                 f"[PARSING FAILED] doc={document_id} "

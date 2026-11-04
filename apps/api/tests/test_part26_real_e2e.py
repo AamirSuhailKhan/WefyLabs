@@ -25,6 +25,7 @@ from sqlalchemy import select, func
 
 from app.models.broker import Broker
 from app.models.lead import Lead
+from app.models.organization import Organization, OrganizationMember
 from app.models.crm_models import Task, Notification, Activity
 from app.models.acquisition_models import (
     LeadSource, LeadAcquisitionEvent, LeadProspect, SourceAttribution,
@@ -37,7 +38,11 @@ from app.modules.lead_acquisition.controller.public_capture_controller import pu
 @pytest.mark.asyncio
 async def test_full_real_e2e_lead_capture_journey(db_session: AsyncSession, test_broker: Broker):
     """Executes the complete Phase 64 E2E customer journey against real database models."""
-    org_id = str(test_broker.id)
+    organization = Organization(name="Synthetic capture organization", slug="capture-" + uuid.uuid4().hex)
+    db_session.add(organization)
+    await db_session.flush()
+    db_session.add(OrganizationMember(organization_id=organization.id, broker_id=test_broker.id, role="owner"))
+    org_id = str(organization.id)
     token = f"bl_src_test_{uuid.uuid4().hex[:12]}"
 
     # Step 1: Create a verified LeadSource

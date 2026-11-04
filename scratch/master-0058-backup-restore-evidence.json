@@ -1,0 +1,2654 @@
+{
+  "source": "local synthetic database",
+  "restored_database": "wefylabs_restore_0058_test",
+  "tables": [
+    {
+      "table": "action_executions",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "activities",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "adaptive_policy_rollouts",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "agent_configurations",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "agent_daily_briefs",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "agent_memories",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "agent_sessions",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "agent_workload_snapshots",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "ai_action_authorizations",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "ai_action_outcomes",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "ai_contribution_records",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "ai_request_records",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "alembic_version",
+      "count": 1,
+      "digest": "43172f611cc348ec3128cb2572788bd9",
+      "matches": true
+    },
+    {
+      "table": "alert_history",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "alert_rules",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "anomaly_events",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "api_keys",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "attribution_results",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "attribution_touchpoints",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "audit_logs",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "availability_rules",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "background_jobs",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "backup_jobs",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "benchmark_definitions",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "benchmark_snapshots",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "billing_accounts",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "billing_adjustments",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "billing_customers",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "billing_periods",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "booking_intents",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "booking_reconciliation_tasks",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "brokers",
+      "count": 47,
+      "digest": "6e5fdb0e02a31a7c52554ba4c9702506",
+      "matches": true
+    },
+    {
+      "table": "buyer_constraints",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "buyer_preference_evidences",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "buyer_preferences",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "buyer_profiles",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "calendar_accounts",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "calendar_conflicts",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "calendar_connections",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "calendar_events",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "call_detail_records",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "campaign_approvals",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "campaign_audit_logs",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "campaign_events",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "campaign_listing_links",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "campaign_property_links",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "canonical_invoice_lines",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "canonical_invoices",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "canonical_subscriptions",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "capacity_forecasts",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "channel_messages",
+      "count": 1,
+      "digest": "23bd25e814847e7a9c305b381bcc3394",
+      "matches": true
+    },
+    {
+      "table": "channel_partners",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "command_center_dismissals",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "commitments",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "communication_consents",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "compliance_audit_reports",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "compliance_policies",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "confidence_scores",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "connector_configs",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "consent_records",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "contact_fatigues",
+      "count": 1,
+      "digest": "1845c72d0ea606dfd03398ae0dfae189",
+      "matches": true
+    },
+    {
+      "table": "contacts",
+      "count": 6,
+      "digest": "d9576700c595fd6a5a9aa6be2f1121d0",
+      "matches": true
+    },
+    {
+      "table": "conversation_channel_links",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "conversation_controls",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "conversation_memory_facts",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "conversation_states",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "conversation_summaries",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "conversations",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "copilot_conversations",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "copilot_messages",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "cost_events",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "countries",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "country_configuration_versions",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "cp_commissions",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "cp_project_agreements",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "credit_balances",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "credit_ledger_entries",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "credit_notes",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "crm_operational_actions",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "currencies",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "custom_fields",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "customer_health_records",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "customer_payment_proofs",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "customer_portal_invites",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "customer_support_requests",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "customer_transaction_acknowledgements",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "data_quality_issues",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "data_residency_policies",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "deal_approval_requests",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "deal_bookings",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "deal_closings",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "deal_commercial_audit_logs",
+      "count": 1,
+      "digest": "33107978825ef2ef1aad21199a13d8dc",
+      "matches": true
+    },
+    {
+      "table": "deal_commissions",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "deal_documents",
+      "count": 6,
+      "digest": "37602119ae23e0cfaa146b4a9d00006a",
+      "matches": true
+    },
+    {
+      "table": "deal_milestones",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "deal_offers",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "deal_payment_schedules",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "deal_post_sales",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "deal_reservations",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "deal_stage_history",
+      "count": 1,
+      "digest": "297bfa150c3a788fd4e43dc462e742bf",
+      "matches": true
+    },
+    {
+      "table": "deal_transactions",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "deals",
+      "count": 13,
+      "digest": "69a0265ed8ec988d1811eb3ccdca3105",
+      "matches": true
+    },
+    {
+      "table": "decision_records",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "delivery_status_records",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "demand_prediction_snapshots",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "demo_sessions",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "departments",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "developer_api_keys",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "disaster_recovery_plans",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "discovery_campaigns",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "discovery_candidates",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "discovery_evidence",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "discovery_runs",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "discovery_signals",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "discovery_sources",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "drift_alert_records",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "duplicate_candidates",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "enrichment_histories",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "enrichment_providers",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "enrichment_sources",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "entitlement_consumptions",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "entitlement_grants",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "escalations",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "event_history",
+      "count": 1,
+      "digest": "16f66f1f215aeebb7748960ce0f7eb17",
+      "matches": true
+    },
+    {
+      "table": "exchange_rate_snapshots",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "exchange_rates",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "experiment_assignments",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "experiment_conversions",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "experiment_variants",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "experiments",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "feature_flags",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "feature_vectors",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "follow_up_attributions",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "follow_up_automation_events",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "follow_up_decisions",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "follow_up_enrollments",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "follow_up_executions",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "follow_up_policies",
+      "count": 1,
+      "digest": "38d61d9a0ef5b5f626afa9b5d9802a49",
+      "matches": true
+    },
+    {
+      "table": "follow_up_rules",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "follow_up_sequence_steps",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "follow_up_sequences",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "follow_ups",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "forecast_scenario_records",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "forecast_snapshot_records",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "forecast_snapshots_v2",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "funnel_transition_records",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "health_check_results",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "holiday_calendars",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "holidays",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "identities",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "identity_aliases",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "identity_conflicts",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "identity_histories",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "identity_links",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "inbound_queue",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "incidents",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "ingestion_logs",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "insight_dismissals",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "insight_records",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "integration_credentials",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "integrations",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "intelligence_snapshots",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "inventory_availability_snapshots",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "knowledge_chunks",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "knowledge_citations",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "knowledge_collection_documents",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "knowledge_collections",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "knowledge_conflicts",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "knowledge_deletion_jobs",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "knowledge_document_versions",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "knowledge_documents",
+      "count": 6,
+      "digest": "6feacda78ef1f4918869dcbf6826123c",
+      "matches": true
+    },
+    {
+      "table": "knowledge_embeddings",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "knowledge_evaluations",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "knowledge_facts",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "knowledge_feedback",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "knowledge_freshness_policies",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "knowledge_indexes",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "knowledge_permissions",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "knowledge_processing_jobs",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "knowledge_providers",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "knowledge_queries",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "knowledge_retrievals",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "knowledge_sources",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "knowledge_verifications",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "lead_acquisition_events",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "lead_automation_states",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "lead_campaigns",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "lead_enrichments",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "lead_health_snapshots",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "lead_import_batches",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "lead_import_items",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "lead_intelligence_profiles",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "lead_notes",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "lead_predictions",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "lead_property_interests",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "lead_prospects",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "lead_recommendations",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "lead_risks",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "lead_sources",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "lead_tag_assignments",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "lead_tags",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "leads",
+      "count": 43,
+      "digest": "02bf2ea43dc4a66b9be0b2ef6ae6b2dc",
+      "matches": true
+    },
+    {
+      "table": "learning_events",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "listing_distributions",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "llm_usage",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "manager_daily_briefs",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "manual_reviews",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "market_configurations",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "market_feature_flags",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "market_rollouts",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "marketing_assets",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "marketing_campaigns",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "marketing_landing_pages",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "marketplace_installations",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "marketplace_items",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "markets",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "meeting_holds",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "meeting_outcomes",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "meeting_preparation_briefs",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "meeting_reminders",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "meetings",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "memory_audit_logs",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "memory_deletion_requests",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "memory_evidence",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "memory_objections",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "memory_property_feedback",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "memory_records",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "memory_retention_policies",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "memory_versions",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "merge_histories",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "merge_operations",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "message_attachments",
+      "count": 2,
+      "digest": "98a8be27e72638e9a56cb78562182204",
+      "matches": true
+    },
+    {
+      "table": "message_templates",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "metric_definitions",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "metric_snapshots",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "ml_model_versions",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "negotiation_rounds",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "next_best_actions",
+      "count": 1,
+      "digest": "f52291e0eaee5b6b4309f28f13511174",
+      "matches": true
+    },
+    {
+      "table": "no_show_predictions",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "notification_preferences",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "notifications",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "objection_records",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "omnichannel_conversations",
+      "count": 1,
+      "digest": "76da23d8ecb8c35c83ef8b486879484d",
+      "matches": true
+    },
+    {
+      "table": "onboarding_states",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "opportunity_health_snapshots",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "opportunity_stage_history",
+      "count": 1,
+      "digest": "b6619965211b5a628612b4f5409bd113",
+      "matches": true
+    },
+    {
+      "table": "organization_invitations",
+      "count": 16,
+      "digest": "59c2ebb6ac98c3c735cadbbc566ea8d5",
+      "matches": true
+    },
+    {
+      "table": "organization_learning_profiles",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "organization_members",
+      "count": 33,
+      "digest": "8234f932a3d8bd27ea4c1105250eff23",
+      "matches": true
+    },
+    {
+      "table": "organizations",
+      "count": 34,
+      "digest": "00b7fff798ae76cced0794b369033b94",
+      "matches": true
+    },
+    {
+      "table": "original_payloads",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "outbound_queue",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "outbox_events",
+      "count": 14,
+      "digest": "afcb04ec6d69a80a0801629cbde9f763",
+      "matches": true
+    },
+    {
+      "table": "outcome_events",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "password_history",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "password_reset_tokens",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "payment_audit_logs",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "payment_orders",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "payment_refunds",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "payment_transactions",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "payment_webhook_events",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "performance_profiles",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "pilot_action_records",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "pilot_approval_items",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "pilot_audit_events",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "pilot_cohort_guards",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "pilot_evidence_records",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "pilot_human_decisions",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "pilot_metric_snapshots",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "pilot_observations",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "pilot_stage_transitions",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "pilot_tenants",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "pipeline_health_snapshots",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "pipeline_stage_configs",
+      "count": 10,
+      "digest": "af5070aaf87c1e396ab6eb51f402af8a",
+      "matches": true
+    },
+    {
+      "table": "pipeline_stages",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "plan_entitlements",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "plan_versions",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "plans",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "policy_audit_logs",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "policy_registry_entries",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "prediction_calibration_records",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "prediction_drift_records",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "prediction_explanations",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "prediction_feature_definitions",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "prediction_histories",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "prediction_inference_records",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "prediction_model_versions",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "prediction_models",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "prediction_outcome_records",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "prediction_training_datasets",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "presence_records",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "price_book_entries",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "project_buildings",
+      "count": 6,
+      "digest": "f2f7f4f3591cc3d8383aaec5779c02db",
+      "matches": true
+    },
+    {
+      "table": "project_floors",
+      "count": 6,
+      "digest": "26f61fb9b2027632534b2a946dfa5e4f",
+      "matches": true
+    },
+    {
+      "table": "project_launches",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "project_media",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "project_phases",
+      "count": 6,
+      "digest": "0f8abe17a670017b0c94ed477a9d02f7",
+      "matches": true
+    },
+    {
+      "table": "project_price_books",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "project_unit_status_logs",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "project_units",
+      "count": 6,
+      "digest": "0f5050c5f3b9ad93e1dc189a370b54ee",
+      "matches": true
+    },
+    {
+      "table": "prompt_versions",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "property_data_conflicts",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "property_feature_vectors",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "property_fields",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "property_listing_publications",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "property_listings",
+      "count": 4,
+      "digest": "6003a0331c1faeaa853dc3d1fa244803",
+      "matches": true
+    },
+    {
+      "table": "property_media",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "property_payment_transactions",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "property_price_history",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "property_schemas",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "property_shortlists",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "prospect_intelligence_history",
+      "count": 2,
+      "digest": "120cb61309d86a4bbad5ac56cdcb7aab",
+      "matches": true
+    },
+    {
+      "table": "prospect_intelligence_profiles",
+      "count": 1,
+      "digest": "a5c4a53a07da25815f488808bddaf1b9",
+      "matches": true
+    },
+    {
+      "table": "provider_configurations",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "provider_credentials",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "provider_health",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "qualification_audit_events",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "qualification_conflicts",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "qualification_facts",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "qualification_profiles",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "qualification_requirement_policies",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "qualification_snapshots",
+      "count": 12,
+      "digest": "04026075fc3fbc6f54bb1f17d1d27d98",
+      "matches": true
+    },
+    {
+      "table": "raw_communication_events",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "rbac_permissions",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "rbac_role_permissions",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "rbac_roles",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "real_estate_developers",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "real_estate_projects",
+      "count": 6,
+      "digest": "7257c8af3de66e62944b3e868f977713",
+      "matches": true
+    },
+    {
+      "table": "recommendation_business_rules",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "recommendation_comparisons",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "recommendation_configurations",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "recommendation_experiments",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "recommendation_explanations",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "recommendation_features",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "recommendation_feedback",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "recommendation_histories",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "recommendation_items",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "recommendation_model_versions",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "recommendation_quality_snapshots",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "recommendation_scores",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "recommendation_simulations",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "recommendations",
+      "count": 3,
+      "digest": "5232bf1817d0eb542dd0e2f5e882b3b8",
+      "matches": true
+    },
+    {
+      "table": "regional_pipeline_stages",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "regional_pipelines",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "revenue_anomalies",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "revenue_events",
+      "count": 7,
+      "digest": "c03f5b8ef21c5eaf8ad8b8d728be023b",
+      "matches": true
+    },
+    {
+      "table": "revenue_feedback_logs",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "revenue_forecasts",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "revenue_funnel_snapshots",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "revenue_leakage_events",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "revenue_leakage_events_v2",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "revenue_leakage_records",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "revenue_opportunities",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "revenue_reconciliation_records",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "sales_cycle_prediction_snapshots",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "sales_insights",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "sales_loop_audit_entries",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "sales_loop_dead_letters",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "sales_loop_events",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "sales_outcome_edges",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "sales_pipelines",
+      "count": 1,
+      "digest": "782c235deeec5b4fbbb2259db64a050b",
+      "matches": true
+    },
+    {
+      "table": "saved_searches",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "scheduling_meetings",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "scores",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "scoring_rules",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "search_history",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "search_index_metadata",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "search_rankings",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "settings",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "similarity_scores",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "site_visit_outcomes",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "site_visits",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "sla_breaches",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "sla_instances",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "sla_policies",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "source_attributions",
+      "count": 1,
+      "digest": "e929d54f85ea060ed3dfca6333824eab",
+      "matches": true
+    },
+    {
+      "table": "subscription_items",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "subscriptions",
+      "count": 6,
+      "digest": "237902547a57ff161de15fd282e8eea8",
+      "matches": true
+    },
+    {
+      "table": "support_tickets",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "system_health_snapshots",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "tasks",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "template_variables",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "tenant_activations",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "timeline_events",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "token_blacklist",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "tool_executions",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "tracking_links",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "translations",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "typing_events",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "unified_conversations",
+      "count": 13,
+      "digest": "ead7938971c9b93eea8e18af9d5e3345",
+      "matches": true
+    },
+    {
+      "table": "unified_messages",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "unit_economics_records",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "unit_economics_snapshots",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "unit_holds",
+      "count": 2,
+      "digest": "cbc174be5283d4bb349c19a01fb72b95",
+      "matches": true
+    },
+    {
+      "table": "usage_aggregates",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "usage_events",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "usage_meters",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "users",
+      "count": 7,
+      "digest": "3e3751170e8350af52b9f28bb3b45f9c",
+      "matches": true
+    },
+    {
+      "table": "viewings",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "webhook_deliveries",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "webhook_event_claims",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "webhook_subscriptions",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "workflow_approvals",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "workflow_definitions",
+      "count": 6,
+      "digest": "d2c89ad51763ec9f35cf3231d112cd31",
+      "matches": true
+    },
+    {
+      "table": "workflow_execution_locks",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "workflow_instances",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "workflow_node_executions",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "workflow_templates",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "workflow_versions",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "workflow_wait_states",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    },
+    {
+      "table": "workspaces",
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e",
+      "matches": true
+    }
+  ],
+  "schema_checks": {
+    "columns": {
+      "count": 6085,
+      "matches": true
+    },
+    "indexes": {
+      "count": 2232,
+      "matches": true
+    },
+    "constraints": {
+      "count": 865,
+      "matches": false,
+      "source_only": [
+        [
+          "brokers",
+          "ck_brokers_onboarding_status",
+          "CHECK (((onboarding_status)::text = ANY ((ARRAY['AUTHENTICATED_NOT_ONBOARDED'::character varying, 'ONBOARDING_IN_PROGRESS'::character varying, 'ONBOARDED'::character varying, 'SUSPENDED'::character varying])::text[])))"
+        ],
+        [
+          "brokers",
+          "ck_brokers_subscription_plan",
+          "CHECK (((subscription_plan IS NULL) OR ((subscription_plan)::text = ANY ((ARRAY['monthly'::character varying, 'annual'::character varying, 'starter'::character varying, 'professional'::character varying, 'starter_monthly'::character varying, 'starter_annual'::character varying, 'pro_monthly'::character varying, 'pro_annual'::character varying, 'premium_custom'::character varying])::text[]))))"
+        ],
+        [
+          "brokers",
+          "ck_brokers_subscription_status",
+          "CHECK (((subscription_status)::text = ANY ((ARRAY['trial'::character varying, 'active'::character varying, 'paused'::character varying, 'past_due'::character varying, 'cancelled'::character varying, 'expired'::character varying])::text[])))"
+        ],
+        [
+          "consent_records",
+          "ck_consent_records_status",
+          "CHECK (((status)::text = ANY ((ARRAY['GRANTED'::character varying, 'DENIED'::character varying, 'WITHDRAWN'::character varying, 'EXPIRED'::character varying])::text[])))"
+        ],
+        [
+          "conversations",
+          "ck_conversations_direction",
+          "CHECK (((direction)::text = ANY ((ARRAY['inbound'::character varying, 'outbound'::character varying])::text[])))"
+        ],
+        [
+          "conversations",
+          "ck_conversations_message_type",
+          "CHECK (((message_type)::text = ANY ((ARRAY['text'::character varying, 'image'::character varying, 'template'::character varying])::text[])))"
+        ],
+        [
+          "conversations",
+          "ck_conversations_sender_type",
+          "CHECK (((sender_type)::text = ANY ((ARRAY['bot'::character varying, 'lead'::character varying, 'broker'::character varying])::text[])))"
+        ],
+        [
+          "countries",
+          "ck_countries_launch_status",
+          "CHECK (((launch_status)::text = ANY ((ARRAY['PLANNED'::character varying, 'INTERNAL'::character varying, 'BETA'::character varying, 'ACTIVE'::character varying, 'SUSPENDED'::character varying])::text[])))"
+        ],
+        [
+          "follow_ups",
+          "ck_follow_ups_status",
+          "CHECK (((status)::text = ANY ((ARRAY['scheduled'::character varying, 'sent'::character varying, 'cancelled'::character varying, 'failed'::character varying])::text[])))"
+        ],
+        [
+          "leads",
+          "ck_leads_loan_status",
+          "CHECK (((loan_status IS NULL) OR ((loan_status)::text = ANY ((ARRAY['pre_approved'::character varying, 'in_process'::character varying, 'not_started'::character varying])::text[]))))"
+        ],
+        [
+          "leads",
+          "ck_leads_score",
+          "CHECK (((score)::text = ANY ((ARRAY['hot'::character varying, 'warm'::character varying, 'cold'::character varying, 'unqualified'::character varying, 'pending'::character varying])::text[])))"
+        ],
+        [
+          "leads",
+          "ck_leads_status",
+          "CHECK (((status)::text = ANY ((ARRAY['pending'::character varying, 'active'::character varying, 'qualified'::character varying, 'converted'::character varying, 'lost'::character varying])::text[])))"
+        ],
+        [
+          "leads",
+          "ck_leads_timeline",
+          "CHECK (((timeline IS NULL) OR ((timeline)::text = ANY ((ARRAY['immediate'::character varying, '1_month'::character varying, '3_months'::character varying, '6_months'::character varying])::text[]))))"
+        ],
+        [
+          "leads",
+          "ck_leads_transaction_type",
+          "CHECK (((transaction_type IS NULL) OR ((transaction_type)::text = ANY ((ARRAY['buy'::character varying, 'rent'::character varying, 'lease'::character varying])::text[]))))"
+        ],
+        [
+          "scores",
+          "ck_scores_score",
+          "CHECK (((score)::text = ANY ((ARRAY['hot'::character varying, 'warm'::character varying, 'cold'::character varying])::text[])))"
+        ],
+        [
+          "subscriptions",
+          "ck_subscriptions_status",
+          "CHECK (((status)::text = ANY ((ARRAY['created'::character varying, 'active'::character varying, 'paused'::character varying, 'past_due'::character varying, 'cancelled'::character varying, 'completed'::character varying, 'expired'::character varying])::text[])))"
+        ]
+      ],
+      "restore_only": [
+        [
+          "brokers",
+          "ck_brokers_onboarding_status",
+          "CHECK (((onboarding_status)::text = ANY (ARRAY[('AUTHENTICATED_NOT_ONBOARDED'::character varying)::text, ('ONBOARDING_IN_PROGRESS'::character varying)::text, ('ONBOARDED'::character varying)::text, ('SUSPENDED'::character varying)::text])))"
+        ],
+        [
+          "brokers",
+          "ck_brokers_subscription_plan",
+          "CHECK (((subscription_plan IS NULL) OR ((subscription_plan)::text = ANY (ARRAY[('monthly'::character varying)::text, ('annual'::character varying)::text, ('starter'::character varying)::text, ('professional'::character varying)::text, ('starter_monthly'::character varying)::text, ('starter_annual'::character varying)::text, ('pro_monthly'::character varying)::text, ('pro_annual'::character varying)::text, ('premium_custom'::character varying)::text]))))"
+        ],
+        [
+          "brokers",
+          "ck_brokers_subscription_status",
+          "CHECK (((subscription_status)::text = ANY (ARRAY[('trial'::character varying)::text, ('active'::character varying)::text, ('paused'::character varying)::text, ('past_due'::character varying)::text, ('cancelled'::character varying)::text, ('expired'::character varying)::text])))"
+        ],
+        [
+          "consent_records",
+          "ck_consent_records_status",
+          "CHECK (((status)::text = ANY (ARRAY[('GRANTED'::character varying)::text, ('DENIED'::character varying)::text, ('WITHDRAWN'::character varying)::text, ('EXPIRED'::character varying)::text])))"
+        ],
+        [
+          "conversations",
+          "ck_conversations_direction",
+          "CHECK (((direction)::text = ANY (ARRAY[('inbound'::character varying)::text, ('outbound'::character varying)::text])))"
+        ],
+        [
+          "conversations",
+          "ck_conversations_message_type",
+          "CHECK (((message_type)::text = ANY (ARRAY[('text'::character varying)::text, ('image'::character varying)::text, ('template'::character varying)::text])))"
+        ],
+        [
+          "conversations",
+          "ck_conversations_sender_type",
+          "CHECK (((sender_type)::text = ANY (ARRAY[('bot'::character varying)::text, ('lead'::character varying)::text, ('broker'::character varying)::text])))"
+        ],
+        [
+          "countries",
+          "ck_countries_launch_status",
+          "CHECK (((launch_status)::text = ANY (ARRAY[('PLANNED'::character varying)::text, ('INTERNAL'::character varying)::text, ('BETA'::character varying)::text, ('ACTIVE'::character varying)::text, ('SUSPENDED'::character varying)::text])))"
+        ],
+        [
+          "follow_ups",
+          "ck_follow_ups_status",
+          "CHECK (((status)::text = ANY (ARRAY[('scheduled'::character varying)::text, ('sent'::character varying)::text, ('cancelled'::character varying)::text, ('failed'::character varying)::text])))"
+        ],
+        [
+          "leads",
+          "ck_leads_loan_status",
+          "CHECK (((loan_status IS NULL) OR ((loan_status)::text = ANY (ARRAY[('pre_approved'::character varying)::text, ('in_process'::character varying)::text, ('not_started'::character varying)::text]))))"
+        ],
+        [
+          "leads",
+          "ck_leads_score",
+          "CHECK (((score)::text = ANY (ARRAY[('hot'::character varying)::text, ('warm'::character varying)::text, ('cold'::character varying)::text, ('unqualified'::character varying)::text, ('pending'::character varying)::text])))"
+        ],
+        [
+          "leads",
+          "ck_leads_status",
+          "CHECK (((status)::text = ANY (ARRAY[('pending'::character varying)::text, ('active'::character varying)::text, ('qualified'::character varying)::text, ('converted'::character varying)::text, ('lost'::character varying)::text])))"
+        ],
+        [
+          "leads",
+          "ck_leads_timeline",
+          "CHECK (((timeline IS NULL) OR ((timeline)::text = ANY (ARRAY[('immediate'::character varying)::text, ('1_month'::character varying)::text, ('3_months'::character varying)::text, ('6_months'::character varying)::text]))))"
+        ],
+        [
+          "leads",
+          "ck_leads_transaction_type",
+          "CHECK (((transaction_type IS NULL) OR ((transaction_type)::text = ANY (ARRAY[('buy'::character varying)::text, ('rent'::character varying)::text, ('lease'::character varying)::text]))))"
+        ],
+        [
+          "scores",
+          "ck_scores_score",
+          "CHECK (((score)::text = ANY (ARRAY[('hot'::character varying)::text, ('warm'::character varying)::text, ('cold'::character varying)::text])))"
+        ],
+        [
+          "subscriptions",
+          "ck_subscriptions_status",
+          "CHECK (((status)::text = ANY (ARRAY[('created'::character varying)::text, ('active'::character varying)::text, ('paused'::character varying)::text, ('past_due'::character varying)::text, ('cancelled'::character varying)::text, ('completed'::character varying)::text, ('expired'::character varying)::text])))"
+        ]
+      ],
+      "textual_difference": "pg_dump moved varchar-array-to-text casts onto individual string constants",
+      "normalized_and_behavior_matches": true,
+      "truth_table_cases": 102
+    }
+  },
+  "all_match": true
+}

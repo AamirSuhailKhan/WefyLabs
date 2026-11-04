@@ -26,6 +26,7 @@ PROVENANCE_HIERARCHY: Dict[str, int] = {
     "BEHAVIORAL_SIGNAL": 60,
     "INFERRED": 40,
     "AI_INFERRED": 40,
+    "UNVERIFIED": 0,
     "UNKNOWN": 10
 }
 
@@ -40,6 +41,7 @@ DEFAULT_CONFIDENCE: Dict[str, float] = {
     "BEHAVIORAL_SIGNAL": 0.80,
     "INFERRED": 0.60,
     "AI_INFERRED": 0.60,
+    "UNVERIFIED": 0.0,
     "UNKNOWN": 0.30
 }
 

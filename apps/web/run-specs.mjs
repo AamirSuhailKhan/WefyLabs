@@ -6,6 +6,8 @@ let totalSuites = 0;
 let totalTests = 0;
 let passedTests = 0;
 let failedTests = 0;
+let failedSuites = 0;
+let failedImports = 0;
 let currentSuite = '';
 
 function deepEqual(a, b) {
@@ -28,6 +30,7 @@ globalThis.describe = function(name, fn) {
   try {
     fn();
   } catch (err) {
+    failedSuites++;
     console.error(`Suite error in "${name}":`, err);
   }
 };
@@ -174,6 +177,7 @@ for (const file of specFiles) {
   try {
     await import(`file://${file.replace(/\\/g, '/')}`);
   } catch (err) {
+    failedImports++;
     console.error(`Error loading ${rel}:`, err);
   }
 }
@@ -186,9 +190,10 @@ console.log(`Suites: ${totalSuites}`);
 console.log(`Total Specs: ${totalTests}`);
 console.log(`Passed: ${passedTests}`);
 console.log(`Failed: ${failedTests}`);
+console.log(`Suite failures: ${failedSuites}; import failures: ${failedImports}`);
 console.log(`============================================================`);
 
-if (failedTests > 0) {
+if (failedTests > 0 || failedSuites > 0 || failedImports > 0 || totalTests === 0) {
   process.exit(1);
 } else {
   process.exit(0);

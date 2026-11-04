@@ -40,6 +40,17 @@ from app.modules.follow_up.ai_reengagement.reengagement_service import Reengagem
 from app.modules.copilot.tools.tool_registry import COPILOT_TOOL_REGISTRY
 
 
+@pytest.fixture
+async def briefing_tenant(db_session, test_broker, test_lead):
+    from app.models.organization import Organization, OrganizationMember
+    org = Organization(id=test_broker.id, name="Synthetic briefing tenant", slug="briefing-" + uuid.uuid4().hex)
+    db_session.add(org); await db_session.flush()
+    db_session.add(OrganizationMember(organization_id=org.id, broker_id=test_broker.id, role="owner"))
+    test_lead.organization_id = org.id
+    await db_session.commit()
+    return org
+
+
 # ─── 1. Rule Engine & Condition Evaluation Tests ───────────────────────────────
 
 @pytest.mark.asyncio
@@ -448,7 +459,7 @@ async def test_grounded_reengagement_draft(test_lead: Lead):
 
 
 @pytest.mark.asyncio
-async def test_daily_briefing_live_counts(db_session: AsyncSession, test_broker: Broker, test_lead: Lead):
+async def test_daily_briefing_live_counts(db_session: AsyncSession, test_broker: Broker, test_lead: Lead, briefing_tenant):
     briefing_service = BriefingService(db_session)
 
     # Add 1 task due today, 1 overdue task, 1 meeting today
@@ -458,6 +469,7 @@ async def test_daily_briefing_live_counts(db_session: AsyncSession, test_broker:
         broker_id=test_broker.id,
         lead_id=test_lead.id,
         title="Due today task",
+        organization_id=str(briefing_tenant.id),
         due_at=now,
         status="pending"
     )
@@ -466,6 +478,7 @@ async def test_daily_briefing_live_counts(db_session: AsyncSession, test_broker:
         broker_id=test_broker.id,
         lead_id=test_lead.id,
         title="Overdue task",
+        organization_id=str(briefing_tenant.id),
         due_at=now - timedelta(hours=5),
         status="pending"
     )
@@ -474,7 +487,8 @@ async def test_daily_briefing_live_counts(db_session: AsyncSession, test_broker:
         broker_id=test_broker.id,
         lead_id=test_lead.id,
         title="Site Visit",
-        scheduled_at=now + timedelta(hours=2),
+        organization_id=str(briefing_tenant.id),
+        scheduled_at=now,
         status="scheduled"
     )
     db_session.add_all([t_due, t_overdue, meeting])
@@ -490,7 +504,7 @@ async def test_daily_briefing_live_counts(db_session: AsyncSession, test_broker:
 # ─── 8. Copilot Follow-Up Tools Tests ──────────────────────────────────────────
 
 @pytest.mark.asyncio
-async def test_copilot_followup_tools(db_session: AsyncSession, test_broker: Broker, test_lead: Lead):
+async def test_copilot_followup_tools(db_session: AsyncSession, test_broker: Broker, test_lead: Lead, briefing_tenant):
     # 1. list_due_followups
     list_tool = COPILOT_TOOL_REGISTRY["list_due_followups"]
     res_list = await list_tool.handler(db_session, test_broker, {})

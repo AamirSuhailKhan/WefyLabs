@@ -1,4 +1,4 @@
-# Environment — never commit real credentials
+# Environment ï¿½ never commit real credentials
 .env
 .env.local
 .env.*.local
@@ -41,3 +41,8 @@ htmlcov/
 # Database Backups & Dumps
 backups/
 *.dump
+
+.next-master/
+
+# Local-only synthetic verification service settings
+scratch/master-*.env

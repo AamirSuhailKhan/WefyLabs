@@ -13,6 +13,20 @@ from app.config import settings
 
 health_router = APIRouter(prefix="/health", tags=["Health & Monitoring"])
 
+_health_redis = None
+
+def _get_health_redis():
+    global _health_redis
+    if _health_redis is None:
+        import redis.asyncio as aioredis
+        _health_redis = aioredis.from_url(
+            settings.REDIS_URL,
+            socket_connect_timeout=2,
+            socket_timeout=2,
+            max_connections=15
+        )
+    return _health_redis
+
 
 @health_router.get("/liveness", status_code=status.HTTP_200_OK)
 @health_router.get("/live", status_code=status.HTTP_200_OK)
@@ -51,14 +65,19 @@ async def readiness_check():
 
     async def _check_redis() -> bool:
         try:
-            _redis = aioredis.from_url(settings.REDIS_URL, socket_connect_timeout=2)
-            await _redis.ping()
-            await _redis.aclose()
+            client = _get_health_redis()
+            await client.ping()
             return True
         except Exception:
             return False
 
-    db_ok, redis_ok = await asyncio.gather(_check_db(), _check_redis())
+    async def bounded(check):
+        try:
+            return await asyncio.wait_for(check(), timeout=3)
+        except TimeoutError:
+            return False
+
+    db_ok, redis_ok = await asyncio.gather(bounded(_check_db), bounded(_check_redis))
 
     is_ready = db_ok and redis_ok
     status_code = status.HTTP_200_OK if is_ready else status.HTTP_503_SERVICE_UNAVAILABLE
@@ -157,9 +176,8 @@ async def dependency_health_registry():
     redis_ok = False
     redis_ms = None
     try:
-        _redis = aioredis.from_url(settings.REDIS_URL, socket_connect_timeout=2)
-        await _redis.ping()
-        await _redis.aclose()
+        client = _get_health_redis()
+        await client.ping()
         redis_ok = True
         redis_ms = round((time.perf_counter() - t1) * 1000, 2)
     except Exception:
@@ -208,7 +226,7 @@ async def deep_health_check():
 
     db_ok = False
     db_latency_ms = None
-    migration_head = "unknown"
+    migration_head = None
     outbox_stats = {"pending": 0, "failed": 0, "dead_letter": 0}
 
     # 1. Database check & latency
@@ -221,12 +239,13 @@ async def deep_health_check():
 
             # Check alembic_version if table exists
             try:
-                ver_res = await session.execute(text("SELECT version_num FROM alembic_version LIMIT 1"))
-                row = ver_res.first()
-                if row:
-                    migration_head = row[0]
+                async with session.begin_nested():
+                    ver_res = await session.execute(text("SELECT version_num FROM alembic_version LIMIT 1"))
+                    row = ver_res.first()
+                    if row:
+                        migration_head = row[0]
             except Exception:
-                migration_head = "0030_enterprise_runtime"
+                migration_head = None
 
             # Check outbox events queue if table exists
             try:
@@ -253,10 +272,9 @@ async def deep_health_check():
     redis_latency_ms = None
     try:
         t0 = time.perf_counter()
-        _redis = aioredis.from_url(settings.REDIS_URL, socket_connect_timeout=2)
-        await _redis.ping()
+        client = _get_health_redis()
+        await client.ping()
         redis_latency_ms = round((time.perf_counter() - t0) * 1000, 2)
-        await _redis.aclose()
         redis_ok = True
     except Exception:
         redis_ok = False

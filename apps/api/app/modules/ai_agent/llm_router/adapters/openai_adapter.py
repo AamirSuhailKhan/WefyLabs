@@ -49,7 +49,7 @@ class OpenAIAdapter(BaseLLMAdapter):
                 model=self._model,
             )
 
-        client = AsyncOpenAI(api_key=self._api_key)
+        client = AsyncOpenAI(api_key=self._api_key, max_retries=0, timeout=25.0)
         kwargs: Dict[str, Any] = {
             "model": self._model,
             "messages": messages,
@@ -67,10 +67,12 @@ class OpenAIAdapter(BaseLLMAdapter):
             return LLMResponse(
                 content="",
                 success=False,
-                error=str(exc),
+                error=f"OpenAI request failed ({type(exc).__name__})",
                 provider=self.provider_name,
                 model=self._model,
             )
+        finally:
+            await client.close()
         latency_ms = int((time.monotonic() - t0) * 1000)
 
         choice = response.choices[0]
@@ -111,7 +113,10 @@ class OpenAIAdapter(BaseLLMAdapter):
         try:
             from openai import AsyncOpenAI  # type: ignore
             client = AsyncOpenAI(api_key=self._api_key)
-            await client.models.list()
-            return True
+            try:
+                await client.models.list()
+                return True
+            finally:
+                await client.close()
         except Exception:
             return False

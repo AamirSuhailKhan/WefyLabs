@@ -1,531 +1,73 @@
 'use client';
-
-import React, { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Check, X, Send, Sparkles, ArrowRight, Loader2 } from 'lucide-react';
-import { useRegion } from '@/lib/i18n/region-context';
-import { formatCurrency } from '@/lib/i18n/currency';
-import { FlagIcon } from '@/components/shared/FlagIcon';
-import SectionLabel from '@/components/shared/SectionLabel';
-
+import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import { ArrowRight, Loader2, X } from 'lucide-react';
+import { getApiBase } from '@/lib/api-client';
+type Plan = { plan_id: string; name: string; amount_paise: number; period: string };
 export default function GlobalPricing() {
-  const router = useRouter();
-  const { region } = useRegion();
-  const [billingCycle, setBillingCycle] = useState<'monthly' | 'annual'>('monthly');
-  const [isContactModalOpen, setIsContactModalOpen] = useState(false);
-  const [contactSubmitted, setContactSubmitted] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState<string | null>(null);
-  const [hpTrap, setHpTrap] = useState('');
-  const [contactForm, setContactForm] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    company: '',
-    leadsPerMonth: '1000+',
-    message: '',
-  });
-
-  const discountFactor = billingCycle === 'annual' ? 0.83 : 1.0;
-  const starterPrice = Math.round(region.starterPrice * discountFactor);
-  const proPrice = Math.round(region.proPrice * discountFactor);
-
-  const handleSelectStarter = (e?: React.MouseEvent) => {
-    if (e) e.stopPropagation();
-    router.push('/register?plan=starter');
-  };
-
-  const handleSelectPro = (e?: React.MouseEvent) => {
-    if (e) e.stopPropagation();
-    router.push('/register?plan=pro');
-  };
-
-  const handleOpenCustomModal = (e?: React.MouseEvent) => {
-    if (e) e.stopPropagation();
-    setSubmitError(null);
-    setIsContactModalOpen(true);
-  };
-
-  const handleContactSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    setSubmitError(null);
-
+  const [plans, setPlans] = useState<Plan[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const [period, setPeriod] = useState('monthly');
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [form, setForm] = useState({ name: '', email: '', phone: '', company: '', message: '', allow_contact: false, _hp_trap: '' });
+  const [submitting, setSubmitting] = useState(false);
+  const submittingRef = useRef(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState('');
+  useEffect(() => {
+    const controller = new AbortController();
+    let disposed = false;
+    const deadline = setTimeout(() => controller.abort(), 10000);
+    setLoading(true); setLoadError(false);
+    fetch(getApiBase() + '/billing/plans', { signal: controller.signal, cache: 'no-store' })
+      .then(async response => {
+        if (!response.ok) throw new Error('Catalog unavailable');
+        const data: unknown = await response.json();
+        if (!Array.isArray(data) || !data.every(plan => typeof plan.plan_id === 'string' && typeof plan.name === 'string' && Number.isSafeInteger(plan.amount_paise) && plan.amount_paise >= 0 && typeof plan.period === 'string')) throw new Error('Invalid catalog');
+        setPlans(data);
+      })
+      .catch(() => { if (!disposed) setLoadError(true); })
+      .finally(() => { clearTimeout(deadline); if (!disposed) setLoading(false); });
+    return () => { disposed = true; clearTimeout(deadline); controller.abort(); };
+  }, [attempt]);
+  async function submit(event: React.FormEvent) {
+    event.preventDefault();
+    if (submittingRef.current) return;
+    submittingRef.current = true; setSubmitting(true); setError('');
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: contactForm.name,
-          email: contactForm.email,
-          phone: contactForm.phone,
-          company: contactForm.company,
-          leadsPerMonth: contactForm.leadsPerMonth,
-          message: contactForm.message,
-          _hp_trap: hpTrap,
-        }),
-      });
-
-      const result = await response.json().catch(() => ({}));
-
-      if (!response.ok || !result.success) {
-        throw new Error(result.error || `Submission failed (${response.status}). Please try again.`);
-      }
-
-      setContactSubmitted(true);
-      setTimeout(() => {
-        setIsContactModalOpen(false);
-        setContactSubmitted(false);
-        setContactForm({
-          name: '',
-          email: '',
-          phone: '',
-          company: '',
-          leadsPerMonth: '1000+',
-          message: '',
-        });
-      }, 3500);
-    } catch (err: any) {
-      setSubmitError(err?.message || 'Failed to submit quote request. Please try again.');
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
-  return (
-    <section id="pricing" className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative z-20">
-      {/* Section Header */}
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className="text-center mb-12"
-      >
-        <SectionLabel variant="pill">
-          <span>PRICING FOR {region.name.toUpperCase()}</span>
-          <FlagIcon code={region.code} className="w-4 h-3 rounded-[2px] shadow-2xs border border-black/10 inline-block shrink-0" />
-        </SectionLabel>
-
-        <h2 className="text-3xl md:text-5xl font-mono text-gray-900 font-bold tracking-tight mb-4">
-          Simple pricing. Enterprise power.
-        </h2>
-        <p className="text-base md:text-lg text-gray-600 font-sans leading-relaxed max-w-2xl mx-auto">
-          Select a plan below to start your free 15-day trial or request custom enterprise pricing.
-        </p>
-
-        {/* Billing Cycle Toggle */}
-        <div className="flex items-center justify-center mt-8">
-          <div className="inline-flex items-center gap-2 p-1.5 bg-gray-100 border border-gray-200 rounded-2xl">
-            <button
-              onClick={() => setBillingCycle('monthly')}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                billingCycle === 'monthly'
-                  ? 'bg-white text-gray-900 shadow-sm'
-                  : 'text-gray-600 hover:text-gray-900'
-              }`}
-            >
-              Monthly
-            </button>
-            <button
-              onClick={() => setBillingCycle('annual')}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
-                billingCycle === 'annual'
-                  ? 'bg-[#d4f5a4] text-black shadow-sm'
-                  : 'text-gray-600 hover:text-gray-900'
-              }`}
-            >
-              Annual
-              <span className="bg-black text-white text-[9px] px-1.5 py-0.5 rounded-full uppercase">17% OFF</span>
-            </button>
-          </div>
-        </div>
-      </motion.div>
-
-      {/* 3 Pricing Cards Grid */}
-      <div className="grid lg:grid-cols-3 md:grid-cols-2 gap-8 items-stretch">
-        
-        {/* 1. STARTER PLAN */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          onClick={handleSelectStarter}
-          className="bg-white rounded-3xl p-8 shadow-sm flex flex-col justify-between cursor-pointer transition-all border-2 border-gray-200 hover:border-gray-900 hover:shadow-xl hover:-translate-y-1 relative"
-        >
-          <div>
-            <div className="text-center mb-6">
-              <h3 className="text-sm font-bold text-gray-500 uppercase tracking-widest font-mono mb-2">STARTER</h3>
-              <div className="flex items-baseline justify-center gap-1">
-                <span className="text-5xl font-extrabold font-mono text-gray-900">
-                  {formatCurrency(starterPrice, region)}
-                </span>
-                <span className="text-sm font-sans text-gray-500">/month</span>
-              </div>
-              <div className="mt-4">
-                <span className="inline-block bg-emerald-50 text-emerald-700 text-xs font-medium px-3 py-1 rounded-full border border-emerald-200">
-                  15 day free trial · No credit card required
-                </span>
-              </div>
-              <p className="text-xs text-gray-500 mt-4 font-sans leading-relaxed">
-                Perfect for individuals and small teams getting started with AI agents.
-              </p>
-            </div>
-
-            <div className="border-t border-gray-100 pt-6">
-              <h4 className="text-xs font-bold text-gray-900 uppercase font-mono mb-4">What's Included</h4>
-              <ul className="space-y-3 text-sm text-gray-600 font-sans mb-6">
-                <li className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Whatsapp, Telegram, Web widget</span>
-                </li>
-                <li className="flex items-center gap-2.5 font-semibold text-gray-900">
-                  <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>150 Monthly AI Leads</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Up to 2 Specialised AI Agents</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Up to 2 Team Members</span>
-                </li>
-              </ul>
-
-              <h4 className="text-xs font-bold text-gray-900 uppercase font-mono mb-3">Key Features</h4>
-              <ul className="space-y-2.5 text-xs text-gray-600 font-sans mb-8">
-                <li className="flex items-center gap-2">
-                  <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                  <span>Knowledge Base & Universal Ingestion</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                  <span>AI Lead Enrichment Baseline</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <button
-            onClick={handleSelectStarter}
-            className="w-full py-3.5 px-4 border border-gray-900 bg-white text-gray-900 hover:bg-gray-900 hover:text-white transition-all font-bold text-sm rounded-xl cursor-pointer shadow-xs flex items-center justify-center gap-2"
-          >
-            SELECT STARTER PLAN →
-          </button>
-        </motion.div>
-
-        {/* 2. PROFESSIONAL PLAN */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          onClick={handleSelectPro}
-          className="bg-white rounded-3xl p-8 shadow-xl flex flex-col justify-between relative cursor-pointer transition-all border-2 border-gray-900 ring-2 ring-black/5 hover:shadow-2xl hover:-translate-y-1"
-        >
-          <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#d4f5a4] text-black text-xs font-bold font-mono px-4 py-1 rounded-full uppercase tracking-wider border border-gray-900 shadow-sm">
-            MOST POPULAR
-          </div>
-
-          <div>
-            <div className="text-center mb-6 mt-2">
-              <h3 className="text-sm font-bold text-gray-500 uppercase tracking-widest font-mono mb-2">PROFESSIONAL</h3>
-              <div className="flex items-baseline justify-center gap-1">
-                <span className="text-5xl font-extrabold font-mono text-gray-900">
-                  {formatCurrency(proPrice, region)}
-                </span>
-                <span className="text-sm font-sans text-gray-500">/month</span>
-              </div>
-              <div className="mt-4">
-                <span className="inline-block bg-emerald-50 text-emerald-700 text-xs font-medium px-3 py-1 rounded-full border border-emerald-200">
-                  15 day free trial · No credit card required
-                </span>
-              </div>
-              <p className="text-xs text-gray-500 mt-4 font-sans leading-relaxed">
-                For growing businesses that need advanced features and higher limits.
-              </p>
-            </div>
-
-            <div className="border-t border-gray-100 pt-6">
-              <h4 className="text-xs font-bold text-gray-900 uppercase font-mono mb-4">What's Included</h4>
-              <ul className="space-y-3 text-sm text-gray-600 font-sans mb-6">
-                <li className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Web widget, Telegram, Whatsapp, Api</span>
-                </li>
-                <li className="flex items-center gap-2.5 font-semibold text-gray-900">
-                  <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>500 Monthly AI Leads</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Up to 15 Specialised AI Agents</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Up to 10 Team Members</span>
-                </li>
-              </ul>
-
-              <h4 className="text-xs font-bold text-gray-900 uppercase font-mono mb-3">Key Features</h4>
-              <ul className="space-y-2.5 text-xs text-gray-600 font-sans mb-8">
-                <li className="flex items-center gap-2 font-medium text-gray-900">
-                  <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                  <span>Buyer Identity Verification (Identity Graph)</span>
-                </li>
-                <li className="flex items-center gap-2 font-medium text-gray-900">
-                  <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                  <span>AI Lead Scoring & Intent Prediction</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                  <span>Automated Follow-ups & Task Reminders</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <button
-            onClick={handleSelectPro}
-            className="w-full py-3.5 px-4 bg-[#d4f5a4] text-black hover:bg-[#c5e894] transition-colors font-bold text-sm rounded-xl cursor-pointer shadow-sm flex items-center justify-center gap-2"
-          >
-            SELECT PROFESSIONAL PLAN →
-          </button>
-        </motion.div>
-
-        {/* 3. PREMIUM / CUSTOM PLAN */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          onClick={handleOpenCustomModal}
-          className="bg-white rounded-3xl p-8 shadow-sm flex flex-col justify-between cursor-pointer transition-all border-2 border-gray-200 hover:border-gray-900 hover:shadow-xl hover:-translate-y-1 relative"
-        >
-          <div>
-            <div className="text-center mb-6">
-              <h3 className="text-sm font-bold text-gray-500 uppercase tracking-widest font-mono mb-2">PREMIUM</h3>
-              <div className="flex items-baseline justify-center gap-1">
-                <span className="text-4xl font-extrabold font-mono text-gray-900">Custom</span>
-              </div>
-              <p className="text-xs text-gray-500 mt-2 font-sans">Contact us for pricing</p>
-              <p className="text-xs text-gray-500 mt-4 font-sans leading-relaxed">
-                Custom solutions for large organizations with dedicated support.
-              </p>
-            </div>
-
-            <div className="border-t border-gray-100 pt-6">
-              <h4 className="text-xs font-bold text-gray-900 uppercase font-mono mb-4">What's Included</h4>
-              <ul className="space-y-3 text-sm text-gray-600 font-sans mb-6">
-                <li className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Api, Web widget, Telegram, Whatsapp</span>
-                </li>
-                <li className="flex items-center gap-2.5 font-semibold text-gray-900">
-                  <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Unlimited Monthly AI Leads</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Unlimited Specialised AI Agents</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Unlimited Team Members</span>
-                </li>
-              </ul>
-
-              <h4 className="text-xs font-bold text-gray-900 uppercase font-mono mb-3">Key Features</h4>
-              <ul className="space-y-2.5 text-xs text-gray-600 font-sans mb-8">
-                <li className="flex items-center gap-2 font-medium text-gray-900">
-                  <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                  <span>24/7 Dedicated Support</span>
-                </li>
-                <li className="flex items-center gap-2 font-medium text-gray-900">
-                  <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                  <span>99.9% SLA Guarantee</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                  <span>Custom AI Model Fine-tuning & Workflows</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <button
-            onClick={handleOpenCustomModal}
-            className="w-full py-3.5 px-4 border border-gray-900 bg-gray-900 text-white hover:bg-gray-800 transition-colors font-bold text-sm rounded-xl cursor-pointer shadow-sm flex items-center justify-center gap-2"
-          >
-            CONTACT SALES →
-          </button>
-        </motion.div>
-
-      </div>
-
-      <p className="text-center text-xs text-gray-500 mt-8 font-sans">
-        All prices in {region.currency} ({region.currencySymbol.trim()}). Local taxes may apply.
-      </p>
-
-      {/* Contact Sales Interactive Modal */}
-      <AnimatePresence>
-        {isContactModalOpen && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/70 backdrop-blur-md">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white rounded-3xl p-8 max-w-lg w-full shadow-2xl relative border border-gray-200 text-gray-900"
-            >
-              <button
-                onClick={() => setIsContactModalOpen(false)}
-                className="absolute top-6 right-6 text-gray-400 hover:text-gray-700 cursor-pointer p-1 rounded-full hover:bg-gray-100"
-              >
-                <X className="w-5 h-5" />
-              </button>
-
-              {contactSubmitted ? (
-                <div className="text-center py-8">
-                  <div className="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <Check className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-xl font-bold font-mono text-gray-900 mb-2">Request Received!</h3>
-                  <p className="text-sm text-gray-600 font-sans">
-                    Thank you for reaching out. Our enterprise team will contact you within 2 hours with a custom pricing proposal.
-                  </p>
-                </div>
-              ) : (
-                <>
-                  <div className="mb-6">
-                    <div className="inline-flex items-center gap-2 bg-[#d4f5a4] text-black text-xs font-bold font-mono px-3 py-1 rounded-full uppercase mb-3">
-                      <Sparkles className="w-3.5 h-3.5" />
-                      ENTERPRISE CUSTOM PLAN
-                    </div>
-                    <h3 className="text-2xl font-bold font-mono text-gray-900">Request Custom Pricing</h3>
-                    <p className="text-xs text-gray-600 mt-1 font-sans">
-                      Get a tailored package for your agency in {region.name}.
-                    </p>
-                  </div>
-
-                  <form onSubmit={handleContactSubmit} className="space-y-4 font-sans text-sm">
-                    {submitError && (
-                      <div className="p-3 bg-red-50 border border-red-200 rounded-xl text-xs text-red-700 font-sans leading-relaxed">
-                        ⚠️ {submitError}
-                      </div>
-                    )}
-
-                    {/* Anti-spam bot honeypot - hidden from real users */}
-                    <input
-                      type="text"
-                      name="_hp_trap"
-                      value={hpTrap}
-                      onChange={(e) => setHpTrap(e.target.value)}
-                      className="hidden"
-                      tabIndex={-1}
-                      autoComplete="off"
-                    />
-
-                    <div>
-                      <label className="block text-xs font-bold text-gray-700 mb-1 uppercase font-mono">Full Name *</label>
-                      <input
-                        type="text"
-                        required
-                        value={contactForm.name}
-                        onChange={(e) => setContactForm({ ...contactForm, name: e.target.value })}
-                        placeholder="e.g. Sarah Jenkins"
-                        className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-black focus:outline-none text-gray-900"
-                      />
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-3">
-                      <div>
-                        <label className="block text-xs font-bold text-gray-700 mb-1 uppercase font-mono">Email *</label>
-                        <input
-                          type="email"
-                          required
-                          value={contactForm.email}
-                          onChange={(e) => setContactForm({ ...contactForm, email: e.target.value })}
-                          placeholder="sarah@agency.com"
-                          className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-black focus:outline-none text-gray-900"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-xs font-bold text-gray-700 mb-1 uppercase font-mono">Phone *</label>
-                        <input
-                          type="tel"
-                          required
-                          value={contactForm.phone}
-                          onChange={(e) => setContactForm({ ...contactForm, phone: e.target.value })}
-                          placeholder="+1 (555) 000-0000"
-                          className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-black focus:outline-none text-gray-900"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-3">
-                      <div>
-                        <label className="block text-xs font-bold text-gray-700 mb-1 uppercase font-mono">Agency / Company</label>
-                        <input
-                          type="text"
-                          value={contactForm.company}
-                          onChange={(e) => setContactForm({ ...contactForm, company: e.target.value })}
-                          placeholder="Apex Real Estate"
-                          className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-black focus:outline-none text-gray-900"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-xs font-bold text-gray-700 mb-1 uppercase font-mono">Expected Monthly Leads</label>
-                        <select
-                          value={contactForm.leadsPerMonth}
-                          onChange={(e) => setContactForm({ ...contactForm, leadsPerMonth: e.target.value })}
-                          className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-black focus:outline-none text-gray-900 bg-white"
-                        >
-                          <option value="1000-2500">1,000 – 2,500 leads/mo</option>
-                          <option value="2500-5000">2,500 – 5,000 leads/mo</option>
-                          <option value="5000-10000">5,000 – 10,000 leads/mo</option>
-                          <option value="10000+">10,000+ leads/mo</option>
-                        </select>
-                      </div>
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-bold text-gray-700 mb-1 uppercase font-mono">Custom Requirements</label>
-                      <textarea
-                        rows={3}
-                        value={contactForm.message}
-                        onChange={(e) => setContactForm({ ...contactForm, message: e.target.value })}
-                        placeholder="Tell us about your team size, custom AI integration needs, or regional requirements..."
-                        className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl focus:ring-2 focus:ring-black focus:outline-none text-gray-900"
-                      />
-                    </div>
-
-                    <button
-                      type="submit"
-                      disabled={isSubmitting}
-                      className="w-full py-3.5 px-4 bg-gray-900 text-white font-bold text-sm rounded-xl hover:bg-gray-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-md cursor-pointer flex items-center justify-center gap-2"
-                    >
-                      {isSubmitting ? (
-                        <>
-                          <Loader2 className="w-4 h-4 animate-spin" />
-                          <span>SENDING INQUIRY...</span>
-                        </>
-                      ) : (
-                        <>
-                          <Send className="w-4 h-4" />
-                          <span>SUBMIT CUSTOM QUOTE REQUEST</span>
-                        </>
-                      )}
-                    </button>
-                  </form>
-                </>
-              )}
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
-    </section>
-  );
+      const response = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form), signal: AbortSignal.timeout(15000) });
+      const body = await response.json().catch(() => ({}));
+      if (!response.ok || body.success !== true) throw new Error(typeof body.error === 'string' ? body.error : 'Your request could not be saved. Please try again.');
+      setSubmitted(true);
+    } catch (failure) {
+      setError(failure instanceof Error && failure.name !== 'TimeoutError' ? failure.message : 'The request timed out. Your details are still here; please try again.');
+    } finally { submittingRef.current = false; setSubmitting(false); }
+  }
+  const visiblePlans = plans.filter(plan => plan.period === period);
+  return <section id="pricing" className="marketing-section mx-auto max-w-6xl px-5 sm:px-8" aria-labelledby="pricing-heading">
+    <p className="marketing-eyebrow">PLANS FOR YOUR WORKSPACE</p>
+    <h2 id="pricing-heading" className="marketing-heading mt-4">Start with a clearer working day.</h2>
+    <p className="mt-4 max-w-2xl text-sm leading-7 text-[var(--ink-secondary)]">Current subscription prices from our billing catalog, shown in INR. New accounts receive a seven-day trial. Integrations require configuration; review plan limits in your workspace before subscribing.</p>
+    <div className="inline-flex gap-2 mt-7 rounded-xl border border-[var(--warm-border)] p-1" aria-label="Billing period">
+      {['monthly', 'annual'].map(value => <button key={value} type="button" aria-pressed={period === value} onClick={() => setPeriod(value)} className={'min-h-11 px-5 rounded-lg text-sm capitalize ' + (period === value ? 'bg-[var(--ink)] text-white' : '')}>{value}</button>)}
+    </div>
+    {loading ? <p role="status" className="mt-8 py-12">Loading current plans…</p> : loadError ? <div role="alert" className="marketing-surface p-6 mt-8"><p>Prices are temporarily unavailable.</p><button type="button" className="mt-4 underline underline-offset-4 text-sm" onClick={() => setAttempt(value => value + 1)}>Try again</button></div> : visiblePlans.length === 0 ? <p className="mt-8">No plans are listed for this billing period.</p> : <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-8">{visiblePlans.map(plan => <article key={plan.plan_id} className="marketing-surface p-6 flex flex-col"><h3 className="font-semibold text-lg">{plan.name}</h3><p className="font-mono font-bold text-3xl mt-7">{new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 2 }).format(plan.amount_paise / 100)}</p><p className="text-sm text-[var(--ink-muted)] mt-2">{plan.period === 'annual' ? 'per year, billed annually' : 'per month'}</p><p className="text-sm leading-7 text-[var(--ink-secondary)] mt-6 mb-7">A connected workspace for real estate operations. Review plan entitlements and provider availability before purchasing.</p><Link href="/register" className="btn-outline mt-auto gap-2 justify-center">CREATE ACCOUNT <ArrowRight size={15} aria-hidden="true" /></Link></article>)}</div>}
+    <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5 border-t border-[var(--warm-border)] pt-7"><p className="text-sm text-[var(--ink-secondary)]">Need help planning a team workspace?</p><button type="button" onClick={() => { setError(''); dialog.current?.showModal(); }} className="btn-outline self-start">REQUEST A QUOTE</button></div>
+    <dialog ref={dialog} className="w-[calc(100%_-_2rem)] max-w-lg max-h-[90dvh] overflow-y-auto rounded-2xl border border-[var(--warm-border)] bg-[var(--card)] p-6 sm:p-8 backdrop:bg-black/40" aria-labelledby="quote-title">
+      <div className="flex items-center justify-between gap-4"><h3 id="quote-title" className="text-xl font-semibold">Plan your workspace</h3><button type="button" onClick={() => dialog.current?.close()} aria-label="Close quote request" className="p-3 -mr-3"><X size={20} /></button></div>
+      {submitted ? <div role="status" className="py-8"><p className="font-semibold">Your request has been saved.</p><p className="mt-3 text-sm leading-7 text-[var(--ink-secondary)]">Thank you. We have your details for this enquiry.</p><button type="button" className="btn-outline mt-6" onClick={() => dialog.current?.close()}>CLOSE</button></div> : <form onSubmit={submit} className="mt-6 space-y-4">
+        <div><label htmlFor="quote-name" className="text-sm font-medium">Full name *</label><input id="quote-name" autoComplete="name" required maxLength={255} value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} className="mt-2 w-full rounded-lg border border-[var(--warm-border)] p-3 bg-white" /></div>
+        <div><label htmlFor="quote-email" className="text-sm font-medium">Work email *</label><input id="quote-email" type="email" autoComplete="email" required maxLength={254} value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} className="mt-2 w-full rounded-lg border border-[var(--warm-border)] p-3 bg-white" /></div>
+        <div><label htmlFor="quote-phone" className="text-sm font-medium">Phone (optional)</label><input id="quote-phone" type="tel" autoComplete="tel" maxLength={32} value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} className="mt-2 w-full rounded-lg border border-[var(--warm-border)] p-3 bg-white" /></div>
+        <div><label htmlFor="quote-company" className="text-sm font-medium">Company (optional)</label><input id="quote-company" autoComplete="organization" maxLength={255} value={form.company} onChange={e => setForm({ ...form, company: e.target.value })} className="mt-2 w-full rounded-lg border border-[var(--warm-border)] p-3 bg-white" /></div>
+        <div><label htmlFor="quote-message" className="text-sm font-medium">What does your team need?</label><textarea id="quote-message" rows={3} maxLength={4000} value={form.message} onChange={e => setForm({ ...form, message: e.target.value })} className="mt-2 w-full rounded-lg border border-[var(--warm-border)] p-3 bg-white" /></div>
+        <input className="hidden" aria-hidden="true" tabIndex={-1} autoComplete="off" name="website_url_hp" value={form._hp_trap} onChange={e => setForm({ ...form, _hp_trap: e.target.value })} />
+        <label className="flex gap-3 items-start text-sm leading-6"><input type="checkbox" required className="mt-1.5" checked={form.allow_contact} onChange={e => setForm({ ...form, allow_contact: e.target.checked })} />You may contact me by email about this enquiry.</label>
+        {error && <p role="alert" className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg p-3">{error}</p>}
+        <button type="submit" disabled={submitting} className="btn-lime w-full justify-center gap-2 disabled:opacity-60">{submitting ? <><Loader2 size={16} className="animate-spin" />SAVING REQUEST…</> : 'SEND REQUEST'}</button>
+      </form>}
+    </dialog>
+  </section>;
 }

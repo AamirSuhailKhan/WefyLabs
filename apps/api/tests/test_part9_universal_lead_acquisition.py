@@ -19,6 +19,7 @@ from unittest.mock import patch
 from sqlalchemy import select
 
 from app.models.broker import Broker
+from app.models.organization import Organization, OrganizationMember
 from app.models.lead import Lead
 from app.models.acquisition_models import SourceAttribution, LeadAcquisitionEvent
 from app.models.identity_models import Identity, IdentityLink
@@ -66,6 +67,12 @@ async def brokers(db_session, tenant_a_id, tenant_b_id):
         city="Dubai"
     )
     db_session.add_all([broker_a, broker_b])
+    await db_session.flush()
+    for broker in (broker_a, broker_b):
+        db_session.add(Organization(id=broker.id, name="Synthetic persisted tenant", slug="intake-" + broker.id.hex))
+    await db_session.flush()
+    for broker in (broker_a, broker_b):
+        db_session.add(OrganizationMember(organization_id=broker.id, broker_id=broker.id, role="owner"))
     await db_session.commit()
     return broker_a, broker_b
 
@@ -221,7 +228,7 @@ async def test_repeat_lead_attribution_immutability(db_session, brokers):
         utm_campaign="summer_upgrade_promo",
         requirements={"property_type": "3bhk", "budget_max": 14000000}
     )
-    res2 = await service.ingest_lead(str(broker_a.id), payload2)
+    res2 = await service.ingest_lead(str(broker_a.id), payload2, actor_id=str(broker_a.id))
     assert res2.lead_id == res1.lead_id
     assert res2.identity_outcome == "UPDATE_EXISTING_LEAD"
 
@@ -293,6 +300,8 @@ async def test_lead_loss_prevention_on_downstream_failure(db_session, brokers):
 async def test_csv_bulk_import_integration(db_session, brokers):
     """CSV Lead Import must route rows through UniversalIntakeService."""
     broker_a, _ = brokers
+    organization = await db_session.get(Organization, broker_a.id)
+    assert organization is not None
     csv_service = OnboardingCsvImportService(db_session)
 
     dto = CsvImportCommitDTO(
@@ -447,7 +456,7 @@ async def test_public_capture_controller_honeypot_and_token(db_session, brokers)
 
 @pytest.mark.asyncio
 async def test_public_conversation_lead_capture_bridge(db_session, brokers):
-    """Anonymous AI chat visitor submits contact details -> links conversation to canonical lead."""
+    """Public contact capture persists the inquiry without inventing verified association."""
     broker_a, _ = brokers
     from app.models.acquisition_models import LeadSource
     from app.models.communication_models import OmnichannelConversation
@@ -507,6 +516,8 @@ async def test_public_conversation_lead_capture_bridge(db_session, brokers):
     assert lead is not None
     assert lead.name == "Rohan Varma"
 
-    # Conversation must be linked to the newly created canonical lead
+    # Contact submission alone cannot authorize taking over a conversation.
     await db_session.refresh(conv)
-    assert conv.lead_id == str(lead.id)
+    assert conv.lead_id == "pending_unassigned"
+    assert res.data["conversation_id"] is None
+    assert res.data["association_status"] == "pending_verification"

@@ -15,10 +15,11 @@ from fastapi import APIRouter, Depends, Query, Request, HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_db
-from app.dependencies import get_current_broker, get_optional_broker
+from app.dependencies import get_current_broker, get_optional_broker, get_current_tenant
 from app.models.broker import Broker
 from app.common.response import APIResponse, create_success_response
 from app.modules.auth.invitation_service import InvitationService
+from app.config import settings
 
 router = APIRouter(tags=["Team Invitations"])
 
@@ -35,7 +36,7 @@ class AcceptInvitationDTO(BaseModel):
     phone: Optional[str] = None
 
 
-@router.post("/organizations/invitations")
+@router.post("/organizations/invitations", dependencies=[Depends(get_current_tenant)])
 async def create_organization_invitation(
     dto: CreateInvitationDTO,
     request: Request,
@@ -43,18 +44,17 @@ async def create_organization_invitation(
     current_broker: Broker = Depends(get_current_broker),
 ):
     """Creates a time-bound, role-scoped team member invitation (requires owner or admin)."""
-    base_url = str(request.base_url).rstrip("/")
     inv = await InvitationService.create_invitation(
         db=db,
         inviter=current_broker,
         email=dto.email,
         role=dto.role,
-        frontend_base_url=base_url
+        frontend_base_url=settings.FRONTEND_URL
     )
     return create_success_response(data=inv)
 
 
-@router.get("/organizations/invitations")
+@router.get("/organizations/invitations", dependencies=[Depends(get_current_tenant)])
 async def list_organization_invitations(
     db: AsyncSession = Depends(get_db),
     current_broker: Broker = Depends(get_current_broker),
@@ -64,7 +64,7 @@ async def list_organization_invitations(
     return create_success_response(data=items)
 
 
-@router.delete("/organizations/invitations/{invitation_id}")
+@router.delete("/organizations/invitations/{invitation_id}", dependencies=[Depends(get_current_tenant)])
 async def revoke_organization_invitation(
     invitation_id: UUID,
     db: AsyncSession = Depends(get_db),

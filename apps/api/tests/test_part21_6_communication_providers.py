@@ -540,7 +540,8 @@ async def test_mock_sms_isolated_to_test_fixture():
 async def test_webchat_provider_session_management():
     """Webchat provider registers active sessions and returns in-app delivery."""
     wc = WebChatProvider()
-    WebChatProvider.register_session("sess-1", "mock_ws_conn")
+    connection = AsyncMock()
+    WebChatProvider.register_session("sess-1", connection, "o1")
     assert WebChatProvider.get_active_session_count() >= 1
 
     msg = OutboundMessageDTO(
@@ -554,9 +555,10 @@ async def test_webchat_provider_session_management():
     )
     resp = await wc.send(msg)
     assert resp.success is True
+    connection.send_json.assert_awaited_once()
     assert "inapp_" in resp.provider_message_id
 
-    WebChatProvider.unregister_session("sess-1")
+    WebChatProvider.unregister_session("sess-1", "o1", connection)
 
 
 # ─── SECTION G: Execution-Time Safety Re-Checks ───────────────────────────────
@@ -783,6 +785,7 @@ async def test_idempotency_key_computation():
 
 
 @pytest.mark.asyncio
+@pytest.mark.usefixtures("outbound_business_hours")
 async def test_duplicate_execution_returns_existing_result(db_session: AsyncSession):
     """Calling execute_sales_action_delivery twice with the same key returns the existing result."""
     broker = Broker(id=uuid.uuid4(), name="Agent Chloe", email=f"chloe_{uuid.uuid4()}@example.com")
@@ -1013,6 +1016,7 @@ async def test_human_handoff_escalation_records_brief_truthfully(db_session: Asy
 # ─── SECTION M: Truthful Provider Failure & Zero-Mock Verification ─────────────
 
 @pytest.mark.asyncio
+@pytest.mark.usefixtures("outbound_business_hours")
 async def test_sales_action_executor_truthful_failure_when_unconfigured(db_session: AsyncSession):
     """SalesActionExecutor returns FAILED status and configuration_required details when unconfigured."""
     broker = Broker(id=uuid.uuid4(), name="Agent Elena", email=f"elena_{uuid.uuid4()}@example.com")

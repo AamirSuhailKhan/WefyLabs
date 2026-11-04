@@ -8,7 +8,7 @@ Pydantic schemas for:
 - Human Corrections / Field Overrides
 """
 from typing import Optional, List, Dict, Any
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, PrivateAttr
 from datetime import datetime
 
 
@@ -91,6 +91,8 @@ class SalesBriefDTO(BaseModel):
 # ─── 2. Strict AI Output DTO ─────────────────────────────────────────────────
 
 class StrictLLMProspectExtractionDTO(BaseModel):
+    _extraction_provider: str = PrivateAttr(default="deterministic")
+    _extraction_model: str = PrivateAttr(default="rule-extractor-v2")
     """
     Schema enforced on LLM output.
     Any unverified or missing value MUST be None / UNKNOWN.

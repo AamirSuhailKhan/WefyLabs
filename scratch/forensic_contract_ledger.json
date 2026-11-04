@@ -1,0 +1,3372 @@
+{
+  "summary": {
+    "total_functions": 336,
+    "exact_matches": 336,
+    "aliased_matches": 0,
+    "unmatched": 0
+  },
+  "exact_matches": [
+    {
+      "namespace": "auth",
+      "function_name": "login",
+      "method": "POST",
+      "raw_url": "/auth/login",
+      "line_number": 275,
+      "code_snippet": "login: async (data: { email: string; password: string }) => {\n\n      const res = await fetcher<{ access_token: string; token_type: string; broker: Broker; organization_id?: string }>('/auth/login'",
+      "backend_op": "POST /api/v1/auth/login",
+      "summary": "Login"
+    },
+    {
+      "namespace": "auth",
+      "function_name": "me",
+      "method": "GET",
+      "raw_url": "/auth/me",
+      "line_number": 291,
+      "code_snippet": "me: () => fetcher<Broker>('/auth/me'),",
+      "backend_op": "GET /api/v1/auth/me",
+      "summary": "Get Me"
+    },
+    {
+      "namespace": "auth",
+      "function_name": "setOAuthState",
+      "method": "POST",
+      "raw_url": "/auth/google/exchange",
+      "line_number": 301,
+      "code_snippet": "setOAuthState: (state: string): void => {\n\n    if (typeof window !== 'undefined') {\n\n      sessionStorage.setItem('wefylabs_oauth_state', state);\n\n    }\n\n  },\n\n  getOAuthState: (): string | null =>",
+      "backend_op": "POST /api/v1/auth/google/exchange",
+      "summary": "Google Exchange"
+    },
+    {
+      "namespace": "auth",
+      "function_name": "verifyInvitation",
+      "method": "GET",
+      "raw_url": "/invitations/verify?token=${encodeURIComponent(token)}",
+      "line_number": 367,
+      "code_snippet": "verifyInvitation: (token: string) => {\n\n      return fetcher<{ success: boolean; data: { valid: boolean; email: string; role: string; organization_id: string; organization_name: string; expires_at",
+      "backend_op": "GET /api/v1/invitations/verify",
+      "summary": "Verify Invitation"
+    },
+    {
+      "namespace": "auth",
+      "function_name": "acceptInvitation",
+      "method": "POST",
+      "raw_url": "/invitations/accept",
+      "line_number": 373,
+      "code_snippet": "acceptInvitation: async (data: { token: string; password?: string; name?: string; phone?: string }) => {\n\n      const res = await fetcher<{ success: boolean; data: { success: boolean; message: str",
+      "backend_op": "POST /api/v1/invitations/accept",
+      "summary": "Accept Invitation"
+    },
+    {
+      "namespace": "auth",
+      "function_name": "createOrganizationInvitation",
+      "method": "POST",
+      "raw_url": "/organizations/invitations",
+      "line_number": 390,
+      "code_snippet": "createOrganizationInvitation: (email: string, role: string = 'agent') => {\n\n      return fetcher<{ success: boolean; data: any }>('/organizations/invitations', {\n\n        method: 'POST',",
+      "backend_op": "POST /api/v1/organizations/invitations",
+      "summary": "Create Organization Invitation"
+    },
+    {
+      "namespace": "auth",
+      "function_name": "listOrganizationInvitations",
+      "method": "GET",
+      "raw_url": "/organizations/invitations",
+      "line_number": 397,
+      "code_snippet": "listOrganizationInvitations: () => {\n\n      return fetcher<{ success: boolean; data: any[] }>('/organizations/invitations');\n\n    },",
+      "backend_op": "GET /api/v1/organizations/invitations",
+      "summary": "List Organization Invitations"
+    },
+    {
+      "namespace": "auth",
+      "function_name": "revokeOrganizationInvitation",
+      "method": "DELETE",
+      "raw_url": "/organizations/invitations/${invitationId}",
+      "line_number": 401,
+      "code_snippet": "revokeOrganizationInvitation: (invitationId: string) => {\n\n      return fetcher<{ success: boolean; data: any }>(`/organizations/invitations/${invitationId}`, {\n\n        method: 'DELETE'\n\n      })",
+      "backend_op": "DELETE /api/v1/organizations/invitations/{invitation_id}",
+      "summary": "Revoke Organization Invitation"
+    },
+    {
+      "namespace": "auth",
+      "function_name": "logout",
+      "method": "POST",
+      "raw_url": "/auth/logout",
+      "line_number": 407,
+      "code_snippet": "logout: async () => {\n\n      try {\n\n        await fetcher<{ success: boolean }>('/auth/logout', { method: 'POST' });\n\n      } catch {\n\n        // Clear local credentials even when the API cannot b",
+      "backend_op": "POST /api/v1/auth/logout",
+      "summary": "Logout"
+    },
+    {
+      "namespace": "onboarding",
+      "function_name": "getStatus",
+      "method": "GET",
+      "raw_url": "/onboarding/status",
+      "line_number": 425,
+      "code_snippet": "getStatus: () => fetcher<OnboardingStatusResponse>('/onboarding/status'),",
+      "backend_op": "GET /api/v1/onboarding/status",
+      "summary": "Fetch Workspace Onboarding Status & Dynamic Checklist"
+    },
+    {
+      "namespace": "onboarding",
+      "function_name": "updateStep",
+      "method": "POST",
+      "raw_url": "/onboarding/step",
+      "line_number": 426,
+      "code_snippet": "updateStep: (step: string, action: 'complete' | 'skip' = 'complete', payload?: Record<string, any>) =>\n\n      fetcher<OnboardingStatusResponse>('/onboarding/step', {\n\n        method: 'POST',",
+      "backend_op": "POST /api/v1/onboarding/step",
+      "summary": "Update / Skip Onboarding Step"
+    },
+    {
+      "namespace": "onboarding",
+      "function_name": "updateBusinessProfile",
+      "method": "POST",
+      "raw_url": "/onboarding/business-profile",
+      "line_number": 431,
+      "code_snippet": "updateBusinessProfile: (data: BusinessProfileSetup) =>\n\n      fetcher<OnboardingStatusResponse>('/onboarding/business-profile', {\n\n        method: 'POST',\n\n        body: JSON.stringify(data),",
+      "backend_op": "POST /api/v1/onboarding/business-profile",
+      "summary": "Configure Organization Business Profile"
+    },
+    {
+      "namespace": "onboarding",
+      "function_name": "getActivation",
+      "method": "GET",
+      "raw_url": "/onboarding/activation",
+      "line_number": 436,
+      "code_snippet": "getActivation: () => fetcher<TenantActivationResponse>('/onboarding/activation'),",
+      "backend_op": "GET /api/v1/onboarding/activation",
+      "summary": "Get Deterministic Tenant Activation Status"
+    },
+    {
+      "namespace": "onboarding",
+      "function_name": "startDemo",
+      "method": "POST",
+      "raw_url": "/onboarding/demo/start",
+      "line_number": 437,
+      "code_snippet": "startDemo: (intendedAgencyName?: string, operatingCity?: string) =>\n\n      fetcher<DemoSessionResponse>('/onboarding/demo/start', {\n\n        method: 'POST',\n\n        body: JSON.stringify({ intende",
+      "backend_op": "POST /api/v1/onboarding/demo/start",
+      "summary": "Initialize Isolated Demo Playground"
+    },
+    {
+      "namespace": "onboarding",
+      "function_name": "resetDemo",
+      "method": "POST",
+      "raw_url": "/onboarding/demo/reset?session_token=${encodeURIComponent(sessionToken)}",
+      "line_number": 442,
+      "code_snippet": "resetDemo: (sessionToken: string) =>\n\n      fetcher<{ status: string; message: string }>(`/onboarding/demo/reset?session_token=${encodeURIComponent(sessionToken)}`, {\n\n        method: 'POST',",
+      "backend_op": "POST /api/v1/onboarding/demo/reset",
+      "summary": "Safely Purge Demo Playground Session"
+    },
+    {
+      "namespace": "onboarding",
+      "function_name": "previewCsv",
+      "method": "POST",
+      "raw_url": "/onboarding/import/preview?entity_type=${entityType}",
+      "line_number": 446,
+      "code_snippet": "previewCsv: (rawCsv: string, entityType: 'leads' | 'properties' = 'leads') =>\n\n      fetcher<CsvImportPreview>(`/onboarding/import/preview?entity_type=${entityType}`, {\n\n        method: 'POST',",
+      "backend_op": "POST /api/v1/onboarding/import/preview",
+      "summary": "Preview & Validate CSV Data with Formula Sanitization"
+    },
+    {
+      "namespace": "onboarding",
+      "function_name": "commitCsv",
+      "method": "POST",
+      "raw_url": "/onboarding/import/commit",
+      "line_number": 452,
+      "code_snippet": "commitCsv: (entityType: 'leads' | 'properties', items: Record<string, any>[]) =>\n\n      fetcher<CsvImportResult>('/onboarding/import/commit', {\n\n        method: 'POST',\n\n        body: JSON.stringi",
+      "backend_op": "POST /api/v1/onboarding/import/commit",
+      "summary": "Commit Sanitized CSV Records to Database"
+    },
+    {
+      "namespace": "onboarding",
+      "function_name": "inviteTeam",
+      "method": "POST",
+      "raw_url": "/onboarding/invite-team",
+      "line_number": 457,
+      "code_snippet": "inviteTeam: (email: string, role: 'admin' | 'manager' | 'agent' = 'agent') =>\n\n      fetcher<{ status: string; message: string; invitation: any }>('/onboarding/invite-team', {\n\n        method: 'PO",
+      "backend_op": "POST /api/v1/onboarding/invite-team",
+      "summary": "Invite Team Member during Onboarding"
+    },
+    {
+      "namespace": "onboarding",
+      "function_name": "getBrokerProfile",
+      "method": "GET",
+      "raw_url": "/brokers/me",
+      "line_number": 465,
+      "code_snippet": "getBrokerProfile: () => fetcher<Broker>('/brokers/me'),",
+      "backend_op": "GET /api/v1/brokers/me",
+      "summary": "Get Broker Me"
+    },
+    {
+      "namespace": "onboarding",
+      "function_name": "updateBrokerProfile",
+      "method": "PATCH",
+      "raw_url": "/brokers/me",
+      "line_number": 467,
+      "code_snippet": "updateBrokerProfile: (data: Partial<Broker>) => fetcher<Broker>('/brokers/me', {\n\n    method: 'PATCH',\n\n    body: JSON.stringify(data)\n\n  }),",
+      "backend_op": "PATCH /api/v1/brokers/me",
+      "summary": "Update Broker Me"
+    },
+    {
+      "namespace": "onboarding",
+      "function_name": "getLeads",
+      "method": "GET",
+      "raw_url": "/leads${qStr}",
+      "line_number": 473,
+      "code_snippet": "getLeads: (params?: { score?: string; stage?: string; source?: string; search?: string; page?: number; limit?: number }) => {\n\n    const query = new URLSearchParams();\n\n    if (params?.score) query.",
+      "backend_op": "GET /api/v1/leads",
+      "summary": "Get Leads"
+    },
+    {
+      "namespace": "onboarding",
+      "function_name": "getLeadById",
+      "method": "GET",
+      "raw_url": "/leads/${id}",
+      "line_number": 486,
+      "code_snippet": "getLeadById: (id: string) => fetcher<LeadDetail>(`/leads/${id}`),",
+      "backend_op": "GET /api/v1/leads/{lead_id}",
+      "summary": "Get Lead Detail"
+    },
+    {
+      "namespace": "onboarding",
+      "function_name": "getLeadAttribution",
+      "method": "GET",
+      "raw_url": "/lead-acquisition/attribution/${id}",
+      "line_number": 488,
+      "code_snippet": "getLeadAttribution: (id: string) =>\n\n    fetcher<{ data: {\n\n      id: string;\n\n      lead_id: string;\n\n      channel?: string;\n\n      provider?: string;\n\n      external_id?: string;\n\n      landing_p",
+      "backend_op": "GET /api/v1/lead-acquisition/attribution/{lead_id}",
+      "summary": "Get Lead Attribution"
+    },
+    {
+      "namespace": "onboarding",
+      "function_name": "updateLead",
+      "method": "PUT",
+      "raw_url": "/leads/${id}",
+      "line_number": 524,
+      "code_snippet": "updateLead: (id: string, data: Partial<Lead>) =>\n\n    fetcher<Lead>(`/leads/${id}`, {\n\n      method: 'PUT',\n\n      body: JSON.stringify(data)\n\n    }),",
+      "backend_op": "PUT /api/v1/leads/{lead_id}",
+      "summary": "Update Lead Details (Full)"
+    },
+    {
+      "namespace": "onboarding",
+      "function_name": "deleteLead",
+      "method": "DELETE",
+      "raw_url": "/leads/${id}",
+      "line_number": 530,
+      "code_snippet": "deleteLead: (id: string) =>\n\n    fetcher<any>(`/leads/${id}`, { method: 'DELETE' }),",
+      "backend_op": "DELETE /api/v1/leads/{lead_id}",
+      "summary": "Delete Lead"
+    },
+    {
+      "namespace": "onboarding",
+      "function_name": "updateLeadStatus",
+      "method": "PATCH",
+      "raw_url": "/leads/${id}/status",
+      "line_number": 533,
+      "code_snippet": "updateLeadStatus: (id: string, status: string) => \n\n    fetcher<Lead>(`/leads/${id}/status`, {\n\n      method: 'PATCH',\n\n      body: JSON.stringify({ status })\n\n    }),",
+      "backend_op": "PATCH /api/v1/leads/{lead_id}/status",
+      "summary": "Patch Lead Status"
+    },
+    {
+      "namespace": "onboarding",
+      "function_name": "updateLeadStage",
+      "method": "PATCH",
+      "raw_url": "/crm/services/leads/${id}/stage",
+      "line_number": 539,
+      "code_snippet": "updateLeadStage: (id: string, stage: string) => \n\n    fetcher<any>(`/crm/services/leads/${id}/stage`, {\n\n      method: 'PATCH',\n\n      body: JSON.stringify({ stage_name: stage })\n\n    }),",
+      "backend_op": "PATCH /api/v1/crm/services/leads/{lead_id}/stage",
+      "summary": "Update Lead Stage Endpoint"
+    },
+    {
+      "namespace": "onboarding",
+      "function_name": "getLeadNotes",
+      "method": "GET",
+      "raw_url": "/crm/services/leads/${leadId}/notes",
+      "line_number": 545,
+      "code_snippet": "getLeadNotes: (leadId: string) =>\n\n    fetcher<LeadNote[]>(`/crm/services/leads/${leadId}/notes`),",
+      "backend_op": "GET /api/v1/crm/services/leads/{lead_id}/notes",
+      "summary": "List Lead Notes"
+    },
+    {
+      "namespace": "onboarding",
+      "function_name": "createLeadNote",
+      "method": "POST",
+      "raw_url": "/crm/services/leads/${leadId}/notes",
+      "line_number": 548,
+      "code_snippet": "createLeadNote: (leadId: string, content: string, colorTag: string = 'blue') => \n\n    fetcher<LeadNote>(`/crm/services/leads/${leadId}/notes`, {\n\n      method: 'POST',\n\n      body: JSON.stringify({",
+      "backend_op": "POST /api/v1/crm/services/leads/{lead_id}/notes",
+      "summary": "Create Lead Note"
+    },
+    {
+      "namespace": "onboarding",
+      "function_name": "deleteLeadNote",
+      "method": "DELETE",
+      "raw_url": "/crm/services/notes/${noteId}",
+      "line_number": 554,
+      "code_snippet": "deleteLeadNote: (noteId: string) =>\n\n    fetcher<any>(`/crm/services/notes/${noteId}`, { method: 'DELETE' }),",
+      "backend_op": "DELETE /api/v1/crm/services/notes/{note_id}",
+      "summary": "Delete Lead Note"
+    },
+    {
+      "namespace": "onboarding",
+      "function_name": "getTags",
+      "method": "GET",
+      "raw_url": "/crm/services/tags",
+      "line_number": 558,
+      "code_snippet": "getTags: () => fetcher<LeadTag[]>('/crm/services/tags'),",
+      "backend_op": "GET /api/v1/crm/services/tags",
+      "summary": "List Tags"
+    },
+    {
+      "namespace": "onboarding",
+      "function_name": "createTag",
+      "method": "POST",
+      "raw_url": "/crm/services/tags",
+      "line_number": 560,
+      "code_snippet": "createTag: (name: string, color: string = '#3B82F6') =>\n\n    fetcher<LeadTag>('/crm/services/tags', {\n\n      method: 'POST',\n\n      body: JSON.stringify({ name, color })\n\n    }),",
+      "backend_op": "POST /api/v1/crm/services/tags",
+      "summary": "Create Tag"
+    },
+    {
+      "namespace": "onboarding",
+      "function_name": "assignTagToLead",
+      "method": "POST",
+      "raw_url": "/crm/services/leads/${leadId}/tags/${tagId}",
+      "line_number": 566,
+      "code_snippet": "assignTagToLead: (leadId: string, tagId: string) =>\n\n    fetcher<any>(`/crm/services/leads/${leadId}/tags/${tagId}`, {\n\n      method: 'POST',\n\n      body: JSON.stringify({ tag_id: tagId })\n\n    }),",
+      "backend_op": "POST /api/v1/crm/services/leads/{lead_id}/tags/{tag_id}",
+      "summary": "Assign Tag To Lead"
+    },
+    {
+      "namespace": "onboarding",
+      "function_name": "removeTagFromLead",
+      "method": "DELETE",
+      "raw_url": "/crm/services/leads/${leadId}/tags/${tagId}",
+      "line_number": 572,
+      "code_snippet": "removeTagFromLead: (leadId: string, tagId: string) =>\n\n    fetcher<any>(`/crm/services/leads/${leadId}/tags/${tagId}`, { method: 'DELETE' }),",
+      "backend_op": "DELETE /api/v1/crm/services/leads/{lead_id}/tags/{tag_id}",
+      "summary": "Remove Tag From Lead"
+    },
+    {
+      "namespace": "onboarding",
+      "function_name": "getStages",
+      "method": "GET",
+      "raw_url": "/crm/services/stages",
+      "line_number": 575,
+      "code_snippet": "getStages: () => fetcher<any[]>('/crm/services/stages'),",
+      "backend_op": "GET /api/v1/crm/services/stages",
+      "summary": "Get Pipeline Stages"
+    },
+    {
+      "namespace": "onboarding",
+      "function_name": "getTasks",
+      "method": "GET",
+      "raw_url": "/crm/services/tasks${qStr}",
+      "line_number": 578,
+      "code_snippet": "getTasks: (params?: { status?: string; lead_id?: string; limit?: number; offset?: number }) => {\n\n    const query = new URLSearchParams();\n\n    if (params?.status) query.append('status', params.stat",
+      "backend_op": "GET /api/v1/crm/services/tasks",
+      "summary": "List Tasks"
+    },
+    {
+      "namespace": "onboarding",
+      "function_name": "createTask",
+      "method": "POST",
+      "raw_url": "/crm/services/tasks",
+      "line_number": 588,
+      "code_snippet": "createTask: (data: { lead_id?: string; title: string; description?: string; due_at?: string; priority?: string }) =>\n\n    fetcher<any>('/crm/services/tasks', {\n\n      method: 'POST',\n\n      body: JS",
+      "backend_op": "POST /api/v1/crm/services/tasks",
+      "summary": "Create Task"
+    },
+    {
+      "namespace": "onboarding",
+      "function_name": "updateTask",
+      "method": "PATCH",
+      "raw_url": "/crm/services/tasks/${taskId}",
+      "line_number": 594,
+      "code_snippet": "updateTask: (taskId: string, data: { title?: string; description?: string; due_at?: string; priority?: string; status?: string; lead_id?: string }) =>\n\n    fetcher<any>(`/crm/services/tasks/${taskId",
+      "backend_op": "PATCH /api/v1/crm/services/tasks/{task_id}",
+      "summary": "Update Task"
+    },
+    {
+      "namespace": "onboarding",
+      "function_name": "completeTask",
+      "method": "PATCH",
+      "raw_url": "/crm/services/tasks/${taskId}/complete",
+      "line_number": 600,
+      "code_snippet": "completeTask: (taskId: string) =>\n\n    fetcher<any>(`/crm/services/tasks/${taskId}/complete`, { method: 'PATCH' }),",
+      "backend_op": "PATCH /api/v1/crm/services/tasks/{task_id}/complete",
+      "summary": "Complete Task"
+    },
+    {
+      "namespace": "onboarding",
+      "function_name": "updateTaskStatus",
+      "method": "PATCH",
+      "raw_url": "/crm/services/tasks/${taskId}",
+      "line_number": 603,
+      "code_snippet": "updateTaskStatus: (taskId: string, status: 'pending' | 'completed' | 'cancelled' | 'in_progress') =>\n\n    fetcher<any>(`/crm/services/tasks/${taskId}`, {\n\n      method: 'PATCH',\n\n      body: JSON.st",
+      "backend_op": "PATCH /api/v1/crm/services/tasks/{task_id}",
+      "summary": "Update Task"
+    },
+    {
+      "namespace": "onboarding",
+      "function_name": "deleteTask",
+      "method": "DELETE",
+      "raw_url": "/crm/services/tasks/${taskId}",
+      "line_number": 609,
+      "code_snippet": "deleteTask: (taskId: string) =>\n\n    fetcher<{ status: string; id: string }>(`/crm/services/tasks/${taskId}`, { method: 'DELETE' }),",
+      "backend_op": "DELETE /api/v1/crm/services/tasks/{task_id}",
+      "summary": "Delete Task"
+    },
+    {
+      "namespace": "onboarding",
+      "function_name": "subscribe",
+      "method": "POST",
+      "raw_url": "/billing/subscribe",
+      "line_number": 613,
+      "code_snippet": "subscribe: (planId: string) => fetcher<{ subscription_id: string; razorpay_subscription_id: string; short_url: string; amount: number; currency: string }>('/billing/subscribe', {\n\n    method: 'POST'",
+      "backend_op": "POST /api/v1/billing/subscribe",
+      "summary": "Create Subscription Legacy"
+    },
+    {
+      "namespace": "onboarding",
+      "function_name": "triggerQualification",
+      "method": "POST",
+      "raw_url": "/scoring/qualify",
+      "line_number": 618,
+      "code_snippet": "triggerQualification: (id: string, force: boolean = true) => \n\n    fetcher<any>('/scoring/qualify', {\n\n      method: 'POST',\n\n      body: JSON.stringify({ lead_id: id, force })\n\n    }),",
+      "backend_op": "POST /api/v1/scoring/qualify",
+      "summary": "Trigger Lead Qualification"
+    },
+    {
+      "namespace": "salesPipeline",
+      "function_name": "getSiteVisits",
+      "method": "GET",
+      "raw_url": "/site-visits/opportunity/${dealOrLeadId}",
+      "line_number": 626,
+      "code_snippet": "getSiteVisits: (dealOrLeadId: string) =>\n\n      fetcher<any[]>(`/site-visits/opportunity/${dealOrLeadId}`),",
+      "backend_op": "GET /api/v1/site-visits/opportunity/{deal_id}",
+      "summary": "List Opportunity Site Visits"
+    },
+    {
+      "namespace": "salesPipeline",
+      "function_name": "createSiteVisit",
+      "method": "POST",
+      "raw_url": "/site-visits?opportunity_id=${dealOrLeadId}",
+      "line_number": 628,
+      "code_snippet": "createSiteVisit: (dealOrLeadId: string, data: { property_id?: string; scheduled_start: string; location_address?: string; special_requests?: string }) =>\n\n      fetcher<any>(`/site-visits?opportun",
+      "backend_op": "POST /api/v1/site-visits",
+      "summary": "Create Site Visit"
+    },
+    {
+      "namespace": "salesPipeline",
+      "function_name": "updateSiteVisitStatus",
+      "method": "PATCH",
+      "raw_url": "/site-visits/${visitId}",
+      "line_number": 633,
+      "code_snippet": "updateSiteVisitStatus: (visitId: string, data: { status: string; notes?: string }) =>\n\n      fetcher<any>(`/site-visits/${visitId}`, {\n\n        method: 'PATCH',\n\n        body: JSON.stringify(data)",
+      "backend_op": "PATCH /api/v1/site-visits/{visit_id}",
+      "summary": "Update Site Visit Status"
+    },
+    {
+      "namespace": "salesPipeline",
+      "function_name": "recordSiteVisitOutcome",
+      "method": "POST",
+      "raw_url": "/site-visits/${visitId}/outcome",
+      "line_number": 638,
+      "code_snippet": "recordSiteVisitOutcome: (visitId: string, data: { outcome: string; sentiment?: string; client_feedback?: string; next_action?: string; agent_notes?: string }) =>\n\n      fetcher<any>(`/site-visits/",
+      "backend_op": "POST /api/v1/site-visits/{visit_id}/outcome",
+      "summary": "Record Site Visit Outcome"
+    },
+    {
+      "namespace": "salesPipeline",
+      "function_name": "getOffers",
+      "method": "GET",
+      "raw_url": "/offers/opportunity/${dealOrLeadId}",
+      "line_number": 643,
+      "code_snippet": "getOffers: (dealOrLeadId: string) =>\n\n      fetcher<any[]>(`/offers/opportunity/${dealOrLeadId}`),",
+      "backend_op": "GET /api/v1/offers/opportunity/{deal_id}",
+      "summary": "Get Negotiation History"
+    },
+    {
+      "namespace": "salesPipeline",
+      "function_name": "createOfferRound",
+      "method": "POST",
+      "raw_url": "/offers?opportunity_id=${dealOrLeadId}",
+      "line_number": 645,
+      "code_snippet": "createOfferRound: (dealOrLeadId: string, data: { offered_price: number; currency?: string; actor?: string; payment_terms?: string; counter_proposal?: string }) =>\n\n      fetcher<any>(`/offers?oppo",
+      "backend_op": "POST /api/v1/offers",
+      "summary": "Submit Negotiation Round"
+    },
+    {
+      "namespace": "salesPipeline",
+      "function_name": "approveOfferRound",
+      "method": "POST",
+      "raw_url": "/offers/${roundId}/approve",
+      "line_number": 650,
+      "code_snippet": "approveOfferRound: (roundId: string) =>\n\n      fetcher<any>(`/offers/${roundId}/approve`, { method: 'POST' }),",
+      "backend_op": "POST /api/v1/offers/{round_id}/approve",
+      "summary": "Approve Ai Negotiation Round"
+    },
+    {
+      "namespace": "salesPipeline",
+      "function_name": "createBookingIntent",
+      "method": "POST",
+      "raw_url": "/booking-intents?opportunity_id=${dealOrLeadId}",
+      "line_number": 652,
+      "code_snippet": "createBookingIntent: (dealOrLeadId: string, data: { property_id?: string; agreed_price: number; deposit_amount?: number; currency?: string; ttl_hours?: number; payment_plan?: string }) =>\n\n      f",
+      "backend_op": "POST /api/v1/booking-intents",
+      "summary": "Create Booking Intent"
+    },
+    {
+      "namespace": "salesPipeline",
+      "function_name": "getRevenueEvents",
+      "method": "GET",
+      "raw_url": "/revenue-events/opportunity/${dealOrLeadId}",
+      "line_number": 657,
+      "code_snippet": "getRevenueEvents: (dealOrLeadId: string) =>\n\n      fetcher<any[]>(`/revenue-events/opportunity/${dealOrLeadId}`),",
+      "backend_op": "GET /api/v1/revenue-events/opportunity/{deal_id}",
+      "summary": "Get Opportunity Revenue Events"
+    },
+    {
+      "namespace": "salesPipeline",
+      "function_name": "getFollowUps",
+      "method": "GET",
+      "raw_url": "/leads/${leadId}/follow-ups",
+      "line_number": 662,
+      "code_snippet": "getFollowUps: (leadId: string) => fetcher<any[]>(`/leads/${leadId}/follow-ups`),",
+      "backend_op": "GET /api/v1/leads/{lead_id}/follow-ups",
+      "summary": "List Lead Followups"
+    },
+    {
+      "namespace": "salesPipeline",
+      "function_name": "cancelFollowUps",
+      "method": "POST",
+      "raw_url": "/leads/${leadId}/follow-ups/cancel",
+      "line_number": 663,
+      "code_snippet": "cancelFollowUps: (leadId: string) => fetcher<any>(`/leads/${leadId}/follow-ups/cancel`, { method: 'POST' }),",
+      "backend_op": "POST /api/v1/leads/{lead_id}/follow-ups/cancel",
+      "summary": "Cancel Lead Followups"
+    },
+    {
+      "namespace": "prospectIntelligence",
+      "function_name": "getProfile",
+      "method": "GET",
+      "raw_url": "/leads/${leadId}/intelligence",
+      "line_number": 667,
+      "code_snippet": "getProfile: (leadId: string) => fetcher<any>(`/leads/${leadId}/intelligence`),",
+      "backend_op": "GET /api/v1/leads/{lead_id}/intelligence",
+      "summary": "Fetch Full AI Prospect Intelligence Profile"
+    },
+    {
+      "namespace": "prospectIntelligence",
+      "function_name": "analyze",
+      "method": "POST",
+      "raw_url": "/leads/${leadId}/intelligence/analyze",
+      "line_number": 668,
+      "code_snippet": "analyze: (leadId: string, forceRefresh: boolean = false) =>\n\n      fetcher<any>(`/leads/${leadId}/intelligence/analyze`, {\n\n        method: 'POST',\n\n        body: JSON.stringify({ force_refresh: f",
+      "backend_op": "POST /api/v1/leads/{lead_id}/intelligence/analyze",
+      "summary": "Trigger AI Prospect Intelligence Analysis"
+    },
+    {
+      "namespace": "prospectIntelligence",
+      "function_name": "refresh",
+      "method": "POST",
+      "raw_url": "/leads/${leadId}/intelligence/refresh",
+      "line_number": 673,
+      "code_snippet": "refresh: (leadId: string) =>\n\n      fetcher<any>(`/leads/${leadId}/intelligence/refresh`, { method: 'POST' }),",
+      "backend_op": "POST /api/v1/leads/{lead_id}/intelligence/refresh",
+      "summary": "Force Refresh AI Prospect Intelligence"
+    },
+    {
+      "namespace": "prospectIntelligence",
+      "function_name": "getProperties",
+      "method": "GET",
+      "raw_url": "/leads/${leadId}/intelligence/properties",
+      "line_number": 675,
+      "code_snippet": "getProperties: (leadId: string) =>\n\n      fetcher<any[]>(`/leads/${leadId}/intelligence/properties`),",
+      "backend_op": "GET /api/v1/leads/{lead_id}/intelligence/properties",
+      "summary": "Fetch Verified Tenant Property Matches"
+    },
+    {
+      "namespace": "prospectIntelligence",
+      "function_name": "getBrief",
+      "method": "GET",
+      "raw_url": "/leads/${leadId}/intelligence/brief",
+      "line_number": 677,
+      "code_snippet": "getBrief: (leadId: string) =>\n\n      fetcher<any>(`/leads/${leadId}/intelligence/brief`),",
+      "backend_op": "GET /api/v1/leads/{lead_id}/intelligence/brief",
+      "summary": "Fetch Sales Intelligence Brief & Next Best Action"
+    },
+    {
+      "namespace": "prospectIntelligence",
+      "function_name": "override",
+      "method": "POST",
+      "raw_url": "/leads/${leadId}/intelligence/override",
+      "line_number": 679,
+      "code_snippet": "override: (leadId: string, overrides: Record<string, any>, reason?: string) =>\n\n      fetcher<any>(`/leads/${leadId}/intelligence/override`, {\n\n        method: 'POST',\n\n        body: JSON.stringif",
+      "backend_op": "POST /api/v1/leads/{lead_id}/intelligence/override",
+      "summary": "Apply Human-Verified Correction to Intelligence Profile"
+    },
+    {
+      "namespace": "recommendations",
+      "function_name": "getRecommendations",
+      "method": "GET",
+      "raw_url": "/leads/${leadId}/recommendations?top_k=${topK}",
+      "line_number": 688,
+      "code_snippet": "getRecommendations: (leadId: string, topK: number = 5) =>\n\n      fetcher<any>(`/leads/${leadId}/recommendations?top_k=${topK}`),",
+      "backend_op": "GET /api/v1/leads/{lead_id}/recommendations",
+      "summary": "Fetch Property Recommendations for Lead"
+    },
+    {
+      "namespace": "recommendations",
+      "function_name": "generate",
+      "method": "POST",
+      "raw_url": "/leads/${leadId}/recommendations/generate",
+      "line_number": 690,
+      "code_snippet": "generate: (leadId: string, topK: number = 5, includeTradeoffs: boolean = true) =>\n\n      fetcher<any>(`/leads/${leadId}/recommendations/generate`, {\n\n        method: 'POST',\n\n        body: JSON.st",
+      "backend_op": "POST /api/v1/leads/{lead_id}/recommendations/generate",
+      "summary": "Generate AI Property Recommendations on Demand"
+    },
+    {
+      "namespace": "recommendations",
+      "function_name": "refresh",
+      "method": "POST",
+      "raw_url": "/leads/${leadId}/recommendations/refresh",
+      "line_number": 695,
+      "code_snippet": "refresh: (leadId: string) =>\n\n      fetcher<any>(`/leads/${leadId}/recommendations/refresh`, { method: 'POST' }),",
+      "backend_op": "POST /api/v1/leads/{lead_id}/recommendations/refresh",
+      "summary": "Force Refresh Property Recommendations"
+    },
+    {
+      "namespace": "recommendations",
+      "function_name": "getById",
+      "method": "GET",
+      "raw_url": "/leads/${leadId}/recommendations/${recommendationId}",
+      "line_number": 697,
+      "code_snippet": "getById: (leadId: string, recommendationId: string) =>\n\n      fetcher<any>(`/leads/${leadId}/recommendations/${recommendationId}`),",
+      "backend_op": "GET /api/v1/leads/{lead_id}/recommendations/{recommendation_id}",
+      "summary": "Get Specific Recommendation Details"
+    },
+    {
+      "namespace": "recommendations",
+      "function_name": "recordFeedback",
+      "method": "POST",
+      "raw_url": "/leads/${leadId}/recommendations/${recommendationId}/feedback",
+      "line_number": 699,
+      "code_snippet": "recordFeedback: (leadId: string, recommendationId: string, propertyId: string, action: string, feedbackReason?: string) =>\n\n      fetcher<any>(`/leads/${leadId}/recommendations/${recommendationId}",
+      "backend_op": "POST /api/v1/leads/{lead_id}/recommendations/{recommendation_id}/feedback",
+      "summary": "Record Recommendation Feedback or Broker Override"
+    },
+    {
+      "namespace": "recommendations",
+      "function_name": "compare",
+      "method": "POST",
+      "raw_url": "/recommendations/compare",
+      "line_number": 704,
+      "code_snippet": "compare: (propertyIds: string[], leadId?: string) =>\n\n      fetcher<any>('/recommendations/compare', {\n\n        method: 'POST',\n\n        body: JSON.stringify({ property_ids: propertyIds, lead_id:",
+      "backend_op": "POST /api/v1/recommendations/compare",
+      "summary": "Compare Properties Side-by-Side"
+    },
+    {
+      "namespace": "recommendations",
+      "function_name": "simulate",
+      "method": "POST",
+      "raw_url": "/recommendations/simulate",
+      "line_number": 709,
+      "code_snippet": "simulate: (leadId: string, budgetDeltaPct: number = 0.0) =>\n\n      fetcher<any>('/recommendations/simulate', {\n\n        method: 'POST',\n\n        body: JSON.stringify({ lead_id: leadId, budget_delt",
+      "backend_op": "POST /api/v1/recommendations/simulate",
+      "summary": "What-If Search Simulation"
+    },
+    {
+      "namespace": "recommendations",
+      "function_name": "getMatchingLeads",
+      "method": "GET",
+      "raw_url": "/recommendations/properties/${propertyId}/matching-leads?limit=${limit}",
+      "line_number": 714,
+      "code_snippet": "getMatchingLeads: (propertyId: string, limit: number = 10) =>\n\n      fetcher<any>(`/recommendations/properties/${propertyId}/matching-leads?limit=${limit}`)\n\n  },",
+      "backend_op": "GET /api/v1/recommendations/properties/{property_id}/matching-leads",
+      "summary": "Reverse Matching: Find Qualified Leads for Property"
+    },
+    {
+      "namespace": "properties",
+      "function_name": "getById",
+      "method": "GET",
+      "raw_url": "/properties/${id}",
+      "line_number": 758,
+      "code_snippet": "getById: (id: string) => fetcher<any>(`/properties/${id}`),",
+      "backend_op": "GET /api/v1/properties/{property_id}",
+      "summary": "Get Property Endpoint"
+    },
+    {
+      "namespace": "properties",
+      "function_name": "create",
+      "method": "POST",
+      "raw_url": "/properties",
+      "line_number": 759,
+      "code_snippet": "create: (data: any) =>\n\n      fetcher<any>('/properties', {\n\n        method: 'POST',\n\n        body: JSON.stringify(data)\n\n      }),",
+      "backend_op": "POST /api/v1/properties",
+      "summary": "Create Property Endpoint"
+    },
+    {
+      "namespace": "properties",
+      "function_name": "update",
+      "method": "PUT",
+      "raw_url": "/properties/${id}",
+      "line_number": 764,
+      "code_snippet": "update: (id: string, data: any) =>\n\n      fetcher<any>(`/properties/${id}`, {\n\n        method: 'PUT',\n\n        body: JSON.stringify(data)\n\n      }),",
+      "backend_op": "PUT /api/v1/properties/{property_id}",
+      "summary": "Update Property Endpoint"
+    },
+    {
+      "namespace": "properties",
+      "function_name": "delete",
+      "method": "DELETE",
+      "raw_url": "/properties/${id}",
+      "line_number": 769,
+      "code_snippet": "delete: (id: string) =>\n\n      fetcher<any>(`/properties/${id}`, { method: 'DELETE' }),",
+      "backend_op": "DELETE /api/v1/properties/{property_id}",
+      "summary": "Delete Property Endpoint"
+    },
+    {
+      "namespace": "properties",
+      "function_name": "getDashboard",
+      "method": "GET",
+      "raw_url": "/properties/dashboard",
+      "line_number": 771,
+      "code_snippet": "getDashboard: () => fetcher<any>('/properties/dashboard'),",
+      "backend_op": "GET /api/v1/properties/dashboard",
+      "summary": "Get Inventory Dashboard Endpoint"
+    },
+    {
+      "namespace": "properties",
+      "function_name": "getDemandAnalytics",
+      "method": "GET",
+      "raw_url": "/properties/demand-analytics",
+      "line_number": 772,
+      "code_snippet": "getDemandAnalytics: () => fetcher<any>('/properties/demand-analytics'),",
+      "backend_op": "GET /api/v1/properties/demand-analytics",
+      "summary": "Get Demand Analytics Endpoint"
+    },
+    {
+      "namespace": "properties",
+      "function_name": "getPublic",
+      "method": "GET",
+      "raw_url": "/properties/public/${shareToken}",
+      "line_number": 773,
+      "code_snippet": "getPublic: (shareToken: string) => fetcher<any>(`/properties/public/${shareToken}`),",
+      "backend_op": "GET /api/v1/properties/public/{share_token}",
+      "summary": "Get Public Property Endpoint"
+    },
+    {
+      "namespace": "properties",
+      "function_name": "reserve",
+      "method": "POST",
+      "raw_url": "/properties/${id}/reserve",
+      "line_number": 774,
+      "code_snippet": "reserve: (id: string, leadId?: string, notes?: string) =>\n\n      fetcher<any>(`/properties/${id}/reserve`, {\n\n        method: 'POST',\n\n        body: JSON.stringify({ lead_id: leadId, notes })",
+      "backend_op": "POST /api/v1/properties/{property_id}/reserve",
+      "summary": "Reserve Property Endpoint"
+    },
+    {
+      "namespace": "properties",
+      "function_name": "getLeads",
+      "method": "GET",
+      "raw_url": "/properties/${id}/leads",
+      "line_number": 779,
+      "code_snippet": "getLeads: (id: string) => fetcher<any>(`/properties/${id}/leads`),",
+      "backend_op": "GET /api/v1/properties/{property_id}/leads",
+      "summary": "Get Property Leads Endpoint"
+    },
+    {
+      "namespace": "properties",
+      "function_name": "linkLead",
+      "method": "POST",
+      "raw_url": "/properties/${id}/leads",
+      "line_number": 780,
+      "code_snippet": "linkLead: (id: string, data: { lead_id: string; status?: string; interest_level?: string; notes?: string; source?: string }) =>\n\n      fetcher<any>(`/properties/${id}/leads`, {\n\n        method: 'P",
+      "backend_op": "POST /api/v1/properties/{property_id}/leads",
+      "summary": "Link Lead Property Endpoint"
+    },
+    {
+      "namespace": "properties",
+      "function_name": "scheduleVisit",
+      "method": "POST",
+      "raw_url": "/properties/${id}/visits",
+      "line_number": 785,
+      "code_snippet": "scheduleVisit: (id: string, data: { lead_id: string; scheduled_at: string; duration_minutes?: number; notes?: string }) =>\n\n      fetcher<any>(`/properties/${id}/visits`, {\n\n        method: 'POST'",
+      "backend_op": "POST /api/v1/properties/{property_id}/visits",
+      "summary": "Schedule Property Visit Endpoint"
+    },
+    {
+      "namespace": "properties",
+      "function_name": "recordVisitOutcome",
+      "method": "POST",
+      "raw_url": "/properties/visits/${meetingId}/outcome",
+      "line_number": 790,
+      "code_snippet": "recordVisitOutcome: (meetingId: string, data: { outcome: string; feedback?: string; next_action?: string }) =>\n\n      fetcher<any>(`/properties/visits/${meetingId}/outcome`, {\n\n        method: 'PO",
+      "backend_op": "POST /api/v1/properties/visits/{meeting_id}/outcome",
+      "summary": "Record Visit Outcome Endpoint"
+    },
+    {
+      "namespace": "properties",
+      "function_name": "bulk",
+      "method": "POST",
+      "raw_url": "/properties/bulk",
+      "line_number": 795,
+      "code_snippet": "bulk: (data: { property_ids: string[]; action: string; status?: string; assigned_agent_id?: string }) =>\n\n      fetcher<any>('/properties/bulk', {\n\n        method: 'POST',\n\n        body: JSON.stri",
+      "backend_op": "POST /api/v1/properties/bulk",
+      "summary": "Bulk Properties Endpoint"
+    },
+    {
+      "namespace": "properties",
+      "function_name": "generateAIDescription",
+      "method": "POST",
+      "raw_url": "/properties/ai-description",
+      "line_number": 800,
+      "code_snippet": "generateAIDescription: (data: any) =>\n\n      fetcher<any>('/properties/ai-description', {\n\n        method: 'POST',\n\n        body: JSON.stringify(data)\n\n      }),",
+      "backend_op": "POST /api/v1/properties/ai-description",
+      "summary": "Generate Ai Description Endpoint"
+    },
+    {
+      "namespace": "properties",
+      "function_name": "getValuation",
+      "method": "GET",
+      "raw_url": "/properties/${id}/valuation${qStr}",
+      "line_number": 805,
+      "code_snippet": "getValuation: (id: string, params?: { price?: number; area_sqft?: number; locality?: string }) => {\n\n      const q = new URLSearchParams();\n\n      if (params?.price) q.append('price', params.price",
+      "backend_op": "GET /api/v1/properties/{property_id}/valuation",
+      "summary": "Get Property Valuation Endpoint"
+    },
+    {
+      "namespace": "properties",
+      "function_name": "updatePrice",
+      "method": "POST",
+      "raw_url": "/properties/${id}/price",
+      "line_number": 813,
+      "code_snippet": "updatePrice: (id: string, data: { new_price: number; reason?: string }) =>\n\n      fetcher<any>(`/properties/${id}/price`, {\n\n        method: 'POST',\n\n        body: JSON.stringify(data),\n\n      }),",
+      "backend_op": "POST /api/v1/properties/{property_id}/price",
+      "summary": "Update Property Price Endpoint"
+    },
+    {
+      "namespace": "properties",
+      "function_name": "listVisits",
+      "method": "GET",
+      "raw_url": "/properties/visits${qStr}",
+      "line_number": 818,
+      "code_snippet": "listVisits: (status?: string, limit: number = 15) => {\n\n      const q = new URLSearchParams();\n\n      if (status) q.append('status', status);\n\n      if (limit) q.append('limit', limit.toString());",
+      "backend_op": "GET /api/v1/properties/visits",
+      "summary": "List Property Visits Endpoint"
+    },
+    {
+      "namespace": "deals",
+      "function_name": "list",
+      "method": "GET",
+      "raw_url": "/transactions${qStr}",
+      "line_number": 829,
+      "code_snippet": "list: (params?: { stage?: string; page?: number; limit?: number }) => {\n\n      const q = new URLSearchParams();\n\n      if (params?.stage && params.stage !== 'all') q.append('stage', params.stage);",
+      "backend_op": "GET /api/v1/transactions",
+      "summary": "List Transactions Endpoint"
+    },
+    {
+      "namespace": "deals",
+      "function_name": "create",
+      "method": "POST",
+      "raw_url": "/transactions",
+      "line_number": 837,
+      "code_snippet": "create: (data: any) =>\n\n      fetcher<any>('/transactions', {\n\n        method: 'POST',\n\n        body: JSON.stringify(data)\n\n      }),",
+      "backend_op": "POST /api/v1/transactions",
+      "summary": "Create Deal Endpoint"
+    },
+    {
+      "namespace": "deals",
+      "function_name": "advanceStage",
+      "method": "POST",
+      "raw_url": "/transactions/${dealId}/advance-stage?target_stage=${targetStage}",
+      "line_number": 842,
+      "code_snippet": "advanceStage: (dealId: string, targetStage: string) =>\n\n      fetcher<any>(`/transactions/${dealId}/advance-stage?target_stage=${targetStage}`, {\n\n        method: 'POST'\n\n      }),",
+      "backend_op": "POST /api/v1/transactions/{deal_id}/advance-stage",
+      "summary": "Advance Deal Stage Endpoint"
+    },
+    {
+      "namespace": "deals",
+      "function_name": "delete",
+      "method": "DELETE",
+      "raw_url": "/transactions/${dealId}",
+      "line_number": 846,
+      "code_snippet": "delete: (dealId: string) =>\n\n      fetcher<any>(`/transactions/${dealId}`, { method: 'DELETE' }),",
+      "backend_op": "DELETE /api/v1/transactions/{deal_id}",
+      "summary": "Delete Deal Endpoint"
+    },
+    {
+      "namespace": "deals",
+      "function_name": "getRiskAnalysis",
+      "method": "GET",
+      "raw_url": "/transactions/${dealId}/ai/risk-analysis${qStr}",
+      "line_number": 848,
+      "code_snippet": "getRiskAnalysis: (dealId: string, stage?: string, daysInStage?: number) => {\n\n      const q = new URLSearchParams();\n\n      if (stage) q.append('stage', stage);\n\n      if (daysInStage) q.append('d",
+      "backend_op": "GET /api/v1/transactions/{deal_id}/ai/risk-analysis",
+      "summary": "Analyze Deal Risk Endpoint"
+    },
+    {
+      "namespace": "dealOS",
+      "function_name": "list",
+      "method": "GET",
+      "raw_url": "/deals${qStr}",
+      "line_number": 859,
+      "code_snippet": "list: (params?: { lead_id?: string; stage?: string; status?: string; limit?: number; offset?: number }) => {\n\n      const q = new URLSearchParams();\n\n      if (params?.lead_id) q.append('lead_id',",
+      "backend_op": "GET /api/v1/deals",
+      "summary": "List Deals"
+    },
+    {
+      "namespace": "dealOS",
+      "function_name": "getSummary",
+      "method": "GET",
+      "raw_url": "/deals/summary",
+      "line_number": 869,
+      "code_snippet": "getSummary: () => fetcher<any>('/deals/summary'),",
+      "backend_op": "GET /api/v1/deals/summary",
+      "summary": "Get Deals Summary"
+    },
+    {
+      "namespace": "dealOS",
+      "function_name": "get",
+      "method": "GET",
+      "raw_url": "/deals/${dealId}",
+      "line_number": 870,
+      "code_snippet": "get: (dealId: string) => fetcher<any>(`/deals/${dealId}`),",
+      "backend_op": "GET /api/v1/deals/{deal_id}",
+      "summary": "Get Deal"
+    },
+    {
+      "namespace": "dealOS",
+      "function_name": "create",
+      "method": "POST",
+      "raw_url": "/deals",
+      "line_number": 871,
+      "code_snippet": "create: (data: any) => fetcher<any>('/deals', { method: 'POST', body: JSON.stringify(data) }),",
+      "backend_op": "POST /api/v1/deals",
+      "summary": "Create Deal"
+    },
+    {
+      "namespace": "dealOS",
+      "function_name": "advanceStage",
+      "method": "POST",
+      "raw_url": "/deals/${dealId}/stage",
+      "line_number": 872,
+      "code_snippet": "advanceStage: (dealId: string, data: { target_stage: string; reason?: string }) =>\n\n      fetcher<any>(`/deals/${dealId}/stage`, { method: 'POST', body: JSON.stringify(data) }),",
+      "backend_op": "POST /api/v1/deals/{deal_id}/stage",
+      "summary": "Advance Stage"
+    },
+    {
+      "namespace": "dealOS",
+      "function_name": "submitOffer",
+      "method": "POST",
+      "raw_url": "/deals/${dealId}/offers",
+      "line_number": 874,
+      "code_snippet": "submitOffer: (dealId: string, data: any) =>\n\n      fetcher<any>(`/deals/${dealId}/offers`, { method: 'POST', body: JSON.stringify(data) }),",
+      "backend_op": "POST /api/v1/deals/{deal_id}/offers",
+      "summary": "Submit Offer"
+    },
+    {
+      "namespace": "dealOS",
+      "function_name": "respondOffer",
+      "method": "POST",
+      "raw_url": "/deals/${dealId}/offers/respond",
+      "line_number": 876,
+      "code_snippet": "respondOffer: (dealId: string, data: any) =>\n\n      fetcher<any>(`/deals/${dealId}/offers/respond`, { method: 'POST', body: JSON.stringify(data) }),",
+      "backend_op": "POST /api/v1/deals/{deal_id}/offers/respond",
+      "summary": "Respond To Offer"
+    },
+    {
+      "namespace": "dealOS",
+      "function_name": "createReservation",
+      "method": "POST",
+      "raw_url": "/deals/${dealId}/reservations",
+      "line_number": 878,
+      "code_snippet": "createReservation: (dealId: string, data: any) =>\n\n      fetcher<any>(`/deals/${dealId}/reservations`, { method: 'POST', body: JSON.stringify(data) }),",
+      "backend_op": "POST /api/v1/deals/{deal_id}/reservations",
+      "summary": "Create Reservation"
+    },
+    {
+      "namespace": "dealOS",
+      "function_name": "requestBooking",
+      "method": "POST",
+      "raw_url": "/deals/${dealId}/bookings/request",
+      "line_number": 880,
+      "code_snippet": "requestBooking: (dealId: string, data: any) =>\n\n      fetcher<any>(`/deals/${dealId}/bookings/request`, { method: 'POST', body: JSON.stringify(data) }),",
+      "backend_op": "POST /api/v1/deals/{deal_id}/bookings/request",
+      "summary": "Request Booking Approval"
+    },
+    {
+      "namespace": "dealOS",
+      "function_name": "confirmBooking",
+      "method": "POST",
+      "raw_url": "/deals/${dealId}/bookings/confirm",
+      "line_number": 882,
+      "code_snippet": "confirmBooking: (dealId: string, data: any) =>\n\n      fetcher<any>(`/deals/${dealId}/bookings/confirm`, { method: 'POST', body: JSON.stringify(data) }),",
+      "backend_op": "POST /api/v1/deals/{deal_id}/bookings/confirm",
+      "summary": "Approve And Confirm Booking"
+    },
+    {
+      "namespace": "dealOS",
+      "function_name": "recordCommission",
+      "method": "POST",
+      "raw_url": "/deals/${dealId}/commissions",
+      "line_number": 884,
+      "code_snippet": "recordCommission: (dealId: string, data: any) =>\n\n      fetcher<any>(`/deals/${dealId}/commissions`, { method: 'POST', body: JSON.stringify(data) }),",
+      "backend_op": "POST /api/v1/deals/{deal_id}/commissions",
+      "summary": "Record Commission"
+    },
+    {
+      "namespace": "dealOS",
+      "function_name": "disputeCommission",
+      "method": "POST",
+      "raw_url": "/deals/${dealId}/commissions/dispute",
+      "line_number": 898,
+      "code_snippet": "disputeCommission: (dealId: string, data: { reason: string; idempotency_key?: string }) =>\n\n      fetcher<any>(`/deals/${dealId}/commissions/dispute`, { method: 'POST', body: JSON.stringify(data)",
+      "backend_op": "POST /api/v1/deals/{deal_id}/commissions/dispute",
+      "summary": "Dispute Commission"
+    },
+    {
+      "namespace": "dealOS",
+      "function_name": "reverseSettlement",
+      "method": "POST",
+      "raw_url": "/deals/${dealId}/commissions/reverse",
+      "line_number": 900,
+      "code_snippet": "reverseSettlement: (dealId: string, data: { reason: string; idempotency_key?: string }) =>\n\n      fetcher<any>(`/deals/${dealId}/commissions/reverse`, { method: 'POST', body: JSON.stringify(data)",
+      "backend_op": "POST /api/v1/deals/{deal_id}/commissions/reverse",
+      "summary": "Reverse Settlement"
+    },
+    {
+      "namespace": "dealOS",
+      "function_name": "createClosing",
+      "method": "POST",
+      "raw_url": "/deals/${dealId}/closings",
+      "line_number": 902,
+      "code_snippet": "createClosing: (dealId: string, data: any) =>\n\n      fetcher<any>(`/deals/${dealId}/closings`, { method: 'POST', body: JSON.stringify(data) }),",
+      "backend_op": "POST /api/v1/deals/{deal_id}/closings",
+      "summary": "Create Closing"
+    },
+    {
+      "namespace": "dealOS",
+      "function_name": "completeClosing",
+      "method": "POST",
+      "raw_url": "/deals/${dealId}/closings/complete",
+      "line_number": 904,
+      "code_snippet": "completeClosing: (dealId: string) =>\n\n      fetcher<any>(`/deals/${dealId}/closings/complete`, { method: 'POST' }),",
+      "backend_op": "POST /api/v1/deals/{deal_id}/closings/complete",
+      "summary": "Complete Closing"
+    },
+    {
+      "namespace": "dealOS",
+      "function_name": "recordPostSale",
+      "method": "POST",
+      "raw_url": "/deals/${dealId}/post-sale",
+      "line_number": 906,
+      "code_snippet": "recordPostSale: (dealId: string, data: any) =>\n\n      fetcher<any>(`/deals/${dealId}/post-sale`, { method: 'POST', body: JSON.stringify(data) }),",
+      "backend_op": "POST /api/v1/deals/{deal_id}/post-sale",
+      "summary": "Record Post Sale"
+    },
+    {
+      "namespace": "dealOS",
+      "function_name": "addDocument",
+      "method": "POST",
+      "raw_url": "/deals/${dealId}/documents",
+      "line_number": 908,
+      "code_snippet": "addDocument: (dealId: string, data: any) =>\n\n      fetcher<any>(`/deals/${dealId}/documents`, { method: 'POST', body: JSON.stringify(data) }),",
+      "backend_op": "POST /api/v1/deals/{deal_id}/documents",
+      "summary": "Add Deal Document"
+    },
+    {
+      "namespace": "dealOS",
+      "function_name": "getAudit",
+      "method": "GET",
+      "raw_url": "/deals/${dealId}/audit",
+      "line_number": 910,
+      "code_snippet": "getAudit: (dealId: string) => fetcher<any[]>(`/deals/${dealId}/audit`),",
+      "backend_op": "GET /api/v1/deals/{deal_id}/audit",
+      "summary": "Get Commercial Audit Log"
+    },
+    {
+      "namespace": "inventoryOS",
+      "function_name": "getDashboard",
+      "method": "GET",
+      "raw_url": "/inventory/dashboard",
+      "line_number": 915,
+      "code_snippet": "getDashboard: () => fetcher<any>('/inventory/dashboard'),",
+      "backend_op": "GET /api/v1/inventory/dashboard",
+      "summary": "Supply Command Center dashboard KPIs"
+    },
+    {
+      "namespace": "inventoryOS",
+      "function_name": "listDevelopers",
+      "method": "GET",
+      "raw_url": "/inventory/developers${qStr}",
+      "line_number": 916,
+      "code_snippet": "listDevelopers: (params?: { status?: string; limit?: number; offset?: number }) => {\n\n      const q = new URLSearchParams();\n\n      if (params?.status) q.append('status', params.status);\n\n      if",
+      "backend_op": "GET /api/v1/inventory/developers",
+      "summary": "List developers"
+    },
+    {
+      "namespace": "inventoryOS",
+      "function_name": "getDeveloper",
+      "method": "GET",
+      "raw_url": "/inventory/developers/${id}",
+      "line_number": 924,
+      "code_snippet": "getDeveloper: (id: string) => fetcher<any>(`/inventory/developers/${id}`),",
+      "backend_op": "GET /api/v1/inventory/developers/{developer_id}",
+      "summary": "Get developer"
+    },
+    {
+      "namespace": "inventoryOS",
+      "function_name": "createDeveloper",
+      "method": "POST",
+      "raw_url": "/inventory/developers",
+      "line_number": 925,
+      "code_snippet": "createDeveloper: (data: any) => fetcher<any>('/inventory/developers', { method: 'POST', body: JSON.stringify(data) }),",
+      "backend_op": "POST /api/v1/inventory/developers",
+      "summary": "Register a real estate developer"
+    },
+    {
+      "namespace": "inventoryOS",
+      "function_name": "updateDeveloper",
+      "method": "PATCH",
+      "raw_url": "/inventory/developers/${id}",
+      "line_number": 926,
+      "code_snippet": "updateDeveloper: (id: string, data: any) => fetcher<any>(`/inventory/developers/${id}`, { method: 'PATCH', body: JSON.stringify(data) }),",
+      "backend_op": "PATCH /api/v1/inventory/developers/{developer_id}",
+      "summary": "Update developer"
+    },
+    {
+      "namespace": "inventoryOS",
+      "function_name": "listProjects",
+      "method": "GET",
+      "raw_url": "/inventory/projects${qStr}",
+      "line_number": 927,
+      "code_snippet": "listProjects: (params?: { status?: string; city?: string; project_type?: string; limit?: number; offset?: number }) => {\n\n      const q = new URLSearchParams();\n\n      if (params?.status) q.append",
+      "backend_op": "GET /api/v1/inventory/projects",
+      "summary": "List projects"
+    },
+    {
+      "namespace": "inventoryOS",
+      "function_name": "getProject",
+      "method": "GET",
+      "raw_url": "/inventory/projects/${id}",
+      "line_number": 937,
+      "code_snippet": "getProject: (id: string) => fetcher<any>(`/inventory/projects/${id}`),",
+      "backend_op": "GET /api/v1/inventory/projects/{project_id}",
+      "summary": "Get project details"
+    },
+    {
+      "namespace": "inventoryOS",
+      "function_name": "createProject",
+      "method": "POST",
+      "raw_url": "/inventory/projects",
+      "line_number": 938,
+      "code_snippet": "createProject: (data: any) => fetcher<any>('/inventory/projects', { method: 'POST', body: JSON.stringify(data) }),",
+      "backend_op": "POST /api/v1/inventory/projects",
+      "summary": "Create a real estate project"
+    },
+    {
+      "namespace": "inventoryOS",
+      "function_name": "listUnits",
+      "method": "GET",
+      "raw_url": "/inventory/projects/${projectId}/units${qStr}",
+      "line_number": 939,
+      "code_snippet": "listUnits: (projectId: string, params?: { inventory_status?: string; unit_type?: string; limit?: number; offset?: number }) => {\n\n      const q = new URLSearchParams();\n\n      if (params?.inventor",
+      "backend_op": "GET /api/v1/inventory/projects/{project_id}/units",
+      "summary": "List units in a project"
+    },
+    {
+      "namespace": "inventoryOS",
+      "function_name": "getUnit",
+      "method": "GET",
+      "raw_url": "/inventory/units/${unitId}",
+      "line_number": 948,
+      "code_snippet": "getUnit: (unitId: string) => fetcher<any>(`/inventory/units/${unitId}`),",
+      "backend_op": "GET /api/v1/inventory/units/{unit_id}",
+      "summary": "Get unit details and status history"
+    },
+    {
+      "namespace": "inventoryOS",
+      "function_name": "createUnit",
+      "method": "POST",
+      "raw_url": "/inventory/projects/${projectId}/units",
+      "line_number": 949,
+      "code_snippet": "createUnit: (projectId: string, data: any) => fetcher<any>(`/inventory/projects/${projectId}/units`, { method: 'POST', body: JSON.stringify(data) }),",
+      "backend_op": "POST /api/v1/inventory/projects/{project_id}/units",
+      "summary": "Add a unit to a project"
+    },
+    {
+      "namespace": "inventoryOS",
+      "function_name": "transitionUnitStatus",
+      "method": "POST",
+      "raw_url": "/inventory/units/${unitId}/transition",
+      "line_number": 950,
+      "code_snippet": "transitionUnitStatus: (unitId: string, data: any) => fetcher<any>(`/inventory/units/${unitId}/transition`, { method: 'POST', body: JSON.stringify(data) }),",
+      "backend_op": "POST /api/v1/inventory/units/{unit_id}/transition",
+      "summary": "Transition unit inventory status"
+    },
+    {
+      "namespace": "inventoryOS",
+      "function_name": "getAvailabilitySnapshot",
+      "method": "GET",
+      "raw_url": "/inventory/projects/${projectId}/availability",
+      "line_number": 951,
+      "code_snippet": "getAvailabilitySnapshot: (projectId: string) => fetcher<any>(`/inventory/projects/${projectId}/availability`),",
+      "backend_op": "GET /api/v1/inventory/projects/{project_id}/availability",
+      "summary": "Get latest inventory availability snapshot"
+    },
+    {
+      "namespace": "inventoryOS",
+      "function_name": "search",
+      "method": "GET",
+      "raw_url": "/inventory/search${qStr}",
+      "line_number": 952,
+      "code_snippet": "search: (params?: { city?: string; project_type?: string; min_price?: number; max_price?: number; bedrooms?: number; inventory_status?: string; limit?: number }) => {\n\n      const q = new URLSearc",
+      "backend_op": "GET /api/v1/inventory/search",
+      "summary": "Multi-faceted search for available inventory"
+    },
+    {
+      "namespace": "inventoryOS",
+      "function_name": "createPriceBook",
+      "method": "POST",
+      "raw_url": "/inventory/projects/${projectId}/price-books",
+      "line_number": 964,
+      "code_snippet": "createPriceBook: (projectId: string, data: any) => fetcher<any>(`/inventory/projects/${projectId}/price-books`, { method: 'POST', body: JSON.stringify(data) }),",
+      "backend_op": "POST /api/v1/inventory/projects/{project_id}/price-books",
+      "summary": "Create a price book"
+    },
+    {
+      "namespace": "inventoryOS",
+      "function_name": "publishPriceBook",
+      "method": "POST",
+      "raw_url": "/inventory/price-books/${priceBookId}/publish",
+      "line_number": 965,
+      "code_snippet": "publishPriceBook: (priceBookId: string) => fetcher<any>(`/inventory/price-books/${priceBookId}/publish`, { method: 'POST' }),",
+      "backend_op": "POST /api/v1/inventory/price-books/{price_book_id}/publish",
+      "summary": "Publish a price book (supersedes active)"
+    },
+    {
+      "namespace": "inventoryOS",
+      "function_name": "addPriceEntry",
+      "method": "POST",
+      "raw_url": "/inventory/price-books/${priceBookId}/entries",
+      "line_number": 966,
+      "code_snippet": "addPriceEntry: (priceBookId: string, data: any) => fetcher<any>(`/inventory/price-books/${priceBookId}/entries`, { method: 'POST', body: JSON.stringify(data) }),",
+      "backend_op": "POST /api/v1/inventory/price-books/{price_book_id}/entries",
+      "summary": "Add a price entry to a price book"
+    },
+    {
+      "namespace": "inventoryOS",
+      "function_name": "listChannelPartners",
+      "method": "GET",
+      "raw_url": "/inventory/channel-partners${qStr}",
+      "line_number": 967,
+      "code_snippet": "listChannelPartners: (params?: { status?: string; tier?: string; limit?: number; offset?: number }) => {\n\n      const q = new URLSearchParams();\n\n      if (params?.status) q.append('status', param",
+      "backend_op": "GET /api/v1/inventory/channel-partners",
+      "summary": "List channel partners"
+    },
+    {
+      "namespace": "inventoryOS",
+      "function_name": "getChannelPartner",
+      "method": "GET",
+      "raw_url": "/inventory/channel-partners/${id}",
+      "line_number": 976,
+      "code_snippet": "getChannelPartner: (id: string) => fetcher<any>(`/inventory/channel-partners/${id}`),",
+      "backend_op": "GET /api/v1/inventory/channel-partners/{cp_id}",
+      "summary": "Get channel partner profile and agreements"
+    },
+    {
+      "namespace": "inventoryOS",
+      "function_name": "registerChannelPartner",
+      "method": "POST",
+      "raw_url": "/inventory/channel-partners",
+      "line_number": 977,
+      "code_snippet": "registerChannelPartner: (data: any) => fetcher<any>('/inventory/channel-partners', { method: 'POST', body: JSON.stringify(data) }),",
+      "backend_op": "POST /api/v1/inventory/channel-partners",
+      "summary": "Register a channel partner"
+    },
+    {
+      "namespace": "inventoryOS",
+      "function_name": "verifyKyc",
+      "method": "POST",
+      "raw_url": "/inventory/channel-partners/${cpId}/kyc-verify",
+      "line_number": 978,
+      "code_snippet": "verifyKyc: (cpId: string) => fetcher<any>(`/inventory/channel-partners/${cpId}/kyc-verify`, { method: 'POST' }),",
+      "backend_op": "POST /api/v1/inventory/channel-partners/{cp_id}/kyc-verify",
+      "summary": "Mark channel partner KYC verified"
+    },
+    {
+      "namespace": "inventoryOS",
+      "function_name": "createAgreement",
+      "method": "POST",
+      "raw_url": "/inventory/channel-partners/${cpId}/project-agreements",
+      "line_number": 979,
+      "code_snippet": "createAgreement: (cpId: string, data: any) => fetcher<any>(`/inventory/channel-partners/${cpId}/project-agreements`, { method: 'POST', body: JSON.stringify(data) }),",
+      "backend_op": "POST /api/v1/inventory/channel-partners/{cp_id}/project-agreements",
+      "summary": "Create CP-project agreement"
+    },
+    {
+      "namespace": "inventoryOS",
+      "function_name": "recordCommission",
+      "method": "POST",
+      "raw_url": "/inventory/channel-partners/${cpId}/commissions",
+      "line_number": 980,
+      "code_snippet": "recordCommission: (cpId: string, data: any) => fetcher<any>(`/inventory/channel-partners/${cpId}/commissions`, { method: 'POST', body: JSON.stringify(data) }),",
+      "backend_op": "POST /api/v1/inventory/channel-partners/{cp_id}/commissions",
+      "summary": "Record CP commission for a closed deal"
+    },
+    {
+      "namespace": "inventoryOS",
+      "function_name": "registerPartnerLead",
+      "method": "POST",
+      "raw_url": "/inventory/channel-partners/${cpId}/leads",
+      "line_number": 981,
+      "code_snippet": "registerPartnerLead: (cpId: string, data: any) => fetcher<any>(`/inventory/channel-partners/${cpId}/leads`, { method: 'POST', body: JSON.stringify(data) }),",
+      "backend_op": "POST /api/v1/inventory/channel-partners/{cp_id}/leads",
+      "summary": "Register partner lead with attribution"
+    },
+    {
+      "namespace": "inventoryOS",
+      "function_name": "getPartnerPortal",
+      "method": "GET",
+      "raw_url": "/inventory/channel-partners/${cpId}/portal",
+      "line_number": 982,
+      "code_snippet": "getPartnerPortal: (cpId: string) => fetcher<any>(`/inventory/channel-partners/${cpId}/portal`),",
+      "backend_op": "GET /api/v1/inventory/channel-partners/{cp_id}/portal",
+      "summary": "Channel partner workspace portal data"
+    },
+    {
+      "namespace": "inbox",
+      "function_name": "getInbox",
+      "method": "GET",
+      "raw_url": "/communication/v2/inbox${qs}",
+      "line_number": 987,
+      "code_snippet": "getInbox: (params?: { channel?: string; status?: string; control_mode?: string; search?: string; page?: number; limit?: number }) => {\n\n      const q = new URLSearchParams();\n\n      if (params?.ch",
+      "backend_op": "GET /api/v1/communication/v2/inbox",
+      "summary": "Unified omnichannel inbox"
+    },
+    {
+      "namespace": "inbox",
+      "function_name": "getConversations",
+      "method": "GET",
+      "raw_url": "/communication/v2/conversations?lead_id=${encodeURIComponent(leadId)}&page=${page}&limit=${limit}",
+      "line_number": 998,
+      "code_snippet": "getConversations: (leadId?: string, page = 1, limit = 20) => {\n\n      if (leadId) {\n\n        return fetcher<any>(`/communication/v2/conversations?lead_id=${encodeURIComponent(leadId)}&page=${page}",
+      "backend_op": "GET /api/v1/communication/v2/conversations",
+      "summary": "List all conversations"
+    },
+    {
+      "namespace": "inbox",
+      "function_name": "getConversationDetail",
+      "method": "GET",
+      "raw_url": "/communication/v2/conversations/${id}",
+      "line_number": 1006,
+      "code_snippet": "getConversationDetail: (id: string) =>\n\n      fetcher<any>(`/communication/v2/conversations/${id}`),",
+      "backend_op": "GET /api/v1/communication/v2/conversations/{conversation_id}",
+      "summary": "Conversation detail"
+    },
+    {
+      "namespace": "inbox",
+      "function_name": "sendMessage",
+      "method": "POST",
+      "raw_url": "/communication/v2/conversations/${payload.conversation_id}/messages",
+      "line_number": 1008,
+      "code_snippet": "sendMessage: (payload: { lead_id: string; channel: string; content: string; conversation_id?: string; attachments?: any[] }) =>\n\n      payload.conversation_id\n\n        ? fetcher<any>(`/communicati",
+      "backend_op": "POST /api/v1/communication/v2/conversations/{conversation_id}/messages",
+      "summary": "Post message to conversation timeline"
+    },
+    {
+      "namespace": "inbox",
+      "function_name": "takeover",
+      "method": "POST",
+      "raw_url": "/communication/v2/conversations/${conversationId}/takeover",
+      "line_number": 1021,
+      "code_snippet": "takeover: (conversationId: string, reason?: string) =>\n\n      fetcher<{ status: string; conversation_id: string; control_mode: string }>(`/communication/v2/conversations/${conversationId}/takeover",
+      "backend_op": "POST /api/v1/communication/v2/conversations/{conversation_id}/takeover",
+      "summary": "Human agent takes over (alias for pause-ai)"
+    },
+    {
+      "namespace": "inbox",
+      "function_name": "handback",
+      "method": "POST",
+      "raw_url": "/communication/v2/conversations/${conversationId}/handback",
+      "line_number": 1026,
+      "code_snippet": "handback: (conversationId: string, notes?: string) =>\n\n      fetcher<{ status: string; conversation_id: string; control_mode: string }>(`/communication/v2/conversations/${conversationId}/handback`",
+      "backend_op": "POST /api/v1/communication/v2/conversations/{conversation_id}/handback",
+      "summary": "Resume AI control of conversation (alias for resume-ai)"
+    },
+    {
+      "namespace": "inbox",
+      "function_name": "generateAIDraft",
+      "method": "POST",
+      "raw_url": "/communication/v2/conversations/${conversationId}/ai-draft",
+      "line_number": 1031,
+      "code_snippet": "generateAIDraft: (conversationId: string, prompt?: string) =>\n\n      fetcher<{ draft: string; confidence?: number; rationale?: string }>(`/communication/v2/conversations/${conversationId}/ai-draft",
+      "backend_op": "POST /api/v1/communication/v2/conversations/{conversation_id}/ai-draft",
+      "summary": "Generate AI draft response for agent review"
+    },
+    {
+      "namespace": "workflows",
+      "function_name": "list",
+      "method": "GET",
+      "raw_url": "/workflows",
+      "line_number": 1040,
+      "code_snippet": "list: () => fetcher<any>('/workflows').catch(() => []),",
+      "backend_op": "GET /api/v1/workflows",
+      "summary": "List Workflow Definitions"
+    },
+    {
+      "namespace": "workflows",
+      "function_name": "generateAI",
+      "method": "POST",
+      "raw_url": "/workflows/generate",
+      "line_number": 1041,
+      "code_snippet": "generateAI: (prompt: string) =>\n\n      fetcher<any>('/workflows/generate', {\n\n        method: 'POST',\n\n        body: JSON.stringify({ prompt })\n\n      })\n\n  },",
+      "backend_op": "POST /api/v1/workflows/generate",
+      "summary": "Generate Draft DAG from Natural Language Prompt (Frontend Alias)"
+    },
+    {
+      "namespace": "workflows",
+      "function_name": "simulateWhatsApp",
+      "method": "POST",
+      "raw_url": "/whatsapp/simulate",
+      "line_number": 1049,
+      "code_snippet": "simulateWhatsApp: (data: { lead_phone: string; lead_name?: string; message: string }) =>\n\n    fetcher<any>('/whatsapp/simulate', {\n\n      method: 'POST',\n\n      body: JSON.stringify(data)\n\n    }),",
+      "backend_op": "POST /api/v1/whatsapp/simulate",
+      "summary": "Simulate WhatsApp lead interaction"
+    },
+    {
+      "namespace": "billing",
+      "function_name": "getPlans",
+      "method": "GET",
+      "raw_url": "/billing/plans",
+      "line_number": 1059,
+      "code_snippet": "getPlans: () => fetcher<any[]>('/billing/plans').catch(() => []),",
+      "backend_op": "GET /api/v1/billing/plans",
+      "summary": "List Available Plans"
+    },
+    {
+      "namespace": "billing",
+      "function_name": "createOrder",
+      "method": "POST",
+      "raw_url": "/billing/orders",
+      "line_number": 1061,
+      "code_snippet": "createOrder: (planId: string, idempotencyKey?: string) =>\n\n      fetcher<{\n\n        order_id: string;\n\n        razorpay_order_id: string;\n\n        key_id: string;\n\n        amount: number;",
+      "backend_op": "POST /api/v1/billing/orders",
+      "summary": "Create Order"
+    },
+    {
+      "namespace": "billing",
+      "function_name": "getOrders",
+      "method": "GET",
+      "raw_url": "/billing/orders",
+      "line_number": 1097,
+      "code_snippet": "getOrders: () => fetcher<any[]>('/billing/orders').catch(() => []),",
+      "backend_op": "GET /api/v1/billing/orders",
+      "summary": "List Broker Orders"
+    },
+    {
+      "namespace": "billing",
+      "function_name": "getOrder",
+      "method": "GET",
+      "raw_url": "/billing/orders/${orderId}",
+      "line_number": 1099,
+      "code_snippet": "getOrder: (orderId: string) => fetcher<any>(`/billing/orders/${orderId}`),",
+      "backend_op": "GET /api/v1/billing/orders/{order_id}",
+      "summary": "Get Order Details"
+    },
+    {
+      "namespace": "billing",
+      "function_name": "getTransactions",
+      "method": "GET",
+      "raw_url": "/billing/transactions",
+      "line_number": 1101,
+      "code_snippet": "getTransactions: () => fetcher<any[]>('/billing/transactions').catch(() => []),",
+      "backend_op": "GET /api/v1/billing/transactions",
+      "summary": "List Broker Transactions"
+    },
+    {
+      "namespace": "billing",
+      "function_name": "getRefunds",
+      "method": "GET",
+      "raw_url": "/billing/refunds",
+      "line_number": 1114,
+      "code_snippet": "getRefunds: () => fetcher<any[]>('/billing/refunds').catch(() => []),",
+      "backend_op": "GET /api/v1/billing/refunds",
+      "summary": "List Broker Refunds"
+    },
+    {
+      "namespace": "billing",
+      "function_name": "reconcile",
+      "method": "POST",
+      "raw_url": "/billing/reconcile/${orderId}",
+      "line_number": 1116,
+      "code_snippet": "reconcile: (orderId: string) =>\n\n      fetcher<any>(`/billing/reconcile/${orderId}`, {\n\n        method: 'POST'\n\n      }),",
+      "backend_op": "POST /api/v1/billing/reconcile/{order_id}",
+      "summary": "Reconcile Order Status"
+    },
+    {
+      "namespace": "billing",
+      "function_name": "subscribe",
+      "method": "POST",
+      "raw_url": "/billing/subscribe",
+      "line_number": 1121,
+      "code_snippet": "subscribe: (planId: string) => fetcher<{ subscription_id: string; razorpay_subscription_id: string; short_url: string; amount: number; currency: string }>('/billing/subscribe', {\n\n      method: 'P",
+      "backend_op": "POST /api/v1/billing/subscribe",
+      "summary": "Create Subscription Legacy"
+    },
+    {
+      "namespace": "billing",
+      "function_name": "getStatus",
+      "method": "GET",
+      "raw_url": "/billing/status",
+      "line_number": 1126,
+      "code_snippet": "getStatus: () => fetcher<{ subscription_status: string; subscription_plan?: string; trial_ends_at: string; trial_days_remaining: number; razorpay_customer_id?: string; razorpay_subscription_id?: s",
+      "backend_op": "GET /api/v1/billing/status",
+      "summary": "Get Subscription Status"
+    },
+    {
+      "namespace": "portal",
+      "function_name": "getCatalog",
+      "method": "GET",
+      "raw_url": "/billing/portal/catalog",
+      "line_number": 1130,
+      "code_snippet": "getCatalog: () => fetcher<any[]>('/billing/portal/catalog').catch(() => []),",
+      "backend_op": "GET /api/v1/billing/portal/catalog",
+      "summary": "Get Portal Catalog"
+    },
+    {
+      "namespace": "portal",
+      "function_name": "getSubscription",
+      "method": "GET",
+      "raw_url": "/billing/portal/subscription",
+      "line_number": 1131,
+      "code_snippet": "getSubscription: () => fetcher<any>('/billing/portal/subscription').catch(() => null),",
+      "backend_op": "GET /api/v1/billing/portal/subscription",
+      "summary": "Get Current Subscription"
+    },
+    {
+      "namespace": "portal",
+      "function_name": "getUsage",
+      "method": "GET",
+      "raw_url": "/billing/portal/usage",
+      "line_number": 1132,
+      "code_snippet": "getUsage: () => fetcher<any>('/billing/portal/usage').catch(() => null),",
+      "backend_op": "GET /api/v1/billing/portal/usage",
+      "summary": "Get Portal Usage"
+    },
+    {
+      "namespace": "portal",
+      "function_name": "getEntitlements",
+      "method": "GET",
+      "raw_url": "/billing/portal/entitlements",
+      "line_number": 1133,
+      "code_snippet": "getEntitlements: () => fetcher<any>('/billing/portal/entitlements').catch(() => null),",
+      "backend_op": "GET /api/v1/billing/portal/entitlements",
+      "summary": "Get Portal Entitlements"
+    },
+    {
+      "namespace": "portal",
+      "function_name": "getInvoices",
+      "method": "GET",
+      "raw_url": "/billing/portal/invoices",
+      "line_number": 1134,
+      "code_snippet": "getInvoices: () => fetcher<any[]>('/billing/portal/invoices').catch(() => []),",
+      "backend_op": "GET /api/v1/billing/portal/invoices",
+      "summary": "List Portal Invoices"
+    },
+    {
+      "namespace": "portal",
+      "function_name": "getCredits",
+      "method": "GET",
+      "raw_url": "/billing/portal/credits",
+      "line_number": 1135,
+      "code_snippet": "getCredits: () => fetcher<any>('/billing/portal/credits').catch(() => ({ balance: '0.00', currency: 'INR', entries: [] })),",
+      "backend_op": "GET /api/v1/billing/portal/credits",
+      "summary": "Get Portal Credits"
+    },
+    {
+      "namespace": "portal",
+      "function_name": "upgradePlan",
+      "method": "POST",
+      "raw_url": "/billing/portal/upgrade",
+      "line_number": 1136,
+      "code_snippet": "upgradePlan: (planCode: string, interval?: string) =>\n\n        fetcher<any>('/billing/portal/upgrade', {\n\n          method: 'POST',\n\n          body: JSON.stringify({ plan_code: planCode, interva",
+      "backend_op": "POST /api/v1/billing/portal/upgrade",
+      "summary": "Upgrade Portal Plan"
+    },
+    {
+      "namespace": "portal",
+      "function_name": "cancelSubscription",
+      "method": "POST",
+      "raw_url": "/billing/portal/cancel",
+      "line_number": 1141,
+      "code_snippet": "cancelSubscription: (immediate?: boolean, reason?: string) =>\n\n        fetcher<any>('/billing/portal/cancel', {\n\n          method: 'POST',\n\n          body: JSON.stringify({ immediate: !!immediat",
+      "backend_op": "POST /api/v1/billing/portal/cancel",
+      "summary": "Cancel Portal Subscription"
+    },
+    {
+      "namespace": "followups",
+      "function_name": "getDashboardSummary",
+      "method": "GET",
+      "raw_url": "/followups/dashboard/summary",
+      "line_number": 1151,
+      "code_snippet": "getDashboardSummary: () => fetcher<{\n\n      counts: {\n\n        due_today: number;\n\n        overdue: number;\n\n        upcoming: number;\n\n        sla_breaches: number;\n\n        awaiting_first_contac",
+      "backend_op": "GET /api/v1/followups/dashboard/summary",
+      "summary": "Get Followup Dashboard Summary Endpoint"
+    },
+    {
+      "namespace": "followups",
+      "function_name": "getDailyBriefing",
+      "method": "GET",
+      "raw_url": "/followups/briefing/daily",
+      "line_number": 1165,
+      "code_snippet": "getDailyBriefing: () => fetcher<{\n\n      due_today_count: number;\n\n      overdue_count: number;\n\n      hot_uncontacted_count: number;\n\n      meetings_today_count: number;\n\n      top_priority_lead?",
+      "backend_op": "GET /api/v1/followups/briefing/daily",
+      "summary": "Get Daily Briefing Endpoint"
+    },
+    {
+      "namespace": "followups",
+      "function_name": "getRules",
+      "method": "GET",
+      "raw_url": "/followups/rules",
+      "line_number": 1175,
+      "code_snippet": "getRules: () => fetcher<any[]>('/followups/rules'),",
+      "backend_op": "GET /api/v1/followups/rules",
+      "summary": "List Organization Rules Endpoint"
+    },
+    {
+      "namespace": "followups",
+      "function_name": "updateRule",
+      "method": "PATCH",
+      "raw_url": "/followups/rules/${ruleId}",
+      "line_number": 1191,
+      "code_snippet": "updateRule: (ruleId: string, data: any) =>\n\n      fetcher<any>(`/followups/rules/${ruleId}`, {\n\n        method: 'PATCH',\n\n        body: JSON.stringify(data)\n\n      }),",
+      "backend_op": "PATCH /api/v1/followups/rules/{rule_id}",
+      "summary": "Update Organization Rule Endpoint"
+    },
+    {
+      "namespace": "followups",
+      "function_name": "deleteRule",
+      "method": "DELETE",
+      "raw_url": "/followups/rules/${ruleId}",
+      "line_number": 1197,
+      "code_snippet": "deleteRule: (ruleId: string) =>\n\n      fetcher<any>(`/followups/rules/${ruleId}`, {\n\n        method: 'DELETE'\n\n      }),",
+      "backend_op": "DELETE /api/v1/followups/rules/{rule_id}",
+      "summary": "Delete Organization Rule Endpoint"
+    },
+    {
+      "namespace": "followups",
+      "function_name": "snoozeTask",
+      "method": "POST",
+      "raw_url": "/followups/tasks/${taskId}/snooze",
+      "line_number": 1202,
+      "code_snippet": "snoozeTask: (taskId: string, snoozeUntil: string, reason?: string) =>\n\n      fetcher<any>(`/followups/tasks/${taskId}/snooze`, {\n\n        method: 'POST',\n\n        body: JSON.stringify({ snooze_unt",
+      "backend_op": "POST /api/v1/followups/tasks/{task_id}/snooze",
+      "summary": "Snooze Followup Task Endpoint"
+    },
+    {
+      "namespace": "followups",
+      "function_name": "rescheduleTask",
+      "method": "POST",
+      "raw_url": "/followups/tasks/${taskId}/reschedule",
+      "line_number": 1208,
+      "code_snippet": "rescheduleTask: (taskId: string, newDueAt: string, reason?: string) =>\n\n      fetcher<any>(`/followups/tasks/${taskId}/reschedule`, {\n\n        method: 'POST',\n\n        body: JSON.stringify({ new_d",
+      "backend_op": "POST /api/v1/followups/tasks/{task_id}/reschedule",
+      "summary": "Reschedule Followup Task Endpoint"
+    },
+    {
+      "namespace": "followups",
+      "function_name": "getLeadStatus",
+      "method": "GET",
+      "raw_url": "/followups/${leadId}",
+      "line_number": 1214,
+      "code_snippet": "getLeadStatus: (leadId: string) => fetcher<any>(`/followups/${leadId}`),",
+      "backend_op": "GET /api/v1/followups/{lead_id}",
+      "summary": "Get Lead Followup Status Endpoint"
+    },
+    {
+      "namespace": "followups",
+      "function_name": "reengageLead",
+      "method": "POST",
+      "raw_url": "/followups/${leadId}/reengage",
+      "line_number": 1216,
+      "code_snippet": "reengageLead: (leadId: string) =>\n\n      fetcher<any>(`/followups/${leadId}/reengage`, {\n\n        method: 'POST'\n\n      }).catch(() =>\n\n        fetcher<any>(`/v1/followups/${leadId}/reengage`, {",
+      "backend_op": "POST /api/v1/followups/{lead_id}/reengage",
+      "summary": "Generate Lead Reengagement Endpoint"
+    },
+    {
+      "namespace": "followups",
+      "function_name": "pauseLead",
+      "method": "POST",
+      "raw_url": "/followups/${leadId}/pause?reason=${encodeURIComponent(reason || ",
+      "line_number": 1225,
+      "code_snippet": "pauseLead: (leadId: string, reason?: string) =>\n\n      fetcher<any>(`/followups/${leadId}/pause?reason=${encodeURIComponent(reason || 'Paused by Broker')}`, {\n\n        method: 'POST'\n\n      }),",
+      "backend_op": "POST /api/v1/followups/{lead_id}/pause",
+      "summary": "Pause Lead Followups Endpoint"
+    },
+    {
+      "namespace": "followups",
+      "function_name": "resumeLead",
+      "method": "POST",
+      "raw_url": "/followups/${leadId}/resume",
+      "line_number": 1230,
+      "code_snippet": "resumeLead: (leadId: string) =>\n\n      fetcher<any>(`/followups/${leadId}/resume`, {\n\n        method: 'POST'\n\n      }),",
+      "backend_op": "POST /api/v1/followups/{lead_id}/resume",
+      "summary": "Resume Lead Followups Endpoint"
+    },
+    {
+      "namespace": "followups",
+      "function_name": "stopLead",
+      "method": "POST",
+      "raw_url": "/followups/${leadId}/stop",
+      "line_number": 1235,
+      "code_snippet": "stopLead: (leadId: string) =>\n\n      fetcher<any>(`/followups/${leadId}/stop`, {\n\n        method: 'POST'\n\n      }),",
+      "backend_op": "POST /api/v1/followups/{lead_id}/stop",
+      "summary": "Stop Lead Followups Endpoint"
+    },
+    {
+      "namespace": "followups",
+      "function_name": "getPerformance",
+      "method": "GET",
+      "raw_url": "/followups/analytics/performance",
+      "line_number": 1240,
+      "code_snippet": "getPerformance: () => fetcher<any>('/followups/analytics/performance'),",
+      "backend_op": "GET /api/v1/followups/analytics/performance",
+      "summary": "Get Performance Analytics Endpoint"
+    },
+    {
+      "namespace": "followups",
+      "function_name": "evaluateLead",
+      "method": "POST",
+      "raw_url": "/followups/evaluate/${leadId}",
+      "line_number": 1242,
+      "code_snippet": "evaluateLead: (leadId: string) => fetcher<any>(`/followups/evaluate/${leadId}`, { method: 'POST' }),",
+      "backend_op": "POST /api/v1/followups/evaluate/{lead_id}",
+      "summary": "Evaluate Lead Followup Endpoint"
+    },
+    {
+      "namespace": "followups",
+      "function_name": "approveExecution",
+      "method": "POST",
+      "raw_url": "/followups/${execId}/approve",
+      "line_number": 1243,
+      "code_snippet": "approveExecution: (execId: string) => fetcher<any>(`/followups/${execId}/approve`, { method: 'POST' }),",
+      "backend_op": "POST /api/v1/followups/{execution_id}/approve",
+      "summary": "Approve Followup Execution Endpoint"
+    },
+    {
+      "namespace": "followups",
+      "function_name": "dispatchExecution",
+      "method": "POST",
+      "raw_url": "/followups/${execId}/dispatch",
+      "line_number": 1244,
+      "code_snippet": "dispatchExecution: (execId: string) => fetcher<any>(`/followups/${execId}/dispatch`, { method: 'POST' }),",
+      "backend_op": "POST /api/v1/followups/{execution_id}/dispatch",
+      "summary": "Dispatch Followup Execution Endpoint"
+    },
+    {
+      "namespace": "followups",
+      "function_name": "cancelExecution",
+      "method": "POST",
+      "raw_url": "/followups/${execId}/cancel",
+      "line_number": 1245,
+      "code_snippet": "cancelExecution: (execId: string) => fetcher<any>(`/followups/${execId}/cancel`, { method: 'POST' }),",
+      "backend_op": "POST /api/v1/followups/{execution_id}/cancel",
+      "summary": "Cancel Followup Execution Endpoint"
+    },
+    {
+      "namespace": "predictive",
+      "function_name": "getDashboard",
+      "method": "GET",
+      "raw_url": "/predictive/dashboard",
+      "line_number": 1265,
+      "code_snippet": "getDashboard: () => fetcher<{\n\n      quarter: string;\n\n      projected_revenue: number;\n\n      confidence_interval: { lower_bound: number; upper_bound: number };\n\n      pipeline_health_score: numb",
+      "backend_op": "GET /api/v1/predictive/dashboard",
+      "summary": "Get Predictive Dashboard Endpoint"
+    },
+    {
+      "namespace": "bi",
+      "function_name": "executeCopilotAction",
+      "method": "POST",
+      "raw_url": "/copilot/actions/execute",
+      "line_number": 1368,
+      "code_snippet": "executeCopilotAction: (action_type: string, target_id?: string, payload?: any) =>\n\n    fetcher<{\n\n      success: boolean;\n\n      action_type: string;\n\n      message: string;\n\n      redirect_url?: st",
+      "backend_op": "POST /api/v1/copilot/actions/execute",
+      "summary": "Execute Copilot Action Endpoint"
+    },
+    {
+      "namespace": "bi",
+      "function_name": "createCopilotConversation",
+      "method": "POST",
+      "raw_url": "/copilot/conversations",
+      "line_number": 1418,
+      "code_snippet": "createCopilotConversation: (title?: string, route_context?: string) =>\n\n    fetcher<{\n\n      id: string;\n\n      title: string;\n\n      route_context: string;\n\n      created_at: string;\n\n    }>('/copi",
+      "backend_op": "POST /api/v1/copilot/conversations",
+      "summary": "Create Copilot Conversation"
+    },
+    {
+      "namespace": "bi",
+      "function_name": "deleteCopilotConversation",
+      "method": "DELETE",
+      "raw_url": "/copilot/conversations/${conversationId}",
+      "line_number": 1446,
+      "code_snippet": "deleteCopilotConversation: (conversationId: string) =>\n\n    fetcher<{ success: boolean; message: string }>(`/copilot/conversations/${conversationId}`, {\n\n      method: 'DELETE'\n\n    }),",
+      "backend_op": "DELETE /api/v1/copilot/conversations/{conversation_id}",
+      "summary": "Delete Copilot Conversation"
+    },
+    {
+      "namespace": "bi",
+      "function_name": "getCopilotSuggestedActions",
+      "method": "GET",
+      "raw_url": "/copilot/suggested-actions?route_path=${encodeURIComponent(routePath)}",
+      "line_number": 1451,
+      "code_snippet": "getCopilotSuggestedActions: (routePath: string = '/dashboard') =>\n\n    fetcher<{\n\n      route_path: string;\n\n      context_type: string;\n\n      suggested_actions: string[];\n\n    }>(`/copilot/suggest",
+      "backend_op": "GET /api/v1/copilot/suggested-actions",
+      "summary": "Get Copilot Suggested Actions"
+    },
+    {
+      "namespace": "knowledge",
+      "function_name": "getDocument",
+      "method": "GET",
+      "raw_url": "/knowledge/documents/${id}",
+      "line_number": 1485,
+      "code_snippet": "getDocument: (id: string) =>\n\n      fetcher<KnowledgeDocument>(`/knowledge/documents/${id}`),",
+      "backend_op": "GET /api/v1/knowledge/documents/{document_id}",
+      "summary": "Get knowledge document details"
+    },
+    {
+      "namespace": "knowledge",
+      "function_name": "uploadDocument",
+      "method": "POST",
+      "raw_url": "/knowledge/documents",
+      "line_number": 1488,
+      "code_snippet": "uploadDocument: (formData: FormData) =>\n\n      fetcher<{ document_id: string; version_id: string; status: string; job_id?: string; message: string; is_duplicate: boolean }>(\n\n        '/knowledge/d",
+      "backend_op": "POST /api/v1/knowledge/documents",
+      "summary": "Upload a knowledge document"
+    },
+    {
+      "namespace": "knowledge",
+      "function_name": "updateDocument",
+      "method": "PATCH",
+      "raw_url": "/knowledge/documents/${id}",
+      "line_number": 1494,
+      "code_snippet": "updateDocument: (id: string, data: Partial<KnowledgeDocumentUpdate>) =>\n\n      fetcher<KnowledgeDocument>(`/knowledge/documents/${id}`, {\n\n        method: 'PATCH',\n\n        body: JSON.stringify(da",
+      "backend_op": "PATCH /api/v1/knowledge/documents/{document_id}",
+      "summary": "Update document metadata"
+    },
+    {
+      "namespace": "knowledge",
+      "function_name": "deleteDocument",
+      "method": "DELETE",
+      "raw_url": "/knowledge/documents/${id}?reason=${reason || ",
+      "line_number": 1500,
+      "code_snippet": "deleteDocument: (id: string, reason?: string) =>\n\n      fetcher<{ message: string; deletion_job_id: string }>(\n\n        `/knowledge/documents/${id}?reason=${reason || 'admin_delete'}`,\n\n        {",
+      "backend_op": "DELETE /api/v1/knowledge/documents/{document_id}",
+      "summary": "Delete a knowledge document"
+    },
+    {
+      "namespace": "knowledge",
+      "function_name": "publishDocument",
+      "method": "POST",
+      "raw_url": "/knowledge/documents/${id}/publish",
+      "line_number": 1506,
+      "code_snippet": "publishDocument: (id: string) =>\n\n      fetcher<{ message: string; document_id: string; status: string }>(\n\n        `/knowledge/documents/${id}/publish`,\n\n        { method: 'POST' }\n\n      ),",
+      "backend_op": "POST /api/v1/knowledge/documents/{document_id}/publish",
+      "summary": "Publish an INDEXED document"
+    },
+    {
+      "namespace": "knowledge",
+      "function_name": "reindexDocument",
+      "method": "POST",
+      "raw_url": "/knowledge/documents/${id}/reindex",
+      "line_number": 1512,
+      "code_snippet": "reindexDocument: (id: string) =>\n\n      fetcher<{ message: string; document_id: string }>(\n\n        `/knowledge/documents/${id}/reindex`,\n\n        { method: 'POST' }\n\n      ),",
+      "backend_op": "POST /api/v1/knowledge/documents/{document_id}/reindex",
+      "summary": "Trigger document reindex"
+    },
+    {
+      "namespace": "knowledge",
+      "function_name": "archiveDocument",
+      "method": "POST",
+      "raw_url": "/knowledge/documents/${id}/archive",
+      "line_number": 1518,
+      "code_snippet": "archiveDocument: (id: string) =>\n\n      fetcher<{ message: string; document_id: string }>(\n\n        `/knowledge/documents/${id}/archive`,\n\n        { method: 'POST' }\n\n      ),",
+      "backend_op": "POST /api/v1/knowledge/documents/{document_id}/archive",
+      "summary": "Archive a published document"
+    },
+    {
+      "namespace": "knowledge",
+      "function_name": "getChunks",
+      "method": "GET",
+      "raw_url": "/knowledge/chunks/${documentId}",
+      "line_number": 1549,
+      "code_snippet": "getChunks: (documentId: string) =>\n\n      fetcher<KnowledgeChunk[]>(`/knowledge/chunks/${documentId}`),",
+      "backend_op": "GET /api/v1/knowledge/chunks/{document_id}",
+      "summary": "List chunks for a document"
+    },
+    {
+      "namespace": "knowledge",
+      "function_name": "getFacts",
+      "method": "GET",
+      "raw_url": "/knowledge/facts/${documentId}",
+      "line_number": 1553,
+      "code_snippet": "getFacts: (documentId: string) =>\n\n      fetcher<KnowledgeFact[]>(`/knowledge/facts/${documentId}`),",
+      "backend_op": "GET /api/v1/knowledge/facts/{document_id}",
+      "summary": "List extracted facts for a document"
+    },
+    {
+      "namespace": "knowledge",
+      "function_name": "verifyFact",
+      "method": "POST",
+      "raw_url": "/knowledge/verify/${factId}",
+      "line_number": 1556,
+      "code_snippet": "verifyFact: (factId: string, decision: 'VERIFIED' | 'REJECTED', notes?: string) =>\n\n      fetcher<KnowledgeFact>(`/knowledge/verify/${factId}`, {\n\n        method: 'POST',\n\n        body: JSON.strin",
+      "backend_op": "POST /api/v1/knowledge/verify/{fact_id}",
+      "summary": "Verify or reject a fact"
+    },
+    {
+      "namespace": "knowledge",
+      "function_name": "listConflicts",
+      "method": "GET",
+      "raw_url": "/knowledge/conflicts?${q.toString()}",
+      "line_number": 1563,
+      "code_snippet": "listConflicts: (params?: { resolution_status?: string; project_id?: string }) => {\n\n      const q = new URLSearchParams();\n\n      if (params?.resolution_status) q.set('resolution_status', params.r",
+      "backend_op": "GET /api/v1/knowledge/conflicts",
+      "summary": "List open knowledge conflicts"
+    },
+    {
+      "namespace": "knowledge",
+      "function_name": "resolveConflict",
+      "method": "POST",
+      "raw_url": "/knowledge/conflicts/${conflictId}/resolve",
+      "line_number": 1570,
+      "code_snippet": "resolveConflict: (conflictId: string, winningFactId: string, notes?: string) =>\n\n      fetcher<KnowledgeConflict>(`/knowledge/conflicts/${conflictId}/resolve`, {\n\n        method: 'POST',",
+      "backend_op": "POST /api/v1/knowledge/conflicts/{conflict_id}/resolve",
+      "summary": "Resolve a knowledge conflict"
+    },
+    {
+      "namespace": "knowledge",
+      "function_name": "listCollections",
+      "method": "GET",
+      "raw_url": "/knowledge/collections",
+      "line_number": 1577,
+      "code_snippet": "listCollections: () => fetcher<KnowledgeCollection[]>('/knowledge/collections'),",
+      "backend_op": "GET /api/v1/knowledge/collections",
+      "summary": "List knowledge collections"
+    },
+    {
+      "namespace": "knowledge",
+      "function_name": "createCollection",
+      "method": "POST",
+      "raw_url": "/knowledge/collections",
+      "line_number": 1579,
+      "code_snippet": "createCollection: (data: { name: string; description?: string; knowledge_type?: string; project_id?: string; language?: string }) =>\n\n      fetcher<KnowledgeCollection>('/knowledge/collections', {",
+      "backend_op": "POST /api/v1/knowledge/collections",
+      "summary": "Create a knowledge collection"
+    },
+    {
+      "namespace": "knowledge",
+      "function_name": "listFreshnessPolicies",
+      "method": "GET",
+      "raw_url": "/knowledge/freshness/policies",
+      "line_number": 1598,
+      "code_snippet": "listFreshnessPolicies: () => fetcher<KnowledgeFreshnessPolicy[]>('/knowledge/freshness/policies'),",
+      "backend_op": "GET /api/v1/knowledge/freshness/policies",
+      "summary": "List freshness policies"
+    },
+    {
+      "namespace": "knowledge",
+      "function_name": "listJobs",
+      "method": "GET",
+      "raw_url": "/knowledge/jobs?${q.toString()}",
+      "line_number": 1612,
+      "code_snippet": "listJobs: (params?: { status?: string; document_id?: string }) => {\n\n      const q = new URLSearchParams();\n\n      if (params?.status) q.set('status', params.status);\n\n      if (params?.document_i",
+      "backend_op": "GET /api/v1/knowledge/jobs",
+      "summary": "List processing jobs"
+    },
+    {
+      "namespace": "knowledge",
+      "function_name": "fullReindex",
+      "method": "POST",
+      "raw_url": "/knowledge/reindex/full",
+      "line_number": 1620,
+      "code_snippet": "fullReindex: () =>\n\n      fetcher<{ message: string; documents_queued: number }>('/knowledge/reindex/full', {\n\n        method: 'POST',\n\n      }),",
+      "backend_op": "POST /api/v1/knowledge/reindex/full",
+      "summary": "Full organization reindex"
+    },
+    {
+      "namespace": "knowledge",
+      "function_name": "getHealth",
+      "method": "GET",
+      "raw_url": "/knowledge/health",
+      "line_number": 1626,
+      "code_snippet": "getHealth: () =>\n\n      fetcher<{\n\n        status: string;\n\n        total_documents: number;\n\n        published_documents: number;\n\n        indexed_chunks: number;\n\n        failed_documents: numbe",
+      "backend_op": "GET /api/v1/knowledge/health",
+      "summary": "Knowledge platform health check"
+    },
+    {
+      "namespace": "calendar",
+      "function_name": "bookMeeting",
+      "method": "POST",
+      "raw_url": "/calendar/book",
+      "line_number": 1655,
+      "code_snippet": "bookMeeting: (req: CalendarBookingRequest) =>\n\n      fetcher<CalendarBookingResponse>('/calendar/book', {\n\n        method: 'POST',\n\n        body: JSON.stringify(req),\n\n      }),",
+      "backend_op": "POST /api/v1/calendar/book",
+      "summary": "Book Appointment Endpoint"
+    },
+    {
+      "namespace": "calendar",
+      "function_name": "getBookings",
+      "method": "GET",
+      "raw_url": "/calendar/bookings",
+      "line_number": 1661,
+      "code_snippet": "getBookings: () =>\n\n      fetcher<CalendarBookingResponse[]>('/calendar/bookings'),",
+      "backend_op": "GET /api/v1/calendar/bookings",
+      "summary": "List Tenant Bookings Endpoint"
+    },
+    {
+      "namespace": "calendar",
+      "function_name": "getBooking",
+      "method": "GET",
+      "raw_url": "/calendar/bookings/${meetingId}",
+      "line_number": 1664,
+      "code_snippet": "getBooking: (meetingId: string) =>\n\n      fetcher<CalendarBookingResponse>(`/calendar/bookings/${meetingId}`),",
+      "backend_op": "GET /api/v1/calendar/bookings/{meeting_id}",
+      "summary": "Get Booking Details Endpoint"
+    },
+    {
+      "namespace": "calendar",
+      "function_name": "rescheduleBooking",
+      "method": "POST",
+      "raw_url": "/calendar/bookings/${meetingId}/reschedule",
+      "line_number": 1667,
+      "code_snippet": "rescheduleBooking: (meetingId: string, req: { new_slot_start_utc: string; reason?: string }) =>\n\n      fetcher<CalendarBookingResponse>(`/calendar/bookings/${meetingId}/reschedule`, {\n\n        met",
+      "backend_op": "POST /api/v1/calendar/bookings/{meeting_id}/reschedule",
+      "summary": "Reschedule Booking Endpoint"
+    },
+    {
+      "namespace": "calendar",
+      "function_name": "cancelBooking",
+      "method": "POST",
+      "raw_url": "/calendar/bookings/${meetingId}/cancel",
+      "line_number": 1673,
+      "code_snippet": "cancelBooking: (meetingId: string, req: { reason: string; cancelled_by?: string }) =>\n\n      fetcher<{ status: string; meeting_id: string }>(`/calendar/bookings/${meetingId}/cancel`, {\n\n        me",
+      "backend_op": "POST /api/v1/calendar/bookings/{meeting_id}/cancel",
+      "summary": "Cancel Booking Endpoint"
+    },
+    {
+      "namespace": "calendar",
+      "function_name": "getBrief",
+      "method": "GET",
+      "raw_url": "/calendar/bookings/${meetingId}/brief",
+      "line_number": 1690,
+      "code_snippet": "getBrief: (meetingId: string) =>\n\n      fetcher<MeetingPreparationBrief>(`/calendar/bookings/${meetingId}/brief`),",
+      "backend_op": "GET /api/v1/calendar/bookings/{meeting_id}/brief",
+      "summary": "Get Meeting Brief Endpoint"
+    },
+    {
+      "namespace": "calendar",
+      "function_name": "getNoShowPrediction",
+      "method": "GET",
+      "raw_url": "/calendar/bookings/${meetingId}/no-show",
+      "line_number": 1693,
+      "code_snippet": "getNoShowPrediction: (meetingId: string) =>\n\n      fetcher<MeetingNoShowPrediction>(`/calendar/bookings/${meetingId}/no-show`),",
+      "backend_op": "GET /api/v1/calendar/bookings/{meeting_id}/no-show",
+      "summary": "Get No Show Prediction Endpoint"
+    },
+    {
+      "namespace": "calendar",
+      "function_name": "listConflicts",
+      "method": "GET",
+      "raw_url": "/calendar/conflicts",
+      "line_number": 1709,
+      "code_snippet": "listConflicts: () =>\n\n      fetcher<CalendarConflict[]>('/calendar/conflicts'),",
+      "backend_op": "GET /api/v1/calendar/conflicts",
+      "summary": "List Calendar Conflicts Endpoint"
+    },
+    {
+      "namespace": "calendar",
+      "function_name": "getGoogleConnectUrl",
+      "method": "GET",
+      "raw_url": "/calendar/google/connect${redirectUri ? ",
+      "line_number": 1712,
+      "code_snippet": "getGoogleConnectUrl: (redirectUri?: string) =>\n\n      fetcher<{ auth_url: string; state: string }>(\n\n        `/calendar/google/connect${redirectUri ? `?redirect_uri=${encodeURIComponent(redirectUr",
+      "backend_op": "GET /api/v1/calendar/google/connect",
+      "summary": "Get Google Calendar Connect Url"
+    },
+    {
+      "namespace": "calendar",
+      "function_name": "exchangeGoogleCallback",
+      "method": "POST",
+      "raw_url": "/calendar/google/callback",
+      "line_number": 1717,
+      "code_snippet": "exchangeGoogleCallback: (code: string, state: string, redirectUri?: string) =>\n\n      fetcher<{ success: boolean; account_email: string; provider: string; is_connected: boolean }>(\n\n        '/cale",
+      "backend_op": "POST /api/v1/calendar/google/callback",
+      "summary": "Exchange Google Calendar Callback"
+    },
+    {
+      "namespace": "calendar",
+      "function_name": "getGoogleStatus",
+      "method": "GET",
+      "raw_url": "/calendar/google/status",
+      "line_number": 1726,
+      "code_snippet": "getGoogleStatus: () =>\n\n      fetcher<{\n\n        is_connected: boolean;\n\n        provider: string;\n\n        account_email: string | null;\n\n        status: string;\n\n        connected_at: string | n",
+      "backend_op": "GET /api/v1/calendar/google/status",
+      "summary": "Get Google Calendar Status"
+    },
+    {
+      "namespace": "calendar",
+      "function_name": "disconnectGoogle",
+      "method": "POST",
+      "raw_url": "/calendar/google/disconnect",
+      "line_number": 1736,
+      "code_snippet": "disconnectGoogle: () =>\n\n      fetcher<{ success: boolean; is_connected: boolean; message: string }>(\n\n        '/calendar/google/disconnect',\n\n        { method: 'POST' }\n\n      ),",
+      "backend_op": "POST /api/v1/calendar/google/disconnect",
+      "summary": "Disconnect Google Calendar"
+    },
+    {
+      "namespace": "calendar",
+      "function_name": "reauthorizeGoogle",
+      "method": "POST",
+      "raw_url": "/calendar/google/reauthorize",
+      "line_number": 1742,
+      "code_snippet": "reauthorizeGoogle: (redirectUri?: string) =>\n\n      fetcher<{ auth_url: string; state: string }>('/calendar/google/reauthorize', {\n\n        method: 'POST',\n\n        body: JSON.stringify({ redirect",
+      "backend_op": "POST /api/v1/calendar/google/reauthorize",
+      "summary": "Reauthorize Google Calendar"
+    },
+    {
+      "namespace": "qualification",
+      "function_name": "getLeadQualification",
+      "method": "GET",
+      "raw_url": "/leads/${leadId}/qualification",
+      "line_number": 1751,
+      "code_snippet": "getLeadQualification: (leadId: string) =>\n\n      fetcher<QualificationSnapshot>(`/leads/${leadId}/qualification`),",
+      "backend_op": "GET /api/v1/leads/{lead_id}/qualification",
+      "summary": "Get Evaluated Lead Qualification Snapshot"
+    },
+    {
+      "namespace": "qualification",
+      "function_name": "getLeadFacts",
+      "method": "GET",
+      "raw_url": "/leads/${leadId}/qualification/facts?include_superseded=${includeSuperseded}",
+      "line_number": 1754,
+      "code_snippet": "getLeadFacts: (leadId: string, includeSuperseded: boolean = false) =>\n\n      fetcher<QualificationFact[]>(`/leads/${leadId}/qualification/facts?include_superseded=${includeSuperseded}`),",
+      "backend_op": "GET /api/v1/leads/{lead_id}/qualification/facts",
+      "summary": "Get Lead Qualification Facts & Evidence"
+    },
+    {
+      "namespace": "qualification",
+      "function_name": "getLeadConflicts",
+      "method": "GET",
+      "raw_url": "/leads/${leadId}/qualification/conflicts",
+      "line_number": 1757,
+      "code_snippet": "getLeadConflicts: (leadId: string) =>\n\n      fetcher<QualificationConflict[]>(`/leads/${leadId}/qualification/conflicts`),",
+      "backend_op": "GET /api/v1/leads/{lead_id}/qualification/conflicts",
+      "summary": "Get Lead Qualification Conflicts"
+    },
+    {
+      "namespace": "qualification",
+      "function_name": "getLeadHistory",
+      "method": "GET",
+      "raw_url": "/leads/${leadId}/qualification/history?limit=${limit}",
+      "line_number": 1760,
+      "code_snippet": "getLeadHistory: (leadId: string, limit: number = 50) =>\n\n      fetcher<QualificationAuditEvent[]>(`/leads/${leadId}/qualification/history?limit=${limit}`),",
+      "backend_op": "GET /api/v1/leads/{lead_id}/qualification/history",
+      "summary": "Get Lead Qualification Audit Trail"
+    },
+    {
+      "namespace": "qualification",
+      "function_name": "listPolicies",
+      "method": "GET",
+      "raw_url": "/qualification/policies",
+      "line_number": 1763,
+      "code_snippet": "listPolicies: () =>\n\n      fetcher<QualificationPolicy[]>('/qualification/policies'),",
+      "backend_op": "GET /api/v1/qualification/policies",
+      "summary": "List Qualification Requirement Policies"
+    },
+    {
+      "namespace": "qualification",
+      "function_name": "evaluateQualification",
+      "method": "POST",
+      "raw_url": "/leads/${leadId}/qualification/evaluate",
+      "line_number": 1810,
+      "code_snippet": "evaluateQualification: (leadId: string) =>\n\n      fetcher<QualificationEvaluationResult>(`/leads/${leadId}/qualification/evaluate`, {\n\n        method: 'POST',\n\n      }),",
+      "backend_op": "POST /api/v1/leads/{lead_id}/qualification/evaluate",
+      "summary": "Deterministically Evaluate Lead Qualification Policy"
+    },
+    {
+      "namespace": "qualification",
+      "function_name": "getMissingInfo",
+      "method": "GET",
+      "raw_url": "/leads/${leadId}/qualification/missing",
+      "line_number": 1815,
+      "code_snippet": "getMissingInfo: (leadId: string) =>\n\n      fetcher<QualificationMissingInfo>(`/leads/${leadId}/qualification/missing`),",
+      "backend_op": "GET /api/v1/leads/{lead_id}/qualification/missing",
+      "summary": "Get Missing Qualification Fields and Question Prompts"
+    },
+    {
+      "namespace": "qualification",
+      "function_name": "startConversation",
+      "method": "POST",
+      "raw_url": "/leads/${leadId}/qualification/conversation/start",
+      "line_number": 1818,
+      "code_snippet": "startConversation: (leadId: string, channel: string = 'webchat', forceRestart: boolean = false) =>\n\n      fetcher<QualificationConversationResponse>(`/leads/${leadId}/qualification/conversation/st",
+      "backend_op": "POST /api/v1/leads/{lead_id}/qualification/conversation/start",
+      "summary": "Start or Resume Lead Qualification Conversation"
+    },
+    {
+      "namespace": "qualification",
+      "function_name": "sendMessage",
+      "method": "POST",
+      "raw_url": "/leads/${leadId}/qualification/conversation/message",
+      "line_number": 1824,
+      "code_snippet": "sendMessage: (leadId: string, message: string, channel: string = 'webchat') =>\n\n      fetcher<QualificationConversationResponse>(`/leads/${leadId}/qualification/conversation/message`, {\n\n        m",
+      "backend_op": "POST /api/v1/leads/{lead_id}/qualification/conversation/message",
+      "summary": "Process Customer Response in Qualification Conversation"
+    },
+    {
+      "namespace": "qualification",
+      "function_name": "getConversationState",
+      "method": "GET",
+      "raw_url": "/leads/${leadId}/qualification/conversation/state",
+      "line_number": 1830,
+      "code_snippet": "getConversationState: (leadId: string) =>\n\n      fetcher<QualificationConversationStateData>(`/leads/${leadId}/qualification/conversation/state`),",
+      "backend_op": "GET /api/v1/leads/{lead_id}/qualification/conversation/state",
+      "summary": "Get Active Qualification Conversation State"
+    },
+    {
+      "namespace": "salesAction",
+      "function_name": "getNextAction",
+      "method": "GET",
+      "raw_url": "/leads/${leadId}/sales-actions/next",
+      "line_number": 1836,
+      "code_snippet": "getNextAction: (leadId: string) =>\n\n      fetcher<SalesActionDecisionData>(`/leads/${leadId}/sales-actions/next`),",
+      "backend_op": "GET /api/v1/leads/{lead_id}/sales-actions/next",
+      "summary": "Get Next Sales Action Endpoint"
+    },
+    {
+      "namespace": "salesAction",
+      "function_name": "getHistory",
+      "method": "GET",
+      "raw_url": "/leads/${leadId}/sales-actions",
+      "line_number": 1839,
+      "code_snippet": "getHistory: (leadId: string) =>\n\n      fetcher<SalesActionDecisionData[]>(`/leads/${leadId}/sales-actions`),",
+      "backend_op": "GET /api/v1/leads/{lead_id}/sales-actions",
+      "summary": "Get Sales Actions History Endpoint"
+    },
+    {
+      "namespace": "salesAction",
+      "function_name": "evaluate",
+      "method": "POST",
+      "raw_url": "/leads/${leadId}/sales-actions/evaluate",
+      "line_number": 1842,
+      "code_snippet": "evaluate: (leadId: string, data?: { trigger_event?: string; target_property_id?: string; force_refresh?: boolean }) =>\n\n      fetcher<SalesActionDecisionData>(`/leads/${leadId}/sales-actions/evalu",
+      "backend_op": "POST /api/v1/leads/{lead_id}/sales-actions/evaluate",
+      "summary": "Evaluate Sales Action Endpoint"
+    },
+    {
+      "namespace": "salesAction",
+      "function_name": "approve",
+      "method": "POST",
+      "raw_url": "/leads/${leadId}/sales-actions/${actionId}/approve",
+      "line_number": 1848,
+      "code_snippet": "approve: (leadId: string, actionId: string, customMessage?: string) =>\n\n      fetcher<SalesActionDecisionData>(`/leads/${leadId}/sales-actions/${actionId}/approve`, {\n\n        method: 'POST',",
+      "backend_op": "POST /api/v1/leads/{lead_id}/sales-actions/{action_id}/approve",
+      "summary": "Approve Sales Action Endpoint"
+    },
+    {
+      "namespace": "salesAction",
+      "function_name": "execute",
+      "method": "POST",
+      "raw_url": "/leads/${leadId}/sales-actions/${actionId}/execute",
+      "line_number": 1854,
+      "code_snippet": "execute: (leadId: string, actionId: string, customMessage?: string) =>\n\n      fetcher<SalesActionExecutionResultData>(`/leads/${leadId}/sales-actions/${actionId}/execute`, {\n\n        method: 'POST",
+      "backend_op": "POST /api/v1/leads/{lead_id}/sales-actions/{action_id}/execute",
+      "summary": "Execute Sales Action Endpoint"
+    },
+    {
+      "namespace": "salesAction",
+      "function_name": "cancel",
+      "method": "POST",
+      "raw_url": "/leads/${leadId}/sales-actions/${actionId}/cancel",
+      "line_number": 1860,
+      "code_snippet": "cancel: (leadId: string, actionId: string) =>\n\n      fetcher<{ action_id: string; status: string; lead_id: string }>(`/leads/${leadId}/sales-actions/${actionId}/cancel`, {\n\n        method: 'POST',",
+      "backend_op": "POST /api/v1/leads/{lead_id}/sales-actions/{action_id}/cancel",
+      "summary": "Cancel Sales Action Endpoint"
+    },
+    {
+      "namespace": "salesAction",
+      "function_name": "getFollowUpState",
+      "method": "GET",
+      "raw_url": "/leads/${leadId}/follow-up/state",
+      "line_number": 1865,
+      "code_snippet": "getFollowUpState: (leadId: string) =>\n\n      fetcher<FollowUpStateData>(`/leads/${leadId}/follow-up/state`),",
+      "backend_op": "GET /api/v1/leads/{lead_id}/follow-up/state",
+      "summary": "Get Follow Up State Endpoint"
+    },
+    {
+      "namespace": "salesAction",
+      "function_name": "pauseFollowUp",
+      "method": "POST",
+      "raw_url": "/leads/${leadId}/follow-up/pause",
+      "line_number": 1868,
+      "code_snippet": "pauseFollowUp: (leadId: string) =>\n\n      fetcher<FollowUpStateData>(`/leads/${leadId}/follow-up/pause`, {\n\n        method: 'POST',\n\n      }),",
+      "backend_op": "POST /api/v1/leads/{lead_id}/follow-up/pause",
+      "summary": "Pause Follow Up Endpoint"
+    },
+    {
+      "namespace": "salesAction",
+      "function_name": "resumeFollowUp",
+      "method": "POST",
+      "raw_url": "/leads/${leadId}/follow-up/resume",
+      "line_number": 1873,
+      "code_snippet": "resumeFollowUp: (leadId: string) =>\n\n      fetcher<FollowUpStateData>(`/leads/${leadId}/follow-up/resume`, {\n\n        method: 'POST',\n\n      }),",
+      "backend_op": "POST /api/v1/leads/{lead_id}/follow-up/resume",
+      "summary": "Resume Follow Up Endpoint"
+    },
+    {
+      "namespace": "leadCapture",
+      "function_name": "listSources",
+      "method": "GET",
+      "raw_url": "/lead-acquisition/sources${qStr}",
+      "line_number": 1905,
+      "code_snippet": "listSources: (params?: { channel?: string; status?: string }) => {\n\n      const q = new URLSearchParams();\n\n      if (params?.channel) q.append('channel', params.channel);\n\n      if (params?.statu",
+      "backend_op": "GET /api/v1/lead-acquisition/sources",
+      "summary": "List Lead Sources"
+    },
+    {
+      "namespace": "leadCapture",
+      "function_name": "createSource",
+      "method": "POST",
+      "raw_url": "/lead-acquisition/sources",
+      "line_number": 1913,
+      "code_snippet": "createSource: (data: { name: string; channel: string; provider?: string; description?: string }) =>\n\n      fetcher<any>('/lead-acquisition/sources', {\n\n        method: 'POST',\n\n        body: JSON.",
+      "backend_op": "POST /api/v1/lead-acquisition/sources",
+      "summary": "Create Lead Source"
+    },
+    {
+      "namespace": "leadCapture",
+      "function_name": "updateSource",
+      "method": "PUT",
+      "raw_url": "/lead-acquisition/sources/${id}",
+      "line_number": 1919,
+      "code_snippet": "updateSource: (id: string, data: any) =>\n\n      fetcher<any>(`/lead-acquisition/sources/${id}`, {\n\n        method: 'PUT',\n\n        body: JSON.stringify(data),\n\n      }),",
+      "backend_op": "PUT /api/v1/lead-acquisition/sources/{source_id}",
+      "summary": "Update Lead Source"
+    },
+    {
+      "namespace": "leadCapture",
+      "function_name": "rotateToken",
+      "method": "POST",
+      "raw_url": "/lead-acquisition/sources/${sourceId}/rotate-token",
+      "line_number": 1925,
+      "code_snippet": "rotateToken: (sourceId: string) =>\n\n      fetcher<{ source_id: string; new_token: string; message: string }>(\n\n        `/lead-acquisition/sources/${sourceId}/rotate-token`,\n\n        { method: 'POS",
+      "backend_op": "POST /api/v1/lead-acquisition/sources/{source_id}/rotate-token",
+      "summary": "Rotate Source Token"
+    },
+    {
+      "namespace": "leadCapture",
+      "function_name": "sendTestLead",
+      "method": "POST",
+      "raw_url": "/lead-acquisition/sources/${sourceId}/test",
+      "line_number": 1931,
+      "code_snippet": "sendTestLead: (sourceId: string) =>\n\n      fetcher<{ status: string; is_test: boolean; event_id: string; lead_id: string; lead_name: string; lead_phone: string; message: string }>(\n\n        `/lead",
+      "backend_op": "POST /api/v1/lead-acquisition/sources/{source_id}/test",
+      "summary": "Send Test Lead"
+    },
+    {
+      "namespace": "leadCapture",
+      "function_name": "getEmbedCode",
+      "method": "GET",
+      "raw_url": "/lead-acquisition/sources/${sourceId}/embed-code",
+      "line_number": 1937,
+      "code_snippet": "getEmbedCode: (sourceId: string) =>\n\n      fetcher<{ source_id: string; source_name: string; token: string; script_snippet: string; api_endpoint: string; curl_example: string }>(\n\n        `/lead-a",
+      "backend_op": "GET /api/v1/lead-acquisition/sources/{source_id}/embed-code",
+      "summary": "Get Source Embed Code"
+    },
+    {
+      "namespace": "leadCapture",
+      "function_name": "listEvents",
+      "method": "GET",
+      "raw_url": "/lead-acquisition/events${qStr}",
+      "line_number": 1942,
+      "code_snippet": "listEvents: (params?: { source_id?: string; status?: string; limit?: number; offset?: number }) => {\n\n      const q = new URLSearchParams();\n\n      if (params?.source_id) q.append('source_id', par",
+      "backend_op": "GET /api/v1/lead-acquisition/events",
+      "summary": "List Acquisition Events"
+    },
+    {
+      "namespace": "leadCapture",
+      "function_name": "retryEvent",
+      "method": "POST",
+      "raw_url": "/lead-acquisition/events/${eventId}/retry",
+      "line_number": 1952,
+      "code_snippet": "retryEvent: (eventId: string) =>\n\n      fetcher<any>(`/lead-acquisition/events/${eventId}/retry`, { method: 'POST' }),",
+      "backend_op": "POST /api/v1/lead-acquisition/events/{event_id}/retry",
+      "summary": "Retry Failed Event"
+    },
+    {
+      "namespace": "leadCapture",
+      "function_name": "uploadImportFile",
+      "method": "POST",
+      "raw_url": "/ingest/import-file",
+      "line_number": 1955,
+      "code_snippet": "uploadImportFile: (formData: FormData) =>\n\n      fetcher<{ batch_id: string; filename: string; total_records: number; processed_records: number; failed_records: number; status: string }>(",
+      "backend_op": "POST /api/v1/ingest/import-file",
+      "summary": "Import Lead File"
+    },
+    {
+      "namespace": "leadCapture",
+      "function_name": "listImportBatches",
+      "method": "GET",
+      "raw_url": "/ingest/imports",
+      "line_number": 1966,
+      "code_snippet": "listImportBatches: () =>\n\n      fetcher<any[]>('/ingest/imports').catch(() => fetcher<any[]>('/v1/ingest/imports')),",
+      "backend_op": "GET /api/v1/ingest/imports",
+      "summary": "List Import Batches"
+    },
+    {
+      "namespace": "matching",
+      "function_name": "shortlist",
+      "method": "POST",
+      "raw_url": "/matches/shortlist",
+      "line_number": 2004,
+      "code_snippet": "shortlist: (data: { lead_id: string; property_id: string; notes?: string; interest_level?: string }) =>\n\n      fetcher<{ status: string; message: string; match_score: number; interest_status: stri",
+      "backend_op": "POST /api/v1/matches/shortlist",
+      "summary": "Shortlist Matched Property for Lead"
+    },
+    {
+      "namespace": "matching",
+      "function_name": "shortlistMatch",
+      "method": "POST",
+      "raw_url": "/matches/shortlist",
+      "line_number": 2010,
+      "code_snippet": "shortlistMatch: (data: { lead_id: string; property_id: string; notes?: string; interest_level?: string }) =>\n\n      fetcher<{ status: string; message: string; match_score: number; interest_status:",
+      "backend_op": "POST /api/v1/matches/shortlist",
+      "summary": "Shortlist Matched Property for Lead"
+    },
+    {
+      "namespace": "matching",
+      "function_name": "recommend",
+      "method": "POST",
+      "raw_url": "/matches/recommend",
+      "line_number": 2016,
+      "code_snippet": "recommend: (data: { lead_id: string; property_id: string; notes?: string; create_followup_task?: boolean }) =>\n\n      fetcher<{ status: string; message: string; match_score: number }>(\n\n        '/",
+      "backend_op": "POST /api/v1/matches/recommend",
+      "summary": "Recommend Matched Property to Lead"
+    },
+    {
+      "namespace": "matching",
+      "function_name": "recommendMatch",
+      "method": "POST",
+      "raw_url": "/matches/recommend",
+      "line_number": 2022,
+      "code_snippet": "recommendMatch: (data: { lead_id: string; property_id: string; notes?: string; create_followup_task?: boolean }) =>\n\n      fetcher<{ status: string; message: string; match_score: number }>(",
+      "backend_op": "POST /api/v1/matches/recommend",
+      "summary": "Recommend Matched Property to Lead"
+    },
+    {
+      "namespace": "matching",
+      "function_name": "getAlternatives",
+      "method": "GET",
+      "raw_url": "/matches/alternatives/${leadId}?top_k=${topK}",
+      "line_number": 2028,
+      "code_snippet": "getAlternatives: (leadId: string, topK: number = 5) =>\n\n      fetcher<any>(`/matches/alternatives/${leadId}?top_k=${topK}`),",
+      "backend_op": "GET /api/v1/matches/alternatives/{lead_id}",
+      "summary": "Controlled Soft Constraint Alternatives"
+    },
+    {
+      "namespace": "matching",
+      "function_name": "getDashboard",
+      "method": "GET",
+      "raw_url": "/matches/dashboard",
+      "line_number": 2031,
+      "code_snippet": "getDashboard: () =>\n\n      fetcher<{\n\n        leads_needing_matches_count: number;\n\n        unmatched_hot_leads: any[];\n\n        high_demand_properties: any[];\n\n        supply_gaps: any[];",
+      "backend_op": "GET /api/v1/matches/dashboard",
+      "summary": "AI Matching Dashboard Metrics & Supply Gaps"
+    },
+    {
+      "namespace": "matching",
+      "function_name": "recordFeedback",
+      "method": "POST",
+      "raw_url": "/matches/feedback",
+      "line_number": 2050,
+      "code_snippet": "recordFeedback: (data: { lead_id: string; property_id: string; feedback: string; notes?: string }) =>\n\n      fetcher<any>('/matches/feedback', {\n\n        method: 'POST',\n\n        body: JSON.string",
+      "backend_op": "POST /api/v1/matches/feedback",
+      "summary": "Record Match Feedback"
+    },
+    {
+      "namespace": "matching",
+      "function_name": "compare",
+      "method": "POST",
+      "raw_url": "/matches/compare",
+      "line_number": 2056,
+      "code_snippet": "compare: (data: { property_ids: string[]; lead_id?: string }) =>\n\n      fetcher<any>('/matches/compare', {\n\n        method: 'POST',\n\n        body: JSON.stringify(data)\n\n      }),",
+      "backend_op": "POST /api/v1/matches/compare",
+      "summary": "Compare Matched Properties Side-by-Side"
+    },
+    {
+      "namespace": "commandCenter",
+      "function_name": "getData",
+      "method": "GET",
+      "raw_url": "/command-center${q}",
+      "line_number": 2065,
+      "code_snippet": "getData: async (userTimezone?: string, signal?: AbortSignal): Promise<CommandCenterResponse> => {\n\n      const q = userTimezone ? `?user_timezone=${encodeURIComponent(userTimezone)}` : '';",
+      "backend_op": "GET /api/v1/command-center",
+      "summary": "Fetch Operational Command Center Data"
+    },
+    {
+      "namespace": "commandCenter",
+      "function_name": "getSummary",
+      "method": "GET",
+      "raw_url": "/command-center/summary${q}",
+      "line_number": 2070,
+      "code_snippet": "getSummary: async (userTimezone?: string, signal?: AbortSignal): Promise<CommandCenterSummary> => {\n\n      const q = userTimezone ? `?user_timezone=${encodeURIComponent(userTimezone)}` : '';",
+      "backend_op": "GET /api/v1/command-center/summary",
+      "summary": "Fetch Command Center Summary Counters"
+    },
+    {
+      "namespace": "commandCenter",
+      "function_name": "getPriorities",
+      "method": "GET",
+      "raw_url": "/command-center/priorities${qStr}",
+      "line_number": 2075,
+      "code_snippet": "getPriorities: async (options?: { limit?: number; priority_filter?: string; entity_type?: string }, signal?: AbortSignal): Promise<PriorityItem[]> => {\n\n      const q = new URLSearchParams();",
+      "backend_op": "GET /api/v1/command-center/priorities",
+      "summary": "Fetch Ordered Priority Queue"
+    },
+    {
+      "namespace": "commandCenter",
+      "function_name": "getToday",
+      "method": "GET",
+      "raw_url": "/command-center/today${q}",
+      "line_number": 2084,
+      "code_snippet": "getToday: async (userTimezone?: string, signal?: AbortSignal): Promise<TodayScheduleItem[]> => {\n\n      const q = userTimezone ? `?user_timezone=${encodeURIComponent(userTimezone)}` : '';\n\n      c",
+      "backend_op": "GET /api/v1/command-center/today",
+      "summary": "Fetch Today's Meetings & Site Visits"
+    },
+    {
+      "namespace": "commandCenter",
+      "function_name": "getInventoryIntelligence",
+      "method": "GET",
+      "raw_url": "/command-center/inventory-intelligence",
+      "line_number": 2089,
+      "code_snippet": "getInventoryIntelligence: async (signal?: AbortSignal): Promise<InventoryIntelligence> => {\n\n      const res = await fetcher<any>('/command-center/inventory-intelligence', { signal });\n\n      retu",
+      "backend_op": "GET /api/v1/command-center/inventory-intelligence",
+      "summary": "Fetch Demand Heatmap & Supply Gaps"
+    },
+    {
+      "namespace": "commandCenter",
+      "function_name": "getBriefing",
+      "method": "GET",
+      "raw_url": "/command-center/briefing",
+      "line_number": 2093,
+      "code_snippet": "getBriefing: async (signal?: AbortSignal): Promise<DailyBriefing> => {\n\n      const res = await fetcher<any>('/command-center/briefing', { signal });\n\n      return (res && res.data) ? res.data as",
+      "backend_op": "GET /api/v1/command-center/briefing",
+      "summary": "Fetch Grounded Morning Briefing"
+    },
+    {
+      "namespace": "commandCenter",
+      "function_name": "getStartMyDay",
+      "method": "GET",
+      "raw_url": "/command-center/start-my-day${q}",
+      "line_number": 2097,
+      "code_snippet": "getStartMyDay: async (userTimezone?: string, signal?: AbortSignal): Promise<StartMyDayResponse> => {\n\n      const q = userTimezone ? `?user_timezone=${encodeURIComponent(userTimezone)}` : '';",
+      "backend_op": "GET /api/v1/command-center/start-my-day",
+      "summary": "Fetch Interactive Start My Day Action Steps"
+    },
+    {
+      "namespace": "commandCenter",
+      "function_name": "dismissItem",
+      "method": "POST",
+      "raw_url": "/command-center/items/dismiss",
+      "line_number": 2102,
+      "code_snippet": "dismissItem: async (data: { item_key: string; action?: string; snooze_minutes?: number; reason?: string }) => {\n\n      const res = await fetcher<any>(\n\n        '/command-center/items/dismiss',",
+      "backend_op": "POST /api/v1/command-center/items/dismiss",
+      "summary": "Dismiss or Snooze Priority Item"
+    },
+    {
+      "namespace": "revenue",
+      "function_name": "getActionQueue",
+      "method": "GET",
+      "raw_url": "/revenue/action-queue?limit=${limit}",
+      "line_number": 2113,
+      "code_snippet": "getActionQueue: async (limit: number = 10, signal?: AbortSignal): Promise<ActionQueueResponse> => {\n\n      const res = await fetcher<any>(`/revenue/action-queue?limit=${limit}`, { signal });",
+      "backend_op": "GET /api/v1/revenue/action-queue",
+      "summary": "Get Prioritized Revenue Action Queue ('DO THIS NOW')"
+    },
+    {
+      "namespace": "revenue",
+      "function_name": "getOpportunity",
+      "method": "GET",
+      "raw_url": "/revenue/opportunities/${id}",
+      "line_number": 2141,
+      "code_snippet": "getOpportunity: async (id: string, signal?: AbortSignal): Promise<RevenueOpportunity> => {\n\n      const res = await fetcher<any>(`/revenue/opportunities/${id}`, { signal });\n\n      return (res &&",
+      "backend_op": "GET /api/v1/revenue/opportunities/{id}",
+      "summary": "Get Revenue Opportunity Details with Full Provenance"
+    },
+    {
+      "namespace": "data",
+      "function_name": "dismissOpportunity",
+      "method": "POST",
+      "raw_url": "/revenue/opportunities/${id}/dismiss",
+      "line_number": 2163,
+      "code_snippet": "dismissOpportunity: async (id: string, data: { reason?: string; notes?: string }) => {\n\n      const res = await fetcher<any>(`/revenue/opportunities/${id}/dismiss`, {\n\n        method: 'POST',",
+      "backend_op": "POST /api/v1/revenue/opportunities/{id}/dismiss",
+      "summary": "Dismiss Revenue Opportunity"
+    },
+    {
+      "namespace": "data",
+      "function_name": "submitFeedback",
+      "method": "POST",
+      "raw_url": "/revenue/opportunities/${id}/feedback",
+      "line_number": 2170,
+      "code_snippet": "submitFeedback: async (id: string, data: { rating: string; reason?: string; notes?: string; actual_outcome?: string }) => {\n\n      const res = await fetcher<any>(`/revenue/opportunities/${id}/feed",
+      "backend_op": "POST /api/v1/revenue/opportunities/{id}/feedback",
+      "summary": "Submit Recommendation Feedback & Actual Outcome"
+    },
+    {
+      "namespace": "data",
+      "function_name": "completeOpportunity",
+      "method": "POST",
+      "raw_url": "/revenue/opportunities/${id}/complete${q}",
+      "line_number": 2177,
+      "code_snippet": "completeOpportunity: async (id: string, notes?: string) => {\n\n      const q = notes ? `?notes=${encodeURIComponent(notes)}` : '';\n\n      const res = await fetcher<any>(`/revenue/opportunities/${id",
+      "backend_op": "POST /api/v1/revenue/opportunities/{id}/complete",
+      "summary": "Mark Opportunity Completed"
+    },
+    {
+      "namespace": "data",
+      "function_name": "generateOutreach",
+      "method": "POST",
+      "raw_url": "/revenue/opportunities/${id}/outreach",
+      "line_number": 2184,
+      "code_snippet": "generateOutreach: async (id: string): Promise<OutreachDraft> => {\n\n      const res = await fetcher<any>(`/revenue/opportunities/${id}/outreach`, {\n\n        method: 'POST',\n\n      });\n\n      return",
+      "backend_op": "POST /api/v1/revenue/opportunities/{id}/outreach",
+      "summary": "Generate or Regenerate Grounded Outreach (Call Brief & Email)"
+    },
+    {
+      "namespace": "data",
+      "function_name": "getBriefing",
+      "method": "GET",
+      "raw_url": "/revenue/briefing",
+      "line_number": 2190,
+      "code_snippet": "getBriefing: async (signal?: AbortSignal): Promise<RevenueBriefing> => {\n\n      const res = await fetcher<any>('/revenue/briefing', { signal });\n\n      return (res && res.data) ? res.data as Reven",
+      "backend_op": "GET /api/v1/revenue/briefing",
+      "summary": "Get Daily Revenue Briefing"
+    },
+    {
+      "namespace": "data",
+      "function_name": "getDemandIntelligence",
+      "method": "GET",
+      "raw_url": "/revenue/demand-intelligence",
+      "line_number": 2194,
+      "code_snippet": "getDemandIntelligence: async (signal?: AbortSignal): Promise<DemandIntelligenceResponse> => {\n\n      const res = await fetcher<any>('/revenue/demand-intelligence', { signal });\n\n      return (res",
+      "backend_op": "GET /api/v1/revenue/demand-intelligence",
+      "summary": "Get Inventory Demand Gap Intelligence"
+    },
+    {
+      "namespace": "data",
+      "function_name": "evaluate",
+      "method": "POST",
+      "raw_url": "/revenue/evaluate",
+      "line_number": 2198,
+      "code_snippet": "evaluate: async (signal?: AbortSignal): Promise<{ status: string; evaluated_opportunities_count: number; message: string }> => {\n\n      const res = await fetcher<any>('/revenue/evaluate', { method",
+      "backend_op": "POST /api/v1/revenue/evaluate",
+      "summary": "Trigger On-Demand Opportunity Recalculation for Current Broker"
+    },
+    {
+      "namespace": "revenueIntelligence",
+      "function_name": "getOverview",
+      "method": "GET",
+      "raw_url": "/revenue-intelligence/overview${qStr}",
+      "line_number": 2206,
+      "code_snippet": "getOverview: (params?: { start_date?: string; end_date?: string }, signal?: AbortSignal) => {\n\n      const q = new URLSearchParams();\n\n      if (params?.start_date) q.append('start_date', params.s",
+      "backend_op": "GET /api/v1/revenue-intelligence/overview",
+      "summary": "Revenue Overview & Forecast Baseline"
+    },
+    {
+      "namespace": "revenueIntelligence",
+      "function_name": "getFunnel",
+      "method": "GET",
+      "raw_url": "/revenue-intelligence/funnel${qStr}",
+      "line_number": 2213,
+      "code_snippet": "getFunnel: (params?: { start_date?: string; end_date?: string }, signal?: AbortSignal) => {\n\n      const q = new URLSearchParams();\n\n      if (params?.start_date) q.append('start_date', params.sta",
+      "backend_op": "GET /api/v1/revenue-intelligence/funnel",
+      "summary": "Revenue Funnel Summary"
+    },
+    {
+      "namespace": "revenueIntelligence",
+      "function_name": "getLeakage",
+      "method": "GET",
+      "raw_url": "/revenue-intelligence/leakage${qStr}",
+      "line_number": 2220,
+      "code_snippet": "getLeakage: (params?: { start_date?: string; end_date?: string; staleness_threshold_days?: number }) => {\n\n      const q = new URLSearchParams();\n\n      if (params?.start_date) q.append('start_dat",
+      "backend_op": "GET /api/v1/revenue-intelligence/leakage",
+      "summary": "Revenue Leakage Report"
+    },
+    {
+      "namespace": "revenueIntelligence",
+      "function_name": "getLeakageItems",
+      "method": "GET",
+      "raw_url": "/revenue-intelligence/leakage/items${qStr}",
+      "line_number": 2228,
+      "code_snippet": "getLeakageItems: (params?: { start_date?: string; end_date?: string; status?: string; severity?: string; limit?: number }) => {\n\n      const q = new URLSearchParams();\n\n      if (params?.start_dat",
+      "backend_op": "GET /api/v1/revenue-intelligence/leakage/items",
+      "summary": "15-Category Operational Leakage Items"
+    },
+    {
+      "namespace": "revenueIntelligence",
+      "function_name": "getAttribution",
+      "method": "GET",
+      "raw_url": "/revenue-intelligence/attribution${qStr}",
+      "line_number": 2238,
+      "code_snippet": "getAttribution: (params?: { start_date?: string; end_date?: string }) => {\n\n      const q = new URLSearchParams();\n\n      if (params?.start_date) q.append('start_date', params.start_date);",
+      "backend_op": "GET /api/v1/revenue-intelligence/attribution",
+      "summary": "Lead Source Attribution Report"
+    },
+    {
+      "namespace": "revenueIntelligence",
+      "function_name": "getSources",
+      "method": "GET",
+      "raw_url": "/revenue-intelligence/sources${qStr}",
+      "line_number": 2245,
+      "code_snippet": "getSources: (params?: { start_date?: string; end_date?: string }) => {\n\n      const q = new URLSearchParams();\n\n      if (params?.start_date) q.append('start_date', params.start_date);\n\n      if (",
+      "backend_op": "GET /api/v1/revenue-intelligence/sources",
+      "summary": "Lead Sources Performance (Alias)"
+    },
+    {
+      "namespace": "revenueIntelligence",
+      "function_name": "getOpportunities",
+      "method": "GET",
+      "raw_url": "/revenue-intelligence/opportunities${qStr}",
+      "line_number": 2252,
+      "code_snippet": "getOpportunities: (params?: { start_date?: string; end_date?: string }) => {\n\n      const q = new URLSearchParams();\n\n      if (params?.start_date) q.append('start_date', params.start_date);",
+      "backend_op": "GET /api/v1/revenue-intelligence/opportunities",
+      "summary": "Revenue Opportunities Intelligence"
+    },
+    {
+      "namespace": "revenueIntelligence",
+      "function_name": "getOutcomes",
+      "method": "GET",
+      "raw_url": "/revenue-intelligence/outcomes${qStr}",
+      "line_number": 2259,
+      "code_snippet": "getOutcomes: (params?: { start_date?: string; end_date?: string }) => {\n\n      const q = new URLSearchParams();\n\n      if (params?.start_date) q.append('start_date', params.start_date);\n\n      if",
+      "backend_op": "GET /api/v1/revenue-intelligence/outcomes",
+      "summary": "Revenue Outcome Summary"
+    },
+    {
+      "namespace": "revenueIntelligence",
+      "function_name": "getActions",
+      "method": "GET",
+      "raw_url": "/revenue-intelligence/actions${qStr}",
+      "line_number": 2266,
+      "code_snippet": "getActions: (params?: { start_date?: string; end_date?: string }) => {\n\n      const q = new URLSearchParams();\n\n      if (params?.start_date) q.append('start_date', params.start_date);\n\n      if (",
+      "backend_op": "GET /api/v1/revenue-intelligence/actions",
+      "summary": "Action Effectiveness (Alias)"
+    },
+    {
+      "namespace": "revenueIntelligence",
+      "function_name": "getDataQuality",
+      "method": "GET",
+      "raw_url": "/revenue-intelligence/data-quality${qStr}",
+      "line_number": 2273,
+      "code_snippet": "getDataQuality: (params?: { start_date?: string; end_date?: string }) => {\n\n      const q = new URLSearchParams();\n\n      if (params?.start_date) q.append('start_date', params.start_date);",
+      "backend_op": "GET /api/v1/revenue-intelligence/data-quality",
+      "summary": "Data Quality & Completeness Audit"
+    },
+    {
+      "namespace": "revenueIntelligence",
+      "function_name": "getLeadJourney",
+      "method": "GET",
+      "raw_url": "/revenue-intelligence/journey/${leadId}",
+      "line_number": 2280,
+      "code_snippet": "getLeadJourney: (leadId: string) =>\n\n      fetcher<LeadRevenueJourneyDTO>(`/revenue-intelligence/journey/${leadId}`),",
+      "backend_op": "GET /api/v1/revenue-intelligence/journey/{lead_id}",
+      "summary": "Lead Revenue Journey (Direct Alias)"
+    },
+    {
+      "namespace": "revenueIntelligence",
+      "function_name": "getPropertyJourney",
+      "method": "GET",
+      "raw_url": "/revenue-intelligence/property/${propertyId}",
+      "line_number": 2282,
+      "code_snippet": "getPropertyJourney: (propertyId: string) =>\n\n      fetcher<PropertyRevenueJourneyDTO>(`/revenue-intelligence/property/${propertyId}`),",
+      "backend_op": "GET /api/v1/revenue-intelligence/property/{property_id}",
+      "summary": "Property Revenue Journey (Direct Alias)"
+    },
+    {
+      "namespace": "revenueIntelligence",
+      "function_name": "getTeam",
+      "method": "GET",
+      "raw_url": "/revenue-intelligence/team${qStr}",
+      "line_number": 2284,
+      "code_snippet": "getTeam: (params?: { start_date?: string; end_date?: string }) => {\n\n      const q = new URLSearchParams();\n\n      if (params?.start_date) q.append('start_date', params.start_date);\n\n      if (par",
+      "backend_op": "GET /api/v1/revenue-intelligence/team",
+      "summary": "Team Operational Intelligence"
+    },
+    {
+      "namespace": "revenueIntelligence",
+      "function_name": "getPropensity",
+      "method": "GET",
+      "raw_url": "/revenue-intelligence/propensity/${leadId}",
+      "line_number": 2291,
+      "code_snippet": "getPropensity: (leadId: string) =>\n\n      fetcher<PropensityScoreDTO>(`/revenue-intelligence/propensity/${leadId}`),",
+      "backend_op": "GET /api/v1/revenue-intelligence/propensity/{lead_id}",
+      "summary": "Deterministic Lead Propensity Heuristic"
+    },
+    {
+      "namespace": "revenueIntelligence",
+      "function_name": "recompute",
+      "method": "POST",
+      "raw_url": "/revenue-intelligence/recompute",
+      "line_number": 2293,
+      "code_snippet": "recompute: (data?: { period_start?: string; period_end?: string }) =>\n\n      fetcher<{ status: string; recomputed_at: string; message: string }>('/revenue-intelligence/recompute', {\n\n        metho",
+      "backend_op": "POST /api/v1/revenue-intelligence/recompute",
+      "summary": "Recompute Derived Revenue Intelligence"
+    },
+    {
+      "namespace": "revenueIntelligence",
+      "function_name": "captureSnapshot",
+      "method": "POST",
+      "raw_url": "/revenue-intelligence/snapshot",
+      "line_number": 2298,
+      "code_snippet": "captureSnapshot: (periodType: string = 'DAILY') =>\n\n      fetcher<FunnelSnapshotDTO>('/revenue-intelligence/snapshot', {\n\n        method: 'POST',\n\n        body: JSON.stringify({ period_type: perio",
+      "backend_op": "POST /api/v1/revenue-intelligence/snapshot",
+      "summary": "Capture Funnel Snapshot (Frontend Alias)"
+    },
+    {
+      "namespace": "revenueIntelligence",
+      "function_name": "listSnapshots",
+      "method": "GET",
+      "raw_url": "/revenue-intelligence/snapshots?limit=${limit}",
+      "line_number": 2303,
+      "code_snippet": "listSnapshots: (limit: number = 30) =>\n\n      fetcher<SnapshotListDTO>(`/revenue-intelligence/snapshots?limit=${limit}`)\n\n  },",
+      "backend_op": "GET /api/v1/revenue-intelligence/snapshots",
+      "summary": "List Funnel Snapshots"
+    },
+    {
+      "namespace": "analyticsOS",
+      "function_name": "getRevenueSummary",
+      "method": "GET",
+      "raw_url": "/analytics/revenue${qStr}",
+      "line_number": 2309,
+      "code_snippet": "getRevenueSummary: (params?: { date_from?: string; date_to?: string; currency?: string }) => {\n\n      const q = new URLSearchParams();\n\n      if (params?.date_from) q.append('date_from', params.da",
+      "backend_op": "GET /api/v1/analytics/revenue",
+      "summary": "Canonical Revenue Ledger Summary"
+    },
+    {
+      "namespace": "analyticsOS",
+      "function_name": "getRevenueOverview",
+      "method": "GET",
+      "raw_url": "/analytics/overview${qStr}",
+      "line_number": 2317,
+      "code_snippet": "getRevenueOverview: (params?: { date_from?: string; date_to?: string; currency?: string }) => {\n\n      const q = new URLSearchParams();\n\n      if (params?.date_from) q.append('date_from', params.d",
+      "backend_op": "GET /api/v1/analytics/overview",
+      "summary": "Revenue Intelligence Overview"
+    },
+    {
+      "namespace": "analyticsOS",
+      "function_name": "getFunnelSummary",
+      "method": "GET",
+      "raw_url": "/analytics/funnel${qStr}",
+      "line_number": 2325,
+      "code_snippet": "getFunnelSummary: (params?: { date_from?: string; date_to?: string }) => {\n\n      const q = new URLSearchParams();\n\n      if (params?.date_from) q.append('date_from', params.date_from);\n\n      if",
+      "backend_op": "GET /api/v1/analytics/funnel",
+      "summary": "Canonical Funnel Analytics"
+    },
+    {
+      "namespace": "analyticsOS",
+      "function_name": "getFunnelVelocity",
+      "method": "GET",
+      "raw_url": "/analytics/funnel/velocity${qStr}",
+      "line_number": 2332,
+      "code_snippet": "getFunnelVelocity: (params?: { date_from?: string; date_to?: string }) => {\n\n      const q = new URLSearchParams();\n\n      if (params?.date_from) q.append('date_from', params.date_from);\n\n      if",
+      "backend_op": "GET /api/v1/analytics/funnel/velocity",
+      "summary": "Funnel Stage Velocity"
+    },
+    {
+      "namespace": "analyticsOS",
+      "function_name": "getPipelineSummary",
+      "method": "GET",
+      "raw_url": "/analytics/pipeline",
+      "line_number": 2339,
+      "code_snippet": "getPipelineSummary: () => fetcher<any>('/analytics/pipeline'),",
+      "backend_op": "GET /api/v1/analytics/pipeline",
+      "summary": "Pipeline Analytics"
+    },
+    {
+      "namespace": "analyticsOS",
+      "function_name": "recordTouchpoint",
+      "method": "POST",
+      "raw_url": "/analytics/attribution/touchpoint",
+      "line_number": 2340,
+      "code_snippet": "recordTouchpoint: (payload: any) =>\n\n      fetcher<any>('/analytics/attribution/touchpoint', {\n\n        method: 'POST',\n\n        body: JSON.stringify(payload),\n\n      }),",
+      "backend_op": "POST /api/v1/analytics/attribution/touchpoint",
+      "summary": "Record Attribution Touchpoint"
+    },
+    {
+      "namespace": "analyticsOS",
+      "function_name": "computeAttribution",
+      "method": "POST",
+      "raw_url": "/analytics/attribution/compute",
+      "line_number": 2345,
+      "code_snippet": "computeAttribution: (payload: any) =>\n\n      fetcher<any>('/analytics/attribution/compute', {\n\n        method: 'POST',\n\n        body: JSON.stringify(payload),\n\n      }),",
+      "backend_op": "POST /api/v1/analytics/attribution/compute",
+      "summary": "Compute Attribution Result"
+    },
+    {
+      "namespace": "analyticsOS",
+      "function_name": "getSourceAttribution",
+      "method": "GET",
+      "raw_url": "/analytics/attribution${qStr}",
+      "line_number": 2350,
+      "code_snippet": "getSourceAttribution: (params?: { model?: string; window_days?: number; date_from?: string; date_to?: string }) => {\n\n      const q = new URLSearchParams();\n\n      if (params?.model) q.append('mod",
+      "backend_op": "GET /api/v1/analytics/attribution",
+      "summary": "Source Attribution Report"
+    },
+    {
+      "namespace": "analyticsOS",
+      "function_name": "generateForecast",
+      "method": "POST",
+      "raw_url": "/analytics/forecast",
+      "line_number": 2359,
+      "code_snippet": "generateForecast: (payload: any) =>\n\n      fetcher<any>('/analytics/forecast', {\n\n        method: 'POST',\n\n        body: JSON.stringify(payload),\n\n      }),",
+      "backend_op": "POST /api/v1/analytics/forecast",
+      "summary": "Generate Forecast Snapshot"
+    },
+    {
+      "namespace": "analyticsOS",
+      "function_name": "reconcileForecast",
+      "method": "POST",
+      "raw_url": "/analytics/forecast/${snapshotId}/reconcile",
+      "line_number": 2364,
+      "code_snippet": "reconcileForecast: (snapshotId: string, payload: { actual_revenue?: string; actual_bookings?: number }) =>\n\n      fetcher<any>(`/analytics/forecast/${snapshotId}/reconcile`, {\n\n        method: 'PO",
+      "backend_op": "POST /api/v1/analytics/forecast/{snapshot_id}/reconcile",
+      "summary": "Backfill Forecast Actuals"
+    },
+    {
+      "namespace": "analyticsOS",
+      "function_name": "getLeakageReport",
+      "method": "GET",
+      "raw_url": "/analytics/leakage${qStr}",
+      "line_number": 2369,
+      "code_snippet": "getLeakageReport: (params?: { min_severity?: string }) => {\n\n      const q = new URLSearchParams();\n\n      if (params?.min_severity) q.append('min_severity', params.min_severity);\n\n      const qSt",
+      "backend_op": "GET /api/v1/analytics/leakage",
+      "summary": "Open Leakage Events"
+    },
+    {
+      "namespace": "analyticsOS",
+      "function_name": "scanLeakage",
+      "method": "POST",
+      "raw_url": "/analytics/leakage/scan",
+      "line_number": 2375,
+      "code_snippet": "scanLeakage: () =>\n\n      fetcher<any>('/analytics/leakage/scan', { method: 'POST' }),",
+      "backend_op": "POST /api/v1/analytics/leakage/scan",
+      "summary": "Trigger Leakage Scan"
+    },
+    {
+      "namespace": "analyticsOS",
+      "function_name": "resolveLeakage",
+      "method": "POST",
+      "raw_url": "/analytics/leakage/${leakageId}/resolve",
+      "line_number": 2377,
+      "code_snippet": "resolveLeakage: (leakageId: string, payload: { resolution_action: string; resolution_outcome: string }) =>\n\n      fetcher<any>(`/analytics/leakage/${leakageId}/resolve`, {\n\n        method: 'POST',",
+      "backend_op": "POST /api/v1/analytics/leakage/{leakage_id}/resolve",
+      "summary": "Resolve Leakage Event"
+    },
+    {
+      "namespace": "analyticsOS",
+      "function_name": "scanAnomalies",
+      "method": "POST",
+      "raw_url": "/analytics/anomalies/scan",
+      "line_number": 2382,
+      "code_snippet": "scanAnomalies: (params?: any) =>\n\n      fetcher<any>('/analytics/anomalies/scan', {\n\n        method: 'POST',\n\n        body: JSON.stringify(params || {}),\n\n      }),",
+      "backend_op": "POST /api/v1/analytics/anomalies/scan",
+      "summary": "Trigger Anomaly Scan"
+    },
+    {
+      "namespace": "analyticsOS",
+      "function_name": "computeUnitEconomics",
+      "method": "POST",
+      "raw_url": "/analytics/unit-economics",
+      "line_number": 2387,
+      "code_snippet": "computeUnitEconomics: (payload: any) =>\n\n      fetcher<any>('/analytics/unit-economics', {\n\n        method: 'POST',\n\n        body: JSON.stringify(payload),\n\n      }),",
+      "backend_op": "POST /api/v1/analytics/unit-economics",
+      "summary": "Compute Unit Economics"
+    },
+    {
+      "namespace": "analyticsOS",
+      "function_name": "runReconciliation",
+      "method": "POST",
+      "raw_url": "/analytics/reconciliation",
+      "line_number": 2392,
+      "code_snippet": "runReconciliation: (payload?: any) =>\n\n      fetcher<any>('/analytics/reconciliation', {\n\n        method: 'POST',\n\n        body: JSON.stringify(payload || {}),\n\n      }),",
+      "backend_op": "POST /api/v1/analytics/reconciliation",
+      "summary": "Run Revenue Reconciliation"
+    },
+    {
+      "namespace": "intelligenceOS",
+      "function_name": "getExecutiveDashboard",
+      "method": "GET",
+      "raw_url": "/intelligence/dashboards/executive?period_type=${periodType}",
+      "line_number": 2401,
+      "code_snippet": "getExecutiveDashboard: (periodType: string = 'MONTHLY') =>\n\n      fetcher<any>(`/intelligence/dashboards/executive?period_type=${periodType}`),",
+      "backend_op": "GET /api/v1/intelligence/dashboards/executive",
+      "summary": "Get Executive Intelligence Dashboard"
+    },
+    {
+      "namespace": "intelligenceOS",
+      "function_name": "getManagerDashboard",
+      "method": "GET",
+      "raw_url": "/intelligence/dashboards/manager",
+      "line_number": 2403,
+      "code_snippet": "getManagerDashboard: () =>\n\n      fetcher<any>('/intelligence/dashboards/manager'),",
+      "backend_op": "GET /api/v1/intelligence/dashboards/manager",
+      "summary": "Get Manager Intelligence Dashboard"
+    },
+    {
+      "namespace": "intelligenceOS",
+      "function_name": "getSalesDashboard",
+      "method": "GET",
+      "raw_url": "/intelligence/dashboards/sales",
+      "line_number": 2405,
+      "code_snippet": "getSalesDashboard: () =>\n\n      fetcher<any>('/intelligence/dashboards/sales'),",
+      "backend_op": "GET /api/v1/intelligence/dashboards/sales",
+      "summary": "Get Sales Intelligence Dashboard"
+    },
+    {
+      "namespace": "intelligenceOS",
+      "function_name": "getMoatMetrics",
+      "method": "GET",
+      "raw_url": "/intelligence/moat/metrics",
+      "line_number": 2407,
+      "code_snippet": "getMoatMetrics: () =>\n\n      fetcher<any>('/intelligence/moat/metrics'),",
+      "backend_op": "GET /api/v1/intelligence/moat/metrics",
+      "summary": "Get Moat Metrics"
+    },
+    {
+      "namespace": "intelligenceOS",
+      "function_name": "getCompetitiveMatrix",
+      "method": "GET",
+      "raw_url": "/intelligence/competitive/matrix",
+      "line_number": 2409,
+      "code_snippet": "getCompetitiveMatrix: () =>\n\n      fetcher<any>('/intelligence/competitive/matrix'),",
+      "backend_op": "GET /api/v1/intelligence/competitive/matrix",
+      "summary": "Get Competitive Matrix"
+    },
+    {
+      "namespace": "intelligenceOS",
+      "function_name": "getChannelAnalytics",
+      "method": "GET",
+      "raw_url": "/intelligence/channels/analytics",
+      "line_number": 2411,
+      "code_snippet": "getChannelAnalytics: () =>\n\n      fetcher<any>('/intelligence/channels/analytics'),",
+      "backend_op": "GET /api/v1/intelligence/channels/analytics",
+      "summary": "Get Channel Analytics"
+    },
+    {
+      "namespace": "intelligenceOS",
+      "function_name": "getCoachingSignals",
+      "method": "GET",
+      "raw_url": "/intelligence/coaching/signals${agentId ? ",
+      "line_number": 2413,
+      "code_snippet": "getCoachingSignals: (agentId?: string) =>\n\n      fetcher<any>(`/intelligence/coaching/signals${agentId ? `?agent_id=${agentId}` : ''}`),",
+      "backend_op": "GET /api/v1/intelligence/coaching/signals",
+      "summary": "Get Coaching Signals"
+    },
+    {
+      "namespace": "intelligenceOS",
+      "function_name": "getPlaybook",
+      "method": "GET",
+      "raw_url": "/intelligence/playbook",
+      "line_number": 2415,
+      "code_snippet": "getPlaybook: () =>\n\n      fetcher<any>('/intelligence/playbook'),",
+      "backend_op": "GET /api/v1/intelligence/playbook",
+      "summary": "Get Organization Playbook"
+    },
+    {
+      "namespace": "intelligenceOS",
+      "function_name": "getBenchmarkComparison",
+      "method": "GET",
+      "raw_url": "/intelligence/benchmarks/compare?metric_name=${metric}",
+      "line_number": 2417,
+      "code_snippet": "getBenchmarkComparison: (metric: string = 'conversion_rate') =>\n\n      fetcher<any>(`/intelligence/benchmarks/compare?metric_name=${metric}`),",
+      "backend_op": "GET /api/v1/intelligence/benchmarks/compare",
+      "summary": "Compare To Benchmark"
+    },
+    {
+      "namespace": "intelligenceOS",
+      "function_name": "getInsights",
+      "method": "GET",
+      "raw_url": "/intelligence/insights",
+      "line_number": 2419,
+      "code_snippet": "getInsights: () =>\n\n      fetcher<any[]>('/intelligence/insights'),",
+      "backend_op": "GET /api/v1/intelligence/insights",
+      "summary": "Get Insights"
+    },
+    {
+      "namespace": "intelligenceOS",
+      "function_name": "getDataQuality",
+      "method": "GET",
+      "raw_url": "/intelligence/data-quality/report",
+      "line_number": 2421,
+      "code_snippet": "getDataQuality: () =>\n\n      fetcher<any>('/intelligence/data-quality/report'),",
+      "backend_op": "GET /api/v1/intelligence/data-quality/report",
+      "summary": "Get Data Quality Report"
+    },
+    {
+      "namespace": "intelligenceOS",
+      "function_name": "getLeadJourney",
+      "method": "GET",
+      "raw_url": "/intelligence/graph/leads/${leadId}/journey",
+      "line_number": 2423,
+      "code_snippet": "getLeadJourney: (leadId: string) =>\n\n      fetcher<any>(`/intelligence/graph/leads/${leadId}/journey`),",
+      "backend_op": "GET /api/v1/intelligence/graph/leads/{lead_id}/journey",
+      "summary": "Get Lead Journey"
+    },
+    {
+      "namespace": "intelligenceOS",
+      "function_name": "listOutcomes",
+      "method": "GET",
+      "raw_url": "/intelligence/outcomes?limit=${limit}",
+      "line_number": 2425,
+      "code_snippet": "listOutcomes: (limit: number = 50) =>\n\n      fetcher<any[]>(`/intelligence/outcomes?limit=${limit}`),",
+      "backend_op": "GET /api/v1/intelligence/outcomes",
+      "summary": "List Outcomes"
+    },
+    {
+      "namespace": "intelligenceOS",
+      "function_name": "evaluateExperiment",
+      "method": "GET",
+      "raw_url": "/intelligence/experiments/${experimentId}/evaluate",
+      "line_number": 2427,
+      "code_snippet": "evaluateExperiment: (experimentId: string) =>\n\n      fetcher<any>(`/intelligence/experiments/${experimentId}/evaluate`),",
+      "backend_op": "GET /api/v1/intelligence/experiments/{id}/evaluate",
+      "summary": "Evaluate Experiment"
+    },
+    {
+      "namespace": "crm",
+      "function_name": "getCustomers",
+      "method": "GET",
+      "raw_url": "/crm/customers${qs}",
+      "line_number": 2433,
+      "code_snippet": "getCustomers: (params?: { search?: string; limit?: number; offset?: number }) => {\n\n      const q = new URLSearchParams();\n\n      if (params?.search) q.set('search', params.search);\n\n      if (par",
+      "backend_op": "GET /api/v1/crm/customers",
+      "summary": "List Customers"
+    },
+    {
+      "namespace": "crm",
+      "function_name": "getCustomer360",
+      "method": "GET",
+      "raw_url": "/crm/customers/${customerId}",
+      "line_number": 2441,
+      "code_snippet": "getCustomer360: (customerId: string) =>\n\n      fetcher<import('@/types/crm').Customer360Response>(`/crm/customers/${customerId}`),",
+      "backend_op": "GET /api/v1/crm/customers/{customer_id}",
+      "summary": "Get Customer 360"
+    },
+    {
+      "namespace": "crm",
+      "function_name": "getCustomerTimeline",
+      "method": "GET",
+      "raw_url": "/crm/customers/${customerId}/timeline?limit=${limit}",
+      "line_number": 2443,
+      "code_snippet": "getCustomerTimeline: (customerId: string, limit = 50) =>\n\n      fetcher<import('@/types/crm').CustomerTimelineEvent[]>(`/crm/customers/${customerId}/timeline?limit=${limit}`),",
+      "backend_op": "GET /api/v1/crm/customers/{customer_id}/timeline",
+      "summary": "Get Customer Timeline"
+    },
+    {
+      "namespace": "crm",
+      "function_name": "getLeads",
+      "method": "GET",
+      "raw_url": "/crm/leads${qs}",
+      "line_number": 2445,
+      "code_snippet": "getLeads: (params?: Record<string, any>) => {\n\n      const q = new URLSearchParams();\n\n      if (params) {\n\n        Object.entries(params).forEach(([k, v]) => {\n\n          if (v !== undefined && v",
+      "backend_op": "GET /api/v1/crm/leads",
+      "summary": "List Crm Leads"
+    },
+    {
+      "namespace": "crm",
+      "function_name": "getLeadDetail",
+      "method": "GET",
+      "raw_url": "/crm/leads/${leadId}",
+      "line_number": 2455,
+      "code_snippet": "getLeadDetail: (leadId: string) =>\n\n      fetcher<import('@/types/crm').Customer360Response>(`/crm/leads/${leadId}`),",
+      "backend_op": "GET /api/v1/crm/leads/{lead_id}",
+      "summary": "Get Crm Lead Detail"
+    },
+    {
+      "namespace": "crm",
+      "function_name": "updateLeadStage",
+      "method": "POST",
+      "raw_url": "/crm/leads/${leadId}/stage",
+      "line_number": 2457,
+      "code_snippet": "updateLeadStage: (leadId: string, payload: { new_stage: string; reason?: string }) =>\n\n      fetcher<{ status: string; lead_id: string; pipeline_stage: string }>(`/crm/leads/${leadId}/stage`, {",
+      "backend_op": "POST /api/v1/crm/leads/{lead_id}/stage",
+      "summary": "Transition Lead Stage"
+    },
+    {
+      "namespace": "crm",
+      "function_name": "reassignLead",
+      "method": "POST",
+      "raw_url": "/crm/leads/${leadId}/assign",
+      "line_number": 2462,
+      "code_snippet": "reassignLead: (leadId: string, payload: { target_broker_id: string; reason?: string }) =>\n\n      fetcher<{ status: string; lead_id: string; assigned_broker_id: string }>(`/crm/leads/${leadId}/assi",
+      "backend_op": "POST /api/v1/crm/leads/{lead_id}/assign",
+      "summary": "Reassign Lead"
+    },
+    {
+      "namespace": "crm",
+      "function_name": "bulkLeads",
+      "method": "POST",
+      "raw_url": "/crm/bulk/leads",
+      "line_number": 2467,
+      "code_snippet": "bulkLeads: (payload: { operation: string; lead_ids: string[]; params?: Record<string, any> }) =>\n\n      fetcher<import('@/types/crm').BulkOperationResult>('/crm/bulk/leads', {\n\n        method: 'PO",
+      "backend_op": "POST /api/v1/crm/bulk/leads",
+      "summary": "Execute Bulk Leads Operation"
+    },
+    {
+      "namespace": "crm",
+      "function_name": "getPipeline",
+      "method": "GET",
+      "raw_url": "/crm/pipeline${qs}",
+      "line_number": 2472,
+      "code_snippet": "getPipeline: (assignedTo?: string) => {\n\n      const qs = assignedTo ? `?assigned_to=${encodeURIComponent(assignedTo)}` : '';\n\n      return fetcher<import('@/types/crm').PipelineKanbanResponse>(`/",
+      "backend_op": "GET /api/v1/crm/pipeline",
+      "summary": "Get Sales Pipeline"
+    },
+    {
+      "namespace": "crm",
+      "function_name": "getOpportunities",
+      "method": "GET",
+      "raw_url": "/crm/opportunities${qs}",
+      "line_number": 2476,
+      "code_snippet": "getOpportunities: (stage?: string) => {\n\n      const qs = stage ? `?stage=${encodeURIComponent(stage)}` : '';\n\n      return fetcher<import('@/types/crm').OpportunitySummary[]>(`/crm/opportunities$",
+      "backend_op": "GET /api/v1/crm/opportunities",
+      "summary": "List Opportunities"
+    },
+    {
+      "namespace": "crm",
+      "function_name": "createOpportunity",
+      "method": "POST",
+      "raw_url": "/crm/opportunities",
+      "line_number": 2480,
+      "code_snippet": "createOpportunity: (payload: { lead_id: string; property_id: string; deal_name: string; agreed_price: number; currency?: string; commission_percentage?: number; current_stage?: string }) =>",
+      "backend_op": "POST /api/v1/crm/opportunities",
+      "summary": "Create Opportunity"
+    },
+    {
+      "namespace": "crm",
+      "function_name": "updateOpportunityStage",
+      "method": "PATCH",
+      "raw_url": "/crm/opportunities/${opportunityId}/stage",
+      "line_number": 2485,
+      "code_snippet": "updateOpportunityStage: (opportunityId: string, payload: { current_stage: string; reason?: string }) =>\n\n      fetcher<{ status: string; id: string; current_stage: string }>(`/crm/opportunities/${",
+      "backend_op": "PATCH /api/v1/crm/opportunities/{opportunity_id}/stage",
+      "summary": "Update Opportunity Stage"
+    },
+    {
+      "namespace": "crm",
+      "function_name": "getTasks",
+      "method": "GET",
+      "raw_url": "/crm/tasks${qs}",
+      "line_number": 2490,
+      "code_snippet": "getTasks: (filters?: { status?: string; priority?: string; lead_id?: string }) => {\n\n      const q = new URLSearchParams();\n\n      if (filters?.status) q.set('status', filters.status);\n\n      if (",
+      "backend_op": "GET /api/v1/crm/tasks",
+      "summary": "List Crm Tasks"
+    },
+    {
+      "namespace": "crm",
+      "function_name": "createTask",
+      "method": "POST",
+      "raw_url": "/crm/tasks",
+      "line_number": 2498,
+      "code_snippet": "createTask: (payload: { title: string; description?: string; due_at?: string; priority?: string; lead_id?: string; status?: string }) =>\n\n      fetcher<import('@/types/crm').CRMTask>('/crm/tasks',",
+      "backend_op": "POST /api/v1/crm/tasks",
+      "summary": "Create Crm Task"
+    },
+    {
+      "namespace": "crm",
+      "function_name": "updateTask",
+      "method": "PATCH",
+      "raw_url": "/crm/tasks/${taskId}",
+      "line_number": 2503,
+      "code_snippet": "updateTask: (taskId: string, payload: { title?: string; description?: string; due_at?: string; priority?: string; status?: string }) =>\n\n      fetcher<import('@/types/crm').CRMTask>(`/crm/tasks/${",
+      "backend_op": "PATCH /api/v1/crm/tasks/{task_id}",
+      "summary": "Update Crm Task"
+    },
+    {
+      "namespace": "crm",
+      "function_name": "deleteTask",
+      "method": "DELETE",
+      "raw_url": "/crm/tasks/${taskId}",
+      "line_number": 2508,
+      "code_snippet": "deleteTask: (taskId: string) =>\n\n      fetcher<{ status: string; message: string }>(`/crm/tasks/${taskId}`, {\n\n        method: 'DELETE'\n\n      }),",
+      "backend_op": "DELETE /api/v1/crm/tasks/{task_id}",
+      "summary": "Delete Crm Task"
+    },
+    {
+      "namespace": "crm",
+      "function_name": "getActivities",
+      "method": "GET",
+      "raw_url": "/crm/activities${qs}",
+      "line_number": 2512,
+      "code_snippet": "getActivities: (leadId?: string, limit = 50) => {\n\n      const qs = leadId ? `?lead_id=${encodeURIComponent(leadId)}&limit=${limit}` : `?limit=${limit}`;\n\n      return fetcher<import('@/types/crm'",
+      "backend_op": "GET /api/v1/crm/activities",
+      "summary": "List Crm Activities"
+    },
+    {
+      "namespace": "crm",
+      "function_name": "logActivity",
+      "method": "POST",
+      "raw_url": "/crm/activities",
+      "line_number": 2516,
+      "code_snippet": "logActivity: (payload: { activity_type: string; title: string; description?: string; lead_id?: string; actor_type?: string; activity_data?: Record<string, any> }) =>\n\n      fetcher<import('@/types",
+      "backend_op": "POST /api/v1/crm/activities",
+      "summary": "Log Crm Activity"
+    },
+    {
+      "namespace": "crm",
+      "function_name": "getNotes",
+      "method": "GET",
+      "raw_url": "/crm/notes?lead_id=${encodeURIComponent(leadId)}",
+      "line_number": 2521,
+      "code_snippet": "getNotes: (leadId: string) =>\n\n      fetcher<import('@/types/crm').CRMNote[]>(`/crm/notes?lead_id=${encodeURIComponent(leadId)}`),",
+      "backend_op": "GET /api/v1/crm/notes",
+      "summary": "List Crm Notes"
+    },
+    {
+      "namespace": "crm",
+      "function_name": "createNote",
+      "method": "POST",
+      "raw_url": "/crm/notes",
+      "line_number": 2523,
+      "code_snippet": "createNote: (payload: { lead_id: string; content: string; visibility?: string }) =>\n\n      fetcher<import('@/types/crm').CRMNote>('/crm/notes', {\n\n        method: 'POST',\n\n        body: JSON.strin",
+      "backend_op": "POST /api/v1/crm/notes",
+      "summary": "Create Crm Note"
+    },
+    {
+      "namespace": "crm",
+      "function_name": "search",
+      "method": "GET",
+      "raw_url": "/crm/search?q=${encodeURIComponent(query)}&limit=${limit}",
+      "line_number": 2528,
+      "code_snippet": "search: (query: string, limit = 30) =>\n\n      fetcher<import('@/types/crm').CRMSearchResponse>(`/crm/search?q=${encodeURIComponent(query)}&limit=${limit}`),",
+      "backend_op": "GET /api/v1/crm/search",
+      "summary": "Universal Crm Search"
+    },
+    {
+      "namespace": "crm",
+      "function_name": "getDashboard",
+      "method": "GET",
+      "raw_url": "/crm/dashboard",
+      "line_number": 2530,
+      "code_snippet": "getDashboard: () =>\n\n      fetcher<import('@/types/crm').CRMDashboardMetrics>('/crm/dashboard')\n\n  },",
+      "backend_op": "GET /api/v1/crm/dashboard",
+      "summary": "Get Crm Dashboard Metrics"
+    }
+  ],
+  "aliased_matches": [],
+  "unmatched": []
+}

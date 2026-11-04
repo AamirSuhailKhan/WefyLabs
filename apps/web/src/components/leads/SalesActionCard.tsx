@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import {
   Sparkles,
   Zap,
@@ -30,7 +30,11 @@ interface SalesActionCardProps {
   leadName?: string;
 }
 
-export default function SalesActionCard({ leadId, leadName }: SalesActionCardProps) {
+export default function SalesActionCard(props: SalesActionCardProps) {
+  return <SalesActionWorkspace key={props.leadId} {...props} />;
+}
+
+function SalesActionWorkspace({ leadId, leadName }: SalesActionCardProps) {
   const [decision, setDecision] = useState<SalesActionDecisionData | null>(null);
   const [followUpState, setFollowUpState] = useState<FollowUpStateData | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
@@ -40,30 +44,35 @@ export default function SalesActionCard({ leadId, leadName }: SalesActionCardPro
   const [showBriefModal, setShowBriefModal] = useState<boolean>(false);
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
 
-  const fetchActionAndState = async () => {
+  const request = useRef({ version: 0 }).current;
+  const fetchActionAndState = useCallback(async () => {
+    const version = ++request.version;
     try {
       setLoading(true);
       const [nextDecision, stateData] = await Promise.all([
         api.salesAction.getNextAction(leadId),
         api.salesAction.getFollowUpState(leadId).catch(() => null),
       ]);
+      if (version !== request.version) return;
       setDecision(nextDecision);
       setFollowUpState(stateData);
-      if (nextDecision?.draft_message_body) {
-        setCustomMessage(nextDecision.draft_message_body);
-      }
+      setCustomMessage(nextDecision?.draft_message_body || '');
     } catch (err: any) {
-      console.error('[SalesActionCard] fetch error:', err);
+      if (version === request.version) {
+        setDecision(null); setFollowUpState(null);
+        setFeedback({ type: 'error', message: err.message || 'The next action could not be loaded.' });
+      }
     } finally {
-      setLoading(false);
+      if (version === request.version) setLoading(false);
     }
-  };
+  }, [leadId, request]);
 
   useEffect(() => {
     if (leadId) {
-      fetchActionAndState();
+      void fetchActionAndState();
     }
-  }, [leadId]);
+    return () => { request.version++; };
+  }, [leadId, fetchActionAndState, request]);
 
   const handleEvaluate = async () => {
     setEvaluating(true);
@@ -71,7 +80,7 @@ export default function SalesActionCard({ leadId, leadName }: SalesActionCardPro
     try {
       const res = await api.salesAction.evaluate(leadId, { force_refresh: true });
       setDecision(res);
-      if (res.draft_message_body) setCustomMessage(res.draft_message_body);
+      setCustomMessage(res.draft_message_body || '');
       const stateData = await api.salesAction.getFollowUpState(leadId).catch(() => null);
       setFollowUpState(stateData);
       setFeedback({ type: 'success', message: 'Next Best Action recalculated.' });
@@ -103,7 +112,17 @@ export default function SalesActionCard({ leadId, leadName }: SalesActionCardPro
     setFeedback(null);
     try {
       const res = await api.salesAction.execute(leadId, decision.action_id, customMessage);
-      if (res.status === 'SENT' || res.status === 'COMPLETED') {
+      if (res.status === 'QUEUED') {
+        const scheduled = res.details?.scheduled_for_utc;
+        const date = typeof scheduled === 'string' ? new Date(scheduled) : null;
+        setFeedback({ type: 'success', message: date && !Number.isNaN(date.getTime())
+          ? `Action scheduled for ${date.toLocaleString(undefined, { timeZoneName: 'short' })}. Delivery has not been confirmed.`
+          : 'Action queued. Delivery has not been confirmed.' });
+      } else if (res.status === 'HUMAN_REVIEW') {
+        setFeedback({ type: 'error', message: 'The provider outcome is unconfirmed. Review the delivery record before retrying.' });
+      } else if (res.status === 'COMPLETED') {
+        setFeedback({ type: 'success', message: 'Action completed.' });
+      } else if (['SENT', 'DELIVERED', 'READ'].includes(res.status)) {
         const msgIdPreview = res.provider_message_id ? ` (ID: ${res.provider_message_id.slice(0, 16)}...)` : '';
         setFeedback({
           type: 'success',
@@ -156,7 +175,7 @@ export default function SalesActionCard({ leadId, leadName }: SalesActionCardPro
       case 'BLOCKED':
         return <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-500/20 text-rose-400 border border-rose-500/30">BLOCKED</span>;
       case 'QUEUED':
-        return <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-blue-500/20 text-blue-400 border border-blue-500/30">SCHEDULED</span>;
+        return <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-blue-500/20 text-blue-400 border border-blue-500/30">QUEUED</span>;
       default:
         return <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-500/20 text-slate-300 border border-slate-500/30">{status}</span>;
     }

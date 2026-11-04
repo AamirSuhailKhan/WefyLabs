@@ -775,10 +775,18 @@ async def _handle_get_billing_info(db: AsyncSession, broker: Broker, args: Dict[
 
 
 async def _resolve_broker_org_id(db: AsyncSession, broker: Broker) -> str:
-    stmt_member = select(OrganizationMember.organization_id).where(OrganizationMember.broker_id == broker.id)
-    org_id = (await db.execute(stmt_member)).scalar()
-    if org_id:
-        return str(org_id)
+    from app.dependencies import get_ambient_tenant
+    tenant = get_ambient_tenant()
+    stmt_member = select(OrganizationMember.organization_id).join(Organization).where(
+        OrganizationMember.broker_id == broker.id, Organization.deleted_at.is_(None),
+    )
+    if tenant and tenant.organization_id:
+        stmt_member = stmt_member.where(OrganizationMember.organization_id == uuid.UUID(str(tenant.organization_id)))
+    org_ids = (await db.execute(stmt_member.limit(2))).scalars().all()
+    if len(org_ids) == 1:
+        return str(org_ids[0])
+    if len(org_ids) > 1 or (tenant and tenant.organization_id):
+        raise ValueError("Select an available organization before using this tool.")
     return str(broker.id)
 
 

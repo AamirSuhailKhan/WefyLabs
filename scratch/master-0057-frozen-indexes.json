@@ -1,0 +1,4243 @@
+[
+  {
+    "table": "compliance_policies",
+    "name": "ix_policy_lookup",
+    "columns": [
+      "category",
+      "policy_key",
+      "status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_policy_lookup",
+    "sql_tail": "ON \"public\".\"compliance_policies\" (category, policy_key, status)"
+  },
+  {
+    "table": "compliance_policies",
+    "name": "ix_policy_org_market",
+    "columns": [
+      "organization_id",
+      "market_id",
+      "category"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_policy_org_market",
+    "sql_tail": "ON \"public\".\"compliance_policies\" (organization_id, market_id, category)"
+  },
+  {
+    "table": "consent_records",
+    "name": "ix_consent_lead_channel",
+    "columns": [
+      "lead_id",
+      "channel",
+      "status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_consent_lead_channel",
+    "sql_tail": "ON \"public\".\"consent_records\" (lead_id, channel, status)"
+  },
+  {
+    "table": "deal_commercial_audit_logs",
+    "name": "ix_deal_audit_org_event",
+    "columns": [
+      "organization_id",
+      "event_type",
+      "created_at"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_deal_audit_org_event",
+    "sql_tail": "ON \"public\".\"deal_commercial_audit_logs\" (organization_id, event_type, created_at)"
+  },
+  {
+    "table": "holiday_calendars",
+    "name": "ix_holiday_calendar_lookup",
+    "columns": [
+      "market_id",
+      "year",
+      "is_active"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_holiday_calendar_lookup",
+    "sql_tail": "ON \"public\".\"holiday_calendars\" (market_id, year, is_active)"
+  },
+  {
+    "table": "provider_configurations",
+    "name": "ix_provider_config_org_type",
+    "columns": [
+      "organization_id",
+      "provider_type",
+      "is_active"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_provider_config_org_type",
+    "sql_tail": "ON \"public\".\"provider_configurations\" (organization_id, provider_type, is_active)"
+  },
+  {
+    "table": "translations",
+    "name": "ix_translation_lookup",
+    "columns": [
+      "namespace",
+      "locale",
+      "status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_translation_lookup",
+    "sql_tail": "ON \"public\".\"translations\" (namespace, locale, status)"
+  },
+  {
+    "table": "ai_action_outcomes",
+    "name": "ix_ai_outcome_override_cat",
+    "columns": [
+      "organization_id",
+      "override_category"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_ai_outcome_override_cat",
+    "sql_tail": "ON \"public\".\"ai_action_outcomes\" (organization_id, override_category)"
+  },
+  {
+    "table": "commitments",
+    "name": "ix_commitments_lead_status",
+    "columns": [
+      "lead_id",
+      "status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_commitments_lead_status",
+    "sql_tail": "ON \"public\".\"commitments\" (lead_id, status)"
+  },
+  {
+    "table": "commitments",
+    "name": "ix_commitments_org_due",
+    "columns": [
+      "organization_id",
+      "due_at"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_commitments_org_due",
+    "sql_tail": "ON \"public\".\"commitments\" (organization_id, due_at)"
+  },
+  {
+    "table": "data_quality_issues",
+    "name": "ix_dq_org_status",
+    "columns": [
+      "organization_id",
+      "status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_dq_org_status",
+    "sql_tail": "ON \"public\".\"data_quality_issues\" (organization_id, status)"
+  },
+  {
+    "table": "deal_approval_requests",
+    "name": "ix_deal_approvals_deal_action",
+    "columns": [
+      "deal_id",
+      "action_type"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_deal_approvals_deal_action",
+    "sql_tail": "ON \"public\".\"deal_approval_requests\" (deal_id, action_type)"
+  },
+  {
+    "table": "deal_approval_requests",
+    "name": "ix_deal_approvals_org_status",
+    "columns": [
+      "organization_id",
+      "status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_deal_approvals_org_status",
+    "sql_tail": "ON \"public\".\"deal_approval_requests\" (organization_id, status)"
+  },
+  {
+    "table": "deal_bookings",
+    "name": "ix_deal_bookings_org_status",
+    "columns": [
+      "organization_id",
+      "status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_deal_bookings_org_status",
+    "sql_tail": "ON \"public\".\"deal_bookings\" (organization_id, status)"
+  },
+  {
+    "table": "deal_closings",
+    "name": "ix_deal_closings_org_status",
+    "columns": [
+      "organization_id",
+      "status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_deal_closings_org_status",
+    "sql_tail": "ON \"public\".\"deal_closings\" (organization_id, status)"
+  },
+  {
+    "table": "deal_commercial_audit_logs",
+    "name": "ix_deal_audit_deal_created",
+    "columns": [
+      "deal_id",
+      "created_at"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_deal_audit_deal_created",
+    "sql_tail": "ON \"public\".\"deal_commercial_audit_logs\" (deal_id, created_at)"
+  },
+  {
+    "table": "deal_commercial_audit_logs",
+    "name": "ix_deal_audit_idempotency",
+    "columns": [
+      "organization_id",
+      "idempotency_key"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_deal_audit_idempotency",
+    "sql_tail": "ON \"public\".\"deal_commercial_audit_logs\" (organization_id, idempotency_key)"
+  },
+  {
+    "table": "deal_commissions",
+    "name": "ix_deal_commissions_broker_status",
+    "columns": [
+      "broker_id",
+      "status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_deal_commissions_broker_status",
+    "sql_tail": "ON \"public\".\"deal_commissions\" (broker_id, status)"
+  },
+  {
+    "table": "deal_commissions",
+    "name": "ix_deal_commissions_org_status",
+    "columns": [
+      "organization_id",
+      "status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_deal_commissions_org_status",
+    "sql_tail": "ON \"public\".\"deal_commissions\" (organization_id, status)"
+  },
+  {
+    "table": "deal_documents",
+    "name": "ix_deal_docs_deal_stage",
+    "columns": [
+      "deal_id",
+      "required_at_stage"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_deal_docs_deal_stage",
+    "sql_tail": "ON \"public\".\"deal_documents\" (deal_id, required_at_stage)"
+  },
+  {
+    "table": "deal_documents",
+    "name": "ix_deal_docs_status",
+    "columns": [
+      "deal_id",
+      "status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_deal_docs_status",
+    "sql_tail": "ON \"public\".\"deal_documents\" (deal_id, status)"
+  },
+  {
+    "table": "deal_offers",
+    "name": "ix_deal_offers_org_status",
+    "columns": [
+      "organization_id",
+      "status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_deal_offers_org_status",
+    "sql_tail": "ON \"public\".\"deal_offers\" (organization_id, status)"
+  },
+  {
+    "table": "deal_reservations",
+    "name": "ix_deal_reservations_org_status",
+    "columns": [
+      "organization_id",
+      "status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_deal_reservations_org_status",
+    "sql_tail": "ON \"public\".\"deal_reservations\" (organization_id, status)"
+  },
+  {
+    "table": "deal_stage_history",
+    "name": "ix_deal_stage_hist_deal",
+    "columns": [
+      "deal_id",
+      "transitioned_at"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_deal_stage_hist_deal",
+    "sql_tail": "ON \"public\".\"deal_stage_history\" (deal_id, transitioned_at)"
+  },
+  {
+    "table": "deal_stage_history",
+    "name": "ix_deal_stage_hist_org",
+    "columns": [
+      "organization_id",
+      "to_stage"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_deal_stage_hist_org",
+    "sql_tail": "ON \"public\".\"deal_stage_history\" (organization_id, to_stage)"
+  },
+  {
+    "table": "deals",
+    "name": "ix_deals_broker_stage",
+    "columns": [
+      "broker_id",
+      "current_stage"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_deals_broker_stage",
+    "sql_tail": "ON \"public\".\"deals\" (broker_id, current_stage)"
+  },
+  {
+    "table": "deals",
+    "name": "ix_deals_org_stage",
+    "columns": [
+      "organization_id",
+      "current_stage"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_deals_org_stage",
+    "sql_tail": "ON \"public\".\"deals\" (organization_id, current_stage)"
+  },
+  {
+    "table": "deals",
+    "name": "ix_deals_org_status",
+    "columns": [
+      "organization_id",
+      "status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_deals_org_status",
+    "sql_tail": "ON \"public\".\"deals\" (organization_id, status)"
+  },
+  {
+    "table": "holiday_calendars",
+    "name": "ix_holiday_calendar_org",
+    "columns": [
+      "organization_id",
+      "year"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_holiday_calendar_org",
+    "sql_tail": "ON \"public\".\"holiday_calendars\" (organization_id, year)"
+  },
+  {
+    "table": "lead_sources",
+    "name": "ix_lead_sources_org_channel",
+    "columns": [
+      "organization_id",
+      "channel"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_lead_sources_org_channel",
+    "sql_tail": "ON \"public\".\"lead_sources\" (organization_id, channel)"
+  },
+  {
+    "table": "market_configurations",
+    "name": "ix_market_config_org_market",
+    "columns": [
+      "organization_id",
+      "market_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_market_config_org_market",
+    "sql_tail": "ON \"public\".\"market_configurations\" (organization_id, market_id)"
+  },
+  {
+    "table": "market_rollouts",
+    "name": "ix_rollout_org_status",
+    "columns": [
+      "organization_id",
+      "rollout_status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_rollout_org_status",
+    "sql_tail": "ON \"public\".\"market_rollouts\" (organization_id, rollout_status)"
+  },
+  {
+    "table": "omnichannel_conversations",
+    "name": "ix_omni_conv_org_identity",
+    "columns": [
+      "organization_id",
+      "identity_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_omni_conv_org_identity",
+    "sql_tail": "ON \"public\".\"omnichannel_conversations\" (organization_id, identity_id)"
+  },
+  {
+    "table": "users",
+    "name": "ix_users_email_active",
+    "columns": [
+      "email",
+      "is_active"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_users_email_active",
+    "sql_tail": "ON \"public\".\"users\" (email, is_active)"
+  },
+  {
+    "table": "agent_memories",
+    "name": "ix_agent_memories_is_active",
+    "columns": [
+      "is_active"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_agent_memories_is_active",
+    "sql_tail": "ON \"public\".\"agent_memories\" (is_active)"
+  },
+  {
+    "table": "agent_memories",
+    "name": "ix_agent_memories_organization_id",
+    "columns": [
+      "organization_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_agent_memories_organization_id",
+    "sql_tail": "ON \"public\".\"agent_memories\" (organization_id)"
+  },
+  {
+    "table": "agent_sessions",
+    "name": "ix_agent_sessions_channel",
+    "columns": [
+      "channel"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_agent_sessions_channel",
+    "sql_tail": "ON \"public\".\"agent_sessions\" (channel)"
+  },
+  {
+    "table": "agent_sessions",
+    "name": "ix_agent_sessions_current_state",
+    "columns": [
+      "current_state"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_agent_sessions_current_state",
+    "sql_tail": "ON \"public\".\"agent_sessions\" (current_state)"
+  },
+  {
+    "table": "agent_sessions",
+    "name": "ix_agent_sessions_is_active",
+    "columns": [
+      "is_active"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_agent_sessions_is_active",
+    "sql_tail": "ON \"public\".\"agent_sessions\" (is_active)"
+  },
+  {
+    "table": "agent_sessions",
+    "name": "ix_agent_sessions_lead_id",
+    "columns": [
+      "lead_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_agent_sessions_lead_id",
+    "sql_tail": "ON \"public\".\"agent_sessions\" (lead_id)"
+  },
+  {
+    "table": "ai_action_outcomes",
+    "name": "ix_ai_action_outcomes_agent_id",
+    "columns": [
+      "agent_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_ai_action_outcomes_agent_id",
+    "sql_tail": "ON \"public\".\"ai_action_outcomes\" (agent_id)"
+  },
+  {
+    "table": "ai_action_outcomes",
+    "name": "ix_ai_action_outcomes_override_category",
+    "columns": [
+      "override_category"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_ai_action_outcomes_override_category",
+    "sql_tail": "ON \"public\".\"ai_action_outcomes\" (override_category)"
+  },
+  {
+    "table": "ai_request_records",
+    "name": "ix_ai_request_records_actor_id",
+    "columns": [
+      "actor_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_ai_request_records_actor_id",
+    "sql_tail": "ON \"public\".\"ai_request_records\" (actor_id)"
+  },
+  {
+    "table": "billing_accounts",
+    "name": "ix_billing_accounts_status",
+    "columns": [
+      "status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_billing_accounts_status",
+    "sql_tail": "ON \"public\".\"billing_accounts\" (status)"
+  },
+  {
+    "table": "billing_adjustments",
+    "name": "ix_billing_adjustments_invoice_id",
+    "columns": [
+      "invoice_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_billing_adjustments_invoice_id",
+    "sql_tail": "ON \"public\".\"billing_adjustments\" (invoice_id)"
+  },
+  {
+    "table": "billing_periods",
+    "name": "ix_billing_periods_period_end",
+    "columns": [
+      "period_end"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_billing_periods_period_end",
+    "sql_tail": "ON \"public\".\"billing_periods\" (period_end)"
+  },
+  {
+    "table": "billing_periods",
+    "name": "ix_billing_periods_period_start",
+    "columns": [
+      "period_start"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_billing_periods_period_start",
+    "sql_tail": "ON \"public\".\"billing_periods\" (period_start)"
+  },
+  {
+    "table": "billing_periods",
+    "name": "ix_billing_periods_status",
+    "columns": [
+      "status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_billing_periods_status",
+    "sql_tail": "ON \"public\".\"billing_periods\" (status)"
+  },
+  {
+    "table": "booking_intents",
+    "name": "ix_booking_intents_lead_id",
+    "columns": [
+      "lead_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_booking_intents_lead_id",
+    "sql_tail": "ON \"public\".\"booking_intents\" (lead_id)"
+  },
+  {
+    "table": "booking_intents",
+    "name": "ix_booking_intents_project_id",
+    "columns": [
+      "project_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_booking_intents_project_id",
+    "sql_tail": "ON \"public\".\"booking_intents\" (project_id)"
+  },
+  {
+    "table": "booking_intents",
+    "name": "ix_booking_intents_status",
+    "columns": [
+      "status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_booking_intents_status",
+    "sql_tail": "ON \"public\".\"booking_intents\" (status)"
+  },
+  {
+    "table": "booking_intents",
+    "name": "ix_booking_intents_unit_id",
+    "columns": [
+      "unit_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_booking_intents_unit_id",
+    "sql_tail": "ON \"public\".\"booking_intents\" (unit_id)"
+  },
+  {
+    "table": "booking_reconciliation_tasks",
+    "name": "ix_booking_reconciliation_tasks_inconsistency_type",
+    "columns": [
+      "inconsistency_type"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_booking_reconciliation_tasks_inconsistency_type",
+    "sql_tail": "ON \"public\".\"booking_reconciliation_tasks\" (inconsistency_type)"
+  },
+  {
+    "table": "booking_reconciliation_tasks",
+    "name": "ix_booking_reconciliation_tasks_status",
+    "columns": [
+      "status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_booking_reconciliation_tasks_status",
+    "sql_tail": "ON \"public\".\"booking_reconciliation_tasks\" (status)"
+  },
+  {
+    "table": "campaign_approvals",
+    "name": "ix_campaign_approvals_campaign_id",
+    "columns": [
+      "campaign_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_campaign_approvals_campaign_id",
+    "sql_tail": "ON \"public\".\"campaign_approvals\" (campaign_id)"
+  },
+  {
+    "table": "campaign_audit_logs",
+    "name": "ix_campaign_audit_logs_campaign_id",
+    "columns": [
+      "campaign_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_campaign_audit_logs_campaign_id",
+    "sql_tail": "ON \"public\".\"campaign_audit_logs\" (campaign_id)"
+  },
+  {
+    "table": "campaign_events",
+    "name": "ix_campaign_events_campaign_id",
+    "columns": [
+      "campaign_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_campaign_events_campaign_id",
+    "sql_tail": "ON \"public\".\"campaign_events\" (campaign_id)"
+  },
+  {
+    "table": "campaign_events",
+    "name": "ix_campaign_events_deal_id",
+    "columns": [
+      "deal_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_campaign_events_deal_id",
+    "sql_tail": "ON \"public\".\"campaign_events\" (deal_id)"
+  },
+  {
+    "table": "campaign_events",
+    "name": "ix_campaign_events_lead_id",
+    "columns": [
+      "lead_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_campaign_events_lead_id",
+    "sql_tail": "ON \"public\".\"campaign_events\" (lead_id)"
+  },
+  {
+    "table": "campaign_events",
+    "name": "ix_campaign_events_unit_id",
+    "columns": [
+      "unit_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_campaign_events_unit_id",
+    "sql_tail": "ON \"public\".\"campaign_events\" (unit_id)"
+  },
+  {
+    "table": "campaign_listing_links",
+    "name": "ix_campaign_listing_links_listing_publication_id",
+    "columns": [
+      "listing_publication_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_campaign_listing_links_listing_publication_id",
+    "sql_tail": "ON \"public\".\"campaign_listing_links\" (listing_publication_id)"
+  },
+  {
+    "table": "campaign_listing_links",
+    "name": "ix_campaign_listing_links_organization_id",
+    "columns": [
+      "organization_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_campaign_listing_links_organization_id",
+    "sql_tail": "ON \"public\".\"campaign_listing_links\" (organization_id)"
+  },
+  {
+    "table": "canonical_invoices",
+    "name": "ix_canonical_invoices_billing_account_id",
+    "columns": [
+      "billing_account_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_canonical_invoices_billing_account_id",
+    "sql_tail": "ON \"public\".\"canonical_invoices\" (billing_account_id)"
+  },
+  {
+    "table": "canonical_invoices",
+    "name": "ix_canonical_invoices_billing_period_id",
+    "columns": [
+      "billing_period_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_canonical_invoices_billing_period_id",
+    "sql_tail": "ON \"public\".\"canonical_invoices\" (billing_period_id)"
+  },
+  {
+    "table": "canonical_invoices",
+    "name": "ix_canonical_invoices_subscription_id",
+    "columns": [
+      "subscription_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_canonical_invoices_subscription_id",
+    "sql_tail": "ON \"public\".\"canonical_invoices\" (subscription_id)"
+  },
+  {
+    "table": "canonical_subscriptions",
+    "name": "ix_canonical_subscriptions_plan_version_id",
+    "columns": [
+      "plan_version_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_canonical_subscriptions_plan_version_id",
+    "sql_tail": "ON \"public\".\"canonical_subscriptions\" (plan_version_id)"
+  },
+  {
+    "table": "canonical_subscriptions",
+    "name": "ix_canonical_subscriptions_provider_subscription_id",
+    "columns": [
+      "provider_subscription_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_canonical_subscriptions_provider_subscription_id",
+    "sql_tail": "ON \"public\".\"canonical_subscriptions\" (provider_subscription_id)"
+  },
+  {
+    "table": "channel_partners",
+    "name": "ix_channel_partners_deleted_at",
+    "columns": [
+      "deleted_at"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_channel_partners_deleted_at",
+    "sql_tail": "ON \"public\".\"channel_partners\" (deleted_at)"
+  },
+  {
+    "table": "channel_partners",
+    "name": "ix_channel_partners_status",
+    "columns": [
+      "status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_channel_partners_status",
+    "sql_tail": "ON \"public\".\"channel_partners\" (status)"
+  },
+  {
+    "table": "channel_partners",
+    "name": "ix_channel_partners_tier",
+    "columns": [
+      "tier"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_channel_partners_tier",
+    "sql_tail": "ON \"public\".\"channel_partners\" (tier)"
+  },
+  {
+    "table": "commitments",
+    "name": "ix_commitments_status",
+    "columns": [
+      "status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_commitments_status",
+    "sql_tail": "ON \"public\".\"commitments\" (status)"
+  },
+  {
+    "table": "compliance_policies",
+    "name": "ix_compliance_policies_country_id",
+    "columns": [
+      "country_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_compliance_policies_country_id",
+    "sql_tail": "ON \"public\".\"compliance_policies\" (country_id)"
+  },
+  {
+    "table": "compliance_policies",
+    "name": "ix_compliance_policies_market_id",
+    "columns": [
+      "market_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_compliance_policies_market_id",
+    "sql_tail": "ON \"public\".\"compliance_policies\" (market_id)"
+  },
+  {
+    "table": "compliance_policies",
+    "name": "ix_compliance_policies_organization_id",
+    "columns": [
+      "organization_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_compliance_policies_organization_id",
+    "sql_tail": "ON \"public\".\"compliance_policies\" (organization_id)"
+  },
+  {
+    "table": "compliance_policies",
+    "name": "ix_compliance_policies_policy_key",
+    "columns": [
+      "policy_key"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_compliance_policies_policy_key",
+    "sql_tail": "ON \"public\".\"compliance_policies\" (policy_key)"
+  },
+  {
+    "table": "consent_records",
+    "name": "ix_consent_records_channel",
+    "columns": [
+      "channel"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_consent_records_channel",
+    "sql_tail": "ON \"public\".\"consent_records\" (channel)"
+  },
+  {
+    "table": "consent_records",
+    "name": "ix_consent_records_status",
+    "columns": [
+      "status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_consent_records_status",
+    "sql_tail": "ON \"public\".\"consent_records\" (status)"
+  },
+  {
+    "table": "cost_events",
+    "name": "ix_cost_events_occurred_at",
+    "columns": [
+      "occurred_at"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_cost_events_occurred_at",
+    "sql_tail": "ON \"public\".\"cost_events\" (occurred_at)"
+  },
+  {
+    "table": "cost_events",
+    "name": "ix_cost_events_service",
+    "columns": [
+      "service"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_cost_events_service",
+    "sql_tail": "ON \"public\".\"cost_events\" (service)"
+  },
+  {
+    "table": "countries",
+    "name": "ix_countries_launch_status",
+    "columns": [
+      "launch_status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_countries_launch_status",
+    "sql_tail": "ON \"public\".\"countries\" (launch_status)"
+  },
+  {
+    "table": "cp_commissions",
+    "name": "ix_cp_commissions_payment_status",
+    "columns": [
+      "payment_status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_cp_commissions_payment_status",
+    "sql_tail": "ON \"public\".\"cp_commissions\" (payment_status)"
+  },
+  {
+    "table": "cp_project_agreements",
+    "name": "ix_cp_project_agreements_deleted_at",
+    "columns": [
+      "deleted_at"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_cp_project_agreements_deleted_at",
+    "sql_tail": "ON \"public\".\"cp_project_agreements\" (deleted_at)"
+  },
+  {
+    "table": "credit_ledger_entries",
+    "name": "ix_credit_ledger_entries_created_at",
+    "columns": [
+      "created_at"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_credit_ledger_entries_created_at",
+    "sql_tail": "ON \"public\".\"credit_ledger_entries\" (created_at)"
+  },
+  {
+    "table": "credit_ledger_entries",
+    "name": "ix_credit_ledger_entries_entry_type",
+    "columns": [
+      "entry_type"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_credit_ledger_entries_entry_type",
+    "sql_tail": "ON \"public\".\"credit_ledger_entries\" (entry_type)"
+  },
+  {
+    "table": "customer_payment_proofs",
+    "name": "ix_customer_payment_proofs_idempotency_key",
+    "columns": [
+      "idempotency_key"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_customer_payment_proofs_idempotency_key",
+    "sql_tail": "ON \"public\".\"customer_payment_proofs\" (idempotency_key)"
+  },
+  {
+    "table": "customer_payment_proofs",
+    "name": "ix_customer_payment_proofs_lead_id",
+    "columns": [
+      "lead_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_customer_payment_proofs_lead_id",
+    "sql_tail": "ON \"public\".\"customer_payment_proofs\" (lead_id)"
+  },
+  {
+    "table": "customer_payment_proofs",
+    "name": "ix_customer_payment_proofs_status",
+    "columns": [
+      "status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_customer_payment_proofs_status",
+    "sql_tail": "ON \"public\".\"customer_payment_proofs\" (status)"
+  },
+  {
+    "table": "customer_portal_invites",
+    "name": "ix_customer_portal_invites_deal_id",
+    "columns": [
+      "deal_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_customer_portal_invites_deal_id",
+    "sql_tail": "ON \"public\".\"customer_portal_invites\" (deal_id)"
+  },
+  {
+    "table": "customer_portal_invites",
+    "name": "ix_customer_portal_invites_expires_at",
+    "columns": [
+      "expires_at"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_customer_portal_invites_expires_at",
+    "sql_tail": "ON \"public\".\"customer_portal_invites\" (expires_at)"
+  },
+  {
+    "table": "customer_portal_invites",
+    "name": "ix_customer_portal_invites_lead_id",
+    "columns": [
+      "lead_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_customer_portal_invites_lead_id",
+    "sql_tail": "ON \"public\".\"customer_portal_invites\" (lead_id)"
+  },
+  {
+    "table": "customer_portal_invites",
+    "name": "ix_customer_portal_invites_status",
+    "columns": [
+      "status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_customer_portal_invites_status",
+    "sql_tail": "ON \"public\".\"customer_portal_invites\" (status)"
+  },
+  {
+    "table": "customer_support_requests",
+    "name": "ix_customer_support_requests_assigned_broker_id",
+    "columns": [
+      "assigned_broker_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_customer_support_requests_assigned_broker_id",
+    "sql_tail": "ON \"public\".\"customer_support_requests\" (assigned_broker_id)"
+  },
+  {
+    "table": "customer_support_requests",
+    "name": "ix_customer_support_requests_category",
+    "columns": [
+      "category"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_customer_support_requests_category",
+    "sql_tail": "ON \"public\".\"customer_support_requests\" (category)"
+  },
+  {
+    "table": "customer_support_requests",
+    "name": "ix_customer_support_requests_deal_id",
+    "columns": [
+      "deal_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_customer_support_requests_deal_id",
+    "sql_tail": "ON \"public\".\"customer_support_requests\" (deal_id)"
+  },
+  {
+    "table": "customer_support_requests",
+    "name": "ix_customer_support_requests_deleted_at",
+    "columns": [
+      "deleted_at"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_customer_support_requests_deleted_at",
+    "sql_tail": "ON \"public\".\"customer_support_requests\" (deleted_at)"
+  },
+  {
+    "table": "customer_support_requests",
+    "name": "ix_customer_support_requests_status",
+    "columns": [
+      "status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_customer_support_requests_status",
+    "sql_tail": "ON \"public\".\"customer_support_requests\" (status)"
+  },
+  {
+    "table": "customer_transaction_acknowledgements",
+    "name": "ix_customer_transaction_acknowledgements_acknowledgement_type",
+    "columns": [
+      "acknowledgement_type"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_customer_transaction_acknowledgements_acknowledgement_type",
+    "sql_tail": "ON \"public\".\"customer_transaction_acknowledgements\" (acknowledgement_type)"
+  },
+  {
+    "table": "customer_transaction_acknowledgements",
+    "name": "ix_customer_transaction_acknowledgements_lead_id",
+    "columns": [
+      "lead_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_customer_transaction_acknowledgements_lead_id",
+    "sql_tail": "ON \"public\".\"customer_transaction_acknowledgements\" (lead_id)"
+  },
+  {
+    "table": "data_quality_issues",
+    "name": "ix_data_quality_issues_is_resolved",
+    "columns": [
+      "is_resolved"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_data_quality_issues_is_resolved",
+    "sql_tail": "ON \"public\".\"data_quality_issues\" (is_resolved)"
+  },
+  {
+    "table": "data_quality_issues",
+    "name": "ix_data_quality_issues_issue_type",
+    "columns": [
+      "issue_type"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_data_quality_issues_issue_type",
+    "sql_tail": "ON \"public\".\"data_quality_issues\" (issue_type)"
+  },
+  {
+    "table": "data_quality_issues",
+    "name": "ix_data_quality_issues_status",
+    "columns": [
+      "status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_data_quality_issues_status",
+    "sql_tail": "ON \"public\".\"data_quality_issues\" (status)"
+  },
+  {
+    "table": "decision_records",
+    "name": "ix_decision_records_decision_type",
+    "columns": [
+      "decision_type"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_decision_records_decision_type",
+    "sql_tail": "ON \"public\".\"decision_records\" (decision_type)"
+  },
+  {
+    "table": "demo_sessions",
+    "name": "ix_demo_sessions_demo_broker_id",
+    "columns": [
+      "demo_broker_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_demo_sessions_demo_broker_id",
+    "sql_tail": "ON \"public\".\"demo_sessions\" (demo_broker_id)"
+  },
+  {
+    "table": "entitlement_consumptions",
+    "name": "ix_entitlement_consumptions_billing_period_id",
+    "columns": [
+      "billing_period_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_entitlement_consumptions_billing_period_id",
+    "sql_tail": "ON \"public\".\"entitlement_consumptions\" (billing_period_id)"
+  },
+  {
+    "table": "entitlement_consumptions",
+    "name": "ix_entitlement_consumptions_consumed_at",
+    "columns": [
+      "consumed_at"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_entitlement_consumptions_consumed_at",
+    "sql_tail": "ON \"public\".\"entitlement_consumptions\" (consumed_at)"
+  },
+  {
+    "table": "entitlement_consumptions",
+    "name": "ix_entitlement_consumptions_entitlement_key",
+    "columns": [
+      "entitlement_key"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_entitlement_consumptions_entitlement_key",
+    "sql_tail": "ON \"public\".\"entitlement_consumptions\" (entitlement_key)"
+  },
+  {
+    "table": "entitlement_grants",
+    "name": "ix_entitlement_grants_entitlement_key",
+    "columns": [
+      "entitlement_key"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_entitlement_grants_entitlement_key",
+    "sql_tail": "ON \"public\".\"entitlement_grants\" (entitlement_key)"
+  },
+  {
+    "table": "escalations",
+    "name": "ix_escalations_lead_id",
+    "columns": [
+      "lead_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_escalations_lead_id",
+    "sql_tail": "ON \"public\".\"escalations\" (lead_id)"
+  },
+  {
+    "table": "escalations",
+    "name": "ix_escalations_priority",
+    "columns": [
+      "priority"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_escalations_priority",
+    "sql_tail": "ON \"public\".\"escalations\" (priority)"
+  },
+  {
+    "table": "escalations",
+    "name": "ix_escalations_status",
+    "columns": [
+      "status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_escalations_status",
+    "sql_tail": "ON \"public\".\"escalations\" (status)"
+  },
+  {
+    "table": "exchange_rate_snapshots",
+    "name": "ix_exchange_rate_snapshots_quote_currency",
+    "columns": [
+      "quote_currency"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_exchange_rate_snapshots_quote_currency",
+    "sql_tail": "ON \"public\".\"exchange_rate_snapshots\" (quote_currency)"
+  },
+  {
+    "table": "exchange_rate_snapshots",
+    "name": "ix_exchange_rate_snapshots_snapshot_date",
+    "columns": [
+      "snapshot_date"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_exchange_rate_snapshots_snapshot_date",
+    "sql_tail": "ON \"public\".\"exchange_rate_snapshots\" (snapshot_date)"
+  },
+  {
+    "table": "exchange_rates",
+    "name": "ix_exchange_rates_quote_currency",
+    "columns": [
+      "quote_currency"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_exchange_rates_quote_currency",
+    "sql_tail": "ON \"public\".\"exchange_rates\" (quote_currency)"
+  },
+  {
+    "table": "experiment_assignments",
+    "name": "ix_experiment_assignments_variant_id",
+    "columns": [
+      "variant_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_experiment_assignments_variant_id",
+    "sql_tail": "ON \"public\".\"experiment_assignments\" (variant_id)"
+  },
+  {
+    "table": "experiment_conversions",
+    "name": "ix_experiment_conversions_converted_at",
+    "columns": [
+      "converted_at"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_experiment_conversions_converted_at",
+    "sql_tail": "ON \"public\".\"experiment_conversions\" (converted_at)"
+  },
+  {
+    "table": "experiment_conversions",
+    "name": "ix_experiment_conversions_variant_id",
+    "columns": [
+      "variant_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_experiment_conversions_variant_id",
+    "sql_tail": "ON \"public\".\"experiment_conversions\" (variant_id)"
+  },
+  {
+    "table": "follow_up_automation_events",
+    "name": "ix_follow_up_automation_events_notification_id",
+    "columns": [
+      "notification_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_follow_up_automation_events_notification_id",
+    "sql_tail": "ON \"public\".\"follow_up_automation_events\" (notification_id)"
+  },
+  {
+    "table": "follow_up_automation_events",
+    "name": "ix_follow_up_automation_events_rule_id",
+    "columns": [
+      "rule_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_follow_up_automation_events_rule_id",
+    "sql_tail": "ON \"public\".\"follow_up_automation_events\" (rule_id)"
+  },
+  {
+    "table": "follow_up_automation_events",
+    "name": "ix_follow_up_automation_events_task_id",
+    "columns": [
+      "task_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_follow_up_automation_events_task_id",
+    "sql_tail": "ON \"public\".\"follow_up_automation_events\" (task_id)"
+  },
+  {
+    "table": "follow_up_rules",
+    "name": "ix_follow_up_rules_enabled",
+    "columns": [
+      "enabled"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_follow_up_rules_enabled",
+    "sql_tail": "ON \"public\".\"follow_up_rules\" (enabled)"
+  },
+  {
+    "table": "funnel_transition_records",
+    "name": "ix_funnel_transition_records_channel",
+    "columns": [
+      "channel"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_funnel_transition_records_channel",
+    "sql_tail": "ON \"public\".\"funnel_transition_records\" (channel)"
+  },
+  {
+    "table": "funnel_transition_records",
+    "name": "ix_funnel_transition_records_from_stage",
+    "columns": [
+      "from_stage"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_funnel_transition_records_from_stage",
+    "sql_tail": "ON \"public\".\"funnel_transition_records\" (from_stage)"
+  },
+  {
+    "table": "funnel_transition_records",
+    "name": "ix_funnel_transition_records_lead_source",
+    "columns": [
+      "lead_source"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_funnel_transition_records_lead_source",
+    "sql_tail": "ON \"public\".\"funnel_transition_records\" (lead_source)"
+  },
+  {
+    "table": "funnel_transition_records",
+    "name": "ix_funnel_transition_records_to_stage",
+    "columns": [
+      "to_stage"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_funnel_transition_records_to_stage",
+    "sql_tail": "ON \"public\".\"funnel_transition_records\" (to_stage)"
+  },
+  {
+    "table": "holiday_calendars",
+    "name": "ix_holiday_calendars_country_id",
+    "columns": [
+      "country_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_holiday_calendars_country_id",
+    "sql_tail": "ON \"public\".\"holiday_calendars\" (country_id)"
+  },
+  {
+    "table": "holiday_calendars",
+    "name": "ix_holiday_calendars_organization_id",
+    "columns": [
+      "organization_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_holiday_calendars_organization_id",
+    "sql_tail": "ON \"public\".\"holiday_calendars\" (organization_id)"
+  },
+  {
+    "table": "holidays",
+    "name": "ix_holidays_calendar_id",
+    "columns": [
+      "calendar_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_holidays_calendar_id",
+    "sql_tail": "ON \"public\".\"holidays\" (calendar_id)"
+  },
+  {
+    "table": "holidays",
+    "name": "ix_holidays_holiday_date",
+    "columns": [
+      "holiday_date"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_holidays_holiday_date",
+    "sql_tail": "ON \"public\".\"holidays\" (holiday_date)"
+  },
+  {
+    "table": "insight_records",
+    "name": "ix_insight_records_generated_at",
+    "columns": [
+      "generated_at"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_insight_records_generated_at",
+    "sql_tail": "ON \"public\".\"insight_records\" (generated_at)"
+  },
+  {
+    "table": "insight_records",
+    "name": "ix_insight_records_insight_type",
+    "columns": [
+      "insight_type"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_insight_records_insight_type",
+    "sql_tail": "ON \"public\".\"insight_records\" (insight_type)"
+  },
+  {
+    "table": "inventory_availability_snapshots",
+    "name": "ix_inventory_availability_snapshots_snapshot_at",
+    "columns": [
+      "snapshot_at"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_inventory_availability_snapshots_snapshot_at",
+    "sql_tail": "ON \"public\".\"inventory_availability_snapshots\" (snapshot_at)"
+  },
+  {
+    "table": "knowledge_chunks",
+    "name": "ix_knowledge_chunks_chunk_type",
+    "columns": [
+      "chunk_type"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_knowledge_chunks_chunk_type",
+    "sql_tail": "ON \"public\".\"knowledge_chunks\" (chunk_type)"
+  },
+  {
+    "table": "knowledge_chunks",
+    "name": "ix_knowledge_chunks_content_hash",
+    "columns": [
+      "content_hash"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_knowledge_chunks_content_hash",
+    "sql_tail": "ON \"public\".\"knowledge_chunks\" (content_hash)"
+  },
+  {
+    "table": "knowledge_chunks",
+    "name": "ix_knowledge_chunks_is_expired",
+    "columns": [
+      "is_expired"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_knowledge_chunks_is_expired",
+    "sql_tail": "ON \"public\".\"knowledge_chunks\" (is_expired)"
+  },
+  {
+    "table": "knowledge_chunks",
+    "name": "ix_knowledge_chunks_knowledge_type",
+    "columns": [
+      "knowledge_type"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_knowledge_chunks_knowledge_type",
+    "sql_tail": "ON \"public\".\"knowledge_chunks\" (knowledge_type)"
+  },
+  {
+    "table": "knowledge_chunks",
+    "name": "ix_knowledge_chunks_version_id",
+    "columns": [
+      "version_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_knowledge_chunks_version_id",
+    "sql_tail": "ON \"public\".\"knowledge_chunks\" (version_id)"
+  },
+  {
+    "table": "knowledge_citations",
+    "name": "ix_knowledge_citations_organization_id",
+    "columns": [
+      "organization_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_knowledge_citations_organization_id",
+    "sql_tail": "ON \"public\".\"knowledge_citations\" (organization_id)"
+  },
+  {
+    "table": "knowledge_collection_documents",
+    "name": "ix_knowledge_collection_documents_document_id",
+    "columns": [
+      "document_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_knowledge_collection_documents_document_id",
+    "sql_tail": "ON \"public\".\"knowledge_collection_documents\" (document_id)"
+  },
+  {
+    "table": "knowledge_collection_documents",
+    "name": "ix_knowledge_collection_documents_organization_id",
+    "columns": [
+      "organization_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_knowledge_collection_documents_organization_id",
+    "sql_tail": "ON \"public\".\"knowledge_collection_documents\" (organization_id)"
+  },
+  {
+    "table": "knowledge_collections",
+    "name": "ix_knowledge_collections_project_id",
+    "columns": [
+      "project_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_knowledge_collections_project_id",
+    "sql_tail": "ON \"public\".\"knowledge_collections\" (project_id)"
+  },
+  {
+    "table": "knowledge_conflicts",
+    "name": "ix_knowledge_conflicts_fact_type",
+    "columns": [
+      "fact_type"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_knowledge_conflicts_fact_type",
+    "sql_tail": "ON \"public\".\"knowledge_conflicts\" (fact_type)"
+  },
+  {
+    "table": "knowledge_conflicts",
+    "name": "ix_knowledge_conflicts_resolution_status",
+    "columns": [
+      "resolution_status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_knowledge_conflicts_resolution_status",
+    "sql_tail": "ON \"public\".\"knowledge_conflicts\" (resolution_status)"
+  },
+  {
+    "table": "knowledge_deletion_jobs",
+    "name": "ix_knowledge_deletion_jobs_document_id",
+    "columns": [
+      "document_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_knowledge_deletion_jobs_document_id",
+    "sql_tail": "ON \"public\".\"knowledge_deletion_jobs\" (document_id)"
+  },
+  {
+    "table": "knowledge_deletion_jobs",
+    "name": "ix_knowledge_deletion_jobs_status",
+    "columns": [
+      "status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_knowledge_deletion_jobs_status",
+    "sql_tail": "ON \"public\".\"knowledge_deletion_jobs\" (status)"
+  },
+  {
+    "table": "knowledge_document_versions",
+    "name": "ix_knowledge_document_versions_is_active",
+    "columns": [
+      "is_active"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_knowledge_document_versions_is_active",
+    "sql_tail": "ON \"public\".\"knowledge_document_versions\" (is_active)"
+  },
+  {
+    "table": "knowledge_document_versions",
+    "name": "ix_knowledge_document_versions_organization_id",
+    "columns": [
+      "organization_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_knowledge_document_versions_organization_id",
+    "sql_tail": "ON \"public\".\"knowledge_document_versions\" (organization_id)"
+  },
+  {
+    "table": "knowledge_documents",
+    "name": "ix_knowledge_documents_collection_id",
+    "columns": [
+      "collection_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_knowledge_documents_collection_id",
+    "sql_tail": "ON \"public\".\"knowledge_documents\" (collection_id)"
+  },
+  {
+    "table": "knowledge_documents",
+    "name": "ix_knowledge_documents_country",
+    "columns": [
+      "country"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_knowledge_documents_country",
+    "sql_tail": "ON \"public\".\"knowledge_documents\" (country)"
+  },
+  {
+    "table": "knowledge_documents",
+    "name": "ix_knowledge_documents_created_at",
+    "columns": [
+      "created_at"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_knowledge_documents_created_at",
+    "sql_tail": "ON \"public\".\"knowledge_documents\" (created_at)"
+  },
+  {
+    "table": "knowledge_documents",
+    "name": "ix_knowledge_documents_knowledge_type",
+    "columns": [
+      "knowledge_type"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_knowledge_documents_knowledge_type",
+    "sql_tail": "ON \"public\".\"knowledge_documents\" (knowledge_type)"
+  },
+  {
+    "table": "knowledge_documents",
+    "name": "ix_knowledge_documents_language",
+    "columns": [
+      "language"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_knowledge_documents_language",
+    "sql_tail": "ON \"public\".\"knowledge_documents\" (language)"
+  },
+  {
+    "table": "knowledge_documents",
+    "name": "ix_knowledge_documents_property_id",
+    "columns": [
+      "property_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_knowledge_documents_property_id",
+    "sql_tail": "ON \"public\".\"knowledge_documents\" (property_id)"
+  },
+  {
+    "table": "knowledge_documents",
+    "name": "ix_knowledge_documents_source_id",
+    "columns": [
+      "source_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_knowledge_documents_source_id",
+    "sql_tail": "ON \"public\".\"knowledge_documents\" (source_id)"
+  },
+  {
+    "table": "knowledge_documents",
+    "name": "ix_knowledge_documents_status",
+    "columns": [
+      "status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_knowledge_documents_status",
+    "sql_tail": "ON \"public\".\"knowledge_documents\" (status)"
+  },
+  {
+    "table": "knowledge_documents",
+    "name": "ix_knowledge_documents_visibility",
+    "columns": [
+      "visibility"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_knowledge_documents_visibility",
+    "sql_tail": "ON \"public\".\"knowledge_documents\" (visibility)"
+  },
+  {
+    "table": "knowledge_embeddings",
+    "name": "ix_knowledge_embeddings_is_active",
+    "columns": [
+      "is_active"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_knowledge_embeddings_is_active",
+    "sql_tail": "ON \"public\".\"knowledge_embeddings\" (is_active)"
+  },
+  {
+    "table": "knowledge_facts",
+    "name": "ix_knowledge_facts_chunk_id",
+    "columns": [
+      "chunk_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_knowledge_facts_chunk_id",
+    "sql_tail": "ON \"public\".\"knowledge_facts\" (chunk_id)"
+  },
+  {
+    "table": "knowledge_facts",
+    "name": "ix_knowledge_facts_fact_type",
+    "columns": [
+      "fact_type"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_knowledge_facts_fact_type",
+    "sql_tail": "ON \"public\".\"knowledge_facts\" (fact_type)"
+  },
+  {
+    "table": "knowledge_facts",
+    "name": "ix_knowledge_facts_property_id",
+    "columns": [
+      "property_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_knowledge_facts_property_id",
+    "sql_tail": "ON \"public\".\"knowledge_facts\" (property_id)"
+  },
+  {
+    "table": "knowledge_facts",
+    "name": "ix_knowledge_facts_verification_status",
+    "columns": [
+      "verification_status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_knowledge_facts_verification_status",
+    "sql_tail": "ON \"public\".\"knowledge_facts\" (verification_status)"
+  },
+  {
+    "table": "knowledge_feedback",
+    "name": "ix_knowledge_feedback_feedback_type",
+    "columns": [
+      "feedback_type"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_knowledge_feedback_feedback_type",
+    "sql_tail": "ON \"public\".\"knowledge_feedback\" (feedback_type)"
+  },
+  {
+    "table": "knowledge_indexes",
+    "name": "ix_knowledge_indexes_vector_index_status",
+    "columns": [
+      "vector_index_status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_knowledge_indexes_vector_index_status",
+    "sql_tail": "ON \"public\".\"knowledge_indexes\" (vector_index_status)"
+  },
+  {
+    "table": "knowledge_permissions",
+    "name": "ix_knowledge_permissions_collection_id",
+    "columns": [
+      "collection_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_knowledge_permissions_collection_id",
+    "sql_tail": "ON \"public\".\"knowledge_permissions\" (collection_id)"
+  },
+  {
+    "table": "knowledge_permissions",
+    "name": "ix_knowledge_permissions_principal_id",
+    "columns": [
+      "principal_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_knowledge_permissions_principal_id",
+    "sql_tail": "ON \"public\".\"knowledge_permissions\" (principal_id)"
+  },
+  {
+    "table": "knowledge_processing_jobs",
+    "name": "ix_knowledge_processing_jobs_chunk_id",
+    "columns": [
+      "chunk_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_knowledge_processing_jobs_chunk_id",
+    "sql_tail": "ON \"public\".\"knowledge_processing_jobs\" (chunk_id)"
+  },
+  {
+    "table": "knowledge_processing_jobs",
+    "name": "ix_knowledge_processing_jobs_created_at",
+    "columns": [
+      "created_at"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_knowledge_processing_jobs_created_at",
+    "sql_tail": "ON \"public\".\"knowledge_processing_jobs\" (created_at)"
+  },
+  {
+    "table": "knowledge_processing_jobs",
+    "name": "ix_knowledge_processing_jobs_job_type",
+    "columns": [
+      "job_type"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_knowledge_processing_jobs_job_type",
+    "sql_tail": "ON \"public\".\"knowledge_processing_jobs\" (job_type)"
+  },
+  {
+    "table": "knowledge_processing_jobs",
+    "name": "ix_knowledge_processing_jobs_status",
+    "columns": [
+      "status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_knowledge_processing_jobs_status",
+    "sql_tail": "ON \"public\".\"knowledge_processing_jobs\" (status)"
+  },
+  {
+    "table": "knowledge_queries",
+    "name": "ix_knowledge_queries_created_at",
+    "columns": [
+      "created_at"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_knowledge_queries_created_at",
+    "sql_tail": "ON \"public\".\"knowledge_queries\" (created_at)"
+  },
+  {
+    "table": "knowledge_retrievals",
+    "name": "ix_knowledge_retrievals_document_id",
+    "columns": [
+      "document_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_knowledge_retrievals_document_id",
+    "sql_tail": "ON \"public\".\"knowledge_retrievals\" (document_id)"
+  },
+  {
+    "table": "knowledge_retrievals",
+    "name": "ix_knowledge_retrievals_organization_id",
+    "columns": [
+      "organization_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_knowledge_retrievals_organization_id",
+    "sql_tail": "ON \"public\".\"knowledge_retrievals\" (organization_id)"
+  },
+  {
+    "table": "knowledge_sources",
+    "name": "ix_knowledge_sources_source_type",
+    "columns": [
+      "source_type"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_knowledge_sources_source_type",
+    "sql_tail": "ON \"public\".\"knowledge_sources\" (source_type)"
+  },
+  {
+    "table": "knowledge_verifications",
+    "name": "ix_knowledge_verifications_reviewer_id",
+    "columns": [
+      "reviewer_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_knowledge_verifications_reviewer_id",
+    "sql_tail": "ON \"public\".\"knowledge_verifications\" (reviewer_id)"
+  },
+  {
+    "table": "knowledge_verifications",
+    "name": "ix_knowledge_verifications_target_id",
+    "columns": [
+      "target_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_knowledge_verifications_target_id",
+    "sql_tail": "ON \"public\".\"knowledge_verifications\" (target_id)"
+  },
+  {
+    "table": "lead_property_interests",
+    "name": "ix_lead_property_interests_status",
+    "columns": [
+      "status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_lead_property_interests_status",
+    "sql_tail": "ON \"public\".\"lead_property_interests\" (status)"
+  },
+  {
+    "table": "learning_events",
+    "name": "ix_learning_events_event_type",
+    "columns": [
+      "event_type"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_learning_events_event_type",
+    "sql_tail": "ON \"public\".\"learning_events\" (event_type)"
+  },
+  {
+    "table": "learning_events",
+    "name": "ix_learning_events_occurred_at",
+    "columns": [
+      "occurred_at"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_learning_events_occurred_at",
+    "sql_tail": "ON \"public\".\"learning_events\" (occurred_at)"
+  },
+  {
+    "table": "learning_events",
+    "name": "ix_learning_events_signal_type",
+    "columns": [
+      "signal_type"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_learning_events_signal_type",
+    "sql_tail": "ON \"public\".\"learning_events\" (signal_type)"
+  },
+  {
+    "table": "listing_distributions",
+    "name": "ix_listing_distributions_channel",
+    "columns": [
+      "channel"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_listing_distributions_channel",
+    "sql_tail": "ON \"public\".\"listing_distributions\" (channel)"
+  },
+  {
+    "table": "listing_distributions",
+    "name": "ix_listing_distributions_status",
+    "columns": [
+      "status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_listing_distributions_status",
+    "sql_tail": "ON \"public\".\"listing_distributions\" (status)"
+  },
+  {
+    "table": "llm_usage",
+    "name": "ix_llm_usage_provider",
+    "columns": [
+      "provider"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_llm_usage_provider",
+    "sql_tail": "ON \"public\".\"llm_usage\" (provider)"
+  },
+  {
+    "table": "market_feature_flags",
+    "name": "ix_market_feature_flags_flag_key",
+    "columns": [
+      "flag_key"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_market_feature_flags_flag_key",
+    "sql_tail": "ON \"public\".\"market_feature_flags\" (flag_key)"
+  },
+  {
+    "table": "market_feature_flags",
+    "name": "ix_market_feature_flags_market_id",
+    "columns": [
+      "market_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_market_feature_flags_market_id",
+    "sql_tail": "ON \"public\".\"market_feature_flags\" (market_id)"
+  },
+  {
+    "table": "market_rollouts",
+    "name": "ix_market_rollouts_market_id",
+    "columns": [
+      "market_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_market_rollouts_market_id",
+    "sql_tail": "ON \"public\".\"market_rollouts\" (market_id)"
+  },
+  {
+    "table": "market_rollouts",
+    "name": "ix_market_rollouts_rollout_status",
+    "columns": [
+      "rollout_status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_market_rollouts_rollout_status",
+    "sql_tail": "ON \"public\".\"market_rollouts\" (rollout_status)"
+  },
+  {
+    "table": "marketing_assets",
+    "name": "ix_marketing_assets_asset_type",
+    "columns": [
+      "asset_type"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_marketing_assets_asset_type",
+    "sql_tail": "ON \"public\".\"marketing_assets\" (asset_type)"
+  },
+  {
+    "table": "marketing_assets",
+    "name": "ix_marketing_assets_campaign_id",
+    "columns": [
+      "campaign_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_marketing_assets_campaign_id",
+    "sql_tail": "ON \"public\".\"marketing_assets\" (campaign_id)"
+  },
+  {
+    "table": "marketing_assets",
+    "name": "ix_marketing_assets_deleted_at",
+    "columns": [
+      "deleted_at"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_marketing_assets_deleted_at",
+    "sql_tail": "ON \"public\".\"marketing_assets\" (deleted_at)"
+  },
+  {
+    "table": "marketing_assets",
+    "name": "ix_marketing_assets_project_id",
+    "columns": [
+      "project_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_marketing_assets_project_id",
+    "sql_tail": "ON \"public\".\"marketing_assets\" (project_id)"
+  },
+  {
+    "table": "marketing_assets",
+    "name": "ix_marketing_assets_status",
+    "columns": [
+      "status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_marketing_assets_status",
+    "sql_tail": "ON \"public\".\"marketing_assets\" (status)"
+  },
+  {
+    "table": "marketing_campaigns",
+    "name": "ix_marketing_campaigns_deleted_at",
+    "columns": [
+      "deleted_at"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_marketing_campaigns_deleted_at",
+    "sql_tail": "ON \"public\".\"marketing_campaigns\" (deleted_at)"
+  },
+  {
+    "table": "marketing_campaigns",
+    "name": "ix_marketing_campaigns_lead_campaign_id",
+    "columns": [
+      "lead_campaign_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_marketing_campaigns_lead_campaign_id",
+    "sql_tail": "ON \"public\".\"marketing_campaigns\" (lead_campaign_id)"
+  },
+  {
+    "table": "marketing_campaigns",
+    "name": "ix_marketing_campaigns_owner_id",
+    "columns": [
+      "owner_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_marketing_campaigns_owner_id",
+    "sql_tail": "ON \"public\".\"marketing_campaigns\" (owner_id)"
+  },
+  {
+    "table": "marketing_campaigns",
+    "name": "ix_marketing_campaigns_project_id",
+    "columns": [
+      "project_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_marketing_campaigns_project_id",
+    "sql_tail": "ON \"public\".\"marketing_campaigns\" (project_id)"
+  },
+  {
+    "table": "marketing_campaigns",
+    "name": "ix_marketing_campaigns_status",
+    "columns": [
+      "status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_marketing_campaigns_status",
+    "sql_tail": "ON \"public\".\"marketing_campaigns\" (status)"
+  },
+  {
+    "table": "marketing_landing_pages",
+    "name": "ix_marketing_landing_pages_campaign_id",
+    "columns": [
+      "campaign_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_marketing_landing_pages_campaign_id",
+    "sql_tail": "ON \"public\".\"marketing_landing_pages\" (campaign_id)"
+  },
+  {
+    "table": "marketing_landing_pages",
+    "name": "ix_marketing_landing_pages_deleted_at",
+    "columns": [
+      "deleted_at"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_marketing_landing_pages_deleted_at",
+    "sql_tail": "ON \"public\".\"marketing_landing_pages\" (deleted_at)"
+  },
+  {
+    "table": "marketing_landing_pages",
+    "name": "ix_marketing_landing_pages_project_id",
+    "columns": [
+      "project_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_marketing_landing_pages_project_id",
+    "sql_tail": "ON \"public\".\"marketing_landing_pages\" (project_id)"
+  },
+  {
+    "table": "marketing_landing_pages",
+    "name": "ix_marketing_landing_pages_status",
+    "columns": [
+      "status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_marketing_landing_pages_status",
+    "sql_tail": "ON \"public\".\"marketing_landing_pages\" (status)"
+  },
+  {
+    "table": "markets",
+    "name": "ix_markets_launch_status",
+    "columns": [
+      "launch_status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_markets_launch_status",
+    "sql_tail": "ON \"public\".\"markets\" (launch_status)"
+  },
+  {
+    "table": "negotiation_rounds",
+    "name": "ix_negotiation_rounds_occurred_at",
+    "columns": [
+      "occurred_at"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_negotiation_rounds_occurred_at",
+    "sql_tail": "ON \"public\".\"negotiation_rounds\" (occurred_at)"
+  },
+  {
+    "table": "objection_records",
+    "name": "ix_objection_records_is_resolved",
+    "columns": [
+      "is_resolved"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_objection_records_is_resolved",
+    "sql_tail": "ON \"public\".\"objection_records\" (is_resolved)"
+  },
+  {
+    "table": "objection_records",
+    "name": "ix_objection_records_objection_type",
+    "columns": [
+      "objection_type"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_objection_records_objection_type",
+    "sql_tail": "ON \"public\".\"objection_records\" (objection_type)"
+  },
+  {
+    "table": "opportunity_stage_history",
+    "name": "ix_opportunity_stage_history_changed_at",
+    "columns": [
+      "changed_at"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_opportunity_stage_history_changed_at",
+    "sql_tail": "ON \"public\".\"opportunity_stage_history\" (changed_at)"
+  },
+  {
+    "table": "outbox_events",
+    "name": "ix_outbox_events_aggregate_id",
+    "columns": [
+      "aggregate_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_outbox_events_aggregate_id",
+    "sql_tail": "ON \"public\".\"outbox_events\" (aggregate_id)"
+  },
+  {
+    "table": "outbox_events",
+    "name": "ix_outbox_events_aggregate_type",
+    "columns": [
+      "aggregate_type"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_outbox_events_aggregate_type",
+    "sql_tail": "ON \"public\".\"outbox_events\" (aggregate_type)"
+  },
+  {
+    "table": "outbox_events",
+    "name": "ix_outbox_events_created_at",
+    "columns": [
+      "created_at"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_outbox_events_created_at",
+    "sql_tail": "ON \"public\".\"outbox_events\" (created_at)"
+  },
+  {
+    "table": "outbox_events",
+    "name": "ix_outbox_events_idempotency_key",
+    "columns": [
+      "idempotency_key"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_outbox_events_idempotency_key",
+    "sql_tail": "ON \"public\".\"outbox_events\" (idempotency_key)"
+  },
+  {
+    "table": "outbox_events",
+    "name": "ix_outbox_events_next_retry_at",
+    "columns": [
+      "next_retry_at"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_outbox_events_next_retry_at",
+    "sql_tail": "ON \"public\".\"outbox_events\" (next_retry_at)"
+  },
+  {
+    "table": "outcome_events",
+    "name": "ix_outcome_events_agent_id",
+    "columns": [
+      "agent_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_outcome_events_agent_id",
+    "sql_tail": "ON \"public\".\"outcome_events\" (agent_id)"
+  },
+  {
+    "table": "outcome_events",
+    "name": "ix_outcome_events_channel",
+    "columns": [
+      "channel"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_outcome_events_channel",
+    "sql_tail": "ON \"public\".\"outcome_events\" (channel)"
+  },
+  {
+    "table": "outcome_events",
+    "name": "ix_outcome_events_entity_type",
+    "columns": [
+      "entity_type"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_outcome_events_entity_type",
+    "sql_tail": "ON \"public\".\"outcome_events\" (entity_type)"
+  },
+  {
+    "table": "outcome_events",
+    "name": "ix_outcome_events_event_type",
+    "columns": [
+      "event_type"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_outcome_events_event_type",
+    "sql_tail": "ON \"public\".\"outcome_events\" (event_type)"
+  },
+  {
+    "table": "outcome_events",
+    "name": "ix_outcome_events_opportunity_id",
+    "columns": [
+      "opportunity_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_outcome_events_opportunity_id",
+    "sql_tail": "ON \"public\".\"outcome_events\" (opportunity_id)"
+  },
+  {
+    "table": "outcome_events",
+    "name": "ix_outcome_events_property_id",
+    "columns": [
+      "property_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_outcome_events_property_id",
+    "sql_tail": "ON \"public\".\"outcome_events\" (property_id)"
+  },
+  {
+    "table": "payment_audit_logs",
+    "name": "ix_payment_audit_logs_organization_id",
+    "columns": [
+      "organization_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_payment_audit_logs_organization_id",
+    "sql_tail": "ON \"public\".\"payment_audit_logs\" (organization_id)"
+  },
+  {
+    "table": "payment_audit_logs",
+    "name": "ix_payment_audit_logs_resource_type",
+    "columns": [
+      "resource_type"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_payment_audit_logs_resource_type",
+    "sql_tail": "ON \"public\".\"payment_audit_logs\" (resource_type)"
+  },
+  {
+    "table": "payment_refunds",
+    "name": "ix_payment_refunds_order_id",
+    "columns": [
+      "order_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_payment_refunds_order_id",
+    "sql_tail": "ON \"public\".\"payment_refunds\" (order_id)"
+  },
+  {
+    "table": "payment_refunds",
+    "name": "ix_payment_refunds_organization_id",
+    "columns": [
+      "organization_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_payment_refunds_organization_id",
+    "sql_tail": "ON \"public\".\"payment_refunds\" (organization_id)"
+  },
+  {
+    "table": "payment_refunds",
+    "name": "ix_payment_refunds_status",
+    "columns": [
+      "status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_payment_refunds_status",
+    "sql_tail": "ON \"public\".\"payment_refunds\" (status)"
+  },
+  {
+    "table": "payment_transactions",
+    "name": "ix_payment_transactions_organization_id",
+    "columns": [
+      "organization_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_payment_transactions_organization_id",
+    "sql_tail": "ON \"public\".\"payment_transactions\" (organization_id)"
+  },
+  {
+    "table": "pilot_action_records",
+    "name": "ix_pilot_action_records_correlation_id",
+    "columns": [
+      "correlation_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_pilot_action_records_correlation_id",
+    "sql_tail": "ON \"public\".\"pilot_action_records\" (correlation_id)"
+  },
+  {
+    "table": "pilot_action_records",
+    "name": "ix_pilot_action_records_lead_id",
+    "columns": [
+      "lead_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_pilot_action_records_lead_id",
+    "sql_tail": "ON \"public\".\"pilot_action_records\" (lead_id)"
+  },
+  {
+    "table": "pilot_action_records",
+    "name": "ix_pilot_action_records_pilot_id",
+    "columns": [
+      "pilot_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_pilot_action_records_pilot_id",
+    "sql_tail": "ON \"public\".\"pilot_action_records\" (pilot_id)"
+  },
+  {
+    "table": "pilot_approval_items",
+    "name": "ix_pilot_approval_items_lead_id",
+    "columns": [
+      "lead_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_pilot_approval_items_lead_id",
+    "sql_tail": "ON \"public\".\"pilot_approval_items\" (lead_id)"
+  },
+  {
+    "table": "pilot_approval_items",
+    "name": "ix_pilot_approval_items_pilot_id",
+    "columns": [
+      "pilot_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_pilot_approval_items_pilot_id",
+    "sql_tail": "ON \"public\".\"pilot_approval_items\" (pilot_id)"
+  },
+  {
+    "table": "pilot_audit_events",
+    "name": "ix_pilot_audit_events_organization_id",
+    "columns": [
+      "organization_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_pilot_audit_events_organization_id",
+    "sql_tail": "ON \"public\".\"pilot_audit_events\" (organization_id)"
+  },
+  {
+    "table": "pilot_human_decisions",
+    "name": "ix_pilot_human_decisions_lead_id",
+    "columns": [
+      "lead_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_pilot_human_decisions_lead_id",
+    "sql_tail": "ON \"public\".\"pilot_human_decisions\" (lead_id)"
+  },
+  {
+    "table": "pilot_metric_snapshots",
+    "name": "ix_pilot_metric_snapshots_organization_id",
+    "columns": [
+      "organization_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_pilot_metric_snapshots_organization_id",
+    "sql_tail": "ON \"public\".\"pilot_metric_snapshots\" (organization_id)"
+  },
+  {
+    "table": "pilot_observations",
+    "name": "ix_pilot_observations_organization_id",
+    "columns": [
+      "organization_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_pilot_observations_organization_id",
+    "sql_tail": "ON \"public\".\"pilot_observations\" (organization_id)"
+  },
+  {
+    "table": "pilot_observations",
+    "name": "ix_pilot_observations_source_event_id",
+    "columns": [
+      "source_event_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_pilot_observations_source_event_id",
+    "sql_tail": "ON \"public\".\"pilot_observations\" (source_event_id)"
+  },
+  {
+    "table": "pilot_stage_transitions",
+    "name": "ix_pilot_stage_transitions_organization_id",
+    "columns": [
+      "organization_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_pilot_stage_transitions_organization_id",
+    "sql_tail": "ON \"public\".\"pilot_stage_transitions\" (organization_id)"
+  },
+  {
+    "table": "pipeline_stage_configs",
+    "name": "ix_pipeline_stage_configs_organization_id",
+    "columns": [
+      "organization_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_pipeline_stage_configs_organization_id",
+    "sql_tail": "ON \"public\".\"pipeline_stage_configs\" (organization_id)"
+  },
+  {
+    "table": "plans",
+    "name": "ix_plans_is_active",
+    "columns": [
+      "is_active"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_plans_is_active",
+    "sql_tail": "ON \"public\".\"plans\" (is_active)"
+  },
+  {
+    "table": "policy_registry_entries",
+    "name": "ix_policy_registry_entries_entity_key",
+    "columns": [
+      "entity_key"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_policy_registry_entries_entity_key",
+    "sql_tail": "ON \"public\".\"policy_registry_entries\" (entity_key)"
+  },
+  {
+    "table": "price_book_entries",
+    "name": "ix_price_book_entries_unit_id",
+    "columns": [
+      "unit_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_price_book_entries_unit_id",
+    "sql_tail": "ON \"public\".\"price_book_entries\" (unit_id)"
+  },
+  {
+    "table": "project_buildings",
+    "name": "ix_project_buildings_deleted_at",
+    "columns": [
+      "deleted_at"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_project_buildings_deleted_at",
+    "sql_tail": "ON \"public\".\"project_buildings\" (deleted_at)"
+  },
+  {
+    "table": "project_floors",
+    "name": "ix_project_floors_organization_id",
+    "columns": [
+      "organization_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_project_floors_organization_id",
+    "sql_tail": "ON \"public\".\"project_floors\" (organization_id)"
+  },
+  {
+    "table": "project_launches",
+    "name": "ix_project_launches_campaign_id",
+    "columns": [
+      "campaign_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_project_launches_campaign_id",
+    "sql_tail": "ON \"public\".\"project_launches\" (campaign_id)"
+  },
+  {
+    "table": "project_launches",
+    "name": "ix_project_launches_deleted_at",
+    "columns": [
+      "deleted_at"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_project_launches_deleted_at",
+    "sql_tail": "ON \"public\".\"project_launches\" (deleted_at)"
+  },
+  {
+    "table": "project_launches",
+    "name": "ix_project_launches_project_id",
+    "columns": [
+      "project_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_project_launches_project_id",
+    "sql_tail": "ON \"public\".\"project_launches\" (project_id)"
+  },
+  {
+    "table": "project_phases",
+    "name": "ix_project_phases_deleted_at",
+    "columns": [
+      "deleted_at"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_project_phases_deleted_at",
+    "sql_tail": "ON \"public\".\"project_phases\" (deleted_at)"
+  },
+  {
+    "table": "project_phases",
+    "name": "ix_project_phases_status",
+    "columns": [
+      "status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_project_phases_status",
+    "sql_tail": "ON \"public\".\"project_phases\" (status)"
+  },
+  {
+    "table": "project_price_books",
+    "name": "ix_project_price_books_deleted_at",
+    "columns": [
+      "deleted_at"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_project_price_books_deleted_at",
+    "sql_tail": "ON \"public\".\"project_price_books\" (deleted_at)"
+  },
+  {
+    "table": "project_price_books",
+    "name": "ix_project_price_books_status",
+    "columns": [
+      "status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_project_price_books_status",
+    "sql_tail": "ON \"public\".\"project_price_books\" (status)"
+  },
+  {
+    "table": "project_units",
+    "name": "ix_project_units_booked_by_deal_id",
+    "columns": [
+      "booked_by_deal_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_project_units_booked_by_deal_id",
+    "sql_tail": "ON \"public\".\"project_units\" (booked_by_deal_id)"
+  },
+  {
+    "table": "project_units",
+    "name": "ix_project_units_building_id",
+    "columns": [
+      "building_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_project_units_building_id",
+    "sql_tail": "ON \"public\".\"project_units\" (building_id)"
+  },
+  {
+    "table": "project_units",
+    "name": "ix_project_units_channel_partner_id",
+    "columns": [
+      "channel_partner_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_project_units_channel_partner_id",
+    "sql_tail": "ON \"public\".\"project_units\" (channel_partner_id)"
+  },
+  {
+    "table": "project_units",
+    "name": "ix_project_units_deleted_at",
+    "columns": [
+      "deleted_at"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_project_units_deleted_at",
+    "sql_tail": "ON \"public\".\"project_units\" (deleted_at)"
+  },
+  {
+    "table": "project_units",
+    "name": "ix_project_units_floor_id",
+    "columns": [
+      "floor_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_project_units_floor_id",
+    "sql_tail": "ON \"public\".\"project_units\" (floor_id)"
+  },
+  {
+    "table": "project_units",
+    "name": "ix_project_units_inventory_status",
+    "columns": [
+      "inventory_status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_project_units_inventory_status",
+    "sql_tail": "ON \"public\".\"project_units\" (inventory_status)"
+  },
+  {
+    "table": "project_units",
+    "name": "ix_project_units_last_reservation_idempotency_key",
+    "columns": [
+      "last_reservation_idempotency_key"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_project_units_last_reservation_idempotency_key",
+    "sql_tail": "ON \"public\".\"project_units\" (last_reservation_idempotency_key)"
+  },
+  {
+    "table": "project_units",
+    "name": "ix_project_units_phase_id",
+    "columns": [
+      "phase_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_project_units_phase_id",
+    "sql_tail": "ON \"public\".\"project_units\" (phase_id)"
+  },
+  {
+    "table": "project_units",
+    "name": "ix_project_units_property_listing_id",
+    "columns": [
+      "property_listing_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_project_units_property_listing_id",
+    "sql_tail": "ON \"public\".\"project_units\" (property_listing_id)"
+  },
+  {
+    "table": "project_units",
+    "name": "ix_project_units_reserved_by_deal_id",
+    "columns": [
+      "reserved_by_deal_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_project_units_reserved_by_deal_id",
+    "sql_tail": "ON \"public\".\"project_units\" (reserved_by_deal_id)"
+  },
+  {
+    "table": "prompt_versions",
+    "name": "ix_prompt_versions_is_active",
+    "columns": [
+      "is_active"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_prompt_versions_is_active",
+    "sql_tail": "ON \"public\".\"prompt_versions\" (is_active)"
+  },
+  {
+    "table": "prompt_versions",
+    "name": "ix_prompt_versions_organization_id",
+    "columns": [
+      "organization_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_prompt_versions_organization_id",
+    "sql_tail": "ON \"public\".\"prompt_versions\" (organization_id)"
+  },
+  {
+    "table": "property_fields",
+    "name": "ix_property_fields_schema_id",
+    "columns": [
+      "schema_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_property_fields_schema_id",
+    "sql_tail": "ON \"public\".\"property_fields\" (schema_id)"
+  },
+  {
+    "table": "property_listing_publications",
+    "name": "ix_property_listing_publications_campaign_id",
+    "columns": [
+      "campaign_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_property_listing_publications_campaign_id",
+    "sql_tail": "ON \"public\".\"property_listing_publications\" (campaign_id)"
+  },
+  {
+    "table": "property_listing_publications",
+    "name": "ix_property_listing_publications_deleted_at",
+    "columns": [
+      "deleted_at"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_property_listing_publications_deleted_at",
+    "sql_tail": "ON \"public\".\"property_listing_publications\" (deleted_at)"
+  },
+  {
+    "table": "property_listing_publications",
+    "name": "ix_property_listing_publications_project_id",
+    "columns": [
+      "project_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_property_listing_publications_project_id",
+    "sql_tail": "ON \"public\".\"property_listing_publications\" (project_id)"
+  },
+  {
+    "table": "property_listing_publications",
+    "name": "ix_property_listing_publications_property_listing_id",
+    "columns": [
+      "property_listing_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_property_listing_publications_property_listing_id",
+    "sql_tail": "ON \"public\".\"property_listing_publications\" (property_listing_id)"
+  },
+  {
+    "table": "property_listing_publications",
+    "name": "ix_property_listing_publications_status",
+    "columns": [
+      "status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_property_listing_publications_status",
+    "sql_tail": "ON \"public\".\"property_listing_publications\" (status)"
+  },
+  {
+    "table": "property_listing_publications",
+    "name": "ix_property_listing_publications_unit_id",
+    "columns": [
+      "unit_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_property_listing_publications_unit_id",
+    "sql_tail": "ON \"public\".\"property_listing_publications\" (unit_id)"
+  },
+  {
+    "table": "property_payment_transactions",
+    "name": "ix_property_payment_transactions_booking_id",
+    "columns": [
+      "booking_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_property_payment_transactions_booking_id",
+    "sql_tail": "ON \"public\".\"property_payment_transactions\" (booking_id)"
+  },
+  {
+    "table": "property_payment_transactions",
+    "name": "ix_property_payment_transactions_payment_type",
+    "columns": [
+      "payment_type"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_property_payment_transactions_payment_type",
+    "sql_tail": "ON \"public\".\"property_payment_transactions\" (payment_type)"
+  },
+  {
+    "table": "property_payment_transactions",
+    "name": "ix_property_payment_transactions_status",
+    "columns": [
+      "status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_property_payment_transactions_status",
+    "sql_tail": "ON \"public\".\"property_payment_transactions\" (status)"
+  },
+  {
+    "table": "property_schemas",
+    "name": "ix_property_schemas_country_id",
+    "columns": [
+      "country_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_property_schemas_country_id",
+    "sql_tail": "ON \"public\".\"property_schemas\" (country_id)"
+  },
+  {
+    "table": "property_schemas",
+    "name": "ix_property_schemas_market_id",
+    "columns": [
+      "market_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_property_schemas_market_id",
+    "sql_tail": "ON \"public\".\"property_schemas\" (market_id)"
+  },
+  {
+    "table": "property_schemas",
+    "name": "ix_property_schemas_organization_id",
+    "columns": [
+      "organization_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_property_schemas_organization_id",
+    "sql_tail": "ON \"public\".\"property_schemas\" (organization_id)"
+  },
+  {
+    "table": "property_shortlists",
+    "name": "ix_property_shortlists_project_id",
+    "columns": [
+      "project_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_property_shortlists_project_id",
+    "sql_tail": "ON \"public\".\"property_shortlists\" (project_id)"
+  },
+  {
+    "table": "property_shortlists",
+    "name": "ix_property_shortlists_property_listing_id",
+    "columns": [
+      "property_listing_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_property_shortlists_property_listing_id",
+    "sql_tail": "ON \"public\".\"property_shortlists\" (property_listing_id)"
+  },
+  {
+    "table": "property_shortlists",
+    "name": "ix_property_shortlists_status",
+    "columns": [
+      "status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_property_shortlists_status",
+    "sql_tail": "ON \"public\".\"property_shortlists\" (status)"
+  },
+  {
+    "table": "property_shortlists",
+    "name": "ix_property_shortlists_unit_id",
+    "columns": [
+      "unit_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_property_shortlists_unit_id",
+    "sql_tail": "ON \"public\".\"property_shortlists\" (unit_id)"
+  },
+  {
+    "table": "provider_configurations",
+    "name": "ix_provider_configurations_market_id",
+    "columns": [
+      "market_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_provider_configurations_market_id",
+    "sql_tail": "ON \"public\".\"provider_configurations\" (market_id)"
+  },
+  {
+    "table": "provider_configurations",
+    "name": "ix_provider_configurations_provider_type",
+    "columns": [
+      "provider_type"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_provider_configurations_provider_type",
+    "sql_tail": "ON \"public\".\"provider_configurations\" (provider_type)"
+  },
+  {
+    "table": "qualification_profiles",
+    "name": "ix_qualification_profiles_lead_id",
+    "columns": [
+      "lead_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_qualification_profiles_lead_id",
+    "sql_tail": "ON \"public\".\"qualification_profiles\" (lead_id)"
+  },
+  {
+    "table": "real_estate_developers",
+    "name": "ix_real_estate_developers_city",
+    "columns": [
+      "city"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_real_estate_developers_city",
+    "sql_tail": "ON \"public\".\"real_estate_developers\" (city)"
+  },
+  {
+    "table": "real_estate_developers",
+    "name": "ix_real_estate_developers_deleted_at",
+    "columns": [
+      "deleted_at"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_real_estate_developers_deleted_at",
+    "sql_tail": "ON \"public\".\"real_estate_developers\" (deleted_at)"
+  },
+  {
+    "table": "real_estate_developers",
+    "name": "ix_real_estate_developers_rera_number",
+    "columns": [
+      "rera_number"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_real_estate_developers_rera_number",
+    "sql_tail": "ON \"public\".\"real_estate_developers\" (rera_number)"
+  },
+  {
+    "table": "real_estate_developers",
+    "name": "ix_real_estate_developers_status",
+    "columns": [
+      "status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_real_estate_developers_status",
+    "sql_tail": "ON \"public\".\"real_estate_developers\" (status)"
+  },
+  {
+    "table": "real_estate_projects",
+    "name": "ix_real_estate_projects_deleted_at",
+    "columns": [
+      "deleted_at"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_real_estate_projects_deleted_at",
+    "sql_tail": "ON \"public\".\"real_estate_projects\" (deleted_at)"
+  },
+  {
+    "table": "real_estate_projects",
+    "name": "ix_real_estate_projects_micro_market",
+    "columns": [
+      "micro_market"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_real_estate_projects_micro_market",
+    "sql_tail": "ON \"public\".\"real_estate_projects\" (micro_market)"
+  },
+  {
+    "table": "real_estate_projects",
+    "name": "ix_real_estate_projects_project_type",
+    "columns": [
+      "project_type"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_real_estate_projects_project_type",
+    "sql_tail": "ON \"public\".\"real_estate_projects\" (project_type)"
+  },
+  {
+    "table": "real_estate_projects",
+    "name": "ix_real_estate_projects_rera_number",
+    "columns": [
+      "rera_number"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_real_estate_projects_rera_number",
+    "sql_tail": "ON \"public\".\"real_estate_projects\" (rera_number)"
+  },
+  {
+    "table": "real_estate_projects",
+    "name": "ix_real_estate_projects_slug",
+    "columns": [
+      "slug"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_real_estate_projects_slug",
+    "sql_tail": "ON \"public\".\"real_estate_projects\" (slug)"
+  },
+  {
+    "table": "real_estate_projects",
+    "name": "ix_real_estate_projects_status",
+    "columns": [
+      "status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_real_estate_projects_status",
+    "sql_tail": "ON \"public\".\"real_estate_projects\" (status)"
+  },
+  {
+    "table": "real_estate_projects",
+    "name": "ix_real_estate_projects_transaction_type",
+    "columns": [
+      "transaction_type"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_real_estate_projects_transaction_type",
+    "sql_tail": "ON \"public\".\"real_estate_projects\" (transaction_type)"
+  },
+  {
+    "table": "recommendation_quality_snapshots",
+    "name": "ix_recommendation_quality_snapshots_recommendation_type",
+    "columns": [
+      "recommendation_type"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_recommendation_quality_snapshots_recommendation_type",
+    "sql_tail": "ON \"public\".\"recommendation_quality_snapshots\" (recommendation_type)"
+  },
+  {
+    "table": "regional_pipeline_stages",
+    "name": "ix_regional_pipeline_stages_pipeline_id",
+    "columns": [
+      "pipeline_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_regional_pipeline_stages_pipeline_id",
+    "sql_tail": "ON \"public\".\"regional_pipeline_stages\" (pipeline_id)"
+  },
+  {
+    "table": "regional_pipelines",
+    "name": "ix_regional_pipelines_country_id",
+    "columns": [
+      "country_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_regional_pipelines_country_id",
+    "sql_tail": "ON \"public\".\"regional_pipelines\" (country_id)"
+  },
+  {
+    "table": "regional_pipelines",
+    "name": "ix_regional_pipelines_market_id",
+    "columns": [
+      "market_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_regional_pipelines_market_id",
+    "sql_tail": "ON \"public\".\"regional_pipelines\" (market_id)"
+  },
+  {
+    "table": "regional_pipelines",
+    "name": "ix_regional_pipelines_organization_id",
+    "columns": [
+      "organization_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_regional_pipelines_organization_id",
+    "sql_tail": "ON \"public\".\"regional_pipelines\" (organization_id)"
+  },
+  {
+    "table": "revenue_events",
+    "name": "ix_revenue_events_event_type",
+    "columns": [
+      "event_type"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_revenue_events_event_type",
+    "sql_tail": "ON \"public\".\"revenue_events\" (event_type)"
+  },
+  {
+    "table": "revenue_events",
+    "name": "ix_revenue_events_occurred_at",
+    "columns": [
+      "occurred_at"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_revenue_events_occurred_at",
+    "sql_tail": "ON \"public\".\"revenue_events\" (occurred_at)"
+  },
+  {
+    "table": "revenue_feedback_logs",
+    "name": "ix_revenue_feedback_logs_broker_id",
+    "columns": [
+      "broker_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_revenue_feedback_logs_broker_id",
+    "sql_tail": "ON \"public\".\"revenue_feedback_logs\" (broker_id)"
+  },
+  {
+    "table": "revenue_feedback_logs",
+    "name": "ix_revenue_feedback_logs_lead_id",
+    "columns": [
+      "lead_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_revenue_feedback_logs_lead_id",
+    "sql_tail": "ON \"public\".\"revenue_feedback_logs\" (lead_id)"
+  },
+  {
+    "table": "revenue_feedback_logs",
+    "name": "ix_revenue_feedback_logs_property_id",
+    "columns": [
+      "property_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_revenue_feedback_logs_property_id",
+    "sql_tail": "ON \"public\".\"revenue_feedback_logs\" (property_id)"
+  },
+  {
+    "table": "revenue_funnel_snapshots",
+    "name": "ix_revenue_funnel_snapshots_snapshot_date",
+    "columns": [
+      "snapshot_date"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_revenue_funnel_snapshots_snapshot_date",
+    "sql_tail": "ON \"public\".\"revenue_funnel_snapshots\" (snapshot_date)"
+  },
+  {
+    "table": "revenue_leakage_events",
+    "name": "ix_revenue_leakage_events_leakage_reason",
+    "columns": [
+      "leakage_reason"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_revenue_leakage_events_leakage_reason",
+    "sql_tail": "ON \"public\".\"revenue_leakage_events\" (leakage_reason)"
+  },
+  {
+    "table": "revenue_leakage_events",
+    "name": "ix_revenue_leakage_events_lost_at_stage",
+    "columns": [
+      "lost_at_stage"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_revenue_leakage_events_lost_at_stage",
+    "sql_tail": "ON \"public\".\"revenue_leakage_events\" (lost_at_stage)"
+  },
+  {
+    "table": "revenue_opportunities",
+    "name": "ix_revenue_opportunities_deleted_at",
+    "columns": [
+      "deleted_at"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_revenue_opportunities_deleted_at",
+    "sql_tail": "ON \"public\".\"revenue_opportunities\" (deleted_at)"
+  },
+  {
+    "table": "revenue_opportunities",
+    "name": "ix_revenue_opportunities_expires_at",
+    "columns": [
+      "expires_at"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_revenue_opportunities_expires_at",
+    "sql_tail": "ON \"public\".\"revenue_opportunities\" (expires_at)"
+  },
+  {
+    "table": "revenue_opportunities",
+    "name": "ix_revenue_opportunities_match_score",
+    "columns": [
+      "match_score"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_revenue_opportunities_match_score",
+    "sql_tail": "ON \"public\".\"revenue_opportunities\" (match_score)"
+  },
+  {
+    "table": "revenue_opportunities",
+    "name": "ix_revenue_opportunities_opportunity_score",
+    "columns": [
+      "opportunity_score"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_revenue_opportunities_opportunity_score",
+    "sql_tail": "ON \"public\".\"revenue_opportunities\" (opportunity_score)"
+  },
+  {
+    "table": "revenue_opportunities",
+    "name": "ix_revenue_opportunities_opportunity_type",
+    "columns": [
+      "opportunity_type"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_revenue_opportunities_opportunity_type",
+    "sql_tail": "ON \"public\".\"revenue_opportunities\" (opportunity_type)"
+  },
+  {
+    "table": "revenue_opportunities",
+    "name": "ix_revenue_opportunities_priority",
+    "columns": [
+      "priority"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_revenue_opportunities_priority",
+    "sql_tail": "ON \"public\".\"revenue_opportunities\" (priority)"
+  },
+  {
+    "table": "revenue_opportunities",
+    "name": "ix_revenue_opportunities_status",
+    "columns": [
+      "status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_revenue_opportunities_status",
+    "sql_tail": "ON \"public\".\"revenue_opportunities\" (status)"
+  },
+  {
+    "table": "revenue_opportunities",
+    "name": "ix_revenue_opportunities_urgency",
+    "columns": [
+      "urgency"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_revenue_opportunities_urgency",
+    "sql_tail": "ON \"public\".\"revenue_opportunities\" (urgency)"
+  },
+  {
+    "table": "sales_loop_audit_entries",
+    "name": "ix_sales_loop_audit_entries_event_id",
+    "columns": [
+      "event_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_sales_loop_audit_entries_event_id",
+    "sql_tail": "ON \"public\".\"sales_loop_audit_entries\" (event_id)"
+  },
+  {
+    "table": "sales_loop_audit_entries",
+    "name": "ix_sales_loop_audit_entries_lead_id",
+    "columns": [
+      "lead_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_sales_loop_audit_entries_lead_id",
+    "sql_tail": "ON \"public\".\"sales_loop_audit_entries\" (lead_id)"
+  },
+  {
+    "table": "sales_loop_dead_letters",
+    "name": "ix_sales_loop_dead_letters_event_type",
+    "columns": [
+      "event_type"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_sales_loop_dead_letters_event_type",
+    "sql_tail": "ON \"public\".\"sales_loop_dead_letters\" (event_type)"
+  },
+  {
+    "table": "sales_loop_dead_letters",
+    "name": "ix_sales_loop_dead_letters_lead_id",
+    "columns": [
+      "lead_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_sales_loop_dead_letters_lead_id",
+    "sql_tail": "ON \"public\".\"sales_loop_dead_letters\" (lead_id)"
+  },
+  {
+    "table": "sales_loop_events",
+    "name": "ix_sales_loop_events_broker_id",
+    "columns": [
+      "broker_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_sales_loop_events_broker_id",
+    "sql_tail": "ON \"public\".\"sales_loop_events\" (broker_id)"
+  },
+  {
+    "table": "sales_loop_events",
+    "name": "ix_sales_loop_events_causation_id",
+    "columns": [
+      "causation_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_sales_loop_events_causation_id",
+    "sql_tail": "ON \"public\".\"sales_loop_events\" (causation_id)"
+  },
+  {
+    "table": "sales_loop_events",
+    "name": "ix_sales_loop_events_event_type",
+    "columns": [
+      "event_type"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_sales_loop_events_event_type",
+    "sql_tail": "ON \"public\".\"sales_loop_events\" (event_type)"
+  },
+  {
+    "table": "sales_outcome_edges",
+    "name": "ix_sales_outcome_edges_from_entity_id",
+    "columns": [
+      "from_entity_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_sales_outcome_edges_from_entity_id",
+    "sql_tail": "ON \"public\".\"sales_outcome_edges\" (from_entity_id)"
+  },
+  {
+    "table": "sales_outcome_edges",
+    "name": "ix_sales_outcome_edges_to_entity_id",
+    "columns": [
+      "to_entity_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_sales_outcome_edges_to_entity_id",
+    "sql_tail": "ON \"public\".\"sales_outcome_edges\" (to_entity_id)"
+  },
+  {
+    "table": "sales_outcome_edges",
+    "name": "ix_sales_outcome_edges_transition_at",
+    "columns": [
+      "transition_at"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_sales_outcome_edges_transition_at",
+    "sql_tail": "ON \"public\".\"sales_outcome_edges\" (transition_at)"
+  },
+  {
+    "table": "sales_pipelines",
+    "name": "ix_sales_pipelines_deleted_at",
+    "columns": [
+      "deleted_at"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_sales_pipelines_deleted_at",
+    "sql_tail": "ON \"public\".\"sales_pipelines\" (deleted_at)"
+  },
+  {
+    "table": "site_visits",
+    "name": "ix_site_visits_assigned_agent_id",
+    "columns": [
+      "assigned_agent_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_site_visits_assigned_agent_id",
+    "sql_tail": "ON \"public\".\"site_visits\" (assigned_agent_id)"
+  },
+  {
+    "table": "site_visits",
+    "name": "ix_site_visits_deleted_at",
+    "columns": [
+      "deleted_at"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_site_visits_deleted_at",
+    "sql_tail": "ON \"public\".\"site_visits\" (deleted_at)"
+  },
+  {
+    "table": "site_visits",
+    "name": "ix_site_visits_lead_id",
+    "columns": [
+      "lead_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_site_visits_lead_id",
+    "sql_tail": "ON \"public\".\"site_visits\" (lead_id)"
+  },
+  {
+    "table": "site_visits",
+    "name": "ix_site_visits_project_id",
+    "columns": [
+      "project_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_site_visits_project_id",
+    "sql_tail": "ON \"public\".\"site_visits\" (project_id)"
+  },
+  {
+    "table": "site_visits",
+    "name": "ix_site_visits_property_listing_id",
+    "columns": [
+      "property_listing_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_site_visits_property_listing_id",
+    "sql_tail": "ON \"public\".\"site_visits\" (property_listing_id)"
+  },
+  {
+    "table": "site_visits",
+    "name": "ix_site_visits_scheduled_at",
+    "columns": [
+      "scheduled_at"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_site_visits_scheduled_at",
+    "sql_tail": "ON \"public\".\"site_visits\" (scheduled_at)"
+  },
+  {
+    "table": "site_visits",
+    "name": "ix_site_visits_scheduling_meeting_id",
+    "columns": [
+      "scheduling_meeting_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_site_visits_scheduling_meeting_id",
+    "sql_tail": "ON \"public\".\"site_visits\" (scheduling_meeting_id)"
+  },
+  {
+    "table": "site_visits",
+    "name": "ix_site_visits_status",
+    "columns": [
+      "status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_site_visits_status",
+    "sql_tail": "ON \"public\".\"site_visits\" (status)"
+  },
+  {
+    "table": "site_visits",
+    "name": "ix_site_visits_unit_id",
+    "columns": [
+      "unit_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_site_visits_unit_id",
+    "sql_tail": "ON \"public\".\"site_visits\" (unit_id)"
+  },
+  {
+    "table": "tool_executions",
+    "name": "ix_tool_executions_tool_name",
+    "columns": [
+      "tool_name"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_tool_executions_tool_name",
+    "sql_tail": "ON \"public\".\"tool_executions\" (tool_name)"
+  },
+  {
+    "table": "tracking_links",
+    "name": "ix_tracking_links_campaign_id",
+    "columns": [
+      "campaign_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_tracking_links_campaign_id",
+    "sql_tail": "ON \"public\".\"tracking_links\" (campaign_id)"
+  },
+  {
+    "table": "tracking_links",
+    "name": "ix_tracking_links_channel_partner_id",
+    "columns": [
+      "channel_partner_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_tracking_links_channel_partner_id",
+    "sql_tail": "ON \"public\".\"tracking_links\" (channel_partner_id)"
+  },
+  {
+    "table": "tracking_links",
+    "name": "ix_tracking_links_landing_page_id",
+    "columns": [
+      "landing_page_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_tracking_links_landing_page_id",
+    "sql_tail": "ON \"public\".\"tracking_links\" (landing_page_id)"
+  },
+  {
+    "table": "translations",
+    "name": "ix_translations_locale",
+    "columns": [
+      "locale"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_translations_locale",
+    "sql_tail": "ON \"public\".\"translations\" (locale)"
+  },
+  {
+    "table": "translations",
+    "name": "ix_translations_translation_key",
+    "columns": [
+      "translation_key"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_translations_translation_key",
+    "sql_tail": "ON \"public\".\"translations\" (translation_key)"
+  },
+  {
+    "table": "unit_economics_snapshots",
+    "name": "ix_unit_economics_snapshots_period_end",
+    "columns": [
+      "period_end"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_unit_economics_snapshots_period_end",
+    "sql_tail": "ON \"public\".\"unit_economics_snapshots\" (period_end)"
+  },
+  {
+    "table": "unit_economics_snapshots",
+    "name": "ix_unit_economics_snapshots_period_start",
+    "columns": [
+      "period_start"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_unit_economics_snapshots_period_start",
+    "sql_tail": "ON \"public\".\"unit_economics_snapshots\" (period_start)"
+  },
+  {
+    "table": "unit_holds",
+    "name": "ix_unit_holds_booking_intent_id",
+    "columns": [
+      "booking_intent_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_unit_holds_booking_intent_id",
+    "sql_tail": "ON \"public\".\"unit_holds\" (booking_intent_id)"
+  },
+  {
+    "table": "unit_holds",
+    "name": "ix_unit_holds_deal_id",
+    "columns": [
+      "deal_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_unit_holds_deal_id",
+    "sql_tail": "ON \"public\".\"unit_holds\" (deal_id)"
+  },
+  {
+    "table": "unit_holds",
+    "name": "ix_unit_holds_expires_at",
+    "columns": [
+      "expires_at"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_unit_holds_expires_at",
+    "sql_tail": "ON \"public\".\"unit_holds\" (expires_at)"
+  },
+  {
+    "table": "unit_holds",
+    "name": "ix_unit_holds_idempotency_key",
+    "columns": [
+      "idempotency_key"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_unit_holds_idempotency_key",
+    "sql_tail": "ON \"public\".\"unit_holds\" (idempotency_key)"
+  },
+  {
+    "table": "unit_holds",
+    "name": "ix_unit_holds_status",
+    "columns": [
+      "status"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_unit_holds_status",
+    "sql_tail": "ON \"public\".\"unit_holds\" (status)"
+  },
+  {
+    "table": "usage_aggregates",
+    "name": "ix_usage_aggregates_billing_period_id",
+    "columns": [
+      "billing_period_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_usage_aggregates_billing_period_id",
+    "sql_tail": "ON \"public\".\"usage_aggregates\" (billing_period_id)"
+  },
+  {
+    "table": "usage_aggregates",
+    "name": "ix_usage_aggregates_meter_id",
+    "columns": [
+      "meter_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_usage_aggregates_meter_id",
+    "sql_tail": "ON \"public\".\"usage_aggregates\" (meter_id)"
+  },
+  {
+    "table": "usage_events",
+    "name": "ix_usage_events_billing_period_id",
+    "columns": [
+      "billing_period_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_usage_events_billing_period_id",
+    "sql_tail": "ON \"public\".\"usage_events\" (billing_period_id)"
+  },
+  {
+    "table": "usage_events",
+    "name": "ix_usage_events_event_name",
+    "columns": [
+      "event_name"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_usage_events_event_name",
+    "sql_tail": "ON \"public\".\"usage_events\" (event_name)"
+  },
+  {
+    "table": "usage_events",
+    "name": "ix_usage_events_meter_id",
+    "columns": [
+      "meter_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_usage_events_meter_id",
+    "sql_tail": "ON \"public\".\"usage_events\" (meter_id)"
+  },
+  {
+    "table": "usage_events",
+    "name": "ix_usage_events_occurred_at",
+    "columns": [
+      "occurred_at"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_usage_events_occurred_at",
+    "sql_tail": "ON \"public\".\"usage_events\" (occurred_at)"
+  },
+  {
+    "table": "users",
+    "name": "ix_users_deleted_at",
+    "columns": [
+      "deleted_at"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_users_deleted_at",
+    "sql_tail": "ON \"public\".\"users\" (deleted_at)"
+  },
+  {
+    "table": "users",
+    "name": "ix_users_workspace_id",
+    "columns": [
+      "workspace_id"
+    ],
+    "unique": false,
+    "where": "",
+    "using": "btree",
+    "declared_name": "ix_users_workspace_id",
+    "sql_tail": "ON \"public\".\"users\" (workspace_id)"
+  }
+]

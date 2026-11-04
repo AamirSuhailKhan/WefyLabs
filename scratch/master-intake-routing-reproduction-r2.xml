@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="5" skipped="0" tests="5" time="14.055" timestamp="2026-11-01T10:50:03.812850+00:00" hostname="8c389b5c0639"><testcase classname="tests.test_master_intake_tenant_routing" name="test_contact_lookup_rejects_foreign_lead_owned_by_shared_member[phone]" time="2.739"><failure message="assert &lt;app.models.lead.Lead object at 0x7f2170701850&gt; is None">tests/test_master_intake_tenant_routing.py:25: in test_contact_lookup_rejects_foreign_lead_owned_by_shared_member
+    assert await lookup(str(org.id), getattr(lead, contact)) is None
+E   assert &lt;app.models.lead.Lead object at 0x7f2170701850&gt; is None</failure></testcase><testcase classname="tests.test_master_intake_tenant_routing" name="test_contact_lookup_rejects_foreign_lead_owned_by_shared_member[email]" time="1.991"><failure message="assert &lt;app.models.lead.Lead object at 0x7f21729c7fd0&gt; is None">tests/test_master_intake_tenant_routing.py:25: in test_contact_lookup_rejects_foreign_lead_owned_by_shared_member
+    assert await lookup(str(org.id), getattr(lead, contact)) is None
+E   assert &lt;app.models.lead.Lead object at 0x7f21729c7fd0&gt; is None</failure></testcase><testcase classname="tests.test_master_intake_tenant_routing" name="test_equal_org_and_broker_ids_do_not_replace_membership" time="2.275"><failure message="assert [&lt;app.models....7f2170763310&gt;] == []&#10;  &#10;  Left contains one more item: &lt;app.models.broker.Broker object at 0x7f2170763310&gt;&#10;  Use -v to get more diff">tests/test_master_intake_tenant_routing.py:36: in test_equal_org_and_broker_ids_do_not_replace_membership
+    assert await service.get_eligible_brokers(str(org.id)) == []
+E   assert [&lt;app.models....7f2170763310&gt;] == []
+E     
+E     Left contains one more item: &lt;app.models.broker.Broker object at 0x7f2170763310&gt;
+E     Use -v to get more diff</failure></testcase><testcase classname="tests.test_master_intake_tenant_routing" name="test_assignment_workload_ignores_another_organization" time="2.108"><failure message="AssertionError: assert UUID('a8254c79-8430-4d11-8e61-dc0e14e83b43') == UUID('517c4bf5-172a-422e-bad8-9f7cc203375f')&#10; +  where UUID('517c4bf5-172a-422e-bad8-9f7cc203375f') = &lt;app.models.broker.Broker object at 0x7f2170634cd0&gt;.id">tests/test_master_intake_tenant_routing.py:52: in test_assignment_workload_ignores_another_organization
+    assert await service._assign_by_workload(str(org.id), [first, second]) == first.id
+E   AssertionError: assert UUID('a8254c79-8430-4d11-8e61-dc0e14e83b43') == UUID('517c4bf5-172a-422e-bad8-9f7cc203375f')
+E    +  where UUID('517c4bf5-172a-422e-bad8-9f7cc203375f') = &lt;app.models.broker.Broker object at 0x7f2170634cd0&gt;.id</failure></testcase><testcase classname="tests.test_master_intake_tenant_routing" name="test_deleted_organization_cannot_receive_assigned_leads" time="1.932"><failure message="assert [&lt;app.models....7f217064d950&gt;] == []&#10;  &#10;  Left contains one more item: &lt;app.models.broker.Broker object at 0x7f217064d950&gt;&#10;  Use -v to get more diff">tests/test_master_intake_tenant_routing.py:60: in test_deleted_organization_cannot_receive_assigned_leads
+    assert await LeadAssignmentService(db_session).get_eligible_brokers(str(org.id)) == []
+E   assert [&lt;app.models....7f217064d950&gt;] == []
+E     
+E     Left contains one more item: &lt;app.models.broker.Broker object at 0x7f217064d950&gt;
+E     Use -v to get more diff</failure></testcase></testsuite></testsuites>

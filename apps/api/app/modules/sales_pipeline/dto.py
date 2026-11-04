@@ -16,7 +16,16 @@ import uuid
 from datetime import datetime
 from decimal import Decimal
 from typing import Optional, List, Dict, Any
-from pydantic import BaseModel, Field, ConfigDict
+from pydantic import BaseModel, Field, ConfigDict, AliasChoices, field_validator, model_validator
+
+
+class ResponseModel(BaseModel):
+    model_config = ConfigDict(from_attributes=True, populate_by_name=True)
+
+    @field_validator("*", mode="before")
+    @classmethod
+    def serialize_uuid(cls, value):
+        return str(value) if isinstance(value, uuid.UUID) else value
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -31,21 +40,28 @@ class PipelineCreateRequest(BaseModel):
     stages: Optional[List[Dict[str, Any]]] = None
 
 
-class StageConfigResponse(BaseModel):
+class StageConfigResponse(ResponseModel):
     id: str
     pipeline_id: str
-    stage_key: str
-    display_name: str
-    order_index: int
-    probability_weight: float
-    requires_approval: bool
-    requires_evidence: bool
-    is_terminal: bool
+    stage_key: str = Field(validation_alias=AliasChoices("stage_key", "semantic_type"))
+    display_name: str = Field(validation_alias=AliasChoices("display_name", "name"))
+    order_index: int = Field(validation_alias=AliasChoices("order_index", "position"))
+    probability_weight: Optional[float] = None
+    requires_approval: bool = False
+    requires_evidence: bool = False
+    is_terminal: bool = False
     terminal_type: Optional[str] = None
     model_config = ConfigDict(from_attributes=True)
 
+    @model_validator(mode="after")
+    def canonical_policy(self):
+        self.requires_evidence = self.stage_key in {"BOOKED", "WON"}
+        self.is_terminal = self.stage_key in {"WON", "LOST"}
+        self.terminal_type = self.stage_key if self.is_terminal else None
+        return self
 
-class PipelineResponse(BaseModel):
+
+class PipelineResponse(ResponseModel):
     id: str
     organization_id: str
     name: str
@@ -54,7 +70,7 @@ class PipelineResponse(BaseModel):
     is_active: bool
     description: Optional[str] = None
     created_at: datetime
-    stages: Optional[List[StageConfigResponse]] = None
+    stages: Optional[List[StageConfigResponse]] = Field(None, validation_alias=AliasChoices("stages", "stage_configs"))
     model_config = ConfigDict(from_attributes=True)
 
 
@@ -86,17 +102,17 @@ class OpportunityLostRequest(BaseModel):
     idempotency_key: Optional[str] = None
 
 
-class OpportunityStageHistoryResponse(BaseModel):
+class OpportunityStageHistoryResponse(ResponseModel):
     id: str
-    opportunity_id: str
+    opportunity_id: str = Field(validation_alias=AliasChoices("opportunity_id", "deal_id"))
     from_stage: Optional[str] = None
     to_stage: str
-    transitioned_by: Optional[str] = None
-    transition_reason: Optional[str] = None
+    transitioned_by: Optional[str] = Field(None, validation_alias=AliasChoices("transitioned_by", "changed_by_id"))
+    transition_reason: Optional[str] = Field(None, validation_alias=AliasChoices("transition_reason", "reason"))
     lost_reason: Optional[str] = None
-    evidence_payload: Optional[Dict[str, Any]] = None
-    snapshot_state: Optional[Dict[str, Any]] = None
-    transitioned_at: datetime
+    evidence_payload: Optional[Dict[str, Any]] = Field(None, validation_alias=AliasChoices("evidence_payload", "evidence"))
+    snapshot_state: Optional[Dict[str, Any]] = Field(None, validation_alias=AliasChoices("snapshot_state", "snapshot"))
+    transitioned_at: datetime = Field(validation_alias=AliasChoices("transitioned_at", "changed_at"))
     model_config = ConfigDict(from_attributes=True)
 
 
@@ -105,7 +121,7 @@ class OpportunityStageHistoryResponse(BaseModel):
 # ─────────────────────────────────────────────────────────────────────────────
 
 class ShortlistAddRequest(BaseModel):
-    property_id: str
+    property_id: uuid.UUID
     interest_level: str = Field("interested", max_length=32)
     client_reaction: Optional[str] = None
     is_primary: bool = False
@@ -246,17 +262,17 @@ class BookingIntentResponse(BaseModel):
 
 
 class UnitHoldCreateRequest(BaseModel):
-    property_id: str
-    unit_id: Optional[str] = None
+    property_id: Optional[uuid.UUID] = None
+    unit_id: uuid.UUID
     ttl_minutes: int = Field(120, ge=5, le=43200)
-    idempotency_key: Optional[str] = None
+    idempotency_key: Optional[str] = Field(None, min_length=1, max_length=128)
 
 
 class UnitHoldResponse(BaseModel):
     id: str
     organization_id: str
     opportunity_id: str
-    property_id: str
+    property_id: Optional[str] = None
     unit_id: Optional[str] = None
     status: str
     expires_at: datetime
@@ -273,21 +289,21 @@ class ReconciliationResolveRequest(BaseModel):
     resolution_notes: str = Field(..., min_length=2)
 
 
-class ReconciliationTaskResponse(BaseModel):
+class ReconciliationTaskResponse(ResponseModel):
     id: str
     organization_id: str
-    opportunity_id: Optional[str] = None
-    issue_type: str
+    opportunity_id: Optional[str] = Field(None, validation_alias=AliasChoices("opportunity_id", "deal_id"))
+    issue_type: str = Field(validation_alias=AliasChoices("issue_type", "inconsistency_type"))
     description: str
     status: str
     resolution_notes: Optional[str] = None
-    resolved_by: Optional[str] = None
+    resolved_by: Optional[str] = Field(None, validation_alias=AliasChoices("resolved_by", "resolved_by_id"))
     resolved_at: Optional[datetime] = None
     created_at: datetime
     model_config = ConfigDict(from_attributes=True)
 
 
-class RevenueEventResponse(BaseModel):
+class RevenueEventResponse(ResponseModel):
     id: str
     organization_id: str
     opportunity_id: Optional[str] = None
@@ -297,5 +313,5 @@ class RevenueEventResponse(BaseModel):
     amount: Optional[Decimal] = None
     currency: Optional[str] = None
     payload: Dict[str, Any]
-    recorded_at: datetime
+    recorded_at: datetime = Field(validation_alias=AliasChoices("recorded_at", "occurred_at"))
     model_config = ConfigDict(from_attributes=True)

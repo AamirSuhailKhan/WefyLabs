@@ -1,0 +1,373 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="4" failures="0" skipped="0" tests="4" time="33.364" timestamp="2026-10-31T13:10:08.726274+05:30" hostname="LAPTOP-MCIDT71B"><testcase classname="tests.test_master_transaction_boundaries" name="test_pg_service_hold_race_and_repeated_history" time="9.583"><error message="failed on setup with &quot;sqlalchemy.exc.ProgrammingError: (sqlalchemy.dialects.postgresql.asyncpg.ProgrammingError) &lt;class 'asyncpg.exceptions.UndefinedColumnError'&gt;: column &quot;deleted_by&quot; of relation &quot;real_estate_projects&quot; does not exist&#10;[SQL: INSERT INTO real_estate_projects (id, organization_id, broker_id, developer_id, project_code, project_name, slug, tagline, description, hero_image_url, brochure_url, project_type, transaction_type, status, rera_number, rera_expiry_date, address, micro_market, locality, city, state, country_code, postal_code, latitude, longitude, launch_date, possession_date, completion_date, price_min, price_max, currency, total_units, available_units, sold_units, reserved_units, cp_commission_pct, cp_commission_notes, amenities, highlights, unit_configs, notes, created_at, updated_at, deleted_at, deleted_by) VALUES ($1::UUID, $2::UUID, $3::UUID, $4::UUID, $5::VARCHAR, $6::VARCHAR, $7::VARCHAR, $8::VARCHAR, $9::VARCHAR, $10::VARCHAR, $11::VARCHAR, $12::VARCHAR, $13::VARCHAR, $14::VARCHAR, $15::VARCHAR, $16::DATE, $17::VARCHAR, $18::VARCHAR, $19::VARCHAR, $20::VARCHAR, $21::VARCHAR, $22::VARCHAR, $23::VARCHAR, $24::NUMERIC(10, 7), $25::NUMERIC(10, 7), $26::DATE, $27::DATE, $28::DATE, $29::NUMERIC(20, 4), $30::NUMERIC(20, 4), $31::VARCHAR, $32::INTEGER, $33::INTEGER, $34::INTEGER, $35::INTEGER, $36::NUMERIC(7, 4), $37::VARCHAR, $38::JSONB, $39::JSONB, $40::JSONB, $41::VARCHAR, $42::TIMESTAMP WITH TIME ZONE, $43::TIMESTAMP WITH TIME ZONE, $44::TIMESTAMP WITH TIME ZONE, $45::VARCHAR)]&#10;[parameters: (UUID('06d581ea-037b-4e5d-9ad5-1ab672c734e4'), UUID('e92a6bf8-17e7-4876-bb07-05aae75a0acb'), UUID('50368640-963b-4c06-bab1-a7940fa153ec'), None, 'f4bde2c371c747a1ab2ca5d7c02992aa', 'Synthetic inventory', None, None, None, None, None, 'residential', 'primary_sale', 'announced', None, None, None, None, None, None, None, 'IN', None, None, None, None, None, None, None, None, 'INR', 0, 0, 0, 0, None, None, '[]', '[]', '[]', None, datetime.datetime(2026, 10, 31, 7, 40, 22, 959775, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 10, 31, 7, 40, 22, 959783, tzinfo=datetime.timezone.utc), None, None)]&#10;(Background on this error at: https://sqlalche.me/e/20/f405)&quot;">C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:526: in _prepare_and_execute
+    prepared_stmt, attributes = await adapt_connection._prepare(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:773: in _prepare
+    prepared_stmt = await self._connection.prepare(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\asyncpg\connection.py:638: in prepare
+    return await self._prepare(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\asyncpg\connection.py:657: in _prepare
+    stmt = await self._get_statement(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\asyncpg\connection.py:443: in _get_statement
+    statement = await self._protocol.prepare(
+asyncpg/protocol/protocol.pyx:165: in prepare
+    ???
+E   asyncpg.exceptions.UndefinedColumnError: column "deleted_by" of relation "real_estate_projects" does not exist
+
+The above exception was the direct cause of the following exception:
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1969: in _exec_single_context
+    self.dialect.do_execute(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\default.py:952: in do_execute
+    cursor.execute(statement, parameters)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:585: in execute
+    self._adapt_connection.await_(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:132: in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:196: in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:563: in _prepare_and_execute
+    self._handle_exception(error)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:513: in _handle_exception
+    self._adapt_connection._handle_exception(error)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:797: in _handle_exception
+    raise translated_error from error
+E   sqlalchemy.dialects.postgresql.asyncpg.AsyncAdapt_asyncpg_dbapi.ProgrammingError: &lt;class 'asyncpg.exceptions.UndefinedColumnError'&gt;: column "deleted_by" of relation "real_estate_projects" does not exist
+
+The above exception was the direct cause of the following exception:
+tests\test_master_transaction_boundaries.py:51: in pg_graph
+    await db.flush()
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\ext\asyncio\session.py:786: in flush
+    await greenlet_spawn(self.sync_session.flush, objects=objects)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:203: in greenlet_spawn
+    result = context.switch(value)
+             ^^^^^^^^^^^^^^^^^^^^^
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py:4353: in flush
+    self._flush(objects)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py:4488: in _flush
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py:4449: in _flush
+    flush_context.execute()
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\unitofwork.py:465: in execute
+    rec.execute(self)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\unitofwork.py:641: in execute
+    util.preloaded.orm_persistence.save_obj(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\persistence.py:94: in save_obj
+    _emit_insert_statements(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\persistence.py:1234: in _emit_insert_statements
+    result = connection.execute(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1421: in execute
+    return meth(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\sql\elements.py:526: in _execute_on_connection
+    return connection._execute_clauseelement(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1643: in _execute_clauseelement
+    ret = self._execute_context(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1848: in _execute_context
+    return self._exec_single_context(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1988: in _exec_single_context
+    self._handle_dbapi_exception(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:2365: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1969: in _exec_single_context
+    self.dialect.do_execute(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\default.py:952: in do_execute
+    cursor.execute(statement, parameters)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:585: in execute
+    self._adapt_connection.await_(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:132: in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:196: in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:563: in _prepare_and_execute
+    self._handle_exception(error)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:513: in _handle_exception
+    self._adapt_connection._handle_exception(error)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:797: in _handle_exception
+    raise translated_error from error
+E   sqlalchemy.exc.ProgrammingError: (sqlalchemy.dialects.postgresql.asyncpg.ProgrammingError) &lt;class 'asyncpg.exceptions.UndefinedColumnError'&gt;: column "deleted_by" of relation "real_estate_projects" does not exist
+E   [SQL: INSERT INTO real_estate_projects (id, organization_id, broker_id, developer_id, project_code, project_name, slug, tagline, description, hero_image_url, brochure_url, project_type, transaction_type, status, rera_number, rera_expiry_date, address, micro_market, locality, city, state, country_code, postal_code, latitude, longitude, launch_date, possession_date, completion_date, price_min, price_max, currency, total_units, available_units, sold_units, reserved_units, cp_commission_pct, cp_commission_notes, amenities, highlights, unit_configs, notes, created_at, updated_at, deleted_at, deleted_by) VALUES ($1::UUID, $2::UUID, $3::UUID, $4::UUID, $5::VARCHAR, $6::VARCHAR, $7::VARCHAR, $8::VARCHAR, $9::VARCHAR, $10::VARCHAR, $11::VARCHAR, $12::VARCHAR, $13::VARCHAR, $14::VARCHAR, $15::VARCHAR, $16::DATE, $17::VARCHAR, $18::VARCHAR, $19::VARCHAR, $20::VARCHAR, $21::VARCHAR, $22::VARCHAR, $23::VARCHAR, $24::NUMERIC(10, 7), $25::NUMERIC(10, 7), $26::DATE, $27::DATE, $28::DATE, $29::NUMERIC(20, 4), $30::NUMERIC(20, 4), $31::VARCHAR, $32::INTEGER, $33::INTEGER, $34::INTEGER, $35::INTEGER, $36::NUMERIC(7, 4), $37::VARCHAR, $38::JSONB, $39::JSONB, $40::JSONB, $41::VARCHAR, $42::TIMESTAMP WITH TIME ZONE, $43::TIMESTAMP WITH TIME ZONE, $44::TIMESTAMP WITH TIME ZONE, $45::VARCHAR)]
+E   [parameters: (UUID('06d581ea-037b-4e5d-9ad5-1ab672c734e4'), UUID('e92a6bf8-17e7-4876-bb07-05aae75a0acb'), UUID('50368640-963b-4c06-bab1-a7940fa153ec'), None, 'f4bde2c371c747a1ab2ca5d7c02992aa', 'Synthetic inventory', None, None, None, None, None, 'residential', 'primary_sale', 'announced', None, None, None, None, None, None, None, 'IN', None, None, None, None, None, None, None, None, 'INR', 0, 0, 0, 0, None, None, '[]', '[]', '[]', None, datetime.datetime(2026, 10, 31, 7, 40, 22, 959775, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 10, 31, 7, 40, 22, 959783, tzinfo=datetime.timezone.utc), None, None)]
+E   (Background on this error at: https://sqlalche.me/e/20/f405)</error></testcase><testcase classname="tests.test_master_transaction_boundaries" name="test_pg_invitation_competing_transactions_preserve_membership[accept]" time="3.417"><error message="failed on setup with &quot;sqlalchemy.exc.ProgrammingError: (sqlalchemy.dialects.postgresql.asyncpg.ProgrammingError) &lt;class 'asyncpg.exceptions.UndefinedColumnError'&gt;: column &quot;deleted_by&quot; of relation &quot;real_estate_projects&quot; does not exist&#10;[SQL: INSERT INTO real_estate_projects (id, organization_id, broker_id, developer_id, project_code, project_name, slug, tagline, description, hero_image_url, brochure_url, project_type, transaction_type, status, rera_number, rera_expiry_date, address, micro_market, locality, city, state, country_code, postal_code, latitude, longitude, launch_date, possession_date, completion_date, price_min, price_max, currency, total_units, available_units, sold_units, reserved_units, cp_commission_pct, cp_commission_notes, amenities, highlights, unit_configs, notes, created_at, updated_at, deleted_at, deleted_by) VALUES ($1::UUID, $2::UUID, $3::UUID, $4::UUID, $5::VARCHAR, $6::VARCHAR, $7::VARCHAR, $8::VARCHAR, $9::VARCHAR, $10::VARCHAR, $11::VARCHAR, $12::VARCHAR, $13::VARCHAR, $14::VARCHAR, $15::VARCHAR, $16::DATE, $17::VARCHAR, $18::VARCHAR, $19::VARCHAR, $20::VARCHAR, $21::VARCHAR, $22::VARCHAR, $23::VARCHAR, $24::NUMERIC(10, 7), $25::NUMERIC(10, 7), $26::DATE, $27::DATE, $28::DATE, $29::NUMERIC(20, 4), $30::NUMERIC(20, 4), $31::VARCHAR, $32::INTEGER, $33::INTEGER, $34::INTEGER, $35::INTEGER, $36::NUMERIC(7, 4), $37::VARCHAR, $38::JSONB, $39::JSONB, $40::JSONB, $41::VARCHAR, $42::TIMESTAMP WITH TIME ZONE, $43::TIMESTAMP WITH TIME ZONE, $44::TIMESTAMP WITH TIME ZONE, $45::VARCHAR)]&#10;[parameters: (UUID('365667ca-088f-49ae-8653-96149b7055f1'), UUID('ab35f9a0-06a7-4b9b-8d17-db90e0feb90b'), UUID('d9afcc6f-1025-4ce7-848a-c544e56a6625'), None, '6670beb2472e412bb760343a1fab6346', 'Synthetic inventory', None, None, None, None, None, 'residential', 'primary_sale', 'announced', None, None, None, None, None, None, None, 'IN', None, None, None, None, None, None, None, None, 'INR', 0, 0, 0, 0, None, None, '[]', '[]', '[]', None, datetime.datetime(2026, 10, 31, 7, 40, 29, 831565, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 10, 31, 7, 40, 29, 831573, tzinfo=datetime.timezone.utc), None, None)]&#10;(Background on this error at: https://sqlalche.me/e/20/f405)&quot;">C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:526: in _prepare_and_execute
+    prepared_stmt, attributes = await adapt_connection._prepare(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:773: in _prepare
+    prepared_stmt = await self._connection.prepare(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\asyncpg\connection.py:638: in prepare
+    return await self._prepare(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\asyncpg\connection.py:657: in _prepare
+    stmt = await self._get_statement(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\asyncpg\connection.py:443: in _get_statement
+    statement = await self._protocol.prepare(
+asyncpg/protocol/protocol.pyx:165: in prepare
+    ???
+E   asyncpg.exceptions.UndefinedColumnError: column "deleted_by" of relation "real_estate_projects" does not exist
+
+The above exception was the direct cause of the following exception:
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1969: in _exec_single_context
+    self.dialect.do_execute(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\default.py:952: in do_execute
+    cursor.execute(statement, parameters)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:585: in execute
+    self._adapt_connection.await_(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:132: in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:196: in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:563: in _prepare_and_execute
+    self._handle_exception(error)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:513: in _handle_exception
+    self._adapt_connection._handle_exception(error)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:797: in _handle_exception
+    raise translated_error from error
+E   sqlalchemy.dialects.postgresql.asyncpg.AsyncAdapt_asyncpg_dbapi.ProgrammingError: &lt;class 'asyncpg.exceptions.UndefinedColumnError'&gt;: column "deleted_by" of relation "real_estate_projects" does not exist
+
+The above exception was the direct cause of the following exception:
+tests\test_master_transaction_boundaries.py:51: in pg_graph
+    await db.flush()
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\ext\asyncio\session.py:786: in flush
+    await greenlet_spawn(self.sync_session.flush, objects=objects)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:203: in greenlet_spawn
+    result = context.switch(value)
+             ^^^^^^^^^^^^^^^^^^^^^
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py:4353: in flush
+    self._flush(objects)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py:4488: in _flush
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py:4449: in _flush
+    flush_context.execute()
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\unitofwork.py:465: in execute
+    rec.execute(self)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\unitofwork.py:641: in execute
+    util.preloaded.orm_persistence.save_obj(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\persistence.py:94: in save_obj
+    _emit_insert_statements(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\persistence.py:1234: in _emit_insert_statements
+    result = connection.execute(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1421: in execute
+    return meth(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\sql\elements.py:526: in _execute_on_connection
+    return connection._execute_clauseelement(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1643: in _execute_clauseelement
+    ret = self._execute_context(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1848: in _execute_context
+    return self._exec_single_context(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1988: in _exec_single_context
+    self._handle_dbapi_exception(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:2365: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1969: in _exec_single_context
+    self.dialect.do_execute(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\default.py:952: in do_execute
+    cursor.execute(statement, parameters)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:585: in execute
+    self._adapt_connection.await_(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:132: in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:196: in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:563: in _prepare_and_execute
+    self._handle_exception(error)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:513: in _handle_exception
+    self._adapt_connection._handle_exception(error)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:797: in _handle_exception
+    raise translated_error from error
+E   sqlalchemy.exc.ProgrammingError: (sqlalchemy.dialects.postgresql.asyncpg.ProgrammingError) &lt;class 'asyncpg.exceptions.UndefinedColumnError'&gt;: column "deleted_by" of relation "real_estate_projects" does not exist
+E   [SQL: INSERT INTO real_estate_projects (id, organization_id, broker_id, developer_id, project_code, project_name, slug, tagline, description, hero_image_url, brochure_url, project_type, transaction_type, status, rera_number, rera_expiry_date, address, micro_market, locality, city, state, country_code, postal_code, latitude, longitude, launch_date, possession_date, completion_date, price_min, price_max, currency, total_units, available_units, sold_units, reserved_units, cp_commission_pct, cp_commission_notes, amenities, highlights, unit_configs, notes, created_at, updated_at, deleted_at, deleted_by) VALUES ($1::UUID, $2::UUID, $3::UUID, $4::UUID, $5::VARCHAR, $6::VARCHAR, $7::VARCHAR, $8::VARCHAR, $9::VARCHAR, $10::VARCHAR, $11::VARCHAR, $12::VARCHAR, $13::VARCHAR, $14::VARCHAR, $15::VARCHAR, $16::DATE, $17::VARCHAR, $18::VARCHAR, $19::VARCHAR, $20::VARCHAR, $21::VARCHAR, $22::VARCHAR, $23::VARCHAR, $24::NUMERIC(10, 7), $25::NUMERIC(10, 7), $26::DATE, $27::DATE, $28::DATE, $29::NUMERIC(20, 4), $30::NUMERIC(20, 4), $31::VARCHAR, $32::INTEGER, $33::INTEGER, $34::INTEGER, $35::INTEGER, $36::NUMERIC(7, 4), $37::VARCHAR, $38::JSONB, $39::JSONB, $40::JSONB, $41::VARCHAR, $42::TIMESTAMP WITH TIME ZONE, $43::TIMESTAMP WITH TIME ZONE, $44::TIMESTAMP WITH TIME ZONE, $45::VARCHAR)]
+E   [parameters: (UUID('365667ca-088f-49ae-8653-96149b7055f1'), UUID('ab35f9a0-06a7-4b9b-8d17-db90e0feb90b'), UUID('d9afcc6f-1025-4ce7-848a-c544e56a6625'), None, '6670beb2472e412bb760343a1fab6346', 'Synthetic inventory', None, None, None, None, None, 'residential', 'primary_sale', 'announced', None, None, None, None, None, None, None, 'IN', None, None, None, None, None, None, None, None, 'INR', 0, 0, 0, 0, None, None, '[]', '[]', '[]', None, datetime.datetime(2026, 10, 31, 7, 40, 29, 831565, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 10, 31, 7, 40, 29, 831573, tzinfo=datetime.timezone.utc), None, None)]
+E   (Background on this error at: https://sqlalche.me/e/20/f405)</error></testcase><testcase classname="tests.test_master_transaction_boundaries" name="test_pg_invitation_competing_transactions_preserve_membership[revoke]" time="2.672"><error message="failed on setup with &quot;sqlalchemy.exc.ProgrammingError: (sqlalchemy.dialects.postgresql.asyncpg.ProgrammingError) &lt;class 'asyncpg.exceptions.UndefinedColumnError'&gt;: column &quot;deleted_by&quot; of relation &quot;real_estate_projects&quot; does not exist&#10;[SQL: INSERT INTO real_estate_projects (id, organization_id, broker_id, developer_id, project_code, project_name, slug, tagline, description, hero_image_url, brochure_url, project_type, transaction_type, status, rera_number, rera_expiry_date, address, micro_market, locality, city, state, country_code, postal_code, latitude, longitude, launch_date, possession_date, completion_date, price_min, price_max, currency, total_units, available_units, sold_units, reserved_units, cp_commission_pct, cp_commission_notes, amenities, highlights, unit_configs, notes, created_at, updated_at, deleted_at, deleted_by) VALUES ($1::UUID, $2::UUID, $3::UUID, $4::UUID, $5::VARCHAR, $6::VARCHAR, $7::VARCHAR, $8::VARCHAR, $9::VARCHAR, $10::VARCHAR, $11::VARCHAR, $12::VARCHAR, $13::VARCHAR, $14::VARCHAR, $15::VARCHAR, $16::DATE, $17::VARCHAR, $18::VARCHAR, $19::VARCHAR, $20::VARCHAR, $21::VARCHAR, $22::VARCHAR, $23::VARCHAR, $24::NUMERIC(10, 7), $25::NUMERIC(10, 7), $26::DATE, $27::DATE, $28::DATE, $29::NUMERIC(20, 4), $30::NUMERIC(20, 4), $31::VARCHAR, $32::INTEGER, $33::INTEGER, $34::INTEGER, $35::INTEGER, $36::NUMERIC(7, 4), $37::VARCHAR, $38::JSONB, $39::JSONB, $40::JSONB, $41::VARCHAR, $42::TIMESTAMP WITH TIME ZONE, $43::TIMESTAMP WITH TIME ZONE, $44::TIMESTAMP WITH TIME ZONE, $45::VARCHAR)]&#10;[parameters: (UUID('7f804f26-596a-439e-afd3-adf5ab1a5d24'), UUID('1f2c8d75-6aaf-4120-af23-dba287cd3302'), UUID('ecd5c77d-1867-486a-8640-eed4883a222e'), None, '628dce49ed0f43c5bb7fef87cc7d394d', 'Synthetic inventory', None, None, None, None, None, 'residential', 'primary_sale', 'announced', None, None, None, None, None, None, None, 'IN', None, None, None, None, None, None, None, None, 'INR', 0, 0, 0, 0, None, None, '[]', '[]', '[]', None, datetime.datetime(2026, 10, 31, 7, 40, 35, 84277, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 10, 31, 7, 40, 35, 84284, tzinfo=datetime.timezone.utc), None, None)]&#10;(Background on this error at: https://sqlalche.me/e/20/f405)&quot;">C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:526: in _prepare_and_execute
+    prepared_stmt, attributes = await adapt_connection._prepare(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:773: in _prepare
+    prepared_stmt = await self._connection.prepare(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\asyncpg\connection.py:638: in prepare
+    return await self._prepare(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\asyncpg\connection.py:657: in _prepare
+    stmt = await self._get_statement(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\asyncpg\connection.py:443: in _get_statement
+    statement = await self._protocol.prepare(
+asyncpg/protocol/protocol.pyx:165: in prepare
+    ???
+E   asyncpg.exceptions.UndefinedColumnError: column "deleted_by" of relation "real_estate_projects" does not exist
+
+The above exception was the direct cause of the following exception:
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1969: in _exec_single_context
+    self.dialect.do_execute(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\default.py:952: in do_execute
+    cursor.execute(statement, parameters)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:585: in execute
+    self._adapt_connection.await_(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:132: in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:196: in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:563: in _prepare_and_execute
+    self._handle_exception(error)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:513: in _handle_exception
+    self._adapt_connection._handle_exception(error)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:797: in _handle_exception
+    raise translated_error from error
+E   sqlalchemy.dialects.postgresql.asyncpg.AsyncAdapt_asyncpg_dbapi.ProgrammingError: &lt;class 'asyncpg.exceptions.UndefinedColumnError'&gt;: column "deleted_by" of relation "real_estate_projects" does not exist
+
+The above exception was the direct cause of the following exception:
+tests\test_master_transaction_boundaries.py:51: in pg_graph
+    await db.flush()
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\ext\asyncio\session.py:786: in flush
+    await greenlet_spawn(self.sync_session.flush, objects=objects)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:203: in greenlet_spawn
+    result = context.switch(value)
+             ^^^^^^^^^^^^^^^^^^^^^
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py:4353: in flush
+    self._flush(objects)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py:4488: in _flush
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py:4449: in _flush
+    flush_context.execute()
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\unitofwork.py:465: in execute
+    rec.execute(self)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\unitofwork.py:641: in execute
+    util.preloaded.orm_persistence.save_obj(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\persistence.py:94: in save_obj
+    _emit_insert_statements(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\persistence.py:1234: in _emit_insert_statements
+    result = connection.execute(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1421: in execute
+    return meth(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\sql\elements.py:526: in _execute_on_connection
+    return connection._execute_clauseelement(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1643: in _execute_clauseelement
+    ret = self._execute_context(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1848: in _execute_context
+    return self._exec_single_context(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1988: in _exec_single_context
+    self._handle_dbapi_exception(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:2365: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1969: in _exec_single_context
+    self.dialect.do_execute(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\default.py:952: in do_execute
+    cursor.execute(statement, parameters)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:585: in execute
+    self._adapt_connection.await_(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:132: in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:196: in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:563: in _prepare_and_execute
+    self._handle_exception(error)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:513: in _handle_exception
+    self._adapt_connection._handle_exception(error)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:797: in _handle_exception
+    raise translated_error from error
+E   sqlalchemy.exc.ProgrammingError: (sqlalchemy.dialects.postgresql.asyncpg.ProgrammingError) &lt;class 'asyncpg.exceptions.UndefinedColumnError'&gt;: column "deleted_by" of relation "real_estate_projects" does not exist
+E   [SQL: INSERT INTO real_estate_projects (id, organization_id, broker_id, developer_id, project_code, project_name, slug, tagline, description, hero_image_url, brochure_url, project_type, transaction_type, status, rera_number, rera_expiry_date, address, micro_market, locality, city, state, country_code, postal_code, latitude, longitude, launch_date, possession_date, completion_date, price_min, price_max, currency, total_units, available_units, sold_units, reserved_units, cp_commission_pct, cp_commission_notes, amenities, highlights, unit_configs, notes, created_at, updated_at, deleted_at, deleted_by) VALUES ($1::UUID, $2::UUID, $3::UUID, $4::UUID, $5::VARCHAR, $6::VARCHAR, $7::VARCHAR, $8::VARCHAR, $9::VARCHAR, $10::VARCHAR, $11::VARCHAR, $12::VARCHAR, $13::VARCHAR, $14::VARCHAR, $15::VARCHAR, $16::DATE, $17::VARCHAR, $18::VARCHAR, $19::VARCHAR, $20::VARCHAR, $21::VARCHAR, $22::VARCHAR, $23::VARCHAR, $24::NUMERIC(10, 7), $25::NUMERIC(10, 7), $26::DATE, $27::DATE, $28::DATE, $29::NUMERIC(20, 4), $30::NUMERIC(20, 4), $31::VARCHAR, $32::INTEGER, $33::INTEGER, $34::INTEGER, $35::INTEGER, $36::NUMERIC(7, 4), $37::VARCHAR, $38::JSONB, $39::JSONB, $40::JSONB, $41::VARCHAR, $42::TIMESTAMP WITH TIME ZONE, $43::TIMESTAMP WITH TIME ZONE, $44::TIMESTAMP WITH TIME ZONE, $45::VARCHAR)]
+E   [parameters: (UUID('7f804f26-596a-439e-afd3-adf5ab1a5d24'), UUID('1f2c8d75-6aaf-4120-af23-dba287cd3302'), UUID('ecd5c77d-1867-486a-8640-eed4883a222e'), None, '628dce49ed0f43c5bb7fef87cc7d394d', 'Synthetic inventory', None, None, None, None, None, 'residential', 'primary_sale', 'announced', None, None, None, None, None, None, None, 'IN', None, None, None, None, None, None, None, None, 'INR', 0, 0, 0, 0, None, None, '[]', '[]', '[]', None, datetime.datetime(2026, 10, 31, 7, 40, 35, 84277, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 10, 31, 7, 40, 35, 84284, tzinfo=datetime.timezone.utc), None, None)]
+E   (Background on this error at: https://sqlalche.me/e/20/f405)</error></testcase><testcase classname="tests.test_master_transaction_boundaries" name="test_pg_invitation_cannot_reactivate_suspended_account" time="1.273"><error message="failed on setup with &quot;sqlalchemy.exc.ProgrammingError: (sqlalchemy.dialects.postgresql.asyncpg.ProgrammingError) &lt;class 'asyncpg.exceptions.UndefinedColumnError'&gt;: column &quot;deleted_by&quot; of relation &quot;real_estate_projects&quot; does not exist&#10;[SQL: INSERT INTO real_estate_projects (id, organization_id, broker_id, developer_id, project_code, project_name, slug, tagline, description, hero_image_url, brochure_url, project_type, transaction_type, status, rera_number, rera_expiry_date, address, micro_market, locality, city, state, country_code, postal_code, latitude, longitude, launch_date, possession_date, completion_date, price_min, price_max, currency, total_units, available_units, sold_units, reserved_units, cp_commission_pct, cp_commission_notes, amenities, highlights, unit_configs, notes, created_at, updated_at, deleted_at, deleted_by) VALUES ($1::UUID, $2::UUID, $3::UUID, $4::UUID, $5::VARCHAR, $6::VARCHAR, $7::VARCHAR, $8::VARCHAR, $9::VARCHAR, $10::VARCHAR, $11::VARCHAR, $12::VARCHAR, $13::VARCHAR, $14::VARCHAR, $15::VARCHAR, $16::DATE, $17::VARCHAR, $18::VARCHAR, $19::VARCHAR, $20::VARCHAR, $21::VARCHAR, $22::VARCHAR, $23::VARCHAR, $24::NUMERIC(10, 7), $25::NUMERIC(10, 7), $26::DATE, $27::DATE, $28::DATE, $29::NUMERIC(20, 4), $30::NUMERIC(20, 4), $31::VARCHAR, $32::INTEGER, $33::INTEGER, $34::INTEGER, $35::INTEGER, $36::NUMERIC(7, 4), $37::VARCHAR, $38::JSONB, $39::JSONB, $40::JSONB, $41::VARCHAR, $42::TIMESTAMP WITH TIME ZONE, $43::TIMESTAMP WITH TIME ZONE, $44::TIMESTAMP WITH TIME ZONE, $45::VARCHAR)]&#10;[parameters: (UUID('aaa08358-a396-4953-924d-8342236fbb60'), UUID('7fb84176-416e-4bda-af0d-cbf9d4247434'), UUID('5a96d7f4-16d1-477c-8f35-ee9b70eade8c'), None, '612455724ef44a42b5f2eec11e554860', 'Synthetic inventory', None, None, None, None, None, 'residential', 'primary_sale', 'announced', None, None, None, None, None, None, None, 'IN', None, None, None, None, None, None, None, None, 'INR', 0, 0, 0, 0, None, None, '[]', '[]', '[]', None, datetime.datetime(2026, 10, 31, 7, 40, 39, 291802, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 10, 31, 7, 40, 39, 291808, tzinfo=datetime.timezone.utc), None, None)]&#10;(Background on this error at: https://sqlalche.me/e/20/f405)&quot;">C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:526: in _prepare_and_execute
+    prepared_stmt, attributes = await adapt_connection._prepare(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:773: in _prepare
+    prepared_stmt = await self._connection.prepare(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\asyncpg\connection.py:638: in prepare
+    return await self._prepare(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\asyncpg\connection.py:657: in _prepare
+    stmt = await self._get_statement(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\asyncpg\connection.py:443: in _get_statement
+    statement = await self._protocol.prepare(
+asyncpg/protocol/protocol.pyx:165: in prepare
+    ???
+E   asyncpg.exceptions.UndefinedColumnError: column "deleted_by" of relation "real_estate_projects" does not exist
+
+The above exception was the direct cause of the following exception:
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1969: in _exec_single_context
+    self.dialect.do_execute(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\default.py:952: in do_execute
+    cursor.execute(statement, parameters)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:585: in execute
+    self._adapt_connection.await_(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:132: in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:196: in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:563: in _prepare_and_execute
+    self._handle_exception(error)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:513: in _handle_exception
+    self._adapt_connection._handle_exception(error)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:797: in _handle_exception
+    raise translated_error from error
+E   sqlalchemy.dialects.postgresql.asyncpg.AsyncAdapt_asyncpg_dbapi.ProgrammingError: &lt;class 'asyncpg.exceptions.UndefinedColumnError'&gt;: column "deleted_by" of relation "real_estate_projects" does not exist
+
+The above exception was the direct cause of the following exception:
+tests\test_master_transaction_boundaries.py:51: in pg_graph
+    await db.flush()
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\ext\asyncio\session.py:786: in flush
+    await greenlet_spawn(self.sync_session.flush, objects=objects)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:203: in greenlet_spawn
+    result = context.switch(value)
+             ^^^^^^^^^^^^^^^^^^^^^
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py:4353: in flush
+    self._flush(objects)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py:4488: in _flush
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py:4449: in _flush
+    flush_context.execute()
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\unitofwork.py:465: in execute
+    rec.execute(self)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\unitofwork.py:641: in execute
+    util.preloaded.orm_persistence.save_obj(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\persistence.py:94: in save_obj
+    _emit_insert_statements(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\persistence.py:1234: in _emit_insert_statements
+    result = connection.execute(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1421: in execute
+    return meth(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\sql\elements.py:526: in _execute_on_connection
+    return connection._execute_clauseelement(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1643: in _execute_clauseelement
+    ret = self._execute_context(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1848: in _execute_context
+    return self._exec_single_context(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1988: in _exec_single_context
+    self._handle_dbapi_exception(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:2365: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1969: in _exec_single_context
+    self.dialect.do_execute(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\default.py:952: in do_execute
+    cursor.execute(statement, parameters)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:585: in execute
+    self._adapt_connection.await_(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:132: in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:196: in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:563: in _prepare_and_execute
+    self._handle_exception(error)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:513: in _handle_exception
+    self._adapt_connection._handle_exception(error)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:797: in _handle_exception
+    raise translated_error from error
+E   sqlalchemy.exc.ProgrammingError: (sqlalchemy.dialects.postgresql.asyncpg.ProgrammingError) &lt;class 'asyncpg.exceptions.UndefinedColumnError'&gt;: column "deleted_by" of relation "real_estate_projects" does not exist
+E   [SQL: INSERT INTO real_estate_projects (id, organization_id, broker_id, developer_id, project_code, project_name, slug, tagline, description, hero_image_url, brochure_url, project_type, transaction_type, status, rera_number, rera_expiry_date, address, micro_market, locality, city, state, country_code, postal_code, latitude, longitude, launch_date, possession_date, completion_date, price_min, price_max, currency, total_units, available_units, sold_units, reserved_units, cp_commission_pct, cp_commission_notes, amenities, highlights, unit_configs, notes, created_at, updated_at, deleted_at, deleted_by) VALUES ($1::UUID, $2::UUID, $3::UUID, $4::UUID, $5::VARCHAR, $6::VARCHAR, $7::VARCHAR, $8::VARCHAR, $9::VARCHAR, $10::VARCHAR, $11::VARCHAR, $12::VARCHAR, $13::VARCHAR, $14::VARCHAR, $15::VARCHAR, $16::DATE, $17::VARCHAR, $18::VARCHAR, $19::VARCHAR, $20::VARCHAR, $21::VARCHAR, $22::VARCHAR, $23::VARCHAR, $24::NUMERIC(10, 7), $25::NUMERIC(10, 7), $26::DATE, $27::DATE, $28::DATE, $29::NUMERIC(20, 4), $30::NUMERIC(20, 4), $31::VARCHAR, $32::INTEGER, $33::INTEGER, $34::INTEGER, $35::INTEGER, $36::NUMERIC(7, 4), $37::VARCHAR, $38::JSONB, $39::JSONB, $40::JSONB, $41::VARCHAR, $42::TIMESTAMP WITH TIME ZONE, $43::TIMESTAMP WITH TIME ZONE, $44::TIMESTAMP WITH TIME ZONE, $45::VARCHAR)]
+E   [parameters: (UUID('aaa08358-a396-4953-924d-8342236fbb60'), UUID('7fb84176-416e-4bda-af0d-cbf9d4247434'), UUID('5a96d7f4-16d1-477c-8f35-ee9b70eade8c'), None, '612455724ef44a42b5f2eec11e554860', 'Synthetic inventory', None, None, None, None, None, 'residential', 'primary_sale', 'announced', None, None, None, None, None, None, None, 'IN', None, None, None, None, None, None, None, None, 'INR', 0, 0, 0, 0, None, None, '[]', '[]', '[]', None, datetime.datetime(2026, 10, 31, 7, 40, 39, 291802, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 10, 31, 7, 40, 39, 291808, tzinfo=datetime.timezone.utc), None, None)]
+E   (Background on this error at: https://sqlalche.me/e/20/f405)</error></testcase></testsuite></testsuites>

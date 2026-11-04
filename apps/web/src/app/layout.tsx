@@ -5,8 +5,8 @@ import './globals.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://wefylabs.com'),
-  title: 'WefyLabs — AI Lead Qualification for Real Estate Brokers',
-  description: 'Stop wasting hours on cold real estate leads. Let WefyLabs AI qualify them in 2 minutes. Visual CRM pipeline, notes, tags & task reminders.',
+  title: 'WefyLabs — Real Estate Revenue Workspace',
+  description: 'Manage real estate leads, properties, follow-ups and deals in a connected workspace for agents, agencies and developers.',
   icons: {
     icon: [
       { url: '/branding/favicon/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
@@ -17,8 +17,8 @@ export const metadata: Metadata = {
   },
   manifest: '/site.webmanifest',
   openGraph: {
-    title: 'WefyLabs — AI Lead Qualification for Real Estate Brokers',
-    description: 'Stop wasting hours on cold real estate leads. Let WefyLabs AI qualify them in 2 minutes.',
+    title: 'WefyLabs — Real Estate Revenue Workspace',
+    description: 'Connect leads, properties, follow-ups and deals in one real estate workspace.',
     url: 'https://wefylabs.com',
     siteName: 'WefyLabs',
     images: [
@@ -34,8 +34,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'WefyLabs — AI Lead Qualification for Real Estate Brokers',
-    description: 'Stop wasting hours on cold real estate leads. Let WefyLabs AI qualify them in 2 minutes.',
+    title: 'WefyLabs — Real Estate Revenue Workspace',
+    description: 'Connect leads, properties, follow-ups and deals in one real estate workspace.',
     images: ['/branding/wefylabs-mark.png'],
   },
 };

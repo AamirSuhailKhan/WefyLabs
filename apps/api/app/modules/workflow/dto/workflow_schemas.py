@@ -8,6 +8,7 @@ from pydantic import BaseModel, Field, ConfigDict
 
 # ─── Workflow Definition DTOs ──────────────────────────────────────────────────
 
+
 class CreateWorkflowDefinitionRequest(BaseModel):
     name: str = Field(..., max_length=255)
     description: Optional[str] = None
@@ -64,8 +65,17 @@ class WorkflowDefinitionResponse(BaseModel):
 
 # ─── Execution Instance DTOs ───────────────────────────────────────────────────
 
+
+class WorkflowGraphResponse(WorkflowDefinitionResponse):
+    version_number: int
+    nodes: List[Dict[str, Any]]
+    edges: List[Dict[str, Any]]
+
+
 class ExecuteWorkflowRequest(BaseModel):
-    entity_id: str = Field(..., description="ID of the target entity (e.g. lead_id, deal_id)")
+    entity_id: str = Field(
+        ..., description="ID of the target entity (e.g. lead_id, deal_id)"
+    )
     entity_type: str = Field("LEAD", description="LEAD | OPPORTUNITY | MEETING")
     payload: Dict[str, Any] = Field(default_factory=dict)
     is_test_run: bool = False
@@ -106,6 +116,7 @@ class WorkflowInstanceResponse(BaseModel):
 
 # ─── Approval DTOs ─────────────────────────────────────────────────────────────
 
+
 class DecideApprovalRequest(BaseModel):
     decision: str = Field(..., description="APPROVED | REJECTED")
     reason: Optional[str] = None
@@ -130,6 +141,7 @@ class WorkflowApprovalResponse(BaseModel):
 
 
 # ─── Template & AI DTOs ────────────────────────────────────────────────────────
+
 
 class WorkflowTemplateResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)

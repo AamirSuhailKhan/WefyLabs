@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Clock, Calendar, AlertTriangle, CheckCircle2, ShieldAlert, Sparkles,
@@ -11,6 +11,13 @@ import { PageContainer } from '@/components/ui/PageContainer';
 import { api } from '@/lib/api-client';
 
 export type FollowUpTab = 'today' | 'upcoming' | 'rules' | 'analytics';
+
+function loadWithDeadline<T>(request: Promise<T>): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error('Section loading timed out')), 15000);
+    request.then(value => { clearTimeout(timer); resolve(value); }, error => { clearTimeout(timer); reject(error); });
+  });
+}
 
 type ChannelState = 'ENABLED' | 'DISABLED' | 'CONFIGURED' | 'NOT_CONFIGURED' | 'STAGING' | 'ERROR';
 
@@ -49,6 +56,8 @@ export default function FollowUpsPage() {
   const [channelStatus, setChannelStatus] = useState<ChannelStatusSummary | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
+  const [sectionErrors, setSectionErrors] = useState<string[]>([]);
+  const requestGeneration = useRef(0);
 
   // Snooze Modal State
   const [snoozeTaskId, setSnoozeTaskId] = useState<string | null>(null);
@@ -66,32 +75,33 @@ export default function FollowUpsPage() {
     task_title: 'Follow up with {{lead_name}}'
   });
 
-  const fetchData = async () => {
-    try {
+  const fetchData = useCallback(async () => {
+      const generation = ++requestGeneration.current;
       setRefreshing(true);
-      const [sumRes, briefRes, rulesRes, perfRes, channelRes] = await Promise.all([
-        api.followups.getDashboardSummary().catch(() => null),
-        api.followups.getDailyBriefing().catch(() => null),
-        api.followups.getRules().catch(() => []),
-        api.followups.getPerformance().catch(() => null),
-        api.followups.getChannelStatus().catch(() => null),
+      const results = await Promise.allSettled([
+        loadWithDeadline(api.followups.getDashboardSummary()),
+        loadWithDeadline(api.followups.getDailyBriefing()),
+        loadWithDeadline(api.followups.getRules()),
+        loadWithDeadline(api.followups.getPerformance()),
+        loadWithDeadline(api.followups.getChannelStatus()),
       ]);
-      setSummary(sumRes);
-      setBriefing(briefRes);
-      setRules(rulesRes || []);
-      setAnalytics(perfRes);
-      setChannelStatus(channelRes);
-    } catch (e) {
-      console.warn('Failed to load follow-up dashboard data', e);
-    } finally {
+      if (generation !== requestGeneration.current) return;
+      const [sumRes, briefRes, rulesRes, perfRes, channelRes] = results;
+      const labels = ['Task summary', 'Daily briefing', 'Automation rules', 'Performance', 'Channel status'];
+      setSectionErrors(results.flatMap((result, index) => result.status === 'rejected' ? [labels[index] ?? 'Section'] : []));
+      setSummary(sumRes.status === 'fulfilled' ? sumRes.value : null);
+      setBriefing(briefRes.status === 'fulfilled' ? briefRes.value : null);
+      setRules(rulesRes.status === 'fulfilled' ? rulesRes.value || [] : []);
+      setAnalytics(perfRes.status === 'fulfilled' ? perfRes.value : null);
+      setChannelStatus(channelRes.status === 'fulfilled' ? channelRes.value : null);
       setIsLoading(false);
       setRefreshing(false);
-    }
-  };
+  }, []);
 
   useEffect(() => {
     fetchData();
-  }, []);
+    return () => { requestGeneration.current += 1; };
+  }, [fetchData]);
 
   const handleCompleteTask = async (taskId: string) => {
     try {
@@ -163,11 +173,11 @@ export default function FollowUpsPage() {
   };
 
   const counts = summary?.counts || {
-    due_today: 0,
-    overdue: 0,
-    upcoming: 0,
-    sla_breaches: 0,
-    awaiting_first_contact: 0
+    due_today: '—',
+    overdue: '—',
+    upcoming: '—',
+    sla_breaches: '—',
+    awaiting_first_contact: '—'
   };
 
   const channelEntries: ChannelStatusEntry[] = Object.values(channelStatus?.channels || {});
@@ -178,14 +188,17 @@ export default function FollowUpsPage() {
 
   return (
     <PageContainer className="space-y-6">
+        {isLoading && <p role="status" className="text-sm text-gray-600">Loading follow-up data…</p>}
+        {sectionErrors.length > 0 && <div role="alert" className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950">Could not load: {sectionErrors.join(', ')}. Use Sync Status to retry.</div>}
+        {summary && (summary.counts.overdue > summary.tasks_overdue.length || summary.counts.due_today > summary.tasks_due_today.length || summary.counts.upcoming > summary.tasks_upcoming.length) && <p className="text-sm text-gray-600">Task previews show up to {summary.list_limits?.tasks_per_section ?? 100} records per section. <a href="/dashboard/tasks" className="underline">Browse all tasks</a>.</p>}
         {/* Header Title & Actions */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E8E4DC] pb-6">
           <div>
             <div className="flex items-center gap-2 mb-1">
               <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-amber-100 text-amber-900 uppercase">
-                Autonomous CRM Engine
+                Follow-up workspace
               </span>
-              <span className="text-xs text-gray-500 font-mono">15m SLA • Timezone Aware</span>
+              <span className="text-xs text-gray-500 font-mono">Local contact windows</span>
             </div>
             <h1 className="text-2xl font-bold font-mono tracking-tight text-[#1A1A1A]">
               Follow-Up & SLA Automation Hub
@@ -339,7 +352,7 @@ export default function FollowUpsPage() {
               activeTab === 'today' ? 'text-[#1A1A1A]' : 'text-gray-400 hover:text-gray-600'
             }`}
           >
-            Today & Urgent ({counts.due_today + counts.overdue})
+            Today & Urgent ({summary ? counts.today_and_overdue ?? '—' : '—'})
             {activeTab === 'today' && (
               <motion.div layoutId="fu-tab" className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#1A1A1A]" />
             )}
@@ -363,7 +376,7 @@ export default function FollowUpsPage() {
               activeTab === 'rules' ? 'text-[#1A1A1A]' : 'text-gray-400 hover:text-gray-600'
             }`}
           >
-            Automation Rules ({rules.length})
+            Automation Rules ({isLoading || sectionErrors.includes('Automation rules') ? '—' : rules.length})
             {activeTab === 'rules' && (
               <motion.div layoutId="fu-tab" className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#1A1A1A]" />
             )}
@@ -434,7 +447,7 @@ export default function FollowUpsPage() {
             {/* Due Today Section */}
             <div className="space-y-3">
               <h3 className="text-xs font-mono font-bold uppercase text-gray-600">
-                Tasks Due Today ({summary?.tasks_due_today?.length || 0})
+                Tasks Due Today ({summary ? summary.tasks_due_today?.length ?? 0 : '—'})
               </h3>
               {summary?.tasks_due_today?.length === 0 ? (
                 <div className="bg-white border border-[#E8E4DC] rounded-xl p-8 text-center text-gray-400 font-mono text-xs">
@@ -521,7 +534,7 @@ export default function FollowUpsPage() {
         {activeTab === 'upcoming' && (
           <div className="space-y-3">
             <h3 className="text-xs font-mono font-bold uppercase text-gray-600">
-              Upcoming Scheduled Follow-Ups ({summary?.tasks_upcoming?.length || 0})
+              Upcoming Scheduled Follow-Ups ({summary ? summary.tasks_upcoming?.length ?? 0 : '—'})
             </h3>
             {summary?.tasks_upcoming?.length === 0 ? (
               <div className="bg-white border border-[#E8E4DC] rounded-xl p-8 text-center text-gray-400 font-mono text-xs">
@@ -563,7 +576,7 @@ export default function FollowUpsPage() {
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="text-xs font-mono font-bold uppercase text-gray-600">
-                  Active Follow-Up Automation Rules ({rules.length})
+                  Follow-Up Automation Rules ({isLoading || sectionErrors.includes('Automation rules') ? '—' : rules.length})
                 </h3>
                 <p className="text-[11px] text-gray-500">
                   Deterministic conditions triggered on lead events with working-hours alignment.
@@ -625,15 +638,15 @@ export default function FollowUpsPage() {
               <div className="bg-white border border-[#E8E4DC] p-5 rounded-xl text-center">
                 <span className="text-xs font-mono text-gray-500 uppercase">SLA Compliance Rate</span>
                 <div className="text-3xl font-bold font-mono text-emerald-600 mt-2">
-                  {analytics?.sla_compliance_rate_pct ?? 100}%
+                  {analytics?.sla_compliance_rate_pct != null ? `${analytics.sla_compliance_rate_pct}%` : 'No data'}
                 </div>
-                <span className="text-[10px] text-gray-400">Met vs Total Response Timers</span>
+                <span className="text-[10px] text-gray-400">Met vs completed response timers</span>
               </div>
 
               <div className="bg-white border border-[#E8E4DC] p-5 rounded-xl text-center">
                 <span className="text-xs font-mono text-gray-500 uppercase">Task Completion Rate</span>
                 <div className="text-3xl font-bold font-mono text-blue-600 mt-2">
-                  {analytics?.completion_rate_pct ?? 0}%
+                  {analytics?.completion_rate_pct != null ? `${analytics.completion_rate_pct}%` : 'No data'}
                 </div>
                 <span className="text-[10px] text-gray-400">Completed vs Assigned Tasks</span>
               </div>
@@ -641,7 +654,7 @@ export default function FollowUpsPage() {
               <div className="bg-white border border-[#E8E4DC] p-5 rounded-xl text-center">
                 <span className="text-xs font-mono text-gray-500 uppercase">Automated Actions Executed</span>
                 <div className="text-3xl font-bold font-mono text-purple-600 mt-2">
-                  {analytics?.automated_actions_executed ?? 0}
+                  {analytics?.automated_actions_executed ?? '—'}
                 </div>
                 <span className="text-[10px] text-gray-400">Deduplicated engine events</span>
               </div>

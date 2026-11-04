@@ -1,4 +1,5 @@
 from typing import Optional, List
+import asyncio
 from fastapi import APIRouter, Depends, Query, UploadFile, File, HTTPException, status
 from pydantic import BaseModel
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -6,7 +7,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.database import get_db
 from app.dependencies import get_current_broker
 from app.common.response import APIResponse, create_success_response
-from app.modules.security.services.file_security import FileSecurityScanner
+from app.modules.security.services.file_security import FileSecurityScanner, MAX_FILE_SIZE_BYTES
+from app.modules.security.services.malware_scanner import require_clean_scan, MalwareScannerUnavailable
 from app.modules.security.services.password_security import PasswordPolicyEnforcer
 from app.modules.secrets.service.secrets_manager import secrets_manager
 from app.modules.backup.service.backup_service import BackupService
@@ -59,11 +61,19 @@ async def scan_file_upload(
     current_broker=Depends(get_current_broker),
 ):
     """Scans uploaded file for MIME spoofing, prohibited extensions, and malware."""
-    content = await file.read()
-    valid, err_msg = FileSecurityScanner.scan_file(file.filename or "upload.tmp", content)
+    content = await file.read(MAX_FILE_SIZE_BYTES + 1)
+    if len(content) > MAX_FILE_SIZE_BYTES:
+        raise HTTPException(413, "File exceeds the upload limit.")
+    valid, err_msg = await asyncio.to_thread(FileSecurityScanner.scan_file, file.filename or "upload.tmp", content)
     if not valid:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=err_msg)
-    return create_success_response(data={"filename": file.filename, "size_bytes": len(content), "status": "clean"})
+    try:
+        scan = await require_clean_scan(content)
+    except MalwareScannerUnavailable as error:
+        raise HTTPException(503, str(error)) from None
+    except ValueError as error:
+        raise HTTPException(400, str(error)) from None
+    return create_success_response(data={"filename": file.filename, "size_bytes": len(content), "status": "clean", "malware_scan": scan.evidence()})
 
 
 @router.get("/backups", response_model=APIResponse)

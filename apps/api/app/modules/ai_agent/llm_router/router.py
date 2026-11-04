@@ -12,6 +12,7 @@ Cost control: max_tokens is clamped to MAX_TOKENS_CAP (2048) on every call.
 from __future__ import annotations
 
 import logging
+import asyncio
 import os
 import time
 from typing import Any, Dict, List, Optional
@@ -86,9 +87,29 @@ class LLMRouter:
         self,
         primary: BaseLLMAdapter,
         fallback: Optional[BaseLLMAdapter] = None,
+        timeout_seconds: float = 25.0,
+        max_retries: int = 0,
     ):
         self.primary = primary
         self.fallback = fallback
+        self.timeout_seconds = timeout_seconds
+        self.max_retries = max_retries
+
+    async def _complete(self, adapter, messages, tools, max_tokens, temperature):
+        for attempt in range(self.max_retries + 1):
+            try:
+                return await asyncio.wait_for(
+                    adapter.complete(messages, tools, max_tokens, temperature),
+                    timeout=self.timeout_seconds,
+                )
+            except (TimeoutError, ConnectionError):
+                if attempt < self.max_retries:
+                    await asyncio.sleep(0.1 * (attempt + 1))
+                    continue
+                return LLMResponse(content="", success=False, provider=adapter.provider_name, error="AI provider timed out or is unavailable")
+            except Exception:
+                # Provider exception text can include URLs, headers or secrets.
+                return LLMResponse(content="", success=False, provider=adapter.provider_name, error="AI provider request failed")
 
     async def route(
         self,
@@ -118,7 +139,7 @@ class LLMRouter:
 
         # ── Try primary ────────────────────────────────────────────────────
         if not _CircuitBreaker.is_open(self.primary.provider_name):
-            result = await self.primary.complete(messages, tools, effective_max_tokens, temperature)
+            result = await self._complete(self.primary, messages, tools, effective_max_tokens, temperature)
             duration_ms = int((time.monotonic() - call_start) * 1000)
             if result.success:
                 _CircuitBreaker.record_success(self.primary.provider_name)
@@ -141,7 +162,7 @@ class LLMRouter:
 
         # ── Try fallback ───────────────────────────────────────────────────
         if self.fallback and not _CircuitBreaker.is_open(self.fallback.provider_name):
-            result = await self.fallback.complete(messages, tools, effective_max_tokens, temperature)
+            result = await self._complete(self.fallback, messages, tools, effective_max_tokens, temperature)
             duration_ms = int((time.monotonic() - call_start) * 1000)
             if result.success:
                 _CircuitBreaker.record_success(self.fallback.provider_name)
@@ -190,10 +211,12 @@ def build_router_from_env() -> LLMRouter:
     Used by ConversationManager when no AgentConfiguration is present.
     Primary: Google Gemini (via GEMINI_API_KEY).
     """
+    from app.config import settings
+    from app.modules.ai_agent.llm_router.provider_factory import configured_router
+    configured = configured_router(settings)
+    if configured:
+        return configured
+    # Keep the established explicit rule-based conversation fallback available
+    # without pretending it is a successful AI Gateway generation.
     from app.modules.ai_agent.llm_router.adapters.google_adapter import GoogleAdapter
-
-    gemini_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or ""
-    gemini_model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
-
-    primary = GoogleAdapter(api_key=gemini_key, model=gemini_model)
-    return LLMRouter(primary=primary, fallback=None)
+    return LLMRouter(primary=GoogleAdapter(api_key="", model=settings.GEMINI_MODEL))

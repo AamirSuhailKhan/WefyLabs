@@ -34,6 +34,7 @@ import time
 import secrets
 import logging
 from datetime import datetime, timezone, timedelta
+from decimal import Decimal
 from typing import Optional, List, Dict, Any
 from fastapi import APIRouter, Depends, Query, Request, Response, HTTPException, status, Body, UploadFile, File
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -695,6 +696,10 @@ async def receive_acquisition_webhook(
 
         normalized = portal_connector.parse_submission(payload)
         lead_ext_id = normalized.get("external_id") or secrets.token_hex(8)
+        from app.modules.lead_acquisition.services.property_reference_service import resolve_property_reference
+        property_reference = await resolve_property_reference(db, org_id, normalized.get("property_id"))
+        source_metadata = dict(normalized.get("source_metadata") or {})
+        source_metadata["property_reference_status"] = property_reference.status
 
         intake_dto = CanonicalLeadIntakeDTO(
             source_type=UniversalSourceType.NINETY_NINE_ACRES,
@@ -706,11 +711,12 @@ async def receive_acquisition_webhook(
             message=normalized.get("message"),
             budget=normalized.get("budget"),
             property_type=normalized.get("property_type"),
-            property_id=normalized.get("property_id"),
+            property_id=property_reference.property_id,
+            property_interest=property_reference.submitted_reference,
             preferred_locations=normalized.get("preferred_locations", []),
             city=normalized.get("city"),
             source_id=source.id,
-            source_metadata=normalized.get("source_metadata"),
+            source_metadata=source_metadata,
             utm_source=normalized.get("utm_source", "99acres"),
             utm_medium=normalized.get("utm_medium", "portal"),
             utm_campaign=normalized.get("utm_campaign"),

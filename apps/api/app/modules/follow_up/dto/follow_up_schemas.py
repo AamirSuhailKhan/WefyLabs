@@ -138,11 +138,15 @@ class FollowUpAnalyticsDTO(BaseModel):
     total_evaluations: int
     total_dispatched: int
     total_suppressed: int
-    delivery_rate_pct: float
-    response_rate_pct: float
-    average_fatigue_score: float
+    delivery_rate_pct: Optional[float]
+    response_rate_pct: Optional[float]
+    average_fatigue_score: Optional[float]
     channel_distribution: Dict[str, int]
     top_suppression_reasons: Dict[str, int]
+    total_delivery_confirmed: int = 0
+    total_responded: int = 0
+    status_distribution: Dict[str, int] = Field(default_factory=dict)
+    delivery_rate_method: str = "not_measured"
 
 
 class FollowUpRuleDTO(BaseModel):

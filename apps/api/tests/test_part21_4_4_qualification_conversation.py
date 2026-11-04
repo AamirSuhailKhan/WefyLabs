@@ -34,6 +34,7 @@ from app.dependencies import get_db
 from app.models.broker import Broker
 from app.models.lead import Lead
 from app.models.property_models import PropertyListing
+from app.models.organization import Organization, OrganizationMember
 from app.models.score import Score
 from app.models.conversation import Conversation
 from app.models.qualification_models import (
@@ -505,9 +506,14 @@ class TestQualificationConversationE2E:
             phone="+971501990007",
             name="PropMatch Broker",
         )
+        organization = Organization(name="Synthetic recommendation tenant", slug="recommendation-" + uuid.uuid4().hex)
+        db_session.add_all([organization, broker])
+        await db_session.flush()
+        db_session.add(OrganizationMember(organization_id=organization.id, broker_id=broker.id, role="owner"))
         lead = Lead(
             id=uuid.uuid4(),
             broker_id=broker.id,
+            organization_id=organization.id,
             name="PropMatch Lead",
             phone="+971501991007",
             source="whatsapp",
@@ -515,11 +521,13 @@ class TestQualificationConversationE2E:
             property_type="Apartment",
             preferred_locations=["Downtown Dubai"],
             budget_max=3500000,
+            budget_currency="AED",
         )
         # Create genuine listing belonging to this broker
         prop = PropertyListing(
             id=uuid.uuid4(),
             broker_id=broker.id,
+            organization_id=organization.id,
             title="Downtown Luxury Tower 2BR",
             description="Luxury 2BR apartment in Downtown Dubai",
             property_type="apartment",
@@ -542,7 +550,7 @@ class TestQualificationConversationE2E:
             channel="whatsapp",
         )
         res = await svc.process_customer_qualification_message(
-            organization_id=str(broker.id),
+            organization_id=str(organization.id),
             lead_id=str(lead.id),
             msg_dto=msg,
             broker=broker,

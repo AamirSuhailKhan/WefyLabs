@@ -34,12 +34,12 @@ from alembic import command
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger("wefylabs.release_migration")
 
-TARGET_HEAD = "0050_broker_subscription_constraint_parity"
-VALID_PREDECESSORS = {
-    "0047_webhook_event_claims",
-    "0048_schema_reconciliation_parity",
-    "0049_source_attribution_uuid_parity"
-}
+from alembic.script import ScriptDirectory
+_migration_config = Config(os.path.join(API_ROOT, "alembic.ini"))
+_migration_config.set_main_option("script_location", os.path.join(API_ROOT, "alembic"))
+_migration_graph = ScriptDirectory.from_config(_migration_config)
+TARGET_HEAD = _migration_graph.get_current_head()
+VALID_PREDECESSORS = {revision.revision for revision in _migration_graph.walk_revisions() if revision.revision != TARGET_HEAD}
 
 
 def sanitize_url(raw_url: str) -> str:
@@ -174,11 +174,11 @@ async def run_controlled_release(database_url: str = None, dry_run: bool = False
     import subprocess
     cmd_alembic = [
         sys.executable, "-m", "alembic", "-c", "alembic.ini",
-        "-x", f"db_url={clean_url}",
         "upgrade", "head"
     ]
     env_alembic = os.environ.copy()
     env_alembic["DATABASE_URL"] = clean_url
+    env_alembic["ALEMBIC_DATABASE_URL"] = clean_url
     res_mig = subprocess.run(cmd_alembic, cwd=API_ROOT, env=env_alembic, capture_output=True, text=True)
     if res_mig.returncode != 0:
         logger.error(f"Alembic upgrade failed:\n{res_mig.stderr}\n{res_mig.stdout}")

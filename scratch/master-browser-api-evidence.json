@@ -1,0 +1,482 @@
+[
+  {
+    "method": "POST",
+    "path": "/api/v1/auth/register",
+    "status": 201
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/copilot/suggested-actions",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/billing/status",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/revenue-intelligence/funnel",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/billing/status",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/leads",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/revenue-intelligence/overview",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/command-center",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/revenue-intelligence/overview",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/leads",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/revenue-intelligence/overview",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/command-center",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/command-center",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "/api/v1/leads",
+    "status": 201
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/revenue-intelligence/overview",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/leads",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/command-center",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/copilot/suggested-actions",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/leads",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/leads",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/leads",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/leads",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/copilot/suggested-actions",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/brokers/me",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/billing/status",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/leads",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/billing/status",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/leads",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/copilot/suggested-actions",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/billing/status",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/leads/7936a3c7-a580-4a40-9ef5-7a7a875360cc",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/billing/status",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/leads/7936a3c7-a580-4a40-9ef5-7a7a875360cc",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/ai-agent/v1/sessions/session-7936a3c7-a580-4a40-9ef5-7a7a875360cc/history",
+    "status": 401
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/lead-acquisition/attribution/7936a3c7-a580-4a40-9ef5-7a7a875360cc",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/leads/7936a3c7-a580-4a40-9ef5-7a7a875360cc/follow-up/state",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/ai-agent/v1/sessions/session-7936a3c7-a580-4a40-9ef5-7a7a875360cc/history",
+    "status": 401
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/leads/7936a3c7-a580-4a40-9ef5-7a7a875360cc/recommendations",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/ai-agent/v1/sessions/session-7936a3c7-a580-4a40-9ef5-7a7a875360cc/qualification",
+    "status": 401
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/lead-acquisition/attribution/7936a3c7-a580-4a40-9ef5-7a7a875360cc",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/leads/7936a3c7-a580-4a40-9ef5-7a7a875360cc/intelligence",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/ai-agent/v1/sessions/session-7936a3c7-a580-4a40-9ef5-7a7a875360cc/qualification",
+    "status": 401
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/leads/7936a3c7-a580-4a40-9ef5-7a7a875360cc/follow-up/state",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/leads/7936a3c7-a580-4a40-9ef5-7a7a875360cc/intelligence",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/leads/7936a3c7-a580-4a40-9ef5-7a7a875360cc/recommendations",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/leads/7936a3c7-a580-4a40-9ef5-7a7a875360cc/qualification/conversation/state",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/leads/7936a3c7-a580-4a40-9ef5-7a7a875360cc/sales-actions/next",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/leads/7936a3c7-a580-4a40-9ef5-7a7a875360cc/qualification/conversation/state",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/leads/7936a3c7-a580-4a40-9ef5-7a7a875360cc/sales-actions/next",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/billing/status",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/brokers/me",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/copilot/suggested-actions",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/leads/7936a3c7-a580-4a40-9ef5-7a7a875360cc",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/copilot/suggested-actions",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/billing/status",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/leads/7936a3c7-a580-4a40-9ef5-7a7a875360cc",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/ai-agent/v1/sessions/session-7936a3c7-a580-4a40-9ef5-7a7a875360cc/history",
+    "status": 401
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/leads/7936a3c7-a580-4a40-9ef5-7a7a875360cc/intelligence",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/leads/7936a3c7-a580-4a40-9ef5-7a7a875360cc/follow-up/state",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/lead-acquisition/attribution/7936a3c7-a580-4a40-9ef5-7a7a875360cc",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/leads/7936a3c7-a580-4a40-9ef5-7a7a875360cc/recommendations",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/ai-agent/v1/sessions/session-7936a3c7-a580-4a40-9ef5-7a7a875360cc/history",
+    "status": 401
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/ai-agent/v1/sessions/session-7936a3c7-a580-4a40-9ef5-7a7a875360cc/qualification",
+    "status": 401
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/leads/7936a3c7-a580-4a40-9ef5-7a7a875360cc/intelligence",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/leads/7936a3c7-a580-4a40-9ef5-7a7a875360cc/follow-up/state",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/lead-acquisition/attribution/7936a3c7-a580-4a40-9ef5-7a7a875360cc",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/ai-agent/v1/sessions/session-7936a3c7-a580-4a40-9ef5-7a7a875360cc/qualification",
+    "status": 401
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/leads/7936a3c7-a580-4a40-9ef5-7a7a875360cc/recommendations",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/leads/7936a3c7-a580-4a40-9ef5-7a7a875360cc/qualification/conversation/state",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/leads/7936a3c7-a580-4a40-9ef5-7a7a875360cc/sales-actions/next",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/leads/7936a3c7-a580-4a40-9ef5-7a7a875360cc/qualification/conversation/state",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/leads/7936a3c7-a580-4a40-9ef5-7a7a875360cc/sales-actions/next",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/brokers/me",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/billing/status",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/copilot/suggested-actions",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/leads/7936a3c7-a580-4a40-9ef5-7a7a875360cc",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/ai-agent/v1/sessions/session-7936a3c7-a580-4a40-9ef5-7a7a875360cc/history",
+    "status": 401
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/lead-acquisition/attribution/7936a3c7-a580-4a40-9ef5-7a7a875360cc",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/leads/7936a3c7-a580-4a40-9ef5-7a7a875360cc/follow-up/state",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/ai-agent/v1/sessions/session-7936a3c7-a580-4a40-9ef5-7a7a875360cc/history",
+    "status": 401
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/leads/7936a3c7-a580-4a40-9ef5-7a7a875360cc/intelligence",
+    "status": 500
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/ai-agent/v1/sessions/session-7936a3c7-a580-4a40-9ef5-7a7a875360cc/qualification",
+    "status": 401
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/leads/7936a3c7-a580-4a40-9ef5-7a7a875360cc/recommendations",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/lead-acquisition/attribution/7936a3c7-a580-4a40-9ef5-7a7a875360cc",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/leads/7936a3c7-a580-4a40-9ef5-7a7a875360cc/follow-up/state",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/ai-agent/v1/sessions/session-7936a3c7-a580-4a40-9ef5-7a7a875360cc/qualification",
+    "status": 401
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/leads/7936a3c7-a580-4a40-9ef5-7a7a875360cc/intelligence",
+    "status": 500
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/leads/7936a3c7-a580-4a40-9ef5-7a7a875360cc/qualification/conversation/state",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/leads/7936a3c7-a580-4a40-9ef5-7a7a875360cc/recommendations",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/leads/7936a3c7-a580-4a40-9ef5-7a7a875360cc/sales-actions/next",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/leads/7936a3c7-a580-4a40-9ef5-7a7a875360cc/qualification/conversation/state",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/leads/7936a3c7-a580-4a40-9ef5-7a7a875360cc/sales-actions/next",
+    "status": 200
+  }
+]

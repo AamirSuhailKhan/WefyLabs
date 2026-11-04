@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="3.477" timestamp="2026-11-02T09:06:13.924577+00:00" hostname="e57666f4c6a2"><testcase classname="app.modules.security.tests.test_local_clamav_engine" name="test_actual_isolated_clam_engine_clean_and_synthetic_signature_detection" time="0.045" /><testcase classname="tests.test_master_native_document_security" name="test_native_document_gates_persist_evidence_and_stop_invalid_parser" time="1.883"><failure message="AttributeError: 'PlainTextParser' object has no attribute 'parser_name'">tests/test_master_native_document_security.py:117: in test_native_document_gates_persist_evidence_and_stop_invalid_parser
+    parsed = await DocumentParsingService(independent).parse_document(
+app/modules/knowledge/parsing/document_parsing_service.py:120: in parse_document
+    f"[PARSING] Using parser: {parser.parser_name} "
+                               ^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'PlainTextParser' object has no attribute 'parser_name'</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,7 @@
+{
+  "workflow_succeeded": false,
+  "error_type": "ProgrammingError",
+  "database_code": "42804",
+  "error": "column \"lead_id\" is of type uuid but expression is of type character varying",
+  "rolled_back": true
+}

@@ -4,12 +4,13 @@ from pydantic import BaseModel
 
 from app.dependencies import get_current_broker
 from app.models.broker import Broker
-from app.core.integrations.provider_interface import IntegrationRegistry
+from app.core.integrations.provider_interface import IntegrationRegistry, IntegrationUnavailable
 
 router = APIRouter(prefix="/integrations", tags=["WefyLabs Integration Platform Engine"])
 
 # --- Schemas ---
 class IntegrationProviderInfo(BaseModel):
+    status: str = "ADAPTER_REQUIRED"
     provider_id: str
     category: str
 
@@ -57,6 +58,8 @@ async def create_calendar_event_endpoint(
             end_time=req.end_time,
             attendees=req.attendees
         )
+    except IntegrationUnavailable as e:
+        raise HTTPException(status_code=503, detail={"code": "ADAPTER_REQUIRED", "message": str(e)})
     except KeyError as e:
         raise HTTPException(status_code=404, detail=str(e))
 
@@ -75,6 +78,8 @@ async def create_signature_request_endpoint(
             document_name=req.document_name,
             signer_email=req.signer_email
         )
+    except IntegrationUnavailable as e:
+        raise HTTPException(status_code=503, detail={"code": "ADAPTER_REQUIRED", "message": str(e)})
     except KeyError as e:
         raise HTTPException(status_code=404, detail=str(e))
 
@@ -95,5 +100,7 @@ async def publish_portal_listing_endpoint(
             price=req.price,
             location=req.location
         )
+    except IntegrationUnavailable as e:
+        raise HTTPException(status_code=503, detail={"code": "ADAPTER_REQUIRED", "message": str(e)})
     except KeyError as e:
         raise HTTPException(status_code=404, detail=str(e))

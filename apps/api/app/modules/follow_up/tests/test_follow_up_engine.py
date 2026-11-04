@@ -278,25 +278,29 @@ class TestNextBestActionEngine:
     """Tests deterministic Next Best Action computation."""
 
     @pytest.mark.asyncio
-    async def test_new_lead_nba(self):
+    async def test_new_lead_nba_collects_missing_requirements(self):
         db = AsyncMock()
         nba_engine = NextBestActionEngine(db)
 
-        lead = Lead(id=uuid.uuid4(), broker_id=uuid.uuid4(), phone="+971501111111", pipeline_stage="new")
+        lead = Lead(id=uuid.uuid4(), broker_id=uuid.uuid4(), organization_id=uuid.uuid4(), phone="+971501111111", pipeline_stage="new")
         nba = await nba_engine.compute_next_best_action(lead)
 
-        assert "greeting" in nba.recommended_action.lower() or "discovery" in nba.recommended_action.lower()
-        assert nba.priority_score >= 90.0
+        assert nba.organization_id == str(lead.organization_id)
+        assert nba.recommended_action == "Ask qualification question"
+        assert "budget_max" in nba.action_reason
+        assert nba.priority_score == 75.0
 
     @pytest.mark.asyncio
-    async def test_viewing_booked_nba(self):
+    async def test_stage_alone_does_not_invent_a_viewing_reminder(self):
         db = AsyncMock()
         nba_engine = NextBestActionEngine(db)
 
-        lead = Lead(id=uuid.uuid4(), broker_id=uuid.uuid4(), phone="+971501111111", pipeline_stage="viewing_booked")
+        lead = Lead(id=uuid.uuid4(), broker_id=uuid.uuid4(), organization_id=uuid.uuid4(), phone="+971501111111", pipeline_stage="viewing_booked")
         nba = await nba_engine.compute_next_best_action(lead)
 
-        assert "viewing reminder" in nba.recommended_action.lower()
+        assert nba.organization_id == str(lead.organization_id)
+        assert nba.recommended_action == "Ask qualification question"
+        assert "budget_max" in nba.action_reason
 
 
 class TestSequenceEngine:

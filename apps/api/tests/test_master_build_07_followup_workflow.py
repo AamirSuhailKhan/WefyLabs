@@ -46,7 +46,7 @@ from __future__ import annotations
 import asyncio
 import uuid
 from datetime import datetime, timedelta, timezone
-from typing import Dict, Any
+from typing import Dict, Any, Optional
 
 import pytest
 import pytest_asyncio
@@ -56,6 +56,7 @@ from sqlalchemy import select
 from app.models import Base
 from app.models.broker import Broker
 from app.models.lead import Lead
+from app.models.organization import Organization, OrganizationMember
 from app.models.crm_models import Task, Commitment, WORK_ITEM_TYPES, WORK_ITEM_SOURCES
 from app.models.follow_up_models import FollowUpPolicy, NextBestAction
 from app.modules.follow_up.work_item_service import WorkItemService
@@ -111,6 +112,10 @@ async def _seed_broker_and_lead(
         password_hash="test_pw_hash",
     )
     db.add(broker)
+    if await db.get(Organization, uuid.UUID(org_id)) is None:
+        db.add(Organization(id=uuid.UUID(org_id), name="Synthetic workflow organization", slug="workflow-" + org_id))
+    await db.flush()
+    db.add(OrganizationMember(organization_id=uuid.UUID(org_id), broker_id=b_id))
 
     now = datetime.now(timezone.utc)
     last_msg = now - timedelta(days=last_message_days_ago) if last_message_days_ago is not None else None
@@ -297,7 +302,7 @@ class TestWorkItemService:
 
         assert item1.id == item2.id
         # Confirm only 1 row exists in DB
-        stmt = select(Task).where(Task.idempotency_key == key)
+        stmt = select(Task).where(Task.idempotency_key == item1.idempotency_key, Task.organization_id == org_id)
         rows = list((await db_session.execute(stmt)).scalars().all())
         assert len(rows) == 1
 

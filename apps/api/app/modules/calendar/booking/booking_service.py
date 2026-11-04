@@ -152,7 +152,7 @@ class BookingService:
                 end_utc=slot_end,
                 description=dto.notes,
                 location=location_str,
-                attendee_emails=[f"{lead.phone}@whatsapp.wefylabs.internal"],
+                attendee_emails=[lead.email] if lead.email else [],
                 virtual_provider=dto.virtual_provider,
                 access_token=access_token
             )
@@ -208,7 +208,7 @@ class BookingService:
                 viewing = Viewing(
                     meeting_id=meeting.id,
                     property_id=str(dto.property_id),
-                    security_preclearance=True
+                    security_preclearance=False
                 )
                 self.db.add(viewing)
 

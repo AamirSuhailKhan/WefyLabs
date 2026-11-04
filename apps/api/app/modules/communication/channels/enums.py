@@ -35,9 +35,11 @@ class Channel(str, Enum):
         repository (``webchat``, ``in_app``, ``whatsapp_cloud``) and returns the
         canonical :class:`Channel`. Unknown values fall back to ``OTHER``.
         """
+        if isinstance(value, cls):
+            return value
         if value is None:
             return cls.OTHER
-        raw = str(value).strip().lower()
+        raw = str(value.value if isinstance(value, Enum) else value).strip().lower()
         aliases = {
             "web": cls.WEB,
             "webchat": cls.WEB,

@@ -64,6 +64,9 @@ class TestAIGatewayTenantIsolation:
     async def test_valid_uuid_passes_isolation_check(self):
         from app.infrastructure.ai_gateway.gateway import AIGateway, OperationStatus
         with patch("app.config.settings") as s:
+            s.AI_PROVIDER = "gemini"
+            s.AI_MODEL = None
+            s.AI_FALLBACK_PROVIDER = None
             s.GEMINI_API_KEY = ""; s.GEMINI_MODEL = "gemini-2.5-flash"; s.GEMINI_LIGHT_MODEL = None
             gw = AIGateway()
             result = await gw.complete(organization_id=_org(), feature="t", messages=[])
@@ -81,6 +84,9 @@ class TestAIGatewayFailClosed:
     async def test_empty_api_key_returns_configuration_required(self):
         from app.infrastructure.ai_gateway.gateway import AIGateway, OperationStatus
         with patch("app.config.settings") as s:
+            s.AI_PROVIDER = "gemini"
+            s.AI_MODEL = None
+            s.AI_FALLBACK_PROVIDER = None
             s.GEMINI_API_KEY = ""; s.GEMINI_MODEL = "gemini-2.5-flash"; s.GEMINI_LIGHT_MODEL = None
             gw = AIGateway()
             result = await gw.complete(organization_id=_org(), feature="f", messages=[])
@@ -92,6 +98,9 @@ class TestAIGatewayFailClosed:
     async def test_placeholder_key_returns_configuration_required(self):
         from app.infrastructure.ai_gateway.gateway import AIGateway, OperationStatus
         with patch("app.config.settings") as s:
+            s.AI_PROVIDER = "gemini"
+            s.AI_MODEL = None
+            s.AI_FALLBACK_PROVIDER = None
             s.GEMINI_API_KEY = "placeholder-key"; s.GEMINI_MODEL = "gemini-2.5-flash"; s.GEMINI_LIGHT_MODEL = None
             gw = AIGateway()
             result = await gw.complete(organization_id=_org(), feature="f", messages=[])
@@ -101,6 +110,9 @@ class TestAIGatewayFailClosed:
     async def test_mock_key_returns_configuration_required(self):
         from app.infrastructure.ai_gateway.gateway import AIGateway, OperationStatus
         with patch("app.config.settings") as s:
+            s.AI_PROVIDER = "gemini"
+            s.AI_MODEL = None
+            s.AI_FALLBACK_PROVIDER = None
             s.GEMINI_API_KEY = "mock-gemini-key"; s.GEMINI_MODEL = "gemini-2.5-flash"; s.GEMINI_LIGHT_MODEL = None
             gw = AIGateway()
             result = await gw.complete(organization_id=_org(), feature="f", messages=[])
@@ -121,6 +133,9 @@ class TestAIGatewayStructuredOutput:
                                 provider="google", model="gemini-2.5-flash", prompt_tokens=5,
                                 completion_tokens=3, latency_ms=100, cost_usd=0.001)
         with patch("app.config.settings") as s:
+            s.AI_PROVIDER = "gemini"
+            s.AI_MODEL = None
+            s.AI_FALLBACK_PROVIDER = None
             s.GEMINI_API_KEY = "real-key"; s.GEMINI_MODEL = "gemini-2.5-flash"; s.GEMINI_LIGHT_MODEL = None
             gw = AIGateway()
             with patch.object(gw, "_build_router") as mb:
@@ -140,6 +155,9 @@ class TestAIGatewayStructuredOutput:
                                 provider="google", model="gemini-2.5-flash",
                                 prompt_tokens=10, completion_tokens=8, latency_ms=200, cost_usd=0.002)
         with patch("app.config.settings") as s:
+            s.AI_PROVIDER = "gemini"
+            s.AI_MODEL = None
+            s.AI_FALLBACK_PROVIDER = None
             s.GEMINI_API_KEY = "real-key"; s.GEMINI_MODEL = "gemini-2.5-flash"; s.GEMINI_LIGHT_MODEL = None
             gw = AIGateway()
             with patch.object(gw, "_build_router") as mb:
@@ -157,6 +175,9 @@ class TestAIGatewayStructuredOutput:
         mock_resp = LLMResponse(content=f"```json\n{json.dumps(payload)}\n```", tool_calls=[],
                                 success=True, provider="google", model="gemini-2.5-flash")
         with patch("app.config.settings") as s:
+            s.AI_PROVIDER = "gemini"
+            s.AI_MODEL = None
+            s.AI_FALLBACK_PROVIDER = None
             s.GEMINI_API_KEY = "real-key"; s.GEMINI_MODEL = "gemini-2.5-flash"; s.GEMINI_LIGHT_MODEL = None
             gw = AIGateway()
             with patch.object(gw, "_build_router") as mb:
@@ -176,30 +197,45 @@ class TestModelRouterPolicy:
     def test_tool_calling_returns_full_model(self):
         from app.infrastructure.ai_gateway.gateway import ModelRouter
         with patch("app.config.settings") as s:
+            s.AI_PROVIDER = "gemini"
+            s.AI_MODEL = None
+            s.AI_FALLBACK_PROVIDER = None
             s.GEMINI_MODEL = "gemini-2.5-pro"; s.GEMINI_LIGHT_MODEL = "gemini-2.5-flash"
             assert ModelRouter().select("completion", tool_calling=True) == "gemini-2.5-pro"
 
     def test_extraction_uses_light_model(self):
         from app.infrastructure.ai_gateway.gateway import ModelRouter
         with patch("app.config.settings") as s:
+            s.AI_PROVIDER = "gemini"
+            s.AI_MODEL = None
+            s.AI_FALLBACK_PROVIDER = None
             s.GEMINI_MODEL = "gemini-2.5-pro"; s.GEMINI_LIGHT_MODEL = "gemini-2.5-flash"
             assert ModelRouter().select("extraction") == "gemini-2.5-flash"
 
     def test_qualification_uses_light_model(self):
         from app.infrastructure.ai_gateway.gateway import ModelRouter
         with patch("app.config.settings") as s:
+            s.AI_PROVIDER = "gemini"
+            s.AI_MODEL = None
+            s.AI_FALLBACK_PROVIDER = None
             s.GEMINI_MODEL = "gemini-2.5-pro"; s.GEMINI_LIGHT_MODEL = "gemini-2.5-flash"
             assert ModelRouter().select("qualification") == "gemini-2.5-flash"
 
     def test_generation_uses_full_model(self):
         from app.infrastructure.ai_gateway.gateway import ModelRouter
         with patch("app.config.settings") as s:
+            s.AI_PROVIDER = "gemini"
+            s.AI_MODEL = None
+            s.AI_FALLBACK_PROVIDER = None
             s.GEMINI_MODEL = "gemini-2.5-pro"; s.GEMINI_LIGHT_MODEL = "gemini-2.5-flash"
             assert ModelRouter().select("generation") == "gemini-2.5-pro"
 
     def test_no_light_model_falls_back_to_full(self):
         from app.infrastructure.ai_gateway.gateway import ModelRouter
         with patch("app.config.settings") as s:
+            s.AI_PROVIDER = "gemini"
+            s.AI_MODEL = None
+            s.AI_FALLBACK_PROVIDER = None
             s.GEMINI_MODEL = "gemini-2.5-flash"; s.GEMINI_LIGHT_MODEL = None
             assert ModelRouter().select("extraction") == "gemini-2.5-flash"
 
@@ -519,6 +555,9 @@ class TestAIGatewayObservability:
         from sqlalchemy import text
         org_id = _org()
         with patch("app.config.settings") as s:
+            s.AI_PROVIDER = "gemini"
+            s.AI_MODEL = None
+            s.AI_FALLBACK_PROVIDER = None
             s.GEMINI_API_KEY = ""; s.GEMINI_MODEL = "gemini-2.5-flash"; s.GEMINI_LIGHT_MODEL = None
             gw = AIGateway(db=db_session)
             result = await gw.complete(organization_id=org_id, feature="obs_test", messages=[])
@@ -542,6 +581,9 @@ class TestAIGatewayObservability:
                                 model="gemini-2.5-flash", prompt_tokens=10,
                                 completion_tokens=5, latency_ms=150, cost_usd=0.001)
         with patch("app.config.settings") as s:
+            s.AI_PROVIDER = "gemini"
+            s.AI_MODEL = None
+            s.AI_FALLBACK_PROVIDER = None
             s.GEMINI_API_KEY = "real-key"; s.GEMINI_MODEL = "gemini-2.5-flash"; s.GEMINI_LIGHT_MODEL = None
             gw = AIGateway(db=db_session)
             with patch.object(gw, "_build_router") as mb:
@@ -567,6 +609,9 @@ class TestCrossTenantIsolation:
     async def test_each_org_gets_unique_request_id(self):
         from app.infrastructure.ai_gateway.gateway import AIGateway
         with patch("app.config.settings") as s:
+            s.AI_PROVIDER = "gemini"
+            s.AI_MODEL = None
+            s.AI_FALLBACK_PROVIDER = None
             s.GEMINI_API_KEY = ""; s.GEMINI_MODEL = "gemini-2.5-flash"; s.GEMINI_LIGHT_MODEL = None
             gw = AIGateway()
             r_a = await gw.complete(organization_id=_org(), feature="t", messages=[])
@@ -579,6 +624,9 @@ class TestCrossTenantIsolation:
         from sqlalchemy import text
         org_a = _org(); org_b = _org()
         with patch("app.config.settings") as s:
+            s.AI_PROVIDER = "gemini"
+            s.AI_MODEL = None
+            s.AI_FALLBACK_PROVIDER = None
             s.GEMINI_API_KEY = ""; s.GEMINI_MODEL = "gemini-2.5-flash"; s.GEMINI_LIGHT_MODEL = None
             gw = AIGateway(db=db_session)
             r_a = await gw.complete(organization_id=org_a, feature="iso_a", messages=[])

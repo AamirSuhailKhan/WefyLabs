@@ -1,0 +1,15 @@
+{
+  "valid_cases": 16,
+  "invalid_cases_rejected": 25,
+  "currency_cases": 7,
+  "currency_conflicts_rejected": 5,
+  "application_imported": false,
+  "database_used": false,
+  "production_applied": false,
+  "remaining": [
+    "native bigint capacity confirmation",
+    "DTO and intake integration",
+    "parent scope checks",
+    "native HTTP regression"
+  ]
+}

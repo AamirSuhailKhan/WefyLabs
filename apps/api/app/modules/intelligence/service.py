@@ -279,14 +279,14 @@ class IntelligenceService:
                 ai_usage_patterns={},
                 workflow_patterns={},
                 objection_patterns={},
-                data_coverage_score=Decimal("1.0"),
-                outcome_density_score=Decimal("1.0"),
-                learning_loop_maturity="FOUNDATIONAL",
+                data_coverage_score=None,
+                outcome_density_score=None,
+                learning_loop_maturity="INITIAL",
                 total_outcomes_sampled=0,
                 total_learning_events=0,
-                derived_from_period_start=now - timedelta(days=30),
-                derived_from_period_end=now,
-                last_computed_at=now,
+                derived_from_period_start=None,
+                derived_from_period_end=None,
+                last_computed_at=None,
                 created_at=now,
                 updated_at=now,
             )
@@ -681,7 +681,8 @@ class IntelligenceService:
         if not variants:
             raise ValueError(f"No variants for experiment {experiment_id}")
 
-        hash_val = int(hashlib.md5(f"{experiment_id}:{entity_id}".encode()).hexdigest(), 16) % 100
+        # Non-security allocation hash: preserve previously assigned experiment buckets.
+        hash_val = int(hashlib.md5(f"{experiment_id}:{entity_id}".encode(), usedforsecurity=False).hexdigest(), 16) % 100
         cum_weight = 0
         chosen_variant = variants[0]
         for v in variants:
@@ -997,59 +998,9 @@ class IntelligenceService:
 
     # ─── 8. Intelligence Snapshots & Insights ───────────────────────────────
 
-    async def generate_intelligence_snapshot(
-        self,
-        session: AsyncSession,
-        org_id: str,
-        period_type: str = "DAILY",
-    ) -> IntelligenceSnapshot:
-        now = datetime.now(timezone.utc)
-        start_date = now - timedelta(days=1 if period_type == "DAILY" else 30)
-
-        outcomes_q = select(OutcomeEvent).where(
-            and_(
-                OutcomeEvent.organization_id == org_id,
-                OutcomeEvent.occurred_at >= start_date,
-            )
-        )
-        outcomes = list((await session.execute(outcomes_q)).scalars().all())
-
-        leads_count = sum(1 for o in outcomes if o.entity_type == OutcomeEntityType.LEAD.value)
-        bookings_count = sum(1 for o in outcomes if o.event_type == OutcomeEventType.BOOKING_CREATED.value)
-        revenue_total = sum((o.revenue_impact or Decimal("0")) for o in outcomes if o.event_type == OutcomeEventType.REVENUE_REALIZED.value)
-
-        actions_q = select(AIActionOutcome).where(
-            and_(
-                AIActionOutcome.organization_id == org_id,
-                AIActionOutcome.captured_at >= start_date,
-            )
-        )
-        ai_actions = list((await session.execute(actions_q)).scalars().all())
-        total_ai = len(ai_actions)
-        accepted_ai = sum(1 for a in ai_actions if a.human_decision == "ACCEPTED")
-        ai_rate = round(accepted_ai / total_ai, 4) if total_ai > 0 else 0.0
-
-        snapshot = IntelligenceSnapshot(
-            id=str(uuid.uuid4()),
-            organization_id=org_id,
-            period_type=period_type,
-            period_start=start_date,
-            period_end=now,
-            funnel_metrics={"total_leads": leads_count, "bookings": bookings_count},
-            channel_metrics={"whatsapp": len(outcomes)},
-            ai_metrics={"total_ai_actions": total_ai, "acceptance_rate": ai_rate},
-            revenue_metrics={"total_revenue": str(revenue_total)},
-            data_quality_metrics={"score": 0.98},
-            trend_direction="STABLE",
-            anomaly_count=0,
-            source_event_count=len(outcomes),
-            source_event_min_id=outcomes[0].id if outcomes else None,
-            source_event_max_id=outcomes[-1].id if outcomes else None,
-            computed_at=now,
-        )
-        session.add(snapshot)
-        await session.flush()
-        return snapshot
+    async def generate_intelligence_snapshot(self, session: AsyncSession, org_id: str, period_type: str = "DAILY", as_of: Optional[datetime] = None) -> IntelligenceSnapshot:
+        from app.modules.intelligence.periodic import generate_snapshot
+        return await generate_snapshot(session, org_id, period_type, as_of)
 
     async def generate_actionable_insights(
         self,
@@ -1119,109 +1070,9 @@ class IntelligenceService:
 
     # ─── 9. Data Quality & Drift ────────────────────────────────────────────
 
-    async def scan_data_quality(
-        self,
-        session: AsyncSession,
-        org_id: str,
-    ) -> DataQualityReportResponse:
-        issues: List[DataQualityIssue] = []
-        now = datetime.now(timezone.utc)
-
-        # 1. Missing Source Attribution on Outcome Events
-        missing_q = select(OutcomeEvent).where(
-            and_(
-                OutcomeEvent.organization_id == org_id,
-                OutcomeEvent.channel.is_(None),
-            )
-        ).limit(10)
-        missing_records = list((await session.execute(missing_q)).scalars().all())
-
-        for r in missing_records:
-            issue = DataQualityIssue(
-                id=str(uuid.uuid4()),
-                organization_id=org_id,
-                issue_type=DataQualityIssueType.MISSING_SOURCE_ATTRIBUTION.value,
-                severity="LOW",
-                entity_type="outcome_event",
-                entity_id=r.id,
-                description="Outcome event lacks acquisition channel attribution.",
-                detection_method="SCHEMA_SCAN",
-                dimension="COMPLETENESS",
-                is_resolved=False,
-                resolved_at=None,
-                resolved_by=None,
-                resolution_notes=None,
-                detected_at=now,
-            )
-            session.add(issue)
-            issues.append(issue)
-
-        # 2. Duplicate Leads (Phone collisions within organization)
-        try:
-            from app.models.lead import Lead
-            dup_q = (
-                select(Lead.phone, func.count(Lead.id))
-                .where(
-                    and_(
-                        Lead.organization_id == uuid.UUID(org_id),
-                        Lead.deleted_at.is_(None),
-                    )
-                )
-                .group_by(Lead.phone)
-                .having(func.count(Lead.id) > 1)
-                .limit(5)
-            )
-            dup_results = (await session.execute(dup_q)).all()
-            for phone, count in dup_results:
-                issue = DataQualityIssue(
-                    id=str(uuid.uuid4()),
-                    organization_id=org_id,
-                    issue_type=DataQualityIssueType.DUPLICATE_LEAD.value,
-                    severity="HIGH",
-                    entity_type="leads",
-                    entity_id=f"phone_{phone}",
-                    description=f"Duplicate lead detected: phone {phone} has {count} active records.",
-                    detection_method="EXACT_FIELD_COLLISION",
-                    dimension="UNIQUENESS",
-                    is_resolved=False,
-                    detected_at=now,
-                )
-                session.add(issue)
-                issues.append(issue)
-        except Exception as e:
-            logger.warning(f"[DataQuality] Lead duplicate check non-fatal error: {e}")
-
-        await session.flush()
-
-        unresolved_count = len(issues)
-        high_count = sum(1 for i in issues if i.severity == "HIGH")
-        med_count = sum(1 for i in issues if i.severity == "MEDIUM")
-        low_count = sum(1 for i in issues if i.severity == "LOW")
-        score = max(0.4, 1.0 - (high_count * 0.15 + med_count * 0.08 + low_count * 0.03))
-
-        issue_dtos = [
-            DataQualityIssueResponse(
-                id=i.id,
-                organization_id=i.organization_id,
-                issue_type=i.issue_type,
-                affected_table=i.entity_type,
-                affected_record_id=i.entity_id,
-                severity=i.severity,
-                description=i.description,
-                is_resolved=i.is_resolved,
-                created_at=i.detected_at,
-            )
-            for i in issues
-        ]
-        return DataQualityReportResponse(
-            overall_quality_score=round(score, 2),
-            total_issues=len(issues),
-            unresolved_issues=unresolved_count,
-            issues_by_severity={"HIGH": high_count, "MEDIUM": med_count, "LOW": low_count},
-            recent_issues=issue_dtos,
-        )
-
-    # ─── 10. Policy & Model Registry with Promotion Gates ───────────────────
+    async def scan_data_quality(self, session: AsyncSession, org_id: str) -> DataQualityReportResponse:
+        from app.modules.intelligence.periodic import scan_quality
+        return await scan_quality(session, org_id)
 
     async def register_policy_entry(
         self,

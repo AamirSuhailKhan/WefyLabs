@@ -244,6 +244,8 @@ from app.presentation.api.v1.knowledge import router as knowledge_router
 from app.modules.calendar.router import router as calendar_router
 
 # Mount Routers under /api/v1
+from app.presentation.api.v1.storage import router as storage_router
+app.include_router(storage_router, prefix=settings.API_V1_STR)
 app.include_router(health_router)
 app.include_router(health_router, prefix=settings.API_V1_STR)
 app.include_router(auth_router, prefix=settings.API_V1_STR)

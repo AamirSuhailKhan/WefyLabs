@@ -20,9 +20,12 @@ from typing import List, Optional, Dict, Any
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, desc
+from sqlalchemy.orm import selectinload
+from sqlalchemy.exc import IntegrityError
+from app.services.rbac_service import require_permission
 
 from app.database import get_db
-from app.dependencies import get_current_broker
+from app.dependencies import get_current_broker, get_current_tenant
 from app.models.broker import Broker
 from app.models.lead import Lead
 from app.models.deal_models import Deal, DealStage
@@ -56,11 +59,22 @@ from app.modules.sales_pipeline.dto import (
     RevenueEventResponse,
 )
 
-router = APIRouter(prefix="", tags=["Sales Pipeline & Deal Execution OS"])
+router = APIRouter(prefix="", tags=["Sales Pipeline & Deal Execution OS"], dependencies=[Depends(get_current_tenant)])
+
+
+def _shortlist_response(row):
+    snapshot = row.property_snapshot or {}
+    property_id = row.property_listing_id or row.unit_id or row.project_id
+    return ShortlistResponse(
+        id=str(row.id), opportunity_id=str(row.deal_id), property_id=str(property_id),
+        status=row.status, interest_level=snapshot.get("interest_level", "not_recorded"),
+        client_reaction=snapshot.get("client_reaction"), is_primary=bool(snapshot.get("is_primary", False)),
+        dismissal_reason=row.dismissal_reason, created_at=row.created_at, updated_at=row.updated_at,
+    )
 
 
 def _get_org_id(broker: Broker) -> uuid.UUID:
-    return broker.organization_id if broker.organization_id else broker.id
+    return uuid.UUID(str(broker.organization_id or broker.id))
 
 
 async def _resolve_deal(db: AsyncSession, org_id: uuid.UUID, broker_id: uuid.UUID, target_id: uuid.UUID) -> Deal:
@@ -77,7 +91,8 @@ async def _resolve_deal(db: AsyncSession, org_id: uuid.UUID, broker_id: uuid.UUI
         return deal
 
     # 3. If target_id is a Lead.id but has no deal yet, auto-create one
-    lead_res = await db.execute(select(Lead).where(Lead.id == target_id, Lead.deleted_at.is_(None)))
+    from app.infrastructure.tenancy.scope import tenant_lead_filter
+    lead_res = await db.execute(select(Lead).where(Lead.id == target_id, Lead.deleted_at.is_(None), tenant_lead_filter(org_id, broker_id)))
     lead = lead_res.scalars().first()
     if lead:
         from app.modules.deals.services.deal_service import DealService
@@ -174,14 +189,16 @@ async def create_pipeline(
     svc = PipelineConfigService(db)
     try:
         pipeline = await svc.create_pipeline(
-            org_id=org_id,
+            organization_id=org_id,
             name=req.name,
             pipeline_type=req.pipeline_type,
             description=req.description,
             is_default=req.is_default,
             stages=req.stages,
         )
-        return pipeline
+        await db.commit()
+        await db.refresh(pipeline, ["stage_configs"])
+        return PipelineResponse.model_validate(pipeline)
     except SalesPipelineError as e:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
 
@@ -194,7 +211,10 @@ async def list_pipelines(
     """List all active sales pipelines for the tenant."""
     org_id = _get_org_id(broker)
     svc = PipelineConfigService(db)
-    return await svc.list_pipelines(org_id)
+    pipelines = await svc.list_pipelines(org_id)
+    for pipeline in pipelines:
+        await db.refresh(pipeline, ["stage_configs"])
+    return [PipelineResponse.model_validate(pipeline) for pipeline in pipelines]
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -214,13 +234,14 @@ async def advance_opportunity_stage(
     try:
         deal = await svc.advance_stage(
             deal_id=deal_id,
-            org_id=org_id,
+            organization_id=org_id,
             target_stage=req.target_stage,
-            broker_id=broker.id,
+            changed_by_id=str(broker.id),
             evidence=req.evidence,
             reason=req.reason,
             idempotency_key=req.idempotency_key,
         )
+        await db.commit()
         return {
             "id": str(deal.id),
             "current_stage": deal.current_stage,
@@ -248,13 +269,14 @@ async def mark_opportunity_lost(
     try:
         deal = await svc.mark_lost(
             deal_id=deal_id,
-            org_id=org_id,
-            broker_id=broker.id,
-            lost_reason=req.lost_reason,
-            competitor_name=req.competitor_name,
-            details=req.details,
+            organization_id=org_id,
+            changed_by_id=str(broker.id),
+            lost_reason_type=req.lost_reason,
+            lost_to_competitor=req.competitor_name,
+            lost_reason_detail=req.details,
             idempotency_key=req.idempotency_key,
         )
+        await db.commit()
         return {
             "id": str(deal.id),
             "status": deal.status,
@@ -277,7 +299,8 @@ async def get_opportunity_timeline(
     org_id = _get_org_id(broker)
     svc = OpportunityStageService(db)
     try:
-        return await svc.get_stage_history(deal_id=deal_id, org_id=org_id)
+        rows = await svc.get_stage_history(deal_id=deal_id, organization_id=org_id)
+        return [OpportunityStageHistoryResponse.model_validate(row) for row in rows]
     except TenantViolation:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Cross-tenant access forbidden")
     except SalesPipelineError as e:
@@ -299,7 +322,8 @@ async def get_opportunity_shortlist(
     org_id = _get_org_id(broker)
     svc = PropertyShortlistService(db)
     try:
-        return await svc.get_shortlist(deal_id=deal_id, org_id=org_id, status=status_filter)
+        rows = await svc.get_shortlist(deal_id=deal_id, organization_id=org_id)
+        return [_shortlist_response(row) for row in rows if status_filter is None or row.status == status_filter]
     except TenantViolation:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Cross-tenant access forbidden")
     except SalesPipelineError as e:
@@ -317,15 +341,22 @@ async def add_property_to_shortlist(
     org_id = _get_org_id(broker)
     svc = PropertyShortlistService(db)
     try:
-        return await svc.add_to_shortlist(
+        from app.models.property_models import PropertyListing
+        from app.infrastructure.tenancy.scope import property_belongs_to_tenant
+        await OpportunityStageService(db)._get_deal(deal_id, org_id)
+        listing = await db.get(PropertyListing, req.property_id)
+        if listing is None or listing.deleted_at is not None or not property_belongs_to_tenant(listing, uuid.UUID(str(org_id)), broker.id):
+            raise HTTPException(status_code=404, detail="Property not found in this organization")
+        row = await svc.add_to_shortlist(
             deal_id=deal_id,
-            org_id=org_id,
-            property_id=uuid.UUID(req.property_id),
-            interest_level=req.interest_level,
-            client_reaction=req.client_reaction,
-            is_primary=req.is_primary,
+            organization_id=org_id,
+            property_listing_id=req.property_id,
+            added_by_id=str(broker.id),
+            property_snapshot={"interest_level": req.interest_level, "client_reaction": req.client_reaction, "is_primary": req.is_primary},
             notes=req.notes,
         )
+        await db.commit()
+        return _shortlist_response(row)
     except TenantViolation:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Cross-tenant access forbidden")
     except SalesPipelineError as e:
@@ -625,7 +656,7 @@ async def create_booking_intent(
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
 
 
-@router.post("/holds", response_model=UnitHoldResponse, status_code=status.HTTP_201_CREATED)
+@router.post("/holds", response_model=UnitHoldResponse, status_code=status.HTTP_201_CREATED, dependencies=[Depends(require_permission("deals:update"))])
 async def create_unit_hold(
     req: UnitHoldCreateRequest,
     opportunity_id: uuid.UUID = Query(...),
@@ -636,21 +667,33 @@ async def create_unit_hold(
     org_id = _get_org_id(broker)
     svc = UnitHoldService(db)
     try:
-        return await svc.create_hold(
+        hold = await svc.create_hold(
             deal_id=opportunity_id,
-            org_id=org_id,
-            property_id=uuid.UUID(req.property_id),
-            unit_id=uuid.UUID(req.unit_id) if req.unit_id else None,
-            ttl_minutes=req.ttl_minutes,
+            organization_id=org_id,
+            property_id=req.property_id,
+            unit_id=req.unit_id,
+            created_by_id=str(broker.id),
+            hold_hours=req.ttl_minutes / 60,
             idempotency_key=req.idempotency_key,
         )
+        await db.commit()
+        return UnitHoldResponse(
+            id=str(hold.id), organization_id=str(hold.organization_id),
+            opportunity_id=str(hold.deal_id), unit_id=str(hold.unit_id),
+            property_id=str(req.property_id) if req.property_id else None,
+            status=hold.status, expires_at=hold.expires_at,
+            released_at=hold.released_at, created_at=hold.created_at,
+        )
+    except IntegrityError:
+        await db.rollback()
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="The unit or retry key is already in use.")
     except TenantViolation:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Cross-tenant access forbidden")
     except SalesPipelineError as e:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(e))
 
 
-@router.post("/holds/{hold_id}/release", response_model=UnitHoldResponse)
+@router.post("/holds/{hold_id}/release", response_model=UnitHoldResponse, dependencies=[Depends(require_permission("deals:update"))])
 async def release_unit_hold(
     hold_id: uuid.UUID,
     db: AsyncSession = Depends(get_db),
@@ -660,7 +703,14 @@ async def release_unit_hold(
     org_id = _get_org_id(broker)
     svc = UnitHoldService(db)
     try:
-        return await svc.release_hold(hold_id=hold_id, org_id=org_id)
+        hold = await svc.release_hold(hold_id=hold_id, organization_id=org_id, released_by_id=str(broker.id))
+        await db.commit()
+        return UnitHoldResponse(
+            id=str(hold.id), organization_id=str(hold.organization_id),
+            opportunity_id=str(hold.deal_id), unit_id=str(hold.unit_id),
+            status=hold.status, expires_at=hold.expires_at,
+            released_at=hold.released_at, created_at=hold.created_at,
+        )
     except TenantViolation:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Cross-tenant access forbidden")
     except SalesPipelineError as e:
@@ -679,7 +729,7 @@ async def list_open_reconciliation_tasks(
     """List open reconciliation issues for audit and operations desk."""
     org_id = _get_org_id(broker)
     svc = BookingReconciliationService(db)
-    return await svc.list_open_tasks(org_id)
+    return [ReconciliationTaskResponse.model_validate(row) for row in await svc.list_open_tasks(org_id)]
 
 
 @router.post("/reconciliation/tasks/{task_id}/resolve", response_model=ReconciliationTaskResponse)
@@ -693,12 +743,14 @@ async def resolve_reconciliation_task(
     org_id = _get_org_id(broker)
     svc = BookingReconciliationService(db)
     try:
-        return await svc.resolve_task(
+        task = await svc.resolve_task(
             task_id=task_id,
-            org_id=org_id,
-            resolved_by=broker.id,
+            organization_id=org_id,
+            resolved_by_id=str(broker.id),
             resolution_notes=req.resolution_notes,
         )
+        await db.commit()
+        return ReconciliationTaskResponse.model_validate(task)
     except TenantViolation:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Cross-tenant access forbidden")
     except SalesPipelineError as e:
@@ -715,4 +767,4 @@ async def get_opportunity_revenue_events(
     org_id = _get_org_id(broker)
     deal = await _resolve_deal(db, org_id, broker.id, deal_id)
     svc = RevenueEventService(db)
-    return await svc.get_events_for_deal(deal_id=deal.id, organization_id=org_id)
+    return [RevenueEventResponse.model_validate(row) for row in await svc.get_events_for_deal(deal_id=deal.id, organization_id=org_id)]

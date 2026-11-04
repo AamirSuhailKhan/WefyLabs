@@ -30,6 +30,9 @@ _ROLE_HIERARCHY = {
     "MANAGER": 2,
     "ADMIN": 3,
     "SUPER_ADMIN": 4,
+    "OWNER": 3,
+    "SALES": 1, "MARKETING": 1, "FINANCE": 1,
+    "ANALYST": 1, "SUPPORT": 1, "READ_ONLY": 1, "INTERNAL": 1,
 }
 
 # Minimum role required per visibility level
@@ -51,6 +54,11 @@ class KnowledgePermissionService:
     def __init__(self, db: AsyncSession):
         self.db = db
 
+    @staticmethod
+    def visibility_levels(role: str):
+        rank = _ROLE_HIERARCHY.get((role or "").upper())
+        return [] if rank is None else [level for level, minimum in _VISIBILITY_MIN_ROLE.items() if rank >= minimum]
+
     async def filter_results(
         self,
         results: List[Dict[str, Any]],
@@ -63,7 +71,7 @@ class KnowledgePermissionService:
         Returns only the results the caller is allowed to see.
         """
         is_customer_facing = channel in ("customer_facing", "whatsapp", "telegram", "website")
-        caller_rank = _ROLE_HIERARCHY.get(role.upper(), 1)
+        caller_rank = _ROLE_HIERARCHY.get((role or "").upper(), -1)
 
         allowed = []
         denied = 0
@@ -73,12 +81,12 @@ class KnowledgePermissionService:
 
             # ── Layer 1: Tenant isolation ─────────────────────────────────────
             result_org = result.get("organization_id") or metadata.get("organization_id")
-            if result_org and result_org != organization_id:
+            if not result_org or str(result_org) != str(organization_id):
                 denied += 1
                 continue
 
             # ── Layer 2: AI allowed ───────────────────────────────────────────
-            if not metadata.get("ai_allowed", True):
+            if not metadata.get("ai_allowed", False):
                 denied += 1
                 continue
 
@@ -89,7 +97,7 @@ class KnowledgePermissionService:
 
             # ── Layer 4: Visibility check ─────────────────────────────────────
             visibility = metadata.get("visibility", "INTERNAL")
-            min_rank = _VISIBILITY_MIN_ROLE.get(visibility, 1)
+            min_rank = _VISIBILITY_MIN_ROLE.get(visibility, 1000)
             if caller_rank < min_rank:
                 denied += 1
                 continue
@@ -129,8 +137,8 @@ class KnowledgePermissionService:
         if not doc:
             return False
 
-        caller_rank = _ROLE_HIERARCHY.get(role.upper(), 0)
+        caller_rank = _ROLE_HIERARCHY.get(role.upper(), -1)
         visibility = doc.visibility or "INTERNAL"
-        min_rank = _VISIBILITY_MIN_ROLE.get(visibility, 1)
+        min_rank = _VISIBILITY_MIN_ROLE.get(visibility, 1000)
 
         return caller_rank >= min_rank

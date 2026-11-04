@@ -7,6 +7,10 @@ class IntegrationEvent(BaseModel):
     event_type: str
     payload: Dict[str, Any]
 
+class IntegrationUnavailable(RuntimeError):
+    """A legacy integration has no configured, tenant-aware execution adapter."""
+
+
 class BaseProvider(ABC):
     """Abstract Base Class for all BeetleLabs Integration Providers."""
     
@@ -58,7 +62,7 @@ class GoogleCalendarProvider(CalendarProvider):
     def category(self) -> str: return "calendar"
 
     async def create_event(self, title: str, start_time: str, end_time: str, attendees: List[str]) -> Dict[str, Any]:
-        return {"status": "success", "provider": self.provider_id, "event_id": f"gcal_{title.replace(' ', '_')}"}
+        raise IntegrationUnavailable(f"{self.provider_id} requires a connected execution adapter. Use the configured calendar, messaging or billing workflow.")
 
 class OutlookCalendarProvider(CalendarProvider):
     @property
@@ -67,7 +71,7 @@ class OutlookCalendarProvider(CalendarProvider):
     def category(self) -> str: return "calendar"
 
     async def create_event(self, title: str, start_time: str, end_time: str, attendees: List[str]) -> Dict[str, Any]:
-        return {"status": "success", "provider": self.provider_id, "event_id": f"outlook_{title.replace(' ', '_')}"}
+        raise IntegrationUnavailable(f"{self.provider_id} requires a connected execution adapter. Use the configured calendar, messaging or billing workflow.")
 
 class WhatsAppProvider(MessagingProvider):
     @property
@@ -76,7 +80,7 @@ class WhatsAppProvider(MessagingProvider):
     def category(self) -> str: return "messaging"
 
     async def send_message(self, recipient: str, text_content: str) -> Dict[str, Any]:
-        return {"status": "sent", "provider": self.provider_id, "recipient": recipient}
+        raise IntegrationUnavailable(f"{self.provider_id} requires a connected execution adapter. Use the configured calendar, messaging or billing workflow.")
 
 class TwilioSMSProvider(MessagingProvider):
     @property
@@ -85,7 +89,7 @@ class TwilioSMSProvider(MessagingProvider):
     def category(self) -> str: return "messaging"
 
     async def send_message(self, recipient: str, text_content: str) -> Dict[str, Any]:
-        return {"status": "sent", "provider": self.provider_id, "recipient": recipient}
+        raise IntegrationUnavailable(f"{self.provider_id} requires a connected execution adapter. Use the configured calendar, messaging or billing workflow.")
 
 class StripePaymentProvider(PaymentProvider):
     @property
@@ -94,7 +98,7 @@ class StripePaymentProvider(PaymentProvider):
     def category(self) -> str: return "payment"
 
     async def create_payment_link(self, amount: float, currency: str, description: str) -> Dict[str, Any]:
-        return {"status": "created", "provider": self.provider_id, "url": f"https://checkout.stripe.com/pay/{description[:10]}"}
+        raise IntegrationUnavailable(f"{self.provider_id} requires a connected execution adapter. Use the configured calendar, messaging or billing workflow.")
 
 class RazorpayPaymentProvider(PaymentProvider):
     @property
@@ -103,7 +107,7 @@ class RazorpayPaymentProvider(PaymentProvider):
     def category(self) -> str: return "payment"
 
     async def create_payment_link(self, amount: float, currency: str, description: str) -> Dict[str, Any]:
-        return {"status": "created", "provider": self.provider_id, "url": f"https://rzp.io/i/{description[:10]}"}
+        raise IntegrationUnavailable(f"{self.provider_id} requires a connected execution adapter. Use the configured calendar, messaging or billing workflow.")
 
 class DocuSignProvider(SignatureProvider):
     @property
@@ -112,7 +116,7 @@ class DocuSignProvider(SignatureProvider):
     def category(self) -> str: return "e_signature"
 
     async def create_signature_request(self, document_name: str, signer_email: str) -> Dict[str, Any]:
-        return {"status": "sent", "provider": self.provider_id, "envelope_id": f"ds_{document_name.replace(' ', '_')}"}
+        raise IntegrationUnavailable(f"{self.provider_id} requires a connected execution adapter. Use the configured calendar, messaging or billing workflow.")
 
 class PropertyFinderSyndicationProvider(PortalSyndicationProvider):
     @property
@@ -121,7 +125,7 @@ class PropertyFinderSyndicationProvider(PortalSyndicationProvider):
     def category(self) -> str: return "portal_syndication"
 
     async def publish_listing(self, property_id: str, title: str, price: float, location: str) -> Dict[str, Any]:
-        return {"status": "published", "provider": self.provider_id, "portal_ref": f"pf_{property_id}"}
+        raise IntegrationUnavailable(f"{self.provider_id} requires a connected execution adapter. Use the configured calendar, messaging or billing workflow.")
 
 
 class IntegrationRegistry:

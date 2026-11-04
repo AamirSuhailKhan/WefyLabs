@@ -1,0 +1,16 @@
+[
+  {
+    "file": "apps\\api\\app\\modules\\autonomous_loop\\router.py",
+    "line": 93,
+    "endpoint": "get_automation_state",
+    "call": "model_dump",
+    "problem": "missing method"
+  },
+  {
+    "file": "apps\\api\\app\\modules\\discovery\\router.py",
+    "line": 511,
+    "endpoint": "get_discovery_dashboard_metrics",
+    "call": "model_dump",
+    "problem": "missing method"
+  }
+]

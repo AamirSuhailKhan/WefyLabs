@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="11" time="16.438" timestamp="2026-11-01T09:32:49.464572+05:30" hostname="LAPTOP-MCIDT71B"><testcase classname="tests.test_master_periodic_analytics" name="test_completed_utc_periods_are_stable_and_validate_timezone_and_kind" time="0.001" /><testcase classname="tests.test_master_periodic_analytics" name="test_snapshot_counts_unique_entities_actual_channels_and_separate_currencies" time="2.476" /><testcase classname="tests.test_master_periodic_analytics" name="test_quality_measures_all_events_without_repeated_issue_rows_or_score_floor" time="1.786" /><testcase classname="tests.test_master_periodic_analytics" name="test_no_data_has_unknown_quality_and_no_invented_channel_or_trend" time="1.734" /><testcase classname="tests.test_master_periodic_analytics" name="test_feedback_summary_uses_verified_tenant_sources_and_remains_descriptive" time="1.792" /><testcase classname="tests.test_master_periodic_analytics" name="test_periodic_pages_cover_each_real_tenant_once_and_exclude_deleted" time="2.143" /><testcase classname="tests.test_master_periodic_analytics" name="test_snapshot_quality_and_profile_http_contracts_commit_before_return" time="1.996" /><testcase classname="tests.test_master_native_delivery" name="test_native_delivery_serializes_independent_event_loops_and_keeps_real_parents[sent]" time="0.953" /><testcase classname="tests.test_master_native_delivery" name="test_native_delivery_serializes_independent_event_loops_and_keeps_real_parents[failed]" time="0.464" /><testcase classname="tests.test_master_native_delivery" name="test_native_delivery_serializes_independent_event_loops_and_keeps_real_parents[scheduled]" time="0.477" /><testcase classname="tests.test_master_native_analytics" name="test_native_concurrent_snapshot_http_and_independent_database_proof" time="0.368"><failure message="sqlalchemy.exc.ProgrammingError: (sqlalchemy.dialects.postgresql.asyncpg.ProgrammingError) &lt;class 'asyncpg.exceptions.GroupingError'&gt;: column &quot;outcome_events.channel&quot; must appear in the GROUP BY clause or be used in an aggregate function&#10;[SQL: SELECT coalesce(nullif(lower(trim(outcome_events.channel)), $1::VARCHAR), $2::VARCHAR) AS coalesce_1, count(*) AS count_1 &#10;FROM outcome_events &#10;WHERE outcome_events.organization_id = $3::VARCHAR AND outcome_events.occurred_at &gt;= $4::TIMESTAMP WITH TIME ZONE AND outcome_events.occurred_at &lt; $5::TIMESTAMP WITH TIME ZONE GROUP BY coalesce(nullif(lower(trim(outcome_events.channel)), $6::VARCHAR), $7::VARCHAR)]&#10;[parameters: ('', 'unattributed', '277a1ad3-5dfd-4da2-a8ac-7bafa815f7e3', datetime.datetime(2026, 10, 31, 0, 0, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 11, 1, 0, 0, tzinfo=datetime.timezone.utc), '', 'unattributed')]&#10;(Background on this error at: https://sqlalche.me/e/20/f405)">C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:526: in _prepare_and_execute
+    prepared_stmt, attributes = await adapt_connection._prepare(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:773: in _prepare
+    prepared_stmt = await self._connection.prepare(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\asyncpg\connection.py:638: in prepare
+    return await self._prepare(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\asyncpg\connection.py:657: in _prepare
+    stmt = await self._get_statement(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\asyncpg\connection.py:443: in _get_statement
+    statement = await self._protocol.prepare(
+asyncpg/protocol/protocol.pyx:165: in prepare
+    ???
+E   asyncpg.exceptions.GroupingError: column "outcome_events.channel" must appear in the GROUP BY clause or be used in an aggregate function
+
+The above exception was the direct cause of the following exception:
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1969: in _exec_single_context
+    self.dialect.do_execute(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\default.py:952: in do_execute
+    cursor.execute(statement, parameters)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:585: in execute
+    self._adapt_connection.await_(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:132: in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:196: in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:563: in _prepare_and_execute
+    self._handle_exception(error)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:513: in _handle_exception
+    self._adapt_connection._handle_exception(error)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:797: in _handle_exception
+    raise translated_error from error
+E   sqlalchemy.dialects.postgresql.asyncpg.AsyncAdapt_asyncpg_dbapi.ProgrammingError: &lt;class 'asyncpg.exceptions.GroupingError'&gt;: column "outcome_events.channel" must appear in the GROUP BY clause or be used in an aggregate function
+
+The above exception was the direct cause of the following exception:
+tests\test_master_native_analytics.py:42: in test_native_concurrent_snapshot_http_and_independent_database_proof
+    first, second = await asyncio.gather(*[client.post("/api/v1/intelligence/snapshots/generate") for _ in range(2)])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\httpx\_client.py:1859: in post
+    return await self.request(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\httpx\_client.py:1540: in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\httpx\_client.py:1629: in send
+    response = await self._send_handling_auth(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\httpx\_client.py:1657: in _send_handling_auth
+    response = await self._send_handling_redirects(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\httpx\_client.py:1694: in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\httpx\_client.py:1730: in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\httpx\_transports\asgi.py:170: in handle_async_request
+    await self.app(scope, receive, send)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\fastapi\applications.py:1163: in __call__
+    await super().__call__(scope, receive, send)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\starlette\applications.py:90: in __call__
+    await self.middleware_stack(scope, receive, send)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\starlette\middleware\errors.py:186: in __call__
+    raise exc
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\starlette\middleware\errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\starlette\middleware\exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\fastapi\middleware\asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\starlette\routing.py:660: in __call__
+    await self.middleware_stack(scope, receive, send)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\fastapi\routing.py:2685: in app
+    await route.handle(scope, receive, send)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\fastapi\routing.py:1766: in handle
+    await self.original_router.handle(scope, receive, send)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\fastapi\routing.py:2740: in handle
+    await included_router._handle_selected(scope, receive, send)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\fastapi\routing.py:1786: in _handle_selected
+    await original_route.handle(scope, receive, send)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\fastapi\routing.py:1265: in handle
+    await app(scope, receive, send)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\fastapi\routing.py:151: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\starlette\_exception_handler.py:53: in wrapped_app
+    raise exc
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\starlette\_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\fastapi\routing.py:137: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\fastapi\routing.py:691: in app
+    raw_response = await run_endpoint_function(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\fastapi\routing.py:345: in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\modules\intelligence\router.py:392: in generate_intelligence_snapshot
+    snap = await service.generate_intelligence_snapshot(db, org_id, period_type)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\modules\intelligence\service.py:1002: in generate_intelligence_snapshot
+    return await generate_snapshot(session, org_id, period_type, as_of)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\modules\intelligence\periodic.py:53: in generate_snapshot
+    channels = dict((await session.execute(select(func.coalesce(func.nullif(func.lower(func.trim(OutcomeEvent.channel)), ""), "unattributed"), func.count()).where(*where).group_by(func.coalesce(func.nullif(func.lower(func.trim(OutcomeEvent.channel)), ""), "unattributed")))).all())
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\ext\asyncio\session.py:448: in execute
+    result = await greenlet_spawn(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:201: in greenlet_spawn
+    result = context.throw(*sys.exc_info())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py:2373: in execute
+    return self._execute_internal(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py:2271: in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\context.py:306: in orm_execute_statement
+    result = conn.execute(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1421: in execute
+    return meth(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\sql\elements.py:526: in _execute_on_connection
+    return connection._execute_clauseelement(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1643: in _execute_clauseelement
+    ret = self._execute_context(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1848: in _execute_context
+    return self._exec_single_context(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1988: in _exec_single_context
+    self._handle_dbapi_exception(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:2365: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1969: in _exec_single_context
+    self.dialect.do_execute(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\default.py:952: in do_execute
+    cursor.execute(statement, parameters)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:585: in execute
+    self._adapt_connection.await_(
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:132: in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:196: in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:563: in _prepare_and_execute
+    self._handle_exception(error)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:513: in _handle_exception
+    self._adapt_connection._handle_exception(error)
+C:\Users\aamir\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\postgresql\asyncpg.py:797: in _handle_exception
+    raise translated_error from error
+E   sqlalchemy.exc.ProgrammingError: (sqlalchemy.dialects.postgresql.asyncpg.ProgrammingError) &lt;class 'asyncpg.exceptions.GroupingError'&gt;: column "outcome_events.channel" must appear in the GROUP BY clause or be used in an aggregate function
+E   [SQL: SELECT coalesce(nullif(lower(trim(outcome_events.channel)), $1::VARCHAR), $2::VARCHAR) AS coalesce_1, count(*) AS count_1 
+E   FROM outcome_events 
+E   WHERE outcome_events.organization_id = $3::VARCHAR AND outcome_events.occurred_at &gt;= $4::TIMESTAMP WITH TIME ZONE AND outcome_events.occurred_at &lt; $5::TIMESTAMP WITH TIME ZONE GROUP BY coalesce(nullif(lower(trim(outcome_events.channel)), $6::VARCHAR), $7::VARCHAR)]
+E   [parameters: ('', 'unattributed', '277a1ad3-5dfd-4da2-a8ac-7bafa815f7e3', datetime.datetime(2026, 10, 31, 0, 0, tzinfo=datetime.timezone.utc), datetime.datetime(2026, 11, 1, 0, 0, tzinfo=datetime.timezone.utc), '', 'unattributed')]
+E   (Background on this error at: https://sqlalche.me/e/20/f405)</failure></testcase></testsuite></testsuites>

@@ -173,7 +173,9 @@ async def get_learning_profile(
 ):
     org_id = _get_org_id(broker)
     profile = await service.get_or_create_profile(db, org_id)
-    return OrganizationLearningProfileResponse.model_validate(profile)
+    response = OrganizationLearningProfileResponse.model_validate(profile)
+    await db.commit()
+    return response
 
 
 # ─── 3. Sales Outcome Graph ─────────────────────────────────────────────────
@@ -388,7 +390,9 @@ async def generate_intelligence_snapshot(
 ):
     org_id = _get_org_id(broker)
     snap = await service.generate_intelligence_snapshot(db, org_id, period_type)
-    return IntelligenceSnapshotResponse.model_validate(snap)
+    response = IntelligenceSnapshotResponse.model_validate(snap)
+    await db.commit()
+    return response
 
 
 @router.get("/insights", response_model=List[InsightRecordResponse])
@@ -409,7 +413,9 @@ async def get_data_quality_report(
     db: AsyncSession = Depends(get_db),
 ):
     org_id = _get_org_id(broker)
-    return await service.scan_data_quality(db, org_id)
+    response = await service.scan_data_quality(db, org_id)
+    await db.commit()
+    return response
 
 
 # ─── 10. Policy & Model Registry with Promotion Gates ───────────────────────

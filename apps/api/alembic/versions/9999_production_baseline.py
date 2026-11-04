@@ -172,16 +172,22 @@ def upgrade() -> None:
     if "organizations" in existing_tables:
         return
 
-    from app.database import Base
-    import app.models
+    # Never provision a historical revision from the current ORM: future columns
+    # then collide with subsequent migrations, making fresh installs impossible.
+    # Existing databases still take the unchanged no-op path above.
+    import json
+    from pathlib import Path
 
-    baseline_tables = [
-        t for name, t in Base.metadata.tables.items()
-        if name not in POST_MERGE_TABLES and name not in existing_tables
-    ]
-
-    if baseline_tables:
-        Base.metadata.create_all(bind, tables=baseline_tables, checkfirst=False)
+    snapshot = Path(__file__).resolve().parent.parent / "snapshots" / "9999_baseline_schema.json"
+    for entry in json.loads(snapshot.read_text(encoding="utf-8")):
+        if entry["table"] not in existing_tables:
+            for statement in entry["statements"]:
+                op.execute(sa.text(statement))
+        elif entry.get("preexisting_columns"):
+            columns = {column["name"] for column in insp.get_columns(entry["table"], schema=curr_schema)}
+            for column in entry["preexisting_columns"]:
+                if column["name"] not in columns:
+                    op.execute(sa.text(column["sql"]))
 
 
 def downgrade() -> None:

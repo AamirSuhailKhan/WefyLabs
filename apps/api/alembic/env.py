@@ -52,9 +52,11 @@ def run_migrations_offline() -> None:
     Used for generating SQL scripts without a live DB connection.
     """
     x_args = context.get_x_argument(as_dictionary=True)
-    raw_url = x_args.get("db_url") or os.environ.get("DATABASE_URL") or settings.DATABASE_URL
+    raw_url = x_args.get("db_url") or os.environ.get("ALEMBIC_DATABASE_URL") or os.environ.get("DATABASE_URL") or settings.DATABASE_URL
     url = raw_url.replace("+asyncpg", "").replace("+aiosqlite", "")
-    target_schema = os.getenv("ALEMBIC_SCHEMA")
+    target_schema = config.attributes.get("target_schema") or os.getenv("ALEMBIC_SCHEMA")
+    if target_schema and not __import__("re").fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", target_schema):
+        raise ValueError("Invalid Alembic target schema")
     kwargs = {
         "url": url,
         "target_metadata": target_metadata,
@@ -63,6 +65,7 @@ def run_migrations_offline() -> None:
         "render_as_batch": True,  # SQLite compatibility for ALTER TABLE
         "compare_type": True,
         "compare_server_default": True,
+        "transaction_per_migration": True,
     }
     if target_schema:
         kwargs["version_table_schema"] = target_schema
@@ -72,10 +75,14 @@ def run_migrations_offline() -> None:
 
 
 def do_run_migrations(connection: Connection) -> None:
-    target_schema = os.getenv("ALEMBIC_SCHEMA")
+    external_transaction = connection.in_transaction()
+    target_schema = config.attributes.get("target_schema") or os.getenv("ALEMBIC_SCHEMA")
+    if target_schema and not __import__("re").fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", target_schema):
+        raise ValueError("Invalid Alembic target schema")
     if target_schema:
         connection.execute(text(f"CREATE SCHEMA IF NOT EXISTS {target_schema}"))
-        connection.execute(text(f"SET search_path TO {target_schema}, extensions"))
+        search_scope = "LOCAL" if external_transaction else "SESSION"
+        connection.execute(text(f"SET {search_scope} search_path TO {target_schema}, public, extensions"))
         table_name = f"{target_schema}.alembic_version"
     else:
         table_name = "alembic_version"
@@ -91,12 +98,19 @@ def do_run_migrations(connection: Connection) -> None:
             ALTER TABLE {table_name} ALTER COLUMN version_num TYPE VARCHAR(64)
         """))
 
+    # Bootstrap DDL must not become an externally owned transaction from
+    # Alembic's perspective. Concurrent-index migrations require Alembic to
+    # control their transaction boundary. Never commit a caller's transaction.
+    if not external_transaction:
+        connection.commit()
+
     kwargs = {
         "connection": connection,
         "target_metadata": target_metadata,
         "render_as_batch": True,   # SQLite compatibility
         "compare_type": True,
         "compare_server_default": True,
+        "transaction_per_migration": True,
     }
     if target_schema:
         kwargs["version_table_schema"] = target_schema
@@ -111,7 +125,7 @@ from sqlalchemy.ext.asyncio import create_async_engine
 async def run_async_migrations() -> None:
     """Creates async engine and runs migrations against live database."""
     x_args = context.get_x_argument(as_dictionary=True)
-    raw_url = x_args.get("db_url") or os.environ.get("DATABASE_URL") or settings.DATABASE_URL
+    raw_url = x_args.get("db_url") or os.environ.get("ALEMBIC_DATABASE_URL") or os.environ.get("DATABASE_URL") or settings.DATABASE_URL
     if "postgresql://" in raw_url and "+asyncpg" not in raw_url:
         raw_url = raw_url.replace("postgresql://", "postgresql+asyncpg://")
 
@@ -129,7 +143,11 @@ async def run_async_migrations() -> None:
 
 def run_migrations_online() -> None:
     """Run migrations in 'online' mode against a live database."""
-    asyncio.run(run_async_migrations())
+    supplied_connection = config.attributes.get("connection")
+    if supplied_connection is not None:
+        do_run_migrations(supplied_connection)
+    else:
+        asyncio.run(run_async_migrations())
 
 
 if context.is_offline_mode():

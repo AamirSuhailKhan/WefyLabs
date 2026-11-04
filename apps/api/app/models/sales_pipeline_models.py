@@ -32,7 +32,7 @@ from decimal import Decimal
 from typing import Optional, List, Dict, Any, TYPE_CHECKING
 from sqlalchemy import (
     String, Text, DateTime, Boolean, Integer, Numeric, JSON,
-    Index, UniqueConstraint, ForeignKey, func
+    Index, UniqueConstraint, ForeignKey, func, text
 )
 from sqlalchemy.dialects.postgresql import UUID, JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -625,14 +625,16 @@ class UnitHold(Base, TimestampMixin):
     converted_to_reservation_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
 
     # Idempotency
-    idempotency_key: Mapped[Optional[str]] = mapped_column(String(128), nullable=True, unique=True, index=True)
+    idempotency_key: Mapped[Optional[str]] = mapped_column(String(128), nullable=True, index=True)
 
     __table_args__ = (
-        # Only one ACTIVE hold per unit per organization at a time
-        UniqueConstraint(
-            "organization_id", "unit_id", "status",
-            name="uq_unit_hold_active_per_unit"
+        # History is unrestricted; only a live hold excludes competing holds.
+        Index(
+            "uq_unit_hold_active_per_unit", "unit_id", unique=True,
+            postgresql_where=text("status = 'ACTIVE'"),
+            sqlite_where=text("status = 'ACTIVE'"),
         ),
+        UniqueConstraint("organization_id", "idempotency_key", name="uq_unit_hold_idempotency_per_org"),
         Index("ix_unit_holds_unit_status", "unit_id", "status"),
         Index("ix_unit_holds_org_expires", "organization_id", "expires_at"),
     )

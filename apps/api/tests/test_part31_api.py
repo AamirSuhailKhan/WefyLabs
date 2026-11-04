@@ -250,8 +250,8 @@ Kiara Advani,+919876543202,30000000,villa"""
 
 @pytest.mark.asyncio
 async def test_api_csv_preview_properties(client: AsyncClient):
-    raw_csv = """title,price,bedrooms,bathrooms,city
-Indiranagar 3BHK Penthouse,35000000,3,3,Bengaluru"""
+    raw_csv = """title,price,bedrooms,bathrooms,area,city
+Indiranagar 3BHK Penthouse,35000000,3,3,2200,Bengaluru"""
 
     res = await client.post(
         "/api/v1/onboarding/import/preview?entity_type=properties",
@@ -305,6 +305,7 @@ async def test_api_csv_commit_properties(client: AsyncClient):
             {
                 "title": "DLF Phase 5 Luxury 4BHK",
                 "price": 45000000.0,
+                "area_value": 2400,
                 "bedrooms": 4,
                 "bathrooms": 4,
                 "city": "Gurugram"

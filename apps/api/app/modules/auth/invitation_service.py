@@ -14,6 +14,7 @@ Enterprise team member invitation lifecycle:
 import secrets
 import hashlib
 import logging
+from html import escape
 from datetime import datetime, timedelta, timezone
 from typing import Optional, List, Dict, Any
 from uuid import UUID
@@ -52,22 +53,10 @@ class InvitationService:
     @classmethod
     async def _resolve_organization_id(cls, db: AsyncSession, broker: Broker) -> UUID:
         """Determines the effective organization ID for a broker."""
+        from app.infrastructure.tenancy.scope import resolve_organization_id_for_broker
+
         b_id = UUID(str(broker.id)) if not isinstance(broker.id, UUID) else broker.id
-        stmt = select(OrganizationMember).where(OrganizationMember.broker_id == b_id)
-        result = await db.execute(stmt)
-        member = result.scalars().first()
-        if member:
-            return UUID(str(member.organization_id)) if not isinstance(member.organization_id, UUID) else member.organization_id
-
-        # Check if an organization exists with ID == broker.id (legacy solo tenant)
-        org = await db.get(Organization, b_id)
-        if org:
-            return org.id
-
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Broker does not belong to any organization."
-        )
+        return await resolve_organization_id_for_broker(db, b_id, allow_fallback=False)
 
     @classmethod
     async def create_invitation(
@@ -160,7 +149,7 @@ class InvitationService:
         org_name = org.name if org else "WefyLabs Agency"
 
         # Construct invitation link and asset URL
-        base_url = (frontend_base_url or getattr(settings, "APP_URL", "http://localhost:3000")).rstrip("/")
+        base_url = (frontend_base_url or settings.FRONTEND_URL or "http://localhost:3000").rstrip("/")
         invite_link = f"{base_url}/invite/accept?token={raw_token}"
         asset_url = getattr(settings, "ASSET_URL", None) or f"{base_url}/branding/wefylabs-mark.png"
 
@@ -176,7 +165,7 @@ class InvitationService:
                 </div>
                 <h2 style="color: #1A1A1A; margin-bottom: 16px; margin-top: 0;">Team Invitation</h2>
                 <p style="font-size: 15px; line-height: 1.6; color: #4A4A4A;">
-                    <strong>{inviter.name or 'A team administrator'}</strong> has invited you to join <strong>{org_name}</strong> on WefyLabs as a <strong>{clean_role.capitalize()}</strong>.
+                    <strong>{escape(inviter.name or 'A team administrator')}</strong> has invited you to join <strong>{escape(org_name)}</strong> on WefyLabs as a <strong>{clean_role.capitalize()}</strong>.
                 </p>
                 <div style="margin: 28px 0;">
                     <a href="{invite_link}" style="background-color: #1A1A1A; color: #FFFFFF; padding: 12px 24px; text-decoration: none; border-radius: 8px; font-weight: bold; display: inline-block;">
@@ -202,7 +191,7 @@ class InvitationService:
         except Exception as e:
             logger.warning(f"[Team Invitation] Celery dispatch unavailable: {e}. Invitation record created.")
 
-        return {
+        resp = {
             "id": str(invitation.id),
             "email": invitation.email,
             "role": invitation.role,
@@ -212,6 +201,10 @@ class InvitationService:
             "expires_at": invitation.expires_at.isoformat(),
             "created_at": invitation.created_at.isoformat(),
         }
+        if settings.ENV in ("development", "dev", "testing", "test"):
+            resp["raw_token"] = raw_token
+            resp["invite_link"] = invite_link
+        return resp
 
     @classmethod
     async def list_invitations(
@@ -270,9 +263,13 @@ class InvitationService:
             organization_id=org_id
         )
 
-        stmt = select(OrganizationInvitation).where(
-            OrganizationInvitation.id == invitation_id,
-            OrganizationInvitation.organization_id == org_id
+        # Acceptance and revocation must serialize on the same row. Otherwise a
+        # revoker can overwrite an accepted status after membership is committed.
+        stmt = (
+            select(OrganizationInvitation).where(
+                OrganizationInvitation.id == invitation_id,
+                OrganizationInvitation.organization_id == org_id
+            ).with_for_update().execution_options(populate_existing=True)
         )
         res = await db.execute(stmt)
         inv = res.scalars().first()
@@ -320,10 +317,11 @@ class InvitationService:
         if inv.status == "accepted":
             raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="This invitation has already been accepted.")
 
+        if inv.status != "pending":
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="This invitation is no longer active.")
+
         now = datetime.now(timezone.utc)
         if _ensure_utc(inv.expires_at) < now:
-            inv.status = "expired"
-            await db.commit()
             raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="This invitation has expired.")
 
         org = await db.get(Organization, inv.organization_id)
@@ -359,6 +357,7 @@ class InvitationService:
             select(OrganizationInvitation)
             .where(OrganizationInvitation.token_hash == token_hash)
             .with_for_update()
+            .execution_options(populate_existing=True)
         )
         res = await db.execute(stmt)
         inv = res.scalars().first()
@@ -372,6 +371,9 @@ class InvitationService:
         if inv.status == "accepted":
             raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="This invitation has already been accepted.")
 
+        if inv.status != "pending":
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="This invitation is no longer active.")
+
         now = datetime.now(timezone.utc)
         if _ensure_utc(inv.expires_at) < now:
             inv.status = "expired"
@@ -380,6 +382,8 @@ class InvitationService:
 
         # Flow A: Authenticated Broker is accepting
         if current_broker:
+            if current_broker.onboarding_status == "SUSPENDED":
+                raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="This account is inactive.")
             if (current_broker.email or "").strip().casefold() != inv.email.strip().casefold():
                 raise HTTPException(
                     status_code=status.HTTP_403_FORBIDDEN,
@@ -400,10 +404,7 @@ class InvitationService:
                 )
                 db.add(new_mem)
             else:
-                existing_mem.role = inv.role
-
-            if hasattr(current_broker, "organization_id") and not getattr(current_broker, "organization_id", None):
-                setattr(current_broker, "organization_id", inv.organization_id)
+                raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="You are already a member of this organization.")
 
             inv.status = "accepted"
             inv.accepted_at = now
@@ -432,6 +433,8 @@ class InvitationService:
         broker = (await db.execute(stmt_b)).scalars().first()
 
         if broker:
+            if broker.onboarding_status == "SUSPENDED":
+                raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="This account is inactive.")
             # Verify password for existing account
             if not verify_password(password, broker.password_hash):
                 raise HTTPException(
@@ -477,7 +480,7 @@ class InvitationService:
             )
             db.add(new_mem)
         else:
-            existing_mem.role = inv.role
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="You are already a member of this organization.")
 
         inv.status = "accepted"
         inv.accepted_at = now

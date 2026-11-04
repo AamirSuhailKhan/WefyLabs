@@ -19,8 +19,19 @@ def scope_test_environment(monkeypatch):
     without leaking side-effects across test runs."""
     monkeypatch.setenv("ENV", "testing")
     monkeypatch.setattr(settings, "ENV", "testing")
-    yield
-
+    import sys
+    from app.dependencies import clear_ambient_tenant
+    clear_ambient_tenant()
+    module = sys.modules.get("app.main")
+    if module:
+        module.app.dependency_overrides.clear()
+    try:
+        yield
+    finally:
+        clear_ambient_tenant()
+        module = sys.modules.get("app.main")
+        if module:
+            module.app.dependency_overrides.clear()
 
 
 from app.models import Base, Broker, Lead  # noqa: E402
@@ -93,3 +104,14 @@ async def test_lead(db_session: AsyncSession, test_broker: Broker) -> Lead:
     await db_session.commit()
     await db_session.refresh(lead)
     return lead
+
+
+@pytest.fixture
+def outbound_business_hours(monkeypatch):
+    """Provider behavior checks run during explicit customer daytime, on every host clock."""
+    from datetime import datetime, timezone
+    from app.modules.sales_action.guards.quiet_hours_guard import QuietHoursGuard
+    original = QuietHoursGuard.evaluate_timing
+    def evaluate(lead, policy=None, desired_time_utc=None):
+        return original(lead, policy, desired_time_utc or datetime(2026, 11, 2, 12, tzinfo=timezone.utc))
+    monkeypatch.setattr(QuietHoursGuard, "evaluate_timing", evaluate)

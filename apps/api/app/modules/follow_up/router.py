@@ -288,41 +288,8 @@ async def get_followup_analytics_endpoint(
     """
     org_id = str(current_broker.organization_id or current_broker.id)
 
-    stmt_total = select(func.count(FollowUpExecution.id)).where(FollowUpExecution.organization_id == org_id)
-    total_evals = (await db.execute(stmt_total)).scalar() or 0
-
-    stmt_dispatched = select(func.count(FollowUpExecution.id)).where(
-        FollowUpExecution.organization_id == org_id,
-        FollowUpExecution.status.in_(["DISPATCHED", "DELIVERED", "READ", "RESPONDED"])
-    )
-    total_dispatched = (await db.execute(stmt_dispatched)).scalar() or 0
-
-    stmt_suppressed = select(func.count(FollowUpExecution.id)).where(
-        FollowUpExecution.organization_id == org_id,
-        FollowUpExecution.status == "SUPPRESSED"
-    )
-    total_suppressed = (await db.execute(stmt_suppressed)).scalar() or 0
-
-    stmt_resp = select(func.count(FollowUpExecution.id)).where(
-        FollowUpExecution.organization_id == org_id,
-        FollowUpExecution.response_detected == True
-    )
-    total_responses = (await db.execute(stmt_resp)).scalar() or 0
-
-    delivery_rate = round((total_dispatched / max(1, total_evals)) * 100.0, 1)
-    response_rate = round((total_responses / max(1, total_dispatched)) * 100.0, 1)
-
-    return FollowUpAnalyticsDTO(
-        organization_id=org_id,
-        total_evaluations=total_evals,
-        total_dispatched=total_dispatched,
-        total_suppressed=total_suppressed,
-        delivery_rate_pct=delivery_rate,
-        response_rate_pct=response_rate,
-        average_fatigue_score=0.15,
-        channel_distribution={"WHATSAPP": total_dispatched, "EMAIL": 0, "SMS": 0},
-        top_suppression_reasons={"QUIET_HOURS": total_suppressed, "OPT_OUT": 0, "FATIGUE": 0}
-    )
+    from app.modules.follow_up.dashboard import followup_analytics
+    return await followup_analytics(db, org_id)
 
 
 # ── Follow-Up Dashboard & Summary ─────────────────────────────────────────────

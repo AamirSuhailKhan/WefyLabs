@@ -20,10 +20,10 @@ import logging
 import os
 import re
 from typing import Any, Dict, List, Optional, Set, Tuple, Union
-from urllib.parse import urlparse
 import uuid
 
 from sqlalchemy import delete, select
+from sqlalchemy.engine import make_url
 from sqlalchemy.ext.asyncio import AsyncSession, AsyncEngine, async_sessionmaker, create_async_engine
 from sqlalchemy.pool import NullPool
 
@@ -89,31 +89,20 @@ class UnregisteredEntityCleanupError(DatabaseSafetyError):
 
 
 def parse_db_target(url: Optional[str]) -> Dict[str, Any]:
-    """Parses database URL into component parts."""
+    """Inspect the same logical URL fields used by the active SQLAlchemy driver."""
     if not url:
         return {"scheme": "", "database": "", "host": "", "port": None}
-    
-    # Handle sqlite in-memory
-    if ":memory:" in url or url.startswith("sqlite"):
-        db_name = ":memory:" if ":memory:" in url else url.split("///")[-1]
-        return {
-            "scheme": "sqlite",
-            "database": db_name,
-            "host": "localhost",
-            "port": None,
-        }
-
     try:
-        parsed = urlparse(url)
-        db_name = parsed.path.lstrip("/") if parsed.path else ""
+        parsed = make_url(url)
+        scheme = parsed.get_backend_name()
         return {
-            "scheme": parsed.scheme,
-            "database": db_name,
-            "host": parsed.hostname or "",
+            "scheme": scheme,
+            "database": parsed.database or "",
+            "host": parsed.host or ("localhost" if scheme == "sqlite" else ""),
             "port": parsed.port,
         }
-    except Exception as exc:
-        raise UnsafeDatabaseTargetError(f"Could not parse database URL: {exc}") from exc
+    except Exception:
+        raise UnsafeDatabaseTargetError("Could not parse database connection target") from None
 
 
 def is_live_or_shared_database(url: Optional[str]) -> bool:
@@ -196,12 +185,6 @@ def validate_test_database_target(
 
     # 4. Explicit live database rejection
     if db_name in FORBIDDEN_SHARED_DATABASES:
-        if allow_override_token and allow_override_token == "EXPLICIT_OWNER_AUTHORIZED_LIVE_AUDIT_2026":
-            logger.warning(
-                "OVERRIDE ENGAGED: Authorized live database inspection token validated for '%s'.", db_name
-            )
-            return db_name
-
         raise UnsafeDatabaseTargetError(
             f"CRITICAL SAFETY LOCKOUT: Acceptance test harness REFUSED connection to shared/live "
             f"database '{db_name}'. Acceptance tests creating or deleting records must use a dedicated "
@@ -218,7 +201,7 @@ def validate_test_database_target(
 
     # 6. Host validation
     host = parsed["host"].lower()
-    if host and host not in APPROVED_TEST_HOSTS and not host.endswith(".internal"):
+    if host and host not in APPROVED_TEST_HOSTS:
         raise UnsafeDatabaseTargetError(
             f"CRITICAL SAFETY LOCKOUT: Connection host '{host}' is not an approved test host. "
             f"Approved test hosts: {sorted(list(APPROVED_TEST_HOSTS))}."

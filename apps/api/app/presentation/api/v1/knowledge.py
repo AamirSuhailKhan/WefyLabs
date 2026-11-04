@@ -26,12 +26,12 @@ from fastapi import (
 from sqlalchemy import select, update, func
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.dependencies import get_db, get_current_broker
+from app.dependencies import get_db, get_current_broker, get_current_tenant, get_ambient_tenant
 from app.models.broker import Broker
 from app.models.knowledge_models import (
     KnowledgeDocument, KnowledgeChunk, KnowledgeFact, KnowledgeConflict,
     KnowledgeCollection, KnowledgeProcessingJob, KnowledgeDeletionJob,
-    KnowledgeFreshnessPolicy, KnowledgeSource, KnowledgeFeedback,
+    KnowledgeFreshnessPolicy, KnowledgeSource, KnowledgeFeedback, KnowledgeQuery,
 )
 from app.modules.knowledge.dto.knowledge_dto import (
     KnowledgeUploadResponse, KnowledgeDocumentDTO, KnowledgeDocumentUpdateRequest,
@@ -41,19 +41,45 @@ from app.modules.knowledge.dto.knowledge_dto import (
     CreateCollectionRequest, KnowledgeFeedbackRequest, FreshnessPolicyDTO,
     FreshnessPolicyRequest, ProcessingJobDTO, KnowledgeChunkDTO, KnowledgeHealthResponse,
 )
-from app.modules.knowledge.ingestion.knowledge_ingestion_service import KnowledgeIngestionService
+from app.modules.knowledge.ingestion.knowledge_ingestion_service import KnowledgeIngestionService, KnowledgeQueueUnavailable
+from app.modules.security.services.malware_scanner import MalwareScannerUnavailable
+from app.modules.knowledge.retrieval.permission_service import KnowledgePermissionService
 from app.modules.knowledge.retrieval.hybrid_search_service import HybridSearchService
 from app.modules.knowledge.retrieval.context_builder import KnowledgeContextBuilder
 from app.infrastructure.events.event_bus import event_bus, DomainEvent, ActorContext
 from app.modules.knowledge.events.knowledge_events import KnowledgeEvents
 
-router = APIRouter(prefix="/knowledge", tags=["Knowledge Intelligence Platform"])
+router = APIRouter(prefix="/knowledge", tags=["Knowledge Intelligence Platform"], dependencies=[Depends(get_current_tenant)])
+
+
+def _caller_role():
+    tenant = get_ambient_tenant()
+    return tenant.role if tenant else ""
+
+
+def _visible_document_ids():
+    tenant = get_ambient_tenant()
+    if not tenant:
+        raise HTTPException(403, "Validated organization membership is required")
+    return select(KnowledgeDocument.id).where(
+        KnowledgeDocument.organization_id == tenant.organization_id,
+        KnowledgeDocument.status != "DELETED",
+        KnowledgeDocument.visibility.in_(KnowledgePermissionService.visibility_levels(tenant.role)),
+    )
+
+
+async def _require_knowledge_editor(tenant=Depends(get_current_tenant)):
+    if "MANAGER_ONLY" not in KnowledgePermissionService.visibility_levels(tenant.role):
+        raise HTTPException(403, "A manager role is required to modify knowledge")
+
+
 
 
 # ─── Document Upload ──────────────────────────────────────────────────────────
 
 @router.post(
     "/documents",
+    dependencies=[Depends(_require_knowledge_editor)],
     response_model=KnowledgeUploadResponse,
     status_code=status.HTTP_202_ACCEPTED,
     summary="Upload a knowledge document",
@@ -88,12 +114,18 @@ async def upload_document(
     Upload a document to the Knowledge Engine.
     Processing is asynchronous — check document status via GET /documents/:id.
     """
-    content = await file.read()
+    from app.modules.security.services.file_security import MAX_FILE_SIZE_BYTES
+    content = await file.read(MAX_FILE_SIZE_BYTES + 1)
+    if len(content) > MAX_FILE_SIZE_BYTES:
+        raise HTTPException(413, "File exceeds the upload limit.")
     if not content:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Uploaded file is empty.",
         )
+
+    if visibility not in KnowledgePermissionService.visibility_levels(_caller_role()):
+        raise HTTPException(422, "Unknown or inaccessible visibility level")
 
     # Parse optional datetime strings
     eff_at = None
@@ -134,6 +166,10 @@ async def upload_document(
             source_url=source_url,
             author=author,
         )
+    except MalwareScannerUnavailable as exc:
+        raise HTTPException(503, str(exc)) from None
+    except KnowledgeQueueUnavailable as exc:
+        raise HTTPException(503, {"message": str(exc), "document_id": exc.document_id, "job_id": exc.job_id}) from None
     except ValueError as exc:
         raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc))
 
@@ -162,6 +198,7 @@ async def list_documents(
 
     q = select(KnowledgeDocument).where(
         KnowledgeDocument.organization_id == org_id,
+            KnowledgeDocument.id.in_(_visible_document_ids()),
         KnowledgeDocument.status != "DELETED",
     )
     if status_filter:
@@ -206,6 +243,7 @@ async def get_document(
         select(KnowledgeDocument).where(
             KnowledgeDocument.id == document_id,
             KnowledgeDocument.organization_id == current_broker.organization_id,
+            KnowledgeDocument.id.in_(_visible_document_ids()),
         )
     )
     doc = result.scalars().first()
@@ -216,6 +254,7 @@ async def get_document(
 
 @router.patch(
     "/documents/{document_id}",
+    dependencies=[Depends(_require_knowledge_editor)],
     response_model=KnowledgeDocumentDTO,
     summary="Update document metadata",
 )
@@ -230,6 +269,7 @@ async def update_document(
         select(KnowledgeDocument).where(
             KnowledgeDocument.id == document_id,
             KnowledgeDocument.organization_id == current_broker.organization_id,
+            KnowledgeDocument.id.in_(_visible_document_ids()),
         )
     )
     doc = result.scalars().first()
@@ -239,9 +279,17 @@ async def update_document(
     update_data = req.model_dump(exclude_none=True)
     update_data["updated_at"] = datetime.now(timezone.utc)
 
+    if "visibility" in update_data and update_data["visibility"] not in KnowledgePermissionService.visibility_levels(_caller_role()):
+        raise HTTPException(422, "Unknown or inaccessible visibility level")
     for key, value in update_data.items():
         setattr(doc, key, value)
 
+    policy = {field: update_data[field] for field in ("visibility", "ai_allowed", "effective_at", "expires_at") if field in update_data}
+    if policy:
+        await db.execute(update(KnowledgeChunk).where(
+            KnowledgeChunk.document_id == doc.id,
+            KnowledgeChunk.organization_id == current_broker.organization_id,
+        ).values(**policy))
     await db.commit()
     await db.refresh(doc)
     return KnowledgeDocumentDTO.model_validate(doc)
@@ -249,6 +297,7 @@ async def update_document(
 
 @router.delete(
     "/documents/{document_id}",
+    dependencies=[Depends(_require_knowledge_editor)],
     status_code=status.HTTP_202_ACCEPTED,
     summary="Delete a knowledge document",
 )
@@ -266,6 +315,7 @@ async def delete_document(
         select(KnowledgeDocument).where(
             KnowledgeDocument.id == document_id,
             KnowledgeDocument.organization_id == current_broker.organization_id,
+            KnowledgeDocument.id.in_(_visible_document_ids()),
         )
     )
     doc = result.scalars().first()
@@ -305,7 +355,9 @@ async def delete_document(
             queue="knowledge-deletion",
         )
     except Exception:
-        pass
+        deletion_job.status = "failed"
+        await db.commit()
+        raise HTTPException(503, {"message": "Deletion could not be queued", "deletion_job_id": deletion_job_id}) from None
 
     return {"message": "Deletion queued.", "deletion_job_id": deletion_job_id}
 
@@ -314,6 +366,7 @@ async def delete_document(
 
 @router.post(
     "/documents/{document_id}/publish",
+    dependencies=[Depends(_require_knowledge_editor)],
     summary="Publish an INDEXED document",
     status_code=status.HTTP_200_OK,
 )
@@ -331,6 +384,7 @@ async def publish_document(
         select(KnowledgeDocument).where(
             KnowledgeDocument.id == document_id,
             KnowledgeDocument.organization_id == current_broker.organization_id,
+            KnowledgeDocument.id.in_(_visible_document_ids()),
         )
     )
     doc = result.scalars().first()
@@ -363,6 +417,7 @@ async def publish_document(
 
 @router.post(
     "/documents/{document_id}/reindex",
+    dependencies=[Depends(_require_knowledge_editor)],
     summary="Trigger document reindex",
     status_code=status.HTTP_202_ACCEPTED,
 )
@@ -376,6 +431,7 @@ async def reindex_document(
         select(KnowledgeDocument).where(
             KnowledgeDocument.id == document_id,
             KnowledgeDocument.organization_id == current_broker.organization_id,
+            KnowledgeDocument.id.in_(_visible_document_ids()),
         )
     )
     doc = result.scalars().first()
@@ -392,13 +448,14 @@ async def reindex_document(
             queue="knowledge-reindex",
         )
     except Exception:
-        pass
+        raise HTTPException(503, "Reindex could not be queued") from None
 
     return {"message": "Reindex queued.", "document_id": document_id}
 
 
 @router.post(
     "/documents/{document_id}/archive",
+    dependencies=[Depends(_require_knowledge_editor)],
     summary="Archive a published document",
     status_code=status.HTTP_200_OK,
 )
@@ -412,6 +469,7 @@ async def archive_document(
         select(KnowledgeDocument).where(
             KnowledgeDocument.id == document_id,
             KnowledgeDocument.organization_id == current_broker.organization_id,
+            KnowledgeDocument.id.in_(_visible_document_ids()),
         )
     )
     doc = result.scalars().first()
@@ -441,6 +499,8 @@ async def search_knowledge(
     current_broker: Broker = Depends(get_current_broker),
 ):
     """Hybrid retrieval with RRF fusion and reranking."""
+    if not KnowledgePermissionService.visibility_levels(_caller_role()):
+        raise HTTPException(403, "Knowledge search access denied")
     svc = HybridSearchService(db=db)
     try:
         response = await svc.search(
@@ -453,15 +513,25 @@ async def search_knowledge(
             property_id=req.property_id,
             language=req.language,
             channel=req.channel,
-            role=getattr(current_broker, "role", "INTERNAL"),
+            role=_caller_role(),
         )
+        query_record = KnowledgeQuery(
+            organization_id=str(current_broker.organization_id), agent_id=str(current_broker.id),
+            query_text=req.query, channel=req.channel, top_k=req.top_k,
+            vector_hits=response.total_vector_hits, keyword_hits=response.total_keyword_hits,
+            reranked_hits=len(response.results), retrieval_latency_ms=response.retrieval_latency_ms,
+            reranking_latency_ms=response.reranking_latency_ms,
+        )
+        db.add(query_record)
+        await db.commit()
     except Exception as exc:
         raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Search failed: {str(exc)}",
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Knowledge search is temporarily unavailable",
         )
 
     return KnowledgeSearchResponse(
+        query_id=query_record.id,
         results=[
             KnowledgeSearchResultDTO(
                 chunk_id=r.chunk_id,
@@ -500,6 +570,7 @@ async def list_chunks(
         select(KnowledgeChunk).where(
             KnowledgeChunk.document_id == document_id,
             KnowledgeChunk.organization_id == current_broker.organization_id,
+            KnowledgeChunk.document_id.in_(_visible_document_ids()),
         ).order_by(KnowledgeChunk.chunk_index)
     )
     chunks = result.scalars().all()
@@ -523,6 +594,7 @@ async def list_facts(
         select(KnowledgeFact).where(
             KnowledgeFact.document_id == document_id,
             KnowledgeFact.organization_id == current_broker.organization_id,
+            KnowledgeFact.document_id.in_(_visible_document_ids()),
         )
     )
     facts = result.scalars().all()
@@ -531,6 +603,7 @@ async def list_facts(
 
 @router.post(
     "/verify/{fact_id}",
+    dependencies=[Depends(_require_knowledge_editor)],
     response_model=KnowledgeFactDTO,
     summary="Verify or reject a fact",
 )
@@ -545,6 +618,7 @@ async def verify_fact(
         select(KnowledgeFact).where(
             KnowledgeFact.id == fact_id,
             KnowledgeFact.organization_id == current_broker.organization_id,
+            KnowledgeFact.document_id.in_(_visible_document_ids()),
         )
     )
     fact = result.scalars().first()
@@ -582,6 +656,8 @@ async def list_conflicts(
     """List knowledge conflicts requiring human resolution."""
     q = select(KnowledgeConflict).where(
         KnowledgeConflict.organization_id == current_broker.organization_id,
+            KnowledgeConflict.fact_a_document_id.in_(_visible_document_ids()),
+            KnowledgeConflict.fact_b_document_id.in_(_visible_document_ids()),
         KnowledgeConflict.resolution_status == resolution_status,
     )
     if project_id:
@@ -593,6 +669,7 @@ async def list_conflicts(
 
 @router.post(
     "/conflicts/{conflict_id}/resolve",
+    dependencies=[Depends(_require_knowledge_editor)],
     response_model=KnowledgeConflictDTO,
     summary="Resolve a knowledge conflict",
 )
@@ -607,12 +684,23 @@ async def resolve_conflict(
         select(KnowledgeConflict).where(
             KnowledgeConflict.id == conflict_id,
             KnowledgeConflict.organization_id == current_broker.organization_id,
+            KnowledgeConflict.fact_a_document_id.in_(_visible_document_ids()),
+            KnowledgeConflict.fact_b_document_id.in_(_visible_document_ids()),
         )
     )
     conflict = result.scalars().first()
     if not conflict:
         raise HTTPException(status_code=404, detail="Conflict not found.")
 
+    if req.winning_fact_id not in (conflict.fact_a_id, conflict.fact_b_id):
+        raise HTTPException(422, "Winning fact must belong to this conflict")
+    winner = await db.scalar(select(KnowledgeFact.id).where(
+        KnowledgeFact.id == req.winning_fact_id,
+        KnowledgeFact.organization_id == current_broker.organization_id,
+        KnowledgeFact.document_id.in_(_visible_document_ids()),
+    ))
+    if not winner:
+        raise HTTPException(404, "Winning fact not found")
     now = datetime.now(timezone.utc)
     conflict.resolution_status = "RESOLVED"
     conflict.winning_fact_id = req.winning_fact_id
@@ -642,6 +730,7 @@ async def list_collections(
         select(KnowledgeCollection).where(
             KnowledgeCollection.organization_id == current_broker.organization_id,
             KnowledgeCollection.is_active == True,
+            KnowledgeCollection.visibility.in_(KnowledgePermissionService.visibility_levels(_caller_role())),
         )
     )
     collections = result.scalars().all()
@@ -650,6 +739,7 @@ async def list_collections(
 
 @router.post(
     "/collections",
+    dependencies=[Depends(_require_knowledge_editor)],
     response_model=KnowledgeCollectionDTO,
     status_code=status.HTTP_201_CREATED,
     summary="Create a knowledge collection",
@@ -660,6 +750,8 @@ async def create_collection(
     current_broker: Broker = Depends(get_current_broker),
 ):
     """Create a new knowledge collection."""
+    if req.visibility not in KnowledgePermissionService.visibility_levels(_caller_role()):
+        raise HTTPException(422, "Unknown or inaccessible visibility level")
     now = datetime.now(timezone.utc)
     collection = KnowledgeCollection(
         id=str(uuid.uuid4()),
@@ -695,7 +787,22 @@ async def submit_feedback(
     db: AsyncSession = Depends(get_db),
     current_broker: Broker = Depends(get_current_broker),
 ):
-    """Submit quality feedback for a knowledge query result."""
+    """Submit quality feedback for an accessible query and its visible sources."""
+    query = await db.scalar(select(KnowledgeQuery).where(
+        KnowledgeQuery.id == req.query_id,
+        KnowledgeQuery.organization_id == current_broker.organization_id,
+        KnowledgeQuery.agent_id == str(current_broker.id),
+    ))
+    if not query:
+        raise HTTPException(404, "Knowledge query not found")
+    for model, identifiers in ((KnowledgeDocument, req.document_ids_flagged), (KnowledgeChunk, req.chunk_ids_flagged)):
+        if identifiers:
+            predicate = model.id.in_(_visible_document_ids()) if model is KnowledgeDocument else model.document_id.in_(_visible_document_ids())
+            accessible = set((await db.execute(select(model.id).where(
+                model.id.in_(identifiers), model.organization_id == current_broker.organization_id, predicate,
+            ))).scalars().all())
+            if accessible != set(identifiers):
+                raise HTTPException(404, "Feedback source not found")
     now = datetime.now(timezone.utc)
     feedback = KnowledgeFeedback(
         id=str(uuid.uuid4()),
@@ -745,6 +852,7 @@ async def list_freshness_policies(
 
 @router.post(
     "/freshness/policies",
+    dependencies=[Depends(_require_knowledge_editor)],
     response_model=FreshnessPolicyDTO,
     status_code=status.HTTP_201_CREATED,
     summary="Create or update a freshness policy",
@@ -809,6 +917,7 @@ async def list_jobs(
     """List knowledge processing jobs."""
     q = select(KnowledgeProcessingJob).where(
         KnowledgeProcessingJob.organization_id == current_broker.organization_id,
+            KnowledgeProcessingJob.document_id.in_(_visible_document_ids()),
     )
     if job_status:
         q = q.where(KnowledgeProcessingJob.status == job_status)
@@ -825,6 +934,7 @@ async def list_jobs(
 
 @router.post(
     "/reindex/full",
+    dependencies=[Depends(_require_knowledge_editor)],
     status_code=status.HTTP_202_ACCEPTED,
     summary="Full organization reindex",
     description="Re-embed and re-index all PUBLISHED documents for the organization.",
@@ -837,6 +947,7 @@ async def full_reindex(
     result = await db.execute(
         select(KnowledgeDocument).where(
             KnowledgeDocument.organization_id == current_broker.organization_id,
+            KnowledgeDocument.id.in_(_visible_document_ids()),
             KnowledgeDocument.status.in_(["PUBLISHED", "INDEXED"]),
         )
     )
@@ -878,6 +989,8 @@ async def knowledge_health(
     from app.modules.knowledge.monitoring.knowledge_monitoring_service import (
         KnowledgeMonitoringService,
     )
+    if "MANAGER_ONLY" not in KnowledgePermissionService.visibility_levels(_caller_role()):
+        raise HTTPException(403, "A manager role is required to view knowledge diagnostics")
     org_id = current_broker.organization_id
     monitor = KnowledgeMonitoringService(db=db)
     report = await monitor.get_health_report(organization_id=org_id)
@@ -900,6 +1013,8 @@ async def get_processing_errors(
     from app.modules.knowledge.monitoring.knowledge_monitoring_service import (
         KnowledgeMonitoringService,
     )
+    if "MANAGER_ONLY" not in KnowledgePermissionService.visibility_levels(_caller_role()):
+        raise HTTPException(403, "A manager role is required to view knowledge diagnostics")
     monitor = KnowledgeMonitoringService(db=db)
     errors = await monitor.get_document_processing_errors(
         organization_id=current_broker.organization_id,

@@ -1,0 +1,14 @@
+[
+  {
+    "path": "auth/me",
+    "status": 200
+  },
+  {
+    "path": "leads/7936a3c7-a580-4a40-9ef5-7a7a875360cc/intelligence",
+    "status": 200
+  },
+  {
+    "path": "ai-agent/v1/leads/7936a3c7-a580-4a40-9ef5-7a7a875360cc/sessions",
+    "status": 200
+  }
+]
