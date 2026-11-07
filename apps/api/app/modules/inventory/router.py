@@ -325,7 +325,7 @@ async def add_price_entry(
     broker: Broker = Depends(get_current_broker),
     db: AsyncSession = Depends(get_db),
 ):
-    entry = await PriceBookService(db).add_entry(price_book_id, data)
+    entry = await PriceBookService(db).add_entry(price_book_id, data, org_id=_org(broker))
     await db.commit()
     return {"id": str(entry.id), "base_price": float(entry.base_price)}
 

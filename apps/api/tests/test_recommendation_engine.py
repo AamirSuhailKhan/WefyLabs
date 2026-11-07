@@ -253,7 +253,7 @@ async def test_property_comparison_generation():
 
     svc = PropertyRecommendationService(db)
     dto = PropertyComparisonRequestDTO(property_ids=[str(p1_id), str(p2_id)])
-    comparison = await svc.compare_properties(dto)
+    comparison = await svc.compare_properties(dto, organization_id=str(uuid.uuid4()), broker_id=str(uuid.uuid4()))
 
     assert comparison["compared_count"] == 2
     assert len(comparison["properties"]) == 2

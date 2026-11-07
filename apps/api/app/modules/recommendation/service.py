@@ -16,6 +16,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 
 from app.models.property_models import PropertyListing
+from app.models.lead import Lead
+from app.infrastructure.security.tenant_scope import tenant_owned
 from app.models.recommendation_models import (
     Recommendation, RecommendationItem, RecommendationScore, RecommendationExplanation, RecommendationHistory
 )
@@ -184,20 +186,27 @@ class PropertyRecommendationService:
             items=final_item_dtos
         )
 
-    async def compare_properties(self, dto: PropertyComparisonRequestDTO) -> Dict[str, Any]:
+    async def compare_properties(self, dto: PropertyComparisonRequestDTO, *, organization_id: str, broker_id: str) -> Dict[str, Any]:
         """
         Generates structured side-by-side comparison matrix for target properties.
         """
-        p_uuids = []
-        for pid in dto.property_ids:
-            try:
-                p_uuids.append(uuid.UUID(str(pid)))
-            except Exception:
-                p_uuids.append(pid)
-
-        stmt = select(PropertyListing).where(PropertyListing.id.in_(p_uuids))
+        p_uuids = list({uuid.UUID(str(pid)) for pid in dto.property_ids})
+        if dto.lead_id:
+            lead = (await self.db.execute(select(Lead).where(
+                Lead.id == uuid.UUID(str(dto.lead_id)), Lead.deleted_at.is_(None),
+                tenant_owned(Lead, organization_id, broker_id),
+            ))).scalar_one_or_none()
+            if lead is None:
+                raise ValueError('Comparison resources not found')
+        stmt = select(PropertyListing).where(
+            PropertyListing.id.in_(p_uuids), PropertyListing.deleted_at.is_(None),
+            tenant_owned(PropertyListing, organization_id, broker_id),
+        )
         res = await self.db.execute(stmt)
         listings = res.scalars().all()
+        if len(listings) != len(p_uuids):
+            # All-or-nothing: a mixed list must not expose foreign fields or counts.
+            raise ValueError('Comparison resources not found')
 
         comparison_matrix = []
         for prop in listings:

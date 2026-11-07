@@ -543,10 +543,32 @@ class PriceBookService:
         logger.info(f"[PriceBook] Published v{pb.version} project={pb.project_id}")
         return pb
 
-    async def add_entry(self, price_book_id: uuid.UUID, data: Dict[str, Any]) -> PriceBookEntry:
+    async def add_entry(self, price_book_id: uuid.UUID, data: Dict[str, Any], *, org_id: uuid.UUID) -> PriceBookEntry:
+        pb = (await self.db.execute(select(ProjectPriceBook).where(
+            ProjectPriceBook.id == price_book_id,
+            ProjectPriceBook.organization_id == org_id,
+            ProjectPriceBook.deleted_at.is_(None),
+        ).with_for_update())).scalar_one_or_none()
+        if pb is None:
+            raise HTTPException(status_code=404, detail="Price book not found")
+        await ProjectService(self.db).get_project(org_id, pb.project_id)
+        if pb.status != PriceBookStatus.DRAFT:
+            raise HTTPException(status_code=409, detail="Only draft price books can be edited")
+        unit_id = data.get("unit_id")
+        if unit_id is not None:
+            try:
+                unit_id = uuid.UUID(str(unit_id))
+            except (ValueError, TypeError):
+                raise HTTPException(status_code=422, detail="Invalid unit ID")
+            unit = (await self.db.execute(select(ProjectUnit).where(
+                ProjectUnit.id == unit_id, ProjectUnit.organization_id == org_id,
+                ProjectUnit.project_id == pb.project_id, ProjectUnit.deleted_at.is_(None),
+            ))).scalar_one_or_none()
+            if unit is None:
+                raise HTTPException(status_code=404, detail="Unit not found")
         entry = PriceBookEntry(
             price_book_id=price_book_id,
-            unit_id=data.get("unit_id"),
+            unit_id=unit_id,
             unit_type=data.get("unit_type"),
             floor_number=data.get("floor_number"),
             base_price=Decimal(str(data["base_price"])),

@@ -1,0 +1,45 @@
+"""Run synthetic V6 tests without inherited secrets or nonloopback network."""
+import argparse
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+from safe_runtime import clean_environment, install_guard
+
+OUT = ROOT/'docs/launch/evidence'
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--pattern', default='test_v6_security.py')
+    parser.add_argument('--label', required=True)
+    parser.add_argument('--child', action='store_true')
+    args = parser.parse_args()
+    OUT.mkdir(parents=True, exist_ok=True)
+    if args.child:
+        install_guard()
+        sys.path.insert(0, str(ROOT/'apps/api'))
+        suite = unittest.defaultTestLoader.discover(str(ROOT/'tests/audit'), pattern=args.pattern)
+        result = unittest.TextTestRunner(verbosity=2).run(suite)
+        (OUT/(args.label+'.json')).write_text(json.dumps({'tests_run': result.testsRun, 'failures': len(result.failures),
+            'errors': len(result.errors), 'skipped': len(result.skipped), 'successful': result.wasSuccessful(),
+            'scope': 'Real local synthetic rows/HTTP where named; no production or provider calls'}, indent=2), encoding='utf-8')
+        raise SystemExit(0 if result.wasSuccessful() else 1)
+    with tempfile.TemporaryDirectory(prefix='wefylabs-v6-tests-') as temp:
+        empty = Path(temp)/'empty.env'
+        empty.write_text('', encoding='utf-8')
+        env = dict(clean_environment(), ENV_FILE=str(empty))
+        result = subprocess.run([sys.executable, str(Path(__file__).resolve()), '--child', '--pattern', args.pattern, '--label', args.label],
+                                cwd=temp, env=env, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=600, check=False)
+        log = result.stdout+result.stderr
+        (OUT/(args.label+'.log')).write_text(log, encoding='utf-8')
+        print('\n'.join(log.splitlines()[-35:]))
+        raise SystemExit(result.returncode)
+
+
+if __name__ == '__main__':
+    main()

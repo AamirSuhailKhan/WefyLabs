@@ -1,16 +1,20 @@
 import uuid
+from datetime import datetime, timezone
 from typing import Optional, List, Dict, Any
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from pydantic import BaseModel, Field
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select
+from sqlalchemy import select, update
 
 from app.dependencies import get_db, get_current_broker
 from app.models.broker import Broker
 from app.models.lead import Lead
 from app.models.audit_log import AuditLog
+from app.models.follow_up_models import CommunicationConsent
+from app.models.global_models import ConsentRecord
+from app.infrastructure.security.tenant_scope import tenant_owned
 
-router = APIRouter(prefix="/compliance", tags=["SOC 2, ISO 27001 & GDPR Compliance Engine"])
+router = APIRouter(prefix="/compliance", tags=["Privacy and security evidence"])
 
 # --- Schemas ---
 class AuditLogResponse(BaseModel):
@@ -38,13 +42,13 @@ class GDPRForgetRequest(BaseModel):
     lead_id: uuid.UUID
 
 class SecurityStatusResponse(BaseModel):
-    soc2_readiness: str # compliant
-    iso27001_readiness: str # compliant
-    encryption_at_rest: str # AES-256-GCM
-    encryption_in_transit: str # TLS 1.3
-    rate_limiting: str # Active (100 req/min per IP)
-    backup_status: str # Daily Automated Snapshots (RPO 1hr, RTO 15m)
-    tenant_isolation: str # Strict Row Level Security (RLS) & Broker Isolation
+    soc2_readiness: str
+    iso27001_readiness: str
+    encryption_at_rest: str
+    encryption_in_transit: str
+    rate_limiting: str
+    backup_status: str
+    tenant_isolation: str
 
 
 # --- Endpoints ---
@@ -53,15 +57,15 @@ class SecurityStatusResponse(BaseModel):
 async def get_enterprise_security_status(
     current_broker: Broker = Depends(get_current_broker)
 ):
-    """Returns SOC 2 Type II, ISO 27001, Encryption, and Disaster Recovery readiness metrics."""
+    """No deployment or independent certification evidence is inferred from source code."""
     return SecurityStatusResponse(
-        soc2_readiness="compliant",
-        iso27001_readiness="compliant",
-        encryption_at_rest="AES-256-GCM",
-        encryption_in_transit="TLS 1.3",
-        rate_limiting="Active (100 req/min per IP)",
-        backup_status="Daily Automated Snapshots (RPO 1hr, RTO 15m)",
-        tenant_isolation="Strict Row Level Security (RLS) & Broker Isolation"
+        soc2_readiness="UNKNOWN",
+        iso27001_readiness="UNKNOWN",
+        encryption_at_rest="UNKNOWN",
+        encryption_in_transit="UNKNOWN",
+        rate_limiting="UNKNOWN",
+        backup_status="UNKNOWN",
+        tenant_isolation="UNKNOWN"
     )
 
 
@@ -71,7 +75,7 @@ async def get_audit_logs(
     db: AsyncSession = Depends(get_db)
 ):
     """
-    Returns SOC 2 & ISO 27001 compliant immutable audit trail logs for the organization.
+    Returns existing actor-scoped audit records; no certification is inferred.
     """
     stmt = (
         select(AuditLog)
@@ -81,19 +85,6 @@ async def get_audit_logs(
     )
     res = await db.execute(stmt)
     logs = res.scalars().all()
-
-    if not logs:
-        # Generate initial system audit log entry for fresh tenants
-        sample_log = AuditLog(
-            actor_id=current_broker.id,
-            action="compliance.security_audit",
-            resource_type="system",
-            resource_id=str(current_broker.id)
-        )
-        db.add(sample_log)
-        await db.commit()
-        await db.refresh(sample_log)
-        logs = [sample_log]
 
     return [
         AuditLogResponse(
@@ -116,9 +107,10 @@ async def export_lead_gdpr_data(
     db: AsyncSession = Depends(get_db)
 ):
     """
-    GDPR Article 15 Compliance: Exports all personal data stored for a subject lead.
+    Exports a limited lead summary, not a complete data-subject export.
     """
-    stmt = select(Lead).where(Lead.id == req.lead_id, Lead.broker_id == current_broker.id)
+    stmt = select(Lead).where(Lead.id == req.lead_id, Lead.broker_id == current_broker.id,
+                             tenant_owned(Lead, current_broker.organization_id or current_broker.id, current_broker.id))
     res = await db.execute(stmt)
     lead = res.scalars().first()
 
@@ -153,19 +145,42 @@ async def forget_lead_gdpr_data(
     db: AsyncSession = Depends(get_db)
 ):
     """
-    GDPR Article 17 Compliance: Executes Right-to-be-Forgotten data deletion and anonymization.
+    Suppresses the local lead and reports a partial erasure operation.
+    Linked records, retention/holds, backups and providers require separate review.
     """
-    stmt = select(Lead).where(Lead.id == req.lead_id, Lead.broker_id == current_broker.id)
+    stmt = select(Lead).where(Lead.id == req.lead_id, Lead.broker_id == current_broker.id,
+                             tenant_owned(Lead, current_broker.organization_id or current_broker.id, current_broker.id))
     res = await db.execute(stmt)
     lead = res.scalars().first()
 
     if not lead:
         raise HTTPException(status_code=404, detail="Lead not found or unauthorized")
 
-    # Anonymize Personal Identifiable Information (PII)
+    now = datetime.now(timezone.utc)
+    organization_id = uuid.UUID(str(current_broker.organization_id or current_broker.id))
+    # Stop local use immediately. This is not a legal determination or a full erasure.
     lead.name = "Anonymized GDPR Subject"
-    lead.phone = "+0000000000"
-    lead.notes = {"anonymized": True, "reason": "GDPR Right-to-be-Forgotten request"}
+    lead.phone = "erased:" + lead.id.hex[:12]
+    lead.email = None
+    lead.notes = []
+    lead.pipeline_stage = "do_not_contact"
+    lead.deleted_at = now
+    await db.execute(update(CommunicationConsent).where(
+        CommunicationConsent.lead_id == str(lead.id),
+        CommunicationConsent.organization_id == str(organization_id),
+    ).values(status="OPTED_OUT", withdrawn_timestamp=now))
+    suppression = (await db.execute(select(CommunicationConsent).where(
+        CommunicationConsent.lead_id == str(lead.id),
+        CommunicationConsent.organization_id == str(organization_id),
+        CommunicationConsent.channel == "ALL", CommunicationConsent.purpose == "ALL",
+    ))).scalar_one_or_none()
+    if suppression is None:
+        db.add(CommunicationConsent(lead_id=str(lead.id), organization_id=str(organization_id),
+                                   channel="ALL", purpose="ALL", status="OPTED_OUT",
+                                   source="ERASURE_REQUEST", withdrawn_timestamp=now))
+    await db.execute(update(ConsentRecord).where(
+        ConsentRecord.lead_id == lead.id, ConsentRecord.organization_id == organization_id,
+    ).values(status="WITHDRAWN", withdrawn_at=now))
 
     # Audit Log
     audit = AuditLog(
@@ -177,4 +192,12 @@ async def forget_lead_gdpr_data(
     db.add(audit)
     await db.commit()
 
-    return {"status": "success", "message": "Lead data successfully anonymized pursuant to GDPR Article 17"}
+    return {
+        "status": "PARTIAL",
+        "lead_id": str(lead.id),
+        "completed_scopes": ["lead_contact_fields_anonymized", "lead_suppressed", "local_consent_withdrawn"],
+        "incomplete_reasons": ["Linked data, files and pending exports require scoped review",
+                               "Retention and legal-hold obligations require review",
+                               "Backups and third-party deletion have not been verified"],
+        "message": "Local contact fields were anonymized and contact suppressed; full erasure is not complete.",
+    }

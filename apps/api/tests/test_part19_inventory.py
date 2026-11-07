@@ -291,7 +291,7 @@ async def test_price_book_versioning_and_publishing(inventory_session):
         "base_price": 18000000,
         "price_per_sqft": 12000,
         "total_price": 19500000,
-    })
+    }, org_id=org_id)
     await session.commit()
     assert entry1.base_price == Decimal("18000000")
 

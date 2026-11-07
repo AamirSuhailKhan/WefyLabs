@@ -1,0 +1,8 @@
+{
+  "base_sha": "1179b24e2ea2613fcfe72837b809bbd1c41879a6",
+  "branch": "launch/v6-hardening",
+  "release": "L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED",
+  "current_task": "Matching/FX hard constraints and adjacent tenant coverage",
+  "next_command": "python scripts/launch/run_tests.py --pattern test_v6_matching.py --label matching-before",
+  "authorization": "V6 local implementation adopted by user; external actions excluded"
+}

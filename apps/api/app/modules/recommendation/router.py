@@ -91,7 +91,12 @@ async def compare_properties_endpoint(
     """
     try:
         service = PropertyRecommendationService(db)
-        return await service.compare_properties(dto)
+        return await service.compare_properties(
+            dto, organization_id=str(current_broker.organization_id or current_broker.id),
+            broker_id=str(current_broker.id),
+        )
+    except ValueError:
+        raise HTTPException(status_code=404, detail="Comparison resources not found")
     except Exception as exc:
         raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=str(exc))
 
