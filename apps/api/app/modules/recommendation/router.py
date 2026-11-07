@@ -58,6 +58,8 @@ async def get_latest_recommendations_endpoint(
         broker_id = str(current_broker.id)
         dto = RecommendationRequestDTO(lead_id=lead_id, top_k=top_k)
         return await service.generate_recommendations(dto, organization_id=org_id, broker_id=broker_id)
+    except ValueError:
+        raise HTTPException(status_code=404, detail="Lead not found")
     except Exception as exc:
         raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=str(exc))
 
@@ -75,7 +77,11 @@ async def record_recommendation_feedback_endpoint(
     """
     try:
         service = PropertyRecommendationService(db)
-        return await service.feedback_processor.record_feedback(recommendation_id, lead_id, dto)
+        return await service.feedback_processor.record_feedback(
+            recommendation_id, lead_id, dto,
+            organization_id=str(current_broker.organization_id or current_broker.id), broker_id=str(current_broker.id))
+    except ValueError:
+        raise HTTPException(status_code=404, detail="Recommendation resources not found")
     except Exception as exc:
         raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=str(exc))
 
@@ -150,7 +156,8 @@ async def reverse_property_lead_matching_endpoint(
     try:
         service = PropertyRecommendationService(db)
         org_id = str(current_broker.organization_id or current_broker.id)
-        return await service.reverse_matcher.match_leads_for_property(property_id, organization_id=org_id, limit=limit)
+        return await service.reverse_matcher.match_leads_for_property(
+            property_id, organization_id=org_id, broker_id=str(current_broker.id), limit=limit)
     except ValueError as val_err:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(val_err))
     except Exception as exc:

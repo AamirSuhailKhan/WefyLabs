@@ -37,7 +37,7 @@ def main():
                                 cwd=temp, env=env, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=600, check=False)
         log = result.stdout+result.stderr
         (OUT/(args.label+'.log')).write_text(log, encoding='utf-8')
-        print('\n'.join(log.splitlines()[-35:]))
+        print('\n'.join(result.stderr.splitlines()[-28:]))
         raise SystemExit(result.returncode)
 
 

@@ -481,10 +481,23 @@ class PriceBookService:
 
     async def create_price_book(self, org_id: uuid.UUID, data: Dict[str, Any]) -> ProjectPriceBook:
         """Creates a new DRAFT price book for a project."""
+        await ProjectService(self.db).get_project(org_id, data["project_id"])
+        try:
+            effective_from = data["effective_from"]
+            if not isinstance(effective_from, date):
+                effective_from = date.fromisoformat(effective_from)
+            effective_until = data.get("effective_until")
+            if effective_until is not None and not isinstance(effective_until, date):
+                effective_until = date.fromisoformat(effective_until)
+            if effective_until is not None and effective_until < effective_from:
+                raise ValueError("Invalid date interval")
+        except (KeyError, TypeError, ValueError):
+            raise HTTPException(status_code=422, detail="Invalid price-book effective dates") from None
         # Find the next version number
         max_version = (await self.db.execute(
             select(func.max(ProjectPriceBook.version)).where(
-                ProjectPriceBook.project_id == data["project_id"]
+                ProjectPriceBook.project_id == data["project_id"],
+                ProjectPriceBook.organization_id == org_id,
             )
         )).scalar() or 0
         version = max_version + 1
@@ -494,8 +507,8 @@ class PriceBookService:
             project_id=data["project_id"],
             version=version,
             title=data.get("title", f"Price Book v{version}"),
-            effective_from=data["effective_from"],
-            effective_until=data.get("effective_until"),
+            effective_from=effective_from,
+            effective_until=effective_until,
             status=PriceBookStatus.DRAFT,
             base_price_floor=Decimal(str(data["base_price_floor"])) if data.get("base_price_floor") else None,
             floor_rise_per_floor=Decimal(str(data["floor_rise_per_floor"])) if data.get("floor_rise_per_floor") else None,
@@ -521,6 +534,7 @@ class PriceBookService:
         pb = result.scalar_one_or_none()
         if not pb:
             raise HTTPException(status_code=404, detail="Price book not found")
+        await ProjectService(self.db).get_project(org_id, pb.project_id)
         if pb.status != PriceBookStatus.DRAFT:
             raise HTTPException(status_code=409, detail=f"Cannot publish a price book with status '{pb.status}'")
 
@@ -530,6 +544,7 @@ class PriceBookService:
         await self.db.execute(
             update(ProjectPriceBook)
             .where(and_(ProjectPriceBook.project_id == pb.project_id,
+                        ProjectPriceBook.organization_id == org_id,
                         ProjectPriceBook.status == PriceBookStatus.ACTIVE,
                         ProjectPriceBook.deleted_at.is_(None)))
             .values(status=PriceBookStatus.SUPERSEDED, updated_at=now)

@@ -16,6 +16,7 @@ from app.models.recommendation_models import BuyerProfile
 from app.modules.recommendation.buyer_profile.profile_builder import BuyerProfileBuilder
 from app.modules.recommendation.scoring.compatibility_scorer import CompatibilityScorer
 from app.modules.recommendation.constraint_engine.hard_constraints import HardConstraintEngine
+from app.infrastructure.security.tenant_scope import tenant_owned
 
 logger = logging.getLogger(__name__)
 
@@ -34,7 +35,8 @@ class ReversePropertyToLeadMatcher:
         self,
         property_id: str,
         organization_id: str,
-        limit: int = 10
+        limit: int = 10,
+        *, broker_id: str,
     ) -> Dict[str, Any]:
         """
         Retrieves active lead profiles in the tenant org and ranks them by suitability for this property.
@@ -46,7 +48,8 @@ class ReversePropertyToLeadMatcher:
         except Exception:
             prop_pk = property_id
 
-        stmt_prop = select(PropertyListing).where(PropertyListing.id == prop_pk)
+        stmt_prop = select(PropertyListing).where(PropertyListing.id == prop_pk,
+            PropertyListing.deleted_at.is_(None), tenant_owned(PropertyListing, organization_id, broker_id))
         res_prop = await self.db.execute(stmt_prop)
         property_listing = res_prop.scalar_one_or_none()
 
@@ -56,7 +59,8 @@ class ReversePropertyToLeadMatcher:
         # Fetch active leads in organization
         stmt_leads = (
             select(Lead)
-            .where(Lead.status.in_(["pending", "active", "qualified"]))
+            .where(Lead.status.in_(["pending", "active", "qualified"]), Lead.deleted_at.is_(None),
+                   tenant_owned(Lead, organization_id, broker_id))
             .order_by(Lead.updated_at.desc())
             .limit(100)
         )

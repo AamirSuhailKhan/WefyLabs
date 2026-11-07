@@ -6,6 +6,7 @@ and notes into a unified canonical BuyerProfile entity with evidence tracking.
 """
 
 import logging
+import uuid
 from typing import Dict, Any, Optional, List
 from datetime import datetime, timezone
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -15,6 +16,7 @@ from app.models.lead import Lead
 from app.models.lead_intelligence_models import LeadIntelligenceProfile
 from app.models.recommendation_models import BuyerProfile, BuyerPreference, BuyerConstraint, BuyerPreferenceEvidence
 from app.modules.recommendation.scoring.FX_converter import FXConverter
+from app.infrastructure.security.tenant_scope import tenant_owned
 
 logger = logging.getLogger(__name__)
 
@@ -31,20 +33,23 @@ class BuyerProfileBuilder:
         """
         Loads existing BuyerProfile or initializes a new profile from Lead entity.
         """
-        stmt = select(BuyerProfile).where(BuyerProfile.lead_id == lead_id)
+        try:
+            lead_pk = uuid.UUID(str(lead_id))
+        except (ValueError, TypeError):
+            raise ValueError("Lead not found") from None
+        lead_stmt = select(Lead).where(Lead.id == lead_pk, Lead.deleted_at.is_(None),
+                                       tenant_owned(Lead, organization_id, broker_id))
+        lead = (await self.db.execute(lead_stmt)).scalar_one_or_none()
+        if lead is None:
+            raise ValueError("Lead not found")
+        stmt = select(BuyerProfile).where(BuyerProfile.lead_id == str(lead_pk),
+                                          BuyerProfile.deleted_at.is_(None),
+                                          tenant_owned(BuyerProfile, organization_id, broker_id))
         result = await self.db.execute(stmt)
         profile = result.scalar_one_or_none()
 
         if profile:
             return profile
-
-        # Fetch underlying Lead record
-        lead_stmt = select(Lead).where(Lead.id == lead_id)
-        lead_res = await self.db.execute(lead_stmt)
-        lead = lead_res.scalar_one_or_none()
-
-        if not lead:
-            raise ValueError(f"Lead ID '{lead_id}' not found.")
 
         # Extract budget fields
         max_budget = float(lead.budget_max or lead.budget_min or 5000000)
@@ -52,11 +57,7 @@ class BuyerProfileBuilder:
         target_budget = (max_budget + min_budget) / 2.0 if min_budget > 0 else max_budget
 
         # Default Currency by Lead Location / Org
-        currency = "AED"
-        if lead.preferred_locations:
-            loc_lower = [l.lower() for l in lead.preferred_locations]
-            if any(l in loc_lower for l in ["indiranagar", "koramangala", "whitefield", "mumbai", "bangalore", "bengaluru"]):
-                currency = "INR"
+        currency = (lead.budget_currency or "UNKNOWN").upper()
 
         profile = BuyerProfile(
             lead_id=str(lead.id),

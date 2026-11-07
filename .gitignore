@@ -46,3 +46,6 @@ backups/
 
 # Local-only synthetic verification service settings
 scratch/master-*.env
+
+# Disposable V6 local-service credentials; never production configuration
+/docs/launch/runtime.local.json
