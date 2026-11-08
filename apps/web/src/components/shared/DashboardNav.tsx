@@ -31,6 +31,7 @@ export const PRIMARY_WORKSPACES: NavWorkspace[] = [
     matchPrefixes: ['/dashboard'],
     subItems: [
       { label: 'Overview', href: '/dashboard' },
+      { label: 'Supervised Recovery', href: '/dashboard/recovery' },
       { label: 'Tasks & Follow-Ups', href: '/dashboard/tasks' },
     ],
   },

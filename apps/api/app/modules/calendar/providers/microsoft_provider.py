@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 from typing import List, Dict, Any, Optional
 import httpx
 
-from app.modules.calendar.providers.provider_interface import CalendarProvider
+from app.modules.calendar.providers.provider_interface import CalendarProvider, require_calendar_write_enabled
 from app.modules.calendar.exceptions import CalendarNotConnected, CalendarAPIError
 
 logger = logging.getLogger(__name__)
@@ -88,6 +88,7 @@ class MicrosoftGraphCalendarProvider(CalendarProvider):
         if not access_token:
             raise CalendarNotConnected("Microsoft Calendar is not connected")
 
+        require_calendar_write_enabled()
         url = f"{self.base_url}/me/events"
         headers = {"Authorization": f"Bearer {access_token}", "Content-Type": "application/json"}
 
@@ -140,6 +141,7 @@ class MicrosoftGraphCalendarProvider(CalendarProvider):
         if not access_token:
             raise CalendarNotConnected("Microsoft Calendar is not connected")
 
+        require_calendar_write_enabled()
         url = f"{self.base_url}/me/events/{external_event_id}"
         headers = {"Authorization": f"Bearer {access_token}", "Content-Type": "application/json"}
         patch_body = {
@@ -167,6 +169,8 @@ class MicrosoftGraphCalendarProvider(CalendarProvider):
         """
         if not access_token:
             raise CalendarNotConnected("Microsoft Calendar is not connected")
+
+        require_calendar_write_enabled()
 
         url = f"{self.base_url}/me/events/{external_event_id}"
         headers = {"Authorization": f"Bearer {access_token}"}

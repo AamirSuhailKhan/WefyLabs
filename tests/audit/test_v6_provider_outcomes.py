@@ -11,6 +11,20 @@ from app.modules.communication.provider_adapters.whatsapp_provider import WhatsA
 
 
 class ProviderOutcomeTests(unittest.IsolatedAsyncioTestCase):
+    def setUp(self):
+        # HTTP clients are explicit mocks. Enable their channel flags only here.
+        for name in ['WHATSAPP_ENABLED','SMS_ENABLED']:
+            enabled=patch.object(settings,name,True)
+            enabled.start();self.addCleanup(enabled.stop)
+
+    async def test_runtime_channel_kill_switch_wins_over_constructed_adapter(self):
+        for provider, flag in zip(self.providers(AsyncMock()), ['WHATSAPP_ENABLED','SMS_ENABLED']):
+            with patch.object(settings, 'LIVE_EXTERNAL_ACTIONS_ENABLED', True),patch.object(settings,flag,False):
+                response = await provider.send(OutboundMessageDTO(message_id='synthetic',content='Synthetic only'))
+            self.assertFalse(response.success)
+            self.assertEqual(response.error_code, 'CHANNEL_DISABLED')
+            provider._http_client.post.assert_not_awaited()
+
     async def test_legacy_unscoped_helpers_cannot_contact_or_fabricate_ids(self):
         from app.services.whatsapp_service import send_message
         from app.infrastructure.channels.channel_adapters import WhatsAppAdapter, EmailAdapter, SMSAdapter, VoiceCallAdapter

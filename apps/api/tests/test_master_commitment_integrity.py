@@ -13,11 +13,8 @@ from tests.test_master_delivery_replay import fixture as delivery_fixture
 
 
 async def fixture(db):
-    result = await delivery_fixture(db)
-    org, broker, _, _ = result
-    db.add(OrganizationMember(organization_id=org.id, broker_id=broker.id))
-    await db.flush()
-    return result
+    # The shared delivery fixture already establishes the owner's membership.
+    return await delivery_fixture(db)
 
 
 @pytest.mark.asyncio

@@ -46,9 +46,18 @@ def engine(db, response):
     return RealDeliveryEngine(db, manager), send
 
 
+async def reviewed(db, broker, decision):
+    from app.modules.sales_action.approval_store import ApprovalStore
+    store = ApprovalStore(db)
+    await store.propose(decision, broker.id)
+    await db.commit()
+    return await store.approve(decision.organization_id, decision.lead_id, decision.action_id, broker.id)
+
+
 @pytest.mark.asyncio
 async def test_delayed_sales_action_replays_one_dispatchable_record_without_execution_time(db_session, monkeypatch):
     org, broker, lead, decision = await fixture(db_session)
+    decision = await reviewed(db_session, broker, decision)
     future = datetime(2030, 1, 1, 9, tzinfo=timezone.utc)
     monkeypatch.setattr(QuietHoursGuard, "evaluate_timing", lambda **kwargs: (False, future, "Asia/Dubai", "Synthetic quiet window"))
     delivery, send = engine(db_session, ProviderResponse(success=True, provider_message_id="synthetic_ack"))
@@ -70,6 +79,7 @@ async def test_delayed_sales_action_replays_one_dispatchable_record_without_exec
 ])
 async def test_delivery_replay_preserves_outcome_and_real_conversation_parent(db_session, monkeypatch, outcome, status):
     org, broker, lead, decision = await fixture(db_session)
+    decision = await reviewed(db_session, broker, decision)
     monkeypatch.setattr(QuietHoursGuard, "evaluate_timing", lambda **kwargs: (True, datetime.now(timezone.utc), "Asia/Dubai", None))
     responses = {
         "failure": ProviderResponse(success=False, delivery_status=DeliveryStatusEnum.CONFIGURATION_REQUIRED, error_code="CONFIGURATION_REQUIRED"),

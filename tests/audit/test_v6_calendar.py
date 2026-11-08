@@ -13,6 +13,8 @@ from app.models.lead import Lead
 from app.modules.calendar.booking_lock.lock_manager import BookingLockManager
 from app.modules.calendar.exceptions import CalendarError, CalendarNotConnected
 from app.modules.calendar.providers.microsoft_provider import MicrosoftGraphCalendarProvider
+from app.modules.calendar.providers.google_provider import GoogleCalendarProvider
+from app.config import settings
 
 
 class CalendarRaceTests(unittest.IsolatedAsyncioTestCase):
@@ -59,6 +61,18 @@ class MicrosoftTruthTests(unittest.IsolatedAsyncioTestCase):
         for response in [httpx.Response(503,json={'error':'synthetic outage'}),httpx.Response(201,json={})]:
             client=AsyncMock();client.post.return_value=response
             context=AsyncMock();context.__aenter__.return_value=client
-            with self.subTest(status=response.status_code),patch('app.modules.calendar.providers.microsoft_provider.httpx.AsyncClient',return_value=context):
+            with self.subTest(status=response.status_code),patch.object(settings, 'LIVE_EXTERNAL_ACTIONS_ENABLED', True),patch('app.modules.calendar.providers.microsoft_provider.httpx.AsyncClient',return_value=context):
                 with self.assertRaises(CalendarError):
                     await provider.create_event('synthetic@example.invalid','Synthetic',start,end,access_token='synthetic-not-a-provider-token')
+
+    async def test_default_off_prevents_google_and_microsoft_calendar_writes(self):
+        start=datetime.now(UTC);end=start+timedelta(hours=1)
+        for provider in [GoogleCalendarProvider(),MicrosoftGraphCalendarProvider()]:
+            calls=[lambda:provider.create_event('synthetic@example.invalid','Synthetic',start,end,access_token='synthetic'),
+                   lambda:provider.update_event('synthetic@example.invalid','synthetic',start,end,access_token='synthetic'),
+                   lambda:provider.cancel_event('synthetic@example.invalid','synthetic',access_token='synthetic')]
+            with patch.object(settings, 'LIVE_EXTERNAL_ACTIONS_ENABLED', False),patch('httpx.AsyncClient') as client:
+                for call in calls:
+                    with self.assertRaises(CalendarError):
+                        await call()
+                client.assert_not_called()

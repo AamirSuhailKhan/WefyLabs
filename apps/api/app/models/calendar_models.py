@@ -137,6 +137,7 @@ class SchedulingMeeting(Base, TimestampMixin):
     virtual_provider: Mapped[str] = mapped_column(String(40), default="NONE", nullable=False) # GOOGLE_MEET | MICROSOFT_TEAMS | ZOOM | NONE
     meeting_url: Mapped[Optional[str]] = mapped_column(String(500), nullable=True)
     external_event_id: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
+    calendar_sync_status: Mapped[str] = mapped_column(String(40), nullable=False, default='UNKNOWN', server_default='UNKNOWN')
     idempotency_key: Mapped[Optional[str]] = mapped_column(String(100), unique=True, nullable=True)
 
     viewing: Mapped[Optional["Viewing"]] = relationship("Viewing", back_populates="meeting", uselist=False, cascade="all, delete-orphan")
@@ -286,3 +287,43 @@ class CalendarConflict(Base, TimestampMixin):
     detected_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
 
     meeting: Mapped["SchedulingMeeting"] = relationship("SchedulingMeeting", back_populates="conflicts")
+
+
+class VisitResponseLink(Base):
+    """Narrow one-use buyer response capability; only a token hash is stored."""
+    __tablename__ = 'visit_response_links'
+    token_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
+    organization_id: Mapped[uuid.UUID] = mapped_column(UUIDType, ForeignKey('organizations.id', ondelete='CASCADE'), nullable=False)
+    meeting_id: Mapped[str] = mapped_column(String(36), ForeignKey('scheduling_meetings.id', ondelete='CASCADE'), nullable=False)
+    lead_id: Mapped[uuid.UUID] = mapped_column(UUIDType, ForeignKey('leads.id', ondelete='CASCADE'), nullable=False)
+    purpose: Mapped[str] = mapped_column(String(30), nullable=False)
+    resource_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    created_by: Mapped[uuid.UUID] = mapped_column(UUIDType, ForeignKey('brokers.id', ondelete='CASCADE'), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=lambda:datetime.now(timezone.utc))
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    used_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
+    __table_args__ = (Index('ix_visit_link_org_meeting', 'organization_id', 'meeting_id'),)
+
+
+class VisitEvidence(Base):
+    """Append-only application events; agent and buyer reports retain their source.
+
+    A buyer link is self-report, not independently verified attendance. A
+    correction appends a new event referencing the earlier event.
+    """
+    __tablename__ = 'visit_evidence'
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_gen_uuid)
+    organization_id: Mapped[uuid.UUID] = mapped_column(UUIDType, ForeignKey('organizations.id', ondelete='CASCADE'), nullable=False)
+    meeting_id: Mapped[str] = mapped_column(String(36), ForeignKey('scheduling_meetings.id', ondelete='CASCADE'), nullable=False)
+    lead_id: Mapped[uuid.UUID] = mapped_column(UUIDType, ForeignKey('leads.id', ondelete='CASCADE'), nullable=False)
+    kind: Mapped[str] = mapped_column(String(40), nullable=False)
+    resource_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    source: Mapped[str] = mapped_column(String(40), nullable=False)
+    actor_id: Mapped[Optional[uuid.UUID]] = mapped_column(UUIDType, ForeignKey('brokers.id', ondelete='SET NULL'), nullable=True)
+    response_link_hash: Mapped[Optional[str]] = mapped_column(String(64), ForeignKey('visit_response_links.token_hash', ondelete='SET NULL'), nullable=True)
+    supersedes_id: Mapped[Optional[str]] = mapped_column(String(36), ForeignKey('visit_evidence.id', ondelete='SET NULL'), nullable=True)
+    note: Mapped[Optional[str]] = mapped_column(String(500), nullable=True)
+    is_simulated: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default='false')
+    observed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    recorded_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=lambda:datetime.now(timezone.utc))
+    __table_args__ = (Index('ix_visit_evidence_org_meeting_time', 'organization_id', 'meeting_id', 'recorded_at'),)

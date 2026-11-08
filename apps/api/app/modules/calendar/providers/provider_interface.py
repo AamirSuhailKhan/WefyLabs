@@ -9,6 +9,13 @@ from abc import ABC, abstractmethod
 from datetime import datetime
 from typing import List, Dict, Any, Optional
 
+
+def require_calendar_write_enabled():
+    from app.config import settings
+    from app.modules.calendar.exceptions import CalendarPermissionDenied
+    if not settings.LIVE_EXTERNAL_ACTIONS_ENABLED:
+        raise CalendarPermissionDenied('Live calendar changes are disabled. No provider request was made.')
+
 class CalendarProvider(ABC):
     """
     Universal calendar provider abstraction.

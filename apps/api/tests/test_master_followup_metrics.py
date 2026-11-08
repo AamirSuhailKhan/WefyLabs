@@ -27,7 +27,6 @@ async def test_dashboard_uses_requested_member_tenant_and_counts_tasks_once(db_s
     await db_session.flush()
     db_session.add_all(
         [
-            OrganizationMember(organization_id=org.id, broker_id=broker.id),
             OrganizationMember(organization_id=other.id, broker_id=broker.id),
         ]
     )
@@ -70,7 +69,6 @@ async def test_dashboard_uses_requested_member_tenant_and_counts_tasks_once(db_s
 @pytest.mark.asyncio
 async def test_dashboard_counts_all_rows_while_bounding_display_lists(db_session):
     org, broker, lead, _ = await fixture(db_session)
-    db_session.add(OrganizationMember(organization_id=org.id, broker_id=broker.id))
     db_session.add_all(
         [
             Task(

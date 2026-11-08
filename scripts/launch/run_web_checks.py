@@ -1,0 +1,88 @@
+"""Frozen frontend checks, excluding local environment files and inherited keys."""
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+from evidence_source import source_identity
+from safe_runtime import clean_environment
+
+ROOT=Path(__file__).resolve().parents[2]
+OUT=ROOT/'docs/launch/evidence'
+
+
+def snapshot_web(destination):
+    missing=subprocess.check_output(['git','ls-files','--others','--exclude-standard','apps/web/src'],cwd=ROOT,text=True).splitlines()
+    if missing:
+        raise RuntimeError('Stage new frontend source before frozen checks.')
+    names=subprocess.check_output(['git','ls-files','-z','apps/web'],cwd=ROOT).decode().rstrip('\0').split('\0')
+    for name in names:
+        original=ROOT/name
+        if not original.is_file() or original.name.startswith('.env') or original.suffix == '.tsbuildinfo':
+            continue
+        target=destination/name;target.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copyfile(original,target)
+    web=destination/'apps/web'
+    modules=web/'node_modules'
+    installed=(ROOT/'apps/web/node_modules').resolve()
+    if os.name == 'nt':
+        # Creation only: the junction reuses installed dependencies without
+        # copying credentials or local project .env files into the snapshot.
+        subprocess.run(['cmd','/c','mklink','/J',str(modules),str(installed)],check=True,capture_output=True)
+    else:
+        modules.symlink_to(installed,target_is_directory=True)
+    return web,modules,installed
+
+
+def detach_modules(modules,installed):
+    if modules.resolve() != installed:
+        raise RuntimeError('Dependency link target changed; refuse cleanup.')
+    if os.name == 'nt':
+        if not os.path.isjunction(modules):
+            raise RuntimeError('Expected only the created dependency junction.')
+        os.rmdir(modules)  # Remove this junction only; never recursively touch its target.
+    else:
+        modules.unlink()
+
+
+def main():
+    sys.stdout.reconfigure(encoding='utf-8')
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--label',required=True)
+    parser.add_argument('checks',nargs='*',default=['typecheck','test','lint','build'])
+    args=parser.parse_args()
+    if not args.label.replace('-','').replace('_','').isalnum() or any(check not in {'typecheck','test','lint','build'} for check in args.checks):
+        parser.error('Invalid evidence label or check.')
+    OUT.mkdir(parents=True,exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix='wefylabs-v6-web-') as temp:
+        source=Path(temp)/'source'
+        web,modules,installed=snapshot_web(source)
+        try:
+            identity=source_identity(source)
+            env=dict(clean_environment(),NEXT_TELEMETRY_DISABLED='1',NEXT_PUBLIC_API_URL='http://127.0.0.1:8000/api/v1',
+                BACKEND_INTERNAL_URL='http://127.0.0.1:8000/api/v1')
+            results=[]
+            for check in args.checks:
+                started=time.monotonic()
+                with (OUT/f'{args.label}-{check}.log').open('w',encoding='utf-8') as log:
+                    result=subprocess.run([shutil.which('npm.cmd' if os.name == 'nt' else 'npm'),'run',check],
+                        cwd=web,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=900,check=False)
+                results.append({'command':['npm','run',check],'exit_code':result.returncode,
+                    'duration_seconds':round(time.monotonic()-started,2)})
+                print(f'{check}: exit{result.returncode}',flush=True)
+            metadata={**identity,'checks':results,'scope':'Frozen staged/tracked frontend; local env files excluded; installed dependencies reused',
+                'browser_e2e':'NOT INCLUDED','successful':all(row['exit_code']==0 for row in results)}
+            (OUT/f'{args.label}.json').write_text(json.dumps(metadata,indent=2),encoding='utf-8')
+            print(json.dumps(metadata,indent=2))
+            return 0 if metadata['successful'] else 1
+        finally:
+            detach_modules(modules,installed)
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

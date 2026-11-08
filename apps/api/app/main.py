@@ -415,6 +415,10 @@ app.include_router(lead_qualification_router)
 # ─── Part 21.5 — AI Sales Action & Follow-Up Engine ───────────────────────────
 from app.modules.sales_action import sales_action_router
 app.include_router(sales_action_router, prefix=settings.API_V1_STR)
+from app.modules.follow_up.recovery_router import router as recovery_router
+app.include_router(recovery_router, prefix=settings.API_V1_STR)
+from app.modules.calendar.visit_evidence import router as visit_evidence_router
+app.include_router(visit_evidence_router, prefix=settings.API_V1_STR)
 
 # ─── Part 21.7 — AI Conversation Intelligence Engine ───────────────────────────
 from app.modules.conversation_intelligence.router import router as conversation_intelligence_router

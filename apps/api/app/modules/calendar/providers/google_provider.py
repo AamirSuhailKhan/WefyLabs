@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from typing import List, Dict, Any, Optional
 import httpx
 
-from app.modules.calendar.providers.provider_interface import CalendarProvider
+from app.modules.calendar.providers.provider_interface import CalendarProvider, require_calendar_write_enabled
 from app.modules.calendar.exceptions import (
     CalendarNotConnected,
     CalendarAuthorizationExpired,
@@ -115,6 +115,7 @@ class GoogleCalendarProvider(CalendarProvider):
         if not access_token:
             raise CalendarNotConnected(f"Cannot create calendar event: missing access token for {account_email}.")
 
+        require_calendar_write_enabled()
         url = f"{self.base_url}/calendars/{account_email}/events"
         headers = {
             "Authorization": f"Bearer {access_token}",
@@ -179,6 +180,7 @@ class GoogleCalendarProvider(CalendarProvider):
         if not access_token:
             raise CalendarNotConnected(f"Cannot update event: missing access token for {account_email}.")
 
+        require_calendar_write_enabled()
         url = f"{self.base_url}/calendars/{account_email}/events/{external_event_id}"
         headers = {
             "Authorization": f"Bearer {access_token}",
@@ -212,6 +214,8 @@ class GoogleCalendarProvider(CalendarProvider):
         """
         if not access_token:
             raise CalendarNotConnected(f"Cannot cancel event: missing access token for {account_email}.")
+
+        require_calendar_write_enabled()
 
         url = f"{self.base_url}/calendars/{account_email}/events/{external_event_id}"
         headers = {"Authorization": f"Bearer {access_token}"}

@@ -147,7 +147,7 @@ class SMSGatewayProvider(SMSProvider):
             )
 
         from app.modules.communication.provider_adapters.live_gate import blocked_live_action
-        blocked = blocked_live_action()
+        blocked = blocked_live_action('sms')
         if blocked is not None:
             return blocked
 

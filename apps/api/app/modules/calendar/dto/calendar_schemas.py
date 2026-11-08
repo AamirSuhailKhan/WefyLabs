@@ -89,6 +89,7 @@ class BookingResponseDTO(BaseModel):
     property_id: Optional[str] = None
     confirmation_basis: str = "CALENDAR_APPOINTMENT_ONLY"
     buyer_confirmation_status: str = "NOT_RECORDED"
+    calendar_sync_status: str = 'UNKNOWN'
 
     @field_validator("id", "organization_id", "broker_id", "lead_id", mode="before")
     @classmethod

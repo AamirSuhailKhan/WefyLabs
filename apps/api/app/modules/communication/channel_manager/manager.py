@@ -62,7 +62,9 @@ class ChannelManager:
         if channel not in self._providers or not self._providers[channel]:
             raise ValueError(f"No provider registered for channel: {channel}")
 
-        if provider_name and provider_name in self._providers[channel]:
+        if provider_name:
+            if provider_name not in self._providers[channel]:
+                raise ValueError('Requested provider is not registered for this channel')
             return self._providers[channel][provider_name]
 
         # Use default
@@ -182,5 +184,9 @@ def _build_default_channel_manager() -> ChannelManager:
         auth_token=getattr(settings, "TWILIO_AUTH_TOKEN", None),
         from_number=getattr(settings, "TWILIO_FROM_NUMBER", None),
     ))
+
+    from app.modules.communication.provider_adapters.local_simulation_provider import LocalSimulationProvider, local_simulation_enabled
+    if local_simulation_enabled():
+        manager.register(LocalSimulationProvider())
 
     return manager

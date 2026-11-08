@@ -8,6 +8,7 @@ import { api, getToken } from '@/lib/api-client';
 import { WefyLabsIcon } from '@/components/shared/WefyLabsIcon';
 
 import DashboardNav from '@/components/shared/DashboardNav';
+import { RecoveryNav } from '@/components/recovery/RecoveryWorkspace';
 
 export default function DashboardLayoutClient({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -114,7 +115,7 @@ export default function DashboardLayoutClient({ children }: { children: React.Re
 
   return (
     <div className="min-h-screen bg-[#F0EDE8] flex flex-col w-full text-[#1A1A1A] antialiased">
-      <DashboardNav />
+      {pathname.startsWith('/dashboard/recovery') ? <RecoveryNav /> : <DashboardNav />}
       <main id="main-content" className="flex-1 w-full flex flex-col">
         <AnimatePresence mode="wait">
           <PageTransition key={pathname}>

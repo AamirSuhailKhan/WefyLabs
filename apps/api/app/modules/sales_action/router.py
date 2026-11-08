@@ -196,6 +196,13 @@ async def cancel_sales_action_endpoint(
         )
 
 
+@router.post('/sales-actions/{action_id}/queue',response_model=SalesActionExecutionResultDTO)
+async def queue_reviewed_action(lead_id:str,action_id:str,db:AsyncSession=Depends(get_db),
+                                current_broker:Broker=Depends(get_current_broker)):
+    return await SalesActionDomainService(db).enqueue_sales_action(action_id,lead_id,
+        str(current_broker.organization_id),current_broker)
+
+
 @router.get("/follow-up/state", response_model=FollowUpStateDTO)
 async def get_follow_up_state_endpoint(
     lead_id: str,

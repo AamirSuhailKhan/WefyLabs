@@ -40,11 +40,23 @@ async def _authorize_broker(db, broker):
         await db.commit()
 
 
+async def _review(db, broker, lead, decision):
+    from app.modules.sales_action.approval_store import ApprovalStore
+    lead.organization_id = broker.id
+    await db.commit()
+    store = ApprovalStore(db)
+    await store.propose(decision, broker.id)
+    await db.commit()
+    return await store.approve(decision.organization_id, decision.lead_id, decision.action_id, broker.id)
+
+
 @pytest.fixture(autouse=True)
 def mock_transport_permission(monkeypatch):
     """These adapter contracts inject mock HTTP/SMTP; explicitly open the live gate only here."""
     from app.config import settings
     monkeypatch.setattr(settings, "LIVE_EXTERNAL_ACTIONS_ENABLED", True)
+    monkeypatch.setattr(settings, "WHATSAPP_ENABLED", True)
+    monkeypatch.setattr(settings, "SMS_ENABLED", True)
 
 
 from sqlalchemy import select
@@ -592,8 +604,7 @@ async def test_execution_time_consent_revocation_blocks_send(db_session: AsyncSe
         lead_id=str(lead.id),
         organization_id=str(broker.id),
         channel="WHATSAPP",
-        status="OPTED_OUT",
-        withdrawn_timestamp=datetime.now(timezone.utc),
+        status="OPTED_IN",
     )
     db_session.add(consent)
     await db_session.commit()
@@ -611,6 +622,10 @@ async def test_execution_time_consent_revocation_blocks_send(db_session: AsyncSe
     )
 
     await _authorize_broker(db_session, broker)
+    decision = await _review(db_session, broker, lead, decision)
+    consent.status = "OPTED_OUT"
+    consent.withdrawn_timestamp = datetime.now(timezone.utc)
+    await db_session.commit()
     delivery_engine = RealDeliveryEngine(db_session)
     result = await delivery_engine.execute_sales_action_delivery(
         decision=decision,
@@ -683,9 +698,11 @@ async def test_execution_time_fatigue_limit_blocks_send(db_session: AsyncSession
         status=SalesActionStatus.APPROVED,
         confidence=0.8,
         reason="Follow up attempt.",
+        draft_message_body="Synthetic fatigue follow-up",
     )
 
     await _authorize_broker(db_session, broker)
+    decision = await _review(db_session, broker, lead, decision)
     delivery_engine = RealDeliveryEngine(db_session)
     result = await delivery_engine.execute_sales_action_delivery(
         decision=decision,
@@ -722,15 +739,16 @@ async def test_execution_time_quiet_hours_reschedules_send(db_session: AsyncSess
         action_id=str(uuid.uuid4()),
         lead_id=str(lead.id),
         organization_id=str(broker.id),
-        action_type=SalesActionType.OFFER_VIEWING,
+        action_type=SalesActionType.ASK_QUALIFICATION,
         recommended_channel=CommunicationChannel.WHATSAPP,
         status=SalesActionStatus.APPROVED,
         confidence=0.9,
-        reason="Offer viewing during quiet hours test.",
-        draft_message_body="Would you like to visit the unit?",
+        reason="Synthetic qualification during quiet hours test.",
+        draft_message_body="Which location do you prefer?",
     )
 
     await _authorize_broker(db_session, broker)
+    decision = await _review(db_session, broker, lead, decision)
     delivery_engine = RealDeliveryEngine(db_session)
 
     # Patch datetime to 23:30 (11:30 PM local Dubai time)
@@ -767,6 +785,7 @@ async def test_execution_time_unapproved_action_blocks_send(db_session: AsyncSes
         human_approval_required=True,
         confidence=0.85,
         reason="High budget VIP lead requires human sign-off.",
+        draft_message_body="Synthetic unreviewed message",
     )
 
     await _authorize_broker(db_session, broker)
@@ -778,7 +797,7 @@ async def test_execution_time_unapproved_action_blocks_send(db_session: AsyncSes
     )
 
     assert result.status == SalesActionStatus.BLOCKED
-    assert "APPROVAL_REQUIRED_AT_EXECUTION" in result.details.get("blocked_reason", "")
+    assert "PERSISTED_HUMAN_APPROVAL_REQUIRED" in result.details.get("blocked_reason", "")
 
 
 # ─── SECTION H: Idempotency & Concurrency Locking ─────────────────────────────
@@ -851,6 +870,7 @@ async def test_duplicate_execution_returns_existing_result(db_session: AsyncSess
     ))
 
     await _authorize_broker(db_session, broker)
+    decision = await _review(db_session, broker, lead, decision)
     delivery_engine = RealDeliveryEngine(db_session, channel_manager=mgr)
 
     # First execution
@@ -1070,6 +1090,7 @@ async def test_sales_action_executor_truthful_failure_when_unconfigured(db_sessi
     mgr = ChannelManager()
     mgr.register(WhatsAppCloudProvider(access_token="", phone_number_id=""))
     await _authorize_broker(db_session, broker)
+    decision = await _review(db_session, broker, lead, decision)
     engine = RealDeliveryEngine(db_session, channel_manager=mgr)
     executor = SalesActionExecutor(db_session)
     executor._delivery_engine = engine

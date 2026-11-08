@@ -30,3 +30,5 @@ Latest matching milestone:52V6 tests on PostgreSQL and50existing related tests p
 Current approval milestone:69V6 PostgreSQL regressions pass (approval-final-postgres.json), including17review/queue lifecycle tests. Full frozen backend baseline3744passed/132failed/6errors/44skipped is RED; initial shared-fixture correction108passed/5failed. Four-screen/API/worker/Redis scenario remains open. Source identity is embedded in each evidence JSON.
 
 Final direct-argument/worker provider-field boundary check:70V6 PostgreSQL tests pass (approval-final-boundary-postgres.json), including18approval lifecycle tests. Direct custom body substitution is blocked; worker provider subject/template fields derive from the persisted review.
+
+Recovery increment:91V6 PG tests and113related existing tests pass.0060 visit evidence migration/empty guarded roundtrip executed;412model tables,493legacy schema differences. Frozen frontend typecheck/130specs/lint/build pass at recorded sourcehash; browser/worker/Redis E2E is still OPEN. Buyer reports are self-report, simulated evidence excluded; independent attendance remains UNKNOWN. L0 remains RED.

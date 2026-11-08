@@ -119,6 +119,8 @@ class EnterpriseSettings(BaseSettings):
     # Independent operator gate: credentials and per-channel flags never opt in
     # to live customer contact on their own.
     LIVE_EXTERNAL_ACTIONS_ENABLED: bool = False
+    LOCAL_SIMULATION_ENABLED: bool = False
+    LOCAL_SIMULATION_ORGANIZATION_ID: Optional[str] = None
     WHATSAPP_ACCESS_TOKEN: Optional[str] = None
     PHONE_NUMBER_ID: Optional[str] = None
     WABA_ID: Optional[str] = None

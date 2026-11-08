@@ -211,7 +211,7 @@ class WhatsAppCloudProvider(CommunicationProvider):
             )
 
         from app.modules.communication.provider_adapters.live_gate import blocked_live_action
-        blocked = blocked_live_action()
+        blocked = blocked_live_action('whatsapp')
         if blocked is not None:
             return blocked
 

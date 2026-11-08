@@ -260,7 +260,8 @@ async def test_workflow_recommendation_returns_actual_empty_matches_after_hard_f
     db_session,
 ):
     org, broker, lead, _ = await fixture(db_session)
-    lead.budget_max = 1000
+    # Both the fixture's INR100 listing and the INR1m listing exceed this cap.
+    lead.budget_max = 50
     lead.budget_currency = "INR"
     lead.transaction_type = "buy"
     db_session.add(listing(org, broker))

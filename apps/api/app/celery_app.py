@@ -31,6 +31,8 @@ celery_app = Celery(
         "app.modules.revenue_autopilot.tasks",
         # Part 12 — Follow-Up dispatch through the Communication Hub
         "app.modules.follow_up.tasks",
+        "app.modules.communication.workers.delivery_tasks",
+        "app.modules.sales_action.tasks",
         # Phase 1 Sprint 1E — Revenue Learning OS & Outcome Intelligence
         "app.modules.intelligence.tasks",
         # Part 31 — Customer Onboarding & Demo Lifecycle workers
@@ -174,6 +176,9 @@ celery_app.conf.update(
         "app.tasks.followup_tasks.send_daily_briefing": {"queue": "daily-brief"},
         # ── Part 12 — Follow-Up dispatch through the Communication Hub ──────
         "follow_up.dispatch_due_executions": {"queue": "lead_queue"},
+        "communication.process_outbound_queue": {"queue": "lead_queue"},
+        "sales_action.evaluate_due_actions": {"queue": "lead_queue"},
+        "sales_action.process_scheduled_followups": {"queue": "lead_queue"},
         # ── Phase 1 Sprint 1E — Revenue Learning & Intelligence Routes ───────
         "intelligence.run_nightly_learning_cycle": {"queue": "analytics_queue"},
         "intelligence.run_data_quality_scan": {"queue": "analytics_queue"},

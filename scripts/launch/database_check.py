@@ -45,6 +45,7 @@ async def inspect_database():
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--child',action='store_true')
     parser.add_argument('--roundtrip-evidence-migration', action='store_true')
+    parser.add_argument('--roundtrip-visit-evidence', action='store_true')
     args=parser.parse_args();OUT.mkdir(parents=True,exist_ok=True)
     if args.child:
         install_guard();sys.path.insert(0,str(ROOT/'apps/api'))
@@ -54,6 +55,10 @@ def main():
         config.set_main_option('script_location',str(ROOT/'apps/api/alembic'))
         command.heads(config)
         command.upgrade(config,'head')
+        if args.roundtrip_visit_evidence:
+            command.downgrade(config,'0059_unknown_rec_evidence')
+            command.upgrade(config,'head')
+            print('Empty local0060 ->0059 ->0060 visit-evidence roundtrip completed; guards refuse evidence loss')
         if args.roundtrip_evidence_migration:
             command.downgrade(config, '0058_explicit_schema_defaults')
             command.upgrade(config, 'head')
@@ -71,9 +76,11 @@ def main():
         command=[sys.executable,str(Path(__file__).resolve()),'--child']
         if args.roundtrip_evidence_migration:
             command.append('--roundtrip-evidence-migration')
+        if args.roundtrip_visit_evidence:
+            command.append('--roundtrip-visit-evidence')
         result=subprocess.run(command,cwd=ROOT/'apps/api',env=env,capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=300,check=False)
         log=result.stdout+result.stderr
-        filename = 'postgres-migrate-roundtrip.log' if args.roundtrip_evidence_migration else 'postgres-migrate.log'
+        filename = 'postgres-visit-roundtrip.log' if args.roundtrip_visit_evidence else 'postgres-migrate-roundtrip.log' if args.roundtrip_evidence_migration else 'postgres-migrate.log'
         (OUT/filename).write_text(log,encoding='utf-8')
         print('\n'.join(log.splitlines()[-24:]))
         raise SystemExit(result.returncode)

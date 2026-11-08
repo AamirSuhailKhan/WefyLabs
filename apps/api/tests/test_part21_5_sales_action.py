@@ -73,6 +73,25 @@ from app.modules.sales_action.message_generator import SalesActionMessageGenerat
 
 # ─── SECTION A: Next Best Action Core & Priority Engine ───────────────────────
 
+async def _workspace(db, broker):
+    """Create the real personal workspace used by these synthetic legacy contacts."""
+    db.add(broker)
+    await db.flush()
+    if await db.get(Organization, broker.id) is None:
+        db.add(Organization(id=broker.id, name="Synthetic reviewed workspace", slug="review-"+broker.id.hex))
+        await db.flush()
+    if await db.get(OrganizationMember, (broker.id, broker.id)) is None:
+        db.add(OrganizationMember(organization_id=broker.id, broker_id=broker.id, role="owner"))
+    await db.flush()
+
+
+async def _review(db, service, lead, broker, body):
+    lead.organization_id = broker.id
+    await db.commit()
+    decision = await service.evaluate_next_sales_action(str(lead.id), str(broker.id), broker=broker)
+    return await service.approve_sales_action(decision.action_id, str(lead.id), str(broker.id), custom_message=body, broker=broker)
+
+
 @pytest.mark.asyncio
 async def test_nba_qualified_lead_offers_viewing(db_session: AsyncSession):
     """A qualified lead with verified matching properties must trigger OFFER_VIEWING."""
@@ -180,7 +199,8 @@ async def test_nba_qualified_lead_offers_viewing(db_session: AsyncSession):
     decision = await service.evaluate_next_sales_action(str(lead.id), org_id, broker=broker)
 
     assert decision.action_type == SalesActionType.OFFER_VIEWING
-    assert decision.status in (SalesActionStatus.APPROVED, SalesActionStatus.QUEUED)
+    assert decision.status == SalesActionStatus.HUMAN_REVIEW
+    assert decision.human_approval_required and not decision.automation_allowed
     assert decision.priority >= 80.0
     assert decision.matched_properties_count >= 1
 
@@ -190,6 +210,7 @@ async def test_nba_missing_required_facts_asks_qualification(db_session: AsyncSe
     """An unqualified/new lead with missing required fields must trigger ASK_QUALIFICATION."""
     broker = Broker(id=uuid.uuid4(), name="Agent Mike", email=f"mike_{uuid.uuid4()}@example.com")
     org_id = str(broker.id)
+    await _workspace(db_session, broker)
     lead = Lead(
         id=uuid.uuid4(),
         broker_id=broker.id,
@@ -220,6 +241,7 @@ async def test_nba_recommendations_available_sends_recommendations(db_session: A
     """When properties are available and not yet sent, trigger SEND_PROPERTY_RECOMMENDATIONS."""
     broker = Broker(id=uuid.uuid4(), name="Agent Emma", email=f"emma_{uuid.uuid4()}@example.com")
     org_id = str(broker.id)
+    await _workspace(db_session, broker)
     lead = Lead(
         id=uuid.uuid4(),
         broker_id=broker.id,
@@ -267,6 +289,7 @@ async def test_nba_no_matching_properties_no_mock_fallback(db_session: AsyncSess
     """When zero inventory matches criteria, do NOT fabricate mock properties."""
     broker = Broker(id=uuid.uuid4(), name="Agent Alex", email=f"alex_{uuid.uuid4()}@example.com")
     org_id = str(broker.id)
+    await _workspace(db_session, broker)
     lead = Lead(
         id=uuid.uuid4(),
         broker_id=broker.id,
@@ -299,6 +322,7 @@ async def test_nba_human_request_trigger_escalates(db_session: AsyncSession):
     """Customer asking 'please call me' or 'speak with human agent' must trigger HUMAN_HANDOFF."""
     broker = Broker(id=uuid.uuid4(), name="Agent Layla", email=f"layla_{uuid.uuid4()}@example.com")
     org_id = str(broker.id)
+    await _workspace(db_session, broker)
     lead = Lead(
         id=uuid.uuid4(),
         broker_id=broker.id,
@@ -331,6 +355,7 @@ async def test_nba_complaint_escalates(db_session: AsyncSession):
     """Customer complaint or legal concern must escalate to HUMAN_HANDOFF."""
     broker = Broker(id=uuid.uuid4(), name="Agent Maya", email=f"maya_{uuid.uuid4()}@example.com")
     org_id = str(broker.id)
+    await _workspace(db_session, broker)
     lead = Lead(
         id=uuid.uuid4(),
         broker_id=broker.id,
@@ -360,6 +385,7 @@ async def test_nba_price_negotiation_escalates(db_session: AsyncSession):
     """Aggressive price discount negotiation must trigger HUMAN_HANDOFF."""
     broker = Broker(id=uuid.uuid4(), name="Agent Omar", email=f"omar_{uuid.uuid4()}@example.com")
     org_id = str(broker.id)
+    await _workspace(db_session, broker)
     lead = Lead(
         id=uuid.uuid4(),
         broker_id=broker.id,
@@ -615,6 +641,7 @@ async def test_viewing_imminent_triggers_reminder(db_session: AsyncSession):
     """A viewing scheduled for 12 hours from now triggers VIEWING_REMINDER."""
     broker = Broker(id=uuid.uuid4(), name="Agent Tom", email=f"tom_{uuid.uuid4()}@example.com")
     org_id = str(broker.id)
+    await _workspace(db_session, broker)
     lead = Lead(
         id=uuid.uuid4(),
         broker_id=broker.id,
@@ -655,6 +682,7 @@ async def test_viewing_completed_triggers_post_viewing_followup(db_session: Asyn
     """A viewing completed 24 hours ago triggers POST_VIEWING_FOLLOW_UP."""
     broker = Broker(id=uuid.uuid4(), name="Agent Nina", email=f"nina_{uuid.uuid4()}@example.com")
     org_id = str(broker.id)
+    await _workspace(db_session, broker)
     lead = Lead(
         id=uuid.uuid4(),
         broker_id=broker.id,
@@ -694,6 +722,7 @@ async def test_terminal_state_converted_stops_followup(db_session: AsyncSession)
     """A lead in CONVERTED or LOST state must return NO_ACTION."""
     broker = Broker(id=uuid.uuid4(), name="Agent Zack", email=f"zack_{uuid.uuid4()}@example.com")
     org_id = str(broker.id)
+    await _workspace(db_session, broker)
     lead = Lead(
         id=uuid.uuid4(),
         broker_id=broker.id,
@@ -717,6 +746,7 @@ async def test_pause_and_resume_followup(db_session: AsyncSession):
     """Pausing and resuming follow-up toggles pipeline stage and fatigue counters."""
     broker = Broker(id=uuid.uuid4(), name="Agent Sam", email=f"sam_{uuid.uuid4()}@example.com")
     org_id = str(broker.id)
+    await _workspace(db_session, broker)
     lead = Lead(
         id=uuid.uuid4(),
         broker_id=broker.id,
@@ -805,6 +835,7 @@ async def test_idempotent_evaluation_maintains_consistent_action(db_session: Asy
     """Consecutive evaluations on unchanged state return identical action types."""
     broker = Broker(id=uuid.uuid4(), name="Agent Kelly", email=f"kelly_{uuid.uuid4()}@example.com")
     org_id = str(broker.id)
+    await _workspace(db_session, broker)
     lead = Lead(
         id=uuid.uuid4(),
         broker_id=broker.id,
@@ -831,7 +862,8 @@ async def test_duplicate_execution_protection(db_session: AsyncSession):
     """Executing an action updates database records correctly."""
     broker = Broker(id=uuid.uuid4(), name="Agent Dan", email=f"dan_{uuid.uuid4()}@example.com")
     org_id = str(broker.id)
-    lead = Lead(id=uuid.uuid4(), broker_id=broker.id, name="Dan Buyer", phone="+971509990099", status="active")
+    await _workspace(db_session, broker)
+    lead = Lead(id=uuid.uuid4(), broker_id=broker.id, organization_id=broker.id, name="Dan Buyer", phone="+971509990099", status="active")
     # Part 12: the engine now selects an *available* channel (WhatsApp is disabled),
     # so consent must be recorded for the channel that will actually be used.
     consent = CommunicationConsent(lead_id=str(lead.id), organization_id=org_id, channel="WHATSAPP", status="OPTED_IN")
@@ -839,14 +871,11 @@ async def test_duplicate_execution_protection(db_session: AsyncSession):
     consent_inapp = CommunicationConsent(lead_id=str(lead.id), organization_id=org_id, channel="IN_APP", status="OPTED_IN")
     db_session.add_all([broker, lead, consent, consent_email, consent_inapp])
     await db_session.commit()
-    db_session.add(Organization(id=broker.id, name="Synthetic sales action", slug=f"sales-{broker.id}"))
-    await db_session.flush()
-    db_session.add(OrganizationMember(organization_id=broker.id, broker_id=broker.id, role="owner"))
-    await db_session.commit()
 
 
     service = SalesActionDomainService(db_session)
-    res = await service.execute_sales_action("act-1", str(lead.id), org_id, custom_message="Test Msg", broker=broker)
+    reviewed = await _review(db_session, service, lead, broker, "Test Msg")
+    res = await service.execute_sales_action(reviewed.action_id, str(lead.id), org_id, custom_message="Test Msg", broker=broker)
 
     assert res.status in (SalesActionStatus.SENT, SalesActionStatus.COMPLETED, SalesActionStatus.FAILED)
     # The disabled WhatsApp channel must never be the selected delivery channel.
@@ -858,7 +887,8 @@ async def test_cancel_action_updates_status(db_session: AsyncSession):
     """Canceling actions updates status to CANCELLED."""
     broker = Broker(id=uuid.uuid4(), name="Agent Leo", email=f"leo_{uuid.uuid4()}@example.com")
     org_id = str(broker.id)
-    lead = Lead(id=uuid.uuid4(), broker_id=broker.id, name="Leo Buyer", phone="+971509990100", status="active")
+    await _workspace(db_session, broker)
+    lead = Lead(id=uuid.uuid4(), broker_id=broker.id, organization_id=broker.id, name="Leo Buyer", phone="+971509990100", status="active")
     exec_item = FollowUpExecution(
         id=str(uuid.uuid4()),
         lead_id=str(lead.id),
@@ -875,9 +905,13 @@ async def test_cancel_action_updates_status(db_session: AsyncSession):
     await db_session.commit()
 
     service = SalesActionDomainService(db_session)
-    cancel_res = await service.cancel_sales_action(exec_item.id, str(lead.id), org_id, broker=broker)
-
-    assert cancel_res["status"] == "CANCELLED"
+    from fastapi import HTTPException
+    # A legacy scheduler ID cannot impersonate a human review proposal.
+    with pytest.raises(HTTPException) as denied:
+        await service.cancel_sales_action(exec_item.id, str(lead.id), org_id, broker=broker)
+    assert denied.value.status_code == 404
+    await db_session.refresh(exec_item)
+    assert exec_item.status == "SCHEDULED"
 
 
 # ─── SECTION H: AI Message Generation Safety ──────────────────────────────────
@@ -939,18 +973,16 @@ async def test_truthful_execution_reporting_without_fabrication(db_session: Asyn
     """Executor reports real provider attribution without mock fabrication."""
     broker = Broker(id=uuid.uuid4(), name="Agent Tara", email=f"tara_{uuid.uuid4()}@example.com")
     org_id = str(broker.id)
-    lead = Lead(id=uuid.uuid4(), broker_id=broker.id, name="Tara Buyer", phone="+971509990111", status="active")
+    await _workspace(db_session, broker)
+    lead = Lead(id=uuid.uuid4(), broker_id=broker.id, organization_id=broker.id, name="Tara Buyer", phone="+971509990111", status="active")
     consent = CommunicationConsent(lead_id=str(lead.id), organization_id=org_id, channel="EMAIL", status="OPTED_IN")
     db_session.add_all([broker, lead, consent])
-    await db_session.commit()
-    db_session.add(Organization(id=broker.id, name="Synthetic sales action", slug=f"sales-{broker.id}"))
-    await db_session.flush()
-    db_session.add(OrganizationMember(organization_id=broker.id, broker_id=broker.id, role="owner"))
     await db_session.commit()
 
 
     service = SalesActionDomainService(db_session)
-    res = await service.execute_sales_action("act-em", str(lead.id), org_id, custom_message="Email body", broker=broker)
+    reviewed = await _review(db_session, service, lead, broker, "Email body")
+    res = await service.execute_sales_action(reviewed.action_id, str(lead.id), org_id, custom_message="Email body", broker=broker)
 
     # The isolated configuration has no enabled outbound provider and this lead
     # has no email. A first-party recommendation must never claim an email/WA send.
@@ -965,6 +997,7 @@ async def test_human_handoff_generates_complete_sales_brief(db_session: AsyncSes
     """Human handoff produces structured SalesBriefDTO with all verified attributes."""
     broker = Broker(id=uuid.uuid4(), name="Agent Paul", email=f"paul_{uuid.uuid4()}@example.com")
     org_id = str(broker.id)
+    await _workspace(db_session, broker)
     lead = Lead(
         id=uuid.uuid4(),
         broker_id=broker.id,
@@ -1027,7 +1060,8 @@ async def test_api_get_next_action(db_session: AsyncSession):
     """GET /api/v1/leads/{lead_id}/sales-actions/next returns valid SalesActionDecisionDTO."""
     broker = Broker(id=uuid.uuid4(), name="API Agent", email=f"api_{uuid.uuid4()}@example.com")
     org_id = str(broker.id)
-    lead = Lead(id=uuid.uuid4(), broker_id=broker.id, name="API Prospect", phone="+971509990133")
+    await _workspace(db_session, broker)
+    lead = Lead(id=uuid.uuid4(), broker_id=broker.id, organization_id=broker.id, name="API Prospect", phone="+971509990133")
     consent = CommunicationConsent(lead_id=str(lead.id), organization_id=org_id, channel="WHATSAPP", status="OPTED_IN")
     db_session.add_all([broker, lead, consent])
     await db_session.commit()
@@ -1059,7 +1093,8 @@ async def test_api_evaluate_sales_action(db_session: AsyncSession):
     """POST /api/v1/leads/{lead_id}/sales-actions/evaluate triggers recalculation."""
     broker = Broker(id=uuid.uuid4(), name="Eval Agent", email=f"eval_{uuid.uuid4()}@example.com")
     org_id = str(broker.id)
-    lead = Lead(id=uuid.uuid4(), broker_id=broker.id, name="Eval Prospect", phone="+971509990144")
+    await _workspace(db_session, broker)
+    lead = Lead(id=uuid.uuid4(), broker_id=broker.id, organization_id=broker.id, name="Eval Prospect", phone="+971509990144")
     consent = CommunicationConsent(lead_id=str(lead.id), organization_id=org_id, channel="WHATSAPP", status="OPTED_IN")
     db_session.add_all([broker, lead, consent])
     await db_session.commit()
@@ -1093,16 +1128,13 @@ async def test_api_approve_and_execute_sales_action(db_session: AsyncSession):
     """POST /approve and POST /execute work seamlessly via REST."""
     broker = Broker(id=uuid.uuid4(), name="Exec Agent", email=f"exec_{uuid.uuid4()}@example.com")
     org_id = str(broker.id)
-    lead = Lead(id=uuid.uuid4(), broker_id=broker.id, name="Exec Prospect", phone="+971509990155")
+    await _workspace(db_session, broker)
+    lead = Lead(id=uuid.uuid4(), broker_id=broker.id, organization_id=broker.id, name="Exec Prospect", phone="+971509990155")
     # Part 12: consent for the available channel(s) the engine may select.
     consent = CommunicationConsent(lead_id=str(lead.id), organization_id=org_id, channel="WHATSAPP", status="OPTED_IN")
     consent_email = CommunicationConsent(lead_id=str(lead.id), organization_id=org_id, channel="EMAIL", status="OPTED_IN")
     consent_inapp = CommunicationConsent(lead_id=str(lead.id), organization_id=org_id, channel="IN_APP", status="OPTED_IN")
     db_session.add_all([broker, lead, consent, consent_email, consent_inapp])
-    await db_session.commit()
-    db_session.add(Organization(id=broker.id, name="Synthetic sales action", slug=f"sales-{broker.id}"))
-    await db_session.flush()
-    db_session.add(OrganizationMember(organization_id=broker.id, broker_id=broker.id, role="owner"))
     await db_session.commit()
 
 
@@ -1118,9 +1150,12 @@ async def test_api_approve_and_execute_sales_action(db_session: AsyncSession):
 
     transport = ASGITransport(app=app)
     async with AsyncClient(transport=transport, base_url="http://test") as client:
-        # Approve
+        evaluated = await client.post(f"/api/v1/leads/{lead.id}/sales-actions/evaluate", json={})
+        assert evaluated.status_code == 200, evaluated.text
+        action_id = evaluated.json()["action_id"]
+        # Approve the persisted proposal, then execute exactly its reviewed body.
         app_resp = await client.post(
-            f"/api/v1/leads/{lead.id}/sales-actions/act-api/approve",
+            f"/api/v1/leads/{lead.id}/sales-actions/{action_id}/approve",
             json={"custom_message_body": "Approved custom text"},
         )
         assert app_resp.status_code == 200
@@ -1129,7 +1164,7 @@ async def test_api_approve_and_execute_sales_action(db_session: AsyncSession):
 
         # Execute
         exec_resp = await client.post(
-            f"/api/v1/leads/{lead.id}/sales-actions/act-api/execute",
+            f"/api/v1/leads/{lead.id}/sales-actions/{action_id}/execute",
             json={"custom_message_body": "Approved custom text"},
         )
         assert exec_resp.status_code == 200
@@ -1144,7 +1179,8 @@ async def test_api_follow_up_pause_and_resume(db_session: AsyncSession):
     """POST /follow-up/pause and POST /follow-up/resume update follow-up state."""
     broker = Broker(id=uuid.uuid4(), name="Pause Agent", email=f"pause_{uuid.uuid4()}@example.com")
     org_id = str(broker.id)
-    lead = Lead(id=uuid.uuid4(), broker_id=broker.id, name="Pause Prospect", phone="+971509990166")
+    await _workspace(db_session, broker)
+    lead = Lead(id=uuid.uuid4(), broker_id=broker.id, organization_id=broker.id, name="Pause Prospect", phone="+971509990166")
     db_session.add_all([broker, lead])
     await db_session.commit()
 

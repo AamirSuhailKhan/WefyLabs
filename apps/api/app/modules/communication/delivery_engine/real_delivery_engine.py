@@ -164,6 +164,7 @@ class RealDeliveryEngine:
         custom_message: Optional[str] = None,
         policy: Optional[FollowUpPolicy] = None,
         execution_version: int = 1,
+        defer_to_queue: bool = False,
     ) -> SalesActionExecutionResultDTO:
         """
         Main entry point for delivering an approved sales action.
@@ -253,7 +254,8 @@ class RealDeliveryEngine:
                     provider=existing_msg.provider_name or "unknown",
                     provider_message_id=existing_msg.provider_message_id,
                     executed_at=None if status_mapped == SalesActionStatus.QUEUED else (existing_msg.sent_at or existing_msg.failed_at or existing_msg.created_at),
-                    details={"deduplicated": True, "existing_message_id": existing_msg.id},
+                    details={"deduplicated": True, "existing_message_id": existing_msg.id,
+                        "execution_id":(existing_msg.content_structured or {}).get('followup_execution_id')},
                 )
                 await self.db.commit()
                 return replay
@@ -298,6 +300,12 @@ class RealDeliveryEngine:
             if message_text != decision.draft_message_body:
                 return await self._record_blocked_execution(decision, lead, broker, channel_enum,
                     idempotency_key, message_text, 'REVIEWED_PAYLOAD_CHANGED', DeliveryStatusEnum.BLOCKED)
+            from app.modules.sales_action.approval_store import ApprovalStore
+            try:
+                await ApprovalStore(self.db).verify_dispatch(decision, broker.id, idempotency_key)
+            except ValueError as error:
+                return await self._record_blocked_execution(decision, lead, broker, channel_enum,
+                    idempotency_key, message_text, str(error), DeliveryStatusEnum.BLOCKED)
             if decision.human_approval_required and decision.status != SalesActionStatus.APPROVED:
                 logger.warning(f"[RealDeliveryEngine] Execution-time APPROVAL REQUIRED for lead {lead.id}.")
                 return await self._record_blocked_execution(
@@ -435,6 +443,10 @@ class RealDeliveryEngine:
                     error_msg=f"No provider configured for channel '{channel_str}'.",
                     delivery_status=DeliveryStatusEnum.CONFIGURATION_REQUIRED,
                 )
+
+            if defer_to_queue:
+                return await self._record_scheduled_execution(decision,lead,broker,channel_enum,
+                    idempotency_key,message_text,datetime.now(timezone.utc),'Approved work queued for durable worker dispatch')
 
             # Recipient normalization
             recipient_id = lead.phone if channel_enum in (CommunicationChannel.WHATSAPP, CommunicationChannel.SMS) else (lead.email or lead.phone or "customer")

@@ -138,6 +138,19 @@ class ApprovalBoundaryTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result.status, SalesActionStatus.BLOCKED)
         self.provider.send.assert_not_awaited()
 
+    async def test_unreviewed_direct_dispatch_during_quiet_hours_is_blocked_without_queue(self):
+        from app.models.broker import Broker
+        from app.models.communication_models import OutboundQueue
+        from app.modules.communication.delivery_engine.real_delivery_engine import RealDeliveryEngine
+        from sqlalchemy import func
+        broker = await self.f.db.get(Broker, self.f.a)
+        with patch.object(QuietHoursGuard, 'evaluate_timing', return_value=(False,datetime.now(UTC)+timedelta(hours=12),'UTC','Synthetic window')):
+            result = await RealDeliveryEngine(self.f.db).execute_sales_action_delivery(self.decision,self.lead,broker)
+        self.assertEqual(result.status, SalesActionStatus.BLOCKED)
+        self.assertEqual(await self.f.db.scalar(select(func.count()).select_from(OutboundQueue).where(
+            OutboundQueue.organization_id == str(self.f.org_a))),0)
+        self.provider.send.assert_not_awaited()
+
     async def test_automated_queue_without_review_is_blocked_at_worker_boundary(self):
         from app.models.communication_models import OmnichannelConversation, OutboundQueue
         from app.modules.communication.delivery_engine.engine import DeliveryEngine
@@ -260,6 +273,24 @@ class ApprovalBoundaryTests(unittest.IsolatedAsyncioTestCase):
             FollowUpExecution.organization_id == str(self.f.org_a)))
         self.assertEqual(execution.status, 'ACCEPTED')
         self.assertIsNone(execution.executed_at)
+
+    async def test_http_queue_persists_approved_work_before_any_transport_and_replays_once(self):
+        from app.models.communication_models import OutboundQueue
+        from app.modules.communication.delivery_engine.engine import DeliveryEngine
+        from sqlalchemy import func
+        await self.prepare_and_approve()
+        for _ in range(2):
+            response=await self.post('queue')
+            self.assertEqual(response.status_code,200,response.text)
+            self.assertEqual(response.json()['status'],'QUEUED')
+        self.provider.send.assert_not_awaited()
+        self.assertEqual(await self.f.db.scalar(select(func.count()).select_from(OutboundQueue).where(
+            OutboundQueue.organization_id == str(self.f.org_a))),1)
+        queue=await self.f.db.scalar(select(OutboundQueue).where(OutboundQueue.organization_id == str(self.f.org_a)))
+        with patch('app.modules.communication.channels.ensure_channel_sendable',new=AsyncMock()):
+            result=await DeliveryEngine(Mock(get_provider=Mock(return_value=self.provider))).process_queue_item(queue,self.f.db)
+        self.assertTrue(result.success,result)
+        self.provider.send.assert_awaited_once()
 
     async def test_cancelling_deferred_review_cancels_queue_and_linked_task(self):
         from app.models.crm_models import Task

@@ -160,7 +160,7 @@ class TelegramProvider(CommunicationProvider):
     async def send(self, message: OutboundMessageDTO) -> ProviderResponse:
         """Send message via Telegram sendMessage API."""
         from app.modules.communication.provider_adapters.live_gate import blocked_live_action
-        blocked = blocked_live_action()
+        blocked = blocked_live_action('telegram')
         if blocked is not None:
             return blocked
         return ProviderResponse(success=False, status="provider_unavailable",

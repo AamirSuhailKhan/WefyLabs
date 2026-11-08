@@ -497,6 +497,12 @@ class SalesActionDomainService:
             raise HTTPException(403, "An authenticated cancellation actor is required.")
         return await ApprovalStore(self.db).cancel(organization_id, lead_id, action_id, broker.id)
 
+    async def enqueue_sales_action(self,action_id,lead_id,organization_id,broker):
+        from app.modules.sales_action.approval_store import ApprovalStore
+        from app.modules.communication.delivery_engine.real_delivery_engine import RealDeliveryEngine
+        decision,lead=await ApprovalStore(self.db).execution(organization_id,lead_id,action_id,broker.id)
+        return await RealDeliveryEngine(self.db).execute_sales_action_delivery(decision,lead,broker,defer_to_queue=True)
+
     async def get_follow_up_state(
         self,
         lead_id: str,

@@ -87,7 +87,14 @@ class BookingService:
                 Meeting.broker_id == uuid.UUID(str(broker_id)),
             ))).scalar_one_or_none()
             if existing is not None:
-                if str(existing.lead_id) != str(lead.id) or existing.start_utc != dto.slot_start_utc:
+                def utc(value):
+                    return value.replace(tzinfo=timezone.utc) if value.tzinfo is None else value.astimezone(timezone.utc)
+                viewing = await self.db.scalar(select(Viewing).where(Viewing.meeting_id == existing.id))
+                recorded_property = str(viewing.property_id) if viewing else None
+                if str(existing.lead_id) != str(lead.id) or utc(existing.start_utc) != utc(dto.slot_start_utc) or \
+                   existing.duration_minutes != dto.duration_minutes or existing.meeting_type != dto.meeting_type or \
+                   recorded_property != (str(dto.property_id) if dto.property_id else None) or \
+                   existing.virtual_provider != dto.virtual_provider or existing.location_type != dto.location_type:
                     raise ValueError("Idempotency key belongs to a different booking request")
                 return BookingResponseDTO.model_validate(existing)
 
@@ -217,6 +224,7 @@ class BookingService:
                 virtual_provider=dto.virtual_provider,
                 meeting_url=ext_result.get("meeting_url"),
                 external_event_id=ext_result.get("external_event_id"),
+                calendar_sync_status='SIMULATED' if isinstance(self.provider, MockCalendarProvider) else 'PROVIDER_ACKNOWLEDGED',
                 idempotency_key=scoped_key
             )
             self.db.add(meeting)

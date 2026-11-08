@@ -100,6 +100,14 @@ class ChannelStatusService:
     def is_enabled(self, channel: Channel) -> bool:
         """Return True only when the channel's kill switch is on."""
         if channel not in {Channel.WEB, Channel.API} and not settings.LIVE_EXTERNAL_ACTIONS_ENABLED:
+            if channel is Channel.EMAIL:
+                from app.modules.communication.provider_adapters.local_simulation_provider import LocalSimulationProvider, local_simulation_enabled
+                try:
+                    provider=self.channel_manager.get_provider('email')
+                    if isinstance(provider,LocalSimulationProvider) and local_simulation_enabled():
+                        return True
+                except ValueError:
+                    pass
             return False
         flag_name = _ENABLEMENT_FLAG.get(channel)
         if not flag_name:
