@@ -466,9 +466,12 @@ class RealDeliveryEngine:
 
             # ── 7. Dispatch via Real Provider ──────────────────────────────────
             from app.modules.communication.contact_policy import validate_contact
+            from app.modules.communication.inventory_policy import PROPERTY_ACTIONS, validate_inventory
             try:
                 await validate_contact(self.db, lead.id, org_id, channel_str,
                                        actor_id=broker.id, recipient=recipient_id)
+                await validate_inventory(self.db, org_id, broker.id, decision.matched_properties_summary,
+                                         required=action_type.value in PROPERTY_ACTIONS)
             except ValueError as error:
                 return await self._record_blocked_execution(
                     decision, lead, broker, channel_enum, idempotency_key, message_text,
@@ -480,13 +483,22 @@ class RealDeliveryEngine:
                 organization_id=org_id, lead_id=str(lead.id), channel=channel_str,
                 provider_name=provider.provider_name, direction="outbound", content=message_text,
                 sender_identifier=str(broker.id), recipient_identifier=recipient_id, sent_by_ai=True,
+                content_structured={"contact_action":action_type.value,
+                    "listing_snapshots":decision.matched_properties_summary or []},
                 sent_by_agent_id=str(broker.id), idempotency_key=idempotency_key, delivery_status="sending"))
             await self.db.commit()
             start_time = time.time()
             try:
                 await validate_contact(self.db, lead.id, org_id, channel_str,
                                        actor_id=broker.id, recipient=recipient_id)
+                await validate_inventory(self.db, org_id, broker.id, decision.matched_properties_summary,
+                                         required=action_type.value in PROPERTY_ACTIONS)
                 provider_resp: ProviderResponse = await asyncio.wait_for(provider.send(outbound_dto), timeout=25.0)
+            except ValueError as error:
+                return await self._record_blocked_execution(
+                    decision, lead, broker, channel_enum, idempotency_key, message_text,
+                    str(error), DeliveryStatusEnum.BLOCKED,
+                )
             except Exception as error:
                 logger.warning("Provider outcome unconfirmed (%s)", type(error).__name__)
                 return await self._record_failed_execution(
@@ -827,6 +839,10 @@ class RealDeliveryEngine:
         org_hash = mask_org_id(org_id)
         now_utc = datetime.now(timezone.utc)
 
+        await self.db.execute(update(ChannelMessage).where(
+            ChannelMessage.organization_id == org_id, ChannelMessage.idempotency_key == idempotency_key,
+            ChannelMessage.delivery_status == "sending",
+        ).values(delivery_status="blocked", failure_reason=blocked_reason))
         execution = FollowUpExecution(
             id=str(uuid.uuid4()),
             lead_id=str(lead.id),

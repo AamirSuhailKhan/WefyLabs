@@ -1058,12 +1058,12 @@ async def test_sales_action_executor_truthful_failure_when_unconfigured(db_sessi
         action_id=str(uuid.uuid4()),
         lead_id=str(lead.id),
         organization_id=str(broker.id),
-        action_type=SalesActionType.SEND_PROPERTY_RECOMMENDATIONS,
+        action_type=SalesActionType.ASK_QUALIFICATION,
         recommended_channel=CommunicationChannel.WHATSAPP,
         status=SalesActionStatus.APPROVED,
         confidence=0.9,
-        reason="Send verified property matches.",
-        draft_message_body="Here are 2 verified properties in Downtown Dubai.",
+        reason="Ask a synthetic qualification question.",
+        draft_message_body="Which location would you prefer?",
     )
 
     # Use explicit unconfigured channel manager

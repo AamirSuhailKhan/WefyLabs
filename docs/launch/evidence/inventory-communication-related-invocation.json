@@ -1,0 +1,31 @@
+{
+  "commit_sha": "9f475166c3bae3d91ac433ed91832a185a7c7cbc",
+  "source_sha256": "8b29dedbdaf0d910a192dd2034f5034419dfb8daeb6313d1fe7837cdf3cac049",
+  "run_at_utc": "2026-11-08T10:40:18.869789+00:00",
+  "command": [
+    "C:\\Users\\aamir\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+    "-m",
+    "pytest",
+    "-q",
+    "--continue-on-collection-errors",
+    "--tb=short",
+    "--junitxml",
+    "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state\\docs\\launch\\evidence\\inventory-communication-related.xml",
+    "--timeout",
+    "45",
+    "-n",
+    "4",
+    "--dist",
+    "loadfile",
+    "tests/test_master_delivery_replay.py",
+    "tests/test_part21_6_communication_providers.py",
+    "tests/test_part12_sales_action_consent_alignment.py"
+  ],
+  "base_sha": "9f475166c3bae3d91ac433ed91832a185a7c7cbc",
+  "scope": "Disposable current tracked/staged source copy; synthetic test env; Python external network denied",
+  "local_docx_dependency_reused": true,
+  "providers": "NOT LIVE VERIFIED",
+  "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "exit_code": 0,
+  "duration_seconds": 85.61
+}

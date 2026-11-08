@@ -2,9 +2,9 @@
   "base_sha": "1179b24e2ea2613fcfe72837b809bbd1c41879a6",
   "branch": "launch/v6-hardening",
   "release": "L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED",
-  "current_task": "Inventory send-time status, price and ownership guards; then supervised recovery workflow",
-  "next_command": "python scripts/launch/run_tests.py --pattern test_v6_inventory_send.py --label inventory-send-replay --postgres",
+  "current_task": "Fix newer recommendation trust/FX contract and nullable evidence persistence; then supervised recovery workflow",
+  "next_command": "python scripts/launch/run_tests.py --pattern test_v6_modern_matching_http.py --label modern-matching-replay --postgres",
   "authorization": "V6 local implementation adopted by user; external actions excluded",
   "local_database": "Migrated ephemeral PostgreSQL16+pgvector;410model tables;493schema differences open",
-  "last_verified": "38 V6 PostgreSQL tests;128communication and36notification related tests pass; all external transports mocked/disabled"
+  "last_verified": "46PG tests pass before new modern-contract probe;57related;36sales-action pass+3corrected supplemental passes; modern probe2tests/4failures remains"
 }

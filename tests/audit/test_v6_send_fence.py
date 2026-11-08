@@ -76,6 +76,25 @@ class SendFenceTests(unittest.IsolatedAsyncioTestCase):
             self.assertIsNone(persisted.sent_at)
             self.assertIn(persisted.delivery_status, ['blocked', 'failed'])
 
+    async def test_listing_sold_after_queue_prevents_worker_transport(self):
+        from app.models.property_models import PropertyListing
+        listing = PropertyListing(id=uuid.uuid4(), organization_id=self.f.org_a, broker_id=self.f.a,
+            title='Synthetic queued inventory', description='Synthetic snapshot', price=100, currency_code='INR',
+            area_value=800, status='available')
+        self.f.db.add(listing)
+        await self.f.db.commit()
+        message = await self.engine.enqueue(self.conv, 'Synthetic listing message', 'email', self.lead.email,
+            self.f.db, sent_by_agent_id=str(self.f.a), content_structured={'contact_action':'SEND_PROPERTY_DETAILS',
+                'listing_snapshots':[{'property_id':str(listing.id),'price':100,'currency':'INR'}]})
+        await self.f.db.commit()
+        queue = await self.f.db.scalar(select(OutboundQueue).where(OutboundQueue.message_id == message.id))
+        listing.status = 'sold'
+        await self.f.db.commit()
+        with patch('app.modules.communication.channels.ensure_channel_sendable', new=AsyncMock()):
+            result = await self.engine.process_queue_item(queue, self.f.db)
+        self.assertFalse(result.success)
+        self.provider.send.assert_not_awaited()
+
     async def test_process_interruption_after_durable_intent_cannot_repeat_contact(self):
         from app.models.broker import Broker
         from app.modules.communication.delivery_engine.real_delivery_engine import RealDeliveryEngine

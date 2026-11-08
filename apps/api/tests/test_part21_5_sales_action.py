@@ -839,6 +839,11 @@ async def test_duplicate_execution_protection(db_session: AsyncSession):
     consent_inapp = CommunicationConsent(lead_id=str(lead.id), organization_id=org_id, channel="IN_APP", status="OPTED_IN")
     db_session.add_all([broker, lead, consent, consent_email, consent_inapp])
     await db_session.commit()
+    db_session.add(Organization(id=broker.id, name="Synthetic sales action", slug=f"sales-{broker.id}"))
+    await db_session.flush()
+    db_session.add(OrganizationMember(organization_id=broker.id, broker_id=broker.id, role="owner"))
+    await db_session.commit()
+
 
     service = SalesActionDomainService(db_session)
     res = await service.execute_sales_action("act-1", str(lead.id), org_id, custom_message="Test Msg", broker=broker)
@@ -938,6 +943,11 @@ async def test_truthful_execution_reporting_without_fabrication(db_session: Asyn
     consent = CommunicationConsent(lead_id=str(lead.id), organization_id=org_id, channel="EMAIL", status="OPTED_IN")
     db_session.add_all([broker, lead, consent])
     await db_session.commit()
+    db_session.add(Organization(id=broker.id, name="Synthetic sales action", slug=f"sales-{broker.id}"))
+    await db_session.flush()
+    db_session.add(OrganizationMember(organization_id=broker.id, broker_id=broker.id, role="owner"))
+    await db_session.commit()
+
 
     service = SalesActionDomainService(db_session)
     res = await service.execute_sales_action("act-em", str(lead.id), org_id, custom_message="Email body", broker=broker)
@@ -1090,6 +1100,11 @@ async def test_api_approve_and_execute_sales_action(db_session: AsyncSession):
     consent_inapp = CommunicationConsent(lead_id=str(lead.id), organization_id=org_id, channel="IN_APP", status="OPTED_IN")
     db_session.add_all([broker, lead, consent, consent_email, consent_inapp])
     await db_session.commit()
+    db_session.add(Organization(id=broker.id, name="Synthetic sales action", slug=f"sales-{broker.id}"))
+    await db_session.flush()
+    db_session.add(OrganizationMember(organization_id=broker.id, broker_id=broker.id, role="owner"))
+    await db_session.commit()
+
 
     async def override_get_db():
         yield db_session

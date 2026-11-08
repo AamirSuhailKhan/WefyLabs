@@ -291,6 +291,7 @@ class SalesActionDomainService:
             rec_res = await rec_svc.generate_recommendations(
                 dto=PropertyRecommendationRequestDTO(lead_id=str(lead.id), limit=3),
                 organization_id=organization_id,
+                broker_id=str(broker.id) if broker else str(lead.broker_id),
             )
             if rec_res and rec_res.items:
                 matched_props_list = [
@@ -298,9 +299,9 @@ class SalesActionDomainService:
                         "property_id": str(item.property_id),
                         "title": item.title,
                         "price": item.price,
-                        "currency": getattr(item, "currency_code", "AED"),
+                        "currency": item.currency,
                         "bedrooms": item.bedrooms,
-                        "location": getattr(item, "locality", "") or getattr(item, "city", "") or getattr(item, "location", "Dubai"),
+                        "location": getattr(item, "locality", None) or getattr(item, "city", None),
                         "match_score": item.match_score,
                     }
                     for item in rec_res.items

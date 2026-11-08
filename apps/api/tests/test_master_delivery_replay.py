@@ -7,6 +7,7 @@ import pytest
 from sqlalchemy import select, func
 from app.models.broker import Broker
 from app.models.lead import Lead
+from app.models.property_models import PropertyListing
 from app.models.organization import Organization, OrganizationMember
 from app.models.follow_up_models import CommunicationConsent, FollowUpExecution
 from app.models.communication_models import ChannelMessage, OmnichannelConversation
@@ -26,8 +27,15 @@ async def fixture(db):
     db.add(lead); await db.flush()
     db.add(CommunicationConsent(lead_id=str(lead.id), organization_id=str(org.id), channel="WHATSAPP", status="OPTED_IN"))
     await db.commit()
+    listing = PropertyListing(id=uuid.uuid4(), organization_id=org.id, broker_id=broker.id,
+        title="Synthetic approved inventory", description="Synthetic contract fixture", price=100,
+        currency_code="INR", area_value=800, status="available")
+    db.add(listing)
+    await db.commit()
     decision = SalesActionDecisionDTO(action_id=str(uuid.uuid4()), lead_id=str(lead.id), organization_id=str(org.id), action_type=SalesActionType.SEND_PROPERTY_DETAILS,
-        recommended_channel=CommunicationChannel.WHATSAPP, status=SalesActionStatus.APPROVED, confidence=0.8, reason="Synthetic explicit approved message", draft_message_body="Synthetic recorded property details")
+        recommended_channel=CommunicationChannel.WHATSAPP, status=SalesActionStatus.APPROVED, confidence=0.8,
+        matched_properties_summary=[{"property_id":str(listing.id), "price":100, "currency":"INR"}],
+        reason="Synthetic explicit approved message", draft_message_body="Synthetic recorded property details")
     return org, broker, lead, decision
 
 

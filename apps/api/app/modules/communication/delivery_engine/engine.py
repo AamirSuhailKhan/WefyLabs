@@ -74,8 +74,12 @@ class DeliveryEngine:
         random key is generated, preserving the previous behaviour.
         """
         from app.modules.communication.contact_policy import validate_contact
-        await validate_contact(db, conversation.lead_id, conversation.organization_id, channel,
-                               actor_id=sent_by_agent_id, recipient=recipient_identifier)
+        lead = await validate_contact(db, conversation.lead_id, conversation.organization_id, channel,
+                                      actor_id=sent_by_agent_id, recipient=recipient_identifier)
+        from app.modules.communication.inventory_policy import PROPERTY_ACTIONS, validate_inventory
+        structured = content_structured or {}
+        await validate_inventory(db, conversation.organization_id, sent_by_agent_id or lead.broker_id,
+            structured.get("listing_snapshots"), required=structured.get("contact_action") in PROPERTY_ACTIONS)
         if idempotency_key:
             existing_stmt = select(ChannelMessage).where(
                 ChannelMessage.organization_id == conversation.organization_id,
@@ -200,8 +204,12 @@ class DeliveryEngine:
         ))
         if parent is not None:
             try:
-                await validate_contact(db, parent.lead_id, parent.organization_id, queue_item.channel,
+                lead = await validate_contact(db, parent.lead_id, parent.organization_id, queue_item.channel,
                     actor_id=parent.sent_by_agent_id, recipient=queue_item.recipient_identifier)
+                from app.modules.communication.inventory_policy import PROPERTY_ACTIONS, validate_inventory
+                structured = parent.content_structured or {}
+                await validate_inventory(db, parent.organization_id, parent.sent_by_agent_id or lead.broker_id,
+                    structured.get("listing_snapshots"), required=structured.get("contact_action") in PROPERTY_ACTIONS)
             except ValueError:
                 await self._mark_failed(db, queue_item, "OUTBOUND_POLICY_BLOCKED")
                 return ProviderResponse(success=False, delivery_status=DeliveryStatusEnum.BLOCKED,
@@ -298,8 +306,11 @@ class DeliveryEngine:
         try:
             # The durable claim is separate from the contact fence. Re-read
             # after the commit so a committed STOP/revocation wins this gap.
-            await validate_contact(db, message.lead_id, message.organization_id, channel,
+            lead = await validate_contact(db, message.lead_id, message.organization_id, channel,
                 actor_id=message.sent_by_agent_id, recipient=queue_item.recipient_identifier)
+            structured = message.content_structured or {}
+            await validate_inventory(db, message.organization_id, message.sent_by_agent_id or lead.broker_id,
+                structured.get("listing_snapshots"), required=structured.get("contact_action") in PROPERTY_ACTIONS)
             result = await asyncio.wait_for(provider.send(outbound_dto), timeout=25)
         except ValueError:
             await self._mark_failed(db, queue_item, "OUTBOUND_POLICY_BLOCKED")
