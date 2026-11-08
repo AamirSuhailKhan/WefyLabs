@@ -27,6 +27,11 @@ def main():
     parser.add_argument('--label', required=True)
     parser.add_argument('paths', nargs='*')
     args = parser.parse_args()
+    untracked = subprocess.check_output(['git', 'ls-files', '--others', '--exclude-standard',
+        'apps/api/app'], cwd=ROOT, text=True).splitlines()
+    omitted_source = [p for p in untracked if p.endswith('.py')]
+    if omitted_source:
+        parser.error('Stage new application source before creating a test snapshot: '+', '.join(omitted_source))
     missing = [p for p in args.paths if not (ROOT/'apps/api'/p.split('::')[0]).exists()]
     if missing:
         parser.error('Test paths do not exist: '+', '.join(missing))
