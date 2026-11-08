@@ -27,10 +27,14 @@ if celery_app:
         """
         Background task scanning active pipeline leads and computing Next Best Actions.
         """
-        import asyncio
+        import uuid
+        from app.core.async_runner import run_async
+        org_pk = uuid.UUID(str(organization_id))
+        if not 1 <= limit <= 500:
+            raise ValueError('Evaluation limit must be between 1 and 500.')
         async def _run():
             async with _get_async_session() as session:
-                from sqlalchemy import select
+                from sqlalchemy import select, or_
                 from app.models.lead import Lead
                 from app.modules.sales_action.service import SalesActionDomainService
 
@@ -38,9 +42,13 @@ if celery_app:
                 stmt = (
                     select(Lead)
                     .where(
+                        Lead.organization_id == org_pk,
+                        Lead.deleted_at.is_(None),
                         Lead.status.in_(["new", "active", "qualified"]),
-                        Lead.pipeline_stage.notin_(["CONVERTED", "LOST", "DO_NOT_CONTACT", "CLOSED"])
+                        or_(Lead.pipeline_stage.is_(None), Lead.pipeline_stage.notin_(
+                            ["CONVERTED", "LOST", "DO_NOT_CONTACT", "CLOSED", "PAUSED", "HUMAN_HANDOFF"]))
                     )
+                    .order_by(Lead.id)
                     .limit(limit)
                 )
                 res = await session.execute(stmt)
@@ -55,12 +63,12 @@ if celery_app:
                         )
                         evaluated_count += 1
                     except Exception as e:
+                        await session.rollback()
                         logger.warning(f"[SALES_ACTION_TASK] Error evaluating lead {lead.id}: {e}")
 
                 return {"status": "SUCCESS", "evaluated_leads": evaluated_count}
 
-        loop = asyncio.get_event_loop()
-        return loop.run_until_complete(_run())
+        return run_async(_run())
 
 
     @celery_app.task(name="sales_action.process_scheduled_followups", bind=True, max_retries=3)
@@ -68,41 +76,8 @@ if celery_app:
         """
         Processes and dispatches scheduled follow-up actions whose execution time has arrived.
         """
-        import asyncio
-        async def _run():
-            async with _get_async_session() as session:
-                from sqlalchemy import select
-                from app.models.follow_up_models import FollowUpExecution
-                from app.models.lead import Lead
-                from app.models.broker import Broker
-                from app.modules.sales_action.service import SalesActionDomainService
-
-                now_utc = datetime.now(timezone.utc)
-                stmt = (
-                    select(FollowUpExecution)
-                    .where(
-                        FollowUpExecution.status == "SCHEDULED",
-                        FollowUpExecution.scheduled_for_utc <= now_utc,
-                    )
-                    .limit(limit)
-                )
-                res = await session.execute(stmt)
-                due_execs = list(res.scalars().all())
-
-                processed = 0
-                service = SalesActionDomainService(session)
-                for item in due_execs:
-                    try:
-                        await service.execute_sales_action(
-                            action_id=item.id,
-                            lead_id=item.lead_id,
-                            organization_id=item.organization_id,
-                        )
-                        processed += 1
-                    except Exception as e:
-                        logger.error(f"[SALES_ACTION_TASK] Failed to execute scheduled item {item.id}: {e}")
-
-                return {"status": "SUCCESS", "dispatched": processed}
-
-        loop = asyncio.get_event_loop()
-        return loop.run_until_complete(_run())
+        # Approved scheduled work is persisted as OutboundQueue + ChannelMessage.
+        # Never re-plan a due action or treat a FollowUpExecution ID as approval.
+        from app.modules.communication.workers.delivery_tasks import process_outbound_queue_task
+        result = process_outbound_queue_task.run(batch_size=limit)
+        return {'status':result['status'], 'processed_count':result['processed_count']}

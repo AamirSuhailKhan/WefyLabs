@@ -23,6 +23,15 @@ from app.models.organization import Organization, OrganizationMember
 from app.models.property_models import PropertyListing
 
 
+async def approve_decision(db, decision, actor_id):
+    """Create a real persisted human review for an otherwise synthetic fixture."""
+    from app.modules.sales_action.approval_store import ApprovalStore
+    store = ApprovalStore(db)
+    await store.propose(decision, actor_id)
+    await db.commit()
+    return await store.approve(decision.organization_id, decision.lead_id, decision.action_id, actor_id)
+
+
 class TenantFixture:
     def __init__(self, transactional=True, separate_organizations=False):
         self.transactional = transactional

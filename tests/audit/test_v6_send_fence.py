@@ -7,7 +7,7 @@ from unittest.mock import AsyncMock, Mock, patch
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import async_sessionmaker
-from v6_fixtures import POSTGRES, TenantFixture
+from v6_fixtures import POSTGRES, TenantFixture, approve_decision
 
 from app.models.communication_models import ChannelMessage, OmnichannelConversation, OutboundQueue
 from app.models.global_models import ConsentRecord
@@ -106,6 +106,7 @@ class SendFenceTests(unittest.IsolatedAsyncioTestCase):
             recommended_channel=CommunicationChannel.EMAIL, reason='Synthetic approved contact',
             draft_message_body='Synthetic only')
         self.provider.send.side_effect = asyncio.CancelledError('Synthetic process interruption')
+        decision = await approve_decision(self.f.db, decision, self.f.a)
         broker = await self.f.db.get(Broker, self.f.a)
         engine = RealDeliveryEngine(self.f.db, self.engine._channel_manager)
         with patch.object(QuietHoursGuard, 'evaluate_timing', return_value=(True, datetime.now(UTC), 'UTC', None)):

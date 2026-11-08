@@ -2,9 +2,9 @@
   "base_sha": "1179b24e2ea2613fcfe72837b809bbd1c41879a6",
   "branch": "launch/v6-hardening",
   "release": "L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED",
-  "current_task": "Durable reviewed-content/resource-bound human approvals; full-suite baseline; supervised recovery workflow",
-  "next_command": "python scripts/launch/run_tests.py --pattern test_v6_*.py --label resume-v6-postgres --postgres",
+  "current_task": "Finish existing-test fixture migration and remaining send paths; supervised four-screen workflow",
+  "next_command": "python scripts/launch/run_pytest.py --label approval-related-next tests/test_part21_5_sales_action.py tests/test_part21_6_communication_providers.py tests/test_master_delivery_replay.py",
   "authorization": "V6 local implementation adopted by user; external actions excluded",
   "local_database": "Separate migrated PostgreSQL16+pgvector0059;410model tables;493differences open; prior DB containers retained",
-  "last_verified": "52V6 PostgreSQL tests pass;50existing matching tests; fresh0059 bootstrap and0059/0058 schema roundtrip; downgrade refusal on actual NULL evidence"
+  "last_verified": "70 V6 PostgreSQL tests pass including18 approval lifecycle checks; full backend baseline3744passed/132failed/6errors/44skipped remains RED"
 }

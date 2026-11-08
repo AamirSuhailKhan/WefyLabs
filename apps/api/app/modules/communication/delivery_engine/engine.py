@@ -257,6 +257,8 @@ class DeliveryEngine:
             if conversation is None:
                 raise ValueError("Queue conversation parent mismatch.")
             canonical = Channel.normalize(channel)
+            from app.modules.sales_action.approval_store import verify_queued_approval
+            await verify_queued_approval(db, message, lead, queue_item.idempotency_key, consume=True)
             if message.sent_by_ai or message.sender_type in ("AI_AGENT", "AUTOMATION"):
                 from app.modules.communication.automation_policy import validate_automated_contact
                 lead, permitted, next_time = await validate_automated_contact(db, message.lead_id, queue_item.organization_id, canonical)
@@ -291,11 +293,20 @@ class DeliveryEngine:
             recipient_identifier=queue_item.recipient_identifier,
             content=message.content,
             message_type=payload.get("message_type", "text"),
-            content_structured=payload.get("content_structured"),
+            content_structured=message.content_structured,
             template_id=payload.get("template_id"),
             template_variables=payload.get("template_variables"),
             idempotency_key=queue_item.idempotency_key,
         )
+        if message.sent_by_ai or message.sender_type in ('AI_AGENT', 'AUTOMATION'):
+            from app.modules.sales_action.dto import SalesActionDecisionDTO
+            reviewed = SalesActionDecisionDTO.model_validate(message.content_structured['approved_decision'])
+            # Provider-facing subject/template fields must not come from mutable
+            # queue payload fields outside the persisted review.
+            outbound_dto.content_structured = dict(message.content_structured,
+                subject=reviewed.draft_message_subject)
+            outbound_dto.template_id = None
+            outbound_dto.template_variables = None
 
         # Commit the claim before external I/O. A crashed/ambiguous send stays
         # processing for reconciliation and is never blindly replayed by the worker.
@@ -308,6 +319,11 @@ class DeliveryEngine:
             # after the commit so a committed STOP/revocation wins this gap.
             lead = await validate_contact(db, message.lead_id, message.organization_id, channel,
                 actor_id=message.sent_by_agent_id, recipient=queue_item.recipient_identifier)
+            await verify_queued_approval(db, message, lead, queue_item.idempotency_key)
+            if message.sent_by_ai or message.sender_type in ('AI_AGENT', 'AUTOMATION'):
+                _, permitted, _ = await validate_automated_contact(db, message.lead_id, message.organization_id, channel)
+                if not permitted:
+                    raise ValueError('CONTACT_WINDOW_CHANGED_AFTER_CLAIM')
             structured = message.content_structured or {}
             await validate_inventory(db, message.organization_id, message.sent_by_agent_id or lead.broker_id,
                 structured.get("listing_snapshots"), required=structured.get("contact_action") in PROPERTY_ACTIONS)
@@ -338,6 +354,8 @@ class DeliveryEngine:
             if not pending:
                 result = ProviderResponse(success=False, delivery_status=DeliveryStatusEnum.UNKNOWN, error_code="PROVIDER_OUTCOME_UNCONFIRMED", retryable=False)
                 await self._sync_followup(db, queue_item.message_id, "HUMAN_REVIEW", None)
+            else:
+                await self._sync_followup(db, queue_item.message_id, state.upper(), None)
         elif result.retryable:
             await self._schedule_retry(db, queue_item, result)
         else:
@@ -495,10 +513,15 @@ class DeliveryEngine:
         """Reflect actual Hub outcomes on the originating scheduled execution."""
         from app.models.follow_up_models import FollowUpExecution
         message = await db.get(ChannelMessage, message_id)
-        if message is None or not (message.idempotency_key or "").startswith("followup:"):
+        if message is None:
+            return
+        execution_id = (message.content_structured or {}).get('followup_execution_id')
+        if not execution_id and (message.idempotency_key or '').startswith('followup:'):
+            execution_id = message.idempotency_key.removeprefix('followup:')
+        if not execution_id:
             return
         execution = await db.scalar(select(FollowUpExecution).where(
-            FollowUpExecution.id == message.idempotency_key.removeprefix("followup:"),
+            FollowUpExecution.id == execution_id,
             FollowUpExecution.organization_id == message.organization_id,
             FollowUpExecution.lead_id == message.lead_id,
         ))

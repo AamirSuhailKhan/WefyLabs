@@ -82,7 +82,9 @@ class SalesActionDomainService:
         except Exception:
             lead_uuid = lead_id
 
-        stmt = select(Lead).where(Lead.id == lead_uuid)
+        from app.infrastructure.security.tenant_scope import tenant_owned
+        stmt = select(Lead).where(Lead.id == lead_uuid, Lead.deleted_at.is_(None),
+            tenant_owned(Lead, organization_id, broker.id if broker else organization_id))
         res = await self.db.execute(stmt)
         lead = res.scalars().first()
 
@@ -98,10 +100,6 @@ class SalesActionDomainService:
             org_matches = str(lead.organization_id) == str(organization_id)
         elif lead.broker_id:
             org_matches = (str(lead.broker_id) == str(organization_id))
-
-        if broker and not org_matches:
-            if str(lead.broker_id) == str(broker.id):
-                org_matches = True
 
         if not org_matches:
             raise HTTPException(
@@ -401,8 +399,12 @@ class SalesActionDomainService:
         decision.draft_message_body = body
         decision.draft_message_subject = subject
 
+        from app.modules.sales_action.approval_store import ApprovalStore
+        decision = await ApprovalStore(self.db).propose(decision, broker.id if broker else lead.broker_id)
+
         # ── 9. Save or Update NextBestAction Record in DB ────────────────────
-        stmt_nba = select(NextBestAction).where(NextBestAction.lead_id == str(lead.id))
+        stmt_nba = select(NextBestAction).where(NextBestAction.lead_id == str(lead.id),
+            NextBestAction.organization_id == organization_id)
         res_nba = await self.db.execute(stmt_nba)
         nba_record = res_nba.scalars().first()
 
@@ -461,14 +463,10 @@ class SalesActionDomainService:
         broker: Optional[Broker] = None,
     ) -> SalesActionDecisionDTO:
         """Approves a proposed or review-pending sales action."""
-        lead = await self._validate_and_get_lead(lead_id, organization_id, broker)
-        decision = await self.evaluate_next_sales_action(lead_id, organization_id, broker=broker)
-        decision.action_id = action_id
-        decision.status = SalesActionStatus.APPROVED
-        decision.automation_allowed = True
-        if custom_message:
-            decision.draft_message_body = custom_message
-        return decision
+        from app.modules.sales_action.approval_store import ApprovalStore
+        if broker is None:
+            raise HTTPException(403, "An authenticated reviewer is required.")
+        return await ApprovalStore(self.db).approve(organization_id, lead_id, action_id, broker.id, custom_message)
 
     async def execute_sales_action(
         self,
@@ -479,21 +477,12 @@ class SalesActionDomainService:
         broker: Optional[Broker] = None,
     ) -> SalesActionExecutionResultDTO:
         """Directly dispatches an approved sales action."""
-        lead = await self._validate_and_get_lead(lead_id, organization_id, broker)
-        effective_broker = broker or (await self.db.execute(select(Broker).where(Broker.id == lead.broker_id))).scalars().first()
-        if not effective_broker:
-            effective_broker = Broker(id=lead.broker_id, name="Default Broker", email="broker@example.com")
-
-        decision = await self.evaluate_next_sales_action(lead_id, organization_id, broker=effective_broker)
-        decision.action_id = action_id
-
-        # Execute through truthful dispatcher
-        return await self.executor.execute_action(
-            decision=decision,
-            lead=lead,
-            broker=effective_broker,
-            custom_message=custom_message,
-        )
+        from app.modules.sales_action.approval_store import ApprovalStore
+        if broker is None:
+            raise HTTPException(403, "An authenticated execution actor is required.")
+        decision, lead = await ApprovalStore(self.db).execution(
+            organization_id, lead_id, action_id, broker.id, custom_message)
+        return await self.executor.execute_action(decision=decision, lead=lead, broker=broker)
 
     async def cancel_sales_action(
         self,
@@ -503,18 +492,10 @@ class SalesActionDomainService:
         broker: Optional[Broker] = None,
     ) -> Dict[str, Any]:
         """Cancels a scheduled or pending sales action."""
-        lead = await self._validate_and_get_lead(lead_id, organization_id, broker)
-        stmt = (
-            update(FollowUpExecution)
-            .where(
-                FollowUpExecution.lead_id == str(lead.id),
-                FollowUpExecution.status.in_(["SCHEDULED", "PENDING_APPROVAL", "QUEUED"]),
-            )
-            .values(status="CANCELLED")
-        )
-        await self.db.execute(stmt)
-        await self.db.commit()
-        return {"action_id": action_id, "status": "CANCELLED", "lead_id": str(lead.id)}
+        from app.modules.sales_action.approval_store import ApprovalStore
+        if broker is None:
+            raise HTTPException(403, "An authenticated cancellation actor is required.")
+        return await ApprovalStore(self.db).cancel(organization_id, lead_id, action_id, broker.id)
 
     async def get_follow_up_state(
         self,

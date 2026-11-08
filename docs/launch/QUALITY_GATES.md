@@ -26,3 +26,7 @@ L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED. Local tests are not production verifica
 | G20 | Live launch | EXTERNAL_BLOCKED | BLOCKED | No deployment/customer contact/payment authorized | [BLOCKERS.md](BLOCKERS.md) | Separate explicit authorization after independent local work |
 
 Latest matching milestone:52V6 tests on PostgreSQL and50existing related tests pass.0059 nullable evidence bootstrap/roundtrip verified; NULL evidence downgrade is refused. Inventory widget aliases now use canonical ranking. Durable human approval and the end-to-end workflow remain open; L0 stays RED.
+
+Current approval milestone:69V6 PostgreSQL regressions pass (approval-final-postgres.json), including17review/queue lifecycle tests. Full frozen backend baseline3744passed/132failed/6errors/44skipped is RED; initial shared-fixture correction108passed/5failed. Four-screen/API/worker/Redis scenario remains open. Source identity is embedded in each evidence JSON.
+
+Final direct-argument/worker provider-field boundary check:70V6 PostgreSQL tests pass (approval-final-boundary-postgres.json), including18approval lifecycle tests. Direct custom body substitution is blocked; worker provider subject/template fields derive from the persisted review.

@@ -49,6 +49,7 @@ async def validate_automated_contact(
             "ARCHIVED",
             "DO_NOT_CONTACT",
             "HUMAN_HANDOFF",
+            "PAUSED",
         }
     ):
         raise ValueError("Follow-up blocked by current lead lifecycle state.")
@@ -82,7 +83,7 @@ async def validate_automated_contact(
             FollowUpPolicy.organization_id == str(organization_id)
         )
     )
-    if policy and canonical not in {
+    if policy and canonical is not Channel.WEB and canonical not in {
         Channel.normalize(value) for value in policy.allowed_channels
     }:
         raise ValueError("Follow-up channel is not allowed by organization policy.")

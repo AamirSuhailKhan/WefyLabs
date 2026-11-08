@@ -8,7 +8,7 @@ from typing import List, Optional, Dict, Any
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.dependencies import get_db, get_current_broker
+from app.dependencies import get_db, get_current_broker, get_current_tenant
 from app.models.broker import Broker
 from app.modules.sales_action.service import SalesActionDomainService
 from app.modules.sales_action.dto import (
@@ -19,7 +19,7 @@ from app.modules.sales_action.dto import (
     ApproveSalesActionRequestDTO,
 )
 
-router = APIRouter(prefix="/leads/{lead_id}", tags=["Part 21.5 — AI Sales Action & Follow-Up Engine"])
+router = APIRouter(prefix="/leads/{lead_id}", tags=["Part 21.5 — AI Sales Action & Follow-Up Engine"], dependencies=[Depends(get_current_tenant)])
 
 
 @router.get("/sales-actions/next", response_model=SalesActionDecisionDTO)

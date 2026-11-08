@@ -1,0 +1,1108 @@
+{
+  "suites": [
+    {
+      "name": "pytest",
+      "errors": "6",
+      "failures": "132",
+      "skipped": "44",
+      "tests": "3926",
+      "time": "1406.517",
+      "timestamp": "2026-11-08T21:07:17.138918+05:30",
+      "hostname": "LAPTOP-MCIDT71B"
+    }
+  ],
+  "cases": [
+    {
+      "module": "tests.test_global_infrastructure.TestConsentService",
+      "test": "test_granted_consent_is_detected",
+      "kind": "failure",
+      "message": "assert False is True"
+    },
+    {
+      "module": "tests.test_part21_7_conversation_intelligence",
+      "test": "test_domain_service_opt_out_revokes_consent",
+      "kind": "failure",
+      "message": "ValueError: Withdrawal parent is unavailable."
+    },
+    {
+      "module": "tests.test_part21_7_conversation_intelligence",
+      "test": "test_api_generate_and_approve_draft_reply",
+      "kind": "failure",
+      "message": "AssertionError: assert 'BLOCKED' == 'FAILED'\n  \n  #x1B[0m#x1B[91m- FAILED#x1B[39;49;00m#x1B[90m#x1B[39;49;00m\n  #x1B[92m+ BLOCKED#x1B[39;49;00m#x1B[90m#x1B[39;49;00m"
+    },
+    {
+      "module": "tests.test_phase2c3e_operational_truth.TestConnectionCapacityReconciliation",
+      "test": "test_a5_nullpool_test_isolation",
+      "kind": "failure",
+      "message": "AssertionError: Expected NullPool for test isolation, got StaticPool\nassert 'StaticPool' in ('NullPool', 'AsyncAdaptedQueuePool')"
+    },
+    {
+      "module": "tests.test_part29_unit",
+      "test": "test_controlled_alternative_relaxation",
+      "kind": "failure",
+      "message": "assert False"
+    },
+    {
+      "module": "tests.test_part21_9_e2e.TestNoFabricationAudit",
+      "test": "test_gemini_key_is_not_placeholder",
+      "kind": "failure",
+      "message": "AssertionError: GEMINI_API_KEY must be set\nassert None is not None"
+    },
+    {
+      "module": "tests.test_master_build_03_omnichannel_communication",
+      "test": "test_12_outbound_dispatch_zero_fake_success",
+      "kind": "failure",
+      "message": "AssertionError: assert 'queued' == 'failed'\n  \n  #x1B[0m#x1B[91m- failed#x1B[39;49;00m#x1B[90m#x1B[39;49;00m\n  #x1B[92m+ queued#x1B[39;49;00m#x1B[90m#x1B[39;49;00m"
+    },
+    {
+      "module": "tests.test_part29_integration",
+      "test": "test_integration_lead_to_property_matching",
+      "kind": "failure",
+      "message": "ValueError: Lead '7255cbf8-f82f-429b-9a86-c2d76e5838fc' not found in organization 'ff4ab688-4268-401d-9085-041dac34f873'"
+    },
+    {
+      "module": "tests.test_part29_integration",
+      "test": "test_integration_property_to_lead_reverse_matching",
+      "kind": "failure",
+      "message": "assert 0 >= 1\n +  where 0 = len([])"
+    },
+    {
+      "module": "tests.test_part22_production_integration.TestCommunicationProvidersTruthfulness",
+      "test": "test_whatsapp_provider_truthful_error_handling",
+      "kind": "failure",
+      "message": "AssertionError: assert <DeliveryStatusEnum.BLOCKED: 'BLOCKED'> in (<DeliveryStatusEnum.AUTH_FAILED: 'AUTH_FAILED'>, <DeliveryStatusEnum.CONFIGURATION_REQUIRED: 'CONFIGURATION_REQUIRED'>)\n +  where <DeliveryStatusEnum.BLOCKED: 'BLOCKED'> = ProviderResponse(success=False, provider_message_id=None, status='blocked', delivery_status=<DeliveryStatusEnum.BLOCKE...ve external actions are disabled.', retryable=False, rate_limit_reset_seconds=None, raw_response=None, latency_ms=None).delivery_status"
+    },
+    {
+      "module": "tests.test_google_adapter_contract",
+      "test": "test_complete_safe_live_inference_path_when_authorized",
+      "kind": "skipped",
+      "message": "Skipping live inference test (ALLOW_LIVE_AI_CALLS_IN_TESTS!=1)"
+    },
+    {
+      "module": "tests.test_part29_api",
+      "test": "test_api_get_lead_property_matches_canonical",
+      "kind": "failure",
+      "message": "assert 403 == 200\n +  where 403 = <Response [403 Forbidden]>.status_code"
+    },
+    {
+      "module": "tests.test_part29_api",
+      "test": "test_api_get_lead_matches_alias",
+      "kind": "failure",
+      "message": "assert 403 == 200\n +  where 403 = <Response [403 Forbidden]>.status_code"
+    },
+    {
+      "module": "tests.test_part29_integration",
+      "test": "test_integration_property_status_sold_excluded_immediately",
+      "kind": "failure",
+      "message": "ValueError: Lead 'b5d4e4e4-74d0-434a-95f6-df6788fccf77' not found in organization '0df7000f-b135-4834-9c75-a98ec377c94c'"
+    },
+    {
+      "module": "tests.test_part29_api",
+      "test": "test_api_get_property_lead_matches_canonical",
+      "kind": "failure",
+      "message": "assert 403 == 200\n +  where 403 = <Response [403 Forbidden]>.status_code"
+    },
+    {
+      "module": "tests.test_part29_api",
+      "test": "test_api_get_property_matches_alias",
+      "kind": "failure",
+      "message": "assert 403 == 200\n +  where 403 = <Response [403 Forbidden]>.status_code"
+    },
+    {
+      "module": "tests.test_part29_api",
+      "test": "test_api_lead_matches_pagination_limit_offset",
+      "kind": "failure",
+      "message": "assert 403 == 200\n +  where 403 = <Response [403 Forbidden]>.status_code"
+    },
+    {
+      "module": "tests.test_part29_integration",
+      "test": "test_integration_pagination_limit_and_offset",
+      "kind": "failure",
+      "message": "ValueError: Lead '8fc956cf-6e6b-480c-9eb3-a4ae7c463174' not found in organization '437fd027-e6c3-4fc2-89ce-2af0112cf194'"
+    },
+    {
+      "module": "tests.test_part29_api",
+      "test": "test_api_lead_matches_minimum_score_filter",
+      "kind": "failure",
+      "message": "assert 403 == 200\n +  where 403 = <Response [403 Forbidden]>.status_code"
+    },
+    {
+      "module": "tests.test_part29_integration",
+      "test": "test_integration_property_type_filtering",
+      "kind": "failure",
+      "message": "ValueError: Lead '6fd7f044-968b-4d30-8ac6-2df137a61d4a' not found in organization '1af8eb80-1489-4eb8-8045-bf9f74a7971c'"
+    },
+    {
+      "module": "tests.test_part29_api",
+      "test": "test_api_lead_matches_property_type_filter",
+      "kind": "failure",
+      "message": "assert 403 == 200\n +  where 403 = <Response [403 Forbidden]>.status_code"
+    },
+    {
+      "module": "tests.test_part29_integration",
+      "test": "test_integration_location_filtering",
+      "kind": "failure",
+      "message": "ValueError: Lead '14db04ea-ef39-4ef9-a5d4-0b77a3d80875' not found in organization 'a2ba0c98-d9d4-4eb5-b043-9da4b993f7e6'"
+    },
+    {
+      "module": "tests.test_part29_api",
+      "test": "test_api_lead_matches_location_filter",
+      "kind": "failure",
+      "message": "assert 403 == 200\n +  where 403 = <Response [403 Forbidden]>.status_code"
+    },
+    {
+      "module": "tests.test_part29_integration",
+      "test": "test_integration_sorting_by_price",
+      "kind": "failure",
+      "message": "ValueError: Lead '2872f756-066d-4cd5-beca-92bca89763ae' not found in organization '3382f1cc-ac35-4339-927e-61a8c3f1ae51'"
+    },
+    {
+      "module": "tests.test_part29_api",
+      "test": "test_api_lead_matches_sort_options",
+      "kind": "failure",
+      "message": "assert 403 == 200\n +  where 403 = <Response [403 Forbidden]>.status_code"
+    },
+    {
+      "module": "tests.test_part29_api",
+      "test": "test_api_lead_matches_allow_alternatives",
+      "kind": "failure",
+      "message": "assert 403 == 200\n +  where 403 = <Response [403 Forbidden]>.status_code"
+    },
+    {
+      "module": "tests.test_part29_api",
+      "test": "test_api_lead_matches_404_nonexistent_lead",
+      "kind": "failure",
+      "message": "assert 403 == 404\n +  where 403 = <Response [403 Forbidden]>.status_code"
+    },
+    {
+      "module": "tests.test_part29_api",
+      "test": "test_api_property_matches_404_nonexistent_property",
+      "kind": "failure",
+      "message": "assert 403 == 404\n +  where 403 = <Response [403 Forbidden]>.status_code"
+    },
+    {
+      "module": "tests.test_part29_api",
+      "test": "test_api_shortlist_property_endpoint",
+      "kind": "failure",
+      "message": "assert 403 == 200\n +  where 403 = <Response [403 Forbidden]>.status_code"
+    },
+    {
+      "module": "tests.test_part29_api",
+      "test": "test_api_recommend_property_endpoint",
+      "kind": "failure",
+      "message": "assert 403 == 200\n +  where 403 = <Response [403 Forbidden]>.status_code"
+    },
+    {
+      "module": "tests.test_part29_api",
+      "test": "test_api_record_feedback_endpoint",
+      "kind": "failure",
+      "message": "assert 403 == 200\n +  where 403 = <Response [403 Forbidden]>.status_code"
+    },
+    {
+      "module": "tests.test_part29_api",
+      "test": "test_api_compare_properties_endpoint",
+      "kind": "failure",
+      "message": "assert 403 == 200\n +  where 403 = <Response [403 Forbidden]>.status_code"
+    },
+    {
+      "module": "tests.test_part29_api",
+      "test": "test_api_extract_requirements_endpoint",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: organization_members\n[SQL: SELECT organization_members.organization_id, organization_members.role \nFROM organization_members \nWHERE organization_members.broker_id = ?]\n[parameters: ('737699127dca4cb0a16468cad75de49c',)]\n(Background on this error at: https://sqlalche.me/e/20/e3q8)"
+    },
+    {
+      "module": "tests.test_master_private_knowledge_storage",
+      "test": "test_ingestion_records_queue_failure_without_queued_success",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('927fac1e0a314440bc4d4f736c27db2d', 'a8337de80e8a42a3b00c1f4da151ee80', 'agent', '2026-11-08 15:48:39.666006', '2026-11-08 15:48:39.666012')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_intake_authority",
+      "test": "test_anonymous_website_preserves_verified_facts_and_cannot_trigger_existing_lead_automation",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('d71549995ed34c6fade6403f5ee6bffa', '5046d409f1fb445c95614316fc9c0377', 'agent', '2026-11-08 15:49:47.145675', '2026-11-08 15:49:47.145681')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_intake_authority",
+      "test": "test_authenticated_import_cannot_bypass_memory_priority_through_lead_columns",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('27ea77c2adfe4b1592f0c1a7c2daef81', 'b690b23796d44954aeba72bd4362766f', 'agent', '2026-11-08 15:49:53.189710', '2026-11-08 15:49:53.189715')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_intake_authority",
+      "test": "test_only_current_owner_or_authorized_org_role_can_update_existing_customer[agent-False]",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('56f50482f79548379211585f520df3d2', '419a8aebbcfa4286a77550ff92437c5a', 'agent', '2026-11-08 15:49:57.988251', '2026-11-08 15:49:57.988256')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_intake_authority",
+      "test": "test_only_current_owner_or_authorized_org_role_can_update_existing_customer[owner-True]",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('69fdd4a42cb548208bfc3133f46807a0', 'e9d1fc1cf23d4f56978d67c435eb7ccc', 'agent', '2026-11-08 15:50:05.254159', '2026-11-08 15:50:05.254163')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_intake_authority",
+      "test": "test_only_current_owner_or_authorized_org_role_can_update_existing_customer[admin-True]",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('76687a2c52ca40af9b53260719aa38e8', '4ee5e764948e45dd9ffb34cea993e011', 'agent', '2026-11-08 15:50:10.381718', '2026-11-08 15:50:10.381725')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_razorpay_production",
+      "test": "test_emergency_payment_pause",
+      "kind": "failure",
+      "message": "assert 201 == 503\n +  where 201 = <Response [201 Created]>.status_code"
+    },
+    {
+      "module": "tests.test_master_intake_authority",
+      "test": "test_only_current_owner_or_authorized_org_role_can_update_existing_customer[manager-True]",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('184e6c0a2f94489eb7935e1ef772294e', 'c5555b79ad67464c91d4acb4dd7f2f16', 'agent', '2026-11-08 15:50:15.178330', '2026-11-08 15:50:15.178336')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_intake_authority",
+      "test": "test_rejected_memory_write_cannot_change_canonical_currency_or_budget",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('ca33bad4c78047f78cf157e6a796d8bc', '67026fa6bef04b8b910d77930773245b', 'agent', '2026-11-08 15:50:20.631605', '2026-11-08 15:50:20.631609')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_intake_authority",
+      "test": "test_nonwriting_roles_cannot_gain_intake_authority_even_for_owned_lead[read_only]",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('fab2822b9ad849979bb1387e309a4d9c', '262735d40be940ffb56f8c02a8ca6bce', 'agent', '2026-11-08 15:50:28.292045', '2026-11-08 15:50:28.292051')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_intake_authority",
+      "test": "test_nonwriting_roles_cannot_gain_intake_authority_even_for_owned_lead[finance]",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('f81ef4e35c9b4061b69a435e83cb28f3', 'af58edbdc1f54615a170c3f5ec38ca0a', 'agent', '2026-11-08 15:50:33.381107', '2026-11-08 15:50:33.381111')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_intake_authority",
+      "test": "test_nonwriting_roles_cannot_gain_intake_authority_even_for_owned_lead[analyst]",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('5aca7dc60e7a4725aa4c9949acda9f7f', 'e9653cc5ca8946e7a53a8ff1a510abdc', 'agent', '2026-11-08 15:50:42.164477', '2026-11-08 15:50:42.164482')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_intake_authority",
+      "test": "test_nonwriting_roles_cannot_gain_intake_authority_even_for_owned_lead[support]",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('5af38c12a9a8496e9bd80fe295c2cf31', '14bd6c589c6647dba8752f48a7625a81', 'agent', '2026-11-08 15:50:48.218752', '2026-11-08 15:50:48.218755')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_intake_authority",
+      "test": "test_nonwriting_roles_cannot_gain_intake_authority_even_for_owned_lead[unrecognized]",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('7dcddf6bbf644ccfa06b4e16784d498c', 'a770cb926eab46cea60f195b92cd2e33', 'agent', '2026-11-08 15:50:53.349138', '2026-11-08 15:50:53.349143')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_intake_authority",
+      "test": "test_foreign_conversation_is_rejected_before_creating_any_lead_or_event",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('3d4f9b78cd0b47d09f3eefe25e584eed', 'b831e7f762b9498385f2695b3e8b61a3', 'agent', '2026-11-08 15:50:58.306875', '2026-11-08 15:50:58.306880')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_intake_authority",
+      "test": "test_unverified_contact_cannot_graft_a_same_tenant_conversation",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('ade58ccb685e4100b7d99b1bcb3c3f78', '6504033b5e5442c8ba465bb88e6be406', 'agent', '2026-11-08 15:51:03.875141', '2026-11-08 15:51:03.875146')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_part6_omnichannel",
+      "test": "test_delivery_lifecycle",
+      "kind": "failure",
+      "message": "AssertionError: assert False\n +  where False = ProviderResponse(success=False, provider_message_id=None, status='blocked', delivery_status=<DeliveryStatusEnum.BLOCKE...NNEL_DISABLED', error_message=None, retryable=False, rate_limit_reset_seconds=None, raw_response=None, latency_ms=None).success"
+    },
+    {
+      "module": "app.modules.workflow.tests.test_workflow_engine.TestActionRegistry",
+      "test": "test_crm_task_action",
+      "kind": "error",
+      "message": "failed on setup with \"sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('c77b5a4632f646ca95af2474c2f11c9e', '5b2f78d50e954d4189d5924927255d3b', 'agent', '2026-11-08 15:51:23.811072', '2026-11-08 15:51:23.811078')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)\""
+    },
+    {
+      "module": "app.modules.workflow.tests.test_workflow_engine.TestWaitManager",
+      "test": "test_create_and_resolve_wait",
+      "kind": "error",
+      "message": "failed on setup with \"sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('d7c154a4439a4bc0aa76e571a88b78d0', 'cf2e5ae68ece499aa6cc4e8510b43609', 'agent', '2026-11-08 15:51:28.758340', '2026-11-08 15:51:28.758343')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)\""
+    },
+    {
+      "module": "app.modules.workflow.tests.test_workflow_engine.TestApprovalService",
+      "test": "test_create_and_decide_approval",
+      "kind": "error",
+      "message": "failed on setup with \"sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('af35b7fdca6f4282a31223ee1c691770', 'ddb1468663334acc93dead38c331deb5', 'agent', '2026-11-08 15:51:35.867519', '2026-11-08 15:51:35.867523')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)\""
+    },
+    {
+      "module": "tests.test_part6_conversion_workflow",
+      "test": "test_idempotent_appointment_creation",
+      "kind": "failure",
+      "message": "ValueError: Idempotency key belongs to a different booking request"
+    },
+    {
+      "module": "app.modules.workflow.tests.test_workflow_engine.TestWorkflowExecutionEngine",
+      "test": "test_full_dag_execution",
+      "kind": "error",
+      "message": "failed on setup with \"sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('67c945f988814ee28ae971f021d158b8', 'fa7d6a0e9af04575a2f5ddabfbf19605', 'agent', '2026-11-08 15:51:40.489184', '2026-11-08 15:51:40.489189')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)\""
+    },
+    {
+      "module": "app.modules.workflow.tests.test_workflow_engine.TestWorkflowSimulation",
+      "test": "test_simulate_historical_leads",
+      "kind": "error",
+      "message": "failed on setup with \"sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('be6f5848501f494b8eea4341c272789b', '31095c99c2304a748bbbed03373ffb2b', 'agent', '2026-11-08 15:51:45.484386', '2026-11-08 15:51:45.484389')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)\""
+    },
+    {
+      "module": "app.modules.workflow.tests.test_workflow_engine.TestApprovalRejection",
+      "test": "test_rejection_resolves_ticket",
+      "kind": "error",
+      "message": "failed on setup with \"sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('73c3d7d9ecd54cc58a1e2c4f94be81a1', '1558956dad4544889eaeee8ec8f93a1a', 'agent', '2026-11-08 15:51:49.428564', '2026-11-08 15:51:49.428569')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)\""
+    },
+    {
+      "module": "tests.test_master_work_item_integrity",
+      "test": "test_task_rejects_invalid_parents_before_writing[foreign_lead]",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('beaa9223c1d0420c9b2836c31c461347', 'bab3f69924944b539689019ee2c9fa84', 'agent', '2026-11-08 15:52:02.933027', '2026-11-08 15:52:02.933033')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_part6_conversion_workflow",
+      "test": "test_tenant_isolation_cross_tenant_blocked",
+      "kind": "failure",
+      "message": "AssertionError: Regex pattern did not match.\n  Expected regex: 'does not belong to organization'\n  Actual message: \"Lead ID '7cd4addd-1691-4fa2-a9ed-f86d6d49391a' not found.\""
+    },
+    {
+      "module": "tests.test_master_work_item_integrity",
+      "test": "test_task_rejects_invalid_parents_before_writing[foreign_owner]",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('99f9a0196f8344b9b61a17946f04fdd5', '3c5e89c551f94c8eb88ae95fc9babd96', 'agent', '2026-11-08 15:52:08.081958', '2026-11-08 15:52:08.081963')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_part23_1_brevo_smtp",
+      "test": "test_brevo_smtp_mime_multipart_and_message_id",
+      "kind": "failure",
+      "message": "AssertionError: assert False is True\n +  where False = ProviderResponse(success=False, provider_message_id=None, status='blocked', delivery_status=<DeliveryStatusEnum.BLOCKE...ve external actions are disabled.', retryable=False, rate_limit_reset_seconds=None, raw_response=None, latency_ms=None).success"
+    },
+    {
+      "module": "tests.test_part23_1_brevo_smtp",
+      "test": "test_brevo_smtp_starttls_send_success",
+      "kind": "failure",
+      "message": "AssertionError: assert False is True\n +  where False = ProviderResponse(success=False, provider_message_id=None, status='blocked', delivery_status=<DeliveryStatusEnum.BLOCKE...ve external actions are disabled.', retryable=False, rate_limit_reset_seconds=None, raw_response=None, latency_ms=None).success"
+    },
+    {
+      "module": "tests.test_part23_1_brevo_smtp",
+      "test": "test_brevo_smtp_ssl_port_465_send_success",
+      "kind": "failure",
+      "message": "AssertionError: assert False is True\n +  where False = ProviderResponse(success=False, provider_message_id=None, status='blocked', delivery_status=<DeliveryStatusEnum.BLOCKE...ve external actions are disabled.', retryable=False, rate_limit_reset_seconds=None, raw_response=None, latency_ms=None).success"
+    },
+    {
+      "module": "tests.test_part23_1_brevo_smtp",
+      "test": "test_brevo_smtp_auth_error_handling",
+      "kind": "failure",
+      "message": "AssertionError: assert <DeliveryStat...ED: 'BLOCKED'> == <DeliveryStat...'AUTH_FAILED'>\n  \n  #x1B[0m#x1B[91m- AUTH_FAILED#x1B[39;49;00m#x1B[90m#x1B[39;49;00m\n  #x1B[92m+ BLOCKED#x1B[39;49;00m#x1B[90m#x1B[39;49;00m"
+    },
+    {
+      "module": "tests.test_part23_1_brevo_smtp",
+      "test": "test_brevo_smtp_recipient_refused",
+      "kind": "failure",
+      "message": "AssertionError: assert <DeliveryStat...ED: 'BLOCKED'> == <DeliveryStat...ID_RECIPIENT'>\n  \n  #x1B[0m#x1B[91m- INVALID_RECIPIENT#x1B[39;49;00m#x1B[90m#x1B[39;49;00m\n  #x1B[92m+ BLOCKED#x1B[39;49;00m#x1B[90m#x1B[39;49;00m"
+    },
+    {
+      "module": "tests.test_part23_1_brevo_smtp",
+      "test": "test_brevo_smtp_transient_connection_error",
+      "kind": "failure",
+      "message": "AssertionError: assert <DeliveryStat...ED: 'BLOCKED'> == <DeliveryStat..._UNAVAILABLE'>\n  \n  #x1B[0m#x1B[91m- PROVIDER_UNAVAILABLE#x1B[39;49;00m#x1B[90m#x1B[39;49;00m\n  #x1B[92m+ BLOCKED#x1B[39;49;00m#x1B[90m#x1B[39;49;00m"
+    },
+    {
+      "module": "tests.test_part23_1_brevo_smtp",
+      "test": "test_brevo_smtp_notification_channel_adapter",
+      "kind": "failure",
+      "message": "assert False is True"
+    },
+    {
+      "module": "tests.test_part23_1_brevo_smtp",
+      "test": "test_brevo_smtp_celery_task_dispatch",
+      "kind": "failure",
+      "message": "AssertionError: assert 'blocked' == 'sent'\n  \n  #x1B[0m#x1B[91m- sent#x1B[39;49;00m#x1B[90m#x1B[39;49;00m\n  #x1B[92m+ blocked#x1B[39;49;00m#x1B[90m#x1B[39;49;00m"
+    },
+    {
+      "module": "tests.test_master_workflow_boundaries",
+      "test": "test_foreign_workflow_and_entity_rejected_before_any_run",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('599b1c6c340b45f78e6e5e94fd2c5587', 'eaff94b0b4604353a6cfd79cd7ae9f03', 'agent', '2026-11-08 15:52:08.734024', '2026-11-08 15:52:08.734029')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_part29_copilot",
+      "test": "test_copilot_find_matching_properties_execution",
+      "kind": "failure",
+      "message": "assert ('matches' in {'error': \"Lead 'ab593a1a-29c7-46b6-a1de-18f7a2fb5e35' not found in organization '2f508fb9-c336-4f8d-a64d-81db06c13d59'\"} or 'properties' in {'error': \"Lead 'ab593a1a-29c7-46b6-a1de-18f7a2fb5e35' not found in organization '2f508fb9-c336-4f8d-a64d-81db06c13d59'\"} or 'items' in {'error': \"Lead 'ab593a1a-29c7-46b6-a1de-18f7a2fb5e35' not found in organization '2f508fb9-c336-4f8d-a64d-81db06c13d59'\"})"
+    },
+    {
+      "module": "tests.test_master_workflow_boundaries",
+      "test": "test_engine_binds_canonical_entity_and_persists_every_checkpoint",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('d63dfa588aa042bcbdd42862233dc9b6', '6a7891bf8d114412adf733d082835c11', 'agent', '2026-11-08 15:52:14.097667', '2026-11-08 15:52:14.097672')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_work_item_integrity",
+      "test": "test_task_rejects_invalid_parents_before_writing[deleted_lead]",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('11738226ad79449ca629d76c5d122cb7', 'a849fb55d397400e82ee0f955ea2fa65', 'agent', '2026-11-08 15:52:15.490556', '2026-11-08 15:52:15.490559')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_workflow_boundaries",
+      "test": "test_approval_advances_once_or_cancels_without_downstream_task[APPROVED-COMPLETED-1]",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('c60a4b08889c413fae9b28291db4ee49', 'a3a05e7e5a3d4bbfa330821bb1813af1', 'agent', '2026-11-08 15:52:18.646065', '2026-11-08 15:52:18.646069')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_work_item_integrity",
+      "test": "test_task_rejects_invalid_parents_before_writing[revoked_member]",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('9af5b23e478c4e569b70731e3dfc1fc5', 'f44d4a3282064533a1f63fba5306fb38', 'agent', '2026-11-08 15:52:19.971455', '2026-11-08 15:52:19.971459')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_part29_copilot",
+      "test": "test_copilot_get_match_explanation_execution",
+      "kind": "failure",
+      "message": "assert ('explanation' in {'error': \"Lead '79a31f3f-ef6b-466a-9bce-7831dd5fc0f1' not found in organization '8da2e84d-a8ee-4b3d-a6fd-76f024da4815'\"} or 'reasons' in {'error': \"Lead '79a31f3f-ef6b-466a-9bce-7831dd5fc0f1' not found in organization '8da2e84d-a8ee-4b3d-a6fd-76f024da4815'\"} or 'match_score' in {'error': \"Lead '79a31f3f-ef6b-466a-9bce-7831dd5fc0f1' not found in organization '8da2e84d-a8ee-4b3d-a6fd-76f024da4815'\"})"
+    },
+    {
+      "module": "tests.test_master_work_item_integrity",
+      "test": "test_task_rejects_invalid_parents_before_writing[suspended]",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('b9cacf596aeb4ca9896e882826627459', '6a8ac9b91b604685aadfd7ec4663a291', 'agent', '2026-11-08 15:52:26.165494', '2026-11-08 15:52:26.165498')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_workflow_boundaries",
+      "test": "test_approval_advances_once_or_cancels_without_downstream_task[REJECTED-CANCELLED-0]",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('37457d05a80c41619d8004ee56fe8914', '0d20791deb1e4c8aa6852a407e616373', 'agent', '2026-11-08 15:52:26.851881', '2026-11-08 15:52:26.851887')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_work_item_integrity",
+      "test": "test_task_rejects_invalid_parents_before_writing[foreign_assignee]",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('f93c9575e64c46c0808e346ddb762e39', 'f3b13646e4df4688b96a7e03ada176e5', 'agent', '2026-11-08 15:52:31.198139', '2026-11-08 15:52:31.198145')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_workflow_boundaries",
+      "test": "test_approval_advances_once_or_cancels_without_downstream_task[ approved -COMPLETED-1]",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('1df435758b37421aade2c12b8f17cd64', '9abddc2c9d4e463795ff13686c0c8368', 'agent', '2026-11-08 15:52:31.980701', '2026-11-08 15:52:31.980704')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_work_item_integrity",
+      "test": "test_task_rejects_invalid_parents_before_writing[missing_conversation]",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('6021f80dff1841a1a7b59878c500c15f', 'dd4786d7df8548b997ce7c0bb228e144', 'agent', '2026-11-08 15:52:35.612446', '2026-11-08 15:52:35.612449')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_workflow_boundaries",
+      "test": "test_approval_advances_once_or_cancels_without_downstream_task[ rejected -CANCELLED-0]",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('e52a887bb44d4b7e9e7c6fef10470480', 'cdb23136b76c46abbc02fe0b95ef7be1', 'agent', '2026-11-08 15:52:36.462017', '2026-11-08 15:52:36.462020')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_part29_copilot",
+      "test": "test_copilot_get_match_score_breakdown_execution",
+      "kind": "failure",
+      "message": "assert ('score_breakdown' in {'error': \"Lead '2cc1b23e-b3f2-4c4a-a065-67288bab7c13' not found in organization 'd428e71a-7ed1-4337-8856-ce5abc1f0940'\"} or 'breakdown' in {'error': \"Lead '2cc1b23e-b3f2-4c4a-a065-67288bab7c13' not found in organization 'd428e71a-7ed1-4337-8856-ce5abc1f0940'\"} or 'match_score' in {'error': \"Lead '2cc1b23e-b3f2-4c4a-a065-67288bab7c13' not found in organization 'd428e71a-7ed1-4337-8856-ce5abc1f0940'\"})"
+    },
+    {
+      "module": "tests.test_master_work_item_integrity",
+      "test": "test_task_rejects_invalid_parents_before_writing[missing_identity]",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('24e43107db3d47eba9a3669f26181d34', 'eb8a26fc628543d6bd4050da77afe87a', 'agent', '2026-11-08 15:52:39.670102', '2026-11-08 15:52:39.670107')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_workflow_boundaries",
+      "test": "test_foreign_invalid_and_expired_approval_do_not_resume_run",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('3ad54e1a94f941ba8620b3f17c9ed12f', '44be88d858bb4e7daf04b1e0259e6c31', 'agent', '2026-11-08 15:52:41.064124', '2026-11-08 15:52:41.064129')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_work_item_integrity",
+      "test": "test_task_rejects_invalid_parents_before_writing[missing_opportunity]",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('2492a7763bcc4ec8a610013bcd419d33', '8de406a710214105ad0b14407e94e117', 'agent', '2026-11-08 15:52:44.403997', '2026-11-08 15:52:44.404000')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_workflow_boundaries",
+      "test": "test_http_workflow_routes_use_actual_membership_and_runs_route_is_reachable",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('8c958bf03cde4572a9aae3eac7198c64', '74eae42c80234756a113b4e64700d83d', 'agent', '2026-11-08 15:52:45.579538', '2026-11-08 15:52:45.579542')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_work_item_integrity",
+      "test": "test_task_rejects_invalid_parents_before_writing[malformed_uuid]",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('55eb513fa6c7481f8bef3d95f5a957e4', '6c421f073f9840749b1375a4ec06a975', 'agent', '2026-11-08 15:52:48.651562', '2026-11-08 15:52:48.651566')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_workflow_boundaries",
+      "test": "test_historical_simulation_excludes_foreign_deleted_and_unknown_budget",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('b6cd6a0a666c48ea94698e0d2e15e86e', 'ae5c16b6d2de497380de56a30869c9d1', 'agent', '2026-11-08 15:52:49.960977', '2026-11-08 15:52:49.960982')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_work_item_integrity",
+      "test": "test_task_key_is_tenant_scoped_and_cannot_replay_another_lead",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('d7c0d710bbfd46a19f1ef756ddafa613', '606c3b17bc9a4f24929c0e8f1626b702', 'agent', '2026-11-08 15:52:53.148750', '2026-11-08 15:52:53.148755')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_workflow_boundaries",
+      "test": "test_workflow_unbounded_reads_fail_closed",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('816d756a0841475bae194d3333a66858', '2e9ab759995c46d4bb1ce33bd4d5a2ff', 'agent', '2026-11-08 15:52:54.520524', '2026-11-08 15:52:54.520528')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_work_item_integrity",
+      "test": "test_next_action_count_uses_live_scoped_owned_unexpired_tasks",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('78b9538cca0d45cd967fad96c50886a4', 'a3a2e61a9f10499cba252cd9d03dbe08', 'agent', '2026-11-08 15:52:57.224979', '2026-11-08 15:52:57.224983')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_workflow_boundaries",
+      "test": "test_wait_resumes_once_and_event_wait_does_not_invent_a_customer_event[DURATION-COMPLETED-1]",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('36d270e8d2894d659d4bae3407342320', 'ba198aca0bb747e6ae0ce74e9c6ef0e0', 'agent', '2026-11-08 15:52:58.688375', '2026-11-08 15:52:58.688378')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_workflow_boundaries",
+      "test": "test_wait_resumes_once_and_event_wait_does_not_invent_a_customer_event[EVENT_WAIT-WAITING-0]",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('8dda1f4fa0f44ea4838a146379e85aa9', 'fa0fac1d3cda4c40a1feb944e4433123', 'agent', '2026-11-08 15:53:04.205846', '2026-11-08 15:53:04.205852')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_part12_followup_dispatch_worker",
+      "test": "test_worker_dispatches_due_execution_through_hub",
+      "kind": "failure",
+      "message": "assert 0 == 1"
+    },
+    {
+      "module": "tests.test_master_commitment_integrity",
+      "test": "test_unknown_deadline_remains_unknown_and_source_replay_has_one_task[COMPANY]",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('1b9dadadb97e4c8d89bfe43e4a30e690', '8077aece7b9b4871b007a73c2cd2cb95', 'agent', '2026-11-08 15:53:56.709229', '2026-11-08 15:53:56.709233')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_part12_followup_dispatch_worker",
+      "test": "test_second_run_does_not_redispatch",
+      "kind": "failure",
+      "message": "assert 0 == 1"
+    },
+    {
+      "module": "tests.test_master_commitment_integrity",
+      "test": "test_unknown_deadline_remains_unknown_and_source_replay_has_one_task[CUSTOMER]",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('1047304bef3e412b85636067bc3a8a92', '506895f9ed2043b89e1cba26d6f20762', 'agent', '2026-11-08 15:54:02.164426', '2026-11-08 15:54:02.164430')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_commitment_integrity",
+      "test": "test_same_source_can_record_distinct_promises_but_cannot_change_one_deadline",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('ad415cf43fe54e7daaad95b0400ecec9', '01d3bcce217845179f54ec10130d41b2', 'agent', '2026-11-08 15:54:06.704201', '2026-11-08 15:54:06.704205')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_commitment_integrity",
+      "test": "test_promise_rejects_unavailable_parent_or_ambiguous_deadline_before_creation[organization]",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('bb2af18e0ef44402a43b68f71355c0d7', '8dbdd0ecab8b42fa847905d19243a5f3', 'agent', '2026-11-08 15:54:11.589287', '2026-11-08 15:54:11.589293')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_part12_followup_dispatch_worker",
+      "test": "test_stale_claim_is_reclaimed",
+      "kind": "failure",
+      "message": "assert 0 == 1"
+    },
+    {
+      "module": "tests.test_master_commitment_integrity",
+      "test": "test_promise_rejects_unavailable_parent_or_ambiguous_deadline_before_creation[broker]",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('913eb20d0ef84f048ec093dbed6edba7', 'c719f920e72444cb8a1ce489ee05ff3d', 'agent', '2026-11-08 15:54:15.928970', '2026-11-08 15:54:15.928973')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_commitment_integrity",
+      "test": "test_promise_rejects_unavailable_parent_or_ambiguous_deadline_before_creation[deleted]",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('fd3d847172a54f08ae1f58a20fe35bdb', '4e04c8c9c74d47d6bd611d3ec00f9753', 'agent', '2026-11-08 15:54:20.602610', '2026-11-08 15:54:20.602615')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_part12_followup_dispatch_worker",
+      "test": "test_rollback_for_invalid_first_row_does_not_expire_remaining_batch",
+      "kind": "failure",
+      "message": "assert (2 == 2 and 2 == 1)"
+    },
+    {
+      "module": "tests.test_master_commitment_integrity",
+      "test": "test_promise_rejects_unavailable_parent_or_ambiguous_deadline_before_creation[conversation]",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('7293c59b10e04cf6902b01407fbfff75', '180910cab8f243819c3f7f8d0cdfba22', 'agent', '2026-11-08 15:54:25.590076', '2026-11-08 15:54:25.590082')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_commitment_integrity",
+      "test": "test_promise_rejects_unavailable_parent_or_ambiguous_deadline_before_creation[naive_deadline]",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('0ff71e271a86437baf59bf2d39ba403e', '8b314a717e864a31bbaabc891089e328', 'agent', '2026-11-08 15:54:29.933329', '2026-11-08 15:54:29.933333')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_commitment_integrity",
+      "test": "test_failed_linked_task_transition_cannot_mark_promise_fulfilled",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('07f4bc2d20cb4fd0bbbe34f00d37e7d8', 'cdea46092a2646558ea8bc6cfd93f76c', 'agent', '2026-11-08 15:54:34.762924', '2026-11-08 15:54:34.762926')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_commitment_integrity",
+      "test": "test_explicit_fulfillment_completes_linked_task_and_replays_without_new_audit",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('cb8309037d354fa198622d264e130c41', '9bd9d3d464b242b8a990644a45b8717e', 'agent', '2026-11-08 15:54:38.822106', '2026-11-08 15:54:38.822109')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_workflow_decision_evidence",
+      "test": "test_ai_node_uses_fallback_or_persisted_human_approval[False]",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('eb1ccd997ee14f149b9ebd8db05023b5', '3834c0ec93764e9c8835eed602518b63', 'agent', '2026-11-08 15:55:23.375027', '2026-11-08 15:55:23.375032')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_workflow_decision_evidence",
+      "test": "test_ai_node_uses_fallback_or_persisted_human_approval[True]",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('474ade21a32947d2a1e8f9d01b2e920e', 'c70b976300e94af7af0b750a637f853f', 'agent', '2026-11-08 15:55:33.741991', '2026-11-08 15:55:33.741997')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_oauth_multiworker_security",
+      "test": "test_cross_worker_oauth_state_validation_via_redis",
+      "kind": "skipped",
+      "message": "Live Redis not reachable in current environment"
+    },
+    {
+      "module": "tests.test_master_workflow_actions",
+      "test": "test_workflow_calendar_persists_one_real_booking_and_rejects_changed_replay",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('29ec30109a9f46ab9e11ba075aae052b', 'fc968d7a10e44692ab1ca51a59efaff8', 'agent', '2026-11-08 15:56:24.132732', '2026-11-08 15:56:24.132738')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_workflow_actions",
+      "test": "test_live_workflow_calendar_refuses_default_mock_and_foreign_inventory",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('d2f36a538b8b4382a4411aa4ba222cc5', '614949f0ab28495c82438930b5e058d3', 'agent', '2026-11-08 15:56:29.998453', '2026-11-08 15:56:29.998458')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_workflow_actions",
+      "test": "test_workflow_message_queues_once_and_records_only_actual_confirmed_contact",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('5feee90a460c400f8b9f0003f994d76f', '592ad65a6aa54a0595bbc2b1cea75367', 'agent', '2026-11-08 15:56:36.705538', '2026-11-08 15:56:36.705544')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_workflow_actions",
+      "test": "test_workflow_message_denials_do_not_fabricate_a_queue_record[consent]",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('b412582210af448eacba7e78c2461038', '84af1aca73d2446697b66d0749759420', 'agent', '2026-11-08 15:56:42.497557', '2026-11-08 15:56:42.497562')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_workflow_actions",
+      "test": "test_workflow_message_denials_do_not_fabricate_a_queue_record[recipient]",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('283ef219b6e54a9a84d0474ab419ab98', 'b5717ff1484345d2a5f4a2f3484bff7e', 'agent', '2026-11-08 15:56:48.189145', '2026-11-08 15:56:48.189149')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_workflow_actions",
+      "test": "test_workflow_message_denials_do_not_fabricate_a_queue_record[template]",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('756a10a1aac445ce9a2160017391f89f', 'd5d944608a684a028e438aa51a5f92fb', 'agent', '2026-11-08 15:56:54.050758', '2026-11-08 15:56:54.050763')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_csv_atomicity",
+      "test": "test_later_invalid_lead_rolls_back_earlier_committing_services",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('ee5d5225a7df4ba487d9aa45f02bd14c', '2b67acd2afe5420da834f10211e2f9c1', 'agent', '2026-11-08 15:56:56.341385', '2026-11-08 15:56:56.341390')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_workflow_actions",
+      "test": "test_workflow_message_denials_do_not_fabricate_a_queue_record[channel]",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('b52abf979b194cac90a5483a953b7955', 'caf38ef8834241e7b06c923e33404212', 'agent', '2026-11-08 15:56:58.765804', '2026-11-08 15:56:58.765808')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_csv_atomicity",
+      "test": "test_property_stage_can_be_rolled_back_by_its_caller",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('17a89777a658444dbb19f48ddd5da307', '6a8a3e6d5d3241739809f930d2e25768', 'agent', '2026-11-08 15:57:00.649082', '2026-11-08 15:57:00.649088')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_workflow_actions",
+      "test": "test_workflow_recommendation_returns_actual_empty_matches_after_hard_filter",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('b93e0cda45f247d88b9b4bdf532bae7f', '7d673c79d78c4521a5fc27660e71b604', 'agent', '2026-11-08 15:57:03.225658', '2026-11-08 15:57:03.225661')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_csv_atomicity",
+      "test": "test_committed_import_has_durable_events_and_truthful_dispatch_retry",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('4dcffab2e3314c259c97545a6a7b0160', '4a81cb6c16d94fd5b4befd3fd727bf01', 'agent', '2026-11-08 15:57:05.347501', '2026-11-08 15:57:05.347505')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_database_bootstrap_and_migrations",
+      "test": "test_database_check_only_on_missing_schema",
+      "kind": "skipped",
+      "message": "Native PostgreSQL bootstrap; run with isolated local PostgreSQL ENV_FILE"
+    },
+    {
+      "module": "tests.test_database_bootstrap_and_migrations",
+      "test": "test_database_bootstrap_and_idempotence",
+      "kind": "skipped",
+      "message": "Native PostgreSQL bootstrap; run with isolated local PostgreSQL ENV_FILE"
+    },
+    {
+      "module": "tests.test_database_bootstrap_and_migrations",
+      "test": "test_transaction_rollback_safety",
+      "kind": "skipped",
+      "message": "Native PostgreSQL bootstrap; run with isolated local PostgreSQL ENV_FILE"
+    },
+    {
+      "module": "tests.test_database_bootstrap_and_migrations",
+      "test": "test_production_check_only_allowed_and_read_only",
+      "kind": "skipped",
+      "message": "Native PostgreSQL bootstrap; run with isolated local PostgreSQL ENV_FILE"
+    },
+    {
+      "module": "tests.test_master_csv_atomicity",
+      "test": "test_transactional_event_publisher_rejects_foreign_envelope",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('e3d047de2f8d4d1aaf8db0cad1d99bfa', '75371342440c4edabb07c62943faebe8', 'agent', '2026-11-08 15:57:09.750641', '2026-11-08 15:57:09.750646')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_csv_atomicity",
+      "test": "test_csv_requirement_memory_uses_supplied_facts_imported_source_and_owner",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('91e66f223edc4071b81157e8e51a7756', 'f9a9b47ca8a141ae9113d8d4714cd163', 'agent', '2026-11-08 15:57:14.760873', '2026-11-08 15:57:14.760878')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_csv_atomicity",
+      "test": "test_readonly_member_cannot_import_records[leads]",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('90a22117defd41ef91e5d35a67f64185', 'be695e8627a247458e2ffd9d4b69cf56', 'agent', '2026-11-08 15:57:19.485482', '2026-11-08 15:57:19.485487')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_csv_atomicity",
+      "test": "test_readonly_member_cannot_import_records[properties]",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('2c0f0381bb1f4a5a9477c513e1a85289', '96646d7502594705bdbb87656d3e5562', 'agent', '2026-11-08 15:57:25.003127', '2026-11-08 15:57:25.003131')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_part12_followup_hub_integration",
+      "test": "test_dispatch_execution_via_hub",
+      "kind": "failure",
+      "message": "ValueError: Contact actor no longer belongs to this organization."
+    },
+    {
+      "module": "tests.test_part12_followup_hub_integration",
+      "test": "test_dispatch_is_idempotent",
+      "kind": "failure",
+      "message": "ValueError: Contact actor no longer belongs to this organization."
+    },
+    {
+      "module": "tests.test_part35_integration",
+      "test": "test_generate_new_high_value_match_opportunity",
+      "kind": "failure",
+      "message": "assert 0 >= 1\n +  where 0 = len([])"
+    },
+    {
+      "module": "tests.test_part35_integration",
+      "test": "test_deduplication_guarantee",
+      "kind": "failure",
+      "message": "assert 0 == 1\n +  where 0 = len([])"
+    },
+    {
+      "module": "tests.test_master_intake_tenant_routing",
+      "test": "test_contact_lookup_rejects_foreign_lead_owned_by_shared_member[phone]",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('1365e9f82a87458ca3676da09c19d8fe', 'caea620b2d1c49b0a0a4b2bfdf406b3e', 'agent', '2026-11-08 15:58:24.096962', '2026-11-08 15:58:24.096967')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_followup_metrics",
+      "test": "test_dashboard_uses_requested_member_tenant_and_counts_tasks_once",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?), (?, ?, ?, ?, ?)]\n[parameters: ('dd156bf8f9544578acde312024c4e5c4', 'eb09abeffba94a8e8fd647bbefaea21b', 'agent', '2026-11-08 15:58:24.589513', '2026-11-08 15:58:24.589517', '8d2610fc3d134ae28a6e56c7d8c72309', 'eb09abeffba94a8e8fd647bbefaea21b', 'agent', '2026-11-08 15:58:24.589519', '2026-11-08 15:58:24.589519')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_intake_tenant_routing",
+      "test": "test_contact_lookup_rejects_foreign_lead_owned_by_shared_member[email]",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('9712e3bca49d40efa81edaff4264c4d2', '1176092ba4744124a8b2a058da75da3c', 'agent', '2026-11-08 15:58:29.468706', '2026-11-08 15:58:29.468711')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_followup_metrics",
+      "test": "test_dashboard_counts_all_rows_while_bounding_display_lists",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('3c772219b3bc406b9bf4afc63e1fd37f', 'e6641069b15046e684c183a45b29c34f', 'agent', '2026-11-08 15:58:29.884678', '2026-11-08 15:58:29.884683')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_intake_tenant_routing",
+      "test": "test_equal_org_and_broker_ids_do_not_replace_membership",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('2749fe20f46f4d5eb0cf06fca190fa3f', 'd917f87ab53e408fafe7e9370d643ff8', 'agent', '2026-11-08 15:58:34.989778', '2026-11-08 15:58:34.989782')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_intake_tenant_routing",
+      "test": "test_assignment_workload_ignores_another_organization",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('fca4c52e787248aa8c1bd22aa3da0a96', 'dcea5fd1c70343e6a1f57b181f2c9ec3', 'agent', '2026-11-08 15:58:39.696697', '2026-11-08 15:58:39.696702')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_intake_tenant_routing",
+      "test": "test_deleted_organization_cannot_receive_assigned_leads",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('28201796714e47b188b5eda58dee4348', '6aa698385ffd4e7a974dc27fe6dc15d1', 'agent', '2026-11-08 15:58:45.194085', '2026-11-08 15:58:45.194090')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_master_transaction_boundaries",
+      "test": "test_pg_service_hold_race_and_repeated_history",
+      "kind": "skipped",
+      "message": "PostgreSQL row-lock certification requires an explicit local test database"
+    },
+    {
+      "module": "tests.test_master_transaction_boundaries",
+      "test": "test_pg_invitation_competing_transactions_preserve_membership[accept]",
+      "kind": "skipped",
+      "message": "PostgreSQL row-lock certification requires an explicit local test database"
+    },
+    {
+      "module": "tests.test_master_transaction_boundaries",
+      "test": "test_pg_invitation_competing_transactions_preserve_membership[revoke]",
+      "kind": "skipped",
+      "message": "PostgreSQL row-lock certification requires an explicit local test database"
+    },
+    {
+      "module": "tests.test_master_transaction_boundaries",
+      "test": "test_pg_invitation_cannot_reactivate_suspended_account",
+      "kind": "skipped",
+      "message": "PostgreSQL row-lock certification requires an explicit local test database"
+    },
+    {
+      "module": "tests.test_master_native_intake_parents",
+      "test": "test_native_foreign_parent_rejected_before_lead_or_acquisition_event[source_id]",
+      "kind": "skipped",
+      "message": "Requires exact isolated local PostgreSQL fixture"
+    },
+    {
+      "module": "tests.test_master_native_intake_parents",
+      "test": "test_native_foreign_parent_rejected_before_lead_or_acquisition_event[campaign_id]",
+      "kind": "skipped",
+      "message": "Requires exact isolated local PostgreSQL fixture"
+    },
+    {
+      "module": "tests.test_master_native_intake_parents",
+      "test": "test_native_foreign_parent_rejected_before_lead_or_acquisition_event[property_id]",
+      "kind": "skipped",
+      "message": "Requires exact isolated local PostgreSQL fixture"
+    },
+    {
+      "module": "tests.test_master_native_intake_parents",
+      "test": "test_native_foreign_parent_rejected_before_lead_or_acquisition_event[campaign_foreign_source]",
+      "kind": "skipped",
+      "message": "Requires exact isolated local PostgreSQL fixture"
+    },
+    {
+      "module": "tests.test_part35_real_e2e",
+      "test": "test_revenue_autopilot_full_sales_lifecycle",
+      "kind": "failure",
+      "message": "assert 0 >= 1\n +  where 0 = len([])"
+    },
+    {
+      "module": "tests.test_master_native_delivery",
+      "test": "test_native_delivery_serializes_independent_event_loops_and_keeps_real_parents[sent]",
+      "kind": "skipped",
+      "message": "Requires explicitly isolated local PostgreSQL fixture"
+    },
+    {
+      "module": "tests.test_master_native_delivery",
+      "test": "test_native_delivery_serializes_independent_event_loops_and_keeps_real_parents[failed]",
+      "kind": "skipped",
+      "message": "Requires explicitly isolated local PostgreSQL fixture"
+    },
+    {
+      "module": "tests.test_master_native_delivery",
+      "test": "test_native_delivery_serializes_independent_event_loops_and_keeps_real_parents[scheduled]",
+      "kind": "skipped",
+      "message": "Requires explicitly isolated local PostgreSQL fixture"
+    },
+    {
+      "module": "tests.test_concurrent_invitation_acceptance",
+      "test": "test_concurrent_invitation_acceptance_race",
+      "kind": "skipped",
+      "message": "Test requires PostgreSQL engine-level row locking semantics"
+    },
+    {
+      "module": "tests.test_concurrent_invitation_acceptance",
+      "test": "test_invitation_security_tampering_and_edge_cases",
+      "kind": "skipped",
+      "message": "Test requires PostgreSQL engine-level semantics"
+    },
+    {
+      "module": "tests.test_master_native_knowledge_permissions",
+      "test": "test_native_retrieval_hydration_respects_current_parent_policy",
+      "kind": "skipped",
+      "message": "Requires explicitly isolated local PostgreSQL fixture"
+    },
+    {
+      "module": "tests.test_master_native_knowledge_permissions",
+      "test": "test_native_embedding_worker_writes_vectors_for_all_chunks_before_indexing",
+      "kind": "skipped",
+      "message": "Requires explicitly isolated local PostgreSQL fixture"
+    },
+    {
+      "module": "tests.test_master_vector_boundaries",
+      "test": "test_native_vector_filtering_and_dimension_integrity",
+      "kind": "skipped",
+      "message": "Requires dedicated local PostgreSQL vector acceptance"
+    },
+    {
+      "module": "tests.test_gemini_direct",
+      "test": "test_live_gemini",
+      "kind": "skipped",
+      "message": "Manual direct integration test with live Gemini API"
+    },
+    {
+      "module": "tests.test_exhaustive_domain_multitenancy",
+      "test": "test_exhaustive_multi_tenant_and_rbac_isolation",
+      "kind": "skipped",
+      "message": "Test requires PostgreSQL engine-level multi-tenant semantics"
+    },
+    {
+      "module": "tests.test_extended_core_security_boundaries",
+      "test": "test_extended_security_boundaries_across_all_domains",
+      "kind": "skipped",
+      "message": "Test requires PostgreSQL engine-level semantics"
+    },
+    {
+      "module": "tests.test_master_portal_property_reference",
+      "test": "test_portal_reference_mapping_cannot_graft_shared_broker_foreign_inventory",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('42d99d495feb475bb2c4a6fe44762b71', '1b10ddde4a404f0bbfdcb9438549b832', 'agent', '2026-11-08 16:00:04.551696', '2026-11-08 16:00:04.551699')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_invitation_security",
+      "test": "test_invitation_security_comprehensive_matrix",
+      "kind": "skipped",
+      "message": "Test requires PostgreSQL engine-level semantics"
+    },
+    {
+      "module": "tests.test_master_native_analytics",
+      "test": "test_native_concurrent_snapshot_http_and_independent_database_proof",
+      "kind": "skipped",
+      "message": "Requires explicitly isolated local PostgreSQL fixture"
+    },
+    {
+      "module": "tests.test_master_native_document_worker",
+      "test": "test_real_parser_worker_commits_parse_and_publishes_actual_stage_messages",
+      "kind": "skipped",
+      "message": "Requires explicitly enabled exact local PostgreSQL/Redis parser worker"
+    },
+    {
+      "module": "tests.test_master_native_domain_event_worker",
+      "test": "test_real_domain_event_worker_persists_history_and_replay_is_empty",
+      "kind": "skipped",
+      "message": "Requires dedicated local PostgreSQL/Redis worker verification"
+    },
+    {
+      "module": "tests.test_master_native_explicit_defaults",
+      "test": "test_native_default_upgrade_does_not_invent_measurements_or_consent",
+      "kind": "skipped",
+      "message": "Requires explicitly isolated local PostgreSQL fixture"
+    },
+    {
+      "module": "tests.test_master_native_index_coverage",
+      "test": "test_native_concurrent_index_coverage_retry_and_conflict",
+      "kind": "skipped",
+      "message": "Requires explicitly isolated local PostgreSQL fixture"
+    },
+    {
+      "module": "tests.test_master_native_intake_authority",
+      "test": "test_native_public_capture_preserves_crm_and_conversations_and_stale_owner_claim_is_denied",
+      "kind": "skipped",
+      "message": "Requires explicitly isolated local PostgreSQL fixture"
+    },
+    {
+      "module": "tests.test_master_native_periodic_worker",
+      "test": "test_real_periodic_worker_replays_one_snapshot_profile_and_issue",
+      "kind": "skipped",
+      "message": "Requires explicitly isolated local PostgreSQL and dedicated worker queue"
+    },
+    {
+      "module": "tests.test_master_native_portal_reference",
+      "test": "test_native_portal_http_maps_own_listing_and_preserves_unresolved_foreign_reference",
+      "kind": "skipped",
+      "message": "Requires exact isolated local PostgreSQL fixture"
+    },
+    {
+      "module": "tests.test_master_native_schema_integrity",
+      "test": "test_native_schema_upgrade_preserves_arrays_json_and_unknown_deadlines",
+      "kind": "skipped",
+      "message": "Requires explicitly isolated local PostgreSQL fixture"
+    },
+    {
+      "module": "tests.test_master_native_workflow_boundaries",
+      "test": "test_native_workflow_http_ownership_approval_and_stored_role_denial",
+      "kind": "skipped",
+      "message": "Requires exact isolated local PostgreSQL fixture"
+    },
+    {
+      "module": "tests.test_master_native_workflow_worker",
+      "test": "test_real_workflow_timer_worker_creates_one_task_and_replay_is_empty",
+      "kind": "skipped",
+      "message": "Requires explicitly enabled exact local PostgreSQL/Redis worker fixture"
+    },
+    {
+      "module": "tests.test_master_portal_property_reference",
+      "test": "test_portal_missing_and_invalid_references_never_create_ids",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id\n[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]\n[parameters: ('79f22b9c4767480f8f3ab8d475c31167', 'a5fdcd415e5244fcae9d3b0ff184ab51', 'agent', '2026-11-08 16:00:08.138479', '2026-11-08 16:00:08.138482')]\n(Background on this error at: https://sqlalche.me/e/20/gkpj)"
+    },
+    {
+      "module": "tests.test_lead_count_correctness",
+      "test": "test_lead_count_optimization_correctness_and_parity",
+      "kind": "skipped",
+      "message": "Test requires PostgreSQL engine-level semantics"
+    },
+    {
+      "module": "tests.test_master_native_commitment_integrity",
+      "test": "test_native_promise_replay_has_one_unknown_deadline_and_one_internal_review",
+      "kind": "skipped",
+      "message": "Requires explicitly isolated local PostgreSQL fixture"
+    },
+    {
+      "module": "tests.test_master_native_csv_atomicity",
+      "test": "test_native_csv_http_atomicity_independent_reads_and_parallel_event_claims",
+      "kind": "skipped",
+      "message": "Requires explicitly isolated local PostgreSQL fixture"
+    },
+    {
+      "module": "tests.test_master_native_document_security",
+      "test": "test_native_document_gates_persist_evidence_and_stop_invalid_parser",
+      "kind": "skipped",
+      "message": "Requires exact local PostgreSQL and isolated local ClamAV engine"
+    },
+    {
+      "module": "tests.test_master_native_budget_input",
+      "test": "test_native_budget_http_validation_precision_and_valid_parent_references",
+      "kind": "skipped",
+      "message": "Requires exact isolated local PostgreSQL fixture"
+    },
+    {
+      "module": "tests.test_part29_real_e2e",
+      "test": "test_part29_matching_engine_real_e2e",
+      "kind": "failure",
+      "message": "ValueError: Lead 'dd301f81-d6ae-47cf-88e0-3bb105507a6b' not found in organization '24f9a399-7a5f-45f9-9329-c3a0392f7aa4'"
+    },
+    {
+      "module": "tests.test_true_pg_concurrency_race",
+      "test": "test_postgresql_concurrent_unit_hold_race",
+      "kind": "skipped",
+      "message": "Test requires PostgreSQL engine-level concurrency semantics"
+    },
+    {
+      "module": "app.modules.security.tests.test_local_clamav_engine",
+      "test": "test_actual_isolated_clam_engine_clean_and_synthetic_signature_detection",
+      "kind": "skipped",
+      "message": "Requires explicitly enabled isolated local ClamAV engine"
+    }
+  ]
+}

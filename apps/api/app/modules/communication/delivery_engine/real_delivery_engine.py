@@ -295,6 +295,9 @@ class RealDeliveryEngine:
                 )
 
             # 5.2. Human Approval Re-check
+            if message_text != decision.draft_message_body:
+                return await self._record_blocked_execution(decision, lead, broker, channel_enum,
+                    idempotency_key, message_text, 'REVIEWED_PAYLOAD_CHANGED', DeliveryStatusEnum.BLOCKED)
             if decision.human_approval_required and decision.status != SalesActionStatus.APPROVED:
                 logger.warning(f"[RealDeliveryEngine] Execution-time APPROVAL REQUIRED for lead {lead.id}.")
                 return await self._record_blocked_execution(
@@ -467,11 +470,20 @@ class RealDeliveryEngine:
             # ── 7. Dispatch via Real Provider ──────────────────────────────────
             from app.modules.communication.contact_policy import validate_contact
             from app.modules.communication.inventory_policy import PROPERTY_ACTIONS, validate_inventory
+            from app.modules.sales_action.approval_store import ApprovalStore
+            from app.modules.communication.automation_policy import validate_automated_contact
             try:
+                await ApprovalStore(self.db).verify_dispatch(decision, broker.id, idempotency_key)
                 await validate_contact(self.db, lead.id, org_id, channel_str,
                                        actor_id=broker.id, recipient=recipient_id)
+                _, permitted_now, next_allowed = await validate_automated_contact(
+                    self.db, lead.id, org_id, channel_str)
+                if not permitted_now:
+                    return await self._record_scheduled_execution(decision, lead, broker, channel_enum,
+                        idempotency_key, message_text, next_allowed, 'Current contact window requires deferral')
                 await validate_inventory(self.db, org_id, broker.id, decision.matched_properties_summary,
                                          required=action_type.value in PROPERTY_ACTIONS)
+                await ApprovalStore(self.db).verify_dispatch(decision, broker.id, idempotency_key, consume=True)
             except ValueError as error:
                 return await self._record_blocked_execution(
                     decision, lead, broker, channel_enum, idempotency_key, message_text,
@@ -484,13 +496,18 @@ class RealDeliveryEngine:
                 provider_name=provider.provider_name, direction="outbound", content=message_text,
                 sender_identifier=str(broker.id), recipient_identifier=recipient_id, sent_by_ai=True,
                 content_structured={"contact_action":action_type.value,
-                    "listing_snapshots":decision.matched_properties_summary or []},
+                    "listing_snapshots":decision.matched_properties_summary or [],
+                    "approved_decision":decision.model_dump(mode='json')},
                 sent_by_agent_id=str(broker.id), idempotency_key=idempotency_key, delivery_status="sending"))
             await self.db.commit()
             start_time = time.time()
             try:
+                await ApprovalStore(self.db).verify_dispatch(decision, broker.id, idempotency_key)
                 await validate_contact(self.db, lead.id, org_id, channel_str,
                                        actor_id=broker.id, recipient=recipient_id)
+                _, permitted_now, _ = await validate_automated_contact(self.db, lead.id, org_id, channel_str)
+                if not permitted_now:
+                    raise ValueError('CONTACT_WINDOW_CHANGED_AFTER_CLAIM: review before retrying')
                 await validate_inventory(self.db, org_id, broker.id, decision.matched_properties_summary,
                                          required=action_type.value in PROPERTY_ACTIONS)
                 provider_resp: ProviderResponse = await asyncio.wait_for(provider.send(outbound_dto), timeout=25.0)
@@ -891,6 +908,16 @@ class RealDeliveryEngine:
         org_hash = mask_org_id(org_id)
         now_utc = datetime.now(timezone.utc)
 
+        from app.modules.sales_action.approval_store import ApprovalStore
+        from app.modules.communication.delivery_engine.engine import DeliveryEngine
+        from app.modules.communication.channels import Channel
+        from app.modules.communication.channels.status import provider_key_for
+        await ApprovalStore(self.db).verify_dispatch(decision, broker.id, idempotency_key)
+        canonical = Channel.normalize(channel)
+        provider_key = provider_key_for(canonical) or canonical.value.lower()
+        recipient = lead.email if canonical is Channel.EMAIL else lead.phone
+        if not recipient:
+            raise ValueError('Current recipient is required for scheduling.')
         execution = FollowUpExecution(
             id=str(uuid.uuid5(uuid.NAMESPACE_URL, f"wefylabs:sales-delay:{idempotency_key}")),
             lead_id=str(lead.id),
@@ -901,11 +928,24 @@ class RealDeliveryEngine:
             status="SCHEDULED",
             scheduled_for_utc=scheduled_utc,
             executed_at=None,
-            recipient_identifier=lead.phone or "customer",
+            recipient_identifier=recipient,
             message_body=message_text,
             grounded_facts=[{"idempotency_key": idempotency_key, "scheduled_reason": scheduled_reason}],
         )
         self.db.add(execution)
+        conversation_id = await self._conversation_id(lead, org_id)
+        conversation = await self.db.get(OmnichannelConversation, conversation_id)
+        message = await DeliveryEngine(self.channel_manager).enqueue(
+            conversation, message_text, provider_key, recipient, self.db,
+            sent_by_ai=True, sent_by_agent_id=str(broker.id), idempotency_key=idempotency_key,
+            content_structured={'approved_decision':decision.model_dump(mode='json'),
+                'contact_action':decision.action_type.value,
+                'listing_snapshots':decision.matched_properties_summary or [],
+                'followup_execution_id':execution.id})
+        queue = await self.db.scalar(select(OutboundQueue).where(
+            OutboundQueue.message_id == message.id, OutboundQueue.organization_id == org_id))
+        queue.next_attempt_at = scheduled_utc
+        await ApprovalStore(self.db).verify_dispatch(decision, broker.id, idempotency_key, consume=True)
         await self.db.commit()
 
         COMMUNICATION_DELIVERY_STATUS_TOTAL.labels(

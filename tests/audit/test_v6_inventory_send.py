@@ -4,7 +4,7 @@ import uuid
 from datetime import UTC, datetime, timedelta
 from unittest.mock import AsyncMock, Mock, patch
 
-from v6_fixtures import TenantFixture
+from v6_fixtures import TenantFixture, approve_decision
 from app.models.broker import Broker
 from app.models.global_models import ConsentRecord
 from app.models.lead import Lead
@@ -36,12 +36,14 @@ class InventoryAtSendTests(unittest.IsolatedAsyncioTestCase):
         self.provider.provider_name = 'synthetic_transport'
         self.provider.send.return_value = ProviderResponse(success=True, provider_message_id='synthetic-only',
             delivery_status=DeliveryStatusEnum.ACCEPTED)
+        decision = SalesActionDecisionDTO(lead_id=str(self.lead.id), organization_id=str(self.f.org_a),
+            action_type=SalesActionType.SEND_PROPERTY_DETAILS, status=SalesActionStatus.PROPOSED,
+            recommended_channel=CommunicationChannel.EMAIL, reason='Synthetic reviewed inventory',
+            matched_properties_summary=[self.summary], draft_message_body='Synthetic only')
+        self.reviewed = await approve_decision(self.f.db, decision, self.f.a)
 
     async def attempt(self, summary):
-        decision = SalesActionDecisionDTO(lead_id=str(self.lead.id), organization_id=str(self.f.org_a),
-            action_type=SalesActionType.SEND_PROPERTY_DETAILS, status=SalesActionStatus.APPROVED,
-            recommended_channel=CommunicationChannel.EMAIL, reason='Synthetic approved listing snapshot',
-            matched_properties_summary=summary, draft_message_body='Synthetic only')
+        decision = self.reviewed.model_copy(deep=True, update={'matched_properties_summary':summary})
         engine = RealDeliveryEngine(self.f.db, Mock(get_provider=Mock(return_value=self.provider)))
         broker = await self.f.db.get(Broker, self.f.a)
         with patch.object(QuietHoursGuard, 'evaluate_timing', return_value=(True, datetime.now(UTC), 'UTC', None)):
