@@ -6,7 +6,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, update
 
-from app.dependencies import get_db, get_current_broker
+from app.dependencies import get_db, get_current_broker, get_current_tenant
 from app.models.broker import Broker
 from app.models.lead import Lead
 from app.models.audit_log import AuditLog
@@ -14,7 +14,7 @@ from app.models.follow_up_models import CommunicationConsent
 from app.models.global_models import ConsentRecord
 from app.infrastructure.security.tenant_scope import tenant_owned
 
-router = APIRouter(prefix="/compliance", tags=["Privacy and security evidence"])
+router = APIRouter(prefix="/compliance", tags=["Privacy and security evidence"], dependencies=[Depends(get_current_tenant)])
 
 # --- Schemas ---
 class AuditLogResponse(BaseModel):

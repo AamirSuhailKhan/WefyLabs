@@ -19,13 +19,14 @@ from app.database import Base, get_db
 from app.main import app
 from app.models.broker import Broker
 from app.models.inventory_models import ProjectPriceBook, RealEstateProject
-from app.models.organization import Organization
+from app.models.organization import Organization, OrganizationMember
 from app.models.property_models import PropertyListing
 
 
 class TenantFixture:
-    def __init__(self, transactional=True):
+    def __init__(self, transactional=True, separate_organizations=False):
         self.transactional = transactional
+        self.separate_organizations = separate_organizations
 
     async def setup(self):
         self.engine = create_async_engine(DB_URL)
@@ -39,19 +40,22 @@ class TenantFixture:
         else:
             self.db = async_sessionmaker(self.engine, expire_on_commit=False)()
         self.a, self.b = uuid.uuid4(), uuid.uuid4()
+        self.org_a, self.org_b = (uuid.uuid4(),uuid.uuid4()) if self.separate_organizations else (self.a,self.b)
         self.project_b, self.book_b = uuid.uuid4(), uuid.uuid4()
         self.properties = [uuid.uuid4(), uuid.uuid4()]
-        self.db.add_all([Organization(id=self.a,name='Synthetic A',slug=f'a-{self.a}'),
-                         Organization(id=self.b,name='Synthetic B',slug=f'b-{self.b}'),
+        self.db.add_all([Organization(id=self.org_a,name='Synthetic A',slug=f'a-{self.org_a}'),
+                         Organization(id=self.org_b,name='Synthetic B',slug=f'b-{self.org_b}'),
                          Broker(id=self.a,name='Synthetic A',email=f'a-{self.a}@example.invalid'),
                          Broker(id=self.b,name='Synthetic B',email=f'b-{self.b}@example.invalid')])
         await self.db.flush()
-        self.db.add(RealEstateProject(id=self.project_b,organization_id=self.b,broker_id=self.b,
+        self.db.add_all([OrganizationMember(organization_id=self.org_a,broker_id=self.a,role='owner'),
+                         OrganizationMember(organization_id=self.org_b,broker_id=self.b,role='owner')])
+        self.db.add(RealEstateProject(id=self.project_b,organization_id=self.org_b,broker_id=self.b,
                                      project_code='B-PRIVATE',project_name='Synthetic B private project'))
-        self.db.add(ProjectPriceBook(id=self.book_b,organization_id=self.b,project_id=self.project_b,
+        self.db.add(ProjectPriceBook(id=self.book_b,organization_id=self.org_b,project_id=self.project_b,
                                      version=1,title='B private prices',effective_from=date.today()))
         for pid in self.properties:
-            self.db.add(PropertyListing(id=pid,organization_id=self.b,broker_id=self.b,title='Synthetic B private listing',
+            self.db.add(PropertyListing(id=pid,organization_id=self.org_b,broker_id=self.b,title='Synthetic B private listing',
                                         description='Synthetic',price=100,area_value=800,currency_code='INR'))
         await self.db.commit()
 

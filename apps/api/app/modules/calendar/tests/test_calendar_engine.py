@@ -236,7 +236,8 @@ class TestBookingService:
         lock_mgr.acquire_hold = AsyncMock(return_value=mock_hold)
         lock_mgr.release_hold = AsyncMock(return_value=True)
 
-        lead = Lead(id=uuid.uuid4(), organization_id="org_1", broker_id=uuid.uuid4(), name="Sarah Jenkins", phone="+971501234567")
+        org_id, broker_id = uuid.uuid4(), uuid.uuid4()
+        lead = Lead(id=uuid.uuid4(), organization_id=org_id, broker_id=broker_id, name="Sarah Jenkins", phone="+971501234567")
         mock_res_lead = MagicMock()
         mock_res_lead.scalar_one_or_none.return_value = lead
         db.execute.return_value = mock_res_lead
@@ -249,7 +250,7 @@ class TestBookingService:
             duration_minutes=30,
             virtual_provider="MICROSOFT_TEAMS"
         )
-        res = await service.book_appointment(req, "org_1", "brk_1")
+        res = await service.book_appointment(req, str(org_id), str(broker_id))
 
         assert res.id is not None
         assert res.status == "CONFIRMED"

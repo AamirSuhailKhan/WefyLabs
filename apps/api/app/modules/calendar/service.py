@@ -72,7 +72,9 @@ class SchedulingOrchestratorService:
 
     async def predict_no_show(self, meeting_id: str) -> NoShowPredictionDTO:
         pred = await self.no_show_service.predict_no_show_risk(meeting_id)
-        return NoShowPredictionDTO.model_validate(pred)
+        return NoShowPredictionDTO(meeting_id=pred.meeting_id, risk_level=pred.risk_level,
+            influencing_factors=pred.influencing_factors, preventative_action=pred.preventative_action,
+            heuristic_risk_score=pred.no_show_probability)
 
     async def record_meeting_outcome(self, meeting_id: str, dto: RecordOutcomeRequestDTO) -> MeetingOutcomeDTO:
         return await self.post_meeting_service.record_outcome(meeting_id, dto)

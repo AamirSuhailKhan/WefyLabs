@@ -18,7 +18,7 @@ from typing import Optional, Dict, Any, List
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.dependencies import get_db, get_current_broker
+from app.dependencies import get_db, get_current_broker, get_current_tenant
 from app.models.broker import Broker
 from app.modules.property_recommendation.service import PropertyRecommendationService
 from app.modules.property_recommendation.matching_service import AIPropertyMatchingEngine
@@ -35,7 +35,7 @@ from app.modules.property_recommendation.dto import (
 
 logger = logging.getLogger(__name__)
 
-router = APIRouter(tags=["AI Property Recommendation Engine"])
+router = APIRouter(tags=["AI Property Recommendation Engine"], dependencies=[Depends(get_current_tenant)])
 
 
 # ─── Lead-Scoped Endpoints ───────────────────────────────────────────────────

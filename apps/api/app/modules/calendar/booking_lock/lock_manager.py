@@ -10,6 +10,7 @@ from datetime import datetime, timezone, timedelta
 from typing import Optional
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, and_, update
+import uuid
 
 from app.models.calendar_models import MeetingHold
 
@@ -37,6 +38,16 @@ class BookingLockManager:
         Returns MeetingHold object if acquired, or None if already held/booked.
         """
         now = datetime.now(timezone.utc)
+        if slot_start_utc.tzinfo is None or slot_end_utc.tzinfo is None or slot_end_utc <= slot_start_utc:
+            raise ValueError("A valid timezone-aware slot interval is required")
+        if getattr(getattr(self.db.bind, "dialect", None), "name", None) == "postgresql":
+            from app.models.broker import Broker
+            # Serialize the complete overlap-check/insert transaction per broker.
+            # A read-before-insert alone is not safe across processes/connections.
+            owner = (await self.db.execute(select(Broker.id).where(
+                Broker.id == uuid.UUID(str(broker_id))).with_for_update())).scalar_one_or_none()
+            if owner is None:
+                return None
 
         # Check for existing active unreleased holds overlapping this slot
         stmt = select(MeetingHold).where(
@@ -47,7 +58,7 @@ class BookingLockManager:
                 MeetingHold.slot_start_utc < slot_end_utc,
                 MeetingHold.slot_end_utc > slot_start_utc
             )
-        )
+        ).limit(1)
         res = await self.db.execute(stmt)
         active_hold = res.scalar_one_or_none()
 
@@ -75,7 +86,7 @@ class BookingLockManager:
                     Meeting.start_utc < slot_end_utc,
                     Meeting.end_utc > slot_start_utc
                 )
-            )
+            ).limit(1)
             res_mtg = await self.db.execute(stmt_mtg)
             existing_mtg = res_mtg.scalar_one_or_none()
             if existing_mtg:
@@ -98,11 +109,11 @@ class BookingLockManager:
         logger.info(f"[BOOKING_LOCK] Hold acquired (ID: {hold.id}) for Broker {broker_id} until {hold.expires_at_utc.isoformat()}.")
         return hold
 
-    async def release_hold(self, hold_id: str) -> bool:
+    async def release_hold(self, hold_id: str, *, broker_id: str) -> bool:
         """Releases a temporary hold."""
         stmt = (
             update(MeetingHold)
-            .where(MeetingHold.id == hold_id)
+            .where(MeetingHold.id == hold_id, MeetingHold.broker_id == str(broker_id))
             .values(is_released=True)
         )
         res = await self.db.execute(stmt)

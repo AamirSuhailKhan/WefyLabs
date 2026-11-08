@@ -115,6 +115,7 @@ class EnterpriseSettings(BaseSettings):
     # enabled here AND the adapter code supports the channel. This flag is the
     # single source of truth for the WhatsApp kill-switch (Part 12 §24/§139).
     WHATSAPP_ENABLED: bool = False
+    ENABLE_UNCALIBRATED_NO_SHOW: bool = False
     WHATSAPP_ACCESS_TOKEN: Optional[str] = None
     PHONE_NUMBER_ID: Optional[str] = None
     WABA_ID: Optional[str] = None

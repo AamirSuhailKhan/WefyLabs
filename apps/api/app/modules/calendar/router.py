@@ -15,6 +15,7 @@ from sqlalchemy import select
 from app.dependencies import TenantContext, get_current_tenant, get_db, get_current_broker
 from app.models.broker import Broker
 from app.models.calendar_models import Meeting
+from app.config import settings
 from app.modules.calendar.service import SchedulingOrchestratorService
 from app.modules.calendar.dto.calendar_schemas import (
     SlotSearchRequestDTO, SlotSearchResponseDTO, BookingRequestDTO, BookingResponseDTO,
@@ -61,6 +62,8 @@ async def search_available_slots_endpoint(
     try:
         service = SchedulingOrchestratorService(db)
         return await service.search_available_slots(req, tenant.organization_id)
+    except HTTPException:
+        raise
     except ValueError as e:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(e))
     except Exception:
@@ -82,6 +85,8 @@ async def book_appointment_endpoint(
         service = SchedulingOrchestratorService(db)
         broker_id = str(current_broker.id)
         return await service.book_meeting(dto, tenant.organization_id, broker_id)
+    except HTTPException:
+        raise
     except ValueError as e:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
     except Exception:
@@ -138,6 +143,8 @@ async def reschedule_booking_endpoint(
         await _get_tenant_meeting(db, meeting_id, tenant)
         service = SchedulingOrchestratorService(db)
         return await service.reschedule_meeting(meeting_id, dto)
+    except HTTPException:
+        raise
     except ValueError as e:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(e))
     except Exception:
@@ -161,6 +168,8 @@ async def cancel_booking_endpoint(
         service = SchedulingOrchestratorService(db)
         await service.cancel_meeting(meeting_id, dto)
         return {"status": "cancelled", "meeting_id": meeting_id}
+    except HTTPException:
+        raise
     except ValueError as e:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(e))
     except Exception:
@@ -196,6 +205,8 @@ async def get_meeting_brief_endpoint(
         await _get_tenant_meeting(db, meeting_id, tenant)
         service = SchedulingOrchestratorService(db)
         return await service.get_or_generate_brief(meeting_id)
+    except HTTPException:
+        raise
     except ValueError as e:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(e))
     except Exception:
@@ -215,8 +226,13 @@ async def get_no_show_prediction_endpoint(
     """
     try:
         await _get_tenant_meeting(db, meeting_id, tenant)
+        if not settings.ENABLE_UNCALIBRATED_NO_SHOW:
+            raise HTTPException(status_code=503, detail={"code": "UNVALIDATED_PREDICTION_DISABLED",
+                                                       "message": "No calibrated no-show probability is available."})
         service = SchedulingOrchestratorService(db)
         return await service.predict_no_show(meeting_id)
+    except HTTPException:
+        raise
     except ValueError as e:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(e))
     except Exception:
@@ -239,6 +255,8 @@ async def record_meeting_outcome_endpoint(
         await _get_tenant_meeting(db, meeting_id, tenant)
         service = SchedulingOrchestratorService(db)
         return await service.record_meeting_outcome(meeting_id, dto)
+    except HTTPException:
+        raise
     except ValueError as e:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(e))
     except Exception:
@@ -324,6 +342,8 @@ async def exchange_google_calendar_callback(
             "is_connected": True,
             "message": f"Successfully connected Google Calendar for {cal_account.account_email}."
         }
+    except HTTPException:
+        raise
     except ValueError as exc:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc))
     except Exception as exc:

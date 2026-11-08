@@ -6,10 +6,15 @@ from app.main import app
 from app.dependencies import get_db
 from app.models.broker import Broker
 from app.models.lead import Lead
+from app.models.organization import Organization, OrganizationMember
 from app.modules.auth.service import create_access_token
 
 @pytest.mark.asyncio
 async def test_compliance_and_security_endpoints(db_session: AsyncSession, test_broker: Broker, test_lead: Lead):
+    db_session.add(Organization(id=test_broker.id, name="Synthetic compliance organization", slug=f"compliance-{test_broker.id}"))
+    await db_session.flush()
+    db_session.add(OrganizationMember(organization_id=test_broker.id, broker_id=test_broker.id, role="owner"))
+    await db_session.commit()
     async def override_get_db():
         yield db_session
     app.dependency_overrides[get_db] = override_get_db

@@ -7,10 +7,13 @@ distributed slot holding, virtual meeting link generation, and reminder scheduli
 
 import logging
 import uuid
+import hashlib
 from datetime import datetime, timezone, timedelta
 from typing import Optional, Dict, Any
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
+from app.models.organization import OrganizationMember
+from app.infrastructure.security.tenant_scope import tenant_owned
 
 from app.models.calendar_models import Meeting, Viewing, MeetingReminder
 from app.models.lead import Lead
@@ -44,22 +47,14 @@ class BookingService:
         Idempotently books a meeting or property viewing.
         """
         hold_id: Optional[str] = None
-        # 1. Check Idempotency Key
-        if dto.idempotency_key:
-            stmt_idem = select(Meeting).where(Meeting.idempotency_key == dto.idempotency_key)
-            res_idem = await self.db.execute(stmt_idem)
-            existing = res_idem.scalar_one_or_none()
-            if existing:
-                logger.info(f"[BOOKING] Idempotent hit: Returning existing Meeting {existing.id}.")
-                return BookingResponseDTO.model_validate(existing)
-
         # 2. Fetch Lead & Broker Details
         try:
             l_pk = uuid.UUID(str(dto.lead_id))
         except Exception:
             l_pk = dto.lead_id
 
-        stmt_lead = select(Lead).where(Lead.id == l_pk)
+        stmt_lead = select(Lead).where(Lead.id == l_pk, Lead.deleted_at.is_(None),
+                                       tenant_owned(Lead, organization_id, authenticated_broker_id))
         res_lead = await self.db.execute(stmt_lead)
         lead = res_lead.scalar_one_or_none()
         if not lead:
@@ -71,6 +66,30 @@ class BookingService:
             raise ValueError(f"Lead '{dto.lead_id}' does not belong to organization '{organization_id}'.")
 
         broker_id = dto.broker_id or str(lead.broker_id) or authenticated_broker_id
+        if str(broker_id) != str(authenticated_broker_id):
+            org_pk = uuid.UUID(str(organization_id))
+            actor_role = (await self.db.execute(select(OrganizationMember.role).where(
+                OrganizationMember.organization_id == org_pk,
+                OrganizationMember.broker_id == uuid.UUID(str(authenticated_broker_id)),
+            ))).scalar_one_or_none()
+            assigned = (await self.db.execute(select(OrganizationMember.broker_id).where(
+                OrganizationMember.organization_id == org_pk,
+                OrganizationMember.broker_id == uuid.UUID(str(broker_id)),
+            ))).scalar_one_or_none()
+            if assigned is None or (actor_role or "").lower() not in {"owner", "admin", "manager"}:
+                raise ValueError("Booking assignee is not available")
+        scoped_key = None
+        if dto.idempotency_key:
+            scoped_key = hashlib.sha256(f"{organization_id}:{authenticated_broker_id}:{dto.idempotency_key}".encode()).hexdigest()
+            existing = (await self.db.execute(select(Meeting).where(
+                Meeting.idempotency_key.in_([scoped_key, dto.idempotency_key]),
+                Meeting.organization_id == str(organization_id),
+                Meeting.broker_id == uuid.UUID(str(broker_id)),
+            ))).scalar_one_or_none()
+            if existing is not None:
+                if str(existing.lead_id) != str(lead.id) or existing.start_utc != dto.slot_start_utc:
+                    raise ValueError("Idempotency key belongs to a different booking request")
+                return BookingResponseDTO.model_validate(existing)
 
         slot_start = dto.slot_start_utc
         slot_end = slot_start + timedelta(minutes=dto.duration_minutes)
@@ -98,16 +117,17 @@ class BookingService:
             except Exception:
                 p_pk = dto.property_id
 
-            stmt_p = select(PropertyListing).where(PropertyListing.id == p_pk)
+            stmt_p = select(PropertyListing).where(PropertyListing.id == p_pk, PropertyListing.deleted_at.is_(None),
+                                                   tenant_owned(PropertyListing, organization_id, authenticated_broker_id))
             res_p = await self.db.execute(stmt_p)
             prop = res_p.scalar_one_or_none()
             if not prop or prop.status != "available":
-                await self.lock_manager.release_hold(hold_id)
+                await self.lock_manager.release_hold(hold_id, broker_id=broker_id)
                 raise ValueError(f"Property '{dto.property_id}' is no longer available for booking.")
 
             prop_org = getattr(prop, "organization_id", None) or getattr(prop, "broker_id", None)
             if organization_id and prop_org and str(prop_org) != str(organization_id):
-                await self.lock_manager.release_hold(hold_id)
+                await self.lock_manager.release_hold(hold_id, broker_id=broker_id)
                 raise ValueError(f"Property '{dto.property_id}' does not belong to organization '{organization_id}'.")
 
             title = f"Property Viewing: {prop.title} ({lead_name})"
@@ -158,7 +178,7 @@ class BookingService:
             )
         except Exception as exc:
             if hold_id:
-                await self.lock_manager.release_hold(hold_id)
+                await self.lock_manager.release_hold(hold_id, broker_id=broker_id)
             logger.error(f"[BookingService] Calendar provider failed: {exc}")
             raise ValueError(f"Calendar provider error: {str(exc)}")
 
@@ -197,7 +217,7 @@ class BookingService:
                 virtual_provider=dto.virtual_provider,
                 meeting_url=ext_result.get("meeting_url"),
                 external_event_id=ext_result.get("external_event_id"),
-                idempotency_key=dto.idempotency_key
+                idempotency_key=scoped_key
             )
             self.db.add(meeting)
             await self.db.commit()
@@ -276,13 +296,13 @@ class BookingService:
 
             # Release hold
             if hold_id:
-                await self.lock_manager.release_hold(hold_id)
+                await self.lock_manager.release_hold(hold_id, broker_id=broker_id)
             await self.db.commit()
 
         except Exception as db_exc:
             await self.db.rollback()
             if hold_id:
-                await self.lock_manager.release_hold(hold_id)
+                await self.lock_manager.release_hold(hold_id, broker_id=broker_id)
             # Reconcile external event if created
             if ext_result and ext_result.get("external_event_id"):
                 try:

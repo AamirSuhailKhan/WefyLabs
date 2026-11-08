@@ -65,7 +65,7 @@ class BookingRequestDTO(BaseModel):
     location_address: Optional[str] = None
     virtual_provider: str = "NONE" # GOOGLE_MEET | MICROSOFT_TEAMS | ZOOM | NONE
     notes: Optional[str] = None
-    idempotency_key: Optional[str] = None
+    idempotency_key: Optional[str] = Field(None, min_length=1, max_length=100)
 
 
 class BookingResponseDTO(BaseModel):
@@ -87,6 +87,8 @@ class BookingResponseDTO(BaseModel):
     virtual_provider: str
     meeting_url: Optional[str] = None
     property_id: Optional[str] = None
+    confirmation_basis: str = "CALENDAR_APPOINTMENT_ONLY"
+    buyer_confirmation_status: str = "NOT_RECORDED"
 
     @field_validator("id", "organization_id", "broker_id", "lead_id", mode="before")
     @classmethod
@@ -187,9 +189,11 @@ class NoShowPredictionDTO(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     meeting_id: str
-    no_show_probability: float
+    no_show_probability: Optional[float] = None
     risk_level: str
-    confidence: float
+    confidence: Optional[float] = None
+    heuristic_risk_score: Optional[float] = None
+    score_basis: str = "UNCALIBRATED_HEURISTIC"
     influencing_factors: List[str] = []
     preventative_action: Optional[str] = None
 

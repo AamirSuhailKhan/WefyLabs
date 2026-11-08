@@ -10,7 +10,7 @@ from typing import Dict, Any, Optional
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.dependencies import get_db, get_current_broker
+from app.dependencies import get_db, get_current_broker, get_current_tenant
 from app.models.broker import Broker
 from app.modules.recommendation.service import PropertyRecommendationService
 from app.modules.recommendation.dto.recommendation_schemas import (
@@ -18,7 +18,7 @@ from app.modules.recommendation.dto.recommendation_schemas import (
     PropertyComparisonRequestDTO, SimulationRequestDTO, ReverseMatchingResponseDTO
 )
 
-router = APIRouter(prefix="/v1/recommendations", tags=["AI Property Recommendation Engine"])
+router = APIRouter(prefix="/v1/recommendations", tags=["AI Property Recommendation Engine"], dependencies=[Depends(get_current_tenant)])
 
 
 @router.post("", response_model=RecommendationResponseDTO, status_code=status.HTTP_200_OK)

@@ -15,7 +15,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, and_, func, or_
 
 from app.database import get_db
-from app.dependencies import get_current_broker
+from app.dependencies import get_current_broker, get_current_tenant
 from app.models.broker import Broker
 from app.models.lead import Lead
 from app.models.inventory_models import (
@@ -27,7 +27,7 @@ from app.modules.inventory.service import (
     PriceBookService, ChannelPartnerService, InventorySnapshotService,
 )
 
-inventory_router = APIRouter(prefix="/inventory", tags=["Part 19 — Supply Side Inventory OS"])
+inventory_router = APIRouter(prefix="/inventory", tags=["Part 19 — Supply Side Inventory OS"], dependencies=[Depends(get_current_tenant)])
 router = inventory_router
 
 

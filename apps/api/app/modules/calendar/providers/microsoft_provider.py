@@ -12,12 +12,13 @@ from typing import List, Dict, Any, Optional
 import httpx
 
 from app.modules.calendar.providers.provider_interface import CalendarProvider
+from app.modules.calendar.exceptions import CalendarNotConnected, CalendarAPIError
 
 logger = logging.getLogger(__name__)
 
 class MicrosoftGraphCalendarProvider(CalendarProvider):
     """
-    Production-ready Microsoft Outlook & Teams Graph API integration.
+    Credential-required adapter. Missing or failed results never imply success.
     """
 
     def __init__(self, client_id: Optional[str] = None, client_secret: Optional[str] = None, tenant_id: Optional[str] = None):
@@ -37,8 +38,7 @@ class MicrosoftGraphCalendarProvider(CalendarProvider):
         Queries Microsoft Graph getSchedule API for busy time slots.
         """
         if not access_token:
-            logger.info(f"[MicrosoftGraph] No access token provided for {account_email}; returning simulated availability.")
-            return []
+            raise CalendarNotConnected("Microsoft Calendar is not connected")
 
         url = f"{self.base_url}/me/calendar/getSchedule"
         headers = {"Authorization": f"Bearer {access_token}", "Content-Type": "application/json"}
@@ -55,7 +55,7 @@ class MicrosoftGraphCalendarProvider(CalendarProvider):
                 if resp.status_code == 200:
                     data = resp.json()
                     value_list = data.get("value", [])
-                    if value_list:
+                    if value_list and not value_list[0].get("error") and "scheduleItems" in value_list[0]:
                         schedule_items = value_list[0].get("scheduleItems", [])
                         return [
                             {
@@ -68,7 +68,7 @@ class MicrosoftGraphCalendarProvider(CalendarProvider):
         except Exception as e:
             logger.error(f"[MicrosoftGraph] Error querying schedule: {e}")
 
-        return []
+        raise CalendarAPIError("Microsoft Calendar availability could not be verified", status_code=502)
 
     async def create_event(
         self,
@@ -85,17 +85,8 @@ class MicrosoftGraphCalendarProvider(CalendarProvider):
         """
         Creates an event in Outlook with optional Microsoft Teams meeting link.
         """
-        import uuid
-        sim_id = f"ms_graph_{uuid.uuid4().hex[:12]}"
-        teams_url = f"https://teams.microsoft.com/l/meetup-join/19%3ameeting_{uuid.uuid4().hex[:16]}" if virtual_provider == "MICROSOFT_TEAMS" else None
-
         if not access_token:
-            logger.info(f"[MicrosoftGraph] Created simulated event {sim_id} for {account_email}")
-            return {
-                "external_event_id": sim_id,
-                "meeting_url": teams_url,
-                "status": "confirmed"
-            }
+            raise CalendarNotConnected("Microsoft Calendar is not connected")
 
         url = f"{self.base_url}/me/events"
         headers = {"Authorization": f"Bearer {access_token}", "Content-Type": "application/json"}
@@ -121,21 +112,19 @@ class MicrosoftGraphCalendarProvider(CalendarProvider):
                 resp = await client.post(url, json=event_body, headers=headers)
                 if resp.status_code in (200, 201):
                     data = resp.json()
-                    online_info = data.get("onlineMeeting", {})
-                    join_url = online_info.get("joinUrl") or data.get("webLink") or teams_url
+                    if not isinstance(data.get("id"), str) or not data["id"]:
+                        raise CalendarAPIError("Microsoft event response has no event ID", status_code=502)
+                    online_info = data.get("onlineMeeting") or {}
+                    join_url = online_info.get("joinUrl") or data.get("webLink")
                     return {
-                        "external_event_id": data.get("id", sim_id),
+                        "external_event_id": data["id"],
                         "meeting_url": join_url,
                         "status": "confirmed"
                     }
         except Exception as e:
             logger.error(f"[MicrosoftGraph] Error creating event: {e}")
 
-        return {
-            "external_event_id": sim_id,
-            "meeting_url": teams_url,
-            "status": "confirmed"
-        }
+        raise CalendarAPIError("Microsoft Calendar event creation was not confirmed", status_code=502)
 
     async def update_event(
         self,
@@ -149,8 +138,7 @@ class MicrosoftGraphCalendarProvider(CalendarProvider):
         Updates start and end times of an existing Microsoft Graph event.
         """
         if not access_token:
-            logger.info(f"[MicrosoftGraph] Updated simulated event {external_event_id}")
-            return True
+            raise CalendarNotConnected("Microsoft Calendar is not connected")
 
         url = f"{self.base_url}/me/events/{external_event_id}"
         headers = {"Authorization": f"Bearer {access_token}", "Content-Type": "application/json"}
@@ -162,10 +150,11 @@ class MicrosoftGraphCalendarProvider(CalendarProvider):
         try:
             async with httpx.AsyncClient(timeout=10.0) as client:
                 resp = await client.patch(url, json=patch_body, headers=headers)
-                return resp.status_code == 200
+                if resp.status_code == 200:
+                    return True
         except Exception as e:
             logger.error(f"[MicrosoftGraph] Error patching event: {e}")
-            return False
+        raise CalendarAPIError("Microsoft Calendar update was not confirmed", status_code=502)
 
     async def cancel_event(
         self,
@@ -177,8 +166,7 @@ class MicrosoftGraphCalendarProvider(CalendarProvider):
         Deletes/cancels an event from Microsoft Calendar.
         """
         if not access_token:
-            logger.info(f"[MicrosoftGraph] Cancelled simulated event {external_event_id}")
-            return True
+            raise CalendarNotConnected("Microsoft Calendar is not connected")
 
         url = f"{self.base_url}/me/events/{external_event_id}"
         headers = {"Authorization": f"Bearer {access_token}"}
@@ -186,7 +174,8 @@ class MicrosoftGraphCalendarProvider(CalendarProvider):
         try:
             async with httpx.AsyncClient(timeout=10.0) as client:
                 resp = await client.delete(url, headers=headers)
-                return resp.status_code in (200, 204)
+                if resp.status_code in (200, 204):
+                    return True
         except Exception as e:
             logger.error(f"[MicrosoftGraph] Error deleting event: {e}")
-            return False
+        raise CalendarAPIError("Microsoft Calendar cancellation was not confirmed", status_code=502)
