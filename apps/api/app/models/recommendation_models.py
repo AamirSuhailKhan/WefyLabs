@@ -177,8 +177,8 @@ class RecommendationItem(Base, TimestampMixin):
     match_score: Mapped[float] = mapped_column(Float, nullable=False, index=True) # 0.0 - 100.0
     conversion_relevance_score: Mapped[float] = mapped_column(Float, default=0.0, nullable=False)
     commercial_priority_score: Mapped[float] = mapped_column(Float, default=0.0, nullable=False)
-    recommendation_confidence: Mapped[float] = mapped_column(Float, default=1.0, nullable=False)
-    inventory_verified_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
+    recommendation_confidence: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
+    inventory_verified_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
 
     recommendation: Mapped["Recommendation"] = relationship("Recommendation", back_populates="items")
     score_breakdown: Mapped[Optional["RecommendationScore"]] = relationship("RecommendationScore", uselist=False, cascade="all, delete-orphan")

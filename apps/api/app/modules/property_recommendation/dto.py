@@ -17,10 +17,14 @@ class NormalizedRequirementsDTO(BaseModel):
     min_bathrooms: int = 1
     min_budget: float = 0.0
     max_budget: float = 0.0
-    currency: str = "AED"
+    currency: str = "UNKNOWN"
     location: Optional[str] = None
     preferred_areas: List[str] = Field(default_factory=list)
     excluded_areas: List[str] = Field(default_factory=list)
+    exclude_ground_floor: bool = False
+    require_furnished: bool = False
+    parking_mandatory: bool = False
+    hard_budget_ceiling: Optional[float] = None
     preferred_developers: List[str] = Field(default_factory=list)
     excluded_developers: List[str] = Field(default_factory=list)
     amenities: List[str] = Field(default_factory=list)
@@ -58,11 +62,14 @@ class PropertyRecommendationItemDTO(BaseModel):
     rank_position: int
     recommendation_type: str  # BEST_OVERALL | BEST_VALUE | BEST_LOCATION | BEST_INVESTMENT | BEST_PREMIUM | ALTERNATIVE
     match_score: float  # 0.0 – 100.0
-    confidence: float = 1.0
+    confidence: Optional[float] = None
+    confidence_basis: str = "UNCALIBRATED_HEURISTIC"
+    data_completeness: Optional[float] = None
     title: str
     price: float
     currency: str
-    normalized_price_aed: float
+    normalized_price_aed: Optional[float] = None
+    fx_metadata: Dict[str, Any] = Field(default_factory=dict)
     built_up_area_sqft: float
     bedrooms: int
     bathrooms: int
@@ -185,7 +192,8 @@ class LeadMatchItemDTO(BaseModel):
     phone: str
     lead_tier: str = "warm"  # hot | warm | cold | unqualified
     match_score: float = 0.0
-    confidence: float = 1.0
+    confidence: Optional[float] = None
+    data_completeness: Optional[float] = None
     budget_fit: float = 0.0
     location_fit: float = 0.0
     bhk_fit: float = 0.0
@@ -233,7 +241,8 @@ class RequirementExtractionResponseDTO(BaseModel):
     """Normalized structured requirements extracted from raw text."""
     normalized: Optional[NormalizedRequirementsDTO] = None
     extracted_requirements: Dict[str, Any] = Field(default_factory=dict)
-    confidence: float = 1.0
+    confidence: Optional[float] = None
+    data_completeness: Optional[float] = None
     provenance: str = "AI_EXTRACTED"
     summary: str = ""
     detected_locations: List[str] = Field(default_factory=list)
@@ -279,7 +288,8 @@ class PropertyShortlistItemDTO(BaseModel):
     lead_id: Optional[str] = None
     interest_level: Optional[str] = "high"
     match_score: Optional[float] = 0.0
-    confidence: Optional[float] = 1.0
+    confidence: Optional[float] = None
+    data_completeness: Optional[float] = None
     reasons: List[str] = Field(default_factory=list)
     mismatches: List[str] = Field(default_factory=list)
     notes: Optional[str] = None
@@ -321,7 +331,8 @@ class MatchExplanationDTO(BaseModel):
     property_id: Any
     lead_id: Any
     match_score: float
-    confidence: float
+    confidence: Optional[float] = None
+    data_completeness: Optional[float] = None
     recommendation_type: str
     matched_criteria: List[str] = Field(default_factory=list)
     partial_criteria: List[str] = Field(default_factory=list)

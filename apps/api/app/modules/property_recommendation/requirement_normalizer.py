@@ -297,10 +297,9 @@ class RequirementNormalizer:
             or (getattr(requirement_profile, "currency", None) if requirement_profile else None)
             or budget_info.get("currency")
             or getattr(lead, "budget_currency", None)
-            or "INR"
+            or "UNKNOWN"
         )
-        if not curr or curr == "UNKNOWN":
-            curr = "INR"
+        curr = curr.upper()
 
         raw_b_min = (
             (getattr(requirement_profile, "budget_min", None) if requirement_profile else None)
@@ -408,6 +407,10 @@ class RequirementNormalizer:
             location=loc,
             preferred_areas=pref_areas,
             excluded_areas=excluded_areas,
+            exclude_ground_floor=bool(neg_prefs.get('exclude_ground_floor')),
+            require_furnished=bool(neg_prefs.get('require_furnished')),
+            parking_mandatory=bool(neg_prefs.get('parking_mandatory')),
+            hard_budget_ceiling=neg_prefs.get('hard_budget_ceiling'),
             preferred_developers=[],
             excluded_developers=[],
             amenities=amenities,

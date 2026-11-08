@@ -8,6 +8,21 @@ SUPPORTED_CODES = frozenset(['AED', 'USD', 'INR', 'EUR', 'GBP', 'SAR', 'QAR', 'O
 
 
 class FXSnapshot:
+    @classmethod
+    async def from_database(cls, db, currencies):
+        from app.modules.global_.currencies.exchange_rate_service import ExchangeRateService
+        rates, observed, sources = {}, [], []
+        for currency in sorted(set(currencies) - {'AED'}):
+            if currency not in SUPPORTED_CODES:
+                continue
+            result = await ExchangeRateService(db).get_rate(currency, 'AED')
+            if result.status == 'OK' and not result.is_stale:
+                rates[currency] = result.rate
+                observed.append(result.valid_from)
+                sources.append(result.provider)
+        return cls(rates, observed_at=min(observed) if observed else None,
+                   source=';'.join(sorted(set(sources))) or None)
+
     def __init__(self, rates_to_aed=None, *, observed_at=None, source=None, valid_until=None):
         self.rates = {'AED': Decimal(1)}
         self.rates.update({key.upper(): Decimal(str(value)) for key,value in (rates_to_aed or {}).items()})

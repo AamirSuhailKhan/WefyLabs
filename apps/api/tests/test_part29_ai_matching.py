@@ -54,6 +54,7 @@ def broker():
 @pytest.fixture
 def sample_lead(broker):
     lead = Lead(
+        budget_currency="INR",
         id=uuid.uuid4(),
         broker_id=broker.id,
         name="Rahul Sharma",
@@ -78,6 +79,7 @@ def sample_lead(broker):
 def sample_properties(broker):
     # Prop A: Perfect 3BHK in Whitefield at 95L with Parking (Available)
     prop_a = PropertyListing(
+        currency_code="INR",
         id=uuid.uuid4(),
         broker_id=broker.id,
         property_code="PROP-WF-001",
@@ -100,6 +102,7 @@ def sample_properties(broker):
 
     # Prop B: 3BHK in Whitefield at 1.18Cr (Significantly exceeds budget ceiling)
     prop_b = PropertyListing(
+        currency_code="INR",
         id=uuid.uuid4(),
         broker_id=broker.id,
         property_code="PROP-WF-002",
@@ -122,6 +125,7 @@ def sample_properties(broker):
 
     # Prop C: 2BHK in Whitefield at 70L (Fewer bedrooms than 3 BHK required)
     prop_c = PropertyListing(
+        currency_code="INR",
         id=uuid.uuid4(),
         broker_id=broker.id,
         property_code="PROP-WF-003",
@@ -144,6 +148,7 @@ def sample_properties(broker):
 
     # Prop D: 3BHK with ground floor (Violates negative preference 'no ground floor')
     prop_d = PropertyListing(
+        currency_code="INR",
         id=uuid.uuid4(),
         broker_id=broker.id,
         property_code="PROP-WF-004",
@@ -166,6 +171,7 @@ def sample_properties(broker):
 
     # Prop E: Sold property (Unavailable)
     prop_e = PropertyListing(
+        currency_code="INR",
         id=uuid.uuid4(),
         broker_id=broker.id,
         property_code="PROP-WF-005",
@@ -217,6 +223,7 @@ def test_hard_constraint_transaction_mismatch(broker, sample_lead):
     reqs = engine.normalize_lead_requirements(sample_lead)
 
     rent_prop = PropertyListing(
+        currency_code="INR",
         id=uuid.uuid4(),
         broker_id=broker.id,
         property_code="RENT-001",
@@ -329,6 +336,7 @@ def test_confidence_low_when_budget_or_location_missing(sample_properties, broke
     """Incomplete lead without budget or location must yield low confidence and guidance."""
     engine = AIPropertyMatchingEngine()
     incomplete_lead = Lead(
+        budget_currency="INR",
         id=uuid.uuid4(),
         broker_id=broker.id,
         name="Mystery Prospect",
@@ -345,7 +353,7 @@ def test_confidence_low_when_budget_or_location_missing(sample_properties, broke
 # 4. ALTERNATIVE RELAXATION TESTS
 # ==============================================================================
 
-def test_alternative_relaxation_allows_near_budget_candidates(sample_properties, sample_lead):
+def test_alternative_mode_preserves_hard_budget_ceiling(sample_properties, sample_lead):
     """When allow_alternatives=True, soft constraints are relaxed in controlled order."""
     engine = AIPropertyMatchingEngine()
     reqs = engine.normalize_lead_requirements(sample_lead)
@@ -356,11 +364,11 @@ def test_alternative_relaxation_allows_near_budget_candidates(sample_properties,
     )
     assert not passed_strict
 
-    # Under relaxed alternatives (25% tolerance ceiling = 1.25 Cr), 1.18 Cr is permitted
+    # Alternative mode cannot authorize 1.18 Cr above the explicit 1 Cr ceiling
     passed_relaxed, _ = engine.evaluate_hard_constraints(
         prop=sample_properties["prop_b"], lead=sample_lead, req=reqs, allow_alternatives=True
     )
-    assert passed_relaxed
+    assert not passed_relaxed
 
     # But Prop E (sold) must STILL BE REJECTED even under alternatives!
     passed_sold, _ = engine.evaluate_hard_constraints(
@@ -418,6 +426,7 @@ async def test_reverse_matching_ranks_compatible_lead_highest(sample_properties,
     engine = AIPropertyMatchingEngine(db=mock_db)
 
     incompatible_lead = Lead(
+        budget_currency="INR",
         id=uuid.uuid4(),
         broker_id=broker.id,
         name="Small Budget Buyer",

@@ -29,6 +29,7 @@ from sqlalchemy import select, and_
 
 from app.main import app
 from app.models.broker import Broker
+from app.models.organization import Organization, OrganizationMember
 from app.models.lead import Lead
 from app.models.property_models import PropertyListing, LeadPropertyInterest
 from app.models.memory_models import MemoryRecord, MemoryPropertyFeedback
@@ -85,6 +86,13 @@ async def brokers(db_session, tenant_a_id, tenant_b_id):
     )
     db_session.add_all([broker_a, broker_b])
     await db_session.commit()
+    for broker in [broker_a, broker_b]:
+        db_session.add(Organization(id=broker.id, name="Synthetic matching tenant", slug=f"matching-{broker.id}"))
+    await db_session.flush()
+    for broker in [broker_a, broker_b]:
+        db_session.add(OrganizationMember(organization_id=broker.id, broker_id=broker.id, role="owner"))
+    await db_session.commit()
+
     return broker_a, broker_b
 
 

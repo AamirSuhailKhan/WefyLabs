@@ -24,7 +24,7 @@ from app.modules.global_.currencies.money import Money
 
 logger = logging.getLogger(__name__)
 
-SCORING_MODEL_VERSION = "v1.0-property-match"
+SCORING_MODEL_VERSION = "v6-rules-uncalibrated"
 
 # Scoring Weight Profiles (Sum = 1.0)
 WEIGHTS_END_USER = {

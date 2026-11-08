@@ -30,6 +30,9 @@ def compute_inventory_hash(listings: List[PropertyListing]) -> str:
         hasher.update(str(p.id).encode("utf-8"))
         hasher.update(str(p.price).encode("utf-8"))
         hasher.update(str(p.status).encode("utf-8"))
+        hasher.update(str(p.currency_code).encode("utf-8"))
+        hasher.update(str(p.listing_start).encode("utf-8"))
+        hasher.update(str(p.listing_end).encode("utf-8"))
         hasher.update(str(getattr(p, "updated_at", "")).encode("utf-8"))
     return hasher.hexdigest()[:16]
 
@@ -65,7 +68,7 @@ class CandidateRetrievalService:
         conditions = [
             tenant_filter,
             PropertyListing.deleted_at.is_(None),
-            PropertyListing.status.in_(["available", "active", "ready"]),
+            PropertyListing.status == "available",
         ]
 
         # Transaction intent filter (BUY prospects shouldn't receive rental-only inventory)

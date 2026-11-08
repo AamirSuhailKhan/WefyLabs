@@ -44,6 +44,7 @@ async def inspect_database():
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--child',action='store_true')
+    parser.add_argument('--roundtrip-evidence-migration', action='store_true')
     args=parser.parse_args();OUT.mkdir(parents=True,exist_ok=True)
     if args.child:
         install_guard();sys.path.insert(0,str(ROOT/'apps/api'))
@@ -53,6 +54,10 @@ def main():
         config.set_main_option('script_location',str(ROOT/'apps/api/alembic'))
         command.heads(config)
         command.upgrade(config,'head')
+        if args.roundtrip_evidence_migration:
+            command.downgrade(config, '0058_explicit_schema_defaults')
+            command.upgrade(config, 'head')
+            print('Local 0059 -> 0058 -> 0059 schema roundtrip completed without evidence backfill')
         asyncio.run(inspect_database())
         return
     start()  # validates existing container ownership before use
@@ -64,9 +69,12 @@ def main():
         env=dict(clean_environment(),ENV_FILE=str(empty),DATABASE_URL=runtime['database_url'],
                  REDIS_URL=runtime['redis_url'],DATABASE_USE_NULLPOOL='true')
         command=[sys.executable,str(Path(__file__).resolve()),'--child']
+        if args.roundtrip_evidence_migration:
+            command.append('--roundtrip-evidence-migration')
         result=subprocess.run(command,cwd=ROOT/'apps/api',env=env,capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=300,check=False)
         log=result.stdout+result.stderr
-        (OUT/'postgres-migrate.log').write_text(log,encoding='utf-8')
+        filename = 'postgres-migrate-roundtrip.log' if args.roundtrip_evidence_migration else 'postgres-migrate.log'
+        (OUT/filename).write_text(log,encoding='utf-8')
         print('\n'.join(log.splitlines()[-24:]))
         raise SystemExit(result.returncode)
 

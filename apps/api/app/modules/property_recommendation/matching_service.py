@@ -27,6 +27,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, and_, or_, func, desc
 
 from app.models.lead import Lead
+from app.infrastructure.security.tenant_scope import tenant_owned
 from app.models.property_models import PropertyListing, LeadPropertyInterest
 from app.models.broker import Broker
 from app.models.crm_models import Task, Activity
@@ -100,11 +101,14 @@ class AIPropertyMatchingEngine:
     ) -> Tuple[bool, List[str]]:
         """
         Evaluates hard constraints. Returns (is_eligible, rejection_reasons).
-        Hard constraints can NEVER be violated unless explicitly in alternative mode.
+        Hard constraints are never relaxed; alternatives affect soft preferences only.
         """
         if req is None:
             req = cls.normalize_lead_requirements(lead)
-        rejection_reasons = []
+        from app.modules.property_recommendation.hard_filter import HardConstraintEngine
+        _, rejected = HardConstraintEngine().filter_candidates([prop], req)
+        rejection_reasons = [reason for row in rejected for reason in row['reasons']]
+
 
         # 1. Availability check (Absolute Hard Constraint - NEVER relaxed)
         prop_status = (prop.status or "").lower().strip()
@@ -139,7 +143,7 @@ class AIPropertyMatchingEngine:
         # 4. Budget Ceiling check (with Indian number support)
         max_budget = float(lead.budget_max or req.max_budget or 0)
         prop_price = float(prop.price or 0)
-        ceiling_multiplier = 1.0 + ((flexibility_pct if not allow_alternatives else 25.0) / 100.0)
+        ceiling_multiplier = 1.0
 
         if max_budget > 0 and prop_price > (max_budget * ceiling_multiplier):
             rejection_reasons.append(
@@ -461,7 +465,7 @@ class AIPropertyMatchingEngine:
     @classmethod
     def evaluate_confidence(cls, lead: Lead, prop: PropertyListing) -> Tuple[float, Optional[str]]:
         """
-        Calculates confidence score (0.0 - 1.0) and generates agent guidance for incomplete data.
+        Calculates requirement completeness (0.0 - 1.0) and generates agent guidance for incomplete data.
         """
         known_count = 0
         missing = []
@@ -494,13 +498,13 @@ class AIPropertyMatchingEngine:
             guidance = None
         elif known_count == 2:
             confidence = 0.80
-            guidance = f"Medium confidence. Recommend clarifying lead's {missing[0]}."
+            guidance = f"Some requirements are missing. Recommend clarifying lead's {missing[0]}."
         elif known_count == 1:
             confidence = 0.50
-            guidance = f"Low confidence match. Clarify lead's {', '.join(missing)} for better accuracy."
+            guidance = f"Requirements are incomplete. Clarify lead's {', '.join(missing)} for better accuracy."
         else:
             confidence = 0.25
-            guidance = f"Insufficient requirements for a high-confidence match. Please ask {lead.name or 'the lead'} for preferred location, budget, and BHK."
+            guidance = f"Insufficient requirements for a specific match. Please ask {lead.name or 'the lead'} for preferred location, budget, and BHK."
 
         return confidence, guidance
 
@@ -530,202 +534,56 @@ class AIPropertyMatchingEngine:
         Identifies and ranks the best property candidates for a given CRM lead.
         Enforces tenant isolation, hard constraints, explainable scoring, and tenant-scoped caching.
         """
-        start_time = time.time()
-        lead_uuid = uuid.UUID(str(lead_id))
+        from app.modules.property_recommendation.service import PropertyRecommendationService
+        from app.modules.property_recommendation.dto import PropertyRecommendationRequestDTO
+        org_id = str(broker.organization_id)
         broker_uuid = uuid.UUID(str(broker.id))
-        effective_limit = limit or top_k
-
-        # ── Check Cache (Tenant-Isolated) ────────────────────────────────────
-        cache = get_query_cache()
-        cache_key = f"tenant:{broker_uuid}:matches:{lead_uuid}:{top_k}:{offset}:{sort}:{allow_alternatives}:{flexibility_pct}:{property_type}:{location}:{transaction_type}:{minimum_score}"
-        if not force_refresh:
-            cached_val = await cache.get(cache_key)
-            if cached_val:
-                try:
-                    return PropertyRecommendationResponseDTO.model_validate(cached_val)
-                except Exception:
-                    pass
-
-        # Fetch Lead with tenant scoping
-        lead_stmt = select(Lead).where(
-            and_(
-                Lead.id == lead_uuid,
-                Lead.broker_id == broker_uuid,
-                Lead.deleted_at.is_(None)
-            )
+        lead = await self.db.scalar(select(Lead).where(
+            Lead.id == uuid.UUID(str(lead_id)), and_(Lead.broker_id == broker_uuid, tenant_owned(Lead, str(broker.organization_id), broker_uuid)),
+            Lead.deleted_at.is_(None)))
+        if lead is None:
+            raise HTTPException(status_code=404, detail="Lead not found in current organization.")
+        # One authoritative pipeline handles tenant scope, strict money, dated FX,
+        # honest evidence, inventory-version cache keys and persistence.
+        response = await PropertyRecommendationService(self.db).generate_recommendations(
+            PropertyRecommendationRequestDTO(lead_id=str(lead.id), top_k=50),
+            organization_id=org_id, broker_id=str(broker.id), force_refresh=force_refresh,
+            requirement_profile=requirement_profile,
         )
-        lead = (await self.db.execute(lead_stmt)).scalars().first()
-        if not lead:
-            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"Lead {lead_id} not found in current organization.")
-
-        req = RequirementNormalizer.normalize(lead=lead, requirement_profile=requirement_profile)
-
-        # Database-level candidate narrowing (Indexed filtering)
-        filters = [
-            PropertyListing.broker_id == broker_uuid,
-            PropertyListing.deleted_at.is_(None),
-        ]
-        target_status = (availability or "available").lower().strip()
-        if target_status and target_status != "all":
-            filters.append(PropertyListing.status == target_status)
-
-        if property_type and property_type.lower() != "all":
-            norm_filter_pt = normalize_property_type(property_type) or property_type.lower()
-            filters.append(PropertyListing.property_type.ilike(f"%{norm_filter_pt}%"))
-
-        if location and location.lower() != "all":
-            filters.append(
-                or_(
-                    PropertyListing.locality.ilike(f"%{location}%"),
-                    PropertyListing.city.ilike(f"%{location}%")
-                )
-            )
-
-        if transaction_type and transaction_type.lower() != "all":
-            filters.append(PropertyListing.transaction_category.ilike(f"%{transaction_type}%"))
-
-        prop_query = select(PropertyListing).where(and_(*filters)).order_by(PropertyListing.created_at.desc()).limit(250)
-        candidates = list((await self.db.execute(prop_query)).scalars().all())
-
-        items: List[PropertyRecommendationItemDTO] = []
-        rejected_count = 0
-
-        for prop in candidates:
-            # 1. Hard Constraints
-            is_valid, rejections = self.evaluate_hard_constraints(
-                prop=prop,
-                lead=lead,
-                req=req,
-                allow_alternatives=allow_alternatives,
-                flexibility_pct=flexibility_pct,
-            )
-            if not is_valid:
-                rejected_count += 1
-                continue
-
-            # 2. Compatibility Score & Grounded Breakdown
-            (
-                score, breakdown, reasons, mismatches,
-                matched_crit, partial_crit, unmatched_crit,
-                neg_conflicts, unknown_crit
-            ) = self.calculate_compatibility_score_detailed(
-                prop=prop,
-                lead=lead,
-                req=req,
-            )
-
-            # Minimum score threshold filter
-            if minimum_score is not None and score < minimum_score:
-                rejected_count += 1
-                continue
-
-            # 3. Confidence & Guidance
-            conf, guidance = self.evaluate_confidence(lead, prop)
-
-            coverage = RequirementCoverageDTO(
-                matched=matched_crit[:5] if matched_crit else reasons[:4],
-                partial=partial_crit[:3],
-                unmet=unmatched_crit[:3] if unmatched_crit else mismatches[:3],
-                negative_conflicts=neg_conflicts,
-                unknown=unknown_crit + ([guidance] if guidance else [])
-            )
-
-            if allow_alternatives:
-                rec_type = "ALTERNATIVE"
-            elif score >= 85.0 and len(neg_conflicts) == 0:
-                rec_type = "EXACT_MATCH"
-            elif score >= 70.0:
-                rec_type = "CLOSE_MATCH"
-            else:
-                rec_type = "ALTERNATIVE"
-
-            item = PropertyRecommendationItemDTO(
-                property_id=str(prop.id),
-                rank_position=0,
-                recommendation_type=rec_type,
-                match_score=score,
-                confidence=conf,
-                title=prop.title,
-                price=prop.price,
-                currency=prop.currency_code or "INR",
-                normalized_price_aed=prop.price,
-                built_up_area_sqft=float(prop.area_value or getattr(prop, "built_up_area_sqft", 1000)),
-                bedrooms=prop.bedrooms,
-                bathrooms=prop.bathrooms,
-                city=prop.city,
-                locality=prop.locality,
-                project_name=prop.project_name,
-                building_name=prop.building_name,
-                unit_number=prop.unit_number,
-                amenities=prop.amenities or [],
-                status=prop.status,
-                score_breakdown=breakdown,
-                requirement_coverage=coverage,
-                why_matches=reasons,
-                trade_offs=mismatches,
-                agent_talking_points=[
-                    f"Highlight {prop.bedrooms} BHK layout in {prop.locality or prop.city} priced at ₹{prop.price:,.0f}."
-                ],
-                suggested_next_action="Schedule Site Visit" if score >= 80.0 else "Share Property Summary",
-                evidence_references={
-                    "property_code": prop.property_code,
-                    "confidence_guidance": guidance,
-                    "negative_conflicts": neg_conflicts,
-                }
-            )
-            items.append(item)
-
-        # Apply sorting
-        if sort == "price_asc":
-            items.sort(key=lambda x: (x.price, -x.match_score))
-        elif sort == "price_desc":
-            items.sort(key=lambda x: (-x.price, -x.match_score))
-        elif sort == "score_asc":
-            items.sort(key=lambda x: (x.match_score, x.confidence))
+        response = response.model_copy(deep=True)
+        items = response.items
+        if minimum_score is not None:
+            items = [item for item in items if item.match_score >= minimum_score]
+        if location:
+            needle = location.lower()
+            items = [item for item in items if needle in f"{item.city or ''} {item.locality or ''}".lower()]
+        if property_type or transaction_type:
+            query = select(PropertyListing.id).where(tenant_owned(PropertyListing, org_id, broker_uuid))
+            if property_type:
+                query = query.where(PropertyListing.property_type == normalize_property_type(property_type))
+            if transaction_type:
+                query = query.where(PropertyListing.transaction_category == transaction_type)
+            allowed_ids = {str(value) for value in (await self.db.execute(query)).scalars().all()}
+            items = [item for item in items if item.property_id in allowed_ids]
+        if availability and availability.lower() not in {'all', 'available'}:
+            items = []
+        if sort == 'price_asc':
+            # Mixed currencies cannot be ordered by raw nominal price.
+            if len({item.currency for item in items}) > 1:
+                raise HTTPException(status_code=422, detail="Price sorting requires one currency.")
+            items.sort(key=lambda item:(item.price, -item.match_score, item.property_id))
+        elif sort == 'price_desc':
+            if len({item.currency for item in items}) > 1:
+                raise HTTPException(status_code=422, detail="Price sorting requires one currency.")
+            items.sort(key=lambda item:(-item.price, -item.match_score, item.property_id))
         else:
-            # Default: score_desc
-            items.sort(key=lambda x: (x.match_score, x.confidence), reverse=True)
-
-        paged_items = items[offset : offset + effective_limit]
-        for i, item in enumerate(paged_items, 1):
-            item.rank_position = offset + i
-
-        duration_ms = int((time.time() - start_time) * 1000)
-
-        no_match_reasons: List[str] = []
-        if len(items) == 0:
-            if len(candidates) == 0:
-                no_match_reasons.append(f"No properties found matching status '{target_status}' in tenant inventory.")
-            elif rejected_count > 0:
-                reasons_summary = set()
-                for cand in candidates:
-                    _, cand_rejections = self.evaluate_hard_constraints(
-                        prop=cand, lead=lead, req=req, allow_alternatives=False, flexibility_pct=0.0
-                    )
-                    for cr in cand_rejections[:2]:
-                        reasons_summary.add(cr)
-                no_match_reasons = list(reasons_summary)[:4]
-
-        resp = PropertyRecommendationResponseDTO(
-            recommendation_id=str(uuid.uuid4()),
-            lead_id=str(lead.id),
-            organization_id=str(broker_uuid),
-            scoring_version="v2.0-real-estate-native",
-            total_candidates_retrieved=len(candidates),
-            filtered_candidates_count=rejected_count,
-            recommendation_mode="controlled_alternatives" if allow_alternatives else "deterministic_ranking",
-            execution_duration_ms=duration_ms,
-            no_match_reasons=no_match_reasons,
-            items=paged_items
-        )
-
-        # Save to cache with tenant tag
-        try:
-            await cache.set(cache_key, resp.model_dump(), ttl=600, tags=[f"tenant:{broker_uuid}:matches"])
-        except Exception:
-            pass
-
-        return resp
+            items.sort(key=lambda item:(item.match_score, item.property_id), reverse=sort!='score_asc')
+        response.items = items[offset:offset+(limit or top_k)]
+        for index, item in enumerate(response.items, offset+1):
+            item.rank_position = index
+        if not response.items:
+            response.no_match_reasons = ["No current eligible listings in this bounded result; confirm buyer requirements."]
+        return response
 
     # ─────────────────────────────────────────────────────────────────────────
     # 5. Direction B: Property → Leads (Reverse Matching)
@@ -753,7 +611,7 @@ class AIPropertyMatchingEngine:
         prop_stmt = select(PropertyListing).where(
             and_(
                 PropertyListing.id == prop_uuid,
-                PropertyListing.broker_id == broker_uuid,
+                and_(PropertyListing.broker_id == broker_uuid, tenant_owned(PropertyListing, str(broker.organization_id), broker_uuid)),
                 PropertyListing.deleted_at.is_(None)
             )
         )
@@ -764,7 +622,7 @@ class AIPropertyMatchingEngine:
         # Query active leads
         leads_stmt = select(Lead).where(
             and_(
-                Lead.broker_id == broker_uuid,
+                and_(Lead.broker_id == broker_uuid, tenant_owned(Lead, str(broker.organization_id), broker_uuid)),
                 Lead.deleted_at.is_(None),
                 Lead.status.in_(["pending", "active", "qualified"])
             )
@@ -805,7 +663,7 @@ class AIPropertyMatchingEngine:
                     phone=lead.phone,
                     lead_tier=lead.score or "warm",
                     match_score=score,
-                    confidence=conf,
+                    confidence=None, data_completeness=conf,
                     budget_fit=breakdown.budget_fit,
                     location_fit=breakdown.location_fit,
                     bhk_fit=breakdown.property_fit,
@@ -819,10 +677,10 @@ class AIPropertyMatchingEngine:
 
         # Apply sorting
         if sort == "score_asc":
-            matched_leads.sort(key=lambda m: (m.match_score, m.confidence))
+            matched_leads.sort(key=lambda m: (m.match_score, m.data_completeness or 0))
         else:
             # Default: score_desc
-            matched_leads.sort(key=lambda m: (m.match_score, m.confidence), reverse=True)
+            matched_leads.sort(key=lambda m: (m.match_score, m.data_completeness or 0), reverse=True)
 
         return matched_leads[offset : offset + effective_limit]
 
@@ -846,7 +704,7 @@ class AIPropertyMatchingEngine:
 
         # Verify property
         prop_stmt = select(PropertyListing).where(
-            and_(PropertyListing.id == prop_uuid, PropertyListing.broker_id == broker_uuid, PropertyListing.deleted_at.is_(None))
+            and_(PropertyListing.id == prop_uuid, and_(PropertyListing.broker_id == broker_uuid, tenant_owned(PropertyListing, str(broker.organization_id), broker_uuid)), PropertyListing.deleted_at.is_(None))
         )
         prop = (await self.db.execute(prop_stmt)).scalars().first()
         if not prop:
@@ -854,7 +712,7 @@ class AIPropertyMatchingEngine:
 
         # Verify lead
         lead_stmt = select(Lead).where(
-            and_(Lead.id == lead_uuid, Lead.broker_id == broker_uuid, Lead.deleted_at.is_(None))
+            and_(Lead.id == lead_uuid, and_(Lead.broker_id == broker_uuid, tenant_owned(Lead, str(broker.organization_id), broker_uuid)), Lead.deleted_at.is_(None))
         )
         lead = (await self.db.execute(lead_stmt)).scalars().first()
         if not lead:
@@ -868,7 +726,7 @@ class AIPropertyMatchingEngine:
         # Upsert LeadPropertyInterest
         stmt_interest = select(LeadPropertyInterest).where(
             and_(
-                LeadPropertyInterest.organization_id == broker_uuid,
+                LeadPropertyInterest.organization_id == uuid.UUID(str(broker.organization_id)),
                 LeadPropertyInterest.lead_id == lead_uuid,
                 LeadPropertyInterest.property_id == prop_uuid,
             )
@@ -877,7 +735,7 @@ class AIPropertyMatchingEngine:
 
         if not interest:
             interest = LeadPropertyInterest(
-                organization_id=broker_uuid,
+                organization_id=uuid.UUID(str(broker.organization_id)),
                 lead_id=lead_uuid,
                 property_id=prop_uuid,
                 status="SHORTLISTED",
@@ -922,7 +780,7 @@ class AIPropertyMatchingEngine:
 
         # Audit Log
         audit = AuditLog(
-            organization_id=broker_uuid,
+            organization_id=uuid.UUID(str(broker.organization_id)),
             actor_id=broker_uuid,
             actor_type="user",
             action="match.shortlist",
@@ -974,10 +832,10 @@ class AIPropertyMatchingEngine:
         broker_uuid = uuid.UUID(str(broker.id))
 
         prop = (await self.db.execute(select(PropertyListing).where(
-            and_(PropertyListing.id == prop_uuid, PropertyListing.broker_id == broker_uuid)
+            and_(PropertyListing.id == prop_uuid, and_(PropertyListing.broker_id == broker_uuid, tenant_owned(PropertyListing, str(broker.organization_id), broker_uuid)))
         ))).scalars().first()
         lead = (await self.db.execute(select(Lead).where(
-            and_(Lead.id == lead_uuid, Lead.broker_id == broker_uuid)
+            and_(Lead.id == lead_uuid, and_(Lead.broker_id == broker_uuid, tenant_owned(Lead, str(broker.organization_id), broker_uuid)))
         ))).scalars().first()
 
         if not prop or not lead:
@@ -990,7 +848,7 @@ class AIPropertyMatchingEngine:
         # Upsert LeadPropertyInterest
         stmt_interest = select(LeadPropertyInterest).where(
             and_(
-                LeadPropertyInterest.organization_id == broker_uuid,
+                LeadPropertyInterest.organization_id == uuid.UUID(str(broker.organization_id)),
                 LeadPropertyInterest.lead_id == lead_uuid,
                 LeadPropertyInterest.property_id == prop_uuid,
             )
@@ -998,7 +856,7 @@ class AIPropertyMatchingEngine:
         interest = (await self.db.execute(stmt_interest)).scalars().first()
         if not interest:
             interest = LeadPropertyInterest(
-                organization_id=broker_uuid,
+                organization_id=uuid.UUID(str(broker.organization_id)),
                 lead_id=lead_uuid,
                 property_id=prop_uuid,
                 status="MATCHED",
@@ -1034,7 +892,7 @@ class AIPropertyMatchingEngine:
 
         # Audit Log
         audit = AuditLog(
-            organization_id=broker_uuid,
+            organization_id=uuid.UUID(str(broker.organization_id)),
             actor_id=broker_uuid,
             actor_type="user",
             action="match.recommend",
@@ -1071,7 +929,7 @@ class AIPropertyMatchingEngine:
             and_(
                 LeadPropertyInterest.lead_id == lead_uuid,
                 LeadPropertyInterest.property_id == prop_uuid,
-                LeadPropertyInterest.organization_id == broker_uuid,
+                LeadPropertyInterest.organization_id == uuid.UUID(str(broker.organization_id)),
             )
         )
         interest = (await self.db.execute(stmt)).scalars().first()
@@ -1085,7 +943,7 @@ class AIPropertyMatchingEngine:
 
         if not interest:
             interest = LeadPropertyInterest(
-                organization_id=broker_uuid,
+                organization_id=uuid.UUID(str(broker.organization_id)),
                 lead_id=lead_uuid,
                 property_id=prop_uuid,
                 status=init_status,
@@ -1099,7 +957,7 @@ class AIPropertyMatchingEngine:
 
         # Log audit
         audit = AuditLog(
-            organization_id=broker_uuid,
+            organization_id=uuid.UUID(str(broker.organization_id)),
             actor_id=broker_uuid,
             actor_type="user",
             action="match.feedback",
@@ -1136,7 +994,7 @@ class AIPropertyMatchingEngine:
             and_(
                 LeadPropertyInterest.lead_id == lead_uuid,
                 LeadPropertyInterest.property_id == prop_uuid,
-                LeadPropertyInterest.organization_id == broker_uuid,
+                LeadPropertyInterest.organization_id == uuid.UUID(str(broker.organization_id)),
             )
         )
         interest = (await self.db.execute(stmt)).scalars().first()
@@ -1145,7 +1003,7 @@ class AIPropertyMatchingEngine:
 
         interest.status = "REMOVED"
         audit = AuditLog(
-            organization_id=broker_uuid,
+            organization_id=uuid.UUID(str(broker.organization_id)),
             actor_id=broker_uuid,
             actor_type="user",
             action="match.shortlist_removed",
@@ -1179,7 +1037,7 @@ class AIPropertyMatchingEngine:
 
         # Verify lead
         lead_stmt = select(Lead).where(
-            and_(Lead.id == lead_uuid, Lead.broker_id == broker_uuid, Lead.deleted_at.is_(None))
+            and_(Lead.id == lead_uuid, and_(Lead.broker_id == broker_uuid, tenant_owned(Lead, str(broker.organization_id), broker_uuid)), Lead.deleted_at.is_(None))
         )
         lead = (await self.db.execute(lead_stmt)).scalars().first()
         if not lead:
@@ -1191,7 +1049,7 @@ class AIPropertyMatchingEngine:
             .where(
                 and_(
                     LeadPropertyInterest.lead_id == lead_uuid,
-                    LeadPropertyInterest.organization_id == broker_uuid,
+                    LeadPropertyInterest.organization_id == uuid.UUID(str(broker.organization_id)),
                     PropertyListing.deleted_at.is_(None),
                 )
             )
@@ -1225,7 +1083,7 @@ class AIPropertyMatchingEngine:
                     status=interest.status,
                     interest_level=interest.interest_level or "high",
                     match_score=interest.match_score,
-                    confidence=interest.confidence,
+                    confidence=None, data_completeness=interest.confidence,
                     reasons=interest.reasons or [],
                     mismatches=interest.mismatches or [],
                     notes=interest.notes,
@@ -1236,7 +1094,7 @@ class AIPropertyMatchingEngine:
 
         return PropertyShortlistResponseDTO(
             lead_id=str(lead_uuid),
-            organization_id=str(broker_uuid),
+            organization_id=str(broker.organization_id),
             total_count=total_count,
             items=items,
         )
@@ -1267,10 +1125,10 @@ class AIPropertyMatchingEngine:
 
         # Verify lead & property
         lead = (await self.db.execute(select(Lead).where(
-            and_(Lead.id == lead_uuid, Lead.broker_id == broker_uuid, Lead.deleted_at.is_(None))
+            and_(Lead.id == lead_uuid, and_(Lead.broker_id == broker_uuid, tenant_owned(Lead, str(broker.organization_id), broker_uuid)), Lead.deleted_at.is_(None))
         ))).scalars().first()
         prop = (await self.db.execute(select(PropertyListing).where(
-            and_(PropertyListing.id == prop_uuid, PropertyListing.broker_id == broker_uuid, PropertyListing.deleted_at.is_(None))
+            and_(PropertyListing.id == prop_uuid, and_(PropertyListing.broker_id == broker_uuid, tenant_owned(PropertyListing, str(broker.organization_id), broker_uuid)), PropertyListing.deleted_at.is_(None))
         ))).scalars().first()
 
         if not lead or not prop:
@@ -1295,7 +1153,7 @@ class AIPropertyMatchingEngine:
             and_(
                 LeadPropertyInterest.lead_id == lead_uuid,
                 LeadPropertyInterest.property_id == prop_uuid,
-                LeadPropertyInterest.organization_id == broker_uuid,
+                LeadPropertyInterest.organization_id == uuid.UUID(str(broker.organization_id)),
             )
         )
         interest = (await self.db.execute(stmt)).scalars().first()
@@ -1310,7 +1168,7 @@ class AIPropertyMatchingEngine:
 
         if not interest:
             interest = LeadPropertyInterest(
-                organization_id=broker_uuid,
+                organization_id=uuid.UUID(str(broker.organization_id)),
                 lead_id=lead_uuid,
                 property_id=prop_uuid,
                 status=target_status,
@@ -1338,7 +1196,7 @@ class AIPropertyMatchingEngine:
         # If rejection, persist to MemoryPropertyFeedback (Part 1 foundation)
         if action == "REJECTED" or target_dto.rejection_reason:
             feedback = MemoryPropertyFeedback(
-                organization_id=str(broker_uuid),
+                organization_id=str(broker.organization_id),
                 lead_id=str(lead_uuid),
                 property_id=str(prop_uuid),
                 feedback_type=action,
@@ -1350,7 +1208,7 @@ class AIPropertyMatchingEngine:
 
         # Audit Log
         audit = AuditLog(
-            organization_id=broker_uuid,
+            organization_id=uuid.UUID(str(broker.organization_id)),
             actor_id=broker_uuid,
             actor_type="user",
             action=f"interaction.{action.lower()}",
@@ -1385,10 +1243,10 @@ class AIPropertyMatchingEngine:
         broker_uuid = uuid.UUID(str(broker.id))
 
         lead = (await self.db.execute(select(Lead).where(
-            and_(Lead.id == lead_uuid, Lead.broker_id == broker_uuid, Lead.deleted_at.is_(None))
+            and_(Lead.id == lead_uuid, and_(Lead.broker_id == broker_uuid, tenant_owned(Lead, str(broker.organization_id), broker_uuid)), Lead.deleted_at.is_(None))
         ))).scalars().first()
         prop = (await self.db.execute(select(PropertyListing).where(
-            and_(PropertyListing.id == prop_uuid, PropertyListing.broker_id == broker_uuid, PropertyListing.deleted_at.is_(None))
+            and_(PropertyListing.id == prop_uuid, and_(PropertyListing.broker_id == broker_uuid, tenant_owned(PropertyListing, str(broker.organization_id), broker_uuid)), PropertyListing.deleted_at.is_(None))
         ))).scalars().first()
 
         if not lead or not prop:
@@ -1428,7 +1286,7 @@ class AIPropertyMatchingEngine:
             property_id=str(prop_uuid),
             lead_id=str(lead_uuid),
             match_score=score,
-            confidence=conf,
+            confidence=None, data_completeness=conf,
             recommendation_type=rec_type,
             matched_criteria=matched,
             partial_criteria=partial,
@@ -1455,7 +1313,7 @@ class AIPropertyMatchingEngine:
         stmt = select(PropertyListing).where(
             and_(
                 PropertyListing.id.in_(prop_uuids),
-                PropertyListing.broker_id == broker_uuid,
+                and_(PropertyListing.broker_id == broker_uuid, tenant_owned(PropertyListing, str(broker.organization_id), broker_uuid)),
                 PropertyListing.deleted_at.is_(None)
             )
         )
@@ -1467,7 +1325,7 @@ class AIPropertyMatchingEngine:
         req = None
         if lead_id:
             lead_stmt = select(Lead).where(
-                and_(Lead.id == uuid.UUID(str(lead_id)), Lead.broker_id == broker_uuid, Lead.deleted_at.is_(None))
+                and_(Lead.id == uuid.UUID(str(lead_id)), and_(Lead.broker_id == broker_uuid, tenant_owned(Lead, str(broker.organization_id), broker_uuid)), Lead.deleted_at.is_(None))
             )
             lead = (await self.db.execute(lead_stmt)).scalars().first()
             if lead:
@@ -1569,7 +1427,7 @@ class AIPropertyMatchingEngine:
 
         return RequirementExtractionResponseDTO(
             extracted_requirements=reqs,
-            confidence=confidence,
+            confidence=None, data_completeness=confidence,
             provenance="AI_EXTRACTED",
             summary=summary
         )
@@ -1587,7 +1445,7 @@ class AIPropertyMatchingEngine:
         # Total available listings
         listing_stmt = select(func.count(PropertyListing.id)).where(
             and_(
-                PropertyListing.broker_id == broker_uuid,
+                and_(PropertyListing.broker_id == broker_uuid, tenant_owned(PropertyListing, str(broker.organization_id), broker_uuid)),
                 PropertyListing.status == "available",
                 PropertyListing.deleted_at.is_(None)
             )
@@ -1597,7 +1455,7 @@ class AIPropertyMatchingEngine:
         # Total active leads
         leads_stmt = select(func.count(Lead.id)).where(
             and_(
-                Lead.broker_id == broker_uuid,
+                and_(Lead.broker_id == broker_uuid, tenant_owned(Lead, str(broker.organization_id), broker_uuid)),
                 Lead.deleted_at.is_(None),
                 Lead.status.in_(["pending", "active", "qualified"])
             )
@@ -1607,7 +1465,7 @@ class AIPropertyMatchingEngine:
         # Unmatched Hot Leads (Hot leads without any matched/shortlisted properties)
         hot_leads_stmt = select(Lead).where(
             and_(
-                Lead.broker_id == broker_uuid,
+                and_(Lead.broker_id == broker_uuid, tenant_owned(Lead, str(broker.organization_id), broker_uuid)),
                 Lead.deleted_at.is_(None),
                 Lead.score == "hot",
                 Lead.status.in_(["pending", "active", "qualified"])
@@ -1619,7 +1477,7 @@ class AIPropertyMatchingEngine:
         for hl in hot_leads:
             # Check if has any interest
             int_stmt = select(func.count(LeadPropertyInterest.id)).where(
-                and_(LeadPropertyInterest.lead_id == hl.id, LeadPropertyInterest.organization_id == broker_uuid)
+                and_(LeadPropertyInterest.lead_id == hl.id, LeadPropertyInterest.organization_id == uuid.UUID(str(broker.organization_id)))
             )
             has_interest = (await self.db.execute(int_stmt)).scalar() or 0
             if has_interest == 0:
@@ -1634,7 +1492,7 @@ class AIPropertyMatchingEngine:
 
         # Supply gaps calculation: Localities with active lead demand vs available properties
         lead_loc_stmt = select(Lead.preferred_locations).where(
-            and_(Lead.broker_id == broker_uuid, Lead.deleted_at.is_(None))
+            and_(and_(Lead.broker_id == broker_uuid, tenant_owned(Lead, str(broker.organization_id), broker_uuid)), Lead.deleted_at.is_(None))
         )
         all_lead_locs = (await self.db.execute(lead_loc_stmt)).scalars().all()
         demand_by_loc: Dict[str, int] = {}
@@ -1648,7 +1506,7 @@ class AIPropertyMatchingEngine:
             # Count available properties in that locality
             prop_cnt_stmt = select(func.count(PropertyListing.id)).where(
                 and_(
-                    PropertyListing.broker_id == broker_uuid,
+                    and_(PropertyListing.broker_id == broker_uuid, tenant_owned(PropertyListing, str(broker.organization_id), broker_uuid)),
                     PropertyListing.status == "available",
                     PropertyListing.deleted_at.is_(None),
                     PropertyListing.locality.ilike(f"%{loc_name}%")
@@ -1668,7 +1526,7 @@ class AIPropertyMatchingEngine:
         top_interests_stmt = select(LeadPropertyInterest, PropertyListing).join(
             PropertyListing, LeadPropertyInterest.property_id == PropertyListing.id
         ).where(
-            LeadPropertyInterest.organization_id == broker_uuid
+            LeadPropertyInterest.organization_id == uuid.UUID(str(broker.organization_id))
         ).order_by(LeadPropertyInterest.match_score.desc()).limit(5)
 
         res_interests = (await self.db.execute(top_interests_stmt)).all()

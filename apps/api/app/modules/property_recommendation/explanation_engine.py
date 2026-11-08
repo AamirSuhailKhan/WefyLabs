@@ -95,7 +95,7 @@ class ExplanationEngine:
                 unmet_reqs.append(f"Property type ({prop.property_type}) differs from requested ({requirements.property_type})")
 
         # ── 5. Status & Availability ──────────────────────────────────────────
-        matched_reqs.append("Verified active tenant inventory")
+        matched_reqs.append("Available listing in the tenant CRM; independent verification not recorded")
 
         # ── 6. Financing & Unknown Information ────────────────────────────────
         if requirements.financing_required:

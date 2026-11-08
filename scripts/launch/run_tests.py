@@ -15,6 +15,7 @@ OUT = ROOT/'docs/launch/evidence'
 
 
 def main():
+    sys.stdout.reconfigure(encoding='utf-8')
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--pattern', default='test_v6_security.py')
     parser.add_argument('--label', required=True)

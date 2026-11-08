@@ -9,6 +9,7 @@ Enforces:
 - Excluded developers/locations
 """
 from decimal import Decimal
+from datetime import datetime, timezone
 import logging
 from typing import List, Dict, Any, Tuple, Optional
 
@@ -46,14 +47,32 @@ class HardConstraintEngine:
 
         # Hard budget ceiling using Decimal
         hard_ceiling_decimal = Decimal(str(max_budget or 0))
+        if requirements.hard_budget_ceiling is not None:
+            hard_ceiling_decimal = min(hard_ceiling_decimal, Decimal(str(requirements.hard_budget_ceiling)))
 
         for prop in candidates:
             reasons = []
 
             # 1. Availability Status Check
             prop_status = (prop.status or "").lower()
-            if prop_status not in ("available", "active", "ready"):
+            if prop_status != "available":
                 reasons.append(f"Status is '{prop.status}', expected active/available")
+            now = datetime.now(timezone.utc)
+            start, end = getattr(prop, 'listing_start', None), getattr(prop, 'listing_end', None)
+            start = start.replace(tzinfo=timezone.utc) if start and start.tzinfo is None else start
+            end = end.replace(tzinfo=timezone.utc) if end and end.tzinfo is None else end
+            if (start and start > now) or (end and end <= now):
+                reasons.append("LISTING_NOT_CURRENT: publication period unavailable")
+            location = ' '.join(str(getattr(prop, key, '') or '') for key in ('locality', 'city', 'address')).lower()
+            if any(area.lower() in location for area in requirements.excluded_areas):
+                reasons.append("EXCLUDED_LOCATION: explicit buyer exclusion")
+            if requirements.exclude_ground_floor and (prop.floor_number is None or prop.floor_number == 0):
+                reasons.append("GROUND_FLOOR_EXCLUDED: floor unavailable or explicitly excluded")
+            if requirements.require_furnished and (prop.furnishing or '').lower() not in {'furnished', 'fully_furnished'}:
+                reasons.append("FURNISHING_REQUIRED: explicit furnishing requirement unavailable")
+            if requirements.parking_mandatory and not (prop.parking_spaces or any(
+                'parking' in str(a).lower() for a in (prop.amenities or []))):
+                reasons.append("PARKING_REQUIRED: explicit parking requirement unavailable")
             if not hard_ceiling_decimal.is_finite() or hard_ceiling_decimal <= 0:
                 reasons.append("PRICE_OR_BUDGET_UNKNOWN: positive finite budget required")
             if prop.price is None or not Decimal(str(prop.price)).is_finite() or Decimal(str(prop.price)) <= 0:
@@ -62,15 +81,11 @@ class HardConstraintEngine:
             # 2. Decimal-safe Budget Ceiling Check
             if hard_ceiling_decimal.is_finite() and hard_ceiling_decimal > Decimal("0") and prop.price:
                 try:
-                    prop_curr = (getattr(prop, "currency_code", None) or getattr(prop, "currency", "AED")).upper()
+                    prop_curr = (getattr(prop, "currency_code", None) or "UNKNOWN").upper()
                     prop_money = Money.of(prop.price, prop_curr)
 
                     # Convert property price into target currency if different
-                    if prop_curr != target_currency:
-                        conv = self.fx_service.convert(prop_money, target_currency)
-                        converted_price = conv.amount
-                    else:
-                        converted_price = prop_money.amount
+                    converted_price = self.fx_service.convert(prop_money, target_currency).amount
 
                     if converted_price > hard_ceiling_decimal:
                         reasons.append(

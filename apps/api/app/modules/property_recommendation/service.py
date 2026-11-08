@@ -31,6 +31,9 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, and_, or_
 from app.infrastructure.tenancy.scope import require_organization_id
 from app.models.organization import OrganizationMember
+from app.modules.global_.currencies.fx_snapshot import FXSnapshot
+from app.modules.global_.currencies.money import FXUnavailableError, Money
+from app.modules.property_recommendation.currency_converter import DecimalCurrencyConverter
 
 from app.models.lead import Lead
 from app.models.property_models import PropertyListing
@@ -76,8 +79,9 @@ class PropertyRecommendationService:
     def __init__(self, db: AsyncSession):
         self.db = db
         self.retriever = CandidateRetrievalService(db)
-        self.hard_filter = HardConstraintEngine()
-        self.scorer = CompatibilityScorer()
+        self.fx_service = DecimalCurrencyConverter()
+        self.hard_filter = HardConstraintEngine(self.fx_service)
+        self.scorer = CompatibilityScorer(self.fx_service)
         self.semantic_matcher = SemanticMatcher(db)
         self.ranking_engine = RankingEngine()
         self.explanation_engine = ExplanationEngine()
@@ -88,6 +92,7 @@ class PropertyRecommendationService:
         organization_id: str,
         broker_id: Optional[str] = None,
         force_refresh: bool = False,
+        requirement_profile: Optional[Any] = None,
     ) -> PropertyRecommendationResponseDTO:
         """
         Executes end-to-end property recommendation pipeline.
@@ -135,6 +140,7 @@ class PropertyRecommendationService:
             intelligence=intelligence,
             override_budget=dto.override_budget,
             override_currency=dto.override_currency,
+            requirement_profile=requirement_profile,
         )
 
         # ── 4. Retrieve Candidate Listings from Verified Tenant DB ────────────
@@ -144,10 +150,15 @@ class PropertyRecommendationService:
             limit=dto.top_k * 4,
             filter_overpriced=dto.filter_overpriced,
         )
+        snapshot = await FXSnapshot.from_database(self.db, {requirements.currency,
+            *((p.currency_code or 'UNKNOWN').upper() for p in raw_candidates)})
+        self.fx_service.snapshot = snapshot
+        self.fx_service.rates = snapshot.rates
 
         # Check Cache if not force_refresh
         intel_hash = intelligence.content_hash if intelligence and intelligence.content_hash else "nohash"
         intel_hash += hashlib.sha256(json.dumps(requirements.model_dump(), sort_keys=True).encode()).hexdigest()
+        intel_hash += hashlib.sha256(repr((snapshot.rates, snapshot.observed_at, snapshot.source)).encode()).hexdigest()
         cache_key = compute_recommendation_cache_key(
             organization_id=organization_id,
             lead_id=str(dto.lead_id),
@@ -218,17 +229,24 @@ class PropertyRecommendationService:
                 rec_type=rec_type,
             )
 
-            prop_curr = (getattr(prop, "currency_code", None) or getattr(prop, "currency", "AED")).upper()
+            prop_curr = (prop.currency_code or "UNKNOWN").upper()
+            normalized_aed, fx_metadata = None, {'status':'FX_UNAVAILABLE'}
+            try:
+                converted, fx_metadata = snapshot.convert(Money.of(prop.price, prop_curr), 'AED')
+                normalized_aed = float(converted.amount)
+            except FXUnavailableError:
+                pass
             item_dto = PropertyRecommendationItemDTO(
                 property_id=str(prop.id),
                 rank_position=rank_pos,
                 recommendation_type=rec_type,
                 match_score=score,
-                confidence=1.0,
-                title=prop.title or f"{prop.property_type.title()} in {prop.city or 'Dubai'}",
+                confidence=None,
+                title=prop.title or "Property listing",
                 price=float(prop.price or 0.0),
                 currency=prop_curr,
-                normalized_price_aed=float(prop.price or 0.0),
+                normalized_price_aed=normalized_aed,
+                fx_metadata=fx_metadata,
                 built_up_area_sqft=float(getattr(prop, "built_up_area_sqft", None) or getattr(prop, "area_value", 0.0) or 0.0),
                 bedrooms=int(getattr(prop, "bedrooms", 1) or 1),
                 bathrooms=int(getattr(prop, "bathrooms", 1) or 1),
@@ -248,7 +266,8 @@ class PropertyRecommendationService:
                 evidence_references={
                     "scoring_version": SCORING_MODEL_VERSION,
                     "evaluated_at": datetime.now(timezone.utc).isoformat(),
-                    "inventory_verified": True,
+                    "inventory_verified": False,
+                    "inventory_evidence_status": "LISTING_RECORD_ONLY",
                 },
             )
             final_item_dtos.append(item_dto)
@@ -279,8 +298,8 @@ class PropertyRecommendationService:
                 match_score=item_dto.match_score,
                 conversion_relevance_score=round(item_dto.match_score * 0.95, 1),
                 commercial_priority_score=round(item_dto.match_score * 0.90, 1),
-                recommendation_confidence=1.0,
-                inventory_verified_at=datetime.now(timezone.utc),
+                recommendation_confidence=None,
+                inventory_verified_at=None,
             )
             self.db.add(db_item)
 
