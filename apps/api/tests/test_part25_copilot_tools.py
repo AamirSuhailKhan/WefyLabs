@@ -248,8 +248,10 @@ async def test_email_draft_and_send_tools(db_session: AsyncSession, broker_1: Br
             "subject": "Follow up",
             "body": "Hello client"
         })
-        assert s_res["success"] is True
-        mock_delay.assert_called_once()
+        assert s_res["success"] is False
+        assert s_res["status"] == "UNAVAILABLE"
+        assert s_res["provider_called"] is False
+        mock_delay.assert_not_called()
 
 
 @pytest.mark.asyncio

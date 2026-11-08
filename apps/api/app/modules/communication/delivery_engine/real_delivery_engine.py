@@ -128,6 +128,19 @@ class RealDeliveryEngine:
             await self.db.flush()
         return conversation.id
 
+    async def _save_message_outcome(self, message: ChannelMessage):
+        existing = await self.db.scalar(select(ChannelMessage).where(
+            ChannelMessage.organization_id == message.organization_id,
+            ChannelMessage.idempotency_key == message.idempotency_key,
+        ).with_for_update())
+        if existing is None:
+            self.db.add(message)
+        else:
+            # Preserve the durable intent ID and creation time across outcomes.
+            for key, value in vars(message).items():
+                if key not in {"id", "created_at", "_sa_instance_state"}:
+                    setattr(existing, key, value)
+
     @classmethod
     def compute_idempotency_key(
         cls,
@@ -452,8 +465,27 @@ class RealDeliveryEngine:
             )
 
             # ── 7. Dispatch via Real Provider ──────────────────────────────────
+            from app.modules.communication.contact_policy import validate_contact
+            try:
+                await validate_contact(self.db, lead.id, org_id, channel_str,
+                                       actor_id=broker.id, recipient=recipient_id)
+            except ValueError as error:
+                return await self._record_blocked_execution(
+                    decision, lead, broker, channel_enum, idempotency_key, message_text,
+                    str(error), DeliveryStatusEnum.BLOCKED,
+                )
+            # Persist intent before external I/O; a crash leaves SENDING for
+            # reconciliation instead of authorizing an untracked repeat send.
+            self.db.add(ChannelMessage(id=outbound_msg_id, conversation_id=outbound_dto.conversation_id,
+                organization_id=org_id, lead_id=str(lead.id), channel=channel_str,
+                provider_name=provider.provider_name, direction="outbound", content=message_text,
+                sender_identifier=str(broker.id), recipient_identifier=recipient_id, sent_by_ai=True,
+                sent_by_agent_id=str(broker.id), idempotency_key=idempotency_key, delivery_status="sending"))
+            await self.db.commit()
             start_time = time.time()
             try:
+                await validate_contact(self.db, lead.id, org_id, channel_str,
+                                       actor_id=broker.id, recipient=recipient_id)
                 provider_resp: ProviderResponse = await asyncio.wait_for(provider.send(outbound_dto), timeout=25.0)
             except Exception as error:
                 logger.warning("Provider outcome unconfirmed (%s)", type(error).__name__)
@@ -645,7 +677,7 @@ class RealDeliveryEngine:
             delivery_status="sent",
             sent_at=now_utc,
         )
-        self.db.add(channel_msg)
+        await self._save_message_outcome(channel_msg)
 
         # 4. Persist FollowUpDecision audit
         decision_record = FollowUpDecision(
@@ -747,7 +779,7 @@ class RealDeliveryEngine:
             failed_at=None if pending or uncertain else now_utc,
             failure_reason=None if pending else error_msg,
         )
-        self.db.add(channel_msg)
+        await self._save_message_outcome(channel_msg)
 
         await self.db.commit()
 

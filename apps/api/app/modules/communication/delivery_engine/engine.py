@@ -73,6 +73,9 @@ class DeliveryEngine:
         persisted message instead of creating a duplicate send. When omitted a
         random key is generated, preserving the previous behaviour.
         """
+        from app.modules.communication.contact_policy import validate_contact
+        await validate_contact(db, conversation.lead_id, conversation.organization_id, channel,
+                               actor_id=sent_by_agent_id, recipient=recipient_identifier)
         if idempotency_key:
             existing_stmt = select(ChannelMessage).where(
                 ChannelMessage.organization_id == conversation.organization_id,
@@ -190,6 +193,19 @@ class DeliveryEngine:
         Process a single OutboundQueue item.
         Called by OutboundWorker.
         """
+        from app.modules.communication.contact_policy import validate_contact
+        parent = await db.scalar(select(ChannelMessage).where(
+            ChannelMessage.id == queue_item.message_id,
+            ChannelMessage.organization_id == queue_item.organization_id,
+        ))
+        if parent is not None:
+            try:
+                await validate_contact(db, parent.lead_id, parent.organization_id, queue_item.channel,
+                    actor_id=parent.sent_by_agent_id, recipient=queue_item.recipient_identifier)
+            except ValueError:
+                await self._mark_failed(db, queue_item, "OUTBOUND_POLICY_BLOCKED")
+                return ProviderResponse(success=False, delivery_status=DeliveryStatusEnum.BLOCKED,
+                                        error_code="OUTBOUND_POLICY_BLOCKED")
         queue_item = await db.scalar(select(OutboundQueue).where(
             OutboundQueue.id == queue_item.id,
         ).with_for_update().execution_options(populate_existing=True))
@@ -245,9 +261,10 @@ class DeliveryEngine:
                     queue_item.last_error = "DEFERRED_CONTACT_WINDOW"
                     return ProviderResponse(success=False, delivery_status=DeliveryStatusEnum.QUEUED, error_code="DEFERRED_CONTACT_WINDOW")
             await ensure_channel_sendable(canonical, ChannelStatusService(self._channel_manager))
-        except (ValueError, ChannelNotSendableError):
-            await self._mark_failed(db, queue_item, "OUTBOUND_POLICY_BLOCKED")
-            return ProviderResponse(success=False, delivery_status=DeliveryStatusEnum.BLOCKED, error_code="OUTBOUND_POLICY_BLOCKED")
+        except (ValueError, ChannelNotSendableError) as exc:
+            code = "CHANNEL_DISABLED" if isinstance(exc, ChannelNotSendableError) else "OUTBOUND_POLICY_BLOCKED"
+            await self._mark_failed(db, queue_item, code)
+            return ProviderResponse(success=False, delivery_status=DeliveryStatusEnum.BLOCKED, error_code=code)
 
         try:
             provider = self._channel_manager.get_provider(channel, provider_name)
@@ -279,7 +296,15 @@ class DeliveryEngine:
         await db.commit()
         start_ms = int(time.time() * 1000)
         try:
+            # The durable claim is separate from the contact fence. Re-read
+            # after the commit so a committed STOP/revocation wins this gap.
+            await validate_contact(db, message.lead_id, message.organization_id, channel,
+                actor_id=message.sent_by_agent_id, recipient=queue_item.recipient_identifier)
             result = await asyncio.wait_for(provider.send(outbound_dto), timeout=25)
+        except ValueError:
+            await self._mark_failed(db, queue_item, "OUTBOUND_POLICY_BLOCKED")
+            return ProviderResponse(success=False, delivery_status=DeliveryStatusEnum.BLOCKED,
+                                    error_code="OUTBOUND_POLICY_BLOCKED")
         except Exception:
             result = ProviderResponse(success=False, delivery_status=DeliveryStatusEnum.UNKNOWN, error_code="PROVIDER_OUTCOME_UNCONFIRMED", retryable=False)
         latency_ms = int(time.time() * 1000) - start_ms

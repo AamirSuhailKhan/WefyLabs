@@ -220,6 +220,11 @@ class EmailSMTPProvider(CommunicationProvider):
                 latency_ms=latency_ms,
             )
 
+        from app.modules.communication.provider_adapters.live_gate import blocked_live_action
+        blocked = blocked_live_action()
+        if blocked is not None:
+            return blocked
+
         # 2. Recipient check
         to_email = message.recipient_identifier.strip()
         if not to_email or "@" not in to_email or "." not in to_email.split("@")[-1]:
@@ -284,8 +289,8 @@ class EmailSMTPProvider(CommunicationProvider):
             return ProviderResponse(
                 success=True,
                 provider_message_id=rfc_msg_id,
-                status="sent",
-                delivery_status=DeliveryStatusEnum.SENT,
+                status="accepted",
+                delivery_status=DeliveryStatusEnum.ACCEPTED,
                 raw_response={"message_id": rfc_msg_id},
                 latency_ms=latency_ms,
             )
@@ -320,10 +325,10 @@ class EmailSMTPProvider(CommunicationProvider):
             return ProviderResponse(
                 success=False,
                 status="failed",
-                delivery_status=DeliveryStatusEnum.PROVIDER_UNAVAILABLE,
+                delivery_status=DeliveryStatusEnum.UNKNOWN,
                 error_code="SMTP_CONNECT_ERROR",
                 error_message=f"Transient connection failure to SMTP server: {conn_err}",
-                retryable=True,
+                retryable=False,
                 latency_ms=latency_ms,
             )
         except Exception as e:

@@ -116,6 +116,9 @@ class EnterpriseSettings(BaseSettings):
     # single source of truth for the WhatsApp kill-switch (Part 12 §24/§139).
     WHATSAPP_ENABLED: bool = False
     ENABLE_UNCALIBRATED_NO_SHOW: bool = False
+    # Independent operator gate: credentials and per-channel flags never opt in
+    # to live customer contact on their own.
+    LIVE_EXTERNAL_ACTIONS_ENABLED: bool = False
     WHATSAPP_ACCESS_TOKEN: Optional[str] = None
     PHONE_NUMBER_ID: Optional[str] = None
     WABA_ID: Optional[str] = None

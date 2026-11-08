@@ -155,6 +155,8 @@ class InvitationService:
 
         # Dispatch invitation email via Celery async worker
         email_data = {
+            "purpose": "TEAM_INVITATION",
+            "reference_id": str(invitation.id),
             "recipient": clean_email,
             "subject": f"You're invited to join {org_name} on WefyLabs",
             "content": f"You have been invited to join {org_name} as a {clean_role.capitalize()}. Accept your invitation: {invite_link}",

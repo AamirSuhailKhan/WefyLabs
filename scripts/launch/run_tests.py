@@ -9,6 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 from safe_runtime import clean_environment, install_guard
+from evidence_source import source_identity
 
 OUT = ROOT/'docs/launch/evidence'
 
@@ -23,12 +24,14 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     if args.child:
         install_guard()
+        identity = source_identity()
         sys.path.insert(0, str(ROOT/'apps/api'))
         suite = unittest.defaultTestLoader.discover(str(ROOT/'tests/audit'), pattern=args.pattern)
         result = unittest.TextTestRunner(verbosity=2).run(suite)
-        (OUT/(args.label+'.json')).write_text(json.dumps({'tests_run': result.testsRun, 'failures': len(result.failures),
-            'errors': len(result.errors), 'skipped': len(result.skipped), 'successful': result.wasSuccessful(),
-            'scope': 'Real local synthetic rows/HTTP where named; no production or provider calls'}, indent=2), encoding='utf-8')
+        (OUT/(args.label+'.json')).write_text(json.dumps(dict(identity, tests_run=result.testsRun, failures=len(result.failures),
+            errors=len(result.errors), skipped=len(result.skipped), successful=result.wasSuccessful(),
+            database_backend='postgresql' if __import__('os').environ.get('V6_LOCAL_POSTGRES_ALLOWED')=='1' else 'sqlite',
+            scope='Real local synthetic rows/HTTP where named; no production or provider calls'), indent=2), encoding='utf-8')
         raise SystemExit(0 if result.wasSuccessful() else 1)
     with tempfile.TemporaryDirectory(prefix='wefylabs-v6-tests-') as temp:
         empty = Path(temp)/'empty.env'

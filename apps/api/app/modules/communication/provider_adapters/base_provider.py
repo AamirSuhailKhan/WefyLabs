@@ -128,6 +128,8 @@ class ProviderResponse:
                 DeliveryStatusEnum.INVALID_RECIPIENT,
                 DeliveryStatusEnum.RATE_LIMITED,
                 DeliveryStatusEnum.FAILED,
+                DeliveryStatusEnum.UNKNOWN,
+                DeliveryStatusEnum.BLOCKED,
             ):
                 self.status = self.delivery_status.value.lower()
 

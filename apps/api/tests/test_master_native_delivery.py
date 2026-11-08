@@ -10,7 +10,7 @@ from sqlalchemy.engine import make_url
 from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker
 from sqlalchemy.pool import NullPool
 from app.config import settings
-from app.models.organization import Organization
+from app.models.organization import Organization, OrganizationMember
 from app.models.broker import Broker
 from app.models.lead import Lead
 from app.models.conversation import Conversation
@@ -53,6 +53,7 @@ async def test_native_delivery_serializes_independent_event_loops_and_keeps_real
             db.add(Organization(id=org_id, name="Synthetic native delivery", slug="native-delivery-" + org_id.hex))
             db.add(Broker(id=broker_id, name="Synthetic native broker", email=broker_id.hex + "@example.com"))
             await db.flush()
+            db.add(OrganizationMember(organization_id=org_id, broker_id=broker_id, role="owner"))
             db.add(Lead(id=lead_id, broker_id=broker_id, organization_id=org_id, name="Synthetic native lead", phone="+9715" + str(int(lead_id.hex[:7],16)).zfill(7)[-7:], status="active"))
             db.add(CommunicationConsent(lead_id=str(lead_id), organization_id=str(org_id), channel="WHATSAPP", status="OPTED_IN"))
             await db.commit()

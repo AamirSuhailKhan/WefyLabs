@@ -76,17 +76,24 @@ def process_email_dispatch(self, email_data: Dict[str, Any]):
     Asynchronously dispatches outbound transactional email via EmailSMTPProvider.
     Idempotent dispatch with retry handling.
     """
-    import asyncio
     import uuid
+    from app.core.async_runner import run_async
+    from app.database import AsyncSessionLocal
     from app.modules.communication.channel_manager.manager import get_channel_manager
     from app.modules.communication.provider_adapters.base_provider import OutboundMessageDTO
 
     recipient = email_data.get("recipient")
     subject = email_data.get("subject", "Notification from WefyLabs")
     content = email_data.get("content", "")
-    html_content = email_data.get("html")
+    html_content = email_data.get("html_content") or email_data.get("html")
 
-    logger.info(f"[QUEUE: email_queue] Dispatching email to: {recipient} subject: '{subject}'")
+    from app.modules.communication.system_email_policy import validate_system_email
+    async def authorized_email():
+        async with AsyncSessionLocal() as db:
+            return await validate_system_email(db, email_data)
+    if not run_async(authorized_email()):
+        return {"status": "blocked", "error_code": "SYSTEM_EMAIL_REQUEST_NOT_AVAILABLE"}
+    logger.info("[QUEUE: email_queue] Dispatching an authorized account-security email")
 
     channel_mgr = get_channel_manager()
     email_provider = channel_mgr.get_provider("email")
@@ -113,7 +120,7 @@ def process_email_dispatch(self, email_data: Dict[str, Any]):
             raise RuntimeError(f"Transient email failure: {resp.error_message}")
         return {"status": "failed", "error": resp.error_message, "error_code": resp.error_code}
 
-    return {"status": "sent", "provider_message_id": resp.provider_message_id}
+    return {"status": resp.delivery_status.value.lower(), "provider_message_id": resp.provider_message_id}
 
 @celery_app.task(bind=True, max_retries=3)
 def process_whatsapp_dispatch(self, message_data: Dict[str, Any]):

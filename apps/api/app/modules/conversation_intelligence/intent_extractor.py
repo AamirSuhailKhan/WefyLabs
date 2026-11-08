@@ -22,6 +22,7 @@ logger = logging.getLogger(__name__)
 
 # ─── Opt-Out & Stop Patterns ──────────────────────────────────────────────────
 OPT_OUT_PATTERNS = [
+    r"^\s*(?:stop|unsubscribe|quit|end)\s*[.!]?\s*$",
     r"^\s*stop\s*$",
     r"\bstop\s+(messaging|contacting|calling|texting|emailing)\s+me\b",
     r"\bstop\s+messaging\b",

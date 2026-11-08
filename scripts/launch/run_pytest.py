@@ -10,6 +10,7 @@ import time
 from pathlib import Path
 
 from safe_runtime import clean_environment
+from evidence_source import source_identity
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT/'docs/launch/evidence'
@@ -26,6 +27,9 @@ def main():
     parser.add_argument('--label', required=True)
     parser.add_argument('paths', nargs='*')
     args = parser.parse_args()
+    missing = [p for p in args.paths if not (ROOT/'apps/api'/p.split('::')[0]).exists()]
+    if missing:
+        parser.error('Test paths do not exist: '+', '.join(missing))
     if not args.label.replace('-', '').replace('_','').isalnum():
         raise ValueError('Invalid evidence label')
     OUT.mkdir(parents=True, exist_ok=True)
@@ -53,7 +57,7 @@ def main():
             env['PYTHONPATH'] += os.pathsep+str(local_docx)
         command = [sys.executable,'-m','pytest','-q','--continue-on-collection-errors','--tb=short',
                    '--junitxml',str(OUT/(args.label+'.xml')),'--timeout','45','-n','4','--dist','loadfile']+args.paths
-        metadata = {'command':command,'base_sha':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
+        metadata = {**source_identity(source), 'command':command,'base_sha':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
                     'scope':'Disposable current tracked/staged source copy; synthetic test env; Python external network denied',
                     'local_docx_dependency_reused':local_docx.exists(),'providers':'NOT LIVE VERIFIED','python':sys.version}
         started = time.monotonic()

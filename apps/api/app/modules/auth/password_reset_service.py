@@ -135,6 +135,8 @@ class PasswordResetService:
 
         # Dispatch Brevo email via Celery async worker
         email_data = {
+            "purpose": "PASSWORD_RESET",
+            "reference_id": str(reset_record.id),
             "recipient": normalized_email,
             "subject": "Reset Your WefyLabs Account Password",
             "content": f"You requested a password reset for your WefyLabs account. Click here to reset your password: {reset_link}. This link expires in 15 minutes.",

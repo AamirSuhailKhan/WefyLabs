@@ -58,7 +58,7 @@ class TelegramProvider(CommunicationProvider):
     async def verify_configuration(self) -> ProviderStatusEnum:
         if not self._bot_token or self._bot_token in ("mock_bot_token", "placeholder", ""):
             return ProviderStatusEnum.CONFIGURATION_REQUIRED
-        return ProviderStatusEnum.READY
+        return ProviderStatusEnum.DISABLED
 
     async def connect(self) -> None:
         if not self._bot_token:
@@ -159,24 +159,13 @@ class TelegramProvider(CommunicationProvider):
 
     async def send(self, message: OutboundMessageDTO) -> ProviderResponse:
         """Send message via Telegram sendMessage API."""
-        start_ms = int(time.time() * 1000)
-        try:
-            # Production: POST /bot{token}/sendMessage
-            # async with httpx.AsyncClient() as client:
-            #     resp = await client.post(
-            #         f"{_TG_API_BASE}{self._bot_token}/sendMessage",
-            #         json={"chat_id": message.recipient_identifier, "text": message.content},
-            #     )
-            mock_id = f"tg_msg_{message.message_id[:8]}"
-            return ProviderResponse(
-                success=True,
-                provider_message_id=mock_id,
-                status="sent",
-                latency_ms=int(time.time() * 1000) - start_ms,
-            )
-        except Exception as e:
-            return ProviderResponse(success=False, status="failed",
-                                    error_code="tg_error", error_message=str(e))
+        from app.modules.communication.provider_adapters.live_gate import blocked_live_action
+        blocked = blocked_live_action()
+        if blocked is not None:
+            return blocked
+        return ProviderResponse(success=False, status="provider_unavailable",
+                                error_code="PROVIDER_NOT_IMPLEMENTED", retryable=False,
+                                error_message="Telegram outbound transport is not implemented.")
 
     async def upload_media(self, file_bytes: bytes, mime_type: str, file_name: str) -> str:
         return f"mock_tg_media_{hashlib.sha256(file_bytes[:64]).hexdigest()[:16]}"

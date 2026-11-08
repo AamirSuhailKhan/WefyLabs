@@ -71,15 +71,18 @@ class TestConsentManager:
         db = AsyncMock()
         manager = ConsentManager(db)
 
+        lead_id, org_id = str(uuid.uuid4()), str(uuid.uuid4())
         consent = CommunicationConsent(
-            lead_id="lead_1", organization_id="org_1",
+            lead_id=lead_id, organization_id=org_id,
             channel="WHATSAPP", purpose="MARKETING_AND_FOLLOWUP", status="OPTED_IN"
         )
         mock_res = MagicMock()
-        mock_res.scalar_one_or_none.return_value = consent
-        db.execute.return_value = mock_res
+        mock_res.scalars.return_value.all.return_value = [consent]
+        empty = MagicMock()
+        empty.scalars.return_value.all.return_value = []
+        db.execute.side_effect = [mock_res, empty]
 
-        has_consent = await manager.verify_consent("lead_1", "WHATSAPP")
+        has_consent = await manager.verify_consent(lead_id, "WHATSAPP", organization_id=org_id)
         assert has_consent is True
 
     @pytest.mark.asyncio
@@ -87,15 +90,18 @@ class TestConsentManager:
         db = AsyncMock()
         manager = ConsentManager(db)
 
+        lead_id, org_id = str(uuid.uuid4()), str(uuid.uuid4())
         consent = CommunicationConsent(
-            lead_id="lead_2", organization_id="org_1",
+            lead_id=lead_id, organization_id=org_id,
             channel="WHATSAPP", purpose="MARKETING_AND_FOLLOWUP", status="OPTED_OUT"
         )
         mock_res = MagicMock()
-        mock_res.scalar_one_or_none.return_value = consent
-        db.execute.return_value = mock_res
+        mock_res.scalars.return_value.all.return_value = [consent]
+        empty = MagicMock()
+        empty.scalars.return_value.all.return_value = []
+        db.execute.side_effect = [mock_res, empty]
 
-        has_consent = await manager.verify_consent("lead_2", "WHATSAPP")
+        has_consent = await manager.verify_consent(lead_id, "WHATSAPP", organization_id=org_id)
         assert has_consent is False
 
 

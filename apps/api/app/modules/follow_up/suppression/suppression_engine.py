@@ -59,7 +59,7 @@ class SuppressionEngine:
         rules_evaluated.append({"rule": "human_handoff", "passed": True})
 
         # ── 3. Consent & Opt-Out Check ───────────────────────────────────────
-        has_consent = await self.consent_manager.verify_consent(lead_id, channel, purpose)
+        has_consent = await self.consent_manager.verify_consent(lead_id, channel, purpose, organization_id=org_id)
         if not has_consent:
             reason = f"No valid consent or customer opted out for channel '{channel}'"
             rules_evaluated.append({"rule": "consent_check", "passed": False, "reason": reason})

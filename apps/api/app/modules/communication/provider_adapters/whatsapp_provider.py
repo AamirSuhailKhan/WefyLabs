@@ -210,6 +210,11 @@ class WhatsAppCloudProvider(CommunicationProvider):
                 latency_ms=latency,
             )
 
+        from app.modules.communication.provider_adapters.live_gate import blocked_live_action
+        blocked = blocked_live_action()
+        if blocked is not None:
+            return blocked
+
         # 2. Build Graph API payload
         wa_payload = self._build_payload(message)
         endpoint_url = f"{_GRAPH_BASE_URL}/{self._api_version}/{self._phone_number_id}/messages"
@@ -233,8 +238,9 @@ class WhatsAppCloudProvider(CommunicationProvider):
             if resp.status_code in (200, 201):
                 messages_arr = data.get("messages", [])
                 provider_msg_id = messages_arr[0].get("id") if messages_arr else None
-                if not provider_msg_id:
-                    provider_msg_id = f"wamid.wa_{message.message_id[:12]}"
+                if not isinstance(provider_msg_id, str) or not provider_msg_id.strip():
+                    return ProviderResponse(success=False, delivery_status=DeliveryStatusEnum.UNKNOWN,
+                        error_code="PROVIDER_OUTCOME_UNCONFIRMED", retryable=False)
 
                 logger.info(
                     f"[WhatsAppProvider] Successfully dispatched msg_id={message.message_id} "
@@ -243,8 +249,8 @@ class WhatsAppCloudProvider(CommunicationProvider):
                 return ProviderResponse(
                     success=True,
                     provider_message_id=provider_msg_id,
-                    status="sent",
-                    delivery_status=DeliveryStatusEnum.SENT,
+                    status="accepted",
+                    delivery_status=DeliveryStatusEnum.ACCEPTED,
                     raw_response=data,
                     latency_ms=latency_ms,
                 )
@@ -278,10 +284,10 @@ class WhatsAppCloudProvider(CommunicationProvider):
             return ProviderResponse(
                 success=False,
                 status="failed",
-                delivery_status=DeliveryStatusEnum.PROVIDER_UNAVAILABLE,
+                delivery_status=DeliveryStatusEnum.UNKNOWN,
                 error_code="NETWORK_TIMEOUT",
                 error_message=f"Transient network error connecting to Meta WhatsApp Cloud API: {net_err}",
-                retryable=True,
+                retryable=False,
                 latency_ms=latency_ms,
             )
         except Exception as e:

@@ -148,6 +148,11 @@ async def test_whatsapp_provider_unconfigured_is_truthful():
 # ─── 4. Hub outbound ──────────────────────────────────────────────────────────
 
 async def test_hub_send_on_enabled_channel_persists_and_queues(db_session, test_broker, test_lead):
+    from app.models.organization import Organization, OrganizationMember
+    db_session.add(Organization(id=test_broker.id, name="Synthetic hub", slug=f"hub-{test_broker.id}"))
+    await db_session.flush()
+    db_session.add(OrganizationMember(organization_id=test_broker.id, broker_id=test_broker.id, role="owner"))
+    await db_session.commit()
     hub = CommunicationHub()
     org_id = str(test_broker.organization_id or test_broker.id)
 

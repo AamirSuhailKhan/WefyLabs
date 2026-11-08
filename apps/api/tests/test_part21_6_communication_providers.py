@@ -19,6 +19,7 @@ Total: 46 comprehensive test cases.
 """
 from __future__ import annotations
 
+
 import hashlib
 import hmac
 import json
@@ -30,6 +31,22 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 import httpx
 import pytest
+async def _authorize_broker(db, broker):
+    from app.models.organization import Organization, OrganizationMember
+    if await db.get(Organization, broker.id) is None:
+        db.add(Organization(id=broker.id, name="Synthetic adapter contract", slug=f"adapter-{broker.id}"))
+        await db.flush()
+        db.add(OrganizationMember(organization_id=broker.id, broker_id=broker.id, role="owner"))
+        await db.commit()
+
+
+@pytest.fixture(autouse=True)
+def mock_transport_permission(monkeypatch):
+    """These adapter contracts inject mock HTTP/SMTP; explicitly open the live gate only here."""
+    from app.config import settings
+    monkeypatch.setattr(settings, "LIVE_EXTERNAL_ACTIONS_ENABLED", True)
+
+
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -259,7 +276,7 @@ async def test_whatsapp_send_successful_http_dispatch():
     )
     resp = await wa.send(msg)
     assert resp.success is True
-    assert resp.delivery_status == DeliveryStatusEnum.SENT
+    assert resp.delivery_status == DeliveryStatusEnum.ACCEPTED
     assert resp.provider_message_id == "wamid.HBgLMTIzNDU2Nzg5MA=="
     assert mock_client.post.called
 
@@ -424,7 +441,7 @@ async def test_email_send_successful_dispatch_with_message_id():
 
         resp = await smtp.send(msg)
         assert resp.success is True
-        assert resp.delivery_status == DeliveryStatusEnum.SENT
+        assert resp.delivery_status == DeliveryStatusEnum.ACCEPTED
         assert resp.provider_message_id is not None
         assert "@beetlelabs.ai" in resp.provider_message_id
         assert instance.send_message.called
@@ -511,7 +528,7 @@ async def test_sms_send_successful_http_dispatch():
     )
     resp = await sms.send(msg)
     assert resp.success is True
-    assert resp.delivery_status == DeliveryStatusEnum.SENT
+    assert resp.delivery_status == DeliveryStatusEnum.QUEUED
     assert resp.provider_message_id == "SM9876543210abcdef"
 
 
@@ -593,6 +610,7 @@ async def test_execution_time_consent_revocation_blocks_send(db_session: AsyncSe
         draft_message_body="Would you like to view the apartment tomorrow?",
     )
 
+    await _authorize_broker(db_session, broker)
     delivery_engine = RealDeliveryEngine(db_session)
     result = await delivery_engine.execute_sales_action_delivery(
         decision=decision,
@@ -623,6 +641,7 @@ async def test_execution_time_terminal_lead_state_blocks_send(db_session: AsyncS
         reason="Follow up on previous inquiry.",
     )
 
+    await _authorize_broker(db_session, broker)
     delivery_engine = RealDeliveryEngine(db_session)
     result = await delivery_engine.execute_sales_action_delivery(
         decision=decision,
@@ -666,6 +685,7 @@ async def test_execution_time_fatigue_limit_blocks_send(db_session: AsyncSession
         reason="Follow up attempt.",
     )
 
+    await _authorize_broker(db_session, broker)
     delivery_engine = RealDeliveryEngine(db_session)
     result = await delivery_engine.execute_sales_action_delivery(
         decision=decision,
@@ -710,6 +730,7 @@ async def test_execution_time_quiet_hours_reschedules_send(db_session: AsyncSess
         draft_message_body="Would you like to visit the unit?",
     )
 
+    await _authorize_broker(db_session, broker)
     delivery_engine = RealDeliveryEngine(db_session)
 
     # Patch datetime to 23:30 (11:30 PM local Dubai time)
@@ -748,6 +769,7 @@ async def test_execution_time_unapproved_action_blocks_send(db_session: AsyncSes
         reason="High budget VIP lead requires human sign-off.",
     )
 
+    await _authorize_broker(db_session, broker)
     delivery_engine = RealDeliveryEngine(db_session)
     result = await delivery_engine.execute_sales_action_delivery(
         decision=decision,
@@ -828,16 +850,17 @@ async def test_duplicate_execution_returns_existing_result(db_session: AsyncSess
         http_client=mock_client,
     ))
 
+    await _authorize_broker(db_session, broker)
     delivery_engine = RealDeliveryEngine(db_session, channel_manager=mgr)
 
     # First execution
     res1 = await delivery_engine.execute_sales_action_delivery(decision, lead, broker)
-    assert res1.status == SalesActionStatus.SENT
+    assert res1.status == SalesActionStatus.QUEUED
     assert res1.provider_message_id == "wamid.IDEMP_12345"
 
     # Second execution (Duplicate)
     res2 = await delivery_engine.execute_sales_action_delivery(decision, lead, broker)
-    assert res2.status == SalesActionStatus.SENT
+    assert res2.status == SalesActionStatus.QUEUED
     assert res2.provider_message_id == "wamid.IDEMP_12345"
     assert res2.details.get("deduplicated") is True
     # HTTP client was only called ONCE!
@@ -999,6 +1022,7 @@ async def test_human_handoff_escalation_records_brief_truthfully(db_session: Asy
         sales_brief=brief,
     )
 
+    await _authorize_broker(db_session, broker)
     delivery_engine = RealDeliveryEngine(db_session)
     res = await delivery_engine.execute_sales_action_delivery(decision, lead, broker)
 
@@ -1045,6 +1069,7 @@ async def test_sales_action_executor_truthful_failure_when_unconfigured(db_sessi
     # Use explicit unconfigured channel manager
     mgr = ChannelManager()
     mgr.register(WhatsAppCloudProvider(access_token="", phone_number_id=""))
+    await _authorize_broker(db_session, broker)
     engine = RealDeliveryEngine(db_session, channel_manager=mgr)
     executor = SalesActionExecutor(db_session)
     executor._delivery_engine = engine

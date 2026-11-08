@@ -146,6 +146,11 @@ class SMSGatewayProvider(SMSProvider):
                 latency_ms=latency_ms,
             )
 
+        from app.modules.communication.provider_adapters.live_gate import blocked_live_action
+        blocked = blocked_live_action()
+        if blocked is not None:
+            return blocked
+
         # Build endpoint (default Twilio Messages API)
         endpoint = self._api_url or f"https://api.twilio.com/2010-04-01/Accounts/{self._account_sid}/Messages.json"
         data = {
@@ -170,12 +175,19 @@ class SMSGatewayProvider(SMSProvider):
             resp_data = resp.json() if resp.content else {}
 
             if resp.status_code in (200, 201):
-                sid = resp_data.get("sid", f"sms_{message.message_id[:12]}")
+                sid = resp_data.get("sid")
+                if not isinstance(sid, str) or not sid.strip():
+                    return ProviderResponse(success=False, delivery_status=DeliveryStatusEnum.UNKNOWN,
+                        error_code="PROVIDER_OUTCOME_UNCONFIRMED", retryable=False)
+                provider_status = str(resp_data.get("status", "accepted")).lower()
+                state = {"queued": DeliveryStatusEnum.QUEUED, "accepted": DeliveryStatusEnum.ACCEPTED,
+                         "sending": DeliveryStatusEnum.SUBMITTED, "sent": DeliveryStatusEnum.SENT,
+                         "delivered": DeliveryStatusEnum.DELIVERED}.get(provider_status, DeliveryStatusEnum.UNKNOWN)
                 return ProviderResponse(
                     success=True,
                     provider_message_id=sid,
-                    status="sent",
-                    delivery_status=DeliveryStatusEnum.SENT,
+                    status=state.value.lower(),
+                    delivery_status=state,
                     raw_response=resp_data,
                     latency_ms=latency_ms,
                 )
@@ -200,10 +212,10 @@ class SMSGatewayProvider(SMSProvider):
             return ProviderResponse(
                 success=False,
                 status="failed",
-                delivery_status=DeliveryStatusEnum.PROVIDER_UNAVAILABLE,
+                delivery_status=DeliveryStatusEnum.UNKNOWN,
                 error_code="NETWORK_TIMEOUT",
                 error_message=str(net_err),
-                retryable=True,
+                retryable=False,
                 latency_ms=latency_ms,
             )
         except Exception as e:

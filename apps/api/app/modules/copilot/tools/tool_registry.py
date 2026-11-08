@@ -650,24 +650,11 @@ async def _handle_send_email(db: AsyncSession, broker: Broker, args: Dict[str, A
     if not recipient:
         return {"error": "Recipient email is required."}
 
-    # Dispatch email task
-    from app.tasks.queue_workers import process_email_dispatch
-    try:
-        process_email_dispatch.delay({
-            "recipient": recipient,
-            "subject": subject,
-            "body": body,
-            "broker_id": str(broker.id)
-        })
-    except Exception as exc:
-        logger.warning(f"[Copilot send_email worker dispatch]: {exc}")
-
     return {
-        "success": True,
-        "recipient": recipient,
-        "subject": subject,
-        "message": f"Email successfully dispatched to {recipient} via Brevo SMTP.",
-        "_citation": f"Brevo SMTP Service (Outbound to {recipient})"
+        "success": False,
+        "status": "UNAVAILABLE",
+        "message": "Direct copilot email is disabled. Use a tenant-scoped conversation with current consent and approval.",
+        "provider_called": False,
     }
 
 

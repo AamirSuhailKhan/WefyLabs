@@ -7,7 +7,7 @@ import pytest
 from sqlalchemy import select, func
 from app.models.broker import Broker
 from app.models.lead import Lead
-from app.models.organization import Organization
+from app.models.organization import Organization, OrganizationMember
 from app.models.follow_up_models import CommunicationConsent, FollowUpExecution
 from app.models.communication_models import ChannelMessage, OmnichannelConversation
 from app.modules.communication.delivery_engine.real_delivery_engine import RealDeliveryEngine
@@ -21,6 +21,7 @@ async def fixture(db):
     org = Organization(name="Synthetic delivery organization", slug="delivery-" + uuid.uuid4().hex)
     broker = Broker(name="Synthetic delivery agent", email=uuid.uuid4().hex + "@example.com")
     db.add_all([org, broker]); await db.flush()
+    db.add(OrganizationMember(organization_id=org.id, broker_id=broker.id, role="owner"))
     lead = Lead(broker_id=broker.id, organization_id=org.id, name="Synthetic recipient", phone="+971501234567", status="active")
     db.add(lead); await db.flush()
     db.add(CommunicationConsent(lead_id=str(lead.id), organization_id=str(org.id), channel="WHATSAPP", status="OPTED_IN"))

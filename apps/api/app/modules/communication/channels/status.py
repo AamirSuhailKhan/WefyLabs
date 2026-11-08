@@ -99,6 +99,8 @@ class ChannelStatusService:
 
     def is_enabled(self, channel: Channel) -> bool:
         """Return True only when the channel's kill switch is on."""
+        if channel not in {Channel.WEB, Channel.API} and not settings.LIVE_EXTERNAL_ACTIONS_ENABLED:
+            return False
         flag_name = _ENABLEMENT_FLAG.get(channel)
         if not flag_name:
             # No flag means non-sendable (VOICE/API/OTHER/unknown).

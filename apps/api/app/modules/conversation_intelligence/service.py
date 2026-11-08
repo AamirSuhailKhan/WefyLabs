@@ -197,25 +197,8 @@ class ResponseIntelligenceService:
             )
             if opt_out_detected:
                 OPT_OUT_DETECTED_TOTAL.labels(org_hash=org_hash, channel=channel).inc()
-                # Immediately revoke channel consent
-                stmt_c = select(CommunicationConsent).where(
-                    CommunicationConsent.lead_id == str(lead.id),
-                    CommunicationConsent.organization_id == organization_id,
-                    CommunicationConsent.channel == channel.upper(),
-                )
-                existing_consent = (await self.db.execute(stmt_c)).scalars().first()
-                if existing_consent:
-                    existing_consent.status = "REVOKED"
-                    existing_consent.revoked_at = datetime.now(timezone.utc)
-                else:
-                    new_consent = CommunicationConsent(
-                        lead_id=str(lead.id),
-                        organization_id=organization_id,
-                        channel=channel.upper(),
-                        status="REVOKED",
-                        revoked_at=datetime.now(timezone.utc),
-                    )
-                    self.db.add(new_consent)
+                from app.modules.global_.consent.withdrawal import suppress_contact
+                await suppress_contact(self.db, lead.id, organization_id)
 
             # 9. Contact Fatigue inbound response registration
             await self.fatigue_guard.record_inbound_response(str(lead.id), organization_id)

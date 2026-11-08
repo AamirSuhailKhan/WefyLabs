@@ -38,6 +38,8 @@ from sqlalchemy import select, and_
 
 from app.models.broker import Broker
 from app.models.lead import Lead
+from app.models.organization import Organization, OrganizationMember
+from app.models.follow_up_models import CommunicationConsent
 from app.models.identity_models import Identity, IdentityLink
 from app.models.outbox_models import OutboxEvent
 from app.models.communication_models import (
@@ -89,6 +91,10 @@ async def broker_a(db_session: AsyncSession, org_id_a: str) -> Broker:
     )
     db_session.add(b)
     await db_session.commit()
+    db_session.add(Organization(id=b.id, name="Synthetic messaging", slug=f"messaging-{b.id}"))
+    await db_session.flush()
+    db_session.add(OrganizationMember(organization_id=b.id, broker_id=b.id, role="owner"))
+    await db_session.commit()
     await db_session.refresh(b)
     return b
 
@@ -103,6 +109,10 @@ async def broker_b(db_session: AsyncSession, org_id_b: str) -> Broker:
         whatsapp_number="+919999999999",
     )
     db_session.add(b)
+    await db_session.commit()
+    db_session.add(Organization(id=b.id, name="Synthetic messaging", slug=f"messaging-{b.id}"))
+    await db_session.flush()
+    db_session.add(OrganizationMember(organization_id=b.id, broker_id=b.id, role="owner"))
     await db_session.commit()
     await db_session.refresh(b)
     return b
@@ -470,6 +480,7 @@ async def test_10_delivery_receipt_lifecycle(db_session: AsyncSession, broker_a:
         conversation_id=conv.id,
         lead_id=conv.lead_id,
         channel="whatsapp",
+        provider_name="whatsapp_cloud",
         direction="outbound",
         content="Here are the project brochures",
         sender_identifier="system",
@@ -487,6 +498,7 @@ async def test_10_delivery_receipt_lifecycle(db_session: AsyncSession, broker_a:
         external_message_id=wamid,
         status="delivered",
         provider_name="whatsapp_cloud",
+        organization_id=org_id,
     )
     assert res_deliv["status"] == "updated"
     assert res_deliv["new_status"] == "delivered"
@@ -501,6 +513,7 @@ async def test_10_delivery_receipt_lifecycle(db_session: AsyncSession, broker_a:
         external_message_id=wamid,
         status="read",
         provider_name="whatsapp_cloud",
+        organization_id=org_id,
     )
     assert res_read["status"] == "updated"
     assert res_read["new_status"] == "read"
@@ -546,6 +559,10 @@ async def test_12_outbound_dispatch_zero_fake_success(db_session: AsyncSession, 
         preferred_channel="whatsapp",
         control_mode="ai",
     )
+    db_session.add(Lead(id=uuid.UUID(conv.lead_id), organization_id=broker_a.id, broker_id=broker_a.id,
+                        phone="+919876500000", source="synthetic", status="active"))
+    db_session.add(CommunicationConsent(lead_id=conv.lead_id, organization_id=org_id,
+                                       channel="WHATSAPP", status="OPTED_IN"))
     db_session.add(conv)
     await db_session.flush()
 
@@ -579,6 +596,10 @@ async def test_13_outbound_transactional_outbox(db_session: AsyncSession, broker
         preferred_channel="whatsapp",
         control_mode="ai",
     )
+    db_session.add(Lead(id=uuid.UUID(conv.lead_id), organization_id=broker_a.id, broker_id=broker_a.id,
+                        phone="+919876511111", source="synthetic", status="active"))
+    db_session.add(CommunicationConsent(lead_id=conv.lead_id, organization_id=org_id,
+                                       channel="WHATSAPP", status="OPTED_IN"))
     db_session.add(conv)
     await db_session.flush()
 
@@ -655,6 +676,10 @@ async def test_15_ai_handoff_gate_blocks_autonomous_send(db_session: AsyncSessio
         preferred_channel="whatsapp",
         control_mode="ai",
     )
+    db_session.add(Lead(id=uuid.UUID(conv.lead_id), organization_id=broker_a.id, broker_id=broker_a.id,
+                        phone="+919876522222", source="synthetic", status="active"))
+    db_session.add(CommunicationConsent(lead_id=conv.lead_id, organization_id=org_id,
+                                       channel="WHATSAPP", status="OPTED_IN"))
     db_session.add(conv)
     await db_session.commit()
 

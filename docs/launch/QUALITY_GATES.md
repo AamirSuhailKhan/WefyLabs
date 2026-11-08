@@ -1,3 +1,26 @@
 # V6 quality gates
 
-No gate inherited PASS from V5. G01 current source verified at base 1179b24e2ea2613fcfe72837b809bbd1c41879a6; unrelated tracked change .vscode/settings.json preserved. G02 tenant, G03 matching/FX, G04 trust/erasure, G05 STOP, G06 receipts, G07 PostgreSQL bootstrap, G08 races, G09 billing, G10 evidence, G11 browser/build, G12 honest controls, G13 privacy/import/export, G14 accessibility, G15 restore, G16 security, G17 setup, G18 costs: UNKNOWN pending current execution. G19 legal/provider rights and G20 authorized live launch: EXTERNAL_BLOCKED.
+L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED. Local tests are not production verification. Updated 8 November 2026. Owner: V6 engineering. Source head: ba7dde19d55b1c0b54bb0d411de33d8e048a7f05; working increment is not committed yet. New evidence records also include a source hash.
+
+| Gate | Scope | Evidence state | Gate | Actual result / command | Artifact | Residual risk / next proof |
+|---|---|---|---|---|---|---|
+| G01 | Workspace/source | TEST_VERIFIED | PASS | git status / rev-parse; ba7dde1 and working increment | [WORKLOG.md](WORKLOG.md) | Unrelated settings/audit files preserved; current source hashes added to new runs |
+| G02 | Tenant/role boundaries | PARTIAL | OPEN | 37 V6 synthetic regressions pass, real JWT HTTP and PostgreSQL where named | [evidence/v6-communication-checkpoint.json](evidence/v6-communication-checkpoint.json) | Only named matching/inventory/compliance/calendar/contact surfaces; whole API matrix remains |
+| G03 | Hard filters/FX | TEST_VERIFIED | PASS scoped | Strict eligibility and dated/missing/stale FX cases pass | [evidence/p0-calendar-membership-postgres.json](evidence/p0-calendar-membership-postgres.json) | No market/provider FX feed live verified; other recommendation engine contracts pending |
+| G04 | Security/erasure truth | TEST_VERIFIED | PASS scoped | UNKNOWN certifications and PARTIAL erasure assertions pass | [evidence/v6-communication-checkpoint.json](evidence/v6-communication-checkpoint.json) | Complete erasure across linked records/providers remains open |
+| G05 | All-path STOP/consent | PARTIAL | OPEN | Signed STOP, queued manual suppression, claim-gap STOP and restart pass | [evidence/send-fence-crash-v2.json](evidence/send-fence-crash-v2.json) | Remaining legacy send/notification entry points and policy adapters require audit |
+| G06 | Provider/receipt contracts | PARTIAL | OPEN | Missing IDs/timeouts conservative; tenant/provider receipt binding tested | [evidence/provider-outcomes.json](evidence/provider-outcomes.json) | Latest broader suite in progress; live provider verification external |
+| G07 | PostgreSQL migrations/parity | PARTIAL | OPEN | Fresh pgvector PostgreSQL16 migrated to0058;410model tables | [evidence/postgres-schema.json](evidence/postgres-schema.json) | 493schema differences; defaults not compared |
+| G08 | Visit/unit races | PARTIAL | OPEN | Separate PG connections prove single calendar hold winner | [evidence/calendar-after-v2.json](evidence/calendar-after-v2.json) | Unit reservations and full booking lifecycle still require proof |
+| G09 | Entitlements/quotas | UNKNOWN | OPEN | Not currently verified | [TASKS.csv](TASKS.csv) | Billing truth, reservations and caps |
+| G10 | Outcome evidence | PARTIAL | OPEN | Booking labels do not assert buyer confirmation; no-show disabled | [evidence/calendar-boundary-after.json](evidence/calendar-boundary-after.json) | Independent buyer attendance and honest cohort report |
+| G11 | Frontend/browser workflow | UNKNOWN | OPEN | V5 frontend baseline is historical only | [TASKS.csv](TASKS.csv) | Current browser/API/worker/PG E2E and typecheck/lint/build |
+| G12 | Honest controls/metrics | PARTIAL | OPEN | Disabled Telegram/copilot/legacy sends return no fake IDs | [WORKLOG.md](WORKLOG.md) | Four screens, metrics and unfinished capability hiding |
+| G13 | Import/export/privacy | PARTIAL | OPEN | Local erasure suppression tested | [TASKS.csv](TASKS.csv) | Permissioned reversible import/export and linked erasure |
+| G14 | Mobile/accessibility | UNKNOWN | OPEN | Not currently verified | [TASKS.csv](TASKS.csv) | Responsive keyboard/a11y checks |
+| G15 | Restore/rollback | UNKNOWN | OPEN | Not currently executed | [TASKS.csv](TASKS.csv) | Disposable backup/restore and rollback drills |
+| G16 | Security/dependencies | PARTIAL | OPEN | Named P0 repairs; scoped F lint passes | [WORKLOG.md](WORKLOG.md) | Full current suite/security scan and shipping route scope |
+| G17 | Repeatable setup | PARTIAL | OPEN | Owned loopback PG/Redis bootstrap; pinned vector image | [../..//scripts/launch/local_services.py](../..//scripts/launch/local_services.py) | Clean clone/setup rehearsal and schema parity |
+| G18 | Usage/cost economics | UNKNOWN | OPEN | No measured customer/provider usage | [TASKS.csv](TASKS.csv) | Synthetic quotas and explicit scenario assumptions |
+| G19 | Rights/legal/provider readiness | EXTERNAL_BLOCKED | BLOCKED | No authorization/credentials/counsel proof | [BLOCKERS.md](BLOCKERS.md) | Real permissions, provider acceptance, selected-market legal review |
+| G20 | Live launch | EXTERNAL_BLOCKED | BLOCKED | No deployment/customer contact/payment authorized | [BLOCKERS.md](BLOCKERS.md) | Separate explicit authorization after independent local work |

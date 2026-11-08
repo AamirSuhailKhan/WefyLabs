@@ -13,9 +13,7 @@ opt-out / denial / revocation on any channel still blocks first-party contact to
 import logging
 from typing import Tuple, Optional
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select
 
-from app.models.follow_up_models import CommunicationConsent
 from app.modules.sales_action.taxonomies import CommunicationChannel, ConsentStatus
 
 logger = logging.getLogger(__name__)
@@ -45,50 +43,9 @@ class ConsentGuard:
         Evaluates consent for outbound communication.
         Returns (is_permitted, consent_status, reason_if_blocked).
         """
-        ch_str = channel.value.upper()
-
-        # Check global opt-out first
-        stmt_optout = select(CommunicationConsent).where(
-            CommunicationConsent.lead_id == lead_id,
-            CommunicationConsent.organization_id == organization_id,
-            CommunicationConsent.status.in_(["OPTED_OUT", "DENIED", "REVOKED"])
+        from app.modules.global_.consent.effective import effective_consent
+        allowed, status, reason = await effective_consent(
+            self.db, lead_id, organization_id, channel, purpose,
+            allow_first_party=True, direct_inquiry=is_direct_customer_inquiry,
         )
-        res_opt = await self.db.execute(stmt_optout)
-        opt_record = res_opt.scalars().first()
-        if opt_record:
-            status = ConsentStatus.REVOKED if opt_record.status == "REVOKED" else ConsentStatus.DENIED
-            return False, status, f"Customer communication is blocked (status: {opt_record.status})."
-
-        # Check channel-specific consent record
-        stmt_ch = select(CommunicationConsent).where(
-            CommunicationConsent.lead_id == lead_id,
-            CommunicationConsent.organization_id == organization_id,
-            CommunicationConsent.channel == ch_str,
-            CommunicationConsent.purpose.in_([purpose, "ALL"]),
-        )
-        res_ch = await self.db.execute(stmt_ch)
-        consents = res_ch.scalars().all()
-        # A pending/expired record cannot be hidden behind another granted purpose.
-        consent = next((row for row in consents if (row.status or "").upper() not in ("OPTED_IN", "GRANTED")), None)
-        consent = consent or next(iter(consents), None)
-
-        if not consent:
-            if ch_str in FIRST_PARTY_CHANNELS:
-                # First-party in-product surface: no marketing opt-in required.
-                return True, ConsentStatus.GRANTED, None
-            if is_direct_customer_inquiry:
-                # Direct customer initiated inquiry allows initial transactional response
-                return True, ConsentStatus.GRANTED, None
-            return False, ConsentStatus.UNKNOWN, f"No explicit opt-in consent recorded for channel '{ch_str}'."
-
-        c_status = (consent.status or "").upper()
-        if c_status in ("OPTED_OUT", "DENIED"):
-            return False, ConsentStatus.DENIED, f"Customer explicitly denied consent for channel '{ch_str}'."
-        elif c_status == "REVOKED":
-            return False, ConsentStatus.REVOKED, f"Customer revoked consent for channel '{ch_str}'."
-        elif c_status == "EXPIRED":
-            return False, ConsentStatus.EXPIRED, f"Customer consent expired for channel '{ch_str}'."
-        elif c_status in ("OPTED_IN", "GRANTED"):
-            return True, ConsentStatus.GRANTED, None
-
-        return False, ConsentStatus.UNKNOWN, f"Unverified consent state '{c_status}' for channel '{ch_str}'."
+        return allowed, ConsentStatus(status), reason

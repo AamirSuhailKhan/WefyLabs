@@ -24,7 +24,7 @@ from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional, Tuple
 
 from fastapi import HTTPException, status
-from sqlalchemy import select, and_, or_, desc, update
+from sqlalchemy import select, and_, or_, desc
 from sqlalchemy.dialects.postgresql import insert as postgresql_insert
 from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -46,21 +46,13 @@ from app.models.communication_models import (
     ConversationMemoryFact,
     MemoryProvenanceEnum,
     CanonicalSenderType,
-    CanonicalMessageType,
-    CanonicalMessageStatus,
     validate_message_status_transition,
 )
 from app.models.conversation import Conversation as LegacyConversation
 from app.models.global_models import ProviderConfiguration
 from app.models.organization import OrganizationMember
 from app.modules.communication.channel_manager.manager import get_channel_manager
-from app.modules.communication.channels.gate import ensure_channel_sendable, ChannelNotSendableError
 from app.modules.communication.channels.enums import Channel
-from app.modules.communication.provider_adapters.base_provider import (
-    OutboundMessageDTO,
-    ProviderResponse,
-    ProviderStatusEnum,
-)
 
 logger = logging.getLogger("wefylabs.communication.canonical")
 
@@ -293,6 +285,13 @@ class CanonicalCommunicationService:
         # ── Stage 8: Lead Resolution ─────────────────────────────────────────
         lead = await self._resolve_or_create_lead(db, org_id, broker, normalized_phone, identity.id)
 
+        # STOP is persisted in the same transaction as the authenticated inbound
+        # event, before any asynchronous intelligence or reply can be scheduled.
+        from app.modules.conversation_intelligence.intent_extractor import OPT_OUT_PATTERNS
+        if any(re.search(pattern, raw_text, re.IGNORECASE) for pattern in OPT_OUT_PATTERNS):
+            from app.modules.global_.consent.withdrawal import suppress_contact
+            await suppress_contact(db, lead.id, org_id)
+
         # ── Stage 9: Canonical Conversation & Message Persistence ────────────
         conversation, is_new_conv = await self._resolve_or_create_conversation(
             db, org_id, identity.id, str(lead.id), "whatsapp", normalized_phone
@@ -407,6 +406,10 @@ class CanonicalCommunicationService:
         """
         if not external_message_id:
             return {"status": "ignored", "reason": "Missing external_message_id"}
+        if not organization_id:
+            return {"status": "ignored", "reason": "Verified organization binding is required"}
+
+        provider_name = {"whatsapp": "whatsapp_cloud", "meta": "whatsapp_cloud"}.get(provider_name, provider_name)
 
         canonical_status = status.lower()
 
@@ -417,15 +420,19 @@ class CanonicalCommunicationService:
                 ChannelMessage.provider_message_id == external_message_id,
             )
         )
-        if organization_id is not None:
-            stmt = stmt.where(ChannelMessage.organization_id == organization_id)
-        msg = (await db.execute(stmt)).scalars().first()
+        stmt = stmt.where(ChannelMessage.organization_id == organization_id,
+                          ChannelMessage.provider_name == provider_name)
+        matches = (await db.execute(stmt.with_for_update().execution_options(populate_existing=True).limit(2))).scalars().all()
+        msg = matches[0] if len(matches) == 1 else None
 
         if not msg:
             logger.warning(
                 f"[CanonicalComm] Delivery receipt for unknown message: {external_message_id} status={status}"
             )
             return {"status": "ignored", "reason": "Message not found"}
+
+        if (msg.delivery_status or "").lower() == canonical_status:
+            return {"status": "ignored", "reason": "Duplicate receipt"}
 
         # Validate canonical state machine transition (Section 9)
         if not validate_message_status_transition(msg.delivery_status, canonical_status):
@@ -477,7 +484,9 @@ class CanonicalCommunicationService:
                 "error": error_data,
             },
             status=OutboxStatus.PENDING,
-            idempotency_key=f"outbox_status_{external_message_id}_{canonical_status}",
+            idempotency_key="receipt:" + hashlib.sha256(
+                f"{organization_id}:{provider_name}:{external_message_id}:{canonical_status}".encode()
+            ).hexdigest(),
         )
         db.add(outbox_event)
         await db.flush()
@@ -538,12 +547,12 @@ class CanonicalCommunicationService:
 
         # ── Stage 2: Channel Gate Check ──────────────────────────────────────
         canonical_channel = Channel.normalize(channel)
-        channel_gate_error: Optional[ChannelNotSendableError] = None
+        from app.modules.communication.contact_policy import validate_contact
         try:
-            await ensure_channel_sendable(canonical_channel)
-        except ChannelNotSendableError as exc:
-            channel_gate_error = exc
-
+            await validate_contact(db, conv.lead_id, organization_id, canonical_channel,
+                                   actor_id=sender_agent_id, recipient=recipient_identifier)
+        except ValueError as exc:
+            raise HTTPException(status_code=403, detail=str(exc)) from exc
         # ── Stage 3: AI Handoff & Loop Protection (Sections 20, 29, 57) ─────
         if sender_type == CanonicalSenderType.AI_AGENT:
             if conv.control_mode == "human":
@@ -608,159 +617,35 @@ class CanonicalCommunicationService:
                 detail=f"No recipient identifier available for channel {channel}",
             )
 
-        now = datetime.now(timezone.utc)
-        provider = self._channel_manager.get_provider(canonical_channel.value)
+        try:
+            await validate_contact(db, conv.lead_id, organization_id, canonical_channel,
+                                   actor_id=sender_agent_id, recipient=recipient_identifier)
+        except ValueError as exc:
+            raise HTTPException(status_code=403, detail=str(exc)) from exc
 
-        # ── Stage 5: Message Creation with status QUEUED ─────────────────────
-        msg_id = str(uuid.uuid4())
-        msg = ChannelMessage(
-            id=msg_id,
-            organization_id=organization_id,
-            conversation_id=conv.id,
-            identity_id=conv.identity_id,
-            lead_id=conv.lead_id,
-            channel=canonical_channel.value,
-            provider_name=provider.provider_name,
-            direction="outbound",
-            message_type="template" if template_id else "text",
-            content=content,
-            recipient_identifier=recipient_identifier,
-            sender_identifier="system",
-            sender_name="AI Agent" if sender_type == CanonicalSenderType.AI_AGENT else "Human Agent",
-            sender_type=sender_type,
+        # Delegate to the same durable dispatcher used by background workers.
+        # It preserves accepted/unknown outcomes and does not retry ambiguous I/O.
+        from app.modules.communication.delivery_engine.engine import DeliveryEngine
+        from app.modules.communication.channels.status import provider_key_for
+        engine = DeliveryEngine(self._channel_manager)
+        provider_key = provider_key_for(canonical_channel)
+        if not provider_key:
+            raise HTTPException(status_code=400, detail="No outbound provider supports this channel")
+        msg = await engine.enqueue(
+            conversation=conv, content=content, channel=provider_key,
+            recipient_identifier=recipient_identifier, db=db,
             sent_by_ai=(sender_type == CanonicalSenderType.AI_AGENT),
-            sent_by_agent_id=sender_agent_id,
-            template_id=template_id,
-            delivery_status="queued",
-            idempotency_key=idempotency_key,
-            created_at=now,
-        )
-        db.add(msg)
-
-        # ── Stage 6: Transactional Outbox Event ──────────────────────────────
-        outbox_event = OutboxEvent(
-            event_id=str(uuid.uuid4()),
-            tenant_id=organization_id,
-            event_type="message.queued",
-            aggregate_type="conversation",
-            aggregate_id=conv.id,
-            payload={
-                "message_id": msg.id,
-                "conversation_id": conv.id,
-                "channel": canonical_channel.value,
-                "recipient": recipient_identifier,
-                "content": content,
-                "sender_type": sender_type,
-            },
-            status=OutboxStatus.PENDING,
-            idempotency_key=f"outbox_queued_{msg.id}",
-        )
-        db.add(outbox_event)
-
-        # Also register in OutboundQueue for background worker resilience
-        queue_item = OutboundQueue(
-            organization_id=organization_id,
-            message_id=msg.id,
-            channel=canonical_channel.value,
-            provider_name=provider.provider_name,
-            recipient_identifier=recipient_identifier,
-            payload={"content": content, "template_id": template_id},
-            status="pending",
+            sent_by_agent_id=sender_agent_id, template_id=template_id,
             idempotency_key=idempotency_key,
         )
-        db.add(queue_item)
+        msg.sender_type = sender_type
         await db.flush()
-
-        # ── Stage 7: Provider Dispatch with Zero-Fake-Success (Section 36) ────
-        outbound_dto = OutboundMessageDTO(
-            message_id=msg.id,
-            conversation_id=conv.id,
-            organization_id=organization_id,
-            channel=canonical_channel.value,
-            provider_name=provider.provider_name,
-            recipient_identifier=recipient_identifier,
-            content=content,
-            message_type="template" if template_id else "text",
-            template_id=template_id,
-        )
-
-        if channel_gate_error:
-            resp = ProviderResponse(
-                success=False,
-                error_code="CHANNEL_DISABLED",
-                error_message=str(channel_gate_error.reason),
-            )
-        else:
-            try:
-                resp: ProviderResponse = await provider.send(outbound_dto)
-            except Exception as exc:
-                logger.error(f"[CanonicalComm] Provider dispatch raised exception: {exc}")
-                resp = ProviderResponse(
-                    success=False,
-                    error_code="PROVIDER_EXCEPTION",
-                    error_message=str(exc),
-                )
-
-        # ── Stage 8: Update Message Status Truthfully ────────────────────────
-        if resp.success:
-            msg.delivery_status = "sent"
-            msg.provider_message_id = resp.provider_message_id
-            msg.external_message_id = resp.provider_message_id
-            msg.sent_at = datetime.now(timezone.utc)
-            queue_item.status = "sent"
-
-            # Audit record
-            db.add(DeliveryStatusRecord(
-                message_id=msg.id,
-                organization_id=organization_id,
-                status="sent",
-                provider_name=provider.provider_name,
-                provider_message_id=resp.provider_message_id,
-                latency_ms=resp.latency_ms,
-            ))
-            # Outbox sent event
-            db.add(OutboxEvent(
-                event_id=str(uuid.uuid4()),
-                tenant_id=organization_id,
-                event_type="message.sent",
-                aggregate_type="message",
-                aggregate_id=msg.id,
-                payload={"message_id": msg.id, "external_id": resp.provider_message_id},
-                status=OutboxStatus.PENDING,
-            ))
-        else:
-            msg.delivery_status = "failed"
-            msg.failed_at = datetime.now(timezone.utc)
-            msg.failure_reason = resp.error_message or resp.error_code or "Unknown failure"
-            queue_item.status = "failed"
-            queue_item.last_error = msg.failure_reason
-
-            db.add(DeliveryStatusRecord(
-                message_id=msg.id,
-                organization_id=organization_id,
-                status="failed",
-                provider_name=provider.provider_name,
-                error_code=resp.error_code,
-                error_message=resp.error_message,
-            ))
-            db.add(OutboxEvent(
-                event_id=str(uuid.uuid4()),
-                tenant_id=organization_id,
-                event_type="message.failed",
-                aggregate_type="message",
-                aggregate_id=msg.id,
-                payload={"message_id": msg.id, "error": resp.error_message},
-                status=OutboxStatus.PENDING,
-            ))
-
-        conv.last_message_at = datetime.now(timezone.utc)
-        conv.last_message_preview = content[:120]
+        queue_item = await db.scalar(select(OutboundQueue).where(
+            OutboundQueue.organization_id == organization_id, OutboundQueue.message_id == msg.id,
+        ))
+        await engine.process_queue_item(queue_item, db)
         await db.commit()
-
-        logger.info(
-            f"[CanonicalComm] Outbound dispatch complete: msg_id={msg.id} "
-            f"status={msg.delivery_status} external_id={msg.provider_message_id}"
-        )
+        await db.refresh(msg)
         return msg
 
     # ═════════════════════════════════════════════════════════════════════════

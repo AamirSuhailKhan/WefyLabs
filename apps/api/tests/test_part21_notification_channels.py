@@ -53,7 +53,7 @@ async def test_email_channel_adapter_returns_false_when_unconfigured():
 
 
 @pytest.mark.asyncio
-async def test_email_channel_adapter_success_when_configured():
+async def test_email_channel_adapter_unavailable_without_canonical_contact_even_if_configured():
     adapter = EmailChannelAdapter()
     payload = NotificationPayload(
         recipient_id="user@example.com",
@@ -75,8 +75,8 @@ async def test_email_channel_adapter_success_when_configured():
 
     with patch("app.modules.communication.channel_manager.manager.get_channel_manager", return_value=mock_mgr):
         result = await adapter.send(payload)
-        assert result is True
-        mock_provider.send.assert_called_once()
+        assert result is False
+        mock_provider.send.assert_not_awaited()
 
 
 @pytest.mark.asyncio
@@ -102,7 +102,7 @@ async def test_whatsapp_channel_adapter_returns_false_when_unconfigured():
 
 
 @pytest.mark.asyncio
-async def test_whatsapp_channel_adapter_success_when_configured():
+async def test_whatsapp_channel_adapter_unavailable_without_canonical_contact_even_if_configured():
     adapter = WhatsAppChannelAdapter()
     payload = NotificationPayload(
         recipient_id="+971501234567",
@@ -124,8 +124,8 @@ async def test_whatsapp_channel_adapter_success_when_configured():
 
     with patch("app.modules.communication.channel_manager.manager.get_channel_manager", return_value=mock_mgr):
         result = await adapter.send(payload)
-        assert result is True
-        mock_provider.send.assert_called_once()
+        assert result is False
+        mock_provider.send.assert_not_awaited()
 
 
 @pytest.mark.asyncio

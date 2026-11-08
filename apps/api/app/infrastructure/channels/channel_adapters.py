@@ -15,12 +15,8 @@ class WhatsAppAdapter(IChannelAdapter):
         attachments: Optional[List[Dict[str, Any]]] = None
     ) -> Dict[str, Any]:
         # Outbound WhatsApp payload
-        return {
-            "status": "success",
-            "provider": "whatsapp_meta",
-            "recipient": recipient_identifier,
-            "message_id": f"wamid_{recipient_identifier[:6]}_123"
-        }
+        return {"status": "unavailable", "error_code": "CANONICAL_CONTACT_REQUIRED",
+                "message_id": None, "provider_called": False}
 
 class EmailAdapter(IChannelAdapter):
     """Omnichannel Email Adapter (SMTP / SendGrid / AWS SES)."""
@@ -34,12 +30,8 @@ class EmailAdapter(IChannelAdapter):
         content: str,
         attachments: Optional[List[Dict[str, Any]]] = None
     ) -> Dict[str, Any]:
-        return {
-            "status": "success",
-            "provider": "email_smtp",
-            "recipient": recipient_identifier,
-            "message_id": f"msg_email_{recipient_identifier.split('@')[0]}_456"
-        }
+        return {"status": "unavailable", "error_code": "CANONICAL_CONTACT_REQUIRED",
+                "message_id": None, "provider_called": False}
 
 class SMSAdapter(IChannelAdapter):
     """SMS Messaging Adapter (Twilio / Infobip)."""
@@ -53,12 +45,8 @@ class SMSAdapter(IChannelAdapter):
         content: str,
         attachments: Optional[List[Dict[str, Any]]] = None
     ) -> Dict[str, Any]:
-        return {
-            "status": "success",
-            "provider": "sms_twilio",
-            "recipient": recipient_identifier,
-            "message_id": f"SM_{recipient_identifier[:6]}_789"
-        }
+        return {"status": "unavailable", "error_code": "CANONICAL_CONTACT_REQUIRED",
+                "message_id": None, "provider_called": False}
 
 class VoiceCallAdapter(IChannelAdapter):
     """Twilio Voice / WebRTC Call Adapter."""
@@ -72,11 +60,8 @@ class VoiceCallAdapter(IChannelAdapter):
         content: str,
         attachments: Optional[List[Dict[str, Any]]] = None
     ) -> Dict[str, Any]:
-        return {
-            "status": "initiated",
-            "provider": "voice_twilio",
-            "call_sid": f"CA_{recipient_identifier[:6]}_999"
-        }
+        return {"status": "unavailable", "error_code": "CANONICAL_CONTACT_REQUIRED",
+                "message_id": None, "provider_called": False}
 
 class ChannelAdapterFactory:
     """Factory resolving the target channel adapter dynamically."""
