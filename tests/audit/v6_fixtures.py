@@ -2,12 +2,16 @@
 import os
 import uuid
 from datetime import UTC, date, datetime, timedelta
+from urllib.parse import urlsplit
 
 import httpx
 import jwt
-from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
-if os.environ.get('ENV') != 'testing' or os.environ.get('DATABASE_URL') != 'sqlite+aiosqlite:///:memory:':
+DB_URL=os.environ.get('DATABASE_URL','')
+POSTGRES=(os.environ.get('V6_LOCAL_POSTGRES_ALLOWED')=='1' and urlsplit(DB_URL).hostname=='127.0.0.1'
+          and urlsplit(DB_URL).path=='/wefylabs_v6')
+if os.environ.get('ENV') != 'testing' or not (DB_URL=='sqlite+aiosqlite:///:memory:' or POSTGRES):
     raise RuntimeError('Use scripts/launch/run_tests.py in the isolated synthetic environment')
 
 from app.config import settings
@@ -20,18 +24,27 @@ from app.models.property_models import PropertyListing
 
 
 class TenantFixture:
+    def __init__(self, transactional=True):
+        self.transactional = transactional
+
     async def setup(self):
-        self.engine = create_async_engine('sqlite+aiosqlite:///:memory:')
-        async with self.engine.begin() as conn:
-            await conn.run_sync(Base.metadata.create_all)
-        self.db = async_sessionmaker(self.engine, expire_on_commit=False)()
+        self.engine = create_async_engine(DB_URL)
+        if not POSTGRES:
+            async with self.engine.begin() as conn:
+                await conn.run_sync(Base.metadata.create_all)
+        if POSTGRES and self.transactional:
+            self.connection = await self.engine.connect()
+            self.transaction = await self.connection.begin()
+            self.db = AsyncSession(bind=self.connection, join_transaction_mode='create_savepoint', expire_on_commit=False)
+        else:
+            self.db = async_sessionmaker(self.engine, expire_on_commit=False)()
         self.a, self.b = uuid.uuid4(), uuid.uuid4()
         self.project_b, self.book_b = uuid.uuid4(), uuid.uuid4()
         self.properties = [uuid.uuid4(), uuid.uuid4()]
         self.db.add_all([Organization(id=self.a,name='Synthetic A',slug=f'a-{self.a}'),
                          Organization(id=self.b,name='Synthetic B',slug=f'b-{self.b}'),
-                         Broker(id=self.a,name='Synthetic A',email='a@example.invalid'),
-                         Broker(id=self.b,name='Synthetic B',email='b@example.invalid')])
+                         Broker(id=self.a,name='Synthetic A',email=f'a-{self.a}@example.invalid'),
+                         Broker(id=self.b,name='Synthetic B',email=f'b-{self.b}@example.invalid')])
         await self.db.flush()
         self.db.add(RealEstateProject(id=self.project_b,organization_id=self.b,broker_id=self.b,
                                      project_code='B-PRIVATE',project_name='Synthetic B private project'))
@@ -54,6 +67,12 @@ class TenantFixture:
 
     async def teardown(self):
         app.dependency_overrides.clear()
-        await self.client.aclose()
-        await self.db.close()
-        await self.engine.dispose()
+        if getattr(self, 'client', None) is not None:
+            await self.client.aclose()
+        if getattr(self, 'db', None) is not None:
+            await self.db.close()
+        if getattr(self, 'transaction', None) is not None:
+            await self.transaction.rollback()
+            await self.connection.close()
+        if getattr(self, 'engine', None) is not None:
+            await self.engine.dispose()

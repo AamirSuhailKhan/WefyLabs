@@ -120,9 +120,9 @@ class CompatibilityScorer:
 
     def _score_budget(self, prop: PropertyListing, buyer: BuyerProfile) -> float:
         """Scores budget alignment in normalized FX AED."""
-        prop_aed, _ = self.fx_converter.convert_to_aed(prop.price, prop.currency)
-        max_b_aed, _ = self.fx_converter.convert_to_aed(buyer.max_budget, buyer.currency)
-        min_b_aed, _ = self.fx_converter.convert_to_aed(buyer.min_budget, buyer.currency)
+        prop_aed, _ = self.fx_converter.convert(prop.price, prop.currency, buyer.currency)
+        max_b_aed = buyer.max_budget
+        min_b_aed = buyer.min_budget
 
         if max_b_aed <= 0:
             return 80.0

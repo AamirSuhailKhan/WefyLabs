@@ -18,6 +18,7 @@ def main():
     parser.add_argument('--pattern', default='test_v6_security.py')
     parser.add_argument('--label', required=True)
     parser.add_argument('--child', action='store_true')
+    parser.add_argument('--postgres', action='store_true')
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     if args.child:
@@ -33,6 +34,11 @@ def main():
         empty = Path(temp)/'empty.env'
         empty.write_text('', encoding='utf-8')
         env = dict(clean_environment(), ENV_FILE=str(empty))
+        if args.postgres:
+            from local_services import start
+            start()
+            runtime=json.loads((ROOT/'docs/launch/runtime.local.json').read_text(encoding='utf-8'))
+            env.update(DATABASE_URL=runtime['database_url'],REDIS_URL=runtime['redis_url'],V6_LOCAL_POSTGRES_ALLOWED='1')
         result = subprocess.run([sys.executable, str(Path(__file__).resolve()), '--child', '--pattern', args.pattern, '--label', args.label],
                                 cwd=temp, env=env, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=600, check=False)
         log = result.stdout+result.stderr

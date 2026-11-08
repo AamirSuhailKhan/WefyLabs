@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 import logging
 
 from app.modules.global_.currencies.money import Money
+from app.modules.global_.currencies.fx_snapshot import FXSnapshot
 
 logger = logging.getLogger(__name__)
 
@@ -33,31 +34,14 @@ class DecimalCurrencyConverter:
     Decimal-safe financial conversion service for property recommendations.
     """
 
-    def __init__(self, rates_override: Optional[Dict[str, Decimal]] = None):
-        self.rates = rates_override or DEFAULT_RATES_TO_AED_DECIMAL.copy()
+    def __init__(self, rates_override: Optional[Dict[str, Decimal]] = None, *, observed_at=None, source=None, valid_until=None):
+        self.snapshot = FXSnapshot(rates_override, observed_at=observed_at, source=source, valid_until=valid_until)
+        self.rates = self.snapshot.rates
 
     def convert_to_aed(self, money: Money) -> Money:
         """Converts Money instance into AED with Decimal precision."""
-        curr = money.currency_code.upper()
-        if curr == "AED":
-            return money
-
-        rate = self.rates.get(curr, Decimal("1.0"))
-        aed_amount = money.amount * rate
-        return Money(aed_amount.quantize(Decimal("0.01")), "AED")
+        return self.snapshot.convert(money, "AED")[0]
 
     def convert(self, money: Money, target_currency: str) -> Money:
         """Converts Money instance into target currency."""
-        curr = money.currency_code.upper()
-        target = target_currency.upper()
-
-        if curr == target:
-            return money
-
-        aed_money = self.convert_to_aed(money)
-        if target == "AED":
-            return aed_money
-
-        target_rate = self.rates.get(target, Decimal("1.0"))
-        target_amount = aed_money.amount / target_rate
-        return Money(target_amount.quantize(Decimal("0.01")), target)
+        return self.snapshot.convert(money, target_currency)[0]

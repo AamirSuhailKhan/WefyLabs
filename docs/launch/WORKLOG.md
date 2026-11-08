@@ -5,3 +5,11 @@
 ## First security/trust increment
 
 Reproduced comparison read, foreign price-book write and unsupported trust responses with3tests/6assertion failures. Fixed server-derived tenant predicates, all-or-nothing comparisons including legacy aliases, draft/parent/unit price-book checks, UNKNOWN security evidence, truthful PARTIAL erasure with local email removal/soft suppression and consent withdrawal. Removed fabricated audit-on-read. Retests caught and corrected status-constraint and UUID-type errors. Final security-after-v3:3passed; existing related API suites:13passed. Erasure remains PARTIAL for linked systems/legal retention/providers; no certification or production validation. Next: matching/FX correctness and adjacent ownership tests.
+
+## Tenant adjacency, strict matching and actual PostgreSQL
+
+Commit49320a2 repairs foreign profiles, reverse listing/lead exposure, feedback writes and price-book parent scoping. Four adjacent regressions passed. Matching red4 failures became5 unit passes and2 real PostgreSQL HTTP passes; combined14 V6 tests passed after isolating known synthetic rate fixtures and PostgreSQL savepoints. Existing related34 tests passed (matching-final-related.xml). Hard constraints do not reintroduce rejected listings, FX snapshots require dated provenance, stale/unknown FX blocks affordability, AED normalization is null when unknown, unsupported confidence is null, simulations no longer persist buyer overrides. No default market rate is trusted.
+
+Docker Desktop started locally. Labelled loopback PostgreSQL16/Redis7 created from free local Docker images; plain Postgres lacked required vector extension. A separate pinned pgvector/Postgres16 instance migrated from zero to0058 with410model tables present (411includingAlembic). Prior partially migrated instance retained, no records dropped. Schema comparison reports493 differences (mostly indexes/legacy columns); parity NOT green, defaults not yet compared. Runtime credentials remain ignored in runtime.local.json.
+
+Calendar baseline3tests/7failures reproduced overlapping holds on separate PostgreSQL connections and fabricated Microsoft outcomes. After per-broker row locking and provider fail-closed changes,3tests passed; API idempotency and unvalidated no-show checks in progress. No hosted/provider/customer action performed.

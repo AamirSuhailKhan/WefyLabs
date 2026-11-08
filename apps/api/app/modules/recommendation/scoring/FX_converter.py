@@ -8,6 +8,8 @@ Base anchor currency: AED (United Arab Emirates Dirham).
 import logging
 from typing import Any, Dict, Optional, Tuple
 from datetime import datetime, timezone
+from app.modules.global_.currencies.fx_snapshot import FXSnapshot
+from app.modules.global_.currencies.money import Money
 
 logger = logging.getLogger(__name__)
 
@@ -27,69 +29,24 @@ class FXConverter:
     Multi-currency normalization service with strict audit provenance.
     """
 
-    def __init__(self, rates_override: Optional[Dict[str, float]] = None):
-        self.rates = rates_override or DEFAULT_FX_RATES_TO_AED.copy()
+    def __init__(self, rates_override: Optional[Dict[str, float]] = None, *, observed_at=None, source=None, valid_until=None):
+        self.snapshot = FXSnapshot(rates_override, observed_at=observed_at, source=source, valid_until=valid_until)
+        self.rates = self.snapshot.rates
+
+    def convert_money(self, amount, from_currency, to_currency):
+        return self.snapshot.convert(Money.of(amount, from_currency), to_currency)
 
     def convert_to_aed(self, amount: float, from_currency: str) -> Tuple[float, Dict[str, Any]]:
         """
         Converts any supported currency amount into AED.
         """
-        curr = from_currency.upper().strip()
-        if curr not in self.rates:
-            logger.warning(f"[FX_CONVERTER] Unsupported currency '{curr}'. Marking conversion uncertain.")
-            # Fallback: assume AED if unknown, with zero confidence
-            return amount, {
-                "original_amount": amount,
-                "original_currency": curr,
-                "normalized_amount_aed": amount,
-                "fx_rate": 1.0,
-                "fx_source": "FALLBACK_UNKNOWN_CURRENCY",
-                "fx_timestamp": datetime.now(timezone.utc).isoformat(),
-                "confidence": 0.0
-            }
-
-        rate = self.rates[curr]
-        amount_aed = amount * rate
-
-        return amount_aed, {
-            "original_amount": amount,
-            "original_currency": curr,
-            "normalized_amount_aed": round(amount_aed, 2),
-            "fx_rate": rate,
-            "fx_source": "BEETLELABS_CENTRAL_BANK_CACHE",
-            "fx_timestamp": datetime.now(timezone.utc).isoformat(),
-            "confidence": 1.0
-        }
+        value, metadata = self.convert_money(amount, from_currency, "AED")
+        metadata["normalized_amount_aed"] = str(value.amount)
+        return float(value.amount), metadata
 
     def convert(self, amount: float, from_currency: str, to_currency: str) -> Tuple[float, Dict[str, Any]]:
         """
         Converts between any two supported currencies via AED anchor.
         """
-        from_curr = from_currency.upper().strip()
-        to_curr = to_currency.upper().strip()
-
-        if from_curr == to_curr:
-            return amount, {
-                "original_amount": amount,
-                "original_currency": from_curr,
-                "converted_amount": amount,
-                "target_currency": to_curr,
-                "fx_rate": 1.0,
-                "fx_timestamp": datetime.now(timezone.utc).isoformat()
-            }
-
-        amount_aed, metadata = self.convert_to_aed(amount, from_curr)
-        if to_curr == "AED":
-            return amount_aed, metadata
-
-        target_rate = self.rates.get(to_curr, 1.0)
-        converted_amount = amount_aed / target_rate
-
-        return converted_amount, {
-            "original_amount": amount,
-            "original_currency": from_curr,
-            "converted_amount": round(converted_amount, 2),
-            "target_currency": to_curr,
-            "fx_rate": metadata["fx_rate"] / target_rate,
-            "fx_timestamp": metadata["fx_timestamp"]
-        }
+        value, metadata = self.convert_money(amount, from_currency, to_currency)
+        return float(value.amount), metadata

@@ -10,6 +10,7 @@ Pipeline:
 import time
 import logging
 import uuid
+from types import SimpleNamespace
 from typing import Dict, Any, Optional, List
 from datetime import datetime, timezone
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -18,6 +19,9 @@ from sqlalchemy import select
 from app.models.property_models import PropertyListing
 from app.models.lead import Lead
 from app.infrastructure.security.tenant_scope import tenant_owned
+from app.modules.global_.currencies.money import FXUnavailableError
+from app.modules.global_.currencies.exchange_rate_service import ExchangeRateService
+from app.modules.recommendation.scoring.FX_converter import FXConverter
 from app.models.recommendation_models import (
     Recommendation, RecommendationItem, RecommendationScore, RecommendationExplanation, RecommendationHistory
 )
@@ -75,6 +79,11 @@ class PropertyRecommendationService:
         )
 
         # Apply simulation budget overrides if provided
+        if dto.override_budget is not None or dto.override_currency is not None:
+            # Evaluate an independent view; never persist a what-if into buyer requirements.
+            fields = ({attr.key: getattr(buyer_profile, attr.key) for attr in buyer_profile.__mapper__.column_attrs}
+                      if hasattr(buyer_profile, "__mapper__") else vars(buyer_profile).copy())
+            buyer_profile = SimpleNamespace(**fields)
         if dto.override_budget is not None:
             buyer_profile.max_budget = dto.override_budget
         if dto.override_currency is not None:
@@ -86,6 +95,18 @@ class PropertyRecommendationService:
             limit=dto.top_k * 4,
             filter_overpriced=dto.filter_overpriced
         )
+        currencies = {buyer_profile.currency, *(prop.currency for prop in raw_candidates)} - {"AED"}
+        rates, observed, sources = {}, [], []
+        for currency in currencies:
+            rate = await ExchangeRateService(self.db).get_rate(currency, "AED")
+            if rate.status == "OK" and not rate.is_stale:
+                rates[currency] = rate.rate
+                observed.append(rate.valid_from)
+                sources.append(rate.provider)
+        fx = FXConverter(rates, observed_at=min(observed) if observed else None,
+                         source=";".join(sorted(set(sources))) or None)
+        self.hard_constraints.fx_converter = fx
+        self.scorer.fx_converter = fx
 
         # ── Step 3: Hard Constraint Filtering ────────────────────────────────
         valid_candidates, rejected_log = self.hard_constraints.filter_candidates(
@@ -94,8 +115,7 @@ class PropertyRecommendationService:
             override_budget=dto.override_budget
         )
 
-        # Safety Fallback: If strict hard filters eliminate all candidates, fall back to raw candidates
-        eval_candidates = valid_candidates if valid_candidates else raw_candidates
+        eval_candidates = valid_candidates
 
         # ── Step 4: 8-Dimensional Compatibility Scoring ──────────────────────
         scored_items: List[Dict[str, Any]] = []
@@ -124,6 +144,10 @@ class PropertyRecommendationService:
             rank_pos: int = item.get("rank_position", 1)
 
             exp = self.explanation_builder.build_explanation(prop, buyer_profile, score, breakdown, rec_type)
+            try:
+                normalized_price, fx_metadata = self.hard_constraints.fx_converter.convert_to_aed(prop.price, prop.currency)
+            except FXUnavailableError:
+                normalized_price, fx_metadata = None, {"status": "FX_UNAVAILABLE"}
 
             item_dto = RecommendationItemDTO(
                 property_id=str(prop.id),
@@ -132,11 +156,12 @@ class PropertyRecommendationService:
                 match_score=score,
                 conversion_relevance_score=round(score * 0.95, 1),
                 commercial_priority_score=round(score * 0.90, 1),
-                recommendation_confidence=0.95,
+                recommendation_confidence=None,
                 title=prop.title,
                 price=prop.price,
                 currency=prop.currency,
-                normalized_price_aed=prop.price,
+                normalized_price_aed=normalized_price,
+                fx_metadata=fx_metadata,
                 built_up_area_sqft=prop.built_up_area_sqft,
                 bedrooms=prop.bedrooms,
                 bathrooms=prop.bathrooms,
@@ -164,8 +189,8 @@ class PropertyRecommendationService:
             buyer_profile_version="v1.0",
             total_candidates_retrieved=len(raw_candidates),
             filtered_candidates_count=len(valid_candidates),
-            recommendation_mode="hybrid_matching",
-            active_model_version="v1.0.0"
+            recommendation_mode="simulation" if dto.override_budget is not None or dto.override_currency is not None else "deterministic_matching",
+            active_model_version="rules-v6-uncalibrated"
         )
         self.db.add(rec_session)
         await self.db.commit()
@@ -181,8 +206,8 @@ class PropertyRecommendationService:
             lead_id=dto.lead_id,
             total_candidates_retrieved=len(raw_candidates),
             filtered_candidates_count=len(valid_candidates),
-            recommendation_mode="hybrid_matching",
-            active_model_version="v1.0.0",
+            recommendation_mode=rec_session.recommendation_mode,
+            active_model_version=rec_session.active_model_version,
             items=final_item_dtos
         )
 
@@ -222,7 +247,7 @@ class PropertyRecommendationService:
                 "locality": prop.locality,
                 "project_name": prop.project_name,
                 "amenities": prop.amenities or [],
-                "estimated_annual_roi_yield_pct": prop.estimated_annual_roi_yield_pct or 6.5,
+                "estimated_annual_roi_yield_pct": prop.estimated_annual_roi_yield_pct,
                 "status": prop.status
             })
 

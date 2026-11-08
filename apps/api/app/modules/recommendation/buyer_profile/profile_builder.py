@@ -52,7 +52,7 @@ class BuyerProfileBuilder:
             return profile
 
         # Extract budget fields
-        max_budget = float(lead.budget_max or lead.budget_min or 5000000)
+        max_budget = float(lead.budget_max or 0)
         min_budget = float(lead.budget_min or 0)
         target_budget = (max_budget + min_budget) / 2.0 if min_budget > 0 else max_budget
 
@@ -63,7 +63,7 @@ class BuyerProfileBuilder:
             lead_id=str(lead.id),
             broker_id=str(lead.broker_id),
             organization_id=organization_id,
-            country="India" if currency == "INR" else "UAE",
+            country=lead.country_code or "UNKNOWN",
             currency=currency,
             target_budget=target_budget,
             max_budget=max_budget,

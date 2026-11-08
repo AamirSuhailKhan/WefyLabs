@@ -18,10 +18,10 @@ from decimal import Decimal
 from typing import Optional, Dict, Tuple
 
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select, and_, desc, func
+from sqlalchemy import select, and_, or_, desc, func
 
 from app.models.global_models import ExchangeRate, ExchangeRateSnapshot
-from app.modules.global_.currencies.money import Money, MoneyConversionResult, FXUnavailableError
+from app.modules.global_.currencies.money import Money, MoneyConversionResult, FXUnavailableError, FINANCIAL_ROUNDING
 
 logger = logging.getLogger(__name__)
 
@@ -239,7 +239,7 @@ class ExchangeRateService:
             )
 
         converted_amount = (money.amount * rate_result.rate).quantize(
-            Decimal("0.01"), rounding=Decimal("1")
+            Decimal("0.01"), rounding=FINANCIAL_ROUNDING
         )
         converted = Money(converted_amount, to_currency.upper())
 
@@ -270,7 +270,7 @@ class ExchangeRateService:
             )
 
         converted_amount = (money.amount * rate_result.rate).quantize(
-            Decimal("0.01"), rounding=Decimal("1")
+            Decimal("0.01"), rounding=FINANCIAL_ROUNDING
         )
         return MoneyConversionResult(
             original=money,
@@ -346,18 +346,29 @@ class ExchangeRateService:
         return new_rate
 
     async def _get_rate_from_db(self, base: str, quote: str) -> Optional[ExchangeRate]:
+        now = datetime.now(timezone.utc)
         stmt = (
             select(ExchangeRate)
             .where(and_(
                 ExchangeRate.base_currency == base,
                 ExchangeRate.quote_currency == quote,
                 ExchangeRate.is_active == True,
+                ExchangeRate.valid_from <= now,
+                ExchangeRate.valid_from >= now - timedelta(minutes=RATE_STALE_THRESHOLD_MINUTES),
+                or_(ExchangeRate.valid_until.is_(None), ExchangeRate.valid_until > now),
+                ExchangeRate.rate > 0,
             ))
             .order_by(desc(ExchangeRate.valid_from))
             .limit(1)
         )
         result = await self._db.execute(stmt)
-        return result.scalar_one_or_none()
+        row = result.scalar_one_or_none()
+        if row is not None:
+            if not row.rate.is_finite():
+                return None
+            if row.valid_from.tzinfo is None:
+                row.valid_from = row.valid_from.replace(tzinfo=timezone.utc)
+        return row
 
     async def _get_nearest_snapshot(
         self, base: str, quote: str, target_date: date, window_days: int = 7

@@ -11,7 +11,7 @@ class RecommendationRequestDTO(BaseModel):
     top_k: int = Field(10, ge=1, le=50, description="Number of recommendations requested")
     include_tradeoffs: bool = Field(True, description="Include trade-offs and agent talking points")
     filter_overpriced: bool = Field(False, description="Exclude listings marked as overpriced by AI AVM")
-    override_budget: Optional[float] = Field(None, description="Optional simulation budget override")
+    override_budget: Optional[float] = Field(None, gt=0, allow_inf_nan=False, description="Optional simulation budget override")
     override_currency: Optional[str] = Field(None, description="Optional simulation currency override")
 
 
@@ -33,16 +33,19 @@ class RecommendationItemDTO(BaseModel):
     match_score: float
     conversion_relevance_score: float
     commercial_priority_score: float
-    recommendation_confidence: float
+    recommendation_confidence: Optional[float] = Field(None, description="Uncalibrated heuristic; no probability is asserted")
+    score_basis: str = "UNCALIBRATED_HEURISTIC"
     title: str
     price: float
     currency: str
-    normalized_price_aed: float
+    normalized_price_aed: Optional[float] = None
+    fx_metadata: Dict[str, Any] = Field(default_factory=dict)
+    inventory_evidence_status: str = "LISTING_RECORD_ONLY"
     built_up_area_sqft: float
     bedrooms: int
     bathrooms: int
-    city: str
-    locality: str
+    city: Optional[str] = None
+    locality: Optional[str] = None
     project_name: Optional[str] = None
     building_name: Optional[str] = None
     amenities: List[str] = []

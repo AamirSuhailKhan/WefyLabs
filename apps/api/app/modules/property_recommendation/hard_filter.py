@@ -45,7 +45,7 @@ class HardConstraintEngine:
         target_currency = requirements.currency.upper()
 
         # Hard budget ceiling using Decimal
-        hard_ceiling_decimal = Decimal(str(max_budget)) * Decimal(str(1.0 + (flexibility_pct / 100.0))) if max_budget > 0 else Decimal("0")
+        hard_ceiling_decimal = Decimal(str(max_budget or 0))
 
         for prop in candidates:
             reasons = []
@@ -54,9 +54,13 @@ class HardConstraintEngine:
             prop_status = (prop.status or "").lower()
             if prop_status not in ("available", "active", "ready"):
                 reasons.append(f"Status is '{prop.status}', expected active/available")
+            if not hard_ceiling_decimal.is_finite() or hard_ceiling_decimal <= 0:
+                reasons.append("PRICE_OR_BUDGET_UNKNOWN: positive finite budget required")
+            if prop.price is None or not Decimal(str(prop.price)).is_finite() or Decimal(str(prop.price)) <= 0:
+                reasons.append("PRICE_OR_BUDGET_UNKNOWN: positive finite price required")
 
             # 2. Decimal-safe Budget Ceiling Check
-            if hard_ceiling_decimal > Decimal("0") and prop.price:
+            if hard_ceiling_decimal.is_finite() and hard_ceiling_decimal > Decimal("0") and prop.price:
                 try:
                     prop_curr = (getattr(prop, "currency_code", None) or getattr(prop, "currency", "AED")).upper()
                     prop_money = Money.of(prop.price, prop_curr)
@@ -75,9 +79,7 @@ class HardConstraintEngine:
                         )
                 except Exception as fx_err:
                     logger.warning(f"[HARD_FILTER] FX conversion check failed for property {prop.id}: {fx_err}")
-                    # Direct comparison fallback
-                    if prop.price > float(hard_ceiling_decimal):
-                        reasons.append(f"Price exceeds stated budget ceiling ({hard_ceiling_decimal:,.0f})")
+                    reasons.append("FX_UNAVAILABLE: affordability cannot be established")
 
             # 3. Bedroom Threshold Check
             if requirements.min_bedrooms and getattr(prop, "bedrooms", None) is not None:

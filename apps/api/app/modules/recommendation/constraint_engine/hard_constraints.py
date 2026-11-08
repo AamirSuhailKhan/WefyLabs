@@ -6,6 +6,7 @@ Properties violating hard constraints are eliminated before scoring.
 """
 
 import logging
+from decimal import Decimal, InvalidOperation
 from typing import Any, Dict, List, Optional, Tuple
 from app.models.property_models import PropertyListing
 from app.models.recommendation_models import BuyerProfile
@@ -35,27 +36,25 @@ class HardConstraintEngine:
         rejected_log: List[Dict[str, Any]] = []
 
         target_max_budget = override_budget if override_budget is not None else buyer_profile.max_budget
-        budget_flexibility_pct = buyer_profile.budget_flexibility_pct / 100.0
-        # Hard ceiling includes flexibility range (e.g. +10%)
-        hard_max_budget = target_max_budget * (1.0 + budget_flexibility_pct)
-
-        # Normalize hard budget ceiling into AED
-        hard_max_budget_aed, _ = self.fx_converter.convert_to_aed(hard_max_budget, buyer_profile.currency)
+        # A declared hard maximum is not expanded by a default flexibility heuristic.
+        hard_max_budget = Decimal(str(target_max_budget or 0))
 
         for prop in candidates:
             reasons = []
 
             # 1. Availability Status Check
-            if prop.status.lower() != "available":
+            if (prop.status or "").lower() != "available":
                 reasons.append(f"Status is '{prop.status}', expected 'available'")
 
             # 2. Budget Ceiling Check (using FX converted AED value)
-            prop_price_aed, _ = self.fx_converter.convert_to_aed(prop.price, prop.currency)
-            if hard_max_budget_aed > 0 and prop_price_aed > hard_max_budget_aed:
-                reasons.append(
-                    f"Price ({prop.price} {prop.currency} ~ {prop_price_aed:.0f} AED) "
-                    f"exceeds hard budget ceiling ({hard_max_budget_aed:.0f} AED)"
-                )
+            try:
+                price, _ = self.fx_converter.convert_money(prop.price, prop.currency, buyer_profile.currency)
+                if not hard_max_budget.is_finite() or hard_max_budget <= 0 or not price.amount.is_finite() or price.amount <= 0:
+                    reasons.append("PRICE_OR_BUDGET_UNKNOWN: positive finite amounts required")
+                elif price.amount > hard_max_budget:
+                    reasons.append("Price exceeds stated hard budget ceiling")
+            except Exception:
+                reasons.append("FX_UNAVAILABLE: affordability cannot be established")
 
             # 3. Bedroom Constraint Check
             if prop.bedrooms < buyer_profile.min_bedrooms:

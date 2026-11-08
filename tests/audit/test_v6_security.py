@@ -17,6 +17,7 @@ from v6_fixtures import TenantFixture
 class V6SecurityTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         self.f = TenantFixture()
+        self.addAsyncCleanup(self.f.teardown)
         await self.f.setup()
         self.lead = Lead(id=uuid.uuid4(), broker_id=self.f.a, organization_id=self.f.a,
                          name='Synthetic V6 subject', phone='+19995550111', email='erase@example.invalid', source='v6', status='active')
@@ -32,9 +33,6 @@ class V6SecurityTests(unittest.IsolatedAsyncioTestCase):
             self.f.db.add(PropertyListing(id=pid, organization_id=self.f.a, broker_id=self.f.a, title='A authorized listing',
                                           description='Synthetic', price=100, area_value=800, currency_code='INR'))
         await self.f.db.commit()
-
-    async def asyncTearDown(self):
-        await self.f.teardown()
 
     async def test_compare_all_foreign_mixed_aliases_and_authorized_positive(self):
         for alias in ['/api/v1/recommendations/compare', '/api/v1/v1/recommendations/compare']:

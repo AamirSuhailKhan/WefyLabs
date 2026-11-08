@@ -163,14 +163,14 @@ class TestBudgetAndCurrencySafety:
         assert total.currency_code == "AED"
 
     def test_fx_conversion_safety(self):
-        fx = DecimalCurrencyConverter()
+        fx = DecimalCurrencyConverter({"USD": Decimal("3.6725")}, observed_at=datetime.now(timezone.utc), source="SYNTHETIC_TEST_RATE")
         usd_money = Money(Decimal("100000.00"), "USD")
         conv = fx.convert(usd_money, "AED")
         assert conv.currency_code == "AED"
         assert conv.amount > Decimal("360000.00")
 
     def test_multi_currency_normalization(self):
-        fx = DecimalCurrencyConverter()
+        fx = DecimalCurrencyConverter({"INR": Decimal("0.0442")}, observed_at=datetime.now(timezone.utc), source="SYNTHETIC_TEST_RATE")
         inr_money = Money(Decimal("10000000.00"), "INR") # 1 Crore INR
         conv_aed = fx.convert(inr_money, "AED")
         assert conv_aed.currency_code == "AED"

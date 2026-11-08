@@ -14,6 +14,7 @@ from sqlalchemy import select, or_, and_
 from app.models.property_models import PropertyListing
 from app.models.recommendation_models import BuyerProfile
 from app.modules.recommendation.scoring.FX_converter import FXConverter
+from app.infrastructure.security.tenant_scope import tenant_owned
 
 logger = logging.getLogger(__name__)
 
@@ -43,7 +44,8 @@ class CandidateRetrievalService:
 
         conditions = [
             PropertyListing.deleted_at.is_(None),
-            PropertyListing.status == "available"
+            PropertyListing.status == "available",
+            tenant_owned(PropertyListing, buyer_profile.organization_id, buyer_profile.broker_id),
         ]
         if b_uuid:
             conditions.append(PropertyListing.broker_id == b_uuid)

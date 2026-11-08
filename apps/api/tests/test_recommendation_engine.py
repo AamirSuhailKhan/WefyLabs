@@ -11,6 +11,7 @@ Tests:
 
 import pytest
 import uuid
+from datetime import datetime, timezone
 from app.models.property_models import PropertyListing
 from app.models.recommendation_models import BuyerProfile
 from app.modules.recommendation.scoring.FX_converter import FXConverter
@@ -21,10 +22,11 @@ from app.modules.recommendation.explanation.explanation_builder import Explanati
 
 
 def test_fx_converter():
-    converter = FXConverter()
+    converter = FXConverter({"USD": 3.6725, "INR": 0.0442}, observed_at=datetime.now(timezone.utc), source="SYNTHETIC_TEST_RATE")
     amount_aed, meta = converter.convert_to_aed(100.0, "USD")
     assert amount_aed == pytest.approx(367.25, rel=1e-2)
-    assert meta["confidence"] == 1.0
+    assert meta["fx_source"] == "SYNTHETIC_TEST_RATE"
+    assert meta["status"] == "DATED_RATE"
 
     inr_aed, _ = converter.convert_to_aed(1000000.0, "INR") # 10 Lakhs INR
     assert inr_aed > 0

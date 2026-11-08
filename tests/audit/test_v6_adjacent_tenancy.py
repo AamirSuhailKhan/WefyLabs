@@ -19,6 +19,7 @@ from v6_fixtures import TenantFixture
 class AdjacentTenantTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         self.f = TenantFixture()
+        self.addAsyncCleanup(self.f.teardown)
         await self.f.setup()
         self.lead_a = Lead(id=uuid.uuid4(),broker_id=self.f.a,organization_id=self.f.a,phone='+19995550211',
                            source='v6',status='active',budget_max=100,budget_currency='INR')
@@ -28,9 +29,6 @@ class AdjacentTenantTests(unittest.IsolatedAsyncioTestCase):
         self.f.db.add(BuyerProfile(id=str(uuid.uuid4()),lead_id=str(self.lead_b.id),broker_id=str(self.f.b),
                                   organization_id=str(self.f.b),currency='INR',max_budget=100))
         await self.f.db.commit()
-
-    async def asyncTearDown(self):
-        await self.f.teardown()
 
     async def test_existing_foreign_profile_denied_before_read_or_create(self):
         builder=BuyerProfileBuilder(self.f.db)
