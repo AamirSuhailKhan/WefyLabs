@@ -1,0 +1,32 @@
+{
+  "commit_sha": "3695b4ff6321f984a807dd20598002ad8b7f6f94",
+  "source_sha256": "865bd36cb3f76994824b7ad0b73efedd80f70d493a78dded4bab9dc9cfa8f539",
+  "run_at_utc": "2026-11-08T16:15:17.378527+00:00",
+  "command": [
+    "C:\\Users\\aamir\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+    "-m",
+    "pytest",
+    "-q",
+    "--continue-on-collection-errors",
+    "--tb=short",
+    "--junitxml",
+    "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state\\docs\\launch\\evidence\\approval-existing-fixtures-v2.xml",
+    "--timeout",
+    "45",
+    "-n",
+    "4",
+    "--dist",
+    "loadfile",
+    "tests/test_part21_5_sales_action.py",
+    "tests/test_part21_6_communication_providers.py",
+    "tests/test_master_delivery_replay.py",
+    "tests/test_master_followup_metrics.py"
+  ],
+  "base_sha": "3695b4ff6321f984a807dd20598002ad8b7f6f94",
+  "scope": "Disposable current tracked/staged source copy; synthetic test env; Python external network denied",
+  "local_docx_dependency_reused": true,
+  "providers": "NOT LIVE VERIFIED",
+  "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "exit_code": 1,
+  "duration_seconds": 129.57
+}

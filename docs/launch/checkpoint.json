@@ -2,9 +2,9 @@
   "base_sha": "1179b24e2ea2613fcfe72837b809bbd1c41879a6",
   "branch": "launch/v6-hardening",
   "release": "L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED",
-  "current_task": "Finish synthetic API/worker/Redis/browser workflow; permissioned import; quotas; backend failure triage",
-  "next_command": "python scripts/launch/run_tests.py --pattern test_v6_*.py --label resume-recovery-postgres --postgres",
+  "current_task": "Run full current backend; durable quotas; restart/Redis drill; schema and security gates",
+  "next_command": "python scripts/launch/run_pytest.py --label backend-v6-current --workers 4",
   "authorization": "V6 local implementation adopted by user; external actions excluded",
-  "local_database": "Owned loopback pgvector PostgreSQL16 through0060;412model tables;493schema differences; Redis running",
-  "last_verified": "91 V6 PG tests;113 existing related pytest; frozen frontend typecheck/130specs/lint/build.0060 empty roundtrip;493schema differences still open"
+  "local_database": "Owned persistent labelled PostgreSQL16+pgvector at0060;412models/413tables;493schema differences; Redis7 persistent volume; no demo processes running",
+  "last_verified": "125 combined V6 PG;1additional worker scope;71qualification and57billing/sales existing tests;25production browser checks;6axe states0findings; final frozen typecheck/130specs/lint/build;413table restore/recovery"
 }

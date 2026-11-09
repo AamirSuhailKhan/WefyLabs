@@ -1,0 +1,8 @@
+{
+  "tests_run": 35,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "successful": true,
+  "scope": "Real local synthetic rows/HTTP where named; no production or provider calls"
+}

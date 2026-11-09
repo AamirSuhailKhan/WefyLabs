@@ -1,0 +1,396 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="29" skipped="0" tests="99" time="129.925" timestamp="2026-11-08T21:39:20.282582+05:30" hostname="LAPTOP-MCIDT71B"><testcase classname="tests.test_part21_6_communication_providers" name="test_provider_response_typed_statuses" time="0.008" /><testcase classname="tests.test_part21_6_communication_providers" name="test_provider_capabilities_declaration" time="0.005" /><testcase classname="tests.test_part21_6_communication_providers" name="test_provider_error_normalization_heuristics" time="0.005" /><testcase classname="tests.test_part21_6_communication_providers" name="test_inbound_message_dto_normalization" time="0.005" /><testcase classname="tests.test_part21_6_communication_providers" name="test_whatsapp_configuration_detection" time="0.005" /><testcase classname="tests.test_part21_6_communication_providers" name="test_email_smtp_configuration_detection" time="0.005" /><testcase classname="tests.test_part21_6_communication_providers" name="test_sms_gateway_configuration_detection" time="0.005" /><testcase classname="tests.test_part21_6_communication_providers" name="test_provider_config_service_redacted_health" time="0.006" /><testcase classname="tests.test_part21_6_communication_providers" name="test_whatsapp_send_unconfigured_fails_truthfully" time="0.008" /><testcase classname="tests.test_part21_6_communication_providers" name="test_whatsapp_send_successful_http_dispatch" time="0.013" /><testcase classname="tests.test_part21_6_communication_providers" name="test_whatsapp_send_rate_limit_error_handling" time="0.008" /><testcase classname="tests.test_part21_6_communication_providers" name="test_whatsapp_send_invalid_recipient_error_handling" time="0.008" /><testcase classname="tests.test_part21_6_communication_providers" name="test_whatsapp_delivery_status_webhook_parsing" time="0.006" /><testcase classname="tests.test_part21_6_communication_providers" name="test_email_send_unconfigured_fails_truthfully" time="0.006" /><testcase classname="tests.test_part21_6_communication_providers" name="test_email_send_invalid_recipient_format" time="0.009" /><testcase classname="tests.test_part21_6_communication_providers" name="test_email_send_successful_dispatch_with_message_id" time="0.015" /><testcase classname="tests.test_part21_6_communication_providers" name="test_email_send_authentication_failure" time="0.012" /><testcase classname="tests.test_part21_6_communication_providers" name="test_sms_send_unconfigured_fails_truthfully" time="0.006" /><testcase classname="tests.test_part21_6_communication_providers" name="test_sms_send_successful_http_dispatch" time="0.007" /><testcase classname="tests.test_part21_6_communication_providers" name="test_mock_sms_isolated_to_test_fixture" time="0.010" /><testcase classname="tests.test_part21_6_communication_providers" name="test_webchat_provider_session_management" time="0.007" /><testcase classname="tests.test_part21_5_sales_action" name="test_nba_qualified_lead_offers_viewing" time="7.145"><failure message="AssertionError: assert &lt;SalesActionStatus.HUMAN_REVIEW: 'HUMAN_REVIEW'&gt; in (&lt;SalesActionStatus.APPROVED: 'APPROVED'&gt;, &lt;SalesActionStatus.QUEUED: 'QUEUED'&gt;)&#10; +  where &lt;SalesActionStatus.HUMAN_REVIEW: 'HUMAN_REVIEW'&gt; = SalesActionDecisionDTO(action_id='454dfda7-61b9-4cd9-b42f-3da191b4901f', lead_id='f3b7789a-44b6-474b-acb7-54cdbc7c38af... tzinfo=datetime.timezone.utc), next_evaluation_at=datetime.datetime(2026, 11, 9, 5, 30, tzinfo=datetime.timezone.utc)).status">tests\test_part21_5_sales_action.py:183: in test_nba_qualified_lead_offers_viewing
+    assert decision.status in (SalesActionStatus.APPROVED, SalesActionStatus.QUEUED)
+E   AssertionError: assert &lt;SalesActionStatus.HUMAN_REVIEW: 'HUMAN_REVIEW'&gt; in (&lt;SalesActionStatus.APPROVED: 'APPROVED'&gt;, &lt;SalesActionStatus.QUEUED: 'QUEUED'&gt;)
+E    +  where &lt;SalesActionStatus.HUMAN_REVIEW: 'HUMAN_REVIEW'&gt; = SalesActionDecisionDTO(action_id='454dfda7-61b9-4cd9-b42f-3da191b4901f', lead_id='f3b7789a-44b6-474b-acb7-54cdbc7c38af... tzinfo=datetime.timezone.utc), next_evaluation_at=datetime.datetime(2026, 11, 9, 5, 30, tzinfo=datetime.timezone.utc)).status</failure></testcase><testcase classname="tests.test_master_delivery_replay" name="test_delayed_sales_action_replays_one_dispatchable_record_without_execution_time" time="6.919"><failure message="ValueError: PERSISTED_HUMAN_APPROVAL_REQUIRED">tests\test_master_delivery_replay.py:55: in test_delayed_sales_action_replays_one_dispatchable_record_without_execution_time
+    first = await delivery.execute_sales_action_delivery(decision, lead, broker)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\modules\communication\delivery_engine\real_delivery_engine.py:365: in execute_sales_action_delivery
+    return await self._record_scheduled_execution(
+app\modules\communication\delivery_engine\real_delivery_engine.py:913: in _record_scheduled_execution
+    await ApprovalStore(self.db).verify_dispatch(decision, broker.id, idempotency_key)
+app\modules\sales_action\approval_store.py:245: in verify_dispatch
+    raise ValueError('PERSISTED_HUMAN_APPROVAL_REQUIRED')
+E   ValueError: PERSISTED_HUMAN_APPROVAL_REQUIRED</failure></testcase><testcase classname="tests.test_master_workflow_actions" name="test_workflow_calendar_persists_one_real_booking_and_rejects_changed_replay" time="7.141"><failure message="KeyError: 'booking_id'">tests\test_master_workflow_actions.py:94: in test_workflow_calendar_persists_one_real_booking_and_rejects_changed_replay
+    assert repeated.result_data["booking_id"] == first.result_data["booking_id"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'booking_id'</failure></testcase><testcase classname="tests.test_part21_6_communication_providers" name="test_execution_time_consent_revocation_blocks_send" time="7.864" /><testcase classname="tests.test_part21_6_communication_providers" name="test_execution_time_terminal_lead_state_blocks_send" time="5.195" /><testcase classname="tests.test_master_workflow_actions" name="test_live_workflow_calendar_refuses_default_mock_and_foreign_inventory" time="5.744" /><testcase classname="tests.test_master_delivery_replay" name="test_delivery_replay_preserves_outcome_and_real_conversation_parent[failure-FAILED]" time="5.766"><failure message="AssertionError: assert &lt;SalesActionS...ED: 'BLOCKED'&gt; == &lt;SalesActionS...LED: 'FAILED'&gt;&#10;  &#10;  #x1B[0m#x1B[91m- FAILED#x1B[39;49;00m#x1B[90m#x1B[39;49;00m&#10;  #x1B[92m+ BLOCKED#x1B[39;49;00m#x1B[90m#x1B[39;49;00m">tests\test_master_delivery_replay.py:84: in test_delivery_replay_preserves_outcome_and_real_conversation_parent
+    assert first.status == repeat.status == status
+E   AssertionError: assert &lt;SalesActionS...ED: 'BLOCKED'&gt; == &lt;SalesActionS...LED: 'FAILED'&gt;
+E     
+E     #x1B[0m#x1B[91m- FAILED#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E     #x1B[92m+ BLOCKED#x1B[39;49;00m#x1B[90m#x1B[39;49;00m</failure></testcase><testcase classname="tests.test_part21_5_sales_action" name="test_nba_missing_required_facts_asks_qualification" time="5.804"><failure message="fastapi.exceptions.HTTPException: 403: Current organization membership is required.">tests\test_part21_5_sales_action.py:211: in test_nba_missing_required_facts_asks_qualification
+    decision = await service.evaluate_next_sales_action(str(lead.id), org_id, broker=broker)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\modules\sales_action\service.py:403: in evaluate_next_sales_action
+    decision = await ApprovalStore(self.db).propose(decision, broker.id if broker else lead.broker_id)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\modules\sales_action\approval_store.py:103: in propose
+    lead = await self.parent(decision.organization_id, decision.lead_id, actor_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\modules\sales_action\approval_store.py:62: in parent
+    raise HTTPException(403, 'Current organization membership is required.')
+E   fastapi.exceptions.HTTPException: 403: Current organization membership is required.</failure></testcase><testcase classname="tests.test_part21_6_communication_providers" name="test_execution_time_fatigue_limit_blocks_send" time="4.706" /><testcase classname="tests.test_master_workflow_actions" name="test_workflow_message_queues_once_and_records_only_actual_confirmed_contact" time="4.409"><failure message="AssertionError: {'status': 'FAILED', 'result_data': {}, 'error_message': 'Workflow action execution failed.', 'is_retryable': True, ...}&#10;assert 'FAILED' == 'SUCCESS'&#10;  &#10;  #x1B[0m#x1B[91m- SUCCESS#x1B[39;49;00m#x1B[90m#x1B[39;49;00m&#10;  #x1B[92m+ FAILED#x1B[39;49;00m#x1B[90m#x1B[39;49;00m">tests\test_master_workflow_actions.py:192: in test_workflow_message_queues_once_and_records_only_actual_confirmed_contact
+    assert first.status == "SUCCESS", first.to_dict()
+E   AssertionError: {'status': 'FAILED', 'result_data': {}, 'error_message': 'Workflow action execution failed.', 'is_retryable': True, ...}
+E   assert 'FAILED' == 'SUCCESS'
+E     
+E     #x1B[0m#x1B[91m- SUCCESS#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E     #x1B[92m+ FAILED#x1B[39;49;00m#x1B[90m#x1B[39;49;00m</failure></testcase><testcase classname="tests.test_master_delivery_replay" name="test_delivery_replay_preserves_outcome_and_real_conversation_parent[missing_receipt-HUMAN_REVIEW]" time="4.511"><failure message="AssertionError: assert &lt;SalesActionS...ED: 'BLOCKED'&gt; == &lt;SalesActionS...HUMAN_REVIEW'&gt;&#10;  &#10;  #x1B[0m#x1B[91m- HUMAN_REVIEW#x1B[39;49;00m#x1B[90m#x1B[39;49;00m&#10;  #x1B[92m+ BLOCKED#x1B[39;49;00m#x1B[90m#x1B[39;49;00m">tests\test_master_delivery_replay.py:84: in test_delivery_replay_preserves_outcome_and_real_conversation_parent
+    assert first.status == repeat.status == status
+E   AssertionError: assert &lt;SalesActionS...ED: 'BLOCKED'&gt; == &lt;SalesActionS...HUMAN_REVIEW'&gt;
+E     
+E     #x1B[0m#x1B[91m- HUMAN_REVIEW#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E     #x1B[92m+ BLOCKED#x1B[39;49;00m#x1B[90m#x1B[39;49;00m</failure></testcase><testcase classname="tests.test_part21_5_sales_action" name="test_nba_recommendations_available_sends_recommendations" time="4.535"><failure message="fastapi.exceptions.HTTPException: 403: Current organization membership is required.">tests\test_part21_5_sales_action.py:259: in test_nba_recommendations_available_sends_recommendations
+    decision = await service.evaluate_next_sales_action(str(lead.id), org_id, broker=broker)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\modules\sales_action\service.py:403: in evaluate_next_sales_action
+    decision = await ApprovalStore(self.db).propose(decision, broker.id if broker else lead.broker_id)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\modules\sales_action\approval_store.py:103: in propose
+    lead = await self.parent(decision.organization_id, decision.lead_id, actor_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\modules\sales_action\approval_store.py:62: in parent
+    raise HTTPException(403, 'Current organization membership is required.')
+E   fastapi.exceptions.HTTPException: 403: Current organization membership is required.</failure></testcase><testcase classname="tests.test_part21_6_communication_providers" name="test_execution_time_quiet_hours_reschedules_send" time="4.391"><failure message="ValueError: PERSISTED_HUMAN_APPROVAL_REQUIRED">tests\test_part21_6_communication_providers.py:742: in test_execution_time_quiet_hours_reschedules_send
+    result = await delivery_engine.execute_sales_action_delivery(
+app\modules\communication\delivery_engine\real_delivery_engine.py:365: in execute_sales_action_delivery
+    return await self._record_scheduled_execution(
+app\modules\communication\delivery_engine\real_delivery_engine.py:913: in _record_scheduled_execution
+    await ApprovalStore(self.db).verify_dispatch(decision, broker.id, idempotency_key)
+app\modules\sales_action\approval_store.py:245: in verify_dispatch
+    raise ValueError('PERSISTED_HUMAN_APPROVAL_REQUIRED')
+E   ValueError: PERSISTED_HUMAN_APPROVAL_REQUIRED</failure></testcase><testcase classname="tests.test_master_workflow_actions" name="test_workflow_message_denials_do_not_fabricate_a_queue_record[consent]" time="4.662" /><testcase classname="tests.test_master_delivery_replay" name="test_delivery_replay_preserves_outcome_and_real_conversation_parent[exception-HUMAN_REVIEW]" time="4.642"><failure message="AssertionError: assert &lt;SalesActionS...ED: 'BLOCKED'&gt; == &lt;SalesActionS...HUMAN_REVIEW'&gt;&#10;  &#10;  #x1B[0m#x1B[91m- HUMAN_REVIEW#x1B[39;49;00m#x1B[90m#x1B[39;49;00m&#10;  #x1B[92m+ BLOCKED#x1B[39;49;00m#x1B[90m#x1B[39;49;00m">tests\test_master_delivery_replay.py:84: in test_delivery_replay_preserves_outcome_and_real_conversation_parent
+    assert first.status == repeat.status == status
+E   AssertionError: assert &lt;SalesActionS...ED: 'BLOCKED'&gt; == &lt;SalesActionS...HUMAN_REVIEW'&gt;
+E     
+E     #x1B[0m#x1B[91m- HUMAN_REVIEW#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E     #x1B[92m+ BLOCKED#x1B[39;49;00m#x1B[90m#x1B[39;49;00m</failure></testcase><testcase classname="tests.test_part21_5_sales_action" name="test_nba_no_matching_properties_no_mock_fallback" time="4.606"><failure message="fastapi.exceptions.HTTPException: 403: Current organization membership is required.">tests\test_part21_5_sales_action.py:290: in test_nba_no_matching_properties_no_mock_fallback
+    decision = await service.evaluate_next_sales_action(str(lead.id), org_id, broker=broker)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\modules\sales_action\service.py:403: in evaluate_next_sales_action
+    decision = await ApprovalStore(self.db).propose(decision, broker.id if broker else lead.broker_id)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\modules\sales_action\approval_store.py:103: in propose
+    lead = await self.parent(decision.organization_id, decision.lead_id, actor_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\modules\sales_action\approval_store.py:62: in parent
+    raise HTTPException(403, 'Current organization membership is required.')
+E   fastapi.exceptions.HTTPException: 403: Current organization membership is required.</failure></testcase><testcase classname="tests.test_master_workflow_actions" name="test_workflow_message_denials_do_not_fabricate_a_queue_record[recipient]" time="4.357" /><testcase classname="tests.test_part21_6_communication_providers" name="test_execution_time_unapproved_action_blocks_send" time="4.551" /><testcase classname="tests.test_master_delivery_replay" name="test_delivery_replay_preserves_outcome_and_real_conversation_parent[sent-SENT]" time="4.418"><failure message="AssertionError: assert &lt;SalesActionS...ED: 'BLOCKED'&gt; == &lt;SalesActionS....SENT: 'SENT'&gt;&#10;  &#10;  #x1B[0m#x1B[91m- SENT#x1B[39;49;00m#x1B[90m#x1B[39;49;00m&#10;  #x1B[92m+ BLOCKED#x1B[39;49;00m#x1B[90m#x1B[39;49;00m">tests\test_master_delivery_replay.py:84: in test_delivery_replay_preserves_outcome_and_real_conversation_parent
+    assert first.status == repeat.status == status
+E   AssertionError: assert &lt;SalesActionS...ED: 'BLOCKED'&gt; == &lt;SalesActionS....SENT: 'SENT'&gt;
+E     
+E     #x1B[0m#x1B[91m- SENT#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E     #x1B[92m+ BLOCKED#x1B[39;49;00m#x1B[90m#x1B[39;49;00m</failure></testcase><testcase classname="tests.test_part21_5_sales_action" name="test_nba_human_request_trigger_escalates" time="4.451" /><testcase classname="tests.test_part21_6_communication_providers" name="test_idempotency_key_computation" time="0.006" /><testcase classname="tests.test_master_workflow_actions" name="test_workflow_message_denials_do_not_fabricate_a_queue_record[template]" time="4.582" /><testcase classname="tests.test_part21_6_communication_providers" name="test_duplicate_execution_returns_existing_result" time="4.292"><failure message="AssertionError: assert &lt;SalesActionS...ED: 'BLOCKED'&gt; == &lt;SalesActionS...UED: 'QUEUED'&gt;&#10;  &#10;  #x1B[0m#x1B[91m- QUEUED#x1B[39;49;00m#x1B[90m#x1B[39;49;00m&#10;  #x1B[92m+ BLOCKED#x1B[39;49;00m#x1B[90m#x1B[39;49;00m">tests\test_part21_6_communication_providers.py:858: in test_duplicate_execution_returns_existing_result
+    assert res1.status == SalesActionStatus.QUEUED
+E   AssertionError: assert &lt;SalesActionS...ED: 'BLOCKED'&gt; == &lt;SalesActionS...UED: 'QUEUED'&gt;
+E     
+E     #x1B[0m#x1B[91m- QUEUED#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E     #x1B[92m+ BLOCKED#x1B[39;49;00m#x1B[90m#x1B[39;49;00m</failure></testcase><testcase classname="tests.test_master_delivery_replay" name="test_delivery_replay_preserves_outcome_and_real_conversation_parent[accepted-QUEUED]" time="4.592"><failure message="AssertionError: assert &lt;SalesActionS...ED: 'BLOCKED'&gt; == &lt;SalesActionS...UED: 'QUEUED'&gt;&#10;  &#10;  #x1B[0m#x1B[91m- QUEUED#x1B[39;49;00m#x1B[90m#x1B[39;49;00m&#10;  #x1B[92m+ BLOCKED#x1B[39;49;00m#x1B[90m#x1B[39;49;00m">tests\test_master_delivery_replay.py:84: in test_delivery_replay_preserves_outcome_and_real_conversation_parent
+    assert first.status == repeat.status == status
+E   AssertionError: assert &lt;SalesActionS...ED: 'BLOCKED'&gt; == &lt;SalesActionS...UED: 'QUEUED'&gt;
+E     
+E     #x1B[0m#x1B[91m- QUEUED#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E     #x1B[92m+ BLOCKED#x1B[39;49;00m#x1B[90m#x1B[39;49;00m</failure></testcase><testcase classname="tests.test_part21_5_sales_action" name="test_nba_complaint_escalates" time="4.589" /><testcase classname="tests.test_part21_6_communication_providers" name="test_retry_policy_exponential_backoff_calculation" time="0.009" /><testcase classname="tests.test_part21_6_communication_providers" name="test_whatsapp_webhook_valid_signature_accepted" time="0.006" /><testcase classname="tests.test_part21_6_communication_providers" name="test_whatsapp_webhook_forged_signature_rejected" time="0.006" /><testcase classname="tests.test_master_workflow_actions" name="test_workflow_message_denials_do_not_fabricate_a_queue_record[channel]" time="3.507" /><testcase classname="tests.test_part21_6_communication_providers" name="test_duplicate_webhook_deduplication" time="3.470" /><testcase classname="tests.test_master_delivery_replay" name="test_delivery_rejects_foreign_parent_before_handoff_or_provider" time="3.402" /><testcase classname="tests.test_part21_5_sales_action" name="test_nba_price_negotiation_escalates" time="3.390" /><testcase classname="tests.test_master_workflow_actions" name="test_workflow_recommendation_returns_actual_empty_matches_after_hard_filter" time="3.174"><failure message="assert 1 == 0">tests\test_master_workflow_actions.py:272: in test_workflow_recommendation_returns_actual_empty_matches_after_hard_filter
+    assert result.result_data["recommended_properties_count"] == 0
+E   assert 1 == 0</failure></testcase><testcase classname="tests.test_part21_6_communication_providers" name="test_tenant_isolation_execution_scoping" time="3.080" /><testcase classname="tests.test_master_delivery_replay" name="test_terminal_status_cannot_hide_behind_new_pipeline_stage[converted-new]" time="3.173" /><testcase classname="tests.test_part21_5_sales_action" name="test_consent_unknown_blocks_automated_outreach" time="3.136" /><testcase classname="tests.test_part21_6_communication_providers" name="test_tenant_isolation_idempotency_key_partitioning" time="0.005" /><testcase classname="tests.test_part21_6_communication_providers" name="test_mask_org_id_cryptographic_hash" time="0.004" /><testcase classname="tests.test_part21_6_communication_providers" name="test_human_handoff_escalation_records_brief_truthfully" time="3.444" /><testcase classname="tests.test_master_followup_metrics" name="test_dashboard_uses_requested_member_tenant_and_counts_tasks_once" time="3.478"><failure message="sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id&#10;[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?), (?, ?, ?, ?, ?)]&#10;[parameters: ('ab02a1c19d9e4f6fac76140cfb3ce5d5', '350e61b2b359493582d192e994bae44d', 'agent', '2026-11-08 16:10:23.391062', '2026-11-08 16:10:23.391067', '28266ef0f5384b7c989e90d62c5d458e', '350e61b2b359493582d192e994bae44d', 'agent', '2026-11-08 16:10:23.391069', '2026-11-08 16:10:23.391070')]&#10;(Background on this error at: https://sqlalche.me/e/20/gkpj)">..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:2127: in _exec_insertmany_context
+    dialect.do_execute(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\default.py:952: in do_execute
+    cursor.execute(statement, parameters)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py:183: in execute
+    self._adapt_connection._handle_exception(error)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py:343: in _handle_exception
+    raise error
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py:165: in execute
+    self.await_(_cursor.execute(operation, parameters))
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:132: in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:196: in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\aiosqlite\cursor.py:40: in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\aiosqlite\cursor.py:32: in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\aiosqlite\core.py:160: in _execute
+    return await future
+           ^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\aiosqlite\core.py:63: in _connection_worker_thread
+    result = function()
+             ^^^^^^^^^^
+E   sqlite3.IntegrityError: UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id
+
+The above exception was the direct cause of the following exception:
+tests\test_master_followup_metrics.py:44: in test_dashboard_uses_requested_member_tenant_and_counts_tasks_once
+    await db_session.flush()
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\ext\asyncio\session.py:786: in flush
+    await greenlet_spawn(self.sync_session.flush, objects=objects)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:203: in greenlet_spawn
+    result = context.switch(value)
+             ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py:4353: in flush
+    self._flush(objects)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py:4488: in _flush
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py:4449: in _flush
+    flush_context.execute()
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\unitofwork.py:465: in execute
+    rec.execute(self)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\unitofwork.py:641: in execute
+    util.preloaded.orm_persistence.save_obj(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\persistence.py:94: in save_obj
+    _emit_insert_statements(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\persistence.py:1144: in _emit_insert_statements
+    result = connection.execute(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1421: in execute
+    return meth(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\sql\elements.py:526: in _execute_on_connection
+    return connection._execute_clauseelement(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1643: in _execute_clauseelement
+    ret = self._execute_context(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1846: in _execute_context
+    return self._exec_insertmany_context(dialect, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:2135: in _exec_insertmany_context
+    self._handle_dbapi_exception(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:2365: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:2127: in _exec_insertmany_context
+    dialect.do_execute(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\default.py:952: in do_execute
+    cursor.execute(statement, parameters)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py:183: in execute
+    self._adapt_connection._handle_exception(error)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py:343: in _handle_exception
+    raise error
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py:165: in execute
+    self.await_(_cursor.execute(operation, parameters))
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:132: in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:196: in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\aiosqlite\cursor.py:40: in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\aiosqlite\cursor.py:32: in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\aiosqlite\core.py:160: in _execute
+    return await future
+           ^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\aiosqlite\core.py:63: in _connection_worker_thread
+    result = function()
+             ^^^^^^^^^^
+E   sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id
+E   [SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?), (?, ?, ?, ?, ?)]
+E   [parameters: ('ab02a1c19d9e4f6fac76140cfb3ce5d5', '350e61b2b359493582d192e994bae44d', 'agent', '2026-11-08 16:10:23.391062', '2026-11-08 16:10:23.391067', '28266ef0f5384b7c989e90d62c5d458e', '350e61b2b359493582d192e994bae44d', 'agent', '2026-11-08 16:10:23.391069', '2026-11-08 16:10:23.391070')]
+E   (Background on this error at: https://sqlalche.me/e/20/gkpj)</failure></testcase><testcase classname="tests.test_master_delivery_replay" name="test_terminal_status_cannot_hide_behind_new_pipeline_stage[active-closed_won]" time="3.444" /><testcase classname="tests.test_part21_5_sales_action" name="test_consent_denied_blocks_outreach" time="3.442" /><testcase classname="tests.test_part21_6_communication_providers" name="test_sales_action_executor_truthful_failure_when_unconfigured" time="3.378"><failure message="AssertionError: assert &lt;SalesActionS...ED: 'BLOCKED'&gt; == &lt;SalesActionS...LED: 'FAILED'&gt;&#10;  &#10;  #x1B[0m#x1B[91m- FAILED#x1B[39;49;00m#x1B[90m#x1B[39;49;00m&#10;  #x1B[92m+ BLOCKED#x1B[39;49;00m#x1B[90m#x1B[39;49;00m">tests\test_part21_6_communication_providers.py:1079: in test_sales_action_executor_truthful_failure_when_unconfigured
+    assert result.status == SalesActionStatus.FAILED
+E   AssertionError: assert &lt;SalesActionS...ED: 'BLOCKED'&gt; == &lt;SalesActionS...LED: 'FAILED'&gt;
+E     
+E     #x1B[0m#x1B[91m- FAILED#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E     #x1B[92m+ BLOCKED#x1B[39;49;00m#x1B[90m#x1B[39;49;00m</failure></testcase><testcase classname="tests.test_master_delivery_replay" name="test_governance_denial_persists_audit_without_missing_helper" time="3.466" /><testcase classname="tests.test_part21_5_sales_action" name="test_consent_revoked_blocks_outreach" time="3.380" /><testcase classname="tests.test_master_followup_metrics" name="test_dashboard_counts_all_rows_while_bounding_display_lists" time="3.441"><failure message="sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id&#10;[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]&#10;[parameters: ('909c6edd330b4feca2af74e41ed11bf5', '6884f97c6da74186968d279c10c89117', 'agent', '2026-11-08 16:10:27.401670', '2026-11-08 16:10:27.401674')]&#10;(Background on this error at: https://sqlalche.me/e/20/gkpj)">..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1969: in _exec_single_context
+    self.dialect.do_execute(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\default.py:952: in do_execute
+    cursor.execute(statement, parameters)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py:183: in execute
+    self._adapt_connection._handle_exception(error)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py:343: in _handle_exception
+    raise error
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py:165: in execute
+    self.await_(_cursor.execute(operation, parameters))
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:132: in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:196: in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\aiosqlite\cursor.py:40: in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\aiosqlite\cursor.py:32: in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\aiosqlite\core.py:160: in _execute
+    return await future
+           ^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\aiosqlite\core.py:63: in _connection_worker_thread
+    result = function()
+             ^^^^^^^^^^
+E   sqlite3.IntegrityError: UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id
+
+The above exception was the direct cause of the following exception:
+tests\test_master_followup_metrics.py:87: in test_dashboard_counts_all_rows_while_bounding_display_lists
+    await db_session.commit()
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\ext\asyncio\session.py:999: in commit
+    await greenlet_spawn(self.sync_session.commit)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:203: in greenlet_spawn
+    result = context.switch(value)
+             ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py:2035: in commit
+    trans.commit(_to_root=True)
+&lt;string&gt;:2: in commit
+    ???
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\state_changes.py:137: in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py:1316: in commit
+    self._prepare_impl()
+&lt;string&gt;:2: in _prepare_impl
+    ???
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\state_changes.py:137: in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py:1290: in _prepare_impl
+    self.session.flush()
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py:4353: in flush
+    self._flush(objects)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py:4488: in _flush
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py:4449: in _flush
+    flush_context.execute()
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\unitofwork.py:465: in execute
+    rec.execute(self)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\unitofwork.py:641: in execute
+    util.preloaded.orm_persistence.save_obj(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\persistence.py:94: in save_obj
+    _emit_insert_statements(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\persistence.py:1234: in _emit_insert_statements
+    result = connection.execute(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1421: in execute
+    return meth(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\sql\elements.py:526: in _execute_on_connection
+    return connection._execute_clauseelement(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1643: in _execute_clauseelement
+    ret = self._execute_context(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1848: in _execute_context
+    return self._exec_single_context(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1988: in _exec_single_context
+    self._handle_dbapi_exception(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:2365: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1969: in _exec_single_context
+    self.dialect.do_execute(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\default.py:952: in do_execute
+    cursor.execute(statement, parameters)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py:183: in execute
+    self._adapt_connection._handle_exception(error)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py:343: in _handle_exception
+    raise error
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py:165: in execute
+    self.await_(_cursor.execute(operation, parameters))
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:132: in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:196: in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\aiosqlite\cursor.py:40: in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\aiosqlite\cursor.py:32: in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\aiosqlite\core.py:160: in _execute
+    return await future
+           ^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\aiosqlite\core.py:63: in _connection_worker_thread
+    result = function()
+             ^^^^^^^^^^
+E   sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id
+E   [SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]
+E   [parameters: ('909c6edd330b4feca2af74e41ed11bf5', '6884f97c6da74186968d279c10c89117', 'agent', '2026-11-08 16:10:27.401670', '2026-11-08 16:10:27.401674')]
+E   (Background on this error at: https://sqlalche.me/e/20/gkpj)</failure></testcase><testcase classname="tests.test_part21_5_sales_action" name="test_consent_granted_permits_outreach" time="2.749" /><testcase classname="tests.test_part21_5_sales_action" name="test_quiet_hours_in_hours_immediate_eligible" time="0.001" /><testcase classname="tests.test_part21_5_sales_action" name="test_quiet_hours_out_of_hours_scheduled_next_morning" time="0.001" /><testcase classname="tests.test_part21_5_sales_action" name="test_quiet_hours_timezone_resolution_phone_and_location" time="0.007" /><testcase classname="tests.test_master_followup_metrics" name="test_followup_analytics_uses_real_channels_reasons_and_fatigue" time="2.287" /><testcase classname="tests.test_part21_5_sales_action" name="test_fatigue_minimum_interval_between_messages" time="3.105" /><testcase classname="tests.test_master_followup_metrics" name="test_empty_and_running_sla_data_cannot_claim_full_compliance" time="4.363" /><testcase classname="tests.test_master_followup_metrics" name="test_inventory_sort_handles_missing_naive_and_offset_dates_and_honors_window" time="0.005" /><testcase classname="tests.test_part21_5_sales_action" name="test_fatigue_max_consecutive_unanswered_marks_dormant" time="4.055" /><testcase classname="tests.test_part21_5_sales_action" name="test_fatigue_inbound_response_resets_counters" time="1.995" /><testcase classname="tests.test_part21_5_sales_action" name="test_fatigue_score_calculation" time="1.908" /><testcase classname="tests.test_part21_5_sales_action" name="test_viewing_imminent_triggers_reminder" time="1.975"><failure message="fastapi.exceptions.HTTPException: 403: Current organization membership is required.">tests\test_part21_5_sales_action.py:647: in test_viewing_imminent_triggers_reminder
+    decision = await service.evaluate_next_sales_action(str(lead.id), org_id, broker=broker)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\modules\sales_action\service.py:403: in evaluate_next_sales_action
+    decision = await ApprovalStore(self.db).propose(decision, broker.id if broker else lead.broker_id)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\modules\sales_action\approval_store.py:103: in propose
+    lead = await self.parent(decision.organization_id, decision.lead_id, actor_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\modules\sales_action\approval_store.py:62: in parent
+    raise HTTPException(403, 'Current organization membership is required.')
+E   fastapi.exceptions.HTTPException: 403: Current organization membership is required.</failure></testcase><testcase classname="tests.test_part21_5_sales_action" name="test_viewing_completed_triggers_post_viewing_followup" time="1.845"><failure message="fastapi.exceptions.HTTPException: 403: Current organization membership is required.">tests\test_part21_5_sales_action.py:687: in test_viewing_completed_triggers_post_viewing_followup
+    decision = await service.evaluate_next_sales_action(str(lead.id), org_id, broker=broker)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\modules\sales_action\service.py:403: in evaluate_next_sales_action
+    decision = await ApprovalStore(self.db).propose(decision, broker.id if broker else lead.broker_id)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\modules\sales_action\approval_store.py:103: in propose
+    lead = await self.parent(decision.organization_id, decision.lead_id, actor_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\modules\sales_action\approval_store.py:62: in parent
+    raise HTTPException(403, 'Current organization membership is required.')
+E   fastapi.exceptions.HTTPException: 403: Current organization membership is required.</failure></testcase><testcase classname="tests.test_part21_5_sales_action" name="test_terminal_state_converted_stops_followup" time="1.703" /><testcase classname="tests.test_part21_5_sales_action" name="test_pause_and_resume_followup" time="2.670"><failure message="fastapi.exceptions.HTTPException: 403: Current organization membership is required.">tests\test_part21_5_sales_action.py:731: in test_pause_and_resume_followup
+    paused_state = await service.pause_follow_up(str(lead.id), org_id, broker=broker)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\modules\sales_action\service.py:554: in pause_follow_up
+    await self.cancel_sales_action("all", lead_id, organization_id, broker)
+app\modules\sales_action\service.py:498: in cancel_sales_action
+    return await ApprovalStore(self.db).cancel(organization_id, lead_id, action_id, broker.id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\modules\sales_action\approval_store.py:199: in cancel
+    await self.parent(organization_id, lead_id, actor_id)
+app\modules\sales_action\approval_store.py:62: in parent
+    raise HTTPException(403, 'Current organization membership is required.')
+E   fastapi.exceptions.HTTPException: 403: Current organization membership is required.</failure></testcase><testcase classname="tests.test_part21_5_sales_action" name="test_tenant_isolation_cross_tenant_nba_evaluation_denied" time="3.221" /><testcase classname="tests.test_part21_5_sales_action" name="test_tenant_isolation_cross_tenant_execution_denied" time="2.063" /><testcase classname="tests.test_part21_5_sales_action" name="test_tenant_isolation_cross_tenant_state_lookup_denied" time="1.699" /><testcase classname="tests.test_part21_5_sales_action" name="test_idempotent_evaluation_maintains_consistent_action" time="1.828"><failure message="fastapi.exceptions.HTTPException: 403: Current organization membership is required.">tests\test_part21_5_sales_action.py:821: in test_idempotent_evaluation_maintains_consistent_action
+    dec1 = await service.evaluate_next_sales_action(str(lead.id), org_id, broker=broker)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\modules\sales_action\service.py:403: in evaluate_next_sales_action
+    decision = await ApprovalStore(self.db).propose(decision, broker.id if broker else lead.broker_id)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\modules\sales_action\approval_store.py:103: in propose
+    lead = await self.parent(decision.organization_id, decision.lead_id, actor_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\modules\sales_action\approval_store.py:62: in parent
+    raise HTTPException(403, 'Current organization membership is required.')
+E   fastapi.exceptions.HTTPException: 403: Current organization membership is required.</failure></testcase><testcase classname="tests.test_part21_5_sales_action" name="test_duplicate_execution_protection" time="1.833"><failure message="fastapi.exceptions.HTTPException: 404: Review proposal not found. Generate a proposal before approval.">tests\test_part21_5_sales_action.py:849: in test_duplicate_execution_protection
+    res = await service.execute_sales_action("act-1", str(lead.id), org_id, custom_message="Test Msg", broker=broker)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\modules\sales_action\service.py:483: in execute_sales_action
+    decision, lead = await ApprovalStore(self.db).execution(
+app\modules\sales_action\approval_store.py:190: in execution
+    item, decision, lead = await self.load(organization_id, lead_id, action_id, actor_id)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\modules\sales_action\approval_store.py:147: in load
+    raise HTTPException(404, 'Review proposal not found. Generate a proposal before approval.')
+E   fastapi.exceptions.HTTPException: 404: Review proposal not found. Generate a proposal before approval.</failure></testcase><testcase classname="tests.test_part21_5_sales_action" name="test_cancel_action_updates_status" time="1.942"><failure message="fastapi.exceptions.HTTPException: 403: Current organization membership is required.">tests\test_part21_5_sales_action.py:878: in test_cancel_action_updates_status
+    cancel_res = await service.cancel_sales_action(exec_item.id, str(lead.id), org_id, broker=broker)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\modules\sales_action\service.py:498: in cancel_sales_action
+    return await ApprovalStore(self.db).cancel(organization_id, lead_id, action_id, broker.id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\modules\sales_action\approval_store.py:199: in cancel
+    await self.parent(organization_id, lead_id, actor_id)
+app\modules\sales_action\approval_store.py:62: in parent
+    raise HTTPException(403, 'Current organization membership is required.')
+E   fastapi.exceptions.HTTPException: 403: Current organization membership is required.</failure></testcase><testcase classname="tests.test_part21_5_sales_action" name="test_message_generation_prompt_injection_sanitized" time="0.002" /><testcase classname="tests.test_part21_5_sales_action" name="test_message_generation_grounded_in_verified_facts" time="0.003" /><testcase classname="tests.test_part21_5_sales_action" name="test_message_generation_multilingual_arabic_hindi_english" time="0.002" /><testcase classname="tests.test_part21_5_sales_action" name="test_truthful_execution_reporting_without_fabrication" time="1.778"><failure message="fastapi.exceptions.HTTPException: 404: Review proposal not found. Generate a proposal before approval.">tests\test_part21_5_sales_action.py:953: in test_truthful_execution_reporting_without_fabrication
+    res = await service.execute_sales_action("act-em", str(lead.id), org_id, custom_message="Email body", broker=broker)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\modules\sales_action\service.py:483: in execute_sales_action
+    decision, lead = await ApprovalStore(self.db).execution(
+app\modules\sales_action\approval_store.py:190: in execution
+    item, decision, lead = await self.load(organization_id, lead_id, action_id, actor_id)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\modules\sales_action\approval_store.py:147: in load
+    raise HTTPException(404, 'Review proposal not found. Generate a proposal before approval.')
+E   fastapi.exceptions.HTTPException: 404: Review proposal not found. Generate a proposal before approval.</failure></testcase><testcase classname="tests.test_part21_5_sales_action" name="test_human_handoff_generates_complete_sales_brief" time="1.740" /><testcase classname="tests.test_part21_5_sales_action" name="test_high_value_lead_triggers_human_approval_requirement" time="1.833" /><testcase classname="tests.test_part21_5_sales_action" name="test_qualification_conflict_triggers_human_handoff" time="1.725" /><testcase classname="tests.test_part21_5_sales_action" name="test_api_get_next_action" time="5.190"><failure message="assert 403 == 200&#10; +  where 403 = &lt;Response [403 Forbidden]&gt;.status_code">tests\test_part21_5_sales_action.py:1048: in test_api_get_next_action
+    assert resp.status_code == 200
+E   assert 403 == 200
+E    +  where 403 = &lt;Response [403 Forbidden]&gt;.status_code</failure></testcase><testcase classname="tests.test_part21_5_sales_action" name="test_api_evaluate_sales_action" time="2.960"><failure message="assert 403 == 200&#10; +  where 403 = &lt;Response [403 Forbidden]&gt;.status_code">tests\test_part21_5_sales_action.py:1083: in test_api_evaluate_sales_action
+    assert resp.status_code == 200
+E   assert 403 == 200
+E    +  where 403 = &lt;Response [403 Forbidden]&gt;.status_code</failure></testcase><testcase classname="tests.test_part21_5_sales_action" name="test_api_approve_and_execute_sales_action" time="2.518"><failure message="assert 404 == 200&#10; +  where 404 = &lt;Response [404 Not Found]&gt;.status_code">tests\test_part21_5_sales_action.py:1126: in test_api_approve_and_execute_sales_action
+    assert app_resp.status_code == 200
+E   assert 404 == 200
+E    +  where 404 = &lt;Response [404 Not Found]&gt;.status_code</failure></testcase><testcase classname="tests.test_part21_5_sales_action" name="test_api_follow_up_pause_and_resume" time="3.235"><failure message="assert 403 == 200&#10; +  where 403 = &lt;Response [403 Forbidden]&gt;.status_code">tests\test_part21_5_sales_action.py:1165: in test_api_follow_up_pause_and_resume
+    assert st_resp.status_code == 200
+E   assert 403 == 200
+E    +  where 403 = &lt;Response [403 Forbidden]&gt;.status_code</failure></testcase></testsuite></testsuites>

@@ -17,10 +17,14 @@ OUT=ROOT/'docs/launch/evidence'
 
 
 def snapshot_web(destination):
-    missing=subprocess.check_output(['git','ls-files','--others','--exclude-standard','apps/web/src'],cwd=ROOT,text=True).splitlines()
-    if missing:
-        raise RuntimeError('Stage new frontend source before frozen checks.')
+    extra=subprocess.check_output(['git','ls-files','--others','--exclude-standard','apps/web/src'],cwd=ROOT,text=True).splitlines()
     names=subprocess.check_output(['git','ls-files','-z','apps/web'],cwd=ROOT).decode().rstrip('\0').split('\0')
+    # Read-only inclusion prevents concurrent source additions from being omitted
+    # without staging or committing someone else's work. Never copy env/key/data
+    # files; only browser source/assets under src are eligible here.
+    names += [name for name in extra if Path(name).suffix.lower() in {'.ts','.tsx','.js','.jsx','.css','.svg','.json','.mjs','.html'}]
+    (destination).mkdir(parents=True,exist_ok=True)
+    (destination/'.v6-source-files.json').write_text(json.dumps(sorted(set(names))),encoding='utf-8')
     for name in names:
         original=ROOT/name
         if not original.is_file() or original.name.startswith('.env') or original.suffix == '.tsbuildinfo':

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { fetcher, getApiBase, getOrganizationId, getToken } from '@/lib/api-client';
+import PermissionedImport from './PermissionedImport';
 
 export type Contact = {
   id: string; name: string | null; status: string; pipeline_stage: string | null;
@@ -24,16 +25,18 @@ type Results = { cohort_start: string; cohort_end: string; as_of: string; defini
   contacts: number; messages_attempted: number; messages_accepted_only: number; messages_sent_or_better: number;
   messages_failed_or_suppressed: number; messages_unknown: number; contacts_with_confirmed_send: number;
   contacts_with_any_recorded_reply: number; booked_visits: number; buyer_confirmed_visits: number | null;
-  independently_verified_attendance: number | null; provider_cost: number | null; roi: number | null; limitations: string[] };
+  independently_verified_attendance: number | null; provider_cost: number | null; roi: number | null; limitations: string[];
+  is_demo_workspace: boolean; simulation: { messages_accepted: number; buyer_fixture_replies: number; booked_visits: number } };
 type Match = { property_id: string; title: string; price: number; currency: string; status: string;
   inventory_verified: boolean; why_matches: string[]; locality: string | null; city: string | null };
 
 async function request<T>(path: string, body?: object, signal?: AbortSignal): Promise<T> {
   return fetcher<T>(path, { method: body ? 'POST' : 'GET', body: body ? JSON.stringify(body) : undefined,
-    cache: 'no-store', signal });
+    cache: 'no-store', signal: signal ?? AbortSignal.timeout(20000) });
 }
 function message(error: unknown): string {
-  const value = error as { status?: number; message?: string };
+  const value = error as { status?: number; message?: string; name?: string };
+  if (value.name === 'AbortError' || value.name === 'TimeoutError') return 'The request timed out. Refresh the record before retrying; the server may have recorded the action.';
   if (value.status === 403) return 'Access denied. Your current workspace membership or role does not allow this action.';
   if (value.status === 404) return 'This record is unavailable in your current workspace. Return to the queue and refresh.';
   if (value.status === 409) return value.message || 'The record changed. Refresh and review the current version.';
@@ -96,10 +99,12 @@ export function Workspace({ title, eyebrow, children }: { title: string; eyebrow
 }
 export function QueueScreen() {
   const [search, setSearch] = useState(''); const [query, setQuery] = useState(''); const [page, setPage] = useState(1);
+  const [importOpen, setImportOpen] = useState(false);
   const { data, loading, error, reload } = useRecovery<Queue>(`/recovery/queue?q=${encodeURIComponent(query)}&page=${page}`);
   return <Workspace title="Every contact has a next step." eyebrow="01 / Owner recovery queue">
     <div className="rescue-toolbar"><form onSubmit={event => { event.preventDefault(); setPage(1); setQuery(search); }}><label htmlFor="recovery-search">Find a contact</label><div className="rescue-input-row"><input id="recovery-search" type="search" value={search} maxLength={100} onChange={event => setSearch(event.target.value)} placeholder="Name or phone" /><button type="submit">Search</button></div></form>
-      <div className="rescue-actions"><Link className="rescue-button secondary" href="/dashboard/lead-capture/import">Import permissioned CSV</Link><button className="secondary" onClick={reload}>Refresh</button></div></div>
+      <div className="rescue-actions"><button className="secondary" aria-expanded={importOpen} onClick={() => setImportOpen(value => !value)}>Import permissioned CSV</button><button className="secondary" onClick={reload}>Refresh</button></div></div>
+    {importOpen && <PermissionedImport onComplete={reload} />}
     <State loading={loading} error={error} reload={reload} />
     {data && <><div className="rescue-context"><span>{data.workspace.name} · {data.workspace.role}</span><Tag>{data.total} contacts in this view</Tag><Tag>{data.live_external_actions_enabled ? 'Live outreach enabled' : 'Live outreach paused'}</Tag><span>Updated {formatTime(data.as_of)}</span></div>
       {data.local_simulation_enabled && <p className="rescue-notice">Synthetic simulation workspace. Transport acknowledgements, contacts and visits here are simulated; no external messages are sent.</p>}
@@ -138,7 +143,7 @@ export function ReviewScreen({ leadId }: { leadId: string }) {
           <button className="secondary" disabled={busy} onClick={() => action(`/leads/${leadId}/follow-up/pause`, {}, 'Automated follow-up paused for this contact.')}>Pause follow-up</button></div>
         {!data.live_external_actions_enabled && <p className="rescue-note">Live outreach is paused. {data.local_simulation_enabled ? 'This demo can queue a clearly simulated acknowledgement only.' : 'Approval alone does not send a message.'}</p>}</section>
       <section className="rescue-panel"><div className="rescue-panel-heading"><h2>Property fit</h2><Tag>Recorded listing evidence</Tag></div><p>Matching does not independently verify price, availability or listing rights. Unknown exchange rates cannot establish affordability.</p>
-        <button className="secondary" disabled={busy} onClick={async () => { setBusy(true); setActionError(''); try { const value = await request<{ items: Match[] }>(`/leads/${leadId}/recommendations/generate`, {}); setMatches(value.items); } catch (error) { setActionError(message(error)); } finally { setBusy(false); } }}>Check eligible matches</button>
+        <button className="secondary" disabled={busy} onClick={async () => { setBusy(true); setActionError(''); try { const value = await request<{ items: Match[] }>(`/leads/${leadId}/recommendations/generate`, { lead_id: leadId }); setMatches(value.items); } catch (error) { setActionError(message(error)); } finally { setBusy(false); } }}>Check eligible matches</button>
         {matches?.length === 0 && <p className="rescue-empty">No eligible matches. Qualify missing requirements or update inventory; rejected properties are not substituted.</p>}
         {matches?.map(match => <article key={match.property_id} className="rescue-match"><h3>{match.title}</h3><p>{match.currency} {match.price.toLocaleString()} · {match.locality || match.city || 'Location unknown'}</p><Tag>{match.status}</Tag><Tag>{match.inventory_verified ? 'Evidence supplied' : 'Independent verification needed'}</Tag><ul>{match.why_matches.map(reason => <li key={reason}>{reason}</li>)}</ul><Link className="rescue-button secondary" href={`/dashboard/recovery/visits?lead=${leadId}&property=${match.property_id}`}>Plan a visit</Link></article>)}
         <h2 className="rescue-section-title">Contact need</h2><p>{data.lead.property_type || 'Property type unknown'} · {data.lead.locations.join(', ') || 'Location unknown'}</p><p>{data.lead.currency || 'Currency unknown'} {data.lead.budget_max?.toLocaleString() || 'Budget unknown'}</p></section></div>
@@ -203,11 +208,11 @@ export function ResultsScreen() {
     ['Contacts in cohort', data.contacts, 'Contacts created in the selected UTC date window'],
     ['Confirmed contact', data.contacts_with_confirmed_send, 'Distinct contacts with a recorded sent, delivered or read message'],
     ['Any buyer reply', data.contacts_with_any_recorded_reply, `Distinct contacts / ${data.contacts} cohort contacts; not attributed to outreach`],
-    ['Booked visits', data.booked_visits, 'Recorded appointments excluding cancelled appointments'],
+    ['Booked visits', data.booked_visits, 'Recorded appointments excluding cancelled and simulated appointments'],
     ['Buyer-confirmed visits', data.buyer_confirmed_visits, 'Requires separate buyer evidence'],
     ['Verified attendance', data.independently_verified_attendance, 'Requires independent attendance evidence'],
   ] : [];
   return <Workspace title="Numbers you can explain." eyebrow="04 / Results & trust"><form className="rescue-toolbar rescue-dates" onSubmit={event => { event.preventDefault(); setRange({ start, end }); }}><label htmlFor="cohort-start">Cohort start (UTC)<input id="cohort-start" type="date" required value={start} onChange={event => setStart(event.target.value)} /></label><label htmlFor="cohort-end">Cohort end (UTC)<input id="cohort-end" type="date" required value={end} min={start} onChange={event => setEnd(event.target.value)} /></label><button type="submit">Apply cohort</button><button type="button" className="secondary" disabled={!data || exporting} onClick={download}>Export aggregate CSV</button></form>
-    {exportError && <p role="alert" className="rescue-alert">{exportError}</p>}<State loading={loading} error={error} reload={reload} />{data && <><p className="rescue-note">{data.definitions} Updated {formatTime(data.as_of)}.</p><div className="rescue-metrics">{metrics.map(([label, value, basis]) => <section className="rescue-panel" key={label}><h2>{label}</h2><p className="rescue-number">{value == null ? 'Unknown' : value.toLocaleString()}</p><p>{basis}</p></section>)}</div><section className="rescue-panel"><h2>Message outcomes</h2><dl className="rescue-outcomes"><dt>Recorded outbound attempts</dt><dd>{data.messages_attempted}</dd><dt>Queued or accepted only</dt><dd>{data.messages_accepted_only}</dd><dt>Sent or better</dt><dd>{data.messages_sent_or_better}</dd><dt>Failed or suppressed</dt><dd>{data.messages_failed_or_suppressed}</dd><dt>Unconfirmed / needs reconciliation</dt><dd>{data.messages_unknown}</dd></dl><p>Provider cost: {data.provider_cost == null ? 'Unknown' : data.provider_cost}. Attributable ROI: {data.roi == null ? 'Not established' : data.roi}.</p><ul>{data.limitations.map(item => <li key={item}>{item}</li>)}</ul></section></>}
+    {exportError && <p role="alert" className="rescue-alert">{exportError}</p>}<State loading={loading} error={error} reload={reload} />{data && <>{data.is_demo_workspace && <p className="rescue-notice">Synthetic demo workspace. These records do not establish customer or market outcomes.</p>}<p className="rescue-note">{data.definitions} Updated {formatTime(data.as_of)}.</p><div className="rescue-metrics">{metrics.map(([label, value, basis]) => <section className="rescue-panel" key={label}><h2>{label}</h2><p className="rescue-number">{value == null ? 'Unknown' : value.toLocaleString()}</p><p>{basis}</p></section>)}</div><section className="rescue-panel"><h2>Message outcomes</h2><dl className="rescue-outcomes"><dt>Recorded outbound attempts</dt><dd>{data.messages_attempted}</dd><dt>Queued or accepted only</dt><dd>{data.messages_accepted_only}</dd><dt>Sent or better</dt><dd>{data.messages_sent_or_better}</dd><dt>Failed or suppressed</dt><dd>{data.messages_failed_or_suppressed}</dd><dt>Unconfirmed / needs reconciliation</dt><dd>{data.messages_unknown}</dd></dl><p>Provider cost: {data.provider_cost == null ? 'Unknown' : data.provider_cost}. Attributable ROI: {data.roi == null ? 'Not established' : data.roi}.</p><ul>{data.limitations.map(item => <li key={item}>{item}</li>)}</ul></section>{data.is_demo_workspace && <section className="rescue-panel"><h2>Local simulation evidence</h2><p>{data.simulation.messages_accepted} simulated acknowledgements · {data.simulation.buyer_fixture_replies} synthetic buyer replies · {data.simulation.booked_visits} simulated bookings.</p><p>These are excluded from real message and visit outcome counts. They do not establish delivery or attendance.</p></section>}</>}
   </Workspace>;
 }

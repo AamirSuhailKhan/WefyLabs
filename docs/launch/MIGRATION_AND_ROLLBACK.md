@@ -1,0 +1,29 @@
+# Local migration and recovery evidence
+
+Recorded 9 November 2026. L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED. All executed operations below used owned synthetic loopback databases. No deployment or production rollback has been executed.
+
+The canonical Alembic head is `0060_visit_response_evidence`. A fresh PostgreSQL16 database with pgvector was migrated through the baseline and additive migrations. There are412model tables and413public tables including Alembic. Existing schema comparison still reports493differences; server defaults were not included in that comparison. This is not schema parity approval.
+
+`0059_unknown_rec_evidence` permits unknown recommendation evidence instead of inventing confidence or verification. Its downgrade refuses rows whose unknown values cannot be represented by the old schema. `0060_visit_response_evidence` adds calendar sync state, hash-only response links and append-only visit evidence. Its downgrade refuses populated evidence or known calendar state. Empty-schema roundtrips do not prove a populated downgrade is safe. Preserve evidence with a forward fix or a verified restore.
+
+## Executed logical restore drill
+
+Run `python scripts/launch/restore_drill.py` from the repository root after the owned local services have been initialized. The script verifies the source container label and loopback database, exports one repeatable-read snapshot, shares it with `pg_dump -Fc --snapshot`, and computes each public table's row count and sorted row-content fingerprint from that same snapshot. It creates a new randomly named restore database, runs `pg_restore --exit-on-error`, compares every table, then updates one synthetic lead inside a transaction and rolls it back. It never drops or overwrites the source database.
+
+[restore-drill.json](evidence/restore-drill.json) records a successful413-table comparison at head0060, with all row counts/content fingerprints matching and the clone rollback preserving all tables. The retained custom-format dump is1,538,798bytes. Measured dump time was1.451seconds and restore time11.781seconds; total24.606seconds. These are one local drill's measurements, not an RTO promise. The clone database and ignored dump under `backups/v6/` were retained for inspection.
+
+The snapshot procedure follows the PostgreSQL16 [pg_dump documentation](https://www.postgresql.org/docs/16/app-pgdump.html) and [snapshot synchronization contract](https://www.postgresql.org/docs/16/functions-admin.html#FUNCTIONS-SNAPSHOT-SYNCHRONIZATION).
+
+## Actual missing-service recovery
+
+On9November2026, Docker was stopped and the old disposable containers were absent. The recovery command verified the retained dump SHA256 against the earlier drill, created new owned loopback services with labelled persistent named volumes, restored the dump into the new empty database and matched all413table counts/content fingerprints at0060. [local-service-recovery.json](evidence/local-service-recovery.json) records this executed recovery. The old runtime file was retained only under ignored backups. No surviving source database was replaced or dropped.
+
+Recovery reaches that backup snapshot; later unbacked synthetic writes are absent. Redis starts empty and no provider handoff is replayed. A graceful restart and persistence drill on the new services remains OPEN; persistent volumes alone are not proof of recovery. The optional recovery command refuses replacement while any recorded service still exists.
+
+This proof covers logical public-table data on the same local Docker engine. It excludes offsite recovery, cluster roles/tablespaces, blobs/files outside PostgreSQL, Redis recovery, provider state and production traffic. API startup and complete workflow against the restored clone remain to be exercised. Encrypted offsite retention, access controls, retention expiry and a separate-host restore require their own authorization and proof.
+
+## Application and import recovery limits
+
+Use a compatible application version with additive schema changes; do not automatically downgrade evidence tables. Before a future authorized release, record the exact image/source digest, migration head, configuration, verified backup, traffic admission and rollback criteria. Stop new external effects during an incident, retain durable SENDING/UNKNOWN messages for reconciliation, and never blindly replay a provider handoff.
+
+Permissioned import records a batch and audit receipt with a request hash and idempotency key. Repeating the identical request returns the same receipt; changed content under the same key is rejected. Import reversal and compensating treatment of records already contacted or edited are still OPEN. Deleting a batch is not a validated rollback procedure.

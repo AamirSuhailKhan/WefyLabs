@@ -76,3 +76,25 @@ class RecoveryReadTests(unittest.IsolatedAsyncioTestCase):
         await self.f.db.commit()
         response=await self.f.client.get('/api/v1/recovery/queue')
         self.assertEqual(response.status_code,403,response.text)
+
+    async def test_current_policy_proposal_is_visible_and_old_policy_is_not_counted_as_reviewable(self):
+        from app.modules.sales_action.approval_store import ApprovalStore
+        from app.modules.sales_action.dto import SalesActionDecisionDTO
+        from app.modules.sales_action.taxonomies import SalesActionType,CommunicationChannel
+        from app.modules.autonomous_loop.phase2c_durable_models import PilotApprovalItem
+        store=ApprovalStore(self.f.db)
+        def decision():
+            return SalesActionDecisionDTO(action_id=str(uuid.uuid4()),lead_id=str(self.own.id),
+                organization_id=str(self.f.org_a),action_type=SalesActionType.ASK_QUALIFICATION,status='HUMAN_REVIEW',
+                recommended_channel=CommunicationChannel.EMAIL,reason='Synthetic recorded proposal',
+                draft_message_body='Synthetic current-policy draft')
+        old=await store.propose(decision(),self.f.a)
+        old_item=await self.f.db.scalar(select(PilotApprovalItem).where(PilotApprovalItem.approval_id == old.action_id))
+        old_item.policy_version='v6-supervised-1';await self.f.db.commit()
+        current=await store.propose(decision(),self.f.a);await self.f.db.commit()
+        response=await self.f.client.get(f'/api/v1/recovery/leads/{self.own.id}')
+        self.assertEqual(response.status_code,200,response.text)
+        self.assertEqual([row['id'] for row in response.json()['proposals']],[current.action_id])
+        queue=await self.f.client.get('/api/v1/recovery/queue')
+        self.assertEqual(queue.status_code,200,queue.text)
+        self.assertEqual(queue.json()['items'][0]['pending_reviews'],1)

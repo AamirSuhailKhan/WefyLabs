@@ -342,5 +342,6 @@ class BookingService:
             location_address=meeting.location_address,
             virtual_provider=meeting.virtual_provider,
             meeting_url=meeting.meeting_url,
+            calendar_sync_status=meeting.calendar_sync_status,
             property_id=dto.property_id
         )

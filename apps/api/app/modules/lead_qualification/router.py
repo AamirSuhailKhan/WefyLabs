@@ -16,7 +16,7 @@ from typing import List, Optional
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.dependencies import get_db, get_current_broker
+from app.dependencies import get_db, get_current_broker, get_current_tenant
 from app.models.broker import Broker
 from app.models.qualification_models import QualificationAuditActorType
 from app.modules.lead_qualification.service import LeadQualificationDomainService
@@ -41,7 +41,7 @@ from app.modules.lead_qualification.dto import (
 
 logger = logging.getLogger(__name__)
 
-router = APIRouter(tags=["AI Lead Qualification Engine"])
+router = APIRouter(tags=["AI Lead Qualification Engine"],dependencies=[Depends(get_current_tenant)])
 
 
 def _get_org_id(broker: Broker) -> str:

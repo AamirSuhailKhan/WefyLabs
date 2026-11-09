@@ -49,6 +49,7 @@ from app.modules.lead_qualification.policy_engine import DeterministicQualificat
 from app.modules.lead_qualification.service import LeadQualificationDomainService
 from app.modules.lead_qualification.tasks import evaluate_lead_qualification_task
 from app.modules.auth.service import create_access_token
+from tests.qualification_fixtures import workspace
 
 
 @pytest.fixture(autouse=True)
@@ -667,6 +668,7 @@ class TestLeadQualificationPolicyAPIAndService:
             name="Alice Broker",
         )
         db_session.add(broker)
+        await workspace(db_session, broker)
         await db_session.commit()
 
         lead = Lead(
@@ -717,6 +719,7 @@ class TestLeadQualificationPolicyAPIAndService:
             name="Bob Broker",
         )
         db_session.add(broker)
+        await workspace(db_session, broker)
         await db_session.commit()
 
         lead = Lead(
@@ -766,6 +769,8 @@ class TestLeadQualificationPolicyAPIAndService:
             name="Broker Org B",
         )
         db_session.add_all([broker_a, broker_b])
+        await workspace(db_session, broker_a)
+        await workspace(db_session, broker_b)
         await db_session.commit()
 
         lead_a = Lead(
@@ -813,6 +818,7 @@ class TestLeadQualificationPolicyAPIAndService:
             source="manual",
         )
         db_session.add_all([broker, lead])
+        await workspace(db_session, broker)
         await db_session.commit()
 
         token = create_access_token({"sub": broker.email, "email": broker.email, "broker_id": str(broker.id)})
@@ -841,6 +847,7 @@ class TestLeadQualificationPolicyAPIAndService:
             name="Direct Eval Broker",
         )
         db_session.add(broker)
+        await workspace(db_session, broker)
         await db_session.commit()
 
         lead = Lead(

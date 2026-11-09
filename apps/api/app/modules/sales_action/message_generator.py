@@ -1,17 +1,16 @@
 """
 Part 21.5 — Grounded Sales Action Message Generator
 ===================================================
-Produces natural-language messaging strictly grounded in verified CRM and property facts.
-Includes LLM phrasing via Gemini adapter with strict schema validation,
-prompt injection sanitization defense, and deterministic multilingual template fallbacks (EN, HI, AR).
+Produces draft messages from recorded CRM and property facts.
+Uses deterministic multilingual drafts (EN, HI, AR). External paid phrasing remains
+unavailable pending durable budget reservation and factual-output validation.
 """
-import os
 import re
 import json
 import logging
+from decimal import Decimal, InvalidOperation
 from typing import Dict, Any, Tuple, Optional, List
 
-from app.config import settings
 from app.modules.sales_action.taxonomies import SalesActionType, CommunicationChannel
 
 logger = logging.getLogger(__name__)
@@ -44,7 +43,7 @@ PROMPT_INJECTION_PATTERNS = [
 
 class SalesActionMessageGenerator:
     """
-    Phrases high-conversion, verified sales messages.
+    Phrases conservative drafts without asserting unrecorded outcomes.
     """
 
     @classmethod
@@ -80,37 +79,10 @@ class SalesActionMessageGenerator:
         if lang not in ("en", "hi", "ar", "ur"):
             lang = "en"
 
-        # Attempt LLM phrasing if Gemini key is available
-        gemini_key = os.getenv("GEMINI_API_KEY") or getattr(settings, "GEMINI_API_KEY", "")
-        if gemini_key and not gemini_key.startswith("placeholder") and not gemini_key.startswith("AIzaSy_placeholder"):
-            try:
-                from app.modules.ai_agent.llm_router.adapters.google_adapter import GoogleAdapter
-                adapter = GoogleAdapter(api_key=gemini_key, model="gemini-2.5-flash")
-
-                user_prompt = f"""
-Action Type: {action_type.value}
-Client Name: {lead_name}
-Target Channel: {channel.value}
-Target Language: {lang}
-Verified Properties: {json.dumps(property_summaries or [], default=str)}
-Location: {location or 'Not Specified'}
-Property Type: {property_type or 'Property'}
-Viewing Time: {viewing_time_str or 'Not Scheduled'}
-Missing Field to Ask: {missing_field_name or 'None'}
-"""
-                messages = [
-                    {"role": "system", "content": SALES_ACTION_SYSTEM_PROMPT},
-                    {"role": "user", "content": user_prompt}
-                ]
-                resp = await adapter.complete(messages, max_tokens=500, temperature=0.2)
-                if resp.success and resp.content:
-                    parsed = cls._parse_json(resp.content)
-                    if parsed and parsed.get("message_body") and parsed.get("safety_status") == "VALID":
-                        body = parsed["message_body"].strip()
-                        subj = parsed.get("subject") if channel == CommunicationChannel.EMAIL else None
-                        return body, subj, False
-            except Exception as e:
-                logger.debug(f"[SALES_ACTION_GENERATOR] LLM generation fallback: {e}")
+        # Paid external phrasing is unavailable until the canonical AI gateway
+        # provides durable budget reservation and factual-output validation.
+        # A provider key alone must never activate an unmetered request or make
+        # a model's own safety_status an authority for listing/visit facts.
 
         # Deterministic Template Fallback
         body, subject = cls._generate_template_fallback(
@@ -148,7 +120,7 @@ Missing Field to Ask: {missing_field_name or 'None'}
         viewing_time_str: Optional[str] = None,
         missing_field_name: Optional[str] = None,
     ) -> Tuple[str, Optional[str]]:
-        """Provides verified, deterministic multilingual messaging."""
+        """Provides deterministic drafts with explicit unknown facts."""
         name = lead_name or "there"
         loc = location or "your preferred area"
         ptype = property_type or "property"
@@ -161,54 +133,73 @@ Missing Field to Ask: {missing_field_name or 'None'}
             if props:
                 top = props[0]
                 p_title = top.get("title", f"{ptype} in {loc}")
-                p_price = f"{top.get('price', 0):,.0f} {top.get('currency', 'AED')}"
-                p_beds = top.get("bedrooms", 2)
-
+                p_price = {'ar':'السعر أو العملة غير مسجلين','hi':'कीमत या मुद्रा दर्ज नहीं है'}.get(lang,'price/currency not recorded')
+                try:
+                    price=Decimal(str(top.get('price')))
+                    currency=top.get('currency')
+                    if price.is_finite() and price>0 and isinstance(currency,str) and re.fullmatch(r'[A-Z]{3}',currency):
+                        amount=f'{price:,.0f}' if price == price.to_integral_value() else f'{price:,.2f}'
+                        p_price=f'{amount} {currency}'
+                except (InvalidOperation,ValueError,TypeError):
+                    pass
+                p_beds = {'ar':'عدد الغرف غير مسجل','hi':'कमरों की संख्या दर्ज नहीं है'}.get(lang,'bedrooms not recorded')
+                try:
+                    beds=Decimal(str(top.get('bedrooms')))
+                    if beds.is_finite() and beds>=0 and beds == beds.to_integral_value():
+                        p_beds=f'{int(beds)} BR'
+                except (InvalidOperation,ValueError,TypeError):
+                    pass
                 if lang == "ar":
-                    body = f"مرحباً {name}، بناءً على متطلباتك في {loc}، يسعدنا مشاركة خيار مميز متطابق: {p_title} ({p_beds} غرف نوم بسعر {p_price}). هل تود الاطلاع على البروشور ومخطط الوحدة؟"
+                    body = f"مرحباً {name}، يتضمن سجل العقارات خياراً يطابق المعايير في {loc}: {p_title} ({p_beds}، {p_price}). يلزم التحقق من السعر والتوافر قبل المتابعة. هل ترغب في مراجعة التفاصيل؟"
                 elif lang == "hi":
-                    body = f"नमस्ते {name}, {loc} में आपकी पसंद के अनुसार हमें एक बेहतरीन विकल्प मिला है: {p_title} ({p_beds} BHK, {p_price})। क्या मैं इसके विवरण और फ्लोर प्लान साझा करूँ?"
+                    body = f"नमस्ते {name}, {loc} में आपकी पसंद से मेल खाता एक दर्ज विकल्प है: {p_title} ({p_beds}, {p_price})। आगे बढ़ने से पहले कीमत और उपलब्धता की पुष्टि करनी होगी। क्या आप विवरण देखना चाहेंगे?"
                 else:
-                    body = f"Hi {name}, based on your requirements in {loc}, here is a verified matching option: {p_title} ({p_beds} BR, {p_price}). Would you like me to send over the full brochure and floor plan?"
+                    body = f"Hi {name}, a recorded listing matches your criteria in {loc}: {p_title} ({p_beds}, {p_price}). Price and availability need confirmation before proceeding. Would you like to review the details?"
                 return body, subject
 
             if lang == "ar":
-                body = f"مرحباً {name}، نحن نبحث بنشاط عن وحدات {ptype} مطابقة في {loc}. سنرسل لك الخيارات المتاحة فور توفرها."
+                body = f"مرحباً {name}، هل ترغب في مشاركة معاييرك لنبحث عن عقارات {ptype} في {loc}؟"
             elif lang == "hi":
-                body = f"नमस्ते {name}, हम {loc} में आपके लिए {ptype} के सर्वोत्तम विकल्प तलाश रहे हैं।"
+                body = f"नमस्ते {name}, क्या आप {loc} में {ptype} खोजने के लिए अपनी पसंद साझा करना चाहेंगे?"
             else:
-                body = f"Hi {name}, we are actively reviewing newly verified {ptype} listings in {loc} matching your criteria."
+                body = f"Hi {name}, would you like us to check {ptype} listings in {loc} against your criteria?"
             return body, subject
 
-        # 2. OFFER_VIEWING
+        # 2. A preference request does not prove an open slot.
         if action_type == SalesActionType.OFFER_VIEWING:
             if lang == "ar":
-                body = f"مرحباً {name}، تتوفر لدينا أوقات ملائمة لمعاينة العقارات في {loc} هذا الأسبوع. هل يناسبك موعد غداً صباحاً أم مساءً؟"
+                body = f"مرحباً {name}، هل ترغب في ترتيب معاينة في {loc}؟ أخبرنا بالوقت المفضل وسنتحقق من التوافر قبل تأكيد الموعد."
             elif lang == "hi":
-                body = f"नमस्ते {name}, क्या आप इस सप्ताह {loc} में प्रॉपर्टी विजिट शेड्यूल करना चाहेंगे? क्या कल दोपहर का समय आपके लिए सुविधाजनक रहेगा?"
+                body = f"नमस्ते {name}, क्या आप {loc} में प्रॉपर्टी विजिट की योजना बनाना चाहेंगे? अपना पसंदीदा समय बताएं; पुष्टि करने से पहले हम उपलब्धता जांचेंगे।"
             else:
-                body = f"Hi {name}, we have private viewing slots available for matching properties in {loc} this week. Would tomorrow morning or afternoon work best for you?"
+                body = f"Hi {name}, would you like to arrange a viewing in {loc}? Share a preferred time and we will check availability before confirming an appointment."
             return body, subject
 
-        # 3. CONFIRM_VIEWING / VIEWING_REMINDER
+        # 3. A reminder requires a recorded appointment time.
         if action_type in (SalesActionType.CONFIRM_VIEWING, SalesActionType.VIEWING_REMINDER):
-            time_txt = viewing_time_str or "your scheduled time"
-            if lang == "ar":
-                body = f"مرحباً {name}، تذكير بموعد معاينة العقار في {loc} في {time_txt}. نتطلع للقائك! يرجى إعلامنا في حال رغبت بتعديل الموعد."
-            elif lang == "hi":
-                body = f"नमस्ते {name}, {loc} में आपकी प्रॉपर्टी विजिट का रिमाइंडर ({time_txt})। हम आपके स्वागत के लिए तैयार हैं!"
+            if not viewing_time_str:
+                if lang == 'ar':
+                    body=f"مرحباً {name}، لا يوجد وقت معاينة مسجل في {loc}. هل ترغب في اقتراح وقت لنتحقق من توافره؟"
+                elif lang == 'hi':
+                    body=f"नमस्ते {name}, {loc} में विजिट का समय दर्ज नहीं है। क्या आप उपलब्धता जांचने के लिए कोई समय सुझाना चाहेंगे?"
+                else:
+                    body=f"Hi {name}, no appointment time is recorded for a viewing in {loc}. Would you like to suggest a time so we can check availability?"
+            elif lang == 'ar':
+                body=f"مرحباً {name}، تذكير بموعد المعاينة المسجل في {loc} في {viewing_time_str}. يرجى إخبارنا إن كنت تخطط للحضور أو تحتاج إلى التغيير."
+            elif lang == 'hi':
+                body=f"नमस्ते {name}, {loc} में दर्ज विजिट का समय {viewing_time_str} है। कृपया बताएं कि आप आ सकेंगे या समय बदलना चाहेंगे।"
             else:
-                body = f"Hi {name}, reminder for your upcoming property viewing in {loc} scheduled for {time_txt}. We look forward to meeting you! Let us know if you need any directions."
+                body=f"Hi {name}, the recorded viewing appointment in {loc} is {viewing_time_str}. Please let us know whether you plan to attend or need a change."
             return body, subject
 
-        # 4. POST_VIEWING_FOLLOW_UP / FOLLOW_UP_AFTER_VIEWING
+        # 4. A recorded appointment/outcome alone does not prove attendance.
         if action_type in (SalesActionType.POST_VIEWING_FOLLOW_UP, SalesActionType.FOLLOW_UP_AFTER_VIEWING):
-            if lang == "ar":
-                body = f"مرحباً {name}، شكراً لزيارتك العقار اليوم في {loc}. نود معرفة انطباعك وهل تود تقديم عرض أو استعراض خيارات بديلة؟"
-            elif lang == "hi":
-                body = f"नमस्ते {name}, आज {loc} में प्रॉपर्टी देखने के लिए धन्यवाद। आपको प्रॉपर्टी कैसी लगी? क्या आप आगे की प्रक्रिया पर चर्चा करना चाहेंगे?"
+            if lang == 'ar':
+                body=f"مرحباً {name}، هل تمكنت من حضور المعاينة المخططة في {loc}؟ إذا حضرت، يسعدنا سماع رأيك؛ وإن لم تتمكن يمكننا مناقشة موعد آخر."
+            elif lang == 'hi':
+                body=f"नमस्ते {name}, क्या आप {loc} में नियोजित विजिट में शामिल हो सके? यदि हां, तो अपनी राय साझा करें; यदि नहीं, तो हम दूसरे समय पर बात कर सकते हैं।"
             else:
-                body = f"Hi {name}, thank you for attending the viewing in {loc} today. We would love to get your feedback and see if you would like to submit an offer or explore other layouts."
+                body=f"Hi {name}, were you able to attend the planned viewing in {loc}? If so, we would welcome your feedback. If you could not attend, we can discuss another time."
             return body, subject
 
         # 5. FOLLOW_UP_PROPERTY_SENT / FOLLOW_UP_NO_RESPONSE

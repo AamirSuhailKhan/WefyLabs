@@ -48,3 +48,13 @@ class LocalSimulationTests(unittest.IsolatedAsyncioTestCase):
     def test_explicit_unknown_provider_never_falls_back_to_simulation(self):
         manager=ChannelManager();manager.register(self.provider)
         with self.assertRaises(ValueError):manager.get_provider('email','missing-live-provider')
+
+    async def test_readiness_describes_selected_default_provider_instead_of_first_registered(self):
+        from app.modules.communication.provider_adapters.email_smtp_provider import EmailSMTPProvider
+        from app.modules.communication.channels import Channel,ChannelStatusService,ChannelEnablementState
+        manager=ChannelManager();manager.register(EmailSMTPProvider())
+        manager.register(self.provider)
+        with patch.object(settings,'LIVE_EXTERNAL_ACTIONS_ENABLED',False):
+            status=await ChannelStatusService(manager).get_status(Channel.EMAIL)
+        self.assertEqual(status.provider_name,'local_simulation')
+        self.assertEqual(status.state,ChannelEnablementState.ENABLED)

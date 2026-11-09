@@ -67,6 +67,7 @@ from app.modules.lead_qualification.conversation_engine import (
 from app.modules.lead_qualification.service import LeadQualificationDomainService
 from app.modules.lead_qualification.policy_engine import DeterministicQualificationPolicyEngine
 from app.modules.auth.service import create_access_token
+from tests.qualification_fixtures import workspace
 
 
 # ─── 1. Question Selector & Priority Unit Tests ──────────────────────────────
@@ -246,6 +247,7 @@ class TestQualificationConversationE2E:
             source="whatsapp",
         )
         db_session.add_all([broker, lead])
+        await workspace(db_session, broker)
         await db_session.commit()
 
         svc = LeadQualificationDomainService(db_session)
@@ -278,6 +280,7 @@ class TestQualificationConversationE2E:
             source="whatsapp",
         )
         db_session.add_all([broker, lead])
+        await workspace(db_session, broker)
         await db_session.commit()
 
         svc = LeadQualificationDomainService(db_session)
@@ -359,6 +362,7 @@ class TestQualificationConversationE2E:
             status=FactStatus.ACTIVE.value,
         )
         db_session.add_all([broker, lead, fact1, fact2, fact3])
+        await workspace(db_session, broker)
         await db_session.commit()
 
         svc = LeadQualificationDomainService(db_session)
@@ -395,6 +399,7 @@ class TestQualificationConversationE2E:
             source="whatsapp",
         )
         db_session.add_all([broker, lead])
+        await workspace(db_session, broker)
         await db_session.commit()
 
         svc = LeadQualificationDomainService(db_session)
@@ -430,6 +435,7 @@ class TestQualificationConversationE2E:
             source="whatsapp",
         )
         db_session.add_all([broker, lead])
+        await workspace(db_session, broker)
         await db_session.commit()
 
         # Seed existing fact: location = Palm Jumeirah
@@ -479,6 +485,7 @@ class TestQualificationConversationE2E:
             source="whatsapp",
         )
         db_session.add_all([broker, lead])
+        await workspace(db_session, broker)
         await db_session.commit()
 
         svc = LeadQualificationDomainService(db_session)
@@ -579,6 +586,7 @@ class TestQualificationConversationE2E:
             source="whatsapp",
         )
         db_session.add_all([broker, lead])
+        await workspace(db_session, broker)
         await db_session.commit()
 
         # Seed initial Score
@@ -635,6 +643,7 @@ class TestQualificationConversationAPI:
             source="webchat",
         )
         db_session.add_all([broker, lead])
+        await workspace(db_session, broker)
         await db_session.commit()
 
         token = create_access_token({"sub": broker.email, "email": broker.email, "broker_id": str(broker.id)})
@@ -671,6 +680,7 @@ class TestQualificationConversationAPI:
             source="whatsapp",
         )
         db_session.add_all([broker, lead])
+        await workspace(db_session, broker)
         await db_session.commit()
 
         token = create_access_token({"sub": broker.email, "email": broker.email, "broker_id": str(broker.id)})
@@ -707,6 +717,7 @@ class TestQualificationConversationAPI:
             source="whatsapp",
         )
         db_session.add_all([broker, lead])
+        await workspace(db_session, broker)
         await db_session.commit()
 
         token = create_access_token({"sub": broker.email, "email": broker.email, "broker_id": str(broker.id)})
@@ -748,6 +759,8 @@ class TestQualificationConversationAPI:
             source="manual",
         )
         db_session.add_all([broker_a, broker_b, lead_b])
+        await workspace(db_session, broker_a)
+        await workspace(db_session, broker_b)
         await db_session.commit()
 
         token_a = create_access_token({"sub": broker_a.email, "email": broker_a.email, "broker_id": str(broker_a.id)})
@@ -759,11 +772,11 @@ class TestQualificationConversationAPI:
                 f"/api/v1/leads/{lead_b.id}/qualification/conversation/start",
                 json={"channel": "webchat"},
             )
-            assert res.status_code == 403
+            assert res.status_code in (403, 404)
 
             # Broker A tries to send message to Broker B's lead -> 403 Forbidden
             res2 = await ac.post(
                 f"/api/v1/leads/{lead_b.id}/qualification/conversation/message",
                 json={"message": "Injected message from tenant A"},
             )
-            assert res2.status_code == 403
+            assert res2.status_code in (403, 404)

@@ -3,6 +3,7 @@
 import { ReactNode, useEffect } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import Lenis from 'lenis';
+import { usePathname } from 'next/navigation';
 
 import { RegionProvider } from '@/lib/i18n/region-context';
 import { BrokerProvider } from '@/lib/auth-context';
@@ -10,7 +11,10 @@ import { GlobalAICopilot } from '@/components/copilot/GlobalAICopilot';
 import { CommandMenu } from '@/components/ui/CommandMenu';
 
 export function Providers({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
+  const focusedRecovery = pathname.startsWith('/dashboard/recovery') || pathname === '/visit-response';
   useEffect(() => {
+    if (focusedRecovery) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const lenis = new Lenis({
       duration: 1.2,
@@ -23,14 +27,14 @@ export function Providers({ children }: { children: ReactNode }) {
     }
     frame = requestAnimationFrame(raf);
     return () => { cancelAnimationFrame(frame); lenis.destroy(); };
-  }, []);
+  }, [focusedRecovery]);
 
   return (
     <BrokerProvider>
       <RegionProvider>
         <AnimatePresence mode="wait">{children}</AnimatePresence>
-        <GlobalAICopilot />
-        <CommandMenu />
+        {!focusedRecovery && <GlobalAICopilot />}
+        {!focusedRecovery && <CommandMenu />}
       </RegionProvider>
     </BrokerProvider>
   );

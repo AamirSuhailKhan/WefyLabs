@@ -953,7 +953,7 @@ class UniversalIntakeService:
                 transaction_type=dto.transaction_type,
                 budget_min=parsed_b_min,
                 budget_max=parsed_b_max,
-                currency=lead.budget_currency or "INR",
+                currency=lead.budget_currency,
                 locations=locations if locations else None,
                 property_types=[dto.property_type] if dto.property_type else None,
                 timeline=dto.timeline,

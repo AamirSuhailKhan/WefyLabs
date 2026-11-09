@@ -20,6 +20,8 @@ from app.models.intelligence_models import OutcomeEventType, OutcomeEntityType
 
 from app.models.lead import Lead
 from app.models.broker import Broker
+from app.models.organization import Organization, OrganizationMember
+from app.infrastructure.security.tenant_scope import tenant_owned
 from app.models.qualification_models import (
     QualificationFact,
     QualificationConflict,
@@ -96,6 +98,7 @@ class LeadQualificationDomainService:
             and_(
                 Lead.id == lead_uuid,
                 Lead.deleted_at.is_(None),
+                tenant_owned(Lead,organization_id,broker.id if broker else organization_id),
             )
         )
         lead = (await self.db.execute(stmt)).scalars().first()
@@ -105,15 +108,18 @@ class LeadQualificationDomainService:
                 detail=f"Lead with ID '{lead_id}' not found.",
             )
 
-        # Multi-tenant verification
-        if broker and str(lead.broker_id) != str(broker.id):
-            lead_org_id = getattr(lead, "organization_id", None) or str(lead.broker_id)
-            broker_org_id = getattr(broker, "organization_id", None) or str(broker.id)
-            if lead_org_id != broker_org_id:
-                raise HTTPException(
-                    status_code=status.HTTP_403_FORBIDDEN,
-                    detail="Access denied: Lead does not belong to your organization.",
-                )
+        if lead.organization_id is None and str(organization_id) != str(lead.broker_id):
+            raise HTTPException(409,'Assign this legacy contact to a workspace before qualification.')
+        actor_id=broker.id if broker else lead.broker_id
+        role=await self.db.scalar(select(OrganizationMember.role).join(Organization,
+            Organization.id == OrganizationMember.organization_id).join(Broker,Broker.id == OrganizationMember.broker_id)
+            .where(OrganizationMember.organization_id == uuid.UUID(str(organization_id)),
+                OrganizationMember.broker_id == actor_id,Organization.deleted_at.is_(None),
+                Broker.onboarding_status != 'SUSPENDED').with_for_update(read=True,of=OrganizationMember))
+        if not role or role.lower() not in {'owner','admin','manager','agent'}:
+            raise HTTPException(403,'Current qualification workspace membership is required.')
+        if role.lower() == 'agent' and lead.broker_id != actor_id:
+            raise HTTPException(403,'This contact is assigned to another agent.')
 
         return lead
 

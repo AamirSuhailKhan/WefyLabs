@@ -39,3 +39,14 @@ class CalendarBoundaryTests(unittest.IsolatedAsyncioTestCase):
         response=await self.f.client.get(f'/api/v1/calendar/bookings/{own.id}/no-show')
         self.assertEqual(response.status_code,503,response.text)
         self.assertIn('UNVALIDATED_PREDICTION_DISABLED',response.text)
+
+    async def test_initial_booking_and_replay_both_expose_persisted_simulation_state(self):
+        payload={'lead_id':str(self.lead.id),'slot_start_utc':self.start.isoformat(),
+            'idempotency_key':'synthetic-sync-'+uuid.uuid4().hex}
+        for _ in range(2):
+            response=await self.f.client.post('/api/v1/calendar/book',json=payload)
+            self.assertEqual(response.status_code,200,response.text)
+            self.assertEqual(response.json()['calendar_sync_status'],'SIMULATED')
+            self.assertEqual(response.json()['buyer_confirmation_status'],'NOT_RECORDED')
+            stored=await self.f.db.get(Meeting,response.json()['id'])
+            self.assertEqual(stored.calendar_sync_status,response.json()['calendar_sync_status'])

@@ -356,8 +356,21 @@ class DeliveryEngine:
                 await self._sync_followup(db, queue_item.message_id, "HUMAN_REVIEW", None)
             else:
                 await self._sync_followup(db, queue_item.message_id, state.upper(), None)
-        elif result.retryable:
+        elif result.retryable and not result.provider_message_id and (
+            result.delivery_status is DeliveryStatusEnum.RATE_LIMITED or
+            (channel == 'webchat' and result.error_code == 'WEBCHAT_SESSION_OFFLINE')
+        ):
             await self._schedule_retry(db, queue_item, result)
+        elif result.retryable:
+            # A broad temporary-error hint (for example HTTP5xx) does not prove
+            # that a remote effect did not occur. Require reconciliation.
+            queue_item.status='unknown'
+            queue_item.last_error='PROVIDER_OUTCOME_UNCONFIRMED'
+            await db.execute(update(ChannelMessage).where(ChannelMessage.id == queue_item.message_id).values(
+                delivery_status='unknown',provider_message_id=result.provider_message_id,sent_at=None,failed_at=None))
+            await self._sync_followup(db,queue_item.message_id,'HUMAN_REVIEW',None)
+            result=ProviderResponse(success=False,delivery_status=DeliveryStatusEnum.UNKNOWN,
+                error_code='PROVIDER_OUTCOME_UNCONFIRMED',retryable=False)
         else:
             await self._mark_failed(db, queue_item, result.error_code or "PROVIDER_REJECTED")
 
@@ -547,6 +560,7 @@ class DeliveryEngine:
             logger.error(
                 f"[DeliveryEngine] Message moved to dead_letter msg_id={queue_item.message_id}"
             )
+            await self._sync_followup(db,queue_item.message_id,'FAILED',None)
         else:
             # Exponential backoff: 2^n seconds (2, 4, 8, 16, 32 sec)
             backoff_seconds = 2 ** retry_count
@@ -554,6 +568,11 @@ class DeliveryEngine:
             queue_item.retry_count = retry_count
             queue_item.last_error = result.error_message
             queue_item.next_attempt_at = datetime.now(timezone.utc) + timedelta(seconds=backoff_seconds)
+            await db.execute(update(ChannelMessage).where(ChannelMessage.id == queue_item.message_id).values(
+                delivery_status='queued',failure_reason=result.error_code or 'EXPLICIT_RETRYABLE_REJECTION',failed_at=None))
+            db.add(DeliveryStatusRecord(message_id=queue_item.message_id,organization_id=queue_item.organization_id,
+                status='rate_limited' if result.delivery_status is DeliveryStatusEnum.RATE_LIMITED else 'deferred',
+                provider_name=queue_item.provider_name,error_code=result.error_code))
             logger.warning(
                 f"[DeliveryEngine] Retry scheduled msg_id={queue_item.message_id} "
                 f"attempt={retry_count} backoff={backoff_seconds}s"

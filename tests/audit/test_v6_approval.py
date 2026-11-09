@@ -14,6 +14,8 @@ from app.modules.sales_action.dto import SalesActionDecisionDTO
 from app.modules.sales_action.guards.quiet_hours_guard import QuietHoursGuard
 from app.modules.sales_action.taxonomies import CommunicationChannel, SalesActionStatus, SalesActionType
 
+REAL_TIMING = QuietHoursGuard.evaluate_timing
+
 
 class ApprovalBoundaryTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
@@ -98,6 +100,17 @@ class ApprovalBoundaryTests(unittest.IsolatedAsyncioTestCase):
         response = await self.post('execute')
         self.assertEqual(response.status_code, 409, response.text)
         self.provider.send.assert_not_awaited()
+
+    async def test_previous_template_policy_is_not_sendable_but_can_be_cancelled(self):
+        await self.prepare_and_approve()
+        item=await self.f.db.scalar(select(PilotApprovalItem).where(PilotApprovalItem.approval_id == self.action))
+        item.policy_version='v6-supervised-1'
+        await self.f.db.commit()
+        self.assertEqual((await self.post('execute')).status_code,409)
+        self.provider.send.assert_not_awaited()
+        response=await self.post('cancel')
+        self.assertEqual(response.status_code,200,response.text)
+        self.assertEqual(item.approval_status,'CANCELLED')
 
     async def test_contact_change_invalidates_review(self):
         await self.prepare_and_approve()
@@ -291,6 +304,67 @@ class ApprovalBoundaryTests(unittest.IsolatedAsyncioTestCase):
             result=await DeliveryEngine(Mock(get_provider=Mock(return_value=self.provider))).process_queue_item(queue,self.f.db)
         self.assertTrue(result.success,result)
         self.provider.send.assert_awaited_once()
+
+    async def test_explicit_rate_limit_retry_releases_sending_state_without_repeating_unknown_outcomes(self):
+        from app.models.communication_models import OutboundQueue,ChannelMessage
+        from app.modules.communication.delivery_engine.engine import DeliveryEngine
+        await self.prepare_and_approve()
+        self.assertEqual((await self.post('queue')).status_code,200)
+        queue=await self.f.db.scalar(select(OutboundQueue).where(OutboundQueue.organization_id == str(self.f.org_a)))
+        self.provider.send.side_effect=[ProviderResponse(success=False,delivery_status=DeliveryStatusEnum.RATE_LIMITED,
+            error_code='SYNTHETIC_429',retryable=True),ProviderResponse(success=True,provider_message_id='synthetic-retry-ack',
+            delivery_status=DeliveryStatusEnum.ACCEPTED)]
+        engine=DeliveryEngine(Mock(get_provider=Mock(return_value=self.provider)))
+        with patch('app.modules.communication.channels.ensure_channel_sendable',new=AsyncMock()):
+            first=await engine.process_queue_item(queue,self.f.db)
+            self.assertFalse(first.success)
+            await self.f.db.commit()
+            queue.next_attempt_at=datetime.now(UTC)-timedelta(seconds=1);await self.f.db.commit()
+            second=await engine.process_queue_item(queue,self.f.db)
+        self.assertTrue(second.success,second)
+        self.assertEqual(self.provider.send.await_count,2)
+        msg=await self.f.db.get(ChannelMessage,queue.message_id)
+        self.assertEqual(msg.delivery_status,'accepted')
+        self.assertIsNone(msg.sent_at)
+
+    async def test_dispatch_uses_persisted_policy_even_when_caller_omits_it(self):
+        from app.models.follow_up_models import FollowUpPolicy
+        from app.models.communication_models import OutboundQueue
+        policy=await self.f.db.scalar(select(FollowUpPolicy).where(FollowUpPolicy.organization_id == str(self.f.org_a)))
+        if policy is None:
+            policy=FollowUpPolicy(organization_id=str(self.f.org_a))
+            self.f.db.add(policy)
+        policy.quiet_hours_start='00:00';policy.quiet_hours_end='00:00'
+        policy.working_days=[1,2,3,4,5,6,7];policy.allowed_channels=['EMAIL']
+        await self.f.db.commit()
+        await self.prepare_and_approve()
+        with patch.object(QuietHoursGuard,'evaluate_timing',side_effect=REAL_TIMING) as timing:
+            response=await self.post('queue')
+        self.assertEqual(response.status_code,200,response.text)
+        self.assertIsNotNone(timing.call_args.kwargs['policy'])
+        self.assertEqual(timing.call_args.kwargs['policy'].id,policy.id)
+        queue=await self.f.db.scalar(select(OutboundQueue).where(OutboundQueue.organization_id == str(self.f.org_a)))
+        self.assertLessEqual(queue.next_attempt_at,datetime.now(UTC)+timedelta(seconds=5))
+
+    async def test_generic_retry_hint_does_not_repeat_an_uncertain_remote_effect(self):
+        from app.models.communication_models import OutboundQueue,ChannelMessage
+        from app.modules.communication.delivery_engine.engine import DeliveryEngine
+        await self.prepare_and_approve()
+        self.assertEqual((await self.post('queue')).status_code,200)
+        queue=await self.f.db.scalar(select(OutboundQueue).where(OutboundQueue.organization_id == str(self.f.org_a)))
+        self.provider.send.return_value=ProviderResponse(success=False,delivery_status=DeliveryStatusEnum.FAILED,
+            error_code='SYNTHETIC_503',retryable=True,provider_message_id='synthetic-uncertain-remote-id')
+        engine=DeliveryEngine(Mock(get_provider=Mock(return_value=self.provider)))
+        with patch('app.modules.communication.channels.ensure_channel_sendable',new=AsyncMock()):
+            first=await engine.process_queue_item(queue,self.f.db)
+            await self.f.db.commit()
+            second=await engine.process_queue_item(queue,self.f.db)
+        self.assertEqual(first.delivery_status,DeliveryStatusEnum.UNKNOWN)
+        self.assertFalse(second.success)
+        self.provider.send.assert_awaited_once()
+        msg=await self.f.db.get(ChannelMessage,queue.message_id)
+        self.assertEqual(msg.delivery_status,'unknown')
+        self.assertIsNone(msg.sent_at)
 
     async def test_cancelling_deferred_review_cancels_queue_and_linked_task(self):
         from app.models.crm_models import Task

@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="5" skipped="0" tests="113" time="120.897" timestamp="2026-11-08T21:35:48.249126+05:30" hostname="LAPTOP-MCIDT71B"><testcase classname="app.modules.workflow.tests.test_workflow_engine.TestExpressionEvaluator" name="test_simple_comparisons" time="0.003" /><testcase classname="app.modules.workflow.tests.test_workflow_engine.TestExpressionEvaluator" name="test_composite_conditions_and_or" time="0.001" /><testcase classname="tests.test_master_private_knowledge_storage" name="test_private_download_http_returns_real_bytes_and_rejects_modified_capabilities" time="0.051" /><testcase classname="app.modules.workflow.tests.test_workflow_engine.TestDAGValidator" name="test_valid_dag" time="0.002" /><testcase classname="app.modules.workflow.tests.test_workflow_engine.TestDAGValidator" name="test_cyclic_dag_detection" time="0.001" /><testcase classname="app.modules.workflow.tests.test_workflow_engine.TestActionRegistry" name="test_dry_run_action" time="0.006" /><testcase classname="tests.test_master_private_knowledge_storage" name="test_storage_traversal_cannot_reach_other_tenant_or_sibling" time="0.013" /><testcase classname="tests.test_master_private_knowledge_storage" name="test_retrieval_fails_closed_without_org_or_ai_policy_and_respects_customer_access" time="0.004" /><testcase classname="tests.test_master_intake_authority" name="test_anonymous_website_preserves_verified_facts_and_cannot_trigger_existing_lead_automation" time="5.673" /><testcase classname="tests.test_master_work_item_integrity" name="test_task_rejects_invalid_parents_before_writing[foreign_lead]" time="5.651" /><testcase classname="app.modules.workflow.tests.test_workflow_engine.TestActionRegistry" name="test_crm_task_action" time="5.970" /><testcase classname="tests.test_master_private_knowledge_storage" name="test_knowledge_api_visibility_and_policy_revocation" time="6.619" /><testcase classname="app.modules.workflow.tests.test_workflow_engine.TestAIDecisionEngine" name="test_supplied_score_requires_review_without_fabricated_confidence" time="0.001" /><testcase classname="app.modules.workflow.tests.test_workflow_engine.TestAIDecisionEngine" name="test_medium_confidence_requires_approval" time="0.001" /><testcase classname="tests.test_master_intake_authority" name="test_authenticated_import_cannot_bypass_memory_priority_through_lead_columns" time="4.504" /><testcase classname="tests.test_master_work_item_integrity" name="test_task_rejects_invalid_parents_before_writing[foreign_owner]" time="4.174" /><testcase classname="app.modules.workflow.tests.test_workflow_engine.TestWaitManager" name="test_create_and_resolve_wait" time="4.152" /><testcase classname="tests.test_master_private_knowledge_storage" name="test_attachment_requires_real_parent_and_persists_bytes" time="4.100" /><testcase classname="tests.test_master_work_item_integrity" name="test_task_rejects_invalid_parents_before_writing[deleted_lead]" time="3.870" /><testcase classname="tests.test_master_intake_authority" name="test_only_current_owner_or_authorized_org_role_can_update_existing_customer[agent-False]" time="3.823" /><testcase classname="app.modules.workflow.tests.test_workflow_engine.TestApprovalService" name="test_create_and_decide_approval" time="3.882" /><testcase classname="tests.test_master_private_knowledge_storage" name="test_knowledge_workers_deny_foreign_document_before_any_write[_async_process_document-extra0]" time="4.146" /><testcase classname="tests.test_master_work_item_integrity" name="test_task_rejects_invalid_parents_before_writing[revoked_member]" time="3.917" /><testcase classname="tests.test_master_intake_authority" name="test_only_current_owner_or_authorized_org_role_can_update_existing_customer[owner-True]" time="4.310" /><testcase classname="app.modules.workflow.tests.test_workflow_engine.TestWorkflowExecutionEngine" name="test_full_dag_execution" time="4.254" /><testcase classname="tests.test_master_private_knowledge_storage" name="test_knowledge_workers_deny_foreign_document_before_any_write[_async_run_ocr-extra1]" time="4.589" /><testcase classname="app.modules.workflow.tests.test_workflow_engine.TestPromptToWorkflowCompilation" name="test_generate_workflow_from_prompt" time="0.001" /><testcase classname="tests.test_master_work_item_integrity" name="test_task_rejects_invalid_parents_before_writing[suspended]" time="5.785" /><testcase classname="tests.test_master_intake_authority" name="test_only_current_owner_or_authorized_org_role_can_update_existing_customer[admin-True]" time="5.807" /><testcase classname="app.modules.workflow.tests.test_workflow_engine.TestWorkflowSimulation" name="test_simulate_historical_leads" time="5.687" /><testcase classname="tests.test_master_private_knowledge_storage" name="test_knowledge_workers_deny_foreign_document_before_any_write[_async_extract_facts-extra2]" time="5.735" /><testcase classname="tests.test_master_work_item_integrity" name="test_task_rejects_invalid_parents_before_writing[foreign_assignee]" time="4.508" /><testcase classname="app.modules.workflow.tests.test_workflow_engine.TestApprovalRejection" name="test_rejection_resolves_ticket" time="4.661" /><testcase classname="tests.test_master_intake_authority" name="test_only_current_owner_or_authorized_org_role_can_update_existing_customer[manager-True]" time="4.686" /><testcase classname="tests.test_master_private_knowledge_storage" name="test_knowledge_workers_deny_foreign_document_before_any_write[_async_chunk_document-extra3]" time="4.275" /><testcase classname="tests.test_master_work_item_integrity" name="test_task_rejects_invalid_parents_before_writing[missing_conversation]" time="4.234" /><testcase classname="tests.test_master_workflow_boundaries" name="test_foreign_workflow_and_entity_rejected_before_any_run" time="4.120" /><testcase classname="tests.test_master_intake_authority" name="test_rejected_memory_write_cannot_change_canonical_currency_or_budget" time="4.085" /><testcase classname="tests.test_master_private_knowledge_storage" name="test_knowledge_workers_deny_foreign_document_before_any_write[_async_generate_embeddings-extra4]" time="4.204" /><testcase classname="tests.test_master_work_item_integrity" name="test_task_rejects_invalid_parents_before_writing[missing_identity]" time="4.076" /><testcase classname="tests.test_master_workflow_boundaries" name="test_engine_binds_canonical_entity_and_persists_every_checkpoint" time="4.036" /><testcase classname="tests.test_master_intake_authority" name="test_nonwriting_roles_cannot_gain_intake_authority_even_for_owned_lead[read_only]" time="3.980" /><testcase classname="tests.test_master_private_knowledge_storage" name="test_knowledge_workers_deny_foreign_document_before_any_write[_async_index_document-extra5]" time="3.748" /><testcase classname="tests.test_master_work_item_integrity" name="test_task_rejects_invalid_parents_before_writing[missing_opportunity]" time="3.305" /><testcase classname="tests.test_master_workflow_boundaries" name="test_approval_advances_once_or_cancels_without_downstream_task[APPROVED-COMPLETED-1]" time="3.254" /><testcase classname="tests.test_master_intake_authority" name="test_nonwriting_roles_cannot_gain_intake_authority_even_for_owned_lead[finance]" time="3.134" /><testcase classname="tests.test_master_private_knowledge_storage" name="test_knowledge_workers_deny_foreign_document_before_any_write[_async_reindex_document-extra6]" time="3.064" /><testcase classname="tests.test_master_work_item_integrity" name="test_task_rejects_invalid_parents_before_writing[malformed_uuid]" time="2.974" /><testcase classname="tests.test_master_intake_authority" name="test_nonwriting_roles_cannot_gain_intake_authority_even_for_owned_lead[analyst]" time="3.147" /><testcase classname="tests.test_master_workflow_boundaries" name="test_approval_advances_once_or_cancels_without_downstream_task[REJECTED-CANCELLED-0]" time="3.284" /><testcase classname="tests.test_master_private_knowledge_storage" name="test_knowledge_workers_deny_foreign_document_before_any_write[_async_delete_document-extra7]" time="3.352" /><testcase classname="tests.test_master_work_item_integrity" name="test_task_key_is_tenant_scoped_and_cannot_replay_another_lead" time="4.268" /><testcase classname="tests.test_master_intake_authority" name="test_nonwriting_roles_cannot_gain_intake_authority_even_for_owned_lead[support]" time="4.064" /><testcase classname="tests.test_master_workflow_boundaries" name="test_approval_advances_once_or_cancels_without_downstream_task[ approved -COMPLETED-1]" time="4.129" /><testcase classname="tests.test_master_private_knowledge_storage" name="test_ingestion_records_queue_failure_without_queued_success" time="3.949" /><testcase classname="tests.test_master_work_item_integrity" name="test_next_action_count_uses_live_scoped_owned_unexpired_tasks" time="3.239" /><testcase classname="tests.test_master_intake_authority" name="test_nonwriting_roles_cannot_gain_intake_authority_even_for_owned_lead[unrecognized]" time="3.215" /><testcase classname="tests.test_master_workflow_boundaries" name="test_approval_advances_once_or_cancels_without_downstream_task[ rejected -CANCELLED-0]" time="3.341" /><testcase classname="tests.test_master_private_knowledge_storage" name="test_search_records_owned_query_and_feedback_rejects_inaccessible_sources" time="3.357" /><testcase classname="tests.test_master_workflow_decision_evidence" name="test_guard_preserves_unknowns_and_never_invents_confidence[None]" time="0.002" /><testcase classname="tests.test_master_workflow_decision_evidence" name="test_guard_preserves_unknowns_and_never_invents_confidence[hot]" time="0.002" /><testcase classname="tests.test_master_workflow_decision_evidence" name="test_guard_preserves_unknowns_and_never_invents_confidence[True]" time="0.002" /><testcase classname="tests.test_master_workflow_decision_evidence" name="test_guard_preserves_unknowns_and_never_invents_confidence[nan]" time="0.001" /><testcase classname="tests.test_master_workflow_decision_evidence" name="test_guard_preserves_unknowns_and_never_invents_confidence[inf]" time="0.001" /><testcase classname="tests.test_master_workflow_decision_evidence" name="test_guard_preserves_unknowns_and_never_invents_confidence[-1]" time="0.001" /><testcase classname="tests.test_master_workflow_decision_evidence" name="test_guard_preserves_unknowns_and_never_invents_confidence[101]" time="0.001" /><testcase classname="tests.test_master_commitment_integrity" name="test_unknown_deadline_remains_unknown_and_source_replay_has_one_task[COMPANY]" time="3.283" /><testcase classname="tests.test_master_intake_authority" name="test_foreign_conversation_is_rejected_before_creating_any_lead_or_event" time="3.312" /><testcase classname="tests.test_master_workflow_boundaries" name="test_foreign_invalid_and_expired_approval_do_not_resume_run" time="3.380" /><testcase classname="tests.test_master_workflow_decision_evidence" name="test_ai_node_uses_fallback_or_persisted_human_approval[False]" time="3.354" /><testcase classname="tests.test_master_commitment_integrity" name="test_unknown_deadline_remains_unknown_and_source_replay_has_one_task[CUSTOMER]" time="3.574" /><testcase classname="tests.test_master_intake_authority" name="test_unverified_contact_cannot_graft_a_same_tenant_conversation" time="3.466" /><testcase classname="tests.test_master_workflow_boundaries" name="test_http_workflow_routes_use_actual_membership_and_runs_route_is_reachable" time="3.634" /><testcase classname="tests.test_master_workflow_decision_evidence" name="test_ai_node_uses_fallback_or_persisted_human_approval[True]" time="3.512" /><testcase classname="tests.test_master_commitment_integrity" name="test_same_source_can_record_distinct_promises_but_cannot_change_one_deadline" time="3.173" /><testcase classname="tests.test_master_workflow_actions" name="test_workflow_calendar_persists_one_real_booking_and_rejects_changed_replay" time="3.282"><failure message="KeyError: 'booking_id'">tests\test_master_workflow_actions.py:94: in test_workflow_calendar_persists_one_real_booking_and_rejects_changed_replay
+    assert repeated.result_data["booking_id"] == first.result_data["booking_id"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'booking_id'</failure></testcase><testcase classname="tests.test_master_workflow_boundaries" name="test_historical_simulation_excludes_foreign_deleted_and_unknown_budget" time="3.112" /><testcase classname="tests.test_master_csv_atomicity" name="test_later_invalid_lead_rolls_back_earlier_committing_services" time="3.510" /><testcase classname="tests.test_master_commitment_integrity" name="test_promise_rejects_unavailable_parent_or_ambiguous_deadline_before_creation[organization]" time="3.108" /><testcase classname="tests.test_master_workflow_boundaries" name="test_workflow_unbounded_reads_fail_closed" time="3.577" /><testcase classname="tests.test_master_workflow_actions" name="test_live_workflow_calendar_refuses_default_mock_and_foreign_inventory" time="4.001" /><testcase classname="tests.test_master_csv_atomicity" name="test_property_stage_can_be_rolled_back_by_its_caller" time="4.560" /><testcase classname="tests.test_master_commitment_integrity" name="test_promise_rejects_unavailable_parent_or_ambiguous_deadline_before_creation[broker]" time="5.402" /><testcase classname="tests.test_master_workflow_boundaries" name="test_wait_resumes_once_and_event_wait_does_not_invent_a_customer_event[DURATION-COMPLETED-1]" time="5.976" /><testcase classname="tests.test_master_workflow_actions" name="test_workflow_message_queues_once_and_records_only_actual_confirmed_contact" time="5.263"><failure message="AssertionError: {'status': 'FAILED', 'result_data': {}, 'error_message': 'Workflow action execution failed.', 'is_retryable': True, ...}&#10;assert 'FAILED' == 'SUCCESS'&#10;  &#10;  #x1B[0m#x1B[91m- SUCCESS#x1B[39;49;00m#x1B[90m#x1B[39;49;00m&#10;  #x1B[92m+ FAILED#x1B[39;49;00m#x1B[90m#x1B[39;49;00m">tests\test_master_workflow_actions.py:192: in test_workflow_message_queues_once_and_records_only_actual_confirmed_contact
+    assert first.status == "SUCCESS", first.to_dict()
+E   AssertionError: {'status': 'FAILED', 'result_data': {}, 'error_message': 'Workflow action execution failed.', 'is_retryable': True, ...}
+E   assert 'FAILED' == 'SUCCESS'
+E     
+E     #x1B[0m#x1B[91m- SUCCESS#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E     #x1B[92m+ FAILED#x1B[39;49;00m#x1B[90m#x1B[39;49;00m</failure></testcase><testcase classname="tests.test_master_csv_atomicity" name="test_committed_import_has_durable_events_and_truthful_dispatch_retry" time="5.430" /><testcase classname="tests.test_master_commitment_integrity" name="test_promise_rejects_unavailable_parent_or_ambiguous_deadline_before_creation[deleted]" time="4.816" /><testcase classname="tests.test_master_workflow_boundaries" name="test_wait_resumes_once_and_event_wait_does_not_invent_a_customer_event[EVENT_WAIT-WAITING-0]" time="4.405" /><testcase classname="tests.test_master_workflow_actions" name="test_workflow_message_denials_do_not_fabricate_a_queue_record[consent]" time="4.591" /><testcase classname="tests.test_master_csv_atomicity" name="test_transactional_event_publisher_rejects_foreign_envelope" time="4.281" /><testcase classname="tests.test_master_commitment_integrity" name="test_promise_rejects_unavailable_parent_or_ambiguous_deadline_before_creation[conversation]" time="3.902" /><testcase classname="tests.test_master_workflow_actions" name="test_workflow_message_denials_do_not_fabricate_a_queue_record[recipient]" time="3.702" /><testcase classname="tests.test_master_intake_tenant_routing" name="test_contact_lookup_rejects_foreign_lead_owned_by_shared_member[phone]" time="3.742" /><testcase classname="tests.test_master_csv_atomicity" name="test_csv_requirement_memory_uses_supplied_facts_imported_source_and_owner" time="3.960" /><testcase classname="tests.test_master_commitment_integrity" name="test_promise_rejects_unavailable_parent_or_ambiguous_deadline_before_creation[naive_deadline]" time="4.173" /><testcase classname="tests.test_master_intake_tenant_routing" name="test_contact_lookup_rejects_foreign_lead_owned_by_shared_member[email]" time="4.302" /><testcase classname="tests.test_master_workflow_actions" name="test_workflow_message_denials_do_not_fabricate_a_queue_record[template]" time="4.420" /><testcase classname="tests.test_master_csv_atomicity" name="test_readonly_member_cannot_import_records[leads]" time="4.741" /><testcase classname="tests.test_master_commitment_integrity" name="test_failed_linked_task_transition_cannot_mark_promise_fulfilled" time="4.695" /><testcase classname="tests.test_master_workflow_actions" name="test_workflow_message_denials_do_not_fabricate_a_queue_record[channel]" time="4.668" /><testcase classname="tests.test_master_intake_tenant_routing" name="test_equal_org_and_broker_ids_do_not_replace_membership" time="5.068" /><testcase classname="tests.test_master_csv_atomicity" name="test_readonly_member_cannot_import_records[properties]" time="4.601" /><testcase classname="tests.test_master_commitment_integrity" name="test_explicit_fulfillment_completes_linked_task_and_replays_without_new_audit" time="4.656" /><testcase classname="tests.test_master_workflow_actions" name="test_workflow_recommendation_returns_actual_empty_matches_after_hard_filter" time="4.570"><failure message="assert 1 == 0">tests\test_master_workflow_actions.py:272: in test_workflow_recommendation_returns_actual_empty_matches_after_hard_filter
+    assert result.result_data["recommended_properties_count"] == 0
+E   assert 1 == 0</failure></testcase><testcase classname="tests.test_master_intake_tenant_routing" name="test_assignment_workload_ignores_another_organization" time="4.354" /><testcase classname="tests.test_master_followup_metrics" name="test_dashboard_uses_requested_member_tenant_and_counts_tasks_once" time="4.731"><failure message="sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id&#10;[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?), (?, ?, ?, ?, ?)]&#10;[parameters: ('7a47c474c8434132a958e2992a1f4b17', 'd40b11f00c1746299db80cd875af43f2', 'agent', '2026-11-08 16:07:29.902237', '2026-11-08 16:07:29.902243', '925384785a31418f94ba5d6f241931ef', 'd40b11f00c1746299db80cd875af43f2', 'agent', '2026-11-08 16:07:29.902246', '2026-11-08 16:07:29.902247')]&#10;(Background on this error at: https://sqlalche.me/e/20/gkpj)">..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:2127: in _exec_insertmany_context
+    dialect.do_execute(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\default.py:952: in do_execute
+    cursor.execute(statement, parameters)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py:183: in execute
+    self._adapt_connection._handle_exception(error)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py:343: in _handle_exception
+    raise error
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py:165: in execute
+    self.await_(_cursor.execute(operation, parameters))
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:132: in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:196: in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\aiosqlite\cursor.py:40: in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\aiosqlite\cursor.py:32: in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\aiosqlite\core.py:160: in _execute
+    return await future
+           ^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\aiosqlite\core.py:63: in _connection_worker_thread
+    result = function()
+             ^^^^^^^^^^
+E   sqlite3.IntegrityError: UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id
+
+The above exception was the direct cause of the following exception:
+tests\test_master_followup_metrics.py:44: in test_dashboard_uses_requested_member_tenant_and_counts_tasks_once
+    await db_session.flush()
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\ext\asyncio\session.py:786: in flush
+    await greenlet_spawn(self.sync_session.flush, objects=objects)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:203: in greenlet_spawn
+    result = context.switch(value)
+             ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py:4353: in flush
+    self._flush(objects)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py:4488: in _flush
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py:4449: in _flush
+    flush_context.execute()
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\unitofwork.py:465: in execute
+    rec.execute(self)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\unitofwork.py:641: in execute
+    util.preloaded.orm_persistence.save_obj(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\persistence.py:94: in save_obj
+    _emit_insert_statements(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\persistence.py:1144: in _emit_insert_statements
+    result = connection.execute(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1421: in execute
+    return meth(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\sql\elements.py:526: in _execute_on_connection
+    return connection._execute_clauseelement(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1643: in _execute_clauseelement
+    ret = self._execute_context(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1846: in _execute_context
+    return self._exec_insertmany_context(dialect, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:2135: in _exec_insertmany_context
+    self._handle_dbapi_exception(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:2365: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:2127: in _exec_insertmany_context
+    dialect.do_execute(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\default.py:952: in do_execute
+    cursor.execute(statement, parameters)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py:183: in execute
+    self._adapt_connection._handle_exception(error)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py:343: in _handle_exception
+    raise error
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py:165: in execute
+    self.await_(_cursor.execute(operation, parameters))
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:132: in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:196: in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\aiosqlite\cursor.py:40: in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\aiosqlite\cursor.py:32: in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\aiosqlite\core.py:160: in _execute
+    return await future
+           ^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\aiosqlite\core.py:63: in _connection_worker_thread
+    result = function()
+             ^^^^^^^^^^
+E   sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id
+E   [SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?), (?, ?, ?, ?, ?)]
+E   [parameters: ('7a47c474c8434132a958e2992a1f4b17', 'd40b11f00c1746299db80cd875af43f2', 'agent', '2026-11-08 16:07:29.902237', '2026-11-08 16:07:29.902243', '925384785a31418f94ba5d6f241931ef', 'd40b11f00c1746299db80cd875af43f2', 'agent', '2026-11-08 16:07:29.902246', '2026-11-08 16:07:29.902247')]
+E   (Background on this error at: https://sqlalche.me/e/20/gkpj)</failure></testcase><testcase classname="tests.test_master_portal_property_reference" name="test_portal_reference_mapping_cannot_graft_shared_broker_foreign_inventory" time="4.660" /><testcase classname="tests.test_master_intake_tenant_routing" name="test_deleted_organization_cannot_receive_assigned_leads" time="4.919" /><testcase classname="tests.test_master_portal_property_reference" name="test_portal_missing_and_invalid_references_never_create_ids" time="4.320" /><testcase classname="tests.test_master_followup_metrics" name="test_dashboard_counts_all_rows_while_bounding_display_lists" time="4.086"><failure message="sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id&#10;[SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]&#10;[parameters: ('e6a04f0dfa7e40009fe70d3d4868a46a', '97c9a960eb9a47d794953f927ca7486b', 'agent', '2026-11-08 16:07:36.424406', '2026-11-08 16:07:36.424412')]&#10;(Background on this error at: https://sqlalche.me/e/20/gkpj)">..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1969: in _exec_single_context
+    self.dialect.do_execute(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\default.py:952: in do_execute
+    cursor.execute(statement, parameters)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py:183: in execute
+    self._adapt_connection._handle_exception(error)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py:343: in _handle_exception
+    raise error
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py:165: in execute
+    self.await_(_cursor.execute(operation, parameters))
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:132: in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:196: in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\aiosqlite\cursor.py:40: in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\aiosqlite\cursor.py:32: in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\aiosqlite\core.py:160: in _execute
+    return await future
+           ^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\aiosqlite\core.py:63: in _connection_worker_thread
+    result = function()
+             ^^^^^^^^^^
+E   sqlite3.IntegrityError: UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id
+
+The above exception was the direct cause of the following exception:
+tests\test_master_followup_metrics.py:87: in test_dashboard_counts_all_rows_while_bounding_display_lists
+    await db_session.commit()
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\ext\asyncio\session.py:999: in commit
+    await greenlet_spawn(self.sync_session.commit)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:203: in greenlet_spawn
+    result = context.switch(value)
+             ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py:2035: in commit
+    trans.commit(_to_root=True)
+&lt;string&gt;:2: in commit
+    ???
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\state_changes.py:137: in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py:1316: in commit
+    self._prepare_impl()
+&lt;string&gt;:2: in _prepare_impl
+    ???
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\state_changes.py:137: in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py:1290: in _prepare_impl
+    self.session.flush()
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py:4353: in flush
+    self._flush(objects)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py:4488: in _flush
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py:4449: in _flush
+    flush_context.execute()
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\unitofwork.py:465: in execute
+    rec.execute(self)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\unitofwork.py:641: in execute
+    util.preloaded.orm_persistence.save_obj(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\persistence.py:94: in save_obj
+    _emit_insert_statements(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\persistence.py:1234: in _emit_insert_statements
+    result = connection.execute(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1421: in execute
+    return meth(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\sql\elements.py:526: in _execute_on_connection
+    return connection._execute_clauseelement(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1643: in _execute_clauseelement
+    ret = self._execute_context(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1848: in _execute_context
+    return self._exec_single_context(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1988: in _exec_single_context
+    self._handle_dbapi_exception(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:2365: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1969: in _exec_single_context
+    self.dialect.do_execute(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\default.py:952: in do_execute
+    cursor.execute(statement, parameters)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py:183: in execute
+    self._adapt_connection._handle_exception(error)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py:343: in _handle_exception
+    raise error
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py:165: in execute
+    self.await_(_cursor.execute(operation, parameters))
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:132: in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:196: in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\aiosqlite\cursor.py:40: in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\aiosqlite\cursor.py:32: in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\aiosqlite\core.py:160: in _execute
+    return await future
+           ^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\aiosqlite\core.py:63: in _connection_worker_thread
+    result = function()
+             ^^^^^^^^^^
+E   sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: organization_members.organization_id, organization_members.broker_id
+E   [SQL: INSERT INTO organization_members (organization_id, broker_id, role, created_at, updated_at) VALUES (?, ?, ?, ?, ?)]
+E   [parameters: ('e6a04f0dfa7e40009fe70d3d4868a46a', '97c9a960eb9a47d794953f927ca7486b', 'agent', '2026-11-08 16:07:36.424406', '2026-11-08 16:07:36.424412')]
+E   (Background on this error at: https://sqlalche.me/e/20/gkpj)</failure></testcase><testcase classname="tests.test_master_followup_metrics" name="test_followup_analytics_uses_real_channels_reasons_and_fatigue" time="3.200" /><testcase classname="tests.test_master_followup_metrics" name="test_empty_and_running_sla_data_cannot_claim_full_compliance" time="2.824" /><testcase classname="tests.test_master_followup_metrics" name="test_inventory_sort_handles_missing_naive_and_offset_dates_and_honors_window" time="0.073" /></testsuite></testsuites>

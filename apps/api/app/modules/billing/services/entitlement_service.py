@@ -11,11 +11,12 @@ Authoritative server-side entitlement evaluation and consumption:
 from __future__ import annotations
 
 import uuid
+import hashlib
 from datetime import datetime, timezone
 from typing import Dict, Any, Optional, List
 from dataclasses import dataclass
 
-from sqlalchemy import select, and_, func
+from sqlalchemy import select, and_, func, text
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -68,6 +69,7 @@ class EntitlementCheckResult:
     policy: str
     reason: Optional[str] = None
     subscription_status: str = "NONE"
+    replayed: bool = False
 
 
 class EntitlementService:
@@ -109,25 +111,14 @@ class EntitlementService:
                     BillingPeriod.subscription_id == subscription_id,
                     BillingPeriod.period_start <= now,
                     BillingPeriod.period_end > now,
+                    BillingPeriod.status == BillingPeriodStatus.OPEN.value,
                 )
             )
         )
-        period = (await self.db.execute(stmt)).scalars().first()
-        if not period:
-            # Fallback to any open period
-            stmt_open = (
-                select(BillingPeriod)
-                .where(
-                    and_(
-                        BillingPeriod.organization_id == organization_id,
-                        BillingPeriod.subscription_id == subscription_id,
-                        BillingPeriod.status == BillingPeriodStatus.OPEN.value,
-                    )
-                )
-                .order_by(BillingPeriod.period_start.desc())
-            )
-            period = (await self.db.execute(stmt_open)).scalars().first()
-        return period
+        periods = (await self.db.execute(stmt.limit(2))).scalars().all()
+        # Missing, closed, stale or overlapping periods cannot silently reset
+        # billable usage into an arbitrary ledger window.
+        return periods[0] if len(periods) == 1 else None
 
     async def check_entitlement(
         self,
@@ -139,6 +130,8 @@ class EntitlementService:
         Deterministic, server-side entitlement check.
         Returns EntitlementCheckResult detailing if allowed, limits, and reasons.
         """
+        if type(requested_quantity) is not int or requested_quantity < 0:
+            raise ValueError('Requested entitlement quantity must be a nonnegative integer.')
         now = datetime.now(timezone.utc)
         sub = await self.get_active_subscription(organization_id)
 
@@ -176,33 +169,28 @@ class EntitlementService:
 
         sub_status = sub.status if sub else "OVERRIDE"
 
+        def inactive(reason):
+            return EntitlementCheckResult(allowed=False,entitlement_key=entitlement_key,
+                current_usage=0,limit_value=0,remaining=0,policy=LimitEnforcementPolicy.HARD_LIMIT.value,
+                reason=reason,subscription_status=sub_status)
+
         # 3. Check Subscription Lifecycle & Grace Period
         if sub:
-            if sub.status in (SubscriptionLifecycleStatus.EXPIRED.value, SubscriptionLifecycleStatus.CANCELLED.value):
-                return EntitlementCheckResult(
-                    allowed=False,
-                    entitlement_key=entitlement_key,
-                    current_usage=0,
-                    limit_value=0,
-                    remaining=0,
-                    policy=LimitEnforcementPolicy.HARD_LIMIT.value,
-                    reason=f"Subscription is {sub.status}.",
-                    subscription_status=sub_status
-                )
-            elif sub.status == SubscriptionLifecycleStatus.PAST_DUE.value:
-                # Check if still inside grace period
-                grace_ends_at_utc = _to_utc(sub.grace_ends_at)
-                if not grace_ends_at_utc or grace_ends_at_utc < now:
-                    return EntitlementCheckResult(
-                        allowed=False,
-                        entitlement_key=entitlement_key,
-                        current_usage=0,
-                        limit_value=0,
-                        remaining=0,
-                        policy=LimitEnforcementPolicy.HARD_LIMIT.value,
-                        reason="Subscription past due and grace period expired.",
-                        subscription_status=sub_status
-                    )
+            if sub.status not in {'ACTIVE','TRIALING','PAST_DUE','CANCEL_AT_PERIOD_END'}:
+                return inactive(f'Subscription is not in an eligible lifecycle state ({sub.status}).')
+            period_start,period_end=_to_utc(sub.current_period_start),_to_utc(sub.current_period_end)
+            if not period_start or not period_end or period_end <= period_start or period_start > now:
+                return inactive('Subscription period is invalid or has not started.')
+            grace_end=_to_utc(sub.grace_ends_at)
+            valid_grace=sub.status == 'PAST_DUE' and grace_end is not None and grace_end > now
+            if period_end <= now and not valid_grace:
+                return inactive('Subscription period has ended; recorded renewal is required.')
+            if sub.status == 'TRIALING':
+                trial_end=_to_utc(sub.trial_ends_at)
+                if trial_end is None or trial_end <= now:
+                    return inactive('Trial has ended or its expiry is not recorded.')
+            if sub.status == 'PAST_DUE' and not valid_grace:
+                return inactive('Subscription past due and grace period expired.')
 
         # 4. Resolve limit & policy
         limit_val: Optional[int] = None
@@ -269,6 +257,8 @@ class EntitlementService:
 
         # 5. Calculate current usage in period
         current_period = await self.get_current_billing_period(organization_id, sub.id) if sub else None
+        if sub and current_period is None:
+            return inactive('Exactly one current open billing period is required for metered usage.')
         period_id = current_period.id if current_period else None
 
         usage_stmt = select(func.coalesce(func.sum(EntitlementConsumption.quantity), 0)).where(
@@ -330,6 +320,37 @@ class EntitlementService:
         Verifies entitlement and writes consumption record atomically.
         Raises EntitlementExceededError if hard limit violated.
         """
+        if type(quantity) is not int or quantity <= 0:
+            raise ValueError('Consumed entitlement quantity must be a positive integer.')
+        organization_id=uuid.UUID(str(organization_id))
+        if not entitlement_key or len(entitlement_key)>100:
+            raise ValueError('A valid entitlement key is required.')
+        if action_reference is not None and (not isinstance(action_reference,str) or not action_reference.strip() or len(action_reference)>255):
+            raise ValueError('Action reference must contain1through255characters.')
+        # PostgreSQL transaction locks serialize the check/write gap across
+        # independent API/worker processes, including direct grants without a
+        # subscription row. The lock is released only by commit/rollback. A hash
+        # collision can merely serialize two organizations; reads remain scoped.
+        if self.db.get_bind().dialect.name == 'postgresql':
+            lock_key=int.from_bytes(hashlib.blake2b(('wefylabs:entitlement:'+str(organization_id)).encode(),digest_size=8).digest(),signed=True)
+            await self.db.execute(text('SELECT pg_advisory_xact_lock(:lock_key)'),{'lock_key':lock_key})
+        else:
+            from app.models.organization import Organization
+            await self.db.execute(select(Organization.id).where(Organization.id == organization_id).with_for_update())
+        if action_reference is not None:
+            existing=(await self.db.execute(select(EntitlementConsumption).where(
+                EntitlementConsumption.organization_id == organization_id,
+                EntitlementConsumption.entitlement_key == entitlement_key,
+                EntitlementConsumption.action_reference == action_reference).limit(2))).scalars().all()
+            if len(existing)>1:
+                raise ValueError('Historical duplicate action consumption requires reconciliation.')
+            if existing:
+                if existing[0].quantity != quantity:
+                    raise ValueError('Action reference is bound to another quantity.')
+                replay=await self.check_entitlement(organization_id,entitlement_key,requested_quantity=0)
+                replay.replayed=True
+                await self.db.commit()
+                return replay
         check = await self.check_entitlement(organization_id, entitlement_key, requested_quantity=quantity)
         if not check.allowed:
             raise EntitlementExceededError(

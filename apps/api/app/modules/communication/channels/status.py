@@ -218,29 +218,26 @@ class ChannelStatusService:
     # ─── Internal helpers ─────────────────────────────────────────────────────
 
     def _provider_name(self, provider_key: str) -> Optional[str]:
-        providers = self.channel_manager.get_all_providers(provider_key)
-        return providers[0].provider_name if providers else None
+        try:
+            return self.channel_manager.get_provider(provider_key).provider_name
+        except ValueError:
+            return None
 
     async def _provider_configured(self, provider_key: str) -> bool:
-        providers = self.channel_manager.get_all_providers(provider_key)
-        if not providers:
+        try:
+            provider = self.channel_manager.get_provider(provider_key)
+        except ValueError:
             return False
-        for p in providers:
-            is_conf = getattr(p, "is_configured", None)
-            if callable(is_conf) and is_conf():
-                return True
-            try:
-                if await p.verify_configuration() == ProviderStatusEnum.READY:
-                    return True
-            except Exception:  # pragma: no cover - defensive
-                continue
-        return False
+        try:
+            return await provider.verify_configuration() == ProviderStatusEnum.READY
+        except Exception:
+            return False
 
     async def _provider_readiness(self, provider_key: str):
-        providers = self.channel_manager.get_all_providers(provider_key)
-        if not providers:
+        try:
+            provider = self.channel_manager.get_provider(provider_key)
+        except ValueError:
             return ProviderStatusEnum.CONFIGURATION_REQUIRED, {}
-        provider = providers[0]
         try:
             status = await provider.verify_configuration()
         except Exception as exc:  # pragma: no cover - defensive

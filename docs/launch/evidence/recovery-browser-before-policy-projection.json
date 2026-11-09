@@ -1,0 +1,20 @@
+{
+  "successful": false,
+  "checks": [
+    "Real synthetic JWT authenticates through frontend proxy",
+    "Fresh tenant has a genuine empty recovery queue",
+    "CSV preview reconciles the actual parsed source",
+    "Permissioned import commits through the real API",
+    "Import receipt balances and grants no outreach consent",
+    "Explicit separate synthetic consent fixture recorded"
+  ],
+  "source_identity": {
+    "commit_sha": "a1c81963bc2b2f5a11a817e21da03f3d2aa2be1c",
+    "source_sha256": "ad366e18b927c3ed623497c966bf072bdaaa6bb6fbcba8899cc0179d5a7d23fe",
+    "run_at_utc": "2026-11-09T09:56:37.854484+00:00"
+  },
+  "error": "locator.waitFor: Timeout 45000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Exact message for approval') to be visible\u001b[22m\n\n    at C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state\\scripts\\launch\\browser_recovery.mjs:72:137",
+  "browser_errors": [],
+  "duration_seconds": 89.54,
+  "scope": "Synthetic loopback browser rehearsal; no API mocks"
+}

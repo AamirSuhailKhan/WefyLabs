@@ -1,0 +1,20 @@
+{
+  "successful": true,
+  "run_at_utc": "2026-11-09T09:48:51.371880+00:00",
+  "scope": "Owned synthetic local services only",
+  "reason": "Previous disposable containers absent after Docker interruption",
+  "backup_sha256": "dfc6f9ac92b4c0cd5a91c0a2fc77592a8e983a4de2fcf861db69f029251efb06",
+  "backup_artifact": "backups\\v6\\v6_restore_072457baab1e425184c8af57e7f8b6f8.dump",
+  "table_count": 413,
+  "migration_head": "0060_visit_response_evidence",
+  "all_table_counts_and_contents_match": true,
+  "persistent_labelled_volumes": [
+    "wefylabs-v6-pg-79917495-data",
+    "wefylabs-v6-redis-79917495-data"
+  ],
+  "limits": [
+    "Recovered to the recorded backup snapshot; later synthetic test/demo writes were not in that dump.",
+    "Redis starts empty; no Redis backup or previous provider handoff was replayed.",
+    "No production/offsite recovery or automatic data deletion."
+  ]
+}

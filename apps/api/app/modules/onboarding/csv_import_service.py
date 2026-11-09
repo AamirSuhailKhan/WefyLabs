@@ -65,7 +65,8 @@ class OnboardingCsvImportService:
         broker: Broker,
         raw_csv_text: str,
         entity_type: str = "leads",
-        filename: str = "import.csv"
+        filename: str = "import.csv",
+        include_all_valid: bool = False,
     ) -> CsvImportPreviewDTO:
         """
         Parses CSV, checks for formula injection, validates schema, and detects duplicates.
@@ -156,6 +157,8 @@ class OnboardingCsvImportService:
                 valid_items.append({
                     "name": name or None,
                     "phone": phone,
+                    "email": (row.get('email') or '').strip() or None,
+                    "currency": (row.get('currency') or row.get('budget_currency') or '').strip().upper() or None,
                     "budget_min": budget_min,
                     "budget_max": budget_max,
                     "property_type": prop_type,
@@ -210,7 +213,7 @@ class OnboardingCsvImportService:
             valid_rows_count=len(valid_items),
             duplicate_rows_count=duplicate_count,
             invalid_rows_count=invalid_count,
-            preview_items=valid_items[:10],
+            preview_items=valid_items if include_all_valid else valid_items[:10],
             validation_errors=errors[:10]
         )
 
@@ -307,6 +310,11 @@ class OnboardingCsvImportService:
                     name=name,
                     phone=phone,
                     email=email,
+                    property_type=item.get('property_type'),
+                    preferred_locations=item.get('preferred_locations') or [],
+                    budget_min=item.get('budget_min'),
+                    budget_max=item.get('budget_max'),
+                    currency=item.get('currency') or item.get('budget_currency'),
                     requirements={
                         "property_type": sanitize_csv_cell(item.get("property_type") or "") or None,
                         "preferred_locations": item.get("preferred_locations") or [],

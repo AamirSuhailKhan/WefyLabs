@@ -19,7 +19,7 @@ from app.modules.follow_up.work_item_service import WorkItemService
 from app.modules.sales_action.dto import SalesActionDecisionDTO
 from app.modules.sales_action.taxonomies import SalesActionStatus, SalesActionType
 
-POLICY_VERSION = 'v6-supervised-1'
+POLICY_VERSION = 'v6-supervised-2'
 INTERNAL_ACTIONS = {SalesActionType.NO_ACTION, SalesActionType.HUMAN_HANDOFF,
                     SalesActionType.PAUSE_OUTREACH, SalesActionType.MARK_DORMANT}
 
@@ -199,7 +199,7 @@ class ApprovalStore:
         await self.parent(organization_id, lead_id, actor_id)
         stmt = select(PilotApprovalItem).where(
             PilotApprovalItem.organization_id == str(organization_id),
-            PilotApprovalItem.lead_id == str(lead_id), PilotApprovalItem.policy_version == POLICY_VERSION)
+            PilotApprovalItem.lead_id == str(lead_id))
         if action_id != 'all':
             stmt = stmt.where(PilotApprovalItem.approval_id == action_id)
         items = list((await self.db.scalars(stmt.with_for_update())).all())

@@ -177,7 +177,7 @@ class Lead(Base):
             "transaction_type": self.transaction_type,
             "budget_min": self.budget_min,
             "budget_max": self.budget_max,
-            "budget_currency": self.budget_currency or "INR",
+            "budget_currency": self.budget_currency,
             "property_type": self.property_type,
             "preferred_locations": self.preferred_locations or [],
             "timeline": self.timeline,

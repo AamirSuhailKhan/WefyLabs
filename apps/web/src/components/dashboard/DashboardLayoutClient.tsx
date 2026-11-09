@@ -15,6 +15,9 @@ export default function DashboardLayoutClient({ children }: { children: React.Re
   const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [suspended, setSuspended] = useState(false);
+  const [authFailure, setAuthFailure] = useState('');
+  const [authAttempt, setAuthAttempt] = useState(0);
+  const focusedRecovery = pathname.startsWith('/dashboard/recovery');
 
   useEffect(() => {
     let active = true;
@@ -31,6 +34,11 @@ export default function DashboardLayoutClient({ children }: { children: React.Re
       // backend unavailable), redirect to login after 12 seconds.
       timeoutId = setTimeout(() => {
         if (active) {
+          if (focusedRecovery) {
+            setAuthFailure('Session verification timed out. Reconnect and retry; your session has not been discarded.');
+            setLoading(false);
+            return;
+          }
           console.warn('[Auth] Session verification timed out — redirecting to login');
           router.push('/login?error=session_timeout');
         }
@@ -53,10 +61,16 @@ export default function DashboardLayoutClient({ children }: { children: React.Re
         }
 
         setLoading(false);
+        setAuthFailure('');
       } catch (err) {
         console.error('Auth verification failed', err);
         if (timeoutId) { clearTimeout(timeoutId); timeoutId = null; }
         if (active) {
+          if (focusedRecovery && (err as { status?: number })?.status !== 401) {
+            setAuthFailure((err as { status?: number })?.status === 403 ? 'Access denied. Your current workspace membership must be checked.' : 'Session service is unavailable. Reconnect and retry to verify current access.');
+            setLoading(false);
+            return;
+          }
           router.push('/login');
         }
       }
@@ -68,7 +82,11 @@ export default function DashboardLayoutClient({ children }: { children: React.Re
       active = false;
       if (timeoutId) clearTimeout(timeoutId);
     };
-  }, [router, pathname]);
+  }, [router, pathname, focusedRecovery, authAttempt]);
+
+  if (authFailure) {
+    return <div className="min-h-screen flex items-center justify-center p-6"><div role="alert" className="max-w-lg rounded-xl border border-amber-700 bg-amber-50 p-6"><h1 className="text-xl font-semibold mb-3">Workspace access needs verification</h1><p>{authFailure}</p><button className="mt-5 min-h-11 rounded-lg bg-teal-900 px-5 py-3 text-white focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4" onClick={() => { setAuthFailure(''); setLoading(true); setAuthAttempt(value => value + 1); }}>Retry session verification</button></div></div>;
+  }
 
   if (suspended) {
     return (

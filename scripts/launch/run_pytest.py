@@ -26,6 +26,7 @@ def main():
     sys.stdout.reconfigure(encoding='utf-8')
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--label', required=True)
+    parser.add_argument('--workers',type=int,choices=[1,2,3,4],default=4)
     parser.add_argument('paths', nargs='*')
     args = parser.parse_args()
     untracked = subprocess.check_output(['git', 'ls-files', '--others', '--exclude-standard',
@@ -62,7 +63,7 @@ def main():
         if local_docx.exists():
             env['PYTHONPATH'] += os.pathsep+str(local_docx)
         command = [sys.executable,'-m','pytest','-q','--continue-on-collection-errors','--tb=short',
-                   '--junitxml',str(OUT/(args.label+'.xml')),'--timeout','45','-n','4','--dist','loadfile']+args.paths
+                   '--junitxml',str(OUT/(args.label+'.xml')),'--timeout','45','-n',str(args.workers),'--dist','loadfile']+args.paths
         metadata = {**source_identity(source), 'command':command,'base_sha':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
                     'scope':'Disposable current tracked/staged source copy; synthetic test env; Python external network denied',
                     'local_docx_dependency_reused':local_docx.exists(),'providers':'NOT LIVE VERIFIED','python':sys.version}

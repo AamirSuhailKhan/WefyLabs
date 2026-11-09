@@ -1,0 +1,26 @@
+{
+  "successful": false,
+  "checks": [
+    "Real synthetic JWT authenticates through frontend proxy",
+    "Fresh tenant has a genuine empty recovery queue",
+    "CSV preview reconciles the actual parsed source",
+    "Permissioned import commits through the real API",
+    "Import receipt balances and grants no outreach consent",
+    "Explicit separate synthetic consent fixture recorded",
+    "Canonical service generated a nonempty grounded draft",
+    "Real Redis/Celery worker records simulated ACCEPTED after approval",
+    "Simulation does not claim real delivery",
+    "Explicit synthetic buyer reply is visible from canonical message persistence",
+    "Canonical recommendation API returns the eligible scoped listing",
+    "Visit booked through canonical calendar API"
+  ],
+  "source_identity": {
+    "commit_sha": "a1c81963bc2b2f5a11a817e21da03f3d2aa2be1c",
+    "source_sha256": "97941395e19ed5244a65b2979afe1601cdadf1712ec7d7b353c91b5ae1d911ba",
+    "run_at_utc": "2026-11-09T05:04:48.285495+00:00"
+  },
+  "error": "AssertionError [ERR_ASSERTION]: Calendar response is explicitly simulated\n    at check (file:///C:/Users/aamir/OneDrive/Desktop/crm%20real%20state/scripts/launch/browser_recovery.mjs:18:44)\n    at file:///C:/Users/aamir/OneDrive/Desktop/crm%20real%20state/scripts/launch/browser_recovery.mjs:89:37",
+  "browser_errors": [],
+  "duration_seconds": 65.49,
+  "scope": "Synthetic loopback browser rehearsal; no API mocks"
+}

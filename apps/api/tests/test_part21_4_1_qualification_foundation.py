@@ -51,6 +51,7 @@ from app.modules.lead_qualification.dto import (
 from app.modules.lead_qualification.policy_engine import DeterministicQualificationPolicyEngine
 from app.modules.lead_qualification.service import LeadQualificationDomainService
 from app.modules.auth.service import create_access_token
+from tests.qualification_fixtures import workspace
 
 
 @pytest.fixture(autouse=True)
@@ -344,6 +345,7 @@ class TestLeadQualificationServiceE2E:
             name="Broker Fact Test",
         )
         db_session.add(broker)
+        await workspace(db_session, broker)
         await db_session.commit()
 
         lead = Lead(
@@ -415,6 +417,7 @@ class TestLeadQualificationServiceE2E:
             name="Broker Override Test",
         )
         db_session.add(broker)
+        await workspace(db_session, broker)
         await db_session.commit()
 
         lead = Lead(
@@ -469,6 +472,7 @@ class TestLeadQualificationServiceE2E:
             name="Tenant A Broker",
         )
         db_session.add(broker_a)
+        await workspace(db_session, broker_a)
 
         # Tenant B
         broker_b = Broker(
@@ -479,6 +483,7 @@ class TestLeadQualificationServiceE2E:
             name="Tenant B Broker",
         )
         db_session.add(broker_b)
+        await workspace(db_session, broker_b)
         await db_session.commit()
 
         # Lead owned by Tenant B
@@ -500,14 +505,14 @@ class TestLeadQualificationServiceE2E:
             await svc.get_lead_qualification_snapshot(
                 organization_id=org_a, lead_id=str(lead_b.id), broker=broker_a
             )
-        assert "Access denied" in str(exc_info.value) or "403" in str(exc_info.value)
+        assert exc_info.value.status_code in (403, 404)
 
         # 2. Tenant A cannot get Tenant B's facts
         with pytest.raises(Exception) as exc_info:
             await svc.get_lead_facts(
                 organization_id=org_a, lead_id=str(lead_b.id), broker=broker_a
             )
-        assert "Access denied" in str(exc_info.value) or "403" in str(exc_info.value)
+        assert exc_info.value.status_code in (403, 404)
 
         # 3. Tenant A cannot override Tenant B's qualification
         with pytest.raises(Exception) as exc_info:
@@ -521,7 +526,7 @@ class TestLeadQualificationServiceE2E:
                 actor_role="broker",
                 broker=broker_a,
             )
-        assert "Access denied" in str(exc_info.value) or "403" in str(exc_info.value)
+        assert exc_info.value.status_code in (403, 404)
 
 
 # ─── 4. REST API Endpoint Integration Tests ─────────────────────────────────
@@ -544,6 +549,7 @@ class TestLeadQualificationAPIEndpoints:
             name="API Qual Test Broker",
         )
         db_session.add(broker)
+        await workspace(db_session, broker)
         await db_session.commit()
 
         lead = Lead(
@@ -589,6 +595,7 @@ class TestLeadQualificationAPIEndpoints:
             name="API Fact Test Broker",
         )
         db_session.add(broker)
+        await workspace(db_session, broker)
         await db_session.commit()
 
         lead = Lead(
@@ -643,6 +650,7 @@ class TestLeadQualificationAPIEndpoints:
             name="API Override Test Broker",
         )
         db_session.add(broker)
+        await workspace(db_session, broker)
         await db_session.commit()
 
         lead = Lead(
@@ -694,6 +702,7 @@ class TestLeadQualificationAPIEndpoints:
             name="API 404 Test Broker",
         )
         db_session.add(broker)
+        await workspace(db_session, broker)
         await db_session.commit()
 
         token = create_access_token({"sub": broker.email, "email": broker.email, "broker_id": str(broker.id)})

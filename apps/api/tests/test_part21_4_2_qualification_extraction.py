@@ -66,6 +66,7 @@ from app.modules.lead_qualification.dto import (
     ProposedQualificationFactDTO,
 )
 from app.modules.auth.service import create_access_token
+from tests.qualification_fixtures import workspace
 
 
 @pytest.fixture(autouse=True)
@@ -238,6 +239,7 @@ class TestConversationFactExtractionE2E:
             name="Extractor Test Broker",
         )
         db_session.add(broker)
+        await workspace(db_session, broker)
         await db_session.commit()
 
         lead = Lead(
@@ -330,6 +332,7 @@ class TestConversationFactExtractionE2E:
             name="Idempotent Test Broker",
         )
         db_session.add(broker)
+        await workspace(db_session, broker)
         await db_session.commit()
 
         lead = Lead(
@@ -370,6 +373,7 @@ class TestConversationFactExtractionE2E:
             name="MultiTurn Broker",
         )
         db_session.add(broker)
+        await workspace(db_session, broker)
         await db_session.commit()
 
         lead = Lead(
@@ -439,6 +443,7 @@ class TestConversationFactExtractionE2E:
             name="Human Supremacy Broker",
         )
         db_session.add(broker)
+        await workspace(db_session, broker)
         await db_session.commit()
 
         lead = Lead(
@@ -499,6 +504,8 @@ class TestConversationFactExtractionE2E:
         broker_a = Broker(id=uuid.uuid4(), email="tenant_ext_a@example.com", password_hash="hash", phone="+919876599040", name="Tenant A")
         broker_b = Broker(id=uuid.uuid4(), email="tenant_ext_b@example.com", password_hash="hash", phone="+919876599050", name="Tenant B")
         db_session.add_all([broker_a, broker_b])
+        await workspace(db_session, broker_a)
+        await workspace(db_session, broker_b)
         await db_session.commit()
 
         lead_b = Lead(id=uuid.uuid4(), broker_id=broker_b.id, phone="+919876599051", name="Tenant B Lead", source="manual")
@@ -515,7 +522,7 @@ class TestConversationFactExtractionE2E:
                 lead_id=str(lead_b.id),
                 broker=broker_a,
             )
-        assert "Access denied" in str(exc_info.value) or "403" in str(exc_info.value)
+        assert exc_info.value.status_code in (403, 404)
 
 
 # ─── 5. REST API Endpoint Tests ─────────────────────────────────────────────
@@ -537,6 +544,7 @@ class TestQualificationExtractionAPI:
             name="API Extractor Broker",
         )
         db_session.add(broker)
+        await workspace(db_session, broker)
         await db_session.commit()
 
         lead = Lead(

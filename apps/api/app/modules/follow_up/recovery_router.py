@@ -11,6 +11,9 @@ from datetime import UTC, date, datetime, time, timedelta
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import Response
+from pydantic import BaseModel, Field
+from typing import Literal
+from app.modules.sales_action.approval_store import POLICY_VERSION
 from sqlalchemy import String, cast, func, or_, select
 
 from app.config import settings
@@ -26,6 +29,73 @@ from app.modules.communication.provider_adapters.local_simulation_provider impor
 
 router = APIRouter(prefix='/recovery', tags=['Supervised recovery'])
 MANAGERS = {'OWNER', 'ADMIN', 'MANAGER'}
+
+
+class PermissionedCsvRequest(BaseModel):
+    raw_csv:str=Field(min_length=1,max_length=2*1024*1024)
+    filename:str=Field(default='permissioned-import.csv',min_length=1,max_length=100)
+    authorized_source:Literal[True]
+    permission_note:str=Field(min_length=10,max_length=500)
+    idempotency_key:uuid.UUID
+
+
+@router.post('/imports')
+async def permissioned_import(payload:PermissionedCsvRequest,db=Depends(get_db),tenant=Depends(get_current_tenant)):
+    await active_workspace(db,tenant)
+    if tenant.role.upper() not in MANAGERS:
+        raise HTTPException(403,'An owner, admin or manager must attest import permissions.')
+    from app.models.ingestion_models import LeadImportBatch
+    from app.models.audit_log import AuditLog
+    from app.models.broker import Broker
+    from app.modules.onboarding.csv_import_service import OnboardingCsvImportService
+    from app.modules.onboarding.dto import CsvImportCommitDTO
+    from app.modules.sales_action.approval_store import fingerprint
+    org_id=uuid.UUID(tenant.organization_id)
+    await db.scalar(select(Organization).where(Organization.id == org_id).with_for_update())
+    batch_id=str(uuid.uuid5(uuid.NAMESPACE_URL,f'recovery-import:{org_id}:{payload.idempotency_key}'))
+    binding=fingerprint(payload.model_dump(mode='json',exclude={'idempotency_key'}))
+    previous=await db.scalar(select(LeadImportBatch).where(LeadImportBatch.id == batch_id,
+        LeadImportBatch.organization_id == tenant.organization_id))
+    if previous:
+        audit=await db.scalar(select(AuditLog).where(AuditLog.organization_id == org_id,
+            AuditLog.action == 'recovery.permissioned_import',AuditLog.resource_id == batch_id))
+        evidence=audit.new_values if audit else {}
+        if evidence.get('request_hash') != binding or previous.status != 'completed':
+            raise HTTPException(409,'This import key belongs to another request or an incomplete batch. Review its reconciliation.')
+        return dict(evidence['result'],replayed=True)
+    broker=await db.get(Broker,tenant.broker_id)
+    service=OnboardingCsvImportService(db)
+    try:
+        preview=await service.preview_csv(broker,payload.raw_csv,filename=payload.filename,include_all_valid=True)
+        if preview.invalid_rows_count or preview.validation_errors:
+            raise HTTPException(422,'Import has invalid rows. Correct the CSV before committing the batch.')
+        if preview.total_rows == 0:
+            raise HTTPException(422,'Import contains no contact rows.')
+        if preview.preview_items:
+            result=await service.commit_import(broker,CsvImportCommitDTO(items=preview.preview_items))
+            imported_ids=result.imported_ids;imported=result.imported_count
+            duplicates=preview.duplicate_rows_count+result.skipped_count
+        else:
+            imported_ids=[];imported=0;duplicates=preview.duplicate_rows_count
+        if imported+duplicates != preview.total_rows:
+            raise HTTPException(409,'Import reconciliation did not balance; no batch may be committed.')
+        now=datetime.now(UTC)
+        receipt={'batch_id':batch_id,'total_rows':preview.total_rows,'imported_count':imported,
+            'duplicate_count':duplicates,'invalid_count':0,'imported_ids':imported_ids,
+            'status':'completed','replayed':False,'outreach_consent':'NOT_GRANTED_BY_IMPORT',
+            'permission_basis':'OPERATOR_ATTESTATION; NOT_INDEPENDENT_LEGAL_VERIFICATION'}
+        db.add(LeadImportBatch(id=batch_id,organization_id=tenant.organization_id,user_id=str(tenant.broker_id),
+            filename=payload.filename,file_size_bytes=len(payload.raw_csv.encode()),total_records=preview.total_rows,
+            processed_records=imported,duplicate_records=duplicates,failed_records=0,status='completed',completed_at=now))
+        db.add(AuditLog(organization_id=org_id,actor_id=tenant.broker_id,action='recovery.permissioned_import',
+            resource_type='lead_import_batch',resource_id=batch_id,new_values={'request_hash':binding,
+                'permission_note':payload.permission_note,'authorized_source':True,'result':receipt}))
+        await db.commit()
+        return receipt
+    except HTTPException:
+        await db.rollback();raise
+    except ValueError as exc:
+        await db.rollback();raise HTTPException(422,str(exc)) from exc
 
 
 def lead_scope(tenant):
@@ -69,6 +139,7 @@ async def queue(q: str = Query('', max_length=100), page: int = Query(1, ge=1, l
     ids = [str(row.id) for row in leads]
     pending = list((await db.execute(select(PilotApprovalItem.lead_id,func.count()).where(
         PilotApprovalItem.organization_id == tenant.organization_id, PilotApprovalItem.lead_id.in_(ids),
+        PilotApprovalItem.policy_version == POLICY_VERSION,
         PilotApprovalItem.approval_status == 'PENDING', PilotApprovalItem.expires_at > datetime.now(UTC))
         .group_by(PilotApprovalItem.lead_id))).all()) if ids else []
     reviews = dict(pending)
@@ -92,7 +163,7 @@ async def detail(lead_id:uuid.UUID, db=Depends(get_db), tenant=Depends(get_curre
         .order_by(ChannelMessage.created_at.desc(),ChannelMessage.id.desc()).limit(51))).all())
     proposals = list((await db.scalars(select(PilotApprovalItem).where(
         PilotApprovalItem.organization_id == tenant.organization_id,PilotApprovalItem.lead_id == str(lead.id),
-        PilotApprovalItem.policy_version == 'v6-supervised-1')
+        PilotApprovalItem.policy_version == POLICY_VERSION)
         .order_by(PilotApprovalItem.submitted_at.desc()).limit(10))).all())
     consent = {}
     for channel in ['EMAIL','WHATSAPP','WEB']:
@@ -138,14 +209,15 @@ async def visits(page:int=Query(1,ge=1,le=10000),db=Depends(get_db),tenant=Depen
 
 
 async def cohort_results(db,tenant,start,end):
-    await active_workspace(db,tenant)
+    org=await active_workspace(db,tenant)
     if end < start or (end-start).days > 366:
         raise HTTPException(422,'Choose a cohort window of at most367days, with end on or after start.')
     scope=lead_scope(tenant)+[Lead.created_at >= datetime.combine(start,time.min,UTC),
         Lead.created_at < datetime.combine(end+timedelta(days=1),time.min,UTC)]
     cohort=select(Lead.id).where(*scope)
-    msg_scope=[ChannelMessage.organization_id == tenant.organization_id,
+    all_msg_scope=[ChannelMessage.organization_id == tenant.organization_id,
         ChannelMessage.lead_id.in_(select(cast(Lead.id,String)).where(*scope))]
+    msg_scope=all_msg_scope+[ChannelMessage.provider_name != 'local_simulation']
     async def messages(*extra):
         return await db.scalar(select(func.count()).select_from(ChannelMessage).where(*msg_scope,*extra)) or 0
     outbound=[ChannelMessage.direction == 'outbound']
@@ -157,7 +229,15 @@ async def cohort_results(db,tenant,start,end):
         *msg_scope,ChannelMessage.direction == 'inbound')) or 0
     visits_count=await db.scalar(select(func.count()).select_from(SchedulingMeeting).where(
         SchedulingMeeting.organization_id == tenant.organization_id,SchedulingMeeting.lead_id.in_(cohort),
-        SchedulingMeeting.status != 'CANCELLED')) or 0
+        SchedulingMeeting.status != 'CANCELLED',SchedulingMeeting.calendar_sync_status != 'SIMULATED')) or 0
+    simulated_visits=await db.scalar(select(func.count()).select_from(SchedulingMeeting).where(
+        SchedulingMeeting.organization_id == tenant.organization_id,SchedulingMeeting.lead_id.in_(cohort),
+        SchedulingMeeting.status != 'CANCELLED',SchedulingMeeting.calendar_sync_status == 'SIMULATED')) or 0
+    simulated_accepted=await db.scalar(select(func.count()).select_from(ChannelMessage).where(
+        *all_msg_scope,ChannelMessage.provider_name == 'local_simulation',ChannelMessage.direction == 'outbound',
+        ChannelMessage.delivery_status == 'accepted')) or 0
+    simulated_replies=await db.scalar(select(func.count()).select_from(ChannelMessage).where(
+        *all_msg_scope,ChannelMessage.provider_name == 'local_simulation',ChannelMessage.direction == 'inbound')) or 0
     # Only complete, current, non-simulated response histories can contribute
     # buyer self-report counts. No source currently proves independent attendance.
     from app.modules.calendar.visit_evidence import resource_hash, summarize_evidence
@@ -177,6 +257,8 @@ async def cohort_results(db,tenant,start,end):
     buyer_confirmed=None if evidence_partial else sum(row['buyer_confirmation_status'] == 'CONFIRMED_SELF_REPORT' for row in summaries)
     buyer_attended=None if evidence_partial else sum(row['attendance_status'] == 'BUYER_SELF_REPORTED_ATTENDED' for row in summaries)
     return {'cohort_start':start,'cohort_end':end,'cohort_timezone':'UTC','as_of':datetime.now(UTC),
+        'is_demo_workspace':org.is_demo,
+        'simulation':{'messages_accepted':simulated_accepted,'buyer_fixture_replies':simulated_replies,'booked_visits':simulated_visits},
         'definitions':'Contacts created during the inclusive UTC window; recorded outcomes observed to as_of. Counts are not causal attribution.',
         'contacts':total,'messages_attempted':await messages(*outbound),
         'messages_accepted_only':await messages(*outbound,ChannelMessage.delivery_status.in_(['accepted','submitted','pending','queued'])),
@@ -209,6 +291,9 @@ async def export_results(start:date,end:date,db=Depends(get_db),tenant=Depends(g
         if not isinstance(value,(list,dict)):
             writer.writerow([sanitize_csv_cell(key),sanitize_csv_cell('UNKNOWN' if value is None else value),
                 'RECORDED_LOCAL_DATA; NOT_CAUSAL_ATTRIBUTION'])
+        elif key == 'simulation':
+            for metric,number in value.items():
+                writer.writerow([sanitize_csv_cell('simulation.'+metric),sanitize_csv_cell(number),'SIMULATED_LOCAL_ONLY'])
     from app.models.audit_log import AuditLog
     db.add(AuditLog(organization_id=uuid.UUID(tenant.organization_id),actor_id=uuid.UUID(str(tenant.broker_id)),
         action='recovery.cohort_export',resource_type='cohort',resource_id=f'{start}:{end}',

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import uuid
 from datetime import datetime, timezone
 from typing import Any, Dict, Optional
 
@@ -26,12 +27,13 @@ def _get_async_session():
 
 if celery_app:
     @celery_app.task(name="communication.process_outbound_queue", bind=True, max_retries=3)
-    def process_outbound_queue_task(self, batch_size: int = 50) -> Dict[str, Any]:
+    def process_outbound_queue_task(self, batch_size: int = 50, organization_id: Optional[str] = None) -> Dict[str, Any]:
         """
         Background task processing pending OutboundQueue entries.
         """
         if not 1 <= batch_size <= 100:
             raise ValueError("Outbound queue batch size must be between 1 and 100.")
+        scope = str(uuid.UUID(organization_id)) if organization_id is not None else None
         async def _run():
             async with _get_async_session() as session:
                 from sqlalchemy import select, and_
@@ -49,6 +51,8 @@ if celery_app:
                     .order_by(OutboundQueue.priority.asc(), OutboundQueue.created_at.asc())
                     .limit(batch_size)
                 )
+                if scope is not None:
+                    stmt = stmt.where(OutboundQueue.organization_id == scope)
                 res = await session.execute(stmt)
                 items = list(res.scalars().all())
 

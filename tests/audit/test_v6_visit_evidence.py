@@ -125,6 +125,8 @@ class VisitEvidenceTests(unittest.IsolatedAsyncioTestCase):
         response=await self.f.client.get('/api/v1/recovery/results',params={'start':today,'end':today})
         self.assertEqual(response.status_code,200,response.text)
         self.assertEqual(response.json()['buyer_self_reported_attended_visits'],0)
+        self.assertEqual(response.json()['booked_visits'],0)
+        self.assertEqual(response.json()['simulation']['booked_visits'],1)
         self.assertIsNone(response.json()['independently_verified_attendance'])
 
 

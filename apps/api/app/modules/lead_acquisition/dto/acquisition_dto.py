@@ -501,7 +501,7 @@ class CanonicalLeadIntakeDTO(_BudgetInputModel):
     budget: Optional[Union[str, int, float, Decimal]] = None
     budget_min: Optional[Union[str, int, float, Decimal]] = None
     budget_max: Optional[Union[str, int, float, Decimal]] = None
-    currency: Optional[str] = Field(default="INR", max_length=3)
+    currency: Optional[str] = Field(default=None, max_length=3)
     city: Optional[str] = Field(default=None, max_length=100)
     preferred_locations: Optional[List[str]] = Field(default_factory=list)
     timeline: Optional[str] = Field(default=None, max_length=50)

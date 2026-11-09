@@ -1,0 +1,20 @@
+{
+  "successful": false,
+  "checks": [
+    "Real synthetic JWT authenticates through frontend proxy",
+    "Fresh tenant has a genuine empty recovery queue",
+    "CSV preview reconciles the actual parsed source",
+    "Permissioned import commits through the real API",
+    "Import receipt balances and grants no outreach consent",
+    "Explicit separate synthetic consent fixture recorded",
+    "Canonical service generated a nonempty grounded draft"
+  ],
+  "source_identity": {
+    "commit_sha": "a1c81963bc2b2f5a11a817e21da03f3d2aa2be1c",
+    "source_sha256": "2a07f7a28e26024d9f50faf44263fbc5e00c8f720ae0b498f013fe723065742b",
+    "run_at_utc": "2026-11-08T17:01:34.305611+00:00"
+  },
+  "error": "Error: Timed out waiting for recorded state: /recovery/leads/fc486c2b-5793-4d88-96c4-270221751696\n    at poll (file:///C:/Users/aamir/OneDrive/Desktop/crm%20real%20state/scripts/launch/browser_recovery.mjs:37:9)\n    at async file:///C:/Users/aamir/OneDrive/Desktop/crm%20real%20state/scripts/launch/browser_recovery.mjs:70:18",
+  "duration_seconds": 121.93,
+  "scope": "Synthetic loopback browser rehearsal; no API mocks"
+}

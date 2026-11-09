@@ -198,6 +198,12 @@ class RealDeliveryEngine:
         ):
             raise ValueError("Lead is not available in this organization")
         lead = persisted
+        # The execution boundary owns current policy selection. Callers may omit
+        # it or retain an older object; neither may substitute default contact
+        # windows or fatigue caps for the reviewed workspace's persisted policy.
+        policy = await self.db.scalar(select(FollowUpPolicy).where(
+            FollowUpPolicy.organization_id == str(org_id)
+        ).execution_options(populate_existing=True))
 
         if action_type in (SalesActionType.NO_ACTION, SalesActionType.PAUSE_OUTREACH, SalesActionType.MARK_DORMANT):
             return SalesActionExecutionResultDTO(
