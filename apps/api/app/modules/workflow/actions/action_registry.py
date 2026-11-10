@@ -9,13 +9,13 @@ Predictive Engine, CRM Ops) while enforcing tenant isolation and idempotency.
 import logging
 import uuid
 import hashlib
-import re
-from typing import Dict, Any, Callable, Optional, List
-from datetime import datetime, timezone, timedelta
+from typing import Dict, Any, Optional
+from datetime import datetime, timezone
 from sqlalchemy import select, and_, or_
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.infrastructure.tenancy.scope import require_organization_id
 from fastapi import HTTPException
+from app.modules.communication.channels import ChannelNotSendableError
 
 logger = logging.getLogger(__name__)
 
@@ -79,7 +79,8 @@ class ActionRegistry:
                 Lead.id == lead_uuid,
                 Lead.deleted_at.is_(None),
                 Lead.broker_id.in_(members),
-                or_(Lead.organization_id == org_uuid, Lead.organization_id.is_(None)),
+                or_(Lead.organization_id == org_uuid,
+                    and_(Lead.organization_id.is_(None),Lead.broker_id==org_uuid)),
             )
             .with_for_update()
             .execution_options(populate_existing=True)
@@ -163,7 +164,7 @@ class ActionRegistry:
 
         try:
             return await handler(parameters, context, organization_id)
-        except (ValueError, HTTPException) as error:
+        except (ValueError, HTTPException,ChannelNotSendableError) as error:
             return ActionResult("FAILED", {}, str(error), is_retryable=False)
         except Exception as e:
             logger.error(
@@ -311,194 +312,44 @@ class ActionRegistry:
     async def _handle_communication_send_whatsapp(
         self, params: Dict[str, Any], context: Dict[str, Any], org_id: str
     ) -> ActionResult:
-        from app.models.communication_models import (
-            ChannelMessage,
-            MessageTemplate,
-            OmnichannelConversation,
-            OutboundQueue,
-        )
-        from app.modules.communication.automation_policy import (
-            validate_automated_contact,
-        )
-        from app.modules.communication.channel_manager.manager import (
-            get_channel_manager,
-        )
-        from app.modules.communication.channels import (
-            Channel,
-            ChannelStatusService,
-            ensure_channel_sendable,
-        )
-        from app.modules.communication.delivery_engine.engine import DeliveryEngine
+        from app.models.communication_models import ChannelMessage
+        from app.models.broker import Broker
+        from app.modules.sales_action.approval_store import ApprovalStore
+        from app.modules.communication.delivery_engine.real_delivery_engine import RealDeliveryEngine
+        from app.modules.communication.channels import Channel
 
-        lead = await self._lead(params, context, org_id)
-        if not lead.phone or (params.get("phone") and params["phone"] != lead.phone):
-            raise ValueError("WhatsApp recipient must be the current lead phone.")
-        key = self._idempotency_key(
-            "communication.send_whatsapp", params, context, org_id
-        )
-        manager = self.channel_manager or get_channel_manager()
-        await ensure_channel_sendable(Channel.WHATSAPP, ChannelStatusService(manager))
-        lead, permitted, next_time = await validate_automated_contact(
-            self.db, str(lead.id), str(org_id), Channel.WHATSAPP
-        )
-        if not permitted and next_time is None:
-            raise ValueError("No permitted contact time is available.")
-        template_key = params.get("template_id")
-        template_name = params.get("template_name")
-        variables = {}
-        provider_template_name = None
-        if template_key or template_name:
-            template = await self.db.scalar(
-                select(MessageTemplate).where(
-                    MessageTemplate.organization_id == str(org_id),
-                    MessageTemplate.channel == "whatsapp",
-                    MessageTemplate.is_active.is_(True),
-                    MessageTemplate.approval_status == "approved",
-                    MessageTemplate.id == str(template_key)
-                    if template_key
-                    else MessageTemplate.name == str(template_name),
-                )
-            )
-            if (
-                template is None
-                or not template.provider_template_id
-                or not re.fullmatch(r"[a-z0-9_]+", template.name)
-            ):
-                raise ValueError(
-                    "An approved provider-backed WhatsApp template is required."
-                )
-            supplied = params.get("template_variables") or {}
-            indices = sorted(
-                set(re.findall(r"\{\{\s*(\d+)\s*\}\}", template.body)), key=int
-            )
-            if set(supplied) != set(indices) or any(
-                not isinstance(supplied[index], str) or not supplied[index].strip()
-                for index in indices
-            ):
-                raise ValueError(
-                    "Template variables must match the approved body placeholders."
-                )
-            variables = {
-                "language_code": template.language,
-                **{index: supplied[index] for index in indices},
-            }
-            content = re.sub(
-                r"\{\{\s*(\d+)\s*\}\}",
-                lambda match: supplied[match.group(1)],
-                template.body,
-            )
-            provider_template_name = template.name
-        else:
-            content = str(params.get("content") or params.get("message") or "").strip()
-            inbound = await self.db.scalar(
-                select(ChannelMessage.id)
-                .where(
-                    ChannelMessage.organization_id == str(org_id),
-                    ChannelMessage.lead_id == str(lead.id),
-                    ChannelMessage.channel == "whatsapp",
-                    ChannelMessage.direction == "inbound",
-                    ChannelMessage.sender_identifier == lead.phone,
-                    ChannelMessage.created_at
-                    >= datetime.now(timezone.utc) - timedelta(hours=24),
-                )
-                .limit(1)
-            )
-            if inbound is None:
-                raise ValueError(
-                    "An approved template is required outside an actual customer reply window."
-                )
-        if not content or len(content) > 4096:
-            raise ValueError("WhatsApp content must contain 1 to 4096 characters.")
-        existing = await self.db.scalar(
-            select(ChannelMessage).where(
-                ChannelMessage.organization_id == str(org_id),
-                ChannelMessage.idempotency_key == key,
-            )
-        )
-        if existing is not None:
-            if (
-                existing.lead_id != str(lead.id)
-                or existing.channel != "whatsapp"
-                or existing.content != content
-                or existing.template_id != provider_template_name
-            ):
-                raise ValueError(
-                    "Workflow message replay differs from its recorded request."
-                )
-            accepted = existing.delivery_status in {
-                "queued",
-                "scheduled",
-                "accepted",
-                "submitted",
-                "pending",
-                "sent",
-                "delivered",
-                "read",
-            }
-            return ActionResult(
-                "SUCCESS" if accepted else "FAILED",
-                {
-                    "message_id": existing.id,
-                    "channel": "WHATSAPP",
-                    "delivery_status": existing.delivery_status,
-                    "lead_id": str(lead.id),
-                },
-                None
-                if accepted
-                else "Recorded message requires review; no duplicate was queued.",
-            )
-        conversation_id = params.get("conversation_id")
-        query = select(OmnichannelConversation).where(
-            OmnichannelConversation.organization_id == str(org_id),
-            OmnichannelConversation.lead_id == str(lead.id),
-            OmnichannelConversation.status == "active",
-        )
-        if conversation_id:
-            query = query.where(OmnichannelConversation.id == str(conversation_id))
-        conversation = await self.db.scalar(
-            query.order_by(OmnichannelConversation.created_at.desc()).limit(1)
-        )
-        if conversation is None:
-            if conversation_id:
-                raise ValueError("Workflow conversation is unavailable for this lead.")
-            conversation = OmnichannelConversation(
-                organization_id=str(org_id),
-                lead_id=str(lead.id),
-                preferred_channel="whatsapp",
-            )
-            self.db.add(conversation)
-            await self.db.flush()
-        message = await DeliveryEngine(manager).enqueue(
-            conversation,
-            content,
-            "whatsapp",
-            lead.phone,
-            self.db,
-            message_type="template" if provider_template_name else "text",
-            template_id=provider_template_name,
-            template_variables=variables or None,
-            idempotency_key=key,
-        )
-        message.sender_type = "AUTOMATION"
-        if not permitted:
-            queue = await self.db.scalar(
-                select(OutboundQueue).where(
-                    OutboundQueue.message_id == message.id,
-                    OutboundQueue.organization_id == str(org_id),
-                )
-            )
-            queue.next_attempt_at = next_time
+        lead=await self._lead(params,context,org_id)
+        if not lead.phone or (params.get('phone') and params['phone']!=lead.phone):
+            raise ValueError('WhatsApp recipient must be the current lead phone.')
+        workflow_key=self._idempotency_key('communication.send_whatsapp',params,context,org_id)
+        approval=params.get('approved_action_id')
+        if not approval:
+            raise ValueError('PERSISTED_HUMAN_APPROVAL_REQUIRED')
+        if any(params.get(key) for key in ('template_id','template_name','template_variables','content','body','message_body')):
+            raise ValueError('Reviewed workflow content cannot be overridden; provider-template overrides are unavailable.')
+        actor_id=context.get('broker_id') or lead.broker_id
+        decision,lead=await ApprovalStore(self.db).execution(org_id,str(lead.id),approval,actor_id)
+        if Channel.normalize(decision.recommended_channel) is not Channel.WHATSAPP:
+            raise ValueError('Reviewed workflow channel differs from WhatsApp.')
+        actor=await self.db.get(Broker,uuid.UUID(str(actor_id)))
+        if actor is None:raise ValueError('Workflow execution actor is unavailable.')
+        engine=RealDeliveryEngine(self.db,self.channel_manager)
+        from app.modules.communication.channels import ChannelStatusService,ensure_channel_sendable
+        await ensure_channel_sendable(Channel.WHATSAPP,ChannelStatusService(engine.channel_manager))
+        outcome=await engine.execute_sales_action_delivery(decision,lead,actor,defer_to_queue=True)
+        if outcome.status.value not in {'QUEUED','SENT','DELIVERED','READ'}:
+            return ActionResult('FAILED',{},'Reviewed contact is blocked or requires a new review.',is_retryable=False)
+        key=engine.compute_idempotency_key(str(org_id),str(lead.id),decision.action_id,'whatsapp',decision.draft_message_body)
+        message=await self.db.scalar(select(ChannelMessage).where(
+            ChannelMessage.organization_id==str(org_id),ChannelMessage.lead_id==str(lead.id),
+            ChannelMessage.idempotency_key==key))
+        if message is None:raise ValueError('Canonical workflow queue record is unavailable.')
+        message.sender_type='AUTOMATION'
+        message.content_structured=dict(message.content_structured or {},workflow_idempotency_key=workflow_key)
         await self.db.flush()
-        return ActionResult(
-            "SUCCESS",
-            {
-                "message_id": message.id,
-                "channel": "WHATSAPP",
-                "delivery_status": message.delivery_status,
-                "lead_id": str(lead.id),
-                "scheduled_for": next_time.isoformat() if not permitted else None,
-            },
-        )
+        return ActionResult('SUCCESS',{'message_id':message.id,'channel':'WHATSAPP',
+            'delivery_status':message.delivery_status,'lead_id':str(lead.id),
+            'scheduled_for':outcome.details.get('scheduled_for_utc')})
 
     async def _handle_recommendation_generate_properties(
         self, params: Dict[str, Any], context: Dict[str, Any], org_id: str

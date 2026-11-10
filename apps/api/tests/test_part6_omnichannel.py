@@ -155,7 +155,15 @@ async def test_provider_abstraction():
         assert isinstance(provider.provider_name, str) and provider.provider_name
         assert isinstance(provider.channel, str) and provider.channel
         assert isinstance(provider.supported_message_types, list)
-        assert len(provider.supported_message_types) > 0
+        if isinstance(provider,TelegramProvider):
+            # Inbound parsing does not establish an implemented outbound transport.
+            assert provider.supported_message_types == []
+            assert provider.capabilities().supports_text is False
+            assert provider.capabilities().supports_media is False
+            from app.modules.communication.provider_adapters.base_provider import ProviderStatusEnum
+            assert await provider.verify_configuration() == ProviderStatusEnum.DISABLED
+        else:
+            assert len(provider.supported_message_types) > 0
 
     # Connect all
     for provider in providers:
@@ -470,12 +478,14 @@ async def test_delivery_lifecycle(
 ):
     """Full delivery lifecycle: enqueue → process → status update."""
     engine = DeliveryEngine(channel_manager)
-    from tests.test_master_delivery_replay import fixture
+    from tests.test_master_delivery_replay import fixture,reviewed
     from app.config import settings
-    org, _, lead, _ = await fixture(db)
+    org, actor, lead, decision = await fixture(db)
+    decision=await reviewed(db,actor,decision)
     test_conversation.organization_id = str(org.id)
     test_conversation.lead_id = str(lead.id)
     monkeypatch.setattr(settings, "WHATSAPP_ENABLED", True)
+    monkeypatch.setattr(settings, "LIVE_EXTERNAL_ACTIONS_ENABLED", True)
     # Explicit provider-readiness boundary; send remains mocked below.
     from unittest.mock import AsyncMock
     from app.modules.communication.provider_adapters.base_provider import ProviderStatusEnum
@@ -484,11 +494,14 @@ async def test_delivery_lifecycle(
     # Enqueue a message
     msg = await engine.enqueue(
         conversation=test_conversation,
-        content="Hello, your property inquiry has been received.",
+        content=decision.draft_message_body,
         channel="whatsapp",
         recipient_identifier=lead.phone,
         db=db,
         sent_by_ai=True,
+        sent_by_agent_id=str(actor.id),
+        content_structured={'approved_decision':decision.model_dump(mode='json'),
+            'contact_action':decision.action_type.value,'listing_snapshots':decision.matched_properties_summary},
     )
     await db.flush()
 

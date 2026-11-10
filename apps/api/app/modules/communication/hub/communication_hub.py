@@ -237,7 +237,9 @@ class CommunicationHub:
             db=db,
             message_type=message_type,
             sent_by_ai=sent_by_ai,
-            sent_by_agent_id=actor_id if actor_type == MessageActorType.HUMAN else None,
+            # Preserve the accountable execution actor for current membership
+            # and persisted-review checks at the worker's provider boundary.
+            sent_by_agent_id=actor_id,
             template_id=template_id,
             template_variables=template_variables,
             content_structured=content_structured,

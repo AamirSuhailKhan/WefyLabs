@@ -566,8 +566,7 @@ async def test_12_outbound_dispatch_zero_fake_success(db_session: AsyncSession, 
     db_session.add(conv)
     await db_session.flush()
 
-    # Outbound send when WhatsApp is unconfigured in test environment:
-    # Must truthfully mark status='failed' and NOT return fake success!
+    # A bare approval boolean cannot replace an exact persisted human review.
     msg = await canonical_communication_service.send_outbound_message(
         db=db_session,
         organization_id=org_id,
@@ -581,7 +580,9 @@ async def test_12_outbound_dispatch_zero_fake_success(db_session: AsyncSession, 
 
     assert msg.delivery_status == "failed"
     assert msg.failure_reason is not None
-    assert "CONFIG" in msg.failure_reason or "UNAVAILABLE" in msg.failure_reason or "disabled" in msg.failure_reason.lower()
+    assert msg.failure_reason == 'OUTBOUND_POLICY_BLOCKED'
+    assert msg.provider_message_id is None
+    assert msg.sent_at is None
 
 
 # ─── 13. Outbound Transactional Outbox ────────────────────────────────────────

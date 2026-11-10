@@ -28,6 +28,7 @@ from sqlalchemy import select, and_
 
 from app.database import Base
 from app.models.broker import Broker
+from tests.qualification_fixtures import workspace
 from app.models.lead import Lead
 from app.models.property_models import PropertyListing, PropertyPriceHistory, LeadPropertyInterest
 from app.models.crm_models import Task, Meeting, Activity
@@ -64,7 +65,7 @@ async def real_broker(db_session: AsyncSession):
         agency_name="Apex Realty Advisors",
         subscription_status="active",
     )
-    db_session.add(broker)
+    await workspace(db_session,broker)
     await db_session.commit()
     await db_session.refresh(broker)
     return broker
@@ -81,7 +82,7 @@ async def test_revenue_autopilot_full_sales_lifecycle(db_session: AsyncSession, 
     now = datetime.now(timezone.utc)
 
     # 1. Lead Rahul Ingestion
-    rahul = Lead(
+    rahul = Lead(organization_id=real_broker.id,budget_currency='INR',
         id=uuid.uuid4(),
         broker_id=real_broker.id,
         name="Rahul Verma",
@@ -98,7 +99,7 @@ async def test_revenue_autopilot_full_sales_lifecycle(db_session: AsyncSession, 
     )
 
     # 2. Live Inventory Ingestion
-    capetown = PropertyListing(
+    capetown = PropertyListing(organization_id=real_broker.id,currency_code='INR',
         id=uuid.uuid4(),
         broker_id=real_broker.id,
         title="Supertech Capetown 3BHK Resale",
@@ -214,7 +215,7 @@ async def test_revenue_autopilot_full_sales_lifecycle(db_session: AsyncSession, 
 async def test_revenue_autopilot_negative_budget_mismatch(db_session: AsyncSession, real_broker: Broker):
     """A property at ₹2Cr must NOT generate a high-value match for a buyer with ₹70L budget."""
     now = datetime.now(timezone.utc)
-    budget_lead = Lead(
+    budget_lead = Lead(organization_id=real_broker.id,budget_currency='INR',
         id=uuid.uuid4(),
         broker_id=real_broker.id,
         name="Budget Buyer",
@@ -225,7 +226,7 @@ async def test_revenue_autopilot_negative_budget_mismatch(db_session: AsyncSessi
         status="active",
         last_message_at=now,
     )
-    luxury_prop = PropertyListing(
+    luxury_prop = PropertyListing(organization_id=real_broker.id,currency_code='INR',
         id=uuid.uuid4(),
         broker_id=real_broker.id,
         title="Ultra Luxury Villa",
@@ -252,7 +253,7 @@ async def test_revenue_autopilot_negative_budget_mismatch(db_session: AsyncSessi
 async def test_revenue_autopilot_stale_hot_lead_reactivation(db_session: AsyncSession, real_broker: Broker):
     """A hot lead with no contact for >4 days generates STALE_HOT_LEAD opportunity."""
     now = datetime.now(timezone.utc)
-    stale_lead = Lead(
+    stale_lead = Lead(organization_id=real_broker.id,budget_currency='INR',
         id=uuid.uuid4(),
         broker_id=real_broker.id,
         name="Anand Sharma",
@@ -280,7 +281,7 @@ async def test_revenue_autopilot_stale_hot_lead_reactivation(db_session: AsyncSe
 async def test_revenue_autopilot_price_drop_trigger(db_session: AsyncSession, real_broker: Broker):
     """When property price drops into buyer budget, PRICE_CHANGE_MATCH opportunity is generated."""
     now = datetime.now(timezone.utc)
-    buyer = Lead(
+    buyer = Lead(organization_id=real_broker.id,budget_currency='INR',
         id=uuid.uuid4(),
         broker_id=real_broker.id,
         name="Meera Kapoor",
@@ -289,7 +290,7 @@ async def test_revenue_autopilot_price_drop_trigger(db_session: AsyncSession, re
         budget_max=14000000.0,  # ₹1.4Cr budget
         preferred_locations=["Gurgaon Sec 57"],
     )
-    prop = PropertyListing(
+    prop = PropertyListing(organization_id=real_broker.id,currency_code='INR',
         id=uuid.uuid4(),
         broker_id=real_broker.id,
         title="Gurgaon Residency 3BHK",

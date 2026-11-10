@@ -3,7 +3,17 @@ import sys
 from sqlalchemy.ext.asyncio import AsyncAttrs, AsyncSession, async_sessionmaker, create_async_engine
 from sqlalchemy.orm import DeclarativeBase
 from sqlalchemy.pool import NullPool
+from sqlalchemy.dialects.postgresql import UUID as PostgreSQLUUID
+from sqlalchemy.ext.compiler import compiles
 from app.config import settings
+
+
+@compiles(PostgreSQLUUID, 'sqlite')
+def _sqlite_uuid_text_storage(type_, compiler, **kwargs):
+    # SQLite's otherwise-unrecognized UUID type has NUMERIC affinity: a valid
+    # all-digit UUID hex can become a float and collide with another identity.
+    # Keep the existing UUID bind/result processors and native PostgreSQL DDL.
+    return 'CHAR(32)'
 
 # ─── Connection Pool Configuration ───────────────────────────────────────────
 # Tuned for Supabase PostgreSQL with explicit connection budget accounting:

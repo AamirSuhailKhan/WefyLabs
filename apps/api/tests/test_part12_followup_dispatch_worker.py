@@ -22,7 +22,8 @@ from sqlalchemy import select
 
 from app.models.communication_models import ChannelMessage, OutboundQueue
 from app.models.follow_up_models import FollowUpExecution, CommunicationConsent
-from app.models.organization import Organization
+from tests.qualification_fixtures import workspace
+from tests.followup_review_fixtures import reviewed_execution_facts
 from app.modules.follow_up import tasks as followup_tasks
 
 
@@ -41,10 +42,9 @@ class _SessionCtx:
 
 @pytest.fixture(autouse=True)
 async def scoped_followup_lead(db_session, test_broker, test_lead, outbound_business_hours):
-    org = Organization(id=test_broker.id, name="Synthetic worker tenant", slug="worker-" + uuid.uuid4().hex)
-    db_session.add(org)
-    test_lead.organization_id = org.id
-    db_session.add(CommunicationConsent(lead_id=str(test_lead.id), organization_id=str(org.id), channel="WHATSAPP", status="OPTED_IN"))
+    await workspace(db_session,test_broker)
+    test_lead.organization_id = test_broker.id
+    db_session.add(CommunicationConsent(lead_id=str(test_lead.id), organization_id=str(test_broker.id), channel="WHATSAPP", status="OPTED_IN"))
     await db_session.commit()
 
 
@@ -76,6 +76,7 @@ async def _make_execution(db_session, broker, lead, **overrides) -> FollowUpExec
     }
     values.update(overrides)
     execution = FollowUpExecution(**values)
+    execution.grounded_facts=await reviewed_execution_facts(db_session,broker,execution)
     db_session.add(execution)
     await db_session.commit()
     return execution

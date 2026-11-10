@@ -20,7 +20,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.main import app
 from app.dependencies import get_db, get_current_broker
 from app.models.follow_up_models import FollowUpExecution, CommunicationConsent
-from app.models.organization import Organization
+from tests.qualification_fixtures import workspace
+from tests.followup_review_fixtures import reviewed_execution_facts
 from app.models.communication_models import ChannelMessage, OutboundQueue
 from app.modules.communication.channels import ChannelNotSendableError
 from app.modules.sales_action.taxonomies import CommunicationChannel
@@ -33,10 +34,9 @@ def _org(broker) -> str:
 
 @pytest.fixture(autouse=True)
 async def scoped_followup_lead(db_session, test_broker, test_lead, outbound_business_hours):
-    org = Organization(id=test_broker.id, name="Synthetic follow-up tenant", slug="followup-" + uuid.uuid4().hex)
-    db_session.add(org)
-    test_lead.organization_id = org.id
-    db_session.add(CommunicationConsent(lead_id=str(test_lead.id), organization_id=str(org.id), channel="WHATSAPP", status="OPTED_IN"))
+    await workspace(db_session,test_broker)
+    test_lead.organization_id = test_broker.id
+    db_session.add(CommunicationConsent(lead_id=str(test_lead.id), organization_id=str(test_broker.id), channel="WHATSAPP", status="OPTED_IN"))
     await db_session.commit()
 
 
@@ -53,6 +53,7 @@ async def _make_execution(db_session, broker, lead, channel: str, body: str = "H
         recipient_identifier=lead.phone or lead.email or "customer",
         message_body=body,
     )
+    execution.grounded_facts=await reviewed_execution_facts(db_session,broker,execution)
     db_session.add(execution)
     await db_session.commit()
     return execution

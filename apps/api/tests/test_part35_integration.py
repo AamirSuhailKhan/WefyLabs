@@ -19,6 +19,7 @@ from sqlalchemy import select
 
 from app.database import Base
 from app.models.broker import Broker
+from tests.qualification_fixtures import workspace
 from app.models.lead import Lead
 from app.models.property_models import PropertyListing, PropertyPriceHistory
 from app.models.crm_models import Meeting
@@ -50,7 +51,7 @@ async def setup_broker(db_session: AsyncSession):
         agency_name="Prestige Realty",
         subscription_status="active",
     )
-    db_session.add(broker)
+    await workspace(db_session,broker)
     await db_session.commit()
     await db_session.refresh(broker)
     return broker
@@ -60,7 +61,7 @@ async def setup_broker(db_session: AsyncSession):
 async def test_generate_new_high_value_match_opportunity(db_session: AsyncSession, setup_broker: Broker):
     """Evaluating active lead and compatible property creates NEW_HIGH_VALUE_MATCH opportunity."""
     now = datetime.now(timezone.utc)
-    lead = Lead(
+    lead = Lead(organization_id=setup_broker.id,budget_currency='INR',
         id=uuid.uuid4(),
         broker_id=setup_broker.id,
         name="Rahul Gupta",
@@ -75,7 +76,7 @@ async def test_generate_new_high_value_match_opportunity(db_session: AsyncSessio
         last_message_at=now - timedelta(hours=3),
         updated_at=now - timedelta(hours=3),
     )
-    prop = PropertyListing(
+    prop = PropertyListing(organization_id=setup_broker.id,currency_code='INR',
         id=uuid.uuid4(),
         broker_id=setup_broker.id,
         title="Supertech Capetown 3BHK",
@@ -110,7 +111,7 @@ async def test_generate_new_high_value_match_opportunity(db_session: AsyncSessio
 async def test_deduplication_guarantee(db_session: AsyncSession, setup_broker: Broker):
     """Running evaluation twice updates the existing opportunity instead of inserting duplicates."""
     now = datetime.now(timezone.utc)
-    lead = Lead(
+    lead = Lead(organization_id=setup_broker.id,budget_currency='INR',
         id=uuid.uuid4(),
         broker_id=setup_broker.id,
         name="Sana Khan",
@@ -124,7 +125,7 @@ async def test_deduplication_guarantee(db_session: AsyncSession, setup_broker: B
         transaction_type="buy",
         last_message_at=now - timedelta(hours=1),
     )
-    prop = PropertyListing(
+    prop = PropertyListing(organization_id=setup_broker.id,currency_code='INR',
         id=uuid.uuid4(),
         broker_id=setup_broker.id,
         title="Prestige Shantiniketan",
@@ -158,7 +159,7 @@ async def test_deduplication_guarantee(db_session: AsyncSession, setup_broker: B
 async def test_price_change_match_opportunity(db_session: AsyncSession, setup_broker: Broker):
     """Property price drop matching lead's budget creates PRICE_CHANGE_MATCH opportunity."""
     now = datetime.now(timezone.utc)
-    lead = Lead(
+    lead = Lead(organization_id=setup_broker.id,budget_currency='INR',
         id=uuid.uuid4(),
         broker_id=setup_broker.id,
         name="Arjun Patel",
@@ -167,7 +168,7 @@ async def test_price_change_match_opportunity(db_session: AsyncSession, setup_br
         budget_max=14000000,
         preferred_locations=["Gurgaon Sec 48"],
     )
-    prop = PropertyListing(
+    prop = PropertyListing(organization_id=setup_broker.id,currency_code='INR',
         id=uuid.uuid4(),
         broker_id=setup_broker.id,
         title="Vipul Greens 3BHK",
@@ -201,7 +202,7 @@ async def test_price_change_match_opportunity(db_session: AsyncSession, setup_br
 async def test_post_site_visit_follow_up_opportunity(db_session: AsyncSession, setup_broker: Broker):
     """Completed site visit meeting generates POST_SITE_VISIT_FOLLOW_UP opportunity."""
     now = datetime.now(timezone.utc)
-    lead = Lead(
+    lead = Lead(organization_id=setup_broker.id,budget_currency='INR',
         id=uuid.uuid4(),
         broker_id=setup_broker.id,
         name="Vikram Seth",
@@ -238,8 +239,8 @@ async def test_post_site_visit_follow_up_opportunity(db_session: AsyncSession, s
 async def test_opportunity_invalidation_when_property_unavailable(db_session: AsyncSession, setup_broker: Broker):
     """Active opportunity is automatically marked INVALIDATED when property status becomes 'sold'."""
     now = datetime.now(timezone.utc)
-    lead = Lead(id=uuid.uuid4(), broker_id=setup_broker.id, name="Test Lead", phone="+919000000000", status="active")
-    prop = PropertyListing(
+    lead = Lead(organization_id=setup_broker.id,budget_currency='INR',id=uuid.uuid4(), broker_id=setup_broker.id, name="Test Lead", phone="+919000000000", status="active")
+    prop = PropertyListing(organization_id=setup_broker.id,currency_code='INR',
         id=uuid.uuid4(),
         broker_id=setup_broker.id,
         title="Apartment A",
@@ -276,7 +277,7 @@ async def test_opportunity_invalidation_when_property_unavailable(db_session: As
 @pytest.mark.asyncio
 async def test_action_execution_idempotency(db_session: AsyncSession, setup_broker: Broker):
     """Executing an action transitions opportunity to ACTIONED and creates CRM task idempotently."""
-    lead = Lead(id=uuid.uuid4(), broker_id=setup_broker.id, name="Karan Singh", phone="+919111223344", status="active")
+    lead = Lead(organization_id=setup_broker.id,budget_currency='INR',id=uuid.uuid4(), broker_id=setup_broker.id, name="Karan Singh", phone="+919111223344", status="active")
     opp = RevenueOpportunity(
         id=uuid.uuid4(),
         organization_id=setup_broker.id,

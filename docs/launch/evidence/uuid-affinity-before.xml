@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="4" time="16.793" timestamp="2026-11-10T13:38:13.795553+05:30" hostname="LAPTOP-MCIDT71B"><testcase classname="tests.test_sqlite_uuid_storage" name="test_numeric_uuid_roundtrip_preserves_identity[11111111111141118111111111111110]" time="4.288"><failure message="AttributeError: 'float' object has no attribute 'replace'">tests\test_sqlite_uuid_storage.py:15: in test_numeric_uuid_roundtrip_preserves_identity
+    row=await db_session.scalar(select(Lead).where(Lead.id==identity))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\ext\asyncio\session.py:504: in scalar
+    return await greenlet_spawn(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:203: in greenlet_spawn
+    result = context.switch(value)
+             ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py:2421: in scalar
+    return self._execute_internal(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py:2271: in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\context.py:309: in orm_execute_statement
+    return cls.orm_setup_cursor_result(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\context.py:616: in orm_setup_cursor_result
+    return loading.instances(result, querycontext)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\loading.py:262: in instances
+    _prebuffered = list(chunks(None))
+                   ^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\loading.py:220: in chunks
+    fetch = cursor._raw_all_rows()
+            ^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\result.py:580: in _raw_all_rows
+    return [make_row(row) for row in rows]
+            ^^^^^^^^^^^^^
+lib/sqlalchemy/cyextension/resultproxy.pyx:22: in sqlalchemy.cyextension.resultproxy.BaseRow.__init__
+    ???
+lib/sqlalchemy/cyextension/resultproxy.pyx:79: in sqlalchemy.cyextension.resultproxy._apply_processors
+    ???
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\sql\sqltypes.py:3759: in process
+    value = _python_UUID(value)
+            ^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\uuid.py:216: in __init__
+    hex = hex.replace('urn:', '').replace('uuid:', '')
+          ^^^^^^^^^^^
+E   AttributeError: 'float' object has no attribute 'replace'</failure></testcase><testcase classname="tests.test_sqlite_uuid_storage" name="test_numeric_uuid_roundtrip_preserves_identity[00000000000040008000000000000001]" time="3.182"><failure message="AttributeError: 'float' object has no attribute 'replace'">tests\test_sqlite_uuid_storage.py:15: in test_numeric_uuid_roundtrip_preserves_identity
+    row=await db_session.scalar(select(Lead).where(Lead.id==identity))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\ext\asyncio\session.py:504: in scalar
+    return await greenlet_spawn(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:203: in greenlet_spawn
+    result = context.switch(value)
+             ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py:2421: in scalar
+    return self._execute_internal(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py:2271: in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\context.py:309: in orm_execute_statement
+    return cls.orm_setup_cursor_result(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\context.py:616: in orm_setup_cursor_result
+    return loading.instances(result, querycontext)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\loading.py:262: in instances
+    _prebuffered = list(chunks(None))
+                   ^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\loading.py:220: in chunks
+    fetch = cursor._raw_all_rows()
+            ^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\result.py:580: in _raw_all_rows
+    return [make_row(row) for row in rows]
+            ^^^^^^^^^^^^^
+lib/sqlalchemy/cyextension/resultproxy.pyx:22: in sqlalchemy.cyextension.resultproxy.BaseRow.__init__
+    ???
+lib/sqlalchemy/cyextension/resultproxy.pyx:79: in sqlalchemy.cyextension.resultproxy._apply_processors
+    ???
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\sql\sqltypes.py:3759: in process
+    value = _python_UUID(value)
+            ^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\uuid.py:216: in __init__
+    hex = hex.replace('urn:', '').replace('uuid:', '')
+          ^^^^^^^^^^^
+E   AttributeError: 'float' object has no attribute 'replace'</failure></testcase><testcase classname="tests.test_sqlite_uuid_storage" name="test_adjacent_numeric_uuids_remain_distinct" time="3.223"><failure message="sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: leads.id&#10;[SQL: INSERT INTO leads (id, organization_id, broker_id, phone, email, name, source, score, score_confidence, budget_min, budget_max, property_type, transaction_type, preferred_locations, timeline, loan_status, status, pipeline_stage, country_code, market_ ... 238 characters truncated ... ?, ?, ?), (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)]&#10;[parameters: ('11111111111141118111111111111110', None, 'ec812be2fe07408d8438759461ecd2e9', '+19995550912', None, None, 'manual', 'pending', 0.0, None, None, None, None, '[]', None, None, 'pending', 'new', None, None, None, 0.0, None, None, '[]', None, None, None, '2026-11-10 08:08:27.103784', '2026-11-10 08:08:27.103790', '11111111111141118111111111111111', None, 'ec812be2fe07408d8438759461ecd2e9', '+19995550913', None, None, 'manual', 'pending', 0.0, None, None, None, None, '[]', None, None, 'pending', 'new', None, None, None, 0.0, None, None, '[]', None, None, None, '2026-11-10 08:08:27.103796', '2026-11-10 08:08:27.103797')]&#10;(Background on this error at: https://sqlalche.me/e/20/gkpj)">..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:2127: in _exec_insertmany_context
+    dialect.do_execute(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\default.py:952: in do_execute
+    cursor.execute(statement, parameters)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py:183: in execute
+    self._adapt_connection._handle_exception(error)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py:343: in _handle_exception
+    raise error
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py:165: in execute
+    self.await_(_cursor.execute(operation, parameters))
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:132: in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:196: in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\aiosqlite\cursor.py:40: in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\aiosqlite\cursor.py:32: in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\aiosqlite\core.py:160: in _execute
+    return await future
+           ^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\aiosqlite\core.py:63: in _connection_worker_thread
+    result = function()
+             ^^^^^^^^^^
+E   sqlite3.IntegrityError: UNIQUE constraint failed: leads.id
+
+The above exception was the direct cause of the following exception:
+tests\test_sqlite_uuid_storage.py:25: in test_adjacent_numeric_uuids_remain_distinct
+    await db_session.commit();db_session.expire_all()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\ext\asyncio\session.py:999: in commit
+    await greenlet_spawn(self.sync_session.commit)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:203: in greenlet_spawn
+    result = context.switch(value)
+             ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py:2035: in commit
+    trans.commit(_to_root=True)
+&lt;string&gt;:2: in commit
+    ???
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\state_changes.py:137: in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py:1316: in commit
+    self._prepare_impl()
+&lt;string&gt;:2: in _prepare_impl
+    ???
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\state_changes.py:137: in _go
+    ret_value = fn(self, *arg, **kw)
+                ^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py:1290: in _prepare_impl
+    self.session.flush()
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py:4353: in flush
+    self._flush(objects)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py:4488: in _flush
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py:4449: in _flush
+    flush_context.execute()
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\unitofwork.py:465: in execute
+    rec.execute(self)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\unitofwork.py:641: in execute
+    util.preloaded.orm_persistence.save_obj(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\persistence.py:94: in save_obj
+    _emit_insert_statements(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\persistence.py:1144: in _emit_insert_statements
+    result = connection.execute(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1421: in execute
+    return meth(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\sql\elements.py:526: in _execute_on_connection
+    return connection._execute_clauseelement(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1643: in _execute_clauseelement
+    ret = self._execute_context(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1846: in _execute_context
+    return self._exec_insertmany_context(dialect, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:2135: in _exec_insertmany_context
+    self._handle_dbapi_exception(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:2365: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:2127: in _exec_insertmany_context
+    dialect.do_execute(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\default.py:952: in do_execute
+    cursor.execute(statement, parameters)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py:183: in execute
+    self._adapt_connection._handle_exception(error)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py:343: in _handle_exception
+    raise error
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py:165: in execute
+    self.await_(_cursor.execute(operation, parameters))
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:132: in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:196: in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\aiosqlite\cursor.py:40: in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\aiosqlite\cursor.py:32: in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\aiosqlite\core.py:160: in _execute
+    return await future
+           ^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\aiosqlite\core.py:63: in _connection_worker_thread
+    result = function()
+             ^^^^^^^^^^
+E   sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: leads.id
+E   [SQL: INSERT INTO leads (id, organization_id, broker_id, phone, email, name, source, score, score_confidence, budget_min, budget_max, property_type, transaction_type, preferred_locations, timeline, loan_status, status, pipeline_stage, country_code, market_ ... 238 characters truncated ... ?, ?, ?), (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)]
+E   [parameters: ('11111111111141118111111111111110', None, 'ec812be2fe07408d8438759461ecd2e9', '+19995550912', None, None, 'manual', 'pending', 0.0, None, None, None, None, '[]', None, None, 'pending', 'new', None, None, None, 0.0, None, None, '[]', None, None, None, '2026-11-10 08:08:27.103784', '2026-11-10 08:08:27.103790', '11111111111141118111111111111111', None, 'ec812be2fe07408d8438759461ecd2e9', '+19995550913', None, None, 'manual', 'pending', 0.0, None, None, None, None, '[]', None, None, 'pending', 'new', None, None, None, 0.0, None, None, '[]', None, None, None, '2026-11-10 08:08:27.103796', '2026-11-10 08:08:27.103797')]
+E   (Background on this error at: https://sqlalche.me/e/20/gkpj)</failure></testcase><testcase classname="tests.test_sqlite_uuid_storage" name="test_postgres_uuid_ddl_remains_native" time="0.001" /></testsuite></testsuites>

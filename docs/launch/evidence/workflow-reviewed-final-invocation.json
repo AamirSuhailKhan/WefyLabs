@@ -1,0 +1,29 @@
+{
+  "commit_sha": "68414872c719d7fdf6239da46b3955cf876f711f",
+  "source_sha256": "1a61f412feec7dde8672c03bce85f46f275c8149c72cc386c0549ab7d111def9",
+  "run_at_utc": "2026-11-10T08:19:46.007034+00:00",
+  "command": [
+    "C:\\Users\\aamir\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+    "-m",
+    "pytest",
+    "-q",
+    "--continue-on-collection-errors",
+    "--tb=short",
+    "--junitxml",
+    "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state\\docs\\launch\\evidence\\workflow-reviewed-final.xml",
+    "--timeout",
+    "45",
+    "-n",
+    "1",
+    "--dist",
+    "loadfile",
+    "tests/test_master_workflow_actions.py"
+  ],
+  "base_sha": "68414872c719d7fdf6239da46b3955cf876f711f",
+  "scope": "Disposable current tracked/staged source copy; synthetic test env; Python external network denied",
+  "local_docx_dependency_reused": true,
+  "providers": "NOT LIVE VERIFIED",
+  "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "exit_code": 0,
+  "duration_seconds": 44.38
+}

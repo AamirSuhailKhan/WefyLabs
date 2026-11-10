@@ -23,3 +23,14 @@ The direct sales-action dispatcher remains for compatibility, with the same pers
 Local simulation is an explicit testing-only adapter. It requires a configured demo organization and reserved `.invalid` recipient; it never falls back after a failed live provider and never opens an external connection. Its SIM-prefixed ACCEPTED outcome is excluded from real send/visit results. The rehearsal uses a real local API, PostgreSQL, Redis and Celery, with synthetic JWTs and consent/reply fixtures; it cannot establish live provider or customer outcomes.
 
 Migration0060 is additive and preserves historical calendar sync as UNKNOWN. Its downgrade refuses to delete response links, evidence or known sync state.0059 similarly refuses to invent missing recommendation evidence during downgrade. Operational recovery for populated evidence requires a tested backup/restore or forward fix; these guards alone are not a completed restore drill.493existing schema differences remain under review; no automatic destructive schema reconciliation is authorized.
+
+
+## Durable quota reservation contract ? proposed next increment, not implemented
+
+The consumption primitive is serialized/idempotent, but no caller currently invokes it outside the billing domain and there is no reservation ledger. This remains a release blocker. Extend the existing billing domain rather than creating another billing engine.
+
+Proposed reservation states: RESERVED (no external handoff; bounded expiry), SUBMITTED (durable claim before external call), UNKNOWN (uncertain outcome; capacity remains held), COMMITTED (settled actual quantity once), RELEASED (known unused pre-handoff), EXPIRED (only an unsubmitted hold). Submitted/unknown work must never auto-expire into available budget or authorize a repeat call. Organization/key/action references and requested quantities must be immutable and tenant-scoped. A claim replay must not create a new provider attempt.
+
+Use the existing per-organization PostgreSQL transaction lock for both direct consumption and reservations. Availability must include committed consumption plus outstanding holds, including when an older direct consumer calls the API. Keep actual usage distinct from reserved capacity in read models. Settlement writes consumption once against the original billing window; changing subscriptions or windows cannot move a past attempt into a fresh allowance. Ambiguous/provider cost remains unknown, not zero. API/worker/model call-site wiring, bounded tariff evidence and cost-currency ceilings are later required proofs; a passing reservation primitive alone will not close G09/G18.
+
+Before adding its migration, retain a verified owned-local backup, run actual PostgreSQL concurrency/expiry/replay/rollback cases and verify fresh/empty roundtrip migration behavior. Populated audit/budget state must refuse destructive downgrade. No live provider, model, tariff purchase or production migration is authorized.

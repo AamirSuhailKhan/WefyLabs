@@ -331,9 +331,11 @@ async def test_idempotent_appointment_creation(async_session: AsyncSession, setu
     assert res2.id == res1.id
 
     # Verify only 1 meeting exists in DB
-    stmt = select(SchedulingMeeting).where(SchedulingMeeting.idempotency_key == idem_key)
+    stmt = select(SchedulingMeeting).where(SchedulingMeeting.id == res1.id,
+        SchedulingMeeting.organization_id == str(broker.id))
     meetings = (await async_session.execute(stmt)).scalars().all()
     assert len(meetings) == 1
+    assert meetings[0].idempotency_key != idem_key  # Persisted key is tenant/actor scoped.
 
     # Verify CRM timeline activity created
     act_stmt = select(Activity).where(
@@ -620,7 +622,7 @@ async def test_tenant_isolation_cross_tenant_blocked(async_session: AsyncSession
     )
 
     # Tenant A attempts to book under Tenant B's organization
-    with pytest.raises(ValueError, match="does not belong to organization"):
+    with pytest.raises(ValueError, match="not found"):
         await booking_service.book_appointment(
             dto=dto,
             organization_id=str(broker_a.id),

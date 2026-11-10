@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="15" skipped="0" tests="18" time="72.721" timestamp="2026-11-10T13:35:55.506802+05:30" hostname="LAPTOP-MCIDT71B"><testcase classname="tests.test_part6_conversion_workflow" name="test_idempotent_appointment_creation" time="8.927"><failure message="assert 0 == 1&#10; +  where 0 = len([])">tests\test_part6_conversion_workflow.py:336: in test_idempotent_appointment_creation
+    assert len(meetings) == 1
+E   assert 0 == 1
+E    +  where 0 = len([])</failure></testcase><testcase classname="tests.test_part12_followup_dispatch_worker" name="test_worker_dispatches_due_execution_through_hub" time="9.714"><failure message="assert 0 == 1">tests\test_part12_followup_dispatch_worker.py:129: in test_worker_dispatches_due_execution_through_hub
+    assert summary["dispatched"] == 1
+E   assert 0 == 1</failure></testcase><testcase classname="tests.test_part6_conversion_workflow" name="test_tenant_isolation_cross_tenant_blocked" time="2.541"><failure message="AssertionError: Regex pattern did not match.&#10;  Expected regex: 'does not belong to organization'&#10;  Actual message: &quot;Lead ID '020e7d7f-d133-4d0f-ac9b-8d722856f7d6' not found.&quot;">tests\test_part6_conversion_workflow.py:623: in test_tenant_isolation_cross_tenant_blocked
+    with pytest.raises(ValueError, match="does not belong to organization"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'does not belong to organization'
+E     Actual message: "Lead ID '020e7d7f-d133-4d0f-ac9b-8d722856f7d6' not found."</failure></testcase><testcase classname="tests.test_part12_followup_dispatch_worker" name="test_second_run_does_not_redispatch" time="3.637"><failure message="assert 0 == 1">tests\test_part12_followup_dispatch_worker.py:155: in test_second_run_does_not_redispatch
+    assert first["dispatched"] == 1
+E   assert 0 == 1</failure></testcase><testcase classname="tests.test_part12_sales_action_consent_alignment" name="test_decision_uses_available_channel_and_is_not_blocked" time="4.079" /><testcase classname="tests.test_part12_followup_dispatch_worker" name="test_stale_claim_is_reclaimed" time="3.823"><failure message="assert 0 == 1">tests\test_part12_followup_dispatch_worker.py:227: in test_stale_claim_is_reclaimed
+    assert summary["dispatched"] == 1
+E   assert 0 == 1</failure></testcase><testcase classname="tests.test_part12_sales_action_consent_alignment" name="test_decision_is_blocked_for_globally_opted_out_lead" time="3.321" /><testcase classname="tests.test_part12_followup_dispatch_worker" name="test_rollback_for_invalid_first_row_does_not_expire_remaining_batch" time="3.531"><failure message="assert (2 == 2 and 2 == 1)">tests\test_part12_followup_dispatch_worker.py:259: in test_rollback_for_invalid_first_row_does_not_expire_remaining_batch
+    assert summary["claimed"] == 2 and summary["suppressed"] == 1 and summary["dispatched"] == 1
+E   assert (2 == 2 and 2 == 1)</failure></testcase><testcase classname="tests.test_part12_followup_hub_integration" name="test_dispatch_execution_via_hub" time="3.742"><failure message="ValueError: Contact actor no longer belongs to this organization.">tests\test_part12_followup_hub_integration.py:69: in test_dispatch_execution_via_hub
+    result = await service.dispatch_execution(execution.id, _org(test_broker))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\modules\follow_up\service.py:171: in dispatch_execution
+    result = await hub.send_message(
+app\modules\communication\hub\communication_hub.py:232: in send_message
+    msg: ChannelMessage = await self._engine.enqueue(
+app\modules\communication\delivery_engine\engine.py:77: in enqueue
+    lead = await validate_contact(db, conversation.lead_id, conversation.organization_id, channel,
+app\modules\communication\contact_policy.py:33: in validate_contact
+    raise ValueError("Contact actor no longer belongs to this organization.")
+E   ValueError: Contact actor no longer belongs to this organization.</failure></testcase><testcase classname="tests.test_part35_integration" name="test_generate_new_high_value_match_opportunity" time="2.644"><failure message="assert 0 &gt;= 1&#10; +  where 0 = len([])">tests\test_part35_integration.py:99: in test_generate_new_high_value_match_opportunity
+    assert len(generated) &gt;= 1
+E   assert 0 &gt;= 1
+E    +  where 0 = len([])</failure></testcase><testcase classname="tests.test_part12_followup_hub_integration" name="test_dispatch_is_idempotent" time="4.822"><failure message="ValueError: Contact actor no longer belongs to this organization.">tests\test_part12_followup_hub_integration.py:102: in test_dispatch_is_idempotent
+    first = await service.dispatch_execution(execution.id, _org(test_broker))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\modules\follow_up\service.py:171: in dispatch_execution
+    result = await hub.send_message(
+app\modules\communication\hub\communication_hub.py:232: in send_message
+    msg: ChannelMessage = await self._engine.enqueue(
+app\modules\communication\delivery_engine\engine.py:77: in enqueue
+    lead = await validate_contact(db, conversation.lead_id, conversation.organization_id, channel,
+app\modules\communication\contact_policy.py:33: in validate_contact
+    raise ValueError("Contact actor no longer belongs to this organization.")
+E   ValueError: Contact actor no longer belongs to this organization.</failure></testcase><testcase classname="tests.test_part35_integration" name="test_deduplication_guarantee" time="4.097"><failure message="assert 0 == 1&#10; +  where 0 = len([])">tests\test_part35_integration.py:145: in test_deduplication_guarantee
+    assert len(first_run) == 1
+E   assert 0 == 1
+E    +  where 0 = len([])</failure></testcase><testcase classname="tests.test_part22_production_integration.TestCommunicationProvidersTruthfulness" name="test_whatsapp_provider_truthful_error_handling" time="0.014"><failure message="AssertionError: assert &lt;DeliveryStatusEnum.BLOCKED: 'BLOCKED'&gt; in (&lt;DeliveryStatusEnum.AUTH_FAILED: 'AUTH_FAILED'&gt;, &lt;DeliveryStatusEnum.CONFIGURATION_REQUIRED: 'CONFIGURATION_REQUIRED'&gt;)&#10; +  where &lt;DeliveryStatusEnum.BLOCKED: 'BLOCKED'&gt; = ProviderResponse(success=False, provider_message_id=None, status='blocked', delivery_status=&lt;DeliveryStatusEnum.BLOCKE...ve external actions are disabled.', retryable=False, rate_limit_reset_seconds=None, raw_response=None, latency_ms=None).delivery_status">tests\test_part22_production_integration.py:293: in test_whatsapp_provider_truthful_error_handling
+    assert resp2.delivery_status in (
+E   AssertionError: assert &lt;DeliveryStatusEnum.BLOCKED: 'BLOCKED'&gt; in (&lt;DeliveryStatusEnum.AUTH_FAILED: 'AUTH_FAILED'&gt;, &lt;DeliveryStatusEnum.CONFIGURATION_REQUIRED: 'CONFIGURATION_REQUIRED'&gt;)
+E    +  where &lt;DeliveryStatusEnum.BLOCKED: 'BLOCKED'&gt; = ProviderResponse(success=False, provider_message_id=None, status='blocked', delivery_status=&lt;DeliveryStatusEnum.BLOCKE...ve external actions are disabled.', retryable=False, rate_limit_reset_seconds=None, raw_response=None, latency_ms=None).delivery_status</failure></testcase><testcase classname="tests.test_part30_security" name="test_security_multi_tenant_inventory_gap_isolation" time="3.420" /><testcase classname="tests.test_master_build_03_omnichannel_communication" name="test_12_outbound_dispatch_zero_fake_success" time="4.317"><failure message="AssertionError: assert ('CONFIG' in 'OUTBOUND_POLICY_BLOCKED' or 'UNAVAILABLE' in 'OUTBOUND_POLICY_BLOCKED' or 'disabled' in 'outbound_policy_blocked')&#10; +  where 'OUTBOUND_POLICY_BLOCKED' = &lt;app.models.communication_models.ChannelMessage object at 0x0000025F21C4B4D0&gt;.failure_reason&#10; +  and   'OUTBOUND_POLICY_BLOCKED' = &lt;app.models.communication_models.ChannelMessage object at 0x0000025F21C4B4D0&gt;.failure_reason&#10; +  and   'outbound_policy_blocked' = &lt;built-in method lower of str object at 0x0000025F232651B0&gt;()&#10; +    where &lt;built-in method lower of str object at 0x0000025F232651B0&gt; = 'OUTBOUND_POLICY_BLOCKED'.lower&#10; +      where 'OUTBOUND_POLICY_BLOCKED' = &lt;app.models.communication_models.ChannelMessage object at 0x0000025F21C4B4D0&gt;.failure_reason">tests\test_master_build_03_omnichannel_communication.py:584: in test_12_outbound_dispatch_zero_fake_success
+    assert "CONFIG" in msg.failure_reason or "UNAVAILABLE" in msg.failure_reason or "disabled" in msg.failure_reason.lower()
+E   AssertionError: assert ('CONFIG' in 'OUTBOUND_POLICY_BLOCKED' or 'UNAVAILABLE' in 'OUTBOUND_POLICY_BLOCKED' or 'disabled' in 'outbound_policy_blocked')
+E    +  where 'OUTBOUND_POLICY_BLOCKED' = &lt;app.models.communication_models.ChannelMessage object at 0x0000025F21C4B4D0&gt;.failure_reason
+E    +  and   'OUTBOUND_POLICY_BLOCKED' = &lt;app.models.communication_models.ChannelMessage object at 0x0000025F21C4B4D0&gt;.failure_reason
+E    +  and   'outbound_policy_blocked' = &lt;built-in method lower of str object at 0x0000025F232651B0&gt;()
+E    +    where &lt;built-in method lower of str object at 0x0000025F232651B0&gt; = 'OUTBOUND_POLICY_BLOCKED'.lower
+E    +      where 'OUTBOUND_POLICY_BLOCKED' = &lt;app.models.communication_models.ChannelMessage object at 0x0000025F21C4B4D0&gt;.failure_reason</failure></testcase><testcase classname="tests.test_master_workflow_actions" name="test_workflow_message_queues_once_and_records_only_actual_confirmed_contact" time="4.301"><failure message="AssertionError: {'status': 'FAILED', 'result_data': {}, 'error_message': 'Workflow action execution failed.', 'is_retryable': True, ...}&#10;assert 'FAILED' == 'SUCCESS'&#10;  &#10;  #x1B[0m#x1B[91m- SUCCESS#x1B[39;49;00m#x1B[90m#x1B[39;49;00m&#10;  #x1B[92m+ FAILED#x1B[39;49;00m#x1B[90m#x1B[39;49;00m">tests\test_master_workflow_actions.py:192: in test_workflow_message_queues_once_and_records_only_actual_confirmed_contact
+    assert first.status == "SUCCESS", first.to_dict()
+E   AssertionError: {'status': 'FAILED', 'result_data': {}, 'error_message': 'Workflow action execution failed.', 'is_retryable': True, ...}
+E   assert 'FAILED' == 'SUCCESS'
+E     
+E     #x1B[0m#x1B[91m- SUCCESS#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E     #x1B[92m+ FAILED#x1B[39;49;00m#x1B[90m#x1B[39;49;00m</failure></testcase><testcase classname="tests.test_part6_omnichannel" name="test_delivery_lifecycle" time="4.517"><failure message="AssertionError: assert False&#10; +  where False = ProviderResponse(success=False, provider_message_id=None, status='blocked', delivery_status=&lt;DeliveryStatusEnum.BLOCKE...OLICY_BLOCKED', error_message=None, retryable=False, rate_limit_reset_seconds=None, raw_response=None, latency_ms=None).success">tests\test_part6_omnichannel.py:520: in test_delivery_lifecycle
+    assert result.success
+E   AssertionError: assert False
+E    +  where False = ProviderResponse(success=False, provider_message_id=None, status='blocked', delivery_status=&lt;DeliveryStatusEnum.BLOCKE...OLICY_BLOCKED', error_message=None, retryable=False, rate_limit_reset_seconds=None, raw_response=None, latency_ms=None).success</failure></testcase><testcase classname="tests.test_part35_real_e2e" name="test_revenue_autopilot_full_sales_lifecycle" time="4.192"><failure message="assert 0 &gt;= 1&#10; +  where 0 = len([])">tests\test_part35_real_e2e.py:124: in test_revenue_autopilot_full_sales_lifecycle
+    assert len(generated) &gt;= 1
+E   assert 0 &gt;= 1
+E    +  where 0 = len([])</failure></testcase></testsuite></testsuites>

@@ -2,9 +2,10 @@
   "base_sha": "1179b24e2ea2613fcfe72837b809bbd1c41879a6",
   "branch": "launch/v6-hardening",
   "release": "L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED",
-  "current_task": "Finish consent/conversation fixtures, calendar/workflow/billing residual failures; quotas and remaining V6 gates",
-  "next_command": "python scripts/launch/run_pytest.py --label backend-post-provider --workers 4",
+  "current_task": "Implement durable quota reservation model/migration/primitive, then call-site fences and remaining V6 gates",
+  "next_command": "python scripts/launch/run_pytest.py --label backend-next-complete --workers 4",
   "authorization": "V6 local implementation adopted by user; external actions excluded",
   "local_database": "Owned persistent labelled PostgreSQL16+pgvector at0060;412models/413tables;493schema differences; Redis7 persistent volume; no demo processes running",
-  "last_verified": "148combined V6 PG;5later conversation boundary PG;85existing provider/SMTP/queue/receipt;1073routes0exactduplicates;413table/Redis graceful restart; prior25browser/6axe/frontend checks need final source rehearsal"
+  "last_verified": "Full frozen3885pass/2fail/0errors/44skip; later30compatibility tests pass.159combined PG. Fresh0060backup/restore413tables verified before quota migration.",
+  "running_checks": []
 }

@@ -132,7 +132,7 @@ class FollowUpOrchestratorService:
             raise ValueError(
                 f"Follow-up execution '{execution_id}' is {execution.status} and cannot be dispatched."
             )
-        if execution.status in ("DISPATCHED", "DELIVERED", "READ", "RESPONDED", "SENT"):
+        if execution.status in ("DISPATCHED", "QUEUED", "ACCEPTED", "SUBMITTED", "DELIVERED", "READ", "RESPONDED", "SENT"):
             return {
                 "status": "already_dispatched",
                 "execution_id": execution.id,
@@ -152,10 +152,46 @@ class FollowUpOrchestratorService:
         lead, immediately_permitted, next_time = await validate_automated_contact(
             self.db, execution.lead_id, organization_id, canonical, execution.broker_id,
         )
+        from app.models.communication_models import ChannelMessage
+        from app.modules.sales_action.approval_store import ApprovalStore,verify_queued_approval
+        from app.modules.sales_action.dto import SalesActionDecisionDTO
+        facts=list(execution.grounded_facts or [])
+        # The canonical scheduler has already created its transactional queue.
+        # Reuse that exact execution binding instead of minting a legacy key.
+        recorded_keys=[fact.get('idempotency_key') for fact in facts if isinstance(fact,dict) and fact.get('idempotency_key')]
+        if len(recorded_keys)==1:
+            existing=await self.db.scalar(select(ChannelMessage).where(
+                ChannelMessage.organization_id==organization_id,
+                ChannelMessage.lead_id==execution.lead_id,
+                ChannelMessage.idempotency_key==recorded_keys[0]).with_for_update())
+            if existing is not None and (existing.content_structured or {}).get('followup_execution_id')==execution.id:
+                if existing.content!=execution.message_body:
+                    raise ValueError('REVIEWED_EXECUTION_CHANGED')
+                await verify_queued_approval(self.db,existing,lead,recorded_keys[0])
+                execution.status=existing.delivery_status.upper()
+                if existing.sent_at is not None:execution.executed_at=existing.sent_at
+                await self.db.commit()
+                return {'status':'already_dispatched','execution_id':execution.id,'message_id':existing.id,
+                        'channel':execution.channel,'delivery_status':existing.delivery_status}
+        proofs=[fact['approved_decision'] for fact in facts if isinstance(fact,dict) and isinstance(fact.get('approved_decision'),dict)]
+        if len(proofs)!=1:
+            raise ValueError('PERSISTED_HUMAN_APPROVAL_REQUIRED')
+        decision=SalesActionDecisionDTO.model_validate(proofs[0])
+        if (decision.organization_id!=organization_id or decision.lead_id!=execution.lead_id
+                or decision.draft_message_body!=execution.message_body
+                or decision.draft_message_subject!=execution.message_subject
+                or Channel.normalize(decision.recommended_channel)!=canonical):
+            raise ValueError('REVIEWED_EXECUTION_CHANGED')
+        message_key=f'followup:{execution.id}'
+        await ApprovalStore(self.db).verify_dispatch(decision,execution.broker_id,message_key)
         now = datetime.now(timezone.utc)
         scheduled = execution.scheduled_for_utc
         if scheduled.tzinfo is None:
             scheduled = scheduled.replace(tzinfo=timezone.utc)
+        if decision.scheduled_for_utc is not None:
+            reviewed_time=decision.scheduled_for_utc
+            if reviewed_time.tzinfo is None:reviewed_time=reviewed_time.replace(tzinfo=timezone.utc)
+            scheduled=max(scheduled,reviewed_time)
         if scheduled > now or not immediately_permitted:
             execution.status = "SCHEDULED"
             execution.scheduled_for_utc = max(scheduled, next_time)
@@ -176,11 +212,14 @@ class FollowUpOrchestratorService:
             content=execution.message_body,
             recipient_identifier=recipient,
             actor_type=MessageActorType.AUTOMATION,
+            actor_id=execution.broker_id,
             message_type="text",
-            content_structured={"subject": execution.message_subject} if execution.message_subject else None,
+            content_structured={'subject':execution.message_subject,
+                'approved_decision':decision.model_dump(mode='json'),'contact_action':decision.action_type.value,
+                'listing_snapshots':decision.matched_properties_summary or [],'followup_execution_id':execution.id},
             # Deterministic key: a retried dispatch (Celery retry, duplicate
             # scheduled trigger) reuses the existing message instead of re-sending.
-            idempotency_key=f"followup:{execution.id}",
+            idempotency_key=message_key,
         )
 
         execution.status = "DISPATCHED"

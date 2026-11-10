@@ -114,6 +114,8 @@ class WhatsAppCloudProvider(CommunicationProvider):
             return False
         if not self._phone_number_id or self._phone_number_id.lower() in _KNOWN_DUMMY_VALUES:
             return False
+        if any('placeholder' in value.lower() for value in (self._access_token,self._phone_number_id)):
+            return False
         return True
 
     @property

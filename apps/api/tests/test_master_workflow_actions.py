@@ -12,7 +12,6 @@ from app.config import settings
 from app.models.calendar_models import Meeting, Viewing
 from app.models.communication_models import (
     ChannelMessage,
-    MessageTemplate,
     OutboundQueue,
 )
 from app.models.follow_up_models import CommunicationConsent, ContactFatigue
@@ -138,23 +137,20 @@ async def test_live_workflow_calendar_refuses_default_mock_and_foreign_inventory
 async def approved_message(db, monkeypatch):
     org, broker, lead, _ = await fixture(db)
     monkeypatch.setattr(settings, "WHATSAPP_ENABLED", True)
+    monkeypatch.setattr(settings, "LIVE_EXTERNAL_ACTIONS_ENABLED", True)
     monkeypatch.setattr(
         QuietHoursGuard,
         "evaluate_timing",
         lambda **kwargs: (True, datetime.now(UTC), "UTC", None),
     )
-    template = MessageTemplate(
-        organization_id=str(org.id),
-        name="synthetic_approved_details",
-        display_name="Synthetic approved body",
-        channel="whatsapp",
-        body="Synthetic details for {{1}}",
-        approval_status="approved",
-        provider_template_id="synthetic-provider-template",
-        language="en_US",
-    )
-    db.add(template)
-    await db.commit()
+    from app.modules.sales_action.dto import SalesActionDecisionDTO
+    from app.modules.sales_action.taxonomies import SalesActionType,SalesActionStatus,CommunicationChannel
+    from tests.test_master_delivery_replay import reviewed
+    decision=SalesActionDecisionDTO(action_id=str(uuid.uuid4()),lead_id=str(lead.id),organization_id=str(org.id),
+        action_type=SalesActionType.ASK_QUALIFICATION,status=SalesActionStatus.HUMAN_REVIEW,
+        recommended_channel=CommunicationChannel.WHATSAPP,reason='Synthetic workflow human review',
+        draft_message_body='Please confirm your recorded requirements.')
+    decision=await reviewed(db,broker,decision)
     send = AsyncMock(
         return_value=ProviderResponse(
             success=True,
@@ -171,11 +167,7 @@ async def approved_message(db, monkeypatch):
     )
     manager = ChannelManager()
     manager.register(provider)
-    params = {
-        "template_id": template.id,
-        "template_variables": {"1": "Synthetic customer"},
-        "idempotency_key": "synthetic-message",
-    }
+    params = {"approved_action_id":decision.action_id,"idempotency_key":"synthetic-message"}
     return org, lead, manager, send, params
 
 
@@ -225,6 +217,18 @@ async def test_workflow_message_queues_once_and_records_only_actual_confirmed_co
         and fatigue.consecutive_no_replies == 1
     )
     assert fatigue.last_contacted_at is not None
+
+
+@pytest.mark.asyncio
+async def test_workflow_template_approval_cannot_replace_exact_human_review(db_session,monkeypatch):
+    org,lead,manager,send,params=await approved_message(db_session,monkeypatch)
+    params.pop('approved_action_id')
+    params['template_id']='synthetic-provider-template'
+    result=await ActionRegistry(db_session,channel_manager=manager).execute_action(
+        'communication.send_whatsapp',params,{'lead_id':str(lead.id)},str(org.id))
+    assert result.status=='FAILED' and result.error_message=='PERSISTED_HUMAN_APPROVAL_REQUIRED'
+    assert send.await_count==0
+    assert await db_session.scalar(select(func.count()).select_from(OutboundQueue))==0
 
 
 @pytest.mark.asyncio

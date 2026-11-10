@@ -283,17 +283,17 @@ class TestCommunicationProvidersTruthfulness:
             DeliveryStatusEnum.AUTH_FAILED,
         )
 
-        # 2. Invalid token sent to Meta Graph API -> AUTH_FAILED
+        # 2. Placeholder configuration is rejected before constructing an HTTP client.
         invalid_provider = WhatsAppCloudProvider(
             access_token="wa_access_token_placeholder",
             phone_number_id="wa_phone_number_id_placeholder",
         )
-        resp2 = await invalid_provider.send(msg)
+        from unittest.mock import patch
+        with patch('httpx.AsyncClient') as transport:
+            resp2 = await invalid_provider.send(msg)
+        transport.assert_not_called()
         assert not resp2.success
-        assert resp2.delivery_status in (
-            DeliveryStatusEnum.AUTH_FAILED,
-            DeliveryStatusEnum.CONFIGURATION_REQUIRED,
-        )
+        assert resp2.delivery_status == DeliveryStatusEnum.CONFIGURATION_REQUIRED
 
     @pytest.mark.asyncio
     async def test_email_smtp_provider_rejects_empty_credentials(self):

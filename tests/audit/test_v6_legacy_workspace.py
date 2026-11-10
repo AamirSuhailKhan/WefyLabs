@@ -52,3 +52,10 @@ class LegacyWorkspaceTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(response.status_code,200,response.text)
         self.assertIn('LEGACY_UNASSIGNED_LISTING',response.text)
         self.assertNotIn('Recorded workspace A listing',response.text)
+
+    async def test_workflow_cannot_infer_unassigned_contact_into_selected_workspace(self):
+        from app.modules.workflow.actions.action_registry import ActionRegistry
+        for org in [self.f.org_a,self.f.org_b]:
+            with self.subTest(org=str(org)):
+                with self.assertRaisesRegex(ValueError,'unavailable'):
+                    await ActionRegistry(self.f.db)._lead({}, {'lead_id':str(self.legacy_lead.id)},str(org))

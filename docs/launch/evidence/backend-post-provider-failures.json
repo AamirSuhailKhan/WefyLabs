@@ -1,0 +1,26 @@
+{
+  "suites": [
+    {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "2",
+      "skipped": "44",
+      "tests": "3931",
+      "time": "1398.906",
+      "timestamp": "2026-11-10T13:51:06.668681+05:30",
+      "hostname": "LAPTOP-MCIDT71B"
+    }
+  ],
+  "failures": [
+    {
+      "test": "tests.test_master_followup_dispatch::test_quiet_window_defers_without_provider_or_execution_timestamp",
+      "kind": "failure",
+      "message": "ValueError: PERSISTED_HUMAN_APPROVAL_REQUIRED"
+    },
+    {
+      "test": "tests.test_part6_omnichannel::test_provider_abstraction",
+      "kind": "failure",
+      "message": "assert 0 > 0\n +  where 0 = len([])\n +    where [] = <app.modules.communication.provider_adapters.telegram_provider.TelegramProvider object at 0x0000025820BF39D0>.supported_message_types"
+    }
+  ]
+}

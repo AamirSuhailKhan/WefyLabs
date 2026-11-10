@@ -16,6 +16,7 @@ from app.modules.sales_action.guards.quiet_hours_guard import QuietHoursGuard
 from sqlalchemy import func, select
 
 from tests.test_master_delivery_replay import fixture
+from tests.followup_review_fixtures import reviewed_execution_facts
 
 
 def test_canonical_channel_normalization_preserves_typed_values():
@@ -40,6 +41,7 @@ async def scheduled(db):
         scheduled_for_utc=datetime.now(UTC) - timedelta(minutes=1),
         status="SCHEDULED",
     )
+    row.grounded_facts=await reviewed_execution_facts(db,broker,row)
     db.add(row)
     await db.commit()
     return org, broker, lead, row

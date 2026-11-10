@@ -29,7 +29,7 @@ async def validate_contact(db, lead_id, organization_id, channel, *, actor_id=No
         OrganizationMember.organization_id == org_pk, OrganizationMember.broker_id == actor,
         Organization.deleted_at.is_(None), Broker.onboarding_status != "SUSPENDED",
     ).with_for_update(of=OrganizationMember))
-    if member is None:
+    if member is None or member.lower() not in {'owner','admin','manager','agent'}:
         raise ValueError("Contact actor no longer belongs to this organization.")
     if actor != lead.broker_id and member.lower() not in {"owner", "admin", "manager"}:
         raise ValueError("Contact actor cannot message another agent's contact.")
