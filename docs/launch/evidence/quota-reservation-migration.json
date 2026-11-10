@@ -1,0 +1,18 @@
+{
+  "commit_sha": "084abc69c925e397c01e3c041a6c789868961ad6",
+  "source_sha256": "b669dd4a3ce8a6ecd1722fdde68515e6962333fb7fbc6d9cb4f6401143967f88",
+  "run_at_utc": "2026-11-10T13:20:44.090551+00:00",
+  "successful": true,
+  "scope": "New marked local clone only; primary database never downgraded",
+  "clone_database": "v6_quota_roundtrip_98cca4f7a1c3456cb3f40bda7cb07736",
+  "fresh_table_count": 414,
+  "prior_table_count": 413,
+  "migration_head": "0061_quota_reservations",
+  "empty_roundtrip_verified": true,
+  "populated_downgrade_refused": true,
+  "all_clone_table_counts_contents_and_head_preserved": true,
+  "limits": [
+    "No production migration, populated application downgrade or offsite recovery proof.",
+    "Clone retained for inspection; the existing493schema differences are a separate open gate."
+  ]
+}

@@ -620,6 +620,40 @@ class EntitlementConsumption(Base):
     action_reference: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
 
 
+class EntitlementReservation(Base):
+    """Durable bounded capacity; submitted/uncertain work never expires unused."""
+    __tablename__ = 'entitlement_reservations'
+
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True),primary_key=True,default=uuid.uuid4)
+    organization_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True),ForeignKey('organizations.id',ondelete='RESTRICT'),nullable=False)
+    entitlement_key: Mapped[str] = mapped_column(String(100),nullable=False)
+    action_reference: Mapped[str] = mapped_column(String(255),nullable=False)
+    request_fingerprint: Mapped[str] = mapped_column(String(64),nullable=False)
+    billing_period_id: Mapped[Optional[uuid.UUID]] = mapped_column(UUID(as_uuid=True),ForeignKey('billing_periods.id',ondelete='RESTRICT'))
+    quantity: Mapped[int] = mapped_column(Integer,nullable=False)
+    actual_quantity: Mapped[Optional[int]] = mapped_column(Integer)
+    status: Mapped[str] = mapped_column(String(20),nullable=False,default='RESERVED',server_default='RESERVED')
+    consumption_id: Mapped[Optional[uuid.UUID]] = mapped_column(UUID(as_uuid=True),ForeignKey('entitlement_consumptions.id',ondelete='RESTRICT'))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True),nullable=False,default=lambda:datetime.now(timezone.utc))
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True),nullable=False)
+    submitted_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True))
+    uncertain_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True))
+    settled_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True))
+    resolution_reason: Mapped[Optional[str]] = mapped_column(String(255))
+
+    __table_args__ = (
+        UniqueConstraint('organization_id','entitlement_key','action_reference',name='uq_entitlement_reservation_action'),
+        UniqueConstraint('consumption_id',name='uq_entitlement_reservation_consumption'),
+        CheckConstraint('quantity > 0',name='ck_entitlement_reservation_quantity'),
+        CheckConstraint('actual_quantity IS NULL OR (actual_quantity >= 0 AND actual_quantity <= quantity)',name='ck_entitlement_reservation_actual'),
+        CheckConstraint("status IN ('RESERVED','SUBMITTED','UNKNOWN','COMMITTED','RELEASED','EXPIRED')",name='ck_entitlement_reservation_state'),
+        CheckConstraint("(status = 'COMMITTED' AND actual_quantity IS NOT NULL AND consumption_id IS NOT NULL) OR (status <> 'COMMITTED' AND actual_quantity IS NULL AND consumption_id IS NULL)",name='ck_entitlement_reservation_settlement'),
+        CheckConstraint("status NOT IN ('SUBMITTED','UNKNOWN','COMMITTED') OR submitted_at IS NOT NULL",name='ck_entitlement_reservation_handoff'),
+        CheckConstraint('expires_at > created_at',name='ck_entitlement_reservation_expiry'),
+        Index('ix_entitlement_reservation_pressure','organization_id','entitlement_key','billing_period_id','status','expires_at'),
+    )
+
+
 # ─── 9. COST LEDGER & UNIT ECONOMICS ─────────────────────────────────────────
 
 class CostEvent(Base):

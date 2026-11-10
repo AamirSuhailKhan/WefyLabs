@@ -1,0 +1,54 @@
+# Unit economics, metering and bounded usage
+
+Assessment:10November2026. L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED. No real customer payment, provider charge, measured customer usage, WTP, renewal, margin or ROI has been verified. Source catalog values are configured offers, not evidence of sales or vendor tariffs.
+
+## What is implemented and measured
+
+The canonical billing domain owns plan versions, subscriptions, billing periods, grants, consumption, usage and cost ledgers. Server catalog resolution determines amounts; client-supplied amounts cannot establish a payable price. Subscription/period tests cover inactive/expired/future/paused states and require one current open billing window for metered usage. Passing tests do not prove gateway acceptance or actual funds received.
+
+Migration0061 adds `EntitlementReservation` within that existing domain. Its organization/key/action reference and request fingerprint bind the operation. Requested quantity is a positive integer through2,147,483,647; unsubmitted lifetime is1through900seconds. New reservations require a finite integer ceiling, including when an ordinary soft/overage policy would otherwise allow additional consumption. An unlimited feature allowance alone cannot establish an unlimited external spending budget.
+
+```mermaid
+stateDiagram-v2
+  [*] --> RESERVED
+  RESERVED --> SUBMITTED: one durable claim
+  RESERVED --> RELEASED: known unused
+  RESERVED --> EXPIRED: no handoff before deadline
+  SUBMITTED --> UNKNOWN: outcome uncertain
+  SUBMITTED --> COMMITTED: known actual units
+  UNKNOWN --> COMMITTED: reconciled actual units
+```
+
+Submitted/unknown capacity does not automatically expire or become unused. Claim replay cannot authorize another external handoff. Known actual settlement is nonnegative, cannot exceed the reserved bound and is written once to the original billing period, including after renewal. A changed quantity/fingerprint or a foreign reservation identifier is rejected. Direct legacy consumption includes held capacity and cannot consume an unsettled reservation's action reference separately.
+
+Quota writes share a PostgreSQL transaction advisory lock per organization and require READ COMMITTED isolation. Database constraints reject invalid quantities, settlement and handoff states. Each budget operation owns commit/rollback and requires a dedicated budget session when integrated into an application workflow; it must not silently commit unrelated business mutations.
+
+The combined suite passes175PostgreSQL tests in [reservation-primitive-complete-postgres.json](evidence/reservation-primitive-complete-postgres.json). The expanded reservation suite passes17 in [quota-reservations-final.json](evidence/quota-reservations-final.json), including independent-connection last-unit and one-handoff races, stale grant refresh, revoked grants, expiry, unknown outcomes, immutable settlement, original-window settlement and database constraints.29existing billing tests pass in [reservation-existing-billing-final.xml](evidence/reservation-existing-billing-final.xml). These suites overlap; their counts must not be added.
+
+A fresh migration/empty round trip and populated downgrade refusal preserve all clone data/head in [quota-reservation-migration.json](evidence/quota-reservation-migration.json). A graceful owned-service restart preserves all414table fingerprints and a local-fsynced Redis probe in [service-restart.json](evidence/service-restart.json). This does not prove power-loss/offsite recovery or a complete broker/task recovery scenario.
+
+## What is still open
+
+The reservation primitive is not yet wired through every HTTP, AI, export and provider caller. No live provider or model is activated by this work. Recovery external phrasing remains unavailable pending spend/factual validation. Live customer transports default off. G09/G18 remain OPEN.
+
+The catalog key `ai_messages_per_month` uses an AI_TOKEN_LIMIT type, while usage meters distinguish AI_REQUEST, AI_INPUT_TOKEN and AI_OUTPUT_TOKEN. The intended customer-facing unit and conversion have not been reconciled across every caller. A request, token, accepted message, delivered message and verified business outcome are different units. No1:1conversion or flat per-message cost is assumed.
+
+Actual vendor tariffs, country/template/model/rate tiers, currency, taxes, FX, discounts, minimum commitments, free-tier remaining capacity and payment fees are UNKNOWN here. A reservation quantity is not a vendor cost unless an authoritative unit/currency/rate bound is supplied and validated. Unknown vendor outcomes/cost must remain held or explicitly unknown; zero usage cannot be inferred from an absent receipt.
+
+## Economics model for later validation
+
+Use a single declared reporting currency and dated conversion evidence. Preserve original amount/currency and distinguish configured estimates from reconciled charges.
+
+| Quantity | Required evidence | Current state |
+|---|---|---|
+| Net collected subscription revenue | Captured/settled payment, refunds, tax/fees and billing period | UNKNOWN |
+| Model cost | Actual provider/model/token usage and applicable tariff/account agreement | UNKNOWN |
+| Messaging cost | Provider/account/channel/recipient/category, actual charge and currency | UNKNOWN |
+| Infrastructure/storage cost | Owned deployment allocation and measured usage | UNKNOWN |
+| Support/onboarding cost | Actual time, loaded cost and cohort allocation | UNKNOWN |
+| Gross contribution | Net revenue minus measured variable costs in the same currency/period | UNKNOWN |
+| Acquisition/payback/retention | Actual sales costs, paid cohorts, renewals and churn | UNKNOWN |
+
+For a proposed scenario, calculate `variable_cost = model_cost + messaging_cost + infrastructure_allocation + payment_fees + support_cost`, then `contribution = net_revenue - variable_cost`. Contribution margin requires a positive, known revenue denominator. Unknown inputs produce an unknown measured result. Scenario assumptions must be labelled and varied explicitly; they are not observed profitability.
+
+Before a controlled pilot, define finite tenant/model/channel/currency ceilings, request/output bounds, retries/fallback attempts, unknown-outcome handling, quota-exhausted UX, alerts and audited reconciliation ownership. Validate the actual provider contract and obtain the separate authorization required for external accounts, paid actions or customer contact. No external offer or outreach has been sent.

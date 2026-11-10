@@ -34,7 +34,7 @@ Calendar booking uses current tenant/member checks and PostgreSQL slot locking. 
 
 ## Local persistence and recovery
 
-The owned local setup uses PostgreSQL16 with pinned pgvector and Redis7.4.10 in labelled, loopback-only Docker services with persistent volumes. Private connection/runtime files are ignored. Alembic is at `0060_visit_response_evidence`:412 model tables,413 public tables including Alembic. **493 legacy schema differences remain open; defaults are unexamined.** Migration head alone is not schema parity.
+The owned local setup uses PostgreSQL16 with pinned pgvector and Redis7.4.10 in labelled, loopback-only Docker services with persistent volumes. Private connection/runtime files are ignored. Alembic is at `0061_quota_reservations`:413 model tables,414 public tables including Alembic. **493 legacy schema differences remain open; defaults are unexamined.** Migration head alone is not schema parity.
 
 Logical restore into a separate database compared every table's row count and sorted-content fingerprint. A subsequent owned-service restart preserved all413 PostgreSQL table fingerprints and a Redis probe whose local AOF fsync was confirmed. These are same-host, graceful-restart proofs; they do not prove offsite recovery, power-loss resilience or full Celery redelivery. See [MIGRATION_AND_ROLLBACK.md](MIGRATION_AND_ROLLBACK.md), [restore evidence](evidence/restore-drill.json) and [restart evidence](evidence/service-restart.json).
 
@@ -46,3 +46,5 @@ Remaining architecture work includes durable budget reservation/release across c
 
 
 Legacy follow-up dispatch now requires the same exact persisted review; SCHEDULED alone grants no authority. Review evidence and the responsible actor travel with the queued message. An existing canonical queue binding is reused. Workflow WhatsApp uses approved_action_id to delegate to canonical reviewed dispatch and checks current channel readiness; provider-template/body overrides on this workflow action are unavailable. Tests prove the legacy NULL-workspace boundary and read-only contact-role rejection. SQLite's UUID DDL compiles to text to preserve numeric hex identities; PostgreSQL DDL remains native UUID.
+
+The billing domain now has durable finite reservation/claim/unknown/settlement state, included in quota pressure alongside consumption. It owns dedicated budget transactions and retains the original billing window. Caller integration remainsOPEN.17PG reservation cases and29existing billing tests pass. The latest graceful restart preserves414tables; the earlier verified pre-quota logical backup contains413tables at0060.

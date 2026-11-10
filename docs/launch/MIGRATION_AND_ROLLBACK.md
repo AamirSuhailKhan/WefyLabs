@@ -27,3 +27,12 @@ This proof covers logical public-table data on the same local Docker engine. It 
 Use a compatible application version with additive schema changes; do not automatically downgrade evidence tables. Before a future authorized release, record the exact image/source digest, migration head, configuration, verified backup, traffic admission and rollback criteria. Stop new external effects during an incident, retain durable SENDING/UNKNOWN messages for reconciliation, and never blindly replay a provider handoff.
 
 Permissioned import records a batch and audit receipt with a request hash and idempotency key. Repeating the identical request returns the same receipt; changed content under the same key is rejected. Import reversal and compensating treatment of records already contacted or edited are still OPEN. Deleting a batch is not a validated rollback procedure.
+
+
+##0061 quota reservation increment
+
+The owned local primary is at0061_quota_reservations:413model/414public tables.493existing metadata differences remain; defaults are not compared. New reservation metadata has no differences in the checked comparison. The pre-migration0060logical dump is retained under ignored backups and independently restored/verified.
+
+Run `python scripts/launch/migration_roundtrip.py` for a new ownership-marked clone. It performs full fresh bootstrap, empty0061->0060->0061roundtrip, creates real synthetic budget evidence, attempts populated downgrade and requires refusal with every table fingerprint/head preserved. It never downgrades the primary and retains the clone. Current proof:evidence/quota-reservation-migration.json. Any populated quota ledger must use a reviewed forward fix or independently verified restore; destructive downgrade is refused.
+
+Current graceful service-restart evidence includes all414tables and locally fsynced Redis probe at0061. This is not a power-loss/offsite or full Celery recovery proof. Fresh PostgreSQL/Redis setup now pins cached image digests. Runtime credentials and dumps remain ignored and must not be printed or staged.

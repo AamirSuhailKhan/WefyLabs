@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 RUNTIME = ROOT/'docs/launch/runtime.local.json'
 LABEL = hashlib.sha256(str(ROOT).lower().encode()).hexdigest()[:16]
 POSTGRES_IMAGE = 'pgvector/pgvector@sha256:0dd3149a06e4579a0d70d8fef9945636cd514005e7237deb27f9b67886f8dc4f'
+REDIS_IMAGE = 'redis@sha256:e7723ff73d963f5cc6d9c4643ea3d989527a402a319239054e9472a7fb9219a2'
 
 
 def docker(*args):
@@ -83,13 +84,13 @@ def start(refresh_bindings=False):
            '-e','POSTGRES_USER=v6_local','-e','POSTGRES_PASSWORD='+pg_password,POSTGRES_IMAGE)
     docker('run','--pull=never','-d','--name',redis_name,'--label','wefylabs.v6.workspace='+LABEL,
            '--mount',f'type=volume,source={volumes[1]},target=/data',
-           '--memory','256m','--cpus','1','-p','127.0.0.1::6379','redis:7-alpine',
+           '--memory','256m','--cpus','1','-p','127.0.0.1::6379',REDIS_IMAGE,
            'redis-server','--requirepass',redis_password,'--appendonly','yes')
     pg_port = docker('port',pg_name,'5432/tcp').split(':')[-1]
     redis_port = docker('port',redis_name,'6379/tcp').split(':')[-1]
     wait_postgres(pg_name)
     data = {'scope':'Disposable synthetic V6 local services, NOT production', 'workspace_label':LABEL,
-            'containers':[pg_name,redis_name], 'volumes':volumes,'postgres_image':POSTGRES_IMAGE,
+            'containers':[pg_name,redis_name], 'volumes':volumes,'postgres_image':POSTGRES_IMAGE,'redis_image':REDIS_IMAGE,
             'database_url':f'postgresql+asyncpg://v6_local:{pg_password}@127.0.0.1:{pg_port}/wefylabs_v6',
             'redis_url':f'redis://:{redis_password}@127.0.0.1:{redis_port}/0'}
     RUNTIME.write_text(json.dumps(data,indent=2),encoding='utf-8')

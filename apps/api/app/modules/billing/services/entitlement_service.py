@@ -12,20 +12,24 @@ from __future__ import annotations
 
 import uuid
 import hashlib
-from datetime import datetime, timezone
+import re
+from contextlib import asynccontextmanager
+from datetime import datetime, timezone, timedelta
 from typing import Dict, Any, Optional, List
 from dataclasses import dataclass
 
-from sqlalchemy import select, and_, func, text
+from sqlalchemy import select, and_, or_, func, text
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.models.billing_models import (
     Subscription as CanonicalSubscription,
+    Plan,
     PlanVersion,
     PlanEntitlement,
     EntitlementGrant,
     EntitlementConsumption,
+    EntitlementReservation,
     BillingPeriod,
     BillingPeriodStatus,
     SubscriptionLifecycleStatus,
@@ -70,6 +74,21 @@ class EntitlementCheckResult:
     reason: Optional[str] = None
     subscription_status: str = "NONE"
     replayed: bool = False
+    reserved_usage: int = 0
+
+
+@dataclass(frozen=True)
+class QuotaReservationResult:
+    id: uuid.UUID
+    organization_id: uuid.UUID
+    entitlement_key: str
+    quantity: int
+    status: str
+    expires_at: datetime
+    billing_period_id: Optional[uuid.UUID]
+    actual_quantity: Optional[int] = None
+    replayed: bool = False
+    newly_submitted: bool = False
 
 
 class EntitlementService:
@@ -91,6 +110,7 @@ class EntitlementService:
                 selectinload(CanonicalSubscription.plan_version).selectinload(PlanVersion.entitlements)
             )
             .order_by(CanonicalSubscription.created_at.desc())
+            .execution_options(populate_existing=True)
         )
         return (await self.db.execute(stmt)).scalars().first()
 
@@ -147,6 +167,7 @@ class EntitlementService:
                 )
             )
             .order_by(EntitlementGrant.created_at.desc())
+            .execution_options(populate_existing=True)
         )
         grant = (await self.db.execute(stmt_grant)).scalars().first()
         if grant:
@@ -271,14 +292,24 @@ class EntitlementService:
             usage_stmt = usage_stmt.where(EntitlementConsumption.billing_period_id == period_id)
 
         current_usage = int((await self.db.execute(usage_stmt)).scalar() or 0)
-        remaining = max(0, limit_val - current_usage) if limit_val is not None else None
+        held_stmt=select(func.coalesce(func.sum(EntitlementReservation.quantity),0)).where(
+            EntitlementReservation.organization_id==organization_id,
+            EntitlementReservation.entitlement_key==entitlement_key,
+            or_(EntitlementReservation.status.in_(['SUBMITTED','UNKNOWN']),
+                and_(EntitlementReservation.status=='RESERVED',EntitlementReservation.expires_at>now)))
+        if period_id:
+            held_stmt=held_stmt.where(EntitlementReservation.billing_period_id==period_id)
+        reserved_usage=int((await self.db.execute(held_stmt)).scalar() or 0)
+        pressure=current_usage+reserved_usage
+        remaining = max(0, limit_val - pressure) if limit_val is not None else None
 
-        if limit_val is not None and (current_usage + requested_quantity) > limit_val:
+        if limit_val is not None and (pressure + requested_quantity) > limit_val:
             if policy == LimitEnforcementPolicy.HARD_LIMIT.value:
                 return EntitlementCheckResult(
                     allowed=False,
                     entitlement_key=entitlement_key,
                     current_usage=current_usage,
+                    reserved_usage=reserved_usage,
                     limit_value=limit_val,
                     remaining=remaining,
                     policy=policy,
@@ -291,6 +322,7 @@ class EntitlementService:
                     allowed=True,
                     entitlement_key=entitlement_key,
                     current_usage=current_usage,
+                    reserved_usage=reserved_usage,
                     limit_value=limit_val,
                     remaining=0,
                     policy=policy,
@@ -302,6 +334,7 @@ class EntitlementService:
             allowed=True,
             entitlement_key=entitlement_key,
             current_usage=current_usage,
+            reserved_usage=reserved_usage,
             limit_value=limit_val,
             remaining=remaining,
             policy=policy,
@@ -331,12 +364,7 @@ class EntitlementService:
         # independent API/worker processes, including direct grants without a
         # subscription row. The lock is released only by commit/rollback. A hash
         # collision can merely serialize two organizations; reads remain scoped.
-        if self.db.get_bind().dialect.name == 'postgresql':
-            lock_key=int.from_bytes(hashlib.blake2b(('wefylabs:entitlement:'+str(organization_id)).encode(),digest_size=8).digest(),signed=True)
-            await self.db.execute(text('SELECT pg_advisory_xact_lock(:lock_key)'),{'lock_key':lock_key})
-        else:
-            from app.models.organization import Organization
-            await self.db.execute(select(Organization.id).where(Organization.id == organization_id).with_for_update())
+        await self._lock_organization(organization_id)
         if action_reference is not None:
             existing=(await self.db.execute(select(EntitlementConsumption).where(
                 EntitlementConsumption.organization_id == organization_id,
@@ -351,6 +379,12 @@ class EntitlementService:
                 replay.replayed=True
                 await self.db.commit()
                 return replay
+            reserved=await self.db.scalar(select(EntitlementReservation.id).where(
+                EntitlementReservation.organization_id==organization_id,
+                EntitlementReservation.entitlement_key==entitlement_key,
+                EntitlementReservation.action_reference==action_reference))
+            if reserved is not None:
+                raise ValueError('Action reference is bound to a reservation; settle that record.')
         check = await self.check_entitlement(organization_id, entitlement_key, requested_quantity=quantity)
         if not check.allowed:
             raise EntitlementExceededError(
@@ -389,6 +423,183 @@ class EntitlementService:
             subscription_status=check.subscription_status
         )
 
+    async def _lock_organization(self, organization_id):
+        if self.db.get_bind().dialect.name=='postgresql':
+            isolation=(await self.db.execute(text('SHOW transaction_isolation'))).scalar_one()
+            if isolation.lower()!='read committed':
+                raise ValueError('Quota writes require READ COMMITTED isolation so a waiting caller sees committed capacity.')
+            key=int.from_bytes(hashlib.blake2b(('wefylabs:entitlement:'+str(organization_id)).encode(),digest_size=8).digest(),signed=True)
+            await self.db.execute(text('SELECT pg_advisory_xact_lock(:key)'),{'key':key})
+        else:
+            from app.models.organization import Organization
+            await self.db.execute(select(Organization.id).where(Organization.id==organization_id).with_for_update())
+
+    @asynccontextmanager
+    async def _reservation_transaction(self, organization_id):
+        """Own the durable budget transaction; callers must use a dedicated session."""
+        try:
+            await self._lock_organization(organization_id)
+            yield
+            await self.db.commit()
+        except BaseException:
+            await self.db.rollback()
+            raise
+
+    @staticmethod
+    def _reservation_result(row, *, replayed=False, newly_submitted=False):
+        state=row.status
+        if state=='RESERVED' and _to_utc(row.expires_at)<=datetime.now(timezone.utc):state='EXPIRED'
+        return QuotaReservationResult(id=row.id,organization_id=row.organization_id,
+            entitlement_key=row.entitlement_key,quantity=row.quantity,status=state,
+            expires_at=_to_utc(row.expires_at),billing_period_id=row.billing_period_id,
+            actual_quantity=row.actual_quantity,replayed=replayed,newly_submitted=newly_submitted)
+
+    @staticmethod
+    def _positive_units(quantity):
+        if type(quantity) is not int or not 1<=quantity<=2**31-1:
+            raise ValueError('Reserved quantity must be a positive bounded integer.')
+
+    @staticmethod
+    def _reason(reason):
+        if not isinstance(reason,str) or not reason.strip() or len(reason)>255:
+            raise ValueError('A controlled resolution reason of 1 through 255 characters is required.')
+
+    async def _reservation(self, organization_id, reservation_id):
+        try:reservation_id=uuid.UUID(str(reservation_id))
+        except (ValueError,TypeError):raise ValueError('Reservation is unavailable.') from None
+        row=await self.db.scalar(select(EntitlementReservation).where(
+            EntitlementReservation.id==reservation_id,EntitlementReservation.organization_id==organization_id)
+            .with_for_update().execution_options(populate_existing=True))
+        if row is None:raise ValueError('Reservation is unavailable.')
+        return row
+
+    async def _period_id(self, organization_id):
+        sub=await self.get_active_subscription(organization_id)
+        period=await self.get_current_billing_period(organization_id,sub.id) if sub else None
+        return period.id if period else None
+
+    async def reserve_entitlement(self, organization_id, entitlement_key, quantity=1, *,
+                                  action_reference, request_fingerprint, ttl_seconds=300):
+        """Reserve finite capacity before work; never extend an idempotent hold.
+
+        The shared organization lock makes ordinary consumption respect holds.
+        This owns commit/rollback and must run in a dedicated budget session.
+        No provider/model call is performed by this primitive.
+        """
+        self._positive_units(quantity)
+        if not isinstance(entitlement_key,str) or not entitlement_key.strip() or len(entitlement_key)>100:
+            raise ValueError('A valid entitlement key is required.')
+        if not isinstance(action_reference,str) or not action_reference.strip() or len(action_reference)>255:
+            raise ValueError('A bounded action reference is required.')
+        if not isinstance(request_fingerprint,str) or re.fullmatch('[0-9a-f]{64}',request_fingerprint) is None:
+            raise ValueError('A SHA256 request fingerprint is required.')
+        if type(ttl_seconds) is not int or not 1<=ttl_seconds<=900:
+            raise ValueError('Unsubmitted reservation lifetime must be 1 through 900 seconds.')
+        organization_id=uuid.UUID(str(organization_id))
+        async with self._reservation_transaction(organization_id):
+            from app.models.organization import Organization
+            active_org=await self.db.scalar(select(Organization.id).where(
+                Organization.id==organization_id,Organization.deleted_at.is_(None)))
+            if active_org is None:raise ValueError('Reservation organization is unavailable.')
+            existing=await self.db.scalar(select(EntitlementReservation).where(
+                EntitlementReservation.organization_id==organization_id,
+                EntitlementReservation.entitlement_key==entitlement_key,
+                EntitlementReservation.action_reference==action_reference).with_for_update()
+                .execution_options(populate_existing=True))
+            if existing is not None:
+                if existing.quantity!=quantity or existing.request_fingerprint!=request_fingerprint:
+                    raise ValueError('Action reference is bound to another quantity or request fingerprint.')
+                if existing.status=='RESERVED' and _to_utc(existing.expires_at)<=datetime.now(timezone.utc):
+                    existing.status='EXPIRED';existing.settled_at=datetime.now(timezone.utc)
+                return self._reservation_result(existing,replayed=True)
+            consumed=await self.db.scalar(select(EntitlementConsumption.id).where(
+                EntitlementConsumption.organization_id==organization_id,
+                EntitlementConsumption.entitlement_key==entitlement_key,
+                EntitlementConsumption.action_reference==action_reference).limit(1))
+            if consumed is not None:raise ValueError('Action reference is already bound to consumed work.')
+            check=await self.check_entitlement(organization_id,entitlement_key,quantity)
+            if check.limit_value is None:
+                raise ValueError('A finite integer entitlement is required before reserving external work.')
+            if not check.allowed or check.current_usage+check.reserved_usage+quantity>check.limit_value:
+                raise EntitlementExceededError(entitlement_key,quantity,check.limit_value,check.current_usage+check.reserved_usage,
+                    check.reason or 'Reserved and consumed capacity reaches the hard ceiling.')
+            now=datetime.now(timezone.utc)
+            row=EntitlementReservation(id=uuid.uuid4(),organization_id=organization_id,
+                entitlement_key=entitlement_key,action_reference=action_reference,request_fingerprint=request_fingerprint,
+                billing_period_id=await self._period_id(organization_id),quantity=quantity,status='RESERVED',
+                created_at=now,expires_at=now+timedelta(seconds=ttl_seconds))
+            self.db.add(row)
+            return self._reservation_result(row)
+
+    async def claim_reservation(self, organization_id, reservation_id):
+        """Only newly_submitted=True authorizes one external handoff attempt."""
+        organization_id=uuid.UUID(str(organization_id))
+        async with self._reservation_transaction(organization_id):
+            row=await self._reservation(organization_id,reservation_id)
+            if row.status in {'SUBMITTED','UNKNOWN','COMMITTED'}:
+                return self._reservation_result(row,replayed=True)
+            if row.status=='EXPIRED' or (row.status=='RESERVED' and _to_utc(row.expires_at)<=datetime.now(timezone.utc)):
+                row.status='EXPIRED';row.settled_at=datetime.now(timezone.utc)
+                await self.db.commit()
+                raise ValueError('Reservation expired before external handoff.')
+            if row.status!='RESERVED':raise ValueError('Reservation is no longer available for handoff.')
+            from app.models.organization import Organization
+            if await self.db.scalar(select(Organization.id).where(
+                    Organization.id==organization_id,Organization.deleted_at.is_(None))) is None:
+                raise ValueError('Reservation organization is unavailable.')
+            check=await self.check_entitlement(organization_id,row.entitlement_key,0)
+            if not check.allowed or check.limit_value is None or check.current_usage+check.reserved_usage>check.limit_value:
+                raise EntitlementExceededError(row.entitlement_key,row.quantity,check.limit_value,
+                    check.current_usage+check.reserved_usage,check.reason or 'Current budget no longer authorizes this hold.')
+            if row.billing_period_id!=await self._period_id(organization_id):
+                raise ValueError('Reservation is bound to a previous billing window; new authorization is required.')
+            row.status='SUBMITTED';row.submitted_at=datetime.now(timezone.utc)
+            return self._reservation_result(row,newly_submitted=True)
+
+    async def commit_reservation(self, organization_id, reservation_id, *, actual_quantity):
+        """Settle known usage once against the original window, even after renewal."""
+        if type(actual_quantity) is not int or not 0<=actual_quantity<=2**31-1:
+            raise ValueError('Actual usage must be a nonnegative bounded integer.')
+        organization_id=uuid.UUID(str(organization_id))
+        async with self._reservation_transaction(organization_id):
+            row=await self._reservation(organization_id,reservation_id)
+            if row.status=='COMMITTED':
+                if row.actual_quantity!=actual_quantity:raise ValueError('Settlement is bound to another actual quantity.')
+                return self._reservation_result(row,replayed=True)
+            if row.status not in {'SUBMITTED','UNKNOWN'}:raise ValueError('Only handed-off work can be settled.')
+            if actual_quantity>row.quantity:raise ValueError('Actual quantity exceeds its bound; retain capacity for reconciliation.')
+            prior=await self.db.scalar(select(EntitlementConsumption.id).where(
+                EntitlementConsumption.organization_id==organization_id,
+                EntitlementConsumption.entitlement_key==row.entitlement_key,
+                EntitlementConsumption.action_reference==row.action_reference).limit(1))
+            if prior is not None:raise ValueError('Consumption reference is already bound; reconciliation is required.')
+            consumption=EntitlementConsumption(id=uuid.uuid4(),organization_id=organization_id,
+                entitlement_key=row.entitlement_key,billing_period_id=row.billing_period_id,
+                quantity=actual_quantity,action_reference=row.action_reference,consumed_at=datetime.now(timezone.utc))
+            self.db.add(consumption);await self.db.flush()
+            row.status='COMMITTED';row.actual_quantity=actual_quantity;row.consumption_id=consumption.id
+            row.settled_at=datetime.now(timezone.utc)
+            return self._reservation_result(row)
+
+    async def release_reservation(self, organization_id, reservation_id, *, reason):
+        """Only an unused pre-handoff hold is releasable; uncertainty stays held."""
+        self._reason(reason);organization_id=uuid.UUID(str(organization_id))
+        async with self._reservation_transaction(organization_id):
+            row=await self._reservation(organization_id,reservation_id)
+            if row.status=='RELEASED':return self._reservation_result(row,replayed=True)
+            if row.status!='RESERVED':raise ValueError('Submitted, uncertain or settled capacity cannot be released as unused.')
+            row.status='RELEASED';row.settled_at=datetime.now(timezone.utc);row.resolution_reason=reason
+            return self._reservation_result(row)
+
+    async def mark_reservation_unknown(self, organization_id, reservation_id, *, reason):
+        self._reason(reason);organization_id=uuid.UUID(str(organization_id))
+        async with self._reservation_transaction(organization_id):
+            row=await self._reservation(organization_id,reservation_id)
+            if row.status=='UNKNOWN':return self._reservation_result(row,replayed=True)
+            if row.status!='SUBMITTED':raise ValueError('Only a submitted attempt can become uncertain.')
+            row.status='UNKNOWN';row.uncertain_at=datetime.now(timezone.utc);row.resolution_reason=reason
+            return self._reservation_result(row)
+
     async def get_effective_entitlements(self, organization_id: uuid.UUID) -> Dict[str, Any]:
         """
         Returns complete mapping of entitlements, limits, usage, and status for dashboard & API.
@@ -401,7 +612,9 @@ class EntitlementService:
                 "entitlements": {},
             }
 
-        plan_code = sub.plan_version.plan.code if hasattr(sub.plan_version, "plan") and sub.plan_version.plan else "unknown"
+        # Refreshing subscription evidence expires cached relationships. Resolve
+        # the plan explicitly rather than triggering implicit async lazy I/O.
+        plan_code = await self.db.scalar(select(Plan.code).where(Plan.id==sub.plan_version.plan_id)) or "unknown"
         entitlements_map: Dict[str, Any] = {}
 
         for ent in sub.plan_version.entitlements:
@@ -410,6 +623,7 @@ class EntitlementService:
                 "type": ent.entitlement_type,
                 "limit": check.limit_value,
                 "used": check.current_usage,
+                "reserved": check.reserved_usage,
                 "remaining": check.remaining,
                 "allowed": check.allowed,
                 "policy": check.policy,

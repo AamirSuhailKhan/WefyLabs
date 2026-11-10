@@ -11,6 +11,7 @@ from urllib.parse import urlsplit
 
 from local_services import start
 from safe_runtime import clean_environment, install_guard
+from evidence_source import source_identity
 
 ROOT=Path(__file__).resolve().parents[2]
 OUT=ROOT/'docs/launch/evidence'
@@ -32,7 +33,7 @@ async def inspect_database():
             return compare_metadata(MigrationContext.configure(c,opts={'compare_type':True,'compare_server_default':False}),Base.metadata)
         differences=await conn.run_sync(compare)
     await engine.dispose()
-    result={'migration_heads':head,'model_tables':len(Base.metadata.tables),'database_tables':len(tables),
+    result={**source_identity(),'migration_heads':head,'model_tables':len(Base.metadata.tables),'database_tables':len(tables),
             'missing_model_tables':missing,'schema_differences_count':len(differences),
             'schema_differences':[repr(d) for d in differences],
             'scope':'Real local PostgreSQL table/type/nullable/index/FK comparison; server-default comparison not included'}
@@ -82,7 +83,12 @@ def main():
         log=result.stdout+result.stderr
         filename = 'postgres-visit-roundtrip.log' if args.roundtrip_visit_evidence else 'postgres-migrate-roundtrip.log' if args.roundtrip_evidence_migration else 'postgres-migrate.log'
         (OUT/filename).write_text(log,encoding='utf-8')
-        print('\n'.join(log.splitlines()[-24:]))
+        if result.returncode:
+            print('Owned migration/parity probe failed; inspect its ignored local log.')
+        else:
+            record=json.loads((OUT/'postgres-schema.json').read_text(encoding='utf-8'))
+            print(json.dumps({key:record[key] for key in ('migration_heads','model_tables','database_tables',
+                'missing_model_tables','schema_differences_count','scope')},indent=2))
         raise SystemExit(result.returncode)
 
 

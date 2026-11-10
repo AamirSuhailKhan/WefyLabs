@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="29" time="65.211" timestamp="2026-11-10T18:50:59.286404+05:30" hostname="LAPTOP-MCIDT71B"><testcase classname="tests.test_master_build_13_billing" name="test_money_rejects_floating_point" time="0.004" /><testcase classname="tests.test_master_build_13_billing" name="test_money_minor_units_conversion" time="0.003" /><testcase classname="tests.test_master_build_13_billing" name="test_money_currency_mismatch_prevention" time="0.002" /><testcase classname="tests.test_master_build_13_billing" name="test_money_calculator_line_total_and_proration" time="0.002" /><testcase classname="tests.test_master_build_13_billing" name="test_catalog_service_seeding_and_retrieval" time="5.221" /><testcase classname="tests.test_master_build_13_billing_reconciliation" name="test_reconciliation_detects_refund_exceeding_payment" time="5.253" /><testcase classname="tests.test_master_build_13_billing" name="test_entitlement_service_hard_limit_enforcement" time="3.736" /><testcase classname="tests.test_master_build_13_billing_reconciliation" name="test_reconciliation_detects_usage_aggregate_drift" time="3.609" /><testcase classname="tests.test_master_build_13_billing_reconciliation" name="test_golden_scenario_a_trial_to_paid_activation" time="3.688" /><testcase classname="tests.test_master_build_13_billing" name="test_entitlement_service_past_due_and_grace_period" time="3.708" /><testcase classname="tests.test_master_build_13_billing_reconciliation" name="test_golden_scenario_b_plan_upgrade_with_proration" time="4.583" /><testcase classname="tests.test_master_build_13_billing" name="test_usage_metering_idempotency_deduplication" time="4.530" /><testcase classname="tests.test_master_build_13_billing_reconciliation" name="test_golden_scenario_c_failed_payment_and_grace_period" time="3.658" /><testcase classname="tests.test_master_build_13_billing" name="test_subscription_upgrade_proration" time="3.632" /><testcase classname="tests.test_master_build_13_billing_reconciliation" name="test_golden_scenario_d_overage_invoice_generation" time="4.011" /><testcase classname="tests.test_master_build_13_billing" name="test_credit_ledger_append_only_and_balance_integrity" time="3.856" /><testcase classname="tests.test_master_build_13_billing" name="test_invoice_engine_generation_and_math" time="3.956" /><testcase classname="tests.test_master_build_13_billing_reliability" name="test_concurrent_usage_ingestion_deduplication_50" time="3.906" /><testcase classname="tests.test_master_build_13_billing" name="test_cost_ledger_and_unit_economics_computation" time="4.535" /><testcase classname="tests.test_master_build_13_billing_reliability" name="test_concurrent_entitlement_consumption_race" time="4.865" /><testcase classname="tests.test_master_build_13_billing" name="test_billing_reconciliation_detects_anomalies" time="4.409" /><testcase classname="tests.test_master_build_13_billing_reliability" name="test_webhook_hmac_signature_verification_and_tamper_rejection" time="4.274" /><testcase classname="tests.test_billing" name="test_billing_status_and_subscribe_flow" time="4.893" /><testcase classname="tests.test_master_build_13_billing_reliability" name="test_tenant_billing_isolation" time="3.640"><failure message="sqlalchemy.exc.MissingGreenlet: greenlet_spawn has not been called; can't call await_only() here. Was IO attempted in an unexpected place? (Background on this error at: https://sqlalche.me/e/20/xd2s)">tests\test_master_build_13_billing_reliability.py:199: in test_tenant_billing_isolation
+    eff_a = await ent_svc.get_effective_entitlements(org_a)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\modules\billing\services\entitlement_service.py:614: in get_effective_entitlements
+    plan_code = sub.plan_version.plan.code if hasattr(sub.plan_version, "plan") and sub.plan_version.plan else "unknown"
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\attributes.py:569: in __get__
+    return self.impl.get(state, dict_)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\attributes.py:1096: in get
+    value = self._fire_loader_callables(state, key, passive)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\attributes.py:1131: in _fire_loader_callables
+    return self.callable_(state, passive)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\strategies.py:978: in _load_for_state
+    return self._emit_lazyload(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\strategies.py:1079: in _emit_lazyload
+    return loading.load_on_pk_identity(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\loading.py:695: in load_on_pk_identity
+    session.execute(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py:2373: in execute
+    return self._execute_internal(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py:2271: in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\context.py:306: in orm_execute_statement
+    result = conn.execute(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1421: in execute
+    return meth(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\sql\elements.py:526: in _execute_on_connection
+    return connection._execute_clauseelement(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1643: in _execute_clauseelement
+    ret = self._execute_context(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1848: in _execute_context
+    return self._exec_single_context(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1988: in _exec_single_context
+    self._handle_dbapi_exception(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:2368: in _handle_dbapi_exception
+    raise exc_info[1].with_traceback(exc_info[2])
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1969: in _exec_single_context
+    self.dialect.do_execute(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\default.py:952: in do_execute
+    cursor.execute(statement, parameters)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py:183: in execute
+    self._adapt_connection._handle_exception(error)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py:343: in _handle_exception
+    raise error
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py:160: in execute
+    _cursor: AsyncIODBAPICursor = self.await_(self._connection.cursor())  # type: ignore[arg-type] # noqa: E501
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:123: in await_only
+    raise exc.MissingGreenlet(
+E   sqlalchemy.exc.MissingGreenlet: greenlet_spawn has not been called; can't call await_only() here. Was IO attempted in an unexpected place? (Background on this error at: https://sqlalche.me/e/20/xd2s)</failure></testcase><testcase classname="tests.test_billing" name="test_razorpay_webhook_signature_and_events" time="3.159" /><testcase classname="tests.test_billing" name="test_production_rejects_placeholder_razorpay_credentials" time="0.020" /><testcase classname="tests.test_billing" name="test_production_accepts_valid_razorpay_credentials" time="0.007" /><testcase classname="tests.test_master_build_13_billing_reliability" name="test_fail_closed_authorization_for_nonexistent_tenant" time="3.204" /><testcase classname="tests.test_master_billing_catalog_resolution" name="test_payment_catalog_resolves_monthly_annual_and_custom_intervals_without_provider" time="2.794" /></testsuite></testsuites>
