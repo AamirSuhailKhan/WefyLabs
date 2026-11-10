@@ -85,7 +85,7 @@ async def test_delivery_replay_preserves_outcome_and_real_conversation_parent(db
         "failure": ProviderResponse(success=False, delivery_status=DeliveryStatusEnum.CONFIGURATION_REQUIRED, error_code="CONFIGURATION_REQUIRED"),
         "missing_receipt": ProviderResponse(success=True, provider_message_id=None),
         "exception": RuntimeError("synthetic-secret-must-not-leak"),
-        "sent": ProviderResponse(success=True, provider_message_id="synthetic-confirmed-ack"),
+        "sent": ProviderResponse(success=True, provider_message_id="synthetic-confirmed-ack", delivery_status=DeliveryStatusEnum.SENT),
         "accepted": ProviderResponse(success=True, provider_message_id="synthetic-accepted-ack", delivery_status=DeliveryStatusEnum.ACCEPTED),
     }
     delivery, send = engine(db_session, responses[outcome])

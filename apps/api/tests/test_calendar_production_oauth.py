@@ -42,6 +42,12 @@ from app.modules.calendar.exceptions import (
 )
 
 
+
+@pytest.fixture
+def mocked_calendar_write_enabled(monkeypatch):
+    """Only attached to methods whose HTTP writes are explicitly mocked."""
+    monkeypatch.setattr(settings, "LIVE_EXTERNAL_ACTIONS_ENABLED", True)
+
 # ─── 1. OAuth State Security & CSRF Protection ────────────────────────────────
 
 class TestOAuthStateSecurity:
@@ -216,6 +222,7 @@ class TestGoogleCalendarProviderIntegrity:
             )
 
     @pytest.mark.asyncio
+    @pytest.mark.usefixtures("mocked_calendar_write_enabled")
     async def test_11_create_event_real_api_success_with_google_meet(self):
         provider = GoogleCalendarProvider()
         mock_resp = MagicMock()
@@ -241,6 +248,7 @@ class TestGoogleCalendarProviderIntegrity:
         assert result["status"] == "confirmed"
 
     @pytest.mark.asyncio
+    @pytest.mark.usefixtures("mocked_calendar_write_enabled")
     async def test_12_provider_401_maps_to_authorization_expired(self):
         provider = GoogleCalendarProvider()
         mock_resp = MagicMock()
@@ -258,6 +266,7 @@ class TestGoogleCalendarProviderIntegrity:
                 )
 
     @pytest.mark.asyncio
+    @pytest.mark.usefixtures("mocked_calendar_write_enabled")
     async def test_13_provider_403_maps_to_permission_denied(self):
         provider = GoogleCalendarProvider()
         mock_resp = MagicMock()
@@ -275,6 +284,7 @@ class TestGoogleCalendarProviderIntegrity:
                 )
 
     @pytest.mark.asyncio
+    @pytest.mark.usefixtures("mocked_calendar_write_enabled")
     async def test_14_provider_429_maps_to_rate_limited(self):
         provider = GoogleCalendarProvider()
         mock_resp = MagicMock()
@@ -292,6 +302,7 @@ class TestGoogleCalendarProviderIntegrity:
                 )
 
     @pytest.mark.asyncio
+    @pytest.mark.usefixtures("mocked_calendar_write_enabled")
     async def test_15_update_and_cancel_event_calls_google_endpoints(self):
         provider = GoogleCalendarProvider()
         mock_patch_resp = MagicMock()

@@ -36,10 +36,6 @@ class PublishPortalRequest(BaseModel):
 
 # --- Endpoints ---
 
-@router.get("/providers", response_model=List[IntegrationProviderInfo])
-async def list_integration_providers():
-    """Lists all available integration providers decoupled by vendor abstraction."""
-    return IntegrationRegistry.list_active_providers()
 
 @router.post("/calendar/events")
 async def create_calendar_event_endpoint(

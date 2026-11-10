@@ -22,13 +22,20 @@ from app.modules.communication.provider_adapters.base_provider import (
     ProviderStatusEnum,
 )
 from app.modules.sales_action.guards.quiet_hours_guard import QuietHoursGuard
+from app.modules.sales_action.dto import SalesActionDecisionDTO
+from app.modules.sales_action.taxonomies import SalesActionStatus,SalesActionType,CommunicationChannel
 from sqlalchemy import func, select
 
-from tests.test_master_delivery_replay import fixture
+from tests.test_master_delivery_replay import fixture,reviewed
 
 
 async def queued(db, response):
-    org, _, lead, _ = await fixture(db)
+    org, broker, lead, _ = await fixture(db)
+    decision=SalesActionDecisionDTO(action_id=str(uuid.uuid4()),lead_id=str(lead.id),organization_id=str(org.id),
+        action_type=SalesActionType.ASK_QUALIFICATION,recommended_channel=CommunicationChannel.IN_APP,
+        status=SalesActionStatus.HUMAN_REVIEW,reason='Synthetic reviewed queue contract',
+        draft_message_body='Synthetic queued message')
+    decision=await reviewed(db,broker,decision)
     send = (
         AsyncMock(side_effect=response)
         if isinstance(response, Exception)
@@ -54,7 +61,7 @@ async def queued(db, response):
         lead_id=str(lead.id),
         broker_id=str(lead.broker_id),
         channel="WEB",
-        status="DISPATCHED",
+        status="SCHEDULED",
         scheduled_for_utc=datetime.now(UTC),
         recipient_identifier=lead.phone,
         message_body="Synthetic queued message",
@@ -68,6 +75,8 @@ async def queued(db, response):
         recipient_identifier=lead.phone,
         db=db,
         sent_by_ai=True,
+        sent_by_agent_id=str(broker.id),
+        content_structured={'approved_decision':decision.model_dump(mode='json'),'followup_execution_id':execution.id},
         idempotency_key="followup:" + execution.id,
     )
     await db.commit()
@@ -93,7 +102,7 @@ async def test_queue_preserves_confirmed_pending_failed_or_unknown_outcomes_with
 ):
     responses = {
         "sent": ProviderResponse(
-            success=True, provider_message_id="synthetic_sent_ack"
+            success=True, provider_message_id="synthetic_sent_ack", delivery_status=DeliveryStatusEnum.SENT
         ),
         "accepted": ProviderResponse(
             success=True,

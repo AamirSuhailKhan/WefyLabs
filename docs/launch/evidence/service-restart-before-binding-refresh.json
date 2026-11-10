@@ -1,0 +1,8 @@
+{
+  "commit_sha": "5d02626e4434ccb3dfed2ed5ac9b15abc5dbc275",
+  "source_sha256": "0ec37b9b3a9ad81170c1db8f8a7a28772f41fe45e61eb6ed0fb641d158e6798b",
+  "run_at_utc": "2026-11-09T10:19:20.597725+00:00",
+  "successful": false,
+  "scope": "Owned synthetic services only",
+  "detail": "See ignored service-restart.log; no private connection string is printed."
+}

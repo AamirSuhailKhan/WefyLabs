@@ -326,18 +326,25 @@ class TestConsentService:
         assert status == "UNKNOWN"
 
     @pytest.mark.asyncio
-    async def test_granted_consent_is_detected(self):
+    async def test_granted_consent_is_detected(self, db_session):
         from app.modules.global_.consent.consent_service import ConsentService
-        mock_record = MagicMock()
-        mock_record.status = "GRANTED"
-        mock_record.expires_at = None
-        mock_record.withdrawn_at = None
-
-        db = AsyncMock()
-        db.execute = AsyncMock(return_value=MagicMock(scalar_one_or_none=lambda: mock_record))
-        service = ConsentService(db)
-        result = await service.has_consent("lead-1", "org-1", "EMAIL")
-        assert result is True
+        from app.models.broker import Broker
+        from app.models.lead import Lead
+        from tests.qualification_fixtures import workspace
+        import uuid
+        broker=Broker(id=uuid.uuid4(),name='Synthetic consent owner',email=uuid.uuid4().hex+'@example.invalid')
+        await workspace(db_session,broker)
+        lead=Lead(id=uuid.uuid4(),broker_id=broker.id,organization_id=broker.id,name='Synthetic consent contact',phone='+19995550901')
+        db_session.add(lead);await db_session.flush()
+        service=ConsentService(db_session)
+        self_ids=(str(lead.id),str(broker.id))
+        assert await service.has_consent(*self_ids,'EMAIL') is False
+        await service.grant_consent(*self_ids,'EMAIL','marketing','EXPLICIT')
+        assert await service.has_consent(*self_ids,'EMAIL') is True
+        assert await service.has_consent(*self_ids,'SMS') is False
+        assert await service.has_consent(*self_ids,'EMAIL','unrelated-purpose') is False
+        await service.withdraw_consent(*self_ids,'EMAIL')
+        assert await service.has_consent(*self_ids,'EMAIL') is False
 
     @pytest.mark.asyncio
     async def test_expired_consent_not_active(self):

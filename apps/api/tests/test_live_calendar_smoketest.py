@@ -38,6 +38,12 @@ from app.modules.calendar.exceptions import (
 )
 
 
+
+@pytest.fixture
+def mocked_calendar_write_enabled(monkeypatch):
+    """Only attached to methods whose HTTP writes are explicitly mocked."""
+    monkeypatch.setattr(settings, "LIVE_EXTERNAL_ACTIONS_ENABLED", True)
+
 class TestPart20_7LiveCalendarSmokeTest:
 
     def test_step1_configuration_audit(self, monkeypatch):
@@ -180,8 +186,9 @@ class TestPart20_7LiveCalendarSmokeTest:
         assert busy[0]["end"] == datetime(2026, 8, 25, 11, 0, tzinfo=timezone.utc)
 
     @pytest.mark.asyncio
+    @pytest.mark.usefixtures("mocked_calendar_write_enabled")
     async def test_step10_and_11_create_event_and_google_meet(self):
-        """STEP 10 & 11: Real event creation generates Meet link and returns real Google event ID."""
+        """STEP 10 & 11: Mocked Google response maps its event ID and Meet link; no live verification."""
         provider = GoogleCalendarProvider()
         mock_resp = MagicMock()
         mock_resp.status_code = 201
@@ -207,8 +214,9 @@ class TestPart20_7LiveCalendarSmokeTest:
         assert result["status"] == "confirmed"
 
     @pytest.mark.asyncio
+    @pytest.mark.usefixtures("mocked_calendar_write_enabled")
     async def test_step12_and_13_reschedule_and_cancellation(self):
-        """STEP 12 & 13: Reschedule and cancellation execute real PATCH and DELETE."""
+        """STEP 12 & 13: Mocked reschedule/cancellation validate PATCH and DELETE contracts."""
         provider = GoogleCalendarProvider()
         mock_patch_resp = MagicMock()
         mock_patch_resp.status_code = 200

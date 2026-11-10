@@ -1,6 +1,6 @@
 """Mock HTTP only: provider IDs, acknowledgement semantics, ambiguous outcomes."""
 import unittest
-from unittest.mock import AsyncMock, patch
+from unittest.mock import AsyncMock, Mock, patch
 
 import httpx
 from v6_fixtures import DB_URL  # noqa: F401 -- validates isolation before importing app.
@@ -8,6 +8,9 @@ from app.config import settings
 from app.modules.communication.provider_adapters.base_provider import DeliveryStatusEnum, OutboundMessageDTO
 from app.modules.communication.provider_adapters.sms_provider import SMSGatewayProvider
 from app.modules.communication.provider_adapters.whatsapp_provider import WhatsAppCloudProvider
+from app.modules.communication.provider_adapters.email_smtp_provider import EmailSMTPProvider
+from app.modules.communication.provider_adapters.telegram_provider import TelegramProvider
+from app.modules.communication.provider_adapters.base_provider import ProviderResponse
 
 
 class ProviderOutcomeTests(unittest.IsolatedAsyncioTestCase):
@@ -89,3 +92,71 @@ class ProviderOutcomeTests(unittest.IsolatedAsyncioTestCase):
                     response = await provider.send(OutboundMessageDTO(message_id='synthetic', content='Synthetic'))
                 self.assertTrue(response.success)
                 self.assertIn(response.delivery_status, [DeliveryStatusEnum.ACCEPTED, DeliveryStatusEnum.QUEUED])
+
+    async def test_unimplemented_external_polling_never_invents_a_sent_receipt(self):
+        for provider in [*self.providers(AsyncMock()),EmailSMTPProvider(),TelegramProvider('synthetic-not-a-provider-token')]:
+            with self.subTest(provider=provider.provider_name):
+                result=await provider.get_delivery_status('synthetic-unverified-message-id')
+                self.assertEqual(result.delivery_status,DeliveryStatusEnum.UNKNOWN)
+                self.assertEqual(result.status,'unknown')
+
+    async def test_provider_status_text_matches_acknowledgement_and_cannot_claim_sent_on_failure(self):
+        for state in [DeliveryStatusEnum.ACCEPTED,DeliveryStatusEnum.QUEUED,DeliveryStatusEnum.DELIVERED,DeliveryStatusEnum.UNKNOWN]:
+            with self.subTest(state=state):
+                result=ProviderResponse(success=True,provider_message_id='synthetic-ack',delivery_status=state)
+                self.assertEqual(result.status,state.value.lower())
+        result=ProviderResponse(success=False,retryable=True)
+        self.assertEqual(result.delivery_status,DeliveryStatusEnum.UNKNOWN)
+        self.assertFalse(result.retryable)
+
+    async def test_smtp_does_not_advertise_or_fake_media_and_unsigned_webhooks(self):
+        provider=EmailSMTPProvider(webhook_signing_key='synthetic-not-a-real-signing-key')
+        self.assertFalse(provider.supports_media)
+        self.assertFalse(provider.capabilities().supports_media)
+        self.assertFalse(provider.capabilities().supports_webhooks)
+        self.assertFalse(await provider.verify_webhook_signature(b'{}',{}))
+        with self.assertRaises(NotImplementedError):await provider.upload_media(b'synthetic','application/pdf','synthetic.pdf')
+        with self.assertRaises(NotImplementedError):await provider.download_media('synthetic-not-stored-id')
+
+    async def test_smtp_attachment_request_is_rejected_before_transport(self):
+        provider=EmailSMTPProvider(smtp_host='smtp.synthetic.invalid',smtp_user='synthetic',
+            smtp_password='synthetic-never-real-password',from_email='sender@synthetic.invalid')
+        message=OutboundMessageDTO(message_id='synthetic',recipient_identifier='recipient@synthetic.invalid',
+            content='Synthetic attachment',message_type='document',attachment_url='https://synthetic.invalid/file.pdf')
+        with patch.object(settings,'LIVE_EXTERNAL_ACTIONS_ENABLED',True),patch.object(settings,'EMAIL_ENABLED',True),patch(
+            'app.modules.communication.provider_adapters.email_smtp_provider.smtplib.SMTP') as transport:
+            result=await provider.send(message)
+        self.assertFalse(result.success)
+        self.assertEqual(result.error_code,'SMTP_MEDIA_UNSUPPORTED')
+        transport.assert_not_called()
+
+    async def test_unimplemented_media_helpers_never_invent_ids_or_empty_downloads(self):
+        for provider in [self.providers(AsyncMock())[0], TelegramProvider('synthetic-only')]:
+            with self.subTest(provider=provider.provider_name):
+                with self.assertRaises(NotImplementedError):
+                    await provider.upload_media(b'synthetic','application/pdf','synthetic.pdf')
+                with self.assertRaises(NotImplementedError):
+                    await provider.download_media('synthetic-unverified-media-id')
+
+    async def test_telegram_unsigned_or_wrong_secret_webhook_is_rejected(self):
+        self.assertFalse(await TelegramProvider('synthetic-only').verify_webhook_signature(b'{}',{}))
+        provider=TelegramProvider('synthetic-only',webhook_secret_token='synthetic-secret')
+        self.assertFalse(await provider.verify_webhook_signature(b'{}',{}))
+        self.assertFalse(await provider.verify_webhook_signature(b'{}',{'X-Telegram-Bot-Api-Secret-Token':'wrong'}))
+        self.assertTrue(await provider.verify_webhook_signature(b'{}',{'X-Telegram-Bot-Api-Secret-Token':'synthetic-secret'}))
+
+    async def test_configured_sms_credentials_are_not_webhook_authentication(self):
+        provider=self.providers(AsyncMock())[1]
+        self.assertTrue(provider.is_configured())
+        self.assertFalse(provider.capabilities().supports_webhooks)
+        self.assertFalse(await provider.verify_webhook_signature(b'{"Body":"STOP"}',{}))
+
+    async def test_external_server_error_does_not_authorize_blind_retry(self):
+        for provider in self.providers(AsyncMock()):
+            with self.subTest(provider=provider.provider_name):
+                provider._http_client.post.return_value=httpx.Response(503,json={'error':{'code':503},'code':503},
+                    request=httpx.Request('POST','https://synthetic.invalid/messages'))
+                with patch.object(settings,'LIVE_EXTERNAL_ACTIONS_ENABLED',True):
+                    response=await provider.send(OutboundMessageDTO(message_id='synthetic',content='Synthetic'))
+                self.assertEqual(response.delivery_status,DeliveryStatusEnum.UNKNOWN)
+                self.assertFalse(response.retryable)

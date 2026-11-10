@@ -1,0 +1,12 @@
+{
+  "commit_sha": "5d02626e4434ccb3dfed2ed5ac9b15abc5dbc275",
+  "source_sha256": "2e8589cc9daa546a3ffeb86eaf0547cd3b8fbbcdb74a304d598c1078521dd69a",
+  "run_at_utc": "2026-11-10T07:48:46.738942+00:00",
+  "tests_run": 148,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "successful": true,
+  "database_backend": "postgresql",
+  "scope": "Real local synthetic rows/HTTP where named; no production or provider calls"
+}

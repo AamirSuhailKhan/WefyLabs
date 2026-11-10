@@ -14,7 +14,6 @@ from __future__ import annotations
 
 import hashlib
 import hmac
-import json
 import logging
 import time
 from datetime import datetime, timezone
@@ -262,6 +261,8 @@ class WhatsAppCloudProvider(CommunicationProvider):
             err_msg = err_obj.get("message") or f"Meta Graph API error (HTTP {resp.status_code})"
 
             delivery_status, is_retryable = self.normalize_meta_error(err_code, err_subcode, err_msg)
+            if resp.status_code >= 500:
+                delivery_status, is_retryable = DeliveryStatusEnum.UNKNOWN, False
 
             logger.error(
                 f"[WhatsAppProvider] Meta Graph API returned error code={err_code} "
@@ -499,12 +500,10 @@ class WhatsAppCloudProvider(CommunicationProvider):
     # ─── Media & Misc ─────────────────────────────────────────────────────────
 
     async def upload_media(self, file_bytes: bytes, mime_type: str, file_name: str) -> str:
-        if not self.is_configured():
-            raise ValueError("WhatsApp Cloud API not configured for media upload")
-        return f"wa_media_{hashlib.sha256(file_bytes[:64]).hexdigest()[:16]}"
+        raise NotImplementedError("WhatsApp media upload is not implemented; no provider media ID exists")
 
     async def download_media(self, provider_media_id: str) -> bytes:
-        return b""
+        raise NotImplementedError("WhatsApp media download is not implemented")
 
     async def mark_read(self, provider_message_id: str) -> None:
         if not self.is_configured():
@@ -518,6 +517,7 @@ class WhatsAppCloudProvider(CommunicationProvider):
     async def get_delivery_status(self, provider_message_id: str) -> ProviderDeliveryStatus:
         return ProviderDeliveryStatus(
             provider_message_id=provider_message_id,
-            status="sent",
-            delivery_status=DeliveryStatusEnum.SENT,
+            status="unknown",
+            delivery_status=DeliveryStatusEnum.UNKNOWN,
+            error_code="DELIVERY_POLLING_UNAVAILABLE",
         )

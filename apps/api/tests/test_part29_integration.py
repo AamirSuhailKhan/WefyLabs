@@ -18,6 +18,7 @@ Part 29 — Integration Test Suite: AI Lead ↔ Property Matching Engine
 """
 import asyncio
 import uuid
+from tests.qualification_fixtures import workspace
 from datetime import datetime, timezone
 import pytest
 import pytest_asyncio
@@ -63,6 +64,7 @@ async def broker_a(db_session: AsyncSession):
         subscription_status="active"
     )
     db_session.add(broker)
+    await workspace(db_session, broker)
     await db_session.commit()
     await db_session.refresh(broker)
     return broker
@@ -77,6 +79,7 @@ async def broker_b(db_session: AsyncSession):
         subscription_status="active"
     )
     db_session.add(broker)
+    await workspace(db_session, broker)
     await db_session.commit()
     await db_session.refresh(broker)
     return broker
@@ -85,7 +88,7 @@ async def broker_b(db_session: AsyncSession):
 @pytest_asyncio.fixture
 async def seed_data(db_session: AsyncSession, broker_a: Broker, broker_b: Broker):
     # Tenant A Lead: Wants 3BHK in Whitefield around 1 Cr, parking required
-    lead_a = Lead(
+    lead_a = Lead(budget_currency='INR', organization_id=broker_a.id,
         id=uuid.uuid4(),
         broker_id=broker_a.id,
         name="Rajesh Khanna",
@@ -101,7 +104,7 @@ async def seed_data(db_session: AsyncSession, broker_a: Broker, broker_b: Broker
 
     # Tenant A Properties:
     # 1. Perfect match: 3BHK in Whitefield at 95L with parking
-    prop_1 = PropertyListing(
+    prop_1 = PropertyListing(currency_code='INR', organization_id=broker_a.id,
         id=uuid.uuid4(),
         broker_id=broker_a.id,
         property_code="PROP-A-1",
@@ -119,7 +122,7 @@ async def seed_data(db_session: AsyncSession, broker_a: Broker, broker_b: Broker
         amenities=["Parking", "Gym"]
     )
     # 2. Lower fit: 2BHK in Electronic City at 60L
-    prop_2 = PropertyListing(
+    prop_2 = PropertyListing(currency_code='INR', organization_id=broker_a.id,
         id=uuid.uuid4(),
         broker_id=broker_a.id,
         property_code="PROP-A-2",
@@ -137,7 +140,7 @@ async def seed_data(db_session: AsyncSession, broker_a: Broker, broker_b: Broker
         amenities=["Parking"]
     )
     # 3. Villa in Whitefield at 1.05 Cr
-    prop_3 = PropertyListing(
+    prop_3 = PropertyListing(currency_code='INR', organization_id=broker_a.id,
         id=uuid.uuid4(),
         broker_id=broker_a.id,
         property_code="PROP-A-3",
@@ -156,7 +159,7 @@ async def seed_data(db_session: AsyncSession, broker_a: Broker, broker_b: Broker
     )
 
     # Tenant B Property (Foreign):
-    prop_b = PropertyListing(
+    prop_b = PropertyListing(currency_code='INR', organization_id=broker_b.id,
         id=uuid.uuid4(),
         broker_id=broker_b.id,
         property_code="PROP-B-1",

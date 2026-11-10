@@ -109,8 +109,8 @@ class ProviderResponse:
     """Result from provider.send() or provider.get_delivery_status()."""
     success: bool
     provider_message_id: Optional[str] = None
-    status: str = "sent"                             # sent | failed | queued | config_required
-    delivery_status: DeliveryStatusEnum = DeliveryStatusEnum.SENT
+    status: str = "unknown"
+    delivery_status: DeliveryStatusEnum = DeliveryStatusEnum.UNKNOWN
     error_code: Optional[str] = None
     error_message: Optional[str] = None
     retryable: bool = False
@@ -119,19 +119,17 @@ class ProviderResponse:
     latency_ms: Optional[int] = None
 
     def __post_init__(self):
-        # Normalize status string if delivery_status provided
-        if isinstance(self.delivery_status, DeliveryStatusEnum):
-            if not self.success and self.delivery_status in (
-                DeliveryStatusEnum.CONFIGURATION_REQUIRED,
-                DeliveryStatusEnum.AUTH_FAILED,
-                DeliveryStatusEnum.PROVIDER_UNAVAILABLE,
-                DeliveryStatusEnum.INVALID_RECIPIENT,
-                DeliveryStatusEnum.RATE_LIMITED,
-                DeliveryStatusEnum.FAILED,
-                DeliveryStatusEnum.UNKNOWN,
-                DeliveryStatusEnum.BLOCKED,
-            ):
-                self.status = self.delivery_status.value.lower()
+        self.delivery_status = DeliveryStatusEnum(self.delivery_status)
+        if self.delivery_status == DeliveryStatusEnum.UNKNOWN:
+            self.retryable = False
+        if not self.success and self.delivery_status in (
+            DeliveryStatusEnum.SENT, DeliveryStatusEnum.DELIVERED, DeliveryStatusEnum.READ,
+        ):
+            # An unsuccessful call without an explicit failure classification is
+            # ambiguous. Repeating it could duplicate a message already accepted.
+            self.delivery_status = DeliveryStatusEnum.UNKNOWN
+            self.retryable = False
+        self.status = self.delivery_status.value.lower()
 
 
 @dataclass
@@ -139,11 +137,15 @@ class ProviderDeliveryStatus:
     """Delivery status update from a provider callback or poll."""
     provider_message_id: str
     status: str                                      # sent | delivered | read | failed
-    delivery_status: DeliveryStatusEnum = DeliveryStatusEnum.SENT
+    delivery_status: DeliveryStatusEnum = DeliveryStatusEnum.UNKNOWN
     provider_timestamp: Optional[datetime] = None
     error_code: Optional[str] = None
     error_message: Optional[str] = None
     raw_event: Optional[Dict[str, Any]] = None
+
+    def __post_init__(self):
+        self.delivery_status = DeliveryStatusEnum(self.delivery_status)
+        self.status = self.delivery_status.value.lower()
 
 
 # ─── Abstract Base Class ──────────────────────────────────────────────────────

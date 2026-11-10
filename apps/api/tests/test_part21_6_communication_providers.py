@@ -138,7 +138,9 @@ async def test_provider_capabilities_declaration():
     smtp = EmailSMTPProvider()
     email_caps = smtp.capabilities()
     assert email_caps.supports_text is True
-    assert email_caps.supports_media is True
+    assert email_caps.supports_media is False
+    assert email_caps.supports_webhooks is False
+    assert email_caps.supports_templates is False
     assert email_caps.supports_read_receipts is False
 
 

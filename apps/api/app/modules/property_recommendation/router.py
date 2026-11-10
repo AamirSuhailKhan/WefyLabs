@@ -12,9 +12,8 @@ Endpoints:
     GET    /api/v1/recommendations/properties/{property_id}/matching-leads # Reverse matching
     GET    /api/v1/recommendations/configuration                        # Org configuration
 """
-import uuid
 import logging
-from typing import Optional, Dict, Any, List
+from typing import Optional, List
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -24,8 +23,7 @@ from app.modules.property_recommendation.service import PropertyRecommendationSe
 from app.modules.property_recommendation.matching_service import AIPropertyMatchingEngine
 from app.modules.property_recommendation.dto import (
     PropertyRecommendationRequestDTO, PropertyRecommendationResponseDTO,
-    PropertyComparisonRequestDTO, PropertyComparisonResponseDTO,
-    SimulationRequestDTO, ReverseMatchingResponseDTO, RecommendationFeedbackDTO,
+    RecommendationFeedbackDTO,
     LeadMatchItemDTO, MatchingDashboardDTO, ShortlistRequestDTO, RecommendRequestDTO,
     RequirementExtractionRequestDTO, RequirementExtractionResponseDTO,
     MatchFeedbackRequestDTO, MatchCompareRequestDTO,
@@ -138,22 +136,18 @@ async def get_single_recommendation_endpoint(
     current_broker: Broker = Depends(get_current_broker),
 ):
     """
-    Returns specific recommendation detail for a given lead.
+    Returns an exact recorded session revalidated against current eligibility.
+    The historical property-ID alias returns only that exact current item.
     """
     org_id = str(current_broker.organization_id or current_broker.id)
     service = PropertyRecommendationService(db)
-    dto = PropertyRecommendationRequestDTO(lead_id=lead_id, top_k=50)
     try:
-        res = await service.generate_recommendations(dto=dto, organization_id=org_id, broker_id=str(current_broker.id))
-        for rec in res.recommendations:
-            if str(rec.property_id) == recommendation_id:
-                return rec
-        if res.recommendations:
-            return res.recommendations[0]
-        return {"id": recommendation_id, "lead_id": lead_id, "status": "active"}
+        return await service.get_current_recommendation_detail(lead_id,recommendation_id,org_id,str(current_broker.id))
+    except ValueError as exc:
+        raise HTTPException(404,str(exc)) from None
     except Exception as exc:
         logger.error(f"[REC_ROUTER] get_single_recommendation failed: {exc}")
-        return {"id": recommendation_id, "lead_id": lead_id, "status": "active"}
+        raise HTTPException(500,'Recommendation details could not be checked. Refresh before making a decision.') from None
 
 
 @router.post(
@@ -186,116 +180,12 @@ async def record_recommendation_feedback_endpoint(
 
 # ─── Global Matching & Comparison Endpoints ─────────────────────────────────
 
-@router.post(
-    "/api/v1/recommendations/compare",
-    response_model=PropertyComparisonResponseDTO,
-    summary="Compare Properties Side-by-Side",
-)
-async def compare_properties_endpoint(
-    dto: PropertyComparisonRequestDTO,
-    db: AsyncSession = Depends(get_db),
-    current_broker: Broker = Depends(get_current_broker),
-):
-    """
-    Generates structured side-by-side comparison matrix for 2 to 4 properties within tenant scope.
-    """
-    org_id = str(current_broker.organization_id or current_broker.id)
-    service = PropertyRecommendationService(db)
-    try:
-        return await service.compare_properties(organization_id=org_id, dto=dto)
-    except Exception as exc:
-        logger.error(f"[REC_ROUTER] compare_properties failed: {exc}")
-        raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=str(exc))
 
 
-@router.post(
-    "/api/v1/recommendations/simulate",
-    response_model=PropertyRecommendationResponseDTO,
-    summary="What-If Search Simulation",
-)
-async def simulate_recommendation_endpoint(
-    dto: SimulationRequestDTO,
-    db: AsyncSession = Depends(get_db),
-    current_broker: Broker = Depends(get_current_broker),
-):
-    """
-    Simulates recommendations under shifted parameter conditions (e.g. +10% budget shift).
-    """
-    org_id = str(current_broker.organization_id or current_broker.id)
-    service = PropertyRecommendationService(db)
-    try:
-        return await service.simulate_recommendations(organization_id=org_id, dto=dto)
-    except ValueError as ve:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(ve))
-    except Exception as exc:
-        logger.error(f"[REC_ROUTER] simulate_recommendations failed: {exc}")
-        raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=str(exc))
 
 
-@router.get(
-    "/api/v1/recommendations/properties/{property_id}/matching-leads",
-    response_model=ReverseMatchingResponseDTO,
-    summary="Reverse Matching: Find Qualified Leads for Property",
-)
-async def reverse_matching_endpoint(
-    property_id: str,
-    limit: int = Query(10, ge=1, le=50),
-    db: AsyncSession = Depends(get_db),
-    current_broker: Broker = Depends(get_current_broker),
-):
-    """
-    Reverse Matching: identifies qualified buyer leads in the tenant CRM most likely to purchase this property.
-    """
-    org_id = str(current_broker.organization_id or current_broker.id)
-    service = PropertyRecommendationService(db)
-    try:
-        return await service.reverse_match_leads(organization_id=org_id, property_id=property_id, limit=limit)
-    except ValueError as ve:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(ve))
-    except Exception as exc:
-        logger.error(f"[REC_ROUTER] reverse_matching failed: {exc}")
-        raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=str(exc))
 
 
-@router.get(
-    "/api/v1/recommendations/configuration",
-    summary="Fetch Organization Recommendation Configuration",
-)
-async def get_configuration_endpoint(
-    current_broker: Broker = Depends(get_current_broker),
-):
-    """
-    Returns organization scoring weights and currency parameters.
-    """
-    org_id = str(current_broker.organization_id or current_broker.id)
-    return {
-        "organization_id": org_id,
-        "scoring_version": "v1.0-property-match",
-        "base_currency": "AED",
-        "default_budget_flexibility_pct": 10.0,
-        "weights": {
-            "end_user": {
-                "budget_fit": 0.25,
-                "location_fit": 0.20,
-                "property_fit": 0.20,
-                "preference_fit": 0.10,
-                "timeline_fit": 0.10,
-                "investment_fit": 0.05,
-                "financing_fit": 0.05,
-                "behavioral_fit": 0.05,
-            },
-            "investor": {
-                "budget_fit": 0.20,
-                "investment_fit": 0.30,
-                "location_fit": 0.15,
-                "property_fit": 0.10,
-                "financing_fit": 0.10,
-                "timeline_fit": 0.05,
-                "preference_fit": 0.05,
-                "behavioral_fit": 0.05,
-            },
-        },
-    }
 
 
 # ─── Part 29 AI Matching Engine Dedicated Endpoints ─────────────────────────

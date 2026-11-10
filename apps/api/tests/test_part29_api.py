@@ -17,6 +17,7 @@ Part 29 — API Test Suite: AI Lead ↔ Property Matching Engine REST Endpoints
 - POST /api/v1/matches/extract-requirements
 """
 import uuid
+from tests.qualification_fixtures import workspace
 import pytest
 import pytest_asyncio
 from httpx import AsyncClient, ASGITransport
@@ -60,6 +61,8 @@ async def broker(db_session: AsyncSession):
         subscription_status="active"
     )
     db_session.add(b)
+    await workspace(db_session, b)
+    app.dependency_overrides[get_db] = lambda: db_session
     await db_session.commit()
     await db_session.refresh(b)
     return b
@@ -67,7 +70,7 @@ async def broker(db_session: AsyncSession):
 
 @pytest_asyncio.fixture
 async def seed_api_data(db_session: AsyncSession, broker: Broker):
-    lead = Lead(
+    lead = Lead(budget_currency='INR', organization_id=broker.id,
         id=uuid.uuid4(),
         broker_id=broker.id,
         name="Sanjay Gupta",
@@ -79,7 +82,7 @@ async def seed_api_data(db_session: AsyncSession, broker: Broker):
         transaction_type="buy",
         status="active"
     )
-    prop1 = PropertyListing(
+    prop1 = PropertyListing(currency_code='INR', organization_id=broker.id,
         id=uuid.uuid4(),
         broker_id=broker.id,
         property_code="API-PROP-1",
@@ -96,7 +99,7 @@ async def seed_api_data(db_session: AsyncSession, broker: Broker):
         city="Bengaluru",
         amenities=["Parking", "Gym"]
     )
-    prop2 = PropertyListing(
+    prop2 = PropertyListing(currency_code='INR', organization_id=broker.id,
         id=uuid.uuid4(),
         broker_id=broker.id,
         property_code="API-PROP-2",

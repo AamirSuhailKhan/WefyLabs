@@ -139,6 +139,7 @@ class PropertyRecommendationResponseDTO(BaseModel):
     total_candidates_retrieved: int
     filtered_candidates_count: int
     recommendation_mode: str = "hybrid_matching"
+    constraint_policy: str = "STRICT_RECORDED_REQUIREMENTS"
     execution_duration_ms: int = 0
     no_match_reasons: List[str] = Field(default_factory=list)
     items: List[PropertyRecommendationItemDTO] = Field(default_factory=list)

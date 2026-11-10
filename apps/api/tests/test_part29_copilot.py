@@ -16,6 +16,7 @@ Part 29 — Copilot Tools Test Suite: AI Lead ↔ Property Matching Engine
 - improve_lead_requirements tool execution
 """
 import uuid
+from tests.qualification_fixtures import workspace
 import pytest
 import pytest_asyncio
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine, async_sessionmaker
@@ -49,6 +50,7 @@ async def broker(db_session: AsyncSession):
         subscription_status="active"
     )
     db_session.add(b)
+    await workspace(db_session, b)
     await db_session.commit()
     await db_session.refresh(b)
     return b
@@ -56,7 +58,7 @@ async def broker(db_session: AsyncSession):
 
 @pytest_asyncio.fixture
 async def copilot_data(db_session: AsyncSession, broker: Broker):
-    lead = Lead(
+    lead = Lead(budget_currency='INR', organization_id=broker.id,
         id=uuid.uuid4(),
         broker_id=broker.id,
         name="Sunil Gavaskar",
@@ -68,7 +70,7 @@ async def copilot_data(db_session: AsyncSession, broker: Broker):
         transaction_type="buy",
         status="active"
     )
-    prop1 = PropertyListing(
+    prop1 = PropertyListing(currency_code='INR', organization_id=broker.id,
         id=uuid.uuid4(),
         broker_id=broker.id,
         property_code="COP-PROP-1",
@@ -85,7 +87,7 @@ async def copilot_data(db_session: AsyncSession, broker: Broker):
         city="Bengaluru",
         amenities=["Parking", "Clubhouse"]
     )
-    prop2 = PropertyListing(
+    prop2 = PropertyListing(currency_code='INR', organization_id=broker.id,
         id=uuid.uuid4(),
         broker_id=broker.id,
         property_code="COP-PROP-2",
@@ -284,7 +286,7 @@ async def test_copilot_suggest_alternatives_execution(db_session: AsyncSession, 
 @pytest.mark.asyncio
 async def test_copilot_improve_lead_requirements_execution(db_session: AsyncSession, broker: Broker):
     """improve_lead_requirements tool returns clarification questions for incomplete lead."""
-    incomplete_lead = Lead(
+    incomplete_lead = Lead(budget_currency='INR', organization_id=broker.id,
         id=uuid.uuid4(),
         broker_id=broker.id,
         name="Incomplete Prospect",

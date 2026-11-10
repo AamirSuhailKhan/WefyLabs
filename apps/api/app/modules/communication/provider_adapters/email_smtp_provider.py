@@ -106,7 +106,7 @@ class EmailSMTPProvider(CommunicationProvider):
 
     @property
     def supported_message_types(self) -> List[str]:
-        return ["text", "html", "document", "image"]
+        return ["text", "html"]
 
     @property
     def supports_typing_indicator(self) -> bool:
@@ -118,16 +118,16 @@ class EmailSMTPProvider(CommunicationProvider):
 
     @property
     def supports_media(self) -> bool:
-        return True
+        return False
 
     def capabilities(self) -> CommunicationCapabilities:
         return CommunicationCapabilities(
             supports_text=True,
-            supports_templates=True,
-            supports_media=True,
+            supports_templates=False,
+            supports_media=False,
             supports_typing_indicator=False,
             supports_read_receipts=False,
-            supports_webhooks=True,
+            supports_webhooks=False,
             max_text_length=100000,
         )
 
@@ -190,9 +190,9 @@ class EmailSMTPProvider(CommunicationProvider):
         self._connected = False
 
     async def verify_webhook_signature(self, raw_body: bytes, headers: Dict[str, str]) -> bool:
-        if not self._webhook_signing_key or self._webhook_signing_key in ("placeholder", ""):
-            return True
-        return True
+        # SMTP defines no authenticated HTTP webhook protocol. A vendor-specific
+        # inbound adapter must verify its own documented signature separately.
+        return False
 
     # ─── Outbound Send ────────────────────────────────────────────────────────
 
@@ -224,6 +224,22 @@ class EmailSMTPProvider(CommunicationProvider):
         blocked = blocked_live_action('email')
         if blocked is not None:
             return blocked
+
+        structured = message.content_structured or {}
+        if (message.attachment_url or message.attachment_mime
+                or message.message_type not in self.supported_message_types
+                or any(structured.get(key) for key in ("attachments", "attachment", "media"))):
+            return ProviderResponse(
+                success=False, delivery_status=DeliveryStatusEnum.CONFIGURATION_REQUIRED,
+                error_code="SMTP_MEDIA_UNSUPPORTED",
+                error_message="This SMTP adapter supports text and HTML only; attachments are unavailable.",
+            )
+        if message.template_id or message.template_variables or structured.get("template"):
+            return ProviderResponse(
+                success=False, delivery_status=DeliveryStatusEnum.CONFIGURATION_REQUIRED,
+                error_code="SMTP_TEMPLATE_UNSUPPORTED",
+                error_message="Render an approved text or HTML body before SMTP dispatch.",
+            )
 
         # 2. Recipient check
         to_email = message.recipient_identifier.strip()
@@ -388,10 +404,10 @@ class EmailSMTPProvider(CommunicationProvider):
         )
 
     async def upload_media(self, file_bytes: bytes, mime_type: str, file_name: str) -> str:
-        return f"email_att_{hashlib.sha256(file_bytes[:64]).hexdigest()[:16]}"
+        raise NotImplementedError("SMTP media upload is not implemented")
 
     async def download_media(self, provider_media_id: str) -> bytes:
-        return b""
+        raise NotImplementedError("SMTP media download is not implemented")
 
     async def mark_read(self, provider_message_id: str) -> None:
         pass
@@ -402,6 +418,7 @@ class EmailSMTPProvider(CommunicationProvider):
     async def get_delivery_status(self, provider_message_id: str) -> ProviderDeliveryStatus:
         return ProviderDeliveryStatus(
             provider_message_id=provider_message_id,
-            status="sent",
-            delivery_status=DeliveryStatusEnum.SENT,
+            status="unknown",
+            delivery_status=DeliveryStatusEnum.UNKNOWN,
+            error_code="DELIVERY_POLLING_UNAVAILABLE",
         )

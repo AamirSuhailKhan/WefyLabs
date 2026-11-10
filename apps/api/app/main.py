@@ -265,7 +265,8 @@ app.include_router(settings_router, prefix="/api")
 app.include_router(api_keys_router, prefix="/api")
 app.include_router(integrations_infra_router, prefix="/api")
 app.include_router(event_history_router, prefix="/api")
-app.include_router(system_health_router, prefix="/api")
+# /api/v1/health is owned by presentation.api.health above. The legacy
+# doubled-v1 aliases below remain explicit; do not shadow the primary probes.
 
 # Backward-compatibility aliases: /api/v1/v1/* (preserves existing integration tests)
 app.include_router(webhook_engine_router, prefix=settings.API_V1_STR, include_in_schema=False)

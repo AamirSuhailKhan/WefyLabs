@@ -37,6 +37,14 @@ from app.modules.notifications.channels.notification_channels import (
 from app.tasks.queue_workers import process_email_dispatch
 
 
+@pytest.fixture
+def mocked_smtp_transport_enabled(monkeypatch):
+    """Enable transport only for contracts that explicitly mock smtplib."""
+    from app.config import settings
+    monkeypatch.setattr(settings, "LIVE_EXTERNAL_ACTIONS_ENABLED", True)
+    monkeypatch.setattr(settings, "EMAIL_ENABLED", True)
+
+
 # ─── 1. Unconfigured Safety ───────────────────────────────────────────────────
 
 @pytest.mark.asyncio
@@ -89,6 +97,7 @@ def test_brevo_smtp_aliases_and_properties():
 # ─── 3. MIME Multipart & HTML Body Assembly ───────────────────────────────────
 
 @pytest.mark.asyncio
+@pytest.mark.usefixtures("mocked_smtp_transport_enabled")
 async def test_brevo_smtp_mime_multipart_and_message_id():
     """Verifies valid RFC Message-ID and multipart plaintext/HTML payload generation."""
     provider = EmailSMTPProvider(
@@ -129,7 +138,8 @@ async def test_brevo_smtp_mime_multipart_and_message_id():
         resp = await provider.send(msg)
 
         assert resp.success is True
-        assert resp.delivery_status == DeliveryStatusEnum.SENT
+        assert resp.delivery_status == DeliveryStatusEnum.ACCEPTED
+        assert resp.status == "accepted"
         assert resp.provider_message_id is not None
         assert "@luxuryestates.ae" in resp.provider_message_id
         assert sent_message is not None
@@ -142,6 +152,7 @@ async def test_brevo_smtp_mime_multipart_and_message_id():
 # ─── 4. STARTTLS Port 587 Send ─────────────────────────────────────────────────
 
 @pytest.mark.asyncio
+@pytest.mark.usefixtures("mocked_smtp_transport_enabled")
 async def test_brevo_smtp_starttls_send_success():
     """Verifies standard port 587 STARTTLS dispatch flow."""
     provider = EmailSMTPProvider(
@@ -171,7 +182,7 @@ async def test_brevo_smtp_starttls_send_success():
         resp = await provider.send(msg)
 
         assert resp.success is True
-        assert resp.delivery_status == DeliveryStatusEnum.SENT
+        assert resp.delivery_status == DeliveryStatusEnum.ACCEPTED
         assert mock_smtp_cls.called
         assert instance.starttls.called
         assert instance.login.called
@@ -181,6 +192,7 @@ async def test_brevo_smtp_starttls_send_success():
 # ─── 5. SSL Port 465 Send ──────────────────────────────────────────────────────
 
 @pytest.mark.asyncio
+@pytest.mark.usefixtures("mocked_smtp_transport_enabled")
 async def test_brevo_smtp_ssl_port_465_send_success():
     """Verifies port 465 SSL dispatch flow uses smtplib.SMTP_SSL."""
     provider = EmailSMTPProvider(
@@ -211,7 +223,7 @@ async def test_brevo_smtp_ssl_port_465_send_success():
         resp = await provider.send(msg)
 
         assert resp.success is True
-        assert resp.delivery_status == DeliveryStatusEnum.SENT
+        assert resp.delivery_status == DeliveryStatusEnum.ACCEPTED
         assert mock_ssl_cls.called
         assert instance.login.called
         assert instance.send_message.called
@@ -220,6 +232,7 @@ async def test_brevo_smtp_ssl_port_465_send_success():
 # ─── 6. SMTP Authentication Error ──────────────────────────────────────────────
 
 @pytest.mark.asyncio
+@pytest.mark.usefixtures("mocked_smtp_transport_enabled")
 async def test_brevo_smtp_auth_error_handling():
     """SMTP authentication failure is mapped to AUTH_FAILED and non-retryable."""
     provider = EmailSMTPProvider(
@@ -256,6 +269,7 @@ async def test_brevo_smtp_auth_error_handling():
 # ─── 7. SMTP Recipient Refused ─────────────────────────────────────────────────
 
 @pytest.mark.asyncio
+@pytest.mark.usefixtures("mocked_smtp_transport_enabled")
 async def test_brevo_smtp_recipient_refused():
     """SMTP server rejecting recipient maps to INVALID_RECIPIENT and non-retryable."""
     provider = EmailSMTPProvider(
@@ -292,8 +306,9 @@ async def test_brevo_smtp_recipient_refused():
 # ─── 8. Transient Connection Error ─────────────────────────────────────────────
 
 @pytest.mark.asyncio
+@pytest.mark.usefixtures("mocked_smtp_transport_enabled")
 async def test_brevo_smtp_transient_connection_error():
-    """Transient network/timeout failure maps to PROVIDER_UNAVAILABLE with retryable=True."""
+    """An ambiguous SMTP timeout cannot authorize a potentially duplicate retry."""
     provider = EmailSMTPProvider(
         smtp_host="smtp-relay.brevo.com",
         smtp_port=587,
@@ -320,9 +335,9 @@ async def test_brevo_smtp_transient_connection_error():
         resp = await provider.send(msg)
 
         assert resp.success is False
-        assert resp.delivery_status == DeliveryStatusEnum.PROVIDER_UNAVAILABLE
+        assert resp.delivery_status == DeliveryStatusEnum.UNKNOWN
         assert resp.error_code == "SMTP_CONNECT_ERROR"
-        assert resp.retryable is True
+        assert resp.retryable is False
 
 
 # ─── 9. Connection Probe Diagnostic ────────────────────────────────────────────
@@ -359,7 +374,7 @@ async def test_brevo_smtp_test_connection_probe():
 
 @pytest.mark.asyncio
 async def test_brevo_smtp_notification_channel_adapter():
-    """EmailChannelAdapter dispatches notifications through EmailSMTPProvider."""
+    """Unscoped generic notifications cannot bypass the recorded contact policy."""
     adapter = EmailChannelAdapter()
     payload = NotificationPayload(
         recipient_id="investor@domain.com",
@@ -382,14 +397,14 @@ async def test_brevo_smtp_notification_channel_adapter():
         with patch.object(provider, "send", new_callable=AsyncMock) as mock_send:
             mock_send.return_value = MagicMock(success=True)
             result = await adapter.send(payload)
-            assert result is True
-            assert mock_send.called
+            assert result is False
+            mock_send.assert_not_awaited()
 
 
 # ─── 11. Celery Task Async Dispatch ───────────────────────────────────────────
 
 def test_brevo_smtp_celery_task_dispatch():
-    """Celery process_email_dispatch task sends email via EmailSMTPProvider."""
+    """Raw recipient data is insufficient without a persisted system-email request."""
     email_data = {
         "recipient": "client@domain.ae",
         "subject": "Payment Plan Summary",
@@ -410,8 +425,10 @@ def test_brevo_smtp_celery_task_dispatch():
         with patch.object(provider, "send", new_callable=AsyncMock) as mock_send:
             mock_send.return_value = MagicMock(success=True, provider_message_id="<test-msg-id@brevo.com>")
             result = process_email_dispatch.__wrapped__(email_data)
-            assert result["status"] == "sent"
-            assert result["provider_message_id"] == "<test-msg-id@brevo.com>"
+            assert result["status"] == "blocked"
+            assert result["error_code"] == "SYSTEM_EMAIL_REQUEST_NOT_AVAILABLE"
+            assert not result.get("provider_message_id")
+            mock_send.assert_not_awaited()
 
 
 # ─── 12. Secret Masking & Protection ──────────────────────────────────────────

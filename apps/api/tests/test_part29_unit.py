@@ -157,7 +157,7 @@ def test_extract_bedrooms_from_text():
 
 def test_requirement_normalizer_provenance_explicit_vs_inferred():
     """Ensures explicit lead data takes precedence and captures provenance."""
-    lead = Lead(
+    lead = Lead(budget_currency='INR',
         id=uuid.uuid4(),
         name="Ananya Roy",
         budget_min=8000000,
@@ -216,7 +216,7 @@ def broker():
 
 @pytest.fixture
 def base_lead(broker):
-    return Lead(
+    return Lead(budget_currency='INR',
         id=uuid.uuid4(),
         broker_id=broker.id,
         name="Vikram Rao",
@@ -231,7 +231,7 @@ def base_lead(broker):
 
 def test_hard_constraint_rejects_inactive_property(base_lead, broker):
     """Property that is reserved or sold must fail hard constraints."""
-    prop = PropertyListing(
+    prop = PropertyListing(currency_code='INR',
         id=uuid.uuid4(),
         broker_id=broker.id,
         title="Reserved Unit",
@@ -249,7 +249,7 @@ def test_hard_constraint_rejects_inactive_property(base_lead, broker):
 
 def test_hard_constraint_transaction_type_mismatch(base_lead, broker):
     """Lead wants BUY, property is for RENT."""
-    prop = PropertyListing(
+    prop = PropertyListing(currency_code='INR',
         id=uuid.uuid4(),
         broker_id=broker.id,
         title="Rental Apartment",
@@ -267,7 +267,7 @@ def test_hard_constraint_transaction_type_mismatch(base_lead, broker):
 
 def test_hard_constraint_property_type_group_mismatch(base_lead, broker):
     """Lead wants apartment, property is commercial land/plot."""
-    prop = PropertyListing(
+    prop = PropertyListing(currency_code='INR',
         id=uuid.uuid4(),
         broker_id=broker.id,
         title="Commercial Plot",
@@ -284,7 +284,7 @@ def test_hard_constraint_property_type_group_mismatch(base_lead, broker):
 
 def test_hard_constraint_budget_ceiling_tolerance(base_lead, broker):
     """Property price significantly above budget ceiling fails hard constraints."""
-    prop = PropertyListing(
+    prop = PropertyListing(currency_code='INR',
         id=uuid.uuid4(),
         broker_id=broker.id,
         title="Ultra Luxury 2BHK",
@@ -302,7 +302,7 @@ def test_hard_constraint_budget_ceiling_tolerance(base_lead, broker):
 
 def test_hard_constraint_mandatory_parking_enforced(base_lead, broker):
     """Lead note requires parking, property without parking fails."""
-    prop = PropertyListing(
+    prop = PropertyListing(currency_code='INR',
         id=uuid.uuid4(),
         broker_id=broker.id,
         title="No-parking Apartment",
@@ -321,7 +321,7 @@ def test_hard_constraint_mandatory_parking_enforced(base_lead, broker):
 
 def test_hard_constraint_ground_floor_exclusion_enforced(base_lead, broker):
     """Lead note avoids ground floor, property on floor 0 fails."""
-    prop = PropertyListing(
+    prop = PropertyListing(currency_code='INR',
         id=uuid.uuid4(),
         broker_id=broker.id,
         title="Ground Floor Flat",
@@ -349,7 +349,7 @@ def test_soft_scoring_weights_sum():
 
 def test_soft_scoring_budget_fit(base_lead, broker):
     """Property strictly within min-max budget gets 100% budget fit."""
-    prop = PropertyListing(
+    prop = PropertyListing(currency_code='INR',
         id=uuid.uuid4(),
         broker_id=broker.id,
         title="Good Value Flat",
@@ -367,7 +367,7 @@ def test_soft_scoring_budget_fit(base_lead, broker):
 
 def test_soft_scoring_location_fit(base_lead, broker):
     """Exact locality match gives 100% location fit score."""
-    prop = PropertyListing(
+    prop = PropertyListing(currency_code='INR',
         id=uuid.uuid4(),
         broker_id=broker.id,
         title="Indiranagar Prime",
@@ -385,7 +385,7 @@ def test_soft_scoring_location_fit(base_lead, broker):
 
 def test_soft_scoring_amenities_and_parking(base_lead, broker):
     """Presence of requested amenities (parking) elevates score."""
-    prop = PropertyListing(
+    prop = PropertyListing(currency_code='INR',
         id=uuid.uuid4(),
         broker_id=broker.id,
         title="Amenity Rich Flat",
@@ -405,7 +405,7 @@ def test_soft_scoring_amenities_and_parking(base_lead, broker):
 
 def test_confidence_evaluation_complete_lead(base_lead, broker):
     """Lead with budget, location, and BHK has high confidence (>= 0.8)."""
-    prop = PropertyListing(
+    prop = PropertyListing(currency_code='INR',
         id=uuid.uuid4(),
         broker_id=broker.id,
         title="Indiranagar Home",
@@ -428,7 +428,7 @@ def test_confidence_evaluation_incomplete_lead(broker):
         name="Bare Lead",
         phone="+919000000000"
     )
-    prop = PropertyListing(
+    prop = PropertyListing(currency_code='INR',
         id=uuid.uuid4(),
         broker_id=broker.id,
         title="Indiranagar Home",
@@ -461,11 +461,12 @@ def test_generate_clarification_questions_for_incomplete_lead(broker):
 # ─── 8. Alternative Relaxation & Fallback Tests ──────────────────────────────
 
 def test_controlled_alternative_relaxation(base_lead, broker):
-    """Slightly over-budget property fails strict filtering but passes in alternative mode."""
-    prop = PropertyListing(
+    """Hard budget ceilings remain binding in strict and alternative modes."""
+    prop = PropertyListing(currency_code='INR',
         id=uuid.uuid4(),
         broker_id=broker.id,
         title="Slightly Premium Flat",
+        floor_number=2,
         property_type="apartment",
         status="available",
         transaction_category="resale",
@@ -474,18 +475,23 @@ def test_controlled_alternative_relaxation(base_lead, broker):
         locality="Indiranagar",
         amenities=["Parking"]
     )
-    # Strict mode (flexibility 10% -> 99L max)
-    strict_pass, _ = AIPropertyMatchingEngine.evaluate_hard_constraints(prop, base_lead, allow_alternatives=False, flexibility_pct=10.0)
+    # Caller-provided flexibility cannot increase the recorded hard budget.
+    strict_pass, strict_reasons = AIPropertyMatchingEngine.evaluate_hard_constraints(prop, base_lead, allow_alternatives=False, flexibility_pct=10.0)
     assert not strict_pass
+    assert any('budget' in reason.lower() or 'ceiling' in reason.lower() for reason in strict_reasons)
 
-    # Alternative mode (flexibility 25% -> 1.125 Cr max)
-    alt_pass, _ = AIPropertyMatchingEngine.evaluate_hard_constraints(prop, base_lead, allow_alternatives=True)
-    assert alt_pass
+    # Alternative mode may affect soft preferences, not price authorization.
+    alt_pass, alt_reasons = AIPropertyMatchingEngine.evaluate_hard_constraints(prop, base_lead, allow_alternatives=True)
+    assert not alt_pass
+    assert any('budget' in reason.lower() or 'ceiling' in reason.lower() for reason in alt_reasons)
+    prop.price = 8500000.0
+    eligible, _ = AIPropertyMatchingEngine.evaluate_hard_constraints(prop, base_lead, allow_alternatives=True)
+    assert eligible
 
 
 def test_sold_property_never_relaxed_in_alternative_mode(base_lead, broker):
     """Sold status can NEVER be relaxed, even in alternative mode."""
-    sold_prop = PropertyListing(
+    sold_prop = PropertyListing(currency_code='INR',
         id=uuid.uuid4(),
         broker_id=broker.id,
         title="Sold Unit",

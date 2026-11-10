@@ -24,7 +24,7 @@ class ModernMatchingHttpTests(unittest.IsolatedAsyncioTestCase):
             phone='+19995550324', source='v6', status='active', property_type='apartment',
             budget_min=0, budget_max=100, budget_currency='INR')
         self.listing = PropertyListing(id=uuid.uuid4(), organization_id=self.f.org_a, broker_id=self.f.a,
-            title='Synthetic INR listing', description='Synthetic only', price=90, currency_code='INR',
+            title='Synthetic INR listing',property_code='SYNTHETIC-RECORDED-CODE', description='Synthetic only', price=90, currency_code='INR',
             area_value=800, bedrooms=1, status='available')
         self.f.db.add_all([self.lead, self.listing])
         await self.f.db.commit()
@@ -39,6 +39,8 @@ class ModernMatchingHttpTests(unittest.IsolatedAsyncioTestCase):
         data = await self.request()
         self.assertEqual(len(data['items']), 1, data)
         item = data['items'][0]
+        self.assertEqual(item['evidence_references']['property_code'],'SYNTHETIC-RECORDED-CODE')
+        self.assertEqual(data['constraint_policy'],'STRICT_RECORDED_REQUIREMENTS')
         with self.subTest(claim='confidence'):
             self.assertIsNone(item['confidence'])
         with self.subTest(claim='AED conversion'):

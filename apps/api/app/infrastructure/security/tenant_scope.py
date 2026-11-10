@@ -5,7 +5,7 @@ from sqlalchemy import and_, or_
 
 
 def tenant_owned(model, organization_id, broker_id):
-    """NULL organization is legacy owner-only, never shared/global visibility."""
+    """NULL workspace is usable only in its owner's coalesced personal namespace."""
     if not organization_id or not broker_id:
         raise ValueError('Tenant context is required')
 
@@ -14,5 +14,7 @@ def tenant_owned(model, organization_id, broker_id):
 
     organization = model.organization_id
     broker = model.broker_id
+    if str(organization_id).lower() != str(broker_id).lower():
+        return organization == typed(organization, organization_id)
     return or_(organization == typed(organization, organization_id),
                and_(organization.is_(None), broker == typed(broker, broker_id)))

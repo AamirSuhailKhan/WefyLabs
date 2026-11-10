@@ -11,12 +11,12 @@ Credentials required (from ProviderCredential, encrypted):
 from __future__ import annotations
 
 import hashlib
-import time
-from typing import Any, Dict, List, Optional
+import hmac
+from typing import Any, Dict, List
 
 from app.modules.communication.provider_adapters.base_provider import (
     CommunicationProvider, InboundMessageDTO, OutboundMessageDTO,
-    ProviderResponse, ProviderDeliveryStatus, ProviderStatusEnum
+    ProviderResponse, ProviderDeliveryStatus, ProviderStatusEnum, DeliveryStatusEnum
 )
 
 _TG_API_BASE = "https://api.telegram.org/bot"
@@ -42,11 +42,15 @@ class TelegramProvider(CommunicationProvider):
 
     @property
     def supported_message_types(self) -> List[str]:
-        return _SUPPORTED_TYPES
+        return []  # Inbound parsing exists; outbound transport is unavailable.
 
     @property
     def supports_typing_indicator(self) -> bool:
-        return True
+        return False
+
+    @property
+    def supports_media(self) -> bool:
+        return False
 
     @property
     def supports_read_receipts(self) -> bool:
@@ -72,10 +76,10 @@ class TelegramProvider(CommunicationProvider):
                                        headers: Dict[str, str]) -> bool:
         """Verify X-Telegram-Bot-Api-Secret-Token header."""
         if not self._webhook_secret:
-            return True  # If no secret configured, allow all (dev mode)
+            return False
         token = headers.get("x-telegram-bot-api-secret-token", "") or \
                 headers.get("X-Telegram-Bot-Api-Secret-Token", "")
-        return token == self._webhook_secret
+        return hmac.compare_digest(token.encode("utf-8"), self._webhook_secret.encode("utf-8"))
 
     async def receive(self, payload: Dict[str, Any]) -> InboundMessageDTO:
         """Parse Telegram webhook update → InboundMessageDTO."""
@@ -164,15 +168,15 @@ class TelegramProvider(CommunicationProvider):
         if blocked is not None:
             return blocked
         return ProviderResponse(success=False, status="provider_unavailable",
+                                delivery_status=DeliveryStatusEnum.PROVIDER_UNAVAILABLE,
                                 error_code="PROVIDER_NOT_IMPLEMENTED", retryable=False,
                                 error_message="Telegram outbound transport is not implemented.")
 
     async def upload_media(self, file_bytes: bytes, mime_type: str, file_name: str) -> str:
-        return f"mock_tg_media_{hashlib.sha256(file_bytes[:64]).hexdigest()[:16]}"
+        raise NotImplementedError("Telegram media upload is not implemented")
 
     async def download_media(self, provider_media_id: str) -> bytes:
-        # Production: GET /getFile → download by path
-        return b""
+        raise NotImplementedError("Telegram media download is not implemented")
 
     async def mark_read(self, provider_message_id: str) -> None:
         pass  # Telegram bots cannot mark messages as read
@@ -183,4 +187,5 @@ class TelegramProvider(CommunicationProvider):
         pass
 
     async def get_delivery_status(self, provider_message_id: str) -> ProviderDeliveryStatus:
-        return ProviderDeliveryStatus(provider_message_id=provider_message_id, status="sent")
+        return ProviderDeliveryStatus(provider_message_id=provider_message_id, status="unknown",
+            delivery_status=DeliveryStatusEnum.UNKNOWN, error_code="DELIVERY_POLLING_UNAVAILABLE")

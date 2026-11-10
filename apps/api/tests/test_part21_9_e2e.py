@@ -990,13 +990,16 @@ class TestObservability:
 class TestNoFabricationAudit:
     """Phase 16: Verify no production fabrication exists."""
 
-    def test_gemini_key_is_not_placeholder(self):
-        """Gemini API key must be a real credential — not a placeholder."""
+    def test_missing_or_placeholder_gemini_key_does_not_activate_an_adapter(self,monkeypatch):
+        """Local correctness never requires a live key or infers readiness from one."""
         from app.config import settings
-        key = getattr(settings, "GEMINI_API_KEY", None)
-        assert key is not None, "GEMINI_API_KEY must be set"
-        assert "placeholder" not in key.lower()
-        assert not key.startswith("AIzaSy_placeholder")
+        from app.modules.ai_agent.llm_router import provider_factory
+        from unittest.mock import patch
+        with patch.object(provider_factory,'GoogleAdapter') as adapter:
+            for key in (None,'','placeholder','mock-synthetic-unusable'):
+                monkeypatch.setattr(settings,'GEMINI_API_KEY',key)
+                assert provider_factory.configured_adapter(settings,'gemini') is None
+            adapter.assert_not_called()
 
     def test_validated_settings_has_production_validation(self):
         """The ValidatedSettings class must fail-fast on placeholders in production."""

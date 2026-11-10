@@ -14,7 +14,7 @@ import abc
 import hashlib
 import logging
 import time
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional
 
 import httpx
 
@@ -66,7 +66,7 @@ class SMSProvider(CommunicationProvider, abc.ABC):
             supports_media=False,
             supports_typing_indicator=False,
             supports_read_receipts=False,
-            supports_webhooks=True,
+            supports_webhooks=False,
             max_text_length=1600,
         )
 
@@ -119,9 +119,9 @@ class SMSGatewayProvider(SMSProvider):
         self._connected = False
 
     async def verify_webhook_signature(self, raw_body: bytes, headers: Dict[str, str]) -> bool:
-        if not self.is_configured():
-            return False
-        return True
+        # Sending credentials do not authenticate inbound HTTP requests. A
+        # vendor-specific request-signature verifier is not implemented here.
+        return False
 
     async def send(self, message: OutboundMessageDTO) -> ProviderResponse:
         """
@@ -195,6 +195,8 @@ class SMSGatewayProvider(SMSProvider):
             err_code = str(resp_data.get("code", resp.status_code))
             err_msg = resp_data.get("message", f"SMS Gateway error ({resp.status_code})")
             deliv_status, is_retryable = self.normalize_error(err_code, err_msg)
+            if resp.status_code >= 500:
+                deliv_status, is_retryable = DeliveryStatusEnum.UNKNOWN, False
 
             return ProviderResponse(
                 success=False,
@@ -264,7 +266,8 @@ class SMSGatewayProvider(SMSProvider):
         pass
 
     async def get_delivery_status(self, provider_message_id: str) -> ProviderDeliveryStatus:
-        return ProviderDeliveryStatus(provider_message_id=provider_message_id, status="sent")
+        return ProviderDeliveryStatus(provider_message_id=provider_message_id, status="unknown",
+            delivery_status=DeliveryStatusEnum.UNKNOWN, error_code="DELIVERY_POLLING_UNAVAILABLE")
 
 
 class MockSMSProvider(SMSGatewayProvider):

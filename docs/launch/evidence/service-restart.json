@@ -1,0 +1,23 @@
+{
+  "commit_sha": "5d02626e4434ccb3dfed2ed5ac9b15abc5dbc275",
+  "source_sha256": "d7cc625dc4f4ec68b7e2e04fee5f14f6453f7513e6f303316a65807e35aa8cf2",
+  "run_at_utc": "2026-11-09T10:21:05.557310+00:00",
+  "successful": true,
+  "scope": "Graceful stop/start of owned persistent synthetic loopback services",
+  "table_count": 413,
+  "all_postgres_table_counts_and_contents_preserved": true,
+  "migration_head": "0060_visit_response_evidence",
+  "redis_version": "7.4.10",
+  "redis_aof_local_fsync_confirmed": true,
+  "redis_probe_survived": true,
+  "persistent_volumes_preserved": true,
+  "restart_and_verify_seconds": 11.709,
+  "total_seconds": 18.744,
+  "limits": [
+    "Graceful container restart only; no power-loss, disk corruption, failover, offsite or production proof.",
+    "One fsynced Redis key, not a full Celery task/result recovery or exactly-once external-effect proof."
+  ],
+  "sources": [
+    "https://redis.io/docs/latest/commands/waitaof/"
+  ]
+}

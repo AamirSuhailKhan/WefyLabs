@@ -1,6 +1,6 @@
 # V6 quality gates
 
-L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED. Local tests are not production verification. Updated 9 November2026. Owner: V6 engineering. Source head:a1c81963bc2b2f5a11a817e21da03f3d2aa2be1c plus uncommitted increment. Each new evidence JSON records its actual source hash.
+L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED. Local tests are not production verification. Updated 9 November2026. Owner: V6 engineering. Source head:5d02626e4434ccb3dfed2ed5ac9b15abc5dbc275 plus uncommitted increment. Each new evidence JSON records its actual source hash.
 
 | Gate | Scope | Evidence state | Gate | Actual result / command | Artifact | Residual risk / next proof |
 |---|---|---|---|---|---|---|
@@ -18,9 +18,9 @@ L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED. Local tests are not production verifica
 | G12 | Honest controls/metrics | PARTIAL | OPEN | Disabled Telegram/copilot/legacy sends return no fake IDs | [WORKLOG.md](WORKLOG.md) | Four screens, metrics and unfinished capability hiding |
 | G13 | Import/export/privacy | PARTIAL | OPEN |4PG import regressions and55existing intake tests pass; complete raw-CSV reconciliation and no consent grant | [evidence/permissioned-import-postgres.json](evidence/permissioned-import-postgres.json) | Reversal, large-file stress and linked erasure remain open |
 | G14 | Mobile/accessibility | PARTIAL | OPEN |6rendered axe states:0violations/incomplete;320/375px fit | [evidence/recovery-accessibility.json](evidence/recovery-accessibility.json) | Manual keyboard, screen reader, zoom/device and valid guest-form coverage remain open |
-| G15 | Restore/rollback | PARTIAL | OPEN |413table content/counts match in separate restored DB; clone transaction rollback verified | [evidence/restore-drill.json](evidence/restore-drill.json) | Same-host logical restore only; API-on-clone, offsite, Redis and deployment rollback remain open |
+| G15 | Restore/rollback | PARTIAL | OPEN |413table content/counts match in separate restored DB; clone transaction rollback verified | [evidence/restore-drill.json](evidence/restore-drill.json) | Same-host logical restore and graceful Redis probe restart only; API-on-clone, offsite, full Celery and deployment rollback remain open |
 | G16 | Security/dependencies | PARTIAL | OPEN | Named P0 repairs; scoped F lint passes | [WORKLOG.md](WORKLOG.md) | Full current suite/security scan and shipping route scope |
-| G17 | Repeatable setup | PARTIAL | OPEN | Labelled persistent volumes; actual413table recovery from verified backup | [evidence/local-service-recovery.json](evidence/local-service-recovery.json) | Persistent restart, Redis durability, clean clone/setup and schema parity remain open |
+| G17 | Repeatable setup | PARTIAL | OPEN | Labelled persistent volumes; actual413table recovery from verified backup | [evidence/local-service-recovery.json](evidence/local-service-recovery.json) | Graceful persistent restart and one fsynced Redis probe pass; clean clone/setup, full Celery recovery and schema parity remain open |
 | G18 | Usage/cost economics | UNKNOWN | OPEN | No measured customer/provider usage | [TASKS.csv](TASKS.csv) | Synthetic quotas and explicit scenario assumptions |
 | G19 | Rights/legal/provider readiness | EXTERNAL_BLOCKED | BLOCKED | No authorization/credentials/counsel proof | [BLOCKERS.md](BLOCKERS.md) | Real permissions, provider acceptance, selected-market legal review |
 | G20 | Live launch | EXTERNAL_BLOCKED | BLOCKED | No deployment/customer contact/payment authorized | [BLOCKERS.md](BLOCKERS.md) | Separate explicit authorization after independent local work |
@@ -32,3 +32,7 @@ Current approval milestone:69V6 PostgreSQL regressions pass (approval-final-post
 Final direct-argument/worker provider-field boundary check:70V6 PostgreSQL tests pass (approval-final-boundary-postgres.json), including18approval lifecycle tests. Direct custom body substitution is blocked; worker provider subject/template fields derive from the persisted review.
 
 Recovery increment:91V6 PG tests and113related existing tests pass.0060 visit evidence migration/empty guarded roundtrip executed;412model tables,493legacy schema differences. Frozen frontend typecheck/130specs/lint/build pass at recorded sourcehash; browser/worker/Redis E2E is still OPEN. Buyer reports are self-report, simulated evidence excluded; independent attendance remains UNKNOWN. L0 remains RED.
+
+Current route/scope increment:140V6 PostgreSQL tests pass in canonical-scope-current-postgres.json. Expanded mounted inventory has1073registrations/1073distinct method-paths/0exact duplicates. Recommendation detail no longer substitutes a different property or fabricates an active session. NULL-workspace contacts/listings stay in the owner personal namespace. The complete backend at5d02626 remains3807passed/75failed/0errors/44skipped; later targeted repairs are not a full-suite rerun.
+
+Provider increment:85existing provider/SMTP/queue/receipt tests pass in provider-contract-current.xml. External polling reportsUNKNOWN; unsupported media raises explicitly; SMTP unsigned webhooks are denied; Telegram requires its secret; ambiguous5xxdoes not authorize blind retry. Graceful service-restart.json passes413table content/count checks and a local-fsynced Redis probe. This does not establish production delivery or disaster recovery.

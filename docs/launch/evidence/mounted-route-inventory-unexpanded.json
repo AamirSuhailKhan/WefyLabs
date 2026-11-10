@@ -1,0 +1,106 @@
+{
+  "commit_sha": "5d02626e4434ccb3dfed2ed5ac9b15abc5dbc275",
+  "source_sha256": "0ec37b9b3a9ad81170c1db8f8a7a28772f41fe45e61eb6ed0fb641d158e6798b",
+  "run_at_utc": "2026-11-09T10:19:15.894717+00:00",
+  "route_method_count": 10,
+  "distinct_method_paths": 10,
+  "duplicate_method_paths": {},
+  "routes": [
+    {
+      "order": 0,
+      "method": "GET",
+      "path": "/api/v1/openapi.json",
+      "endpoint": "fastapi.applications.FastAPI.setup.<locals>.openapi",
+      "source": "fastapi.applications.FastAPI.setup.<locals>.openapi",
+      "dependencies": [],
+      "include_in_schema": false
+    },
+    {
+      "order": 0,
+      "method": "HEAD",
+      "path": "/api/v1/openapi.json",
+      "endpoint": "fastapi.applications.FastAPI.setup.<locals>.openapi",
+      "source": "fastapi.applications.FastAPI.setup.<locals>.openapi",
+      "dependencies": [],
+      "include_in_schema": false
+    },
+    {
+      "order": 1,
+      "method": "GET",
+      "path": "/api/v1/docs",
+      "endpoint": "fastapi.applications.FastAPI.setup.<locals>.swagger_ui_html",
+      "source": "fastapi.applications.FastAPI.setup.<locals>.swagger_ui_html",
+      "dependencies": [],
+      "include_in_schema": false
+    },
+    {
+      "order": 1,
+      "method": "HEAD",
+      "path": "/api/v1/docs",
+      "endpoint": "fastapi.applications.FastAPI.setup.<locals>.swagger_ui_html",
+      "source": "fastapi.applications.FastAPI.setup.<locals>.swagger_ui_html",
+      "dependencies": [],
+      "include_in_schema": false
+    },
+    {
+      "order": 2,
+      "method": "GET",
+      "path": "/docs/oauth2-redirect",
+      "endpoint": "fastapi.applications.FastAPI.setup.<locals>.swagger_ui_redirect",
+      "source": "fastapi.applications.FastAPI.setup.<locals>.swagger_ui_redirect",
+      "dependencies": [],
+      "include_in_schema": false
+    },
+    {
+      "order": 2,
+      "method": "HEAD",
+      "path": "/docs/oauth2-redirect",
+      "endpoint": "fastapi.applications.FastAPI.setup.<locals>.swagger_ui_redirect",
+      "source": "fastapi.applications.FastAPI.setup.<locals>.swagger_ui_redirect",
+      "dependencies": [],
+      "include_in_schema": false
+    },
+    {
+      "order": 3,
+      "method": "GET",
+      "path": "/api/v1/redoc",
+      "endpoint": "fastapi.applications.FastAPI.setup.<locals>.redoc_html",
+      "source": "fastapi.applications.FastAPI.setup.<locals>.redoc_html",
+      "dependencies": [],
+      "include_in_schema": false
+    },
+    {
+      "order": 3,
+      "method": "HEAD",
+      "path": "/api/v1/redoc",
+      "endpoint": "fastapi.applications.FastAPI.setup.<locals>.redoc_html",
+      "source": "fastapi.applications.FastAPI.setup.<locals>.redoc_html",
+      "dependencies": [],
+      "include_in_schema": false
+    },
+    {
+      "order": 127,
+      "method": "GET",
+      "path": "/metrics",
+      "endpoint": "app.main.metrics",
+      "source": "apps/api/app/main.py:485",
+      "dependencies": [],
+      "include_in_schema": true
+    },
+    {
+      "order": 128,
+      "method": "GET",
+      "path": "/",
+      "endpoint": "app.main.root",
+      "source": "apps/api/app/main.py:490",
+      "dependencies": [],
+      "include_in_schema": true
+    }
+  ],
+  "scope": "Actual imported app route order/dependency graph; application lifespan not run; external Python sockets denied",
+  "limits": [
+    "Dependency presence is not proof of authorization or tenant correctness.",
+    "Missing auth-named dependency is not by itself proof of public access; middleware and internal checks require runtime audit.",
+    "First registered matching route normally wins; overlapping parameter/static routes need separate analysis."
+  ]
+}

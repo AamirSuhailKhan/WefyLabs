@@ -22,6 +22,7 @@ import pytest
 from app.models.broker import Broker
 from app.models.follow_up_models import CommunicationConsent
 from app.models.lead import Lead
+from tests.qualification_fixtures import workspace
 from app.modules.communication.channels import Channel, ChannelEnablementState
 from app.modules.communication.channels.status import ChannelStatusService
 from app.modules.sales_action.guards.consent_guard import FIRST_PARTY_CHANNELS, ConsentGuard
@@ -54,6 +55,7 @@ async def _make_lead(db_session, broker, **overrides) -> Lead:
     values = {
         "id": uuid.uuid4(),
         "broker_id": broker.id,
+        "organization_id": broker.id,
         "name": "Consent Alignment Lead",
         "phone": f"+9715{uuid.uuid4().int % 10**8:08d}",
         "status": "active",
@@ -203,6 +205,7 @@ async def test_resolver_reports_no_available_channel(monkeypatch, db_session, te
 
 async def test_decision_uses_available_channel_and_is_not_blocked(db_session, availability):
     broker = Broker(id=uuid.uuid4(), name="Agent Aligned", email=f"aligned_{uuid.uuid4()}@example.com")
+    await workspace(db_session,broker)
     org_id = str(broker.id)
     lead = await _make_lead(db_session, broker, pipeline_stage="QUALIFIED", budget_max=3000000)
     await _add_consent(db_session, lead, org_id, "WHATSAPP", "OPTED_IN")
@@ -222,6 +225,7 @@ async def test_decision_uses_available_channel_and_is_not_blocked(db_session, av
 
 async def test_decision_is_blocked_for_globally_opted_out_lead(db_session, availability):
     broker = Broker(id=uuid.uuid4(), name="Agent Blocked", email=f"blocked_{uuid.uuid4()}@example.com")
+    await workspace(db_session,broker)
     org_id = str(broker.id)
     lead = await _make_lead(db_session, broker, pipeline_stage="QUALIFIED", budget_max=3000000)
     await _add_consent(db_session, lead, org_id, "WHATSAPP", "OPTED_OUT")

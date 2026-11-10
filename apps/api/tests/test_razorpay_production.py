@@ -405,11 +405,21 @@ async def test_tenant_idor_order_and_refund_isolation(
 
 # ─── 8. Emergency Payment Pause ───────────────────────────────────────────────
 @pytest.mark.asyncio
-async def test_emergency_payment_pause(test_broker: Broker):
+async def test_emergency_payment_pause(test_broker: Broker,monkeypatch):
+    # A successful durable toggle is required; the isolated test environment has
+    # no Redis service. Exercise the real set/read path against an explicit double.
+    from app.common.redis import rate_limiter
+    store={}
+    backend=MagicMock()
+    backend.get.side_effect=store.get
+    backend.set.side_effect=lambda key,value:store.__setitem__(key,value)
+    backend.delete.side_effect=lambda *keys:[store.pop(key,None) for key in keys]
+    monkeypatch.setattr(rate_limiter,'_get_redis',lambda:backend)
     headers = get_auth_headers(test_broker)
 
     # Activate pause
-    RazorpayProductionService.set_emergency_pause(True, "Scheduled database maintenance")
+    assert RazorpayProductionService.set_emergency_pause(True, "Scheduled database maintenance") is True
+    assert RazorpayProductionService.is_emergency_paused() is True
 
     async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
         # Order creation should be blocked with 503
@@ -418,7 +428,8 @@ async def test_emergency_payment_pause(test_broker: Broker):
         assert "temporarily paused" in res.json()["detail"]
 
         # Deactivate pause
-        RazorpayProductionService.set_emergency_pause(False)
+        assert RazorpayProductionService.set_emergency_pause(False) is True
+        assert RazorpayProductionService.is_emergency_paused() is False
 
         # Order creation should succeed again
         res_ok = await client.post("/api/v1/billing/orders", json={"plan_id": "starter_monthly"}, headers=headers)

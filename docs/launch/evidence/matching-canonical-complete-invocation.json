@@ -1,0 +1,33 @@
+{
+  "commit_sha": "5d02626e4434ccb3dfed2ed5ac9b15abc5dbc275",
+  "source_sha256": "a73217dcb0e08666b538037b354a4017c01b00a21b90ec764d7e37ff25b93764",
+  "run_at_utc": "2026-11-10T07:59:29.779911+00:00",
+  "command": [
+    "C:\\Users\\aamir\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+    "-m",
+    "pytest",
+    "-q",
+    "--continue-on-collection-errors",
+    "--tb=short",
+    "--junitxml",
+    "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state\\docs\\launch\\evidence\\matching-canonical-complete.xml",
+    "--timeout",
+    "45",
+    "-n",
+    "2",
+    "--dist",
+    "loadfile",
+    "tests/test_part29_api.py",
+    "tests/test_part29_unit.py",
+    "tests/test_part29_integration.py",
+    "tests/test_part29_copilot.py",
+    "tests/test_part29_real_e2e.py"
+  ],
+  "base_sha": "5d02626e4434ccb3dfed2ed5ac9b15abc5dbc275",
+  "scope": "Disposable current tracked/staged source copy; synthetic test env; Python external network denied",
+  "local_docx_dependency_reused": true,
+  "providers": "NOT LIVE VERIFIED",
+  "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "exit_code": 0,
+  "duration_seconds": 152.75
+}

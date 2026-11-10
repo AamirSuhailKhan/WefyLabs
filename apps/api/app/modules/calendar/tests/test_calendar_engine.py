@@ -266,7 +266,7 @@ class TestReschedulingAndCancellation:
         db = _mock_db()
         provider = MockCalendarProvider()
         mtg = Meeting(
-            id="mtg_resched_1", organization_id="org_1", broker_id="brk_1",
+            id="mtg_resched_1", organization_id="org_1", broker_id="brk_1", calendar_sync_status="UNKNOWN",
             title="Site Visit", meeting_type="PROPERTY_VIEWING",
             customer_timezone="Asia/Dubai", broker_timezone="Asia/Dubai",
             virtual_provider="NONE", duration_minutes=45,
@@ -281,6 +281,7 @@ class TestReschedulingAndCancellation:
         res = await service.reschedule_meeting("mtg_resched_1", RescheduleRequestDTO(new_slot_start_utc=new_time))
 
         assert res.status == "RESCHEDULED"
+        assert res.calendar_sync_status == "UNKNOWN"
         assert res.start_utc == new_time
 
     @pytest.mark.asyncio

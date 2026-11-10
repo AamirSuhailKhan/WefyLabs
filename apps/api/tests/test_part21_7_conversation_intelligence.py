@@ -39,6 +39,8 @@ from app.main import app
 from app.database import get_db
 from app.models.lead import Lead
 from app.models.broker import Broker
+from unittest.mock import patch
+from tests.qualification_fixtures import workspace
 from app.models.property_models import PropertyListing
 from app.models.communication_models import OmnichannelConversation, ChannelMessage
 from app.models.qualification_models import QualificationFact, QualificationConflict, FactStatus
@@ -511,8 +513,9 @@ def test_human_handoff_brief_compilation():
 async def test_domain_service_e2e_customer_response_analysis(db_session: AsyncSession):
     """End-to-end analysis updates qualification facts with provenance."""
     broker = Broker(id=uuid.uuid4(), name="Agent Sarah", email=f"sarah_{uuid.uuid4()}@example.com")
+    await workspace(db_session,broker)
     org_id = str(broker.id)
-    lead = Lead(id=uuid.uuid4(), broker_id=broker.id, name="Sarah Buyer", phone="+971509990200", status="active")
+    lead = Lead(id=uuid.uuid4(), broker_id=broker.id, organization_id=broker.id, name="Sarah Buyer", phone="+971509990200", status="active")
     db_session.add_all([broker, lead])
     await db_session.commit()
 
@@ -542,8 +545,10 @@ async def test_domain_service_e2e_customer_response_analysis(db_session: AsyncSe
 async def test_domain_service_cross_tenant_access_denied(db_session: AsyncSession):
     """Cross-tenant response analysis is strictly rejected with 403 Forbidden."""
     broker1 = Broker(id=uuid.uuid4(), name="Broker One", email=f"b1_{uuid.uuid4()}@example.com")
+    await workspace(db_session,broker1)
     broker2 = Broker(id=uuid.uuid4(), name="Broker Two", email=f"b2_{uuid.uuid4()}@example.com")
-    lead_b1 = Lead(id=uuid.uuid4(), broker_id=broker1.id, name="Tenant One Lead", phone="+971501110001")
+    await workspace(db_session,broker2)
+    lead_b1 = Lead(id=uuid.uuid4(), broker_id=broker1.id, organization_id=broker1.id, name="Tenant One Lead", phone="+971501110001")
     db_session.add_all([broker1, broker2, lead_b1])
     await db_session.commit()
 
@@ -557,15 +562,16 @@ async def test_domain_service_cross_tenant_access_denied(db_session: AsyncSessio
             text="Hello from tenant 2",
             broker=broker2,
         )
-    assert "403" in str(exc_info.value) or "denied" in str(exc_info.value).lower()
+    assert getattr(exc_info.value,"status_code",None) in (403,404)
 
 
 @pytest.mark.asyncio
 async def test_domain_service_opt_out_revokes_consent(db_session: AsyncSession):
     """Customer sending 'STOP' revokes consent and stops outbound outreach."""
     broker = Broker(id=uuid.uuid4(), name="Agent OptOut", email=f"opt_{uuid.uuid4()}@example.com")
+    await workspace(db_session,broker)
     org_id = str(broker.id)
-    lead = Lead(id=uuid.uuid4(), broker_id=broker.id, name="OptOut Lead", phone="+971509990300")
+    lead = Lead(id=uuid.uuid4(), broker_id=broker.id, organization_id=broker.id, name="OptOut Lead", phone="+971509990300")
     consent = CommunicationConsent(lead_id=str(lead.id), organization_id=org_id, channel="WHATSAPP", status="OPTED_IN")
     db_session.add_all([broker, lead, consent])
     await db_session.commit()
@@ -583,15 +589,18 @@ async def test_domain_service_opt_out_revokes_consent(db_session: AsyncSession):
 
     # Verify consent is now REVOKED in DB
     await db_session.refresh(consent)
-    assert consent.status == "REVOKED"
+    assert consent.status == "OPTED_OUT"
+    assert consent.withdrawn_timestamp is not None
+    assert lead.pipeline_stage == "do_not_contact"
 
 
 @pytest.mark.asyncio
 async def test_domain_service_inbound_ingestion_deduplication(db_session: AsyncSession):
     """Duplicate inbound messages with identical idempotency key are not duplicated."""
     broker = Broker(id=uuid.uuid4(), name="Agent Dedup", email=f"dedup_{uuid.uuid4()}@example.com")
+    await workspace(db_session,broker)
     org_id = str(broker.id)
-    lead = Lead(id=uuid.uuid4(), broker_id=broker.id, name="Dedup Lead", phone="+971509990400")
+    lead = Lead(id=uuid.uuid4(), broker_id=broker.id, organization_id=broker.id, name="Dedup Lead", phone="+971509990400")
     db_session.add_all([broker, lead])
     await db_session.commit()
 
@@ -638,8 +647,9 @@ def test_mask_org_id_cryptographic_hash():
 async def test_api_analyze_customer_message(db_session: AsyncSession):
     """POST /api/v1/leads/{lead_id}/conversation/analyze returns valid ResponseAnalysisResultDTO."""
     broker = Broker(id=uuid.uuid4(), name="API Broker", email=f"api_{uuid.uuid4()}@example.com")
+    await workspace(db_session,broker)
     org_id = str(broker.id)
-    lead = Lead(id=uuid.uuid4(), broker_id=broker.id, name="API Lead", phone="+971509990500")
+    lead = Lead(id=uuid.uuid4(), broker_id=broker.id, organization_id=broker.id, name="API Lead", phone="+971509990500")
     db_session.add_all([broker, lead])
     await db_session.commit()
 
@@ -675,11 +685,12 @@ async def test_api_analyze_customer_message(db_session: AsyncSession):
 
 @pytest.mark.asyncio
 @pytest.mark.usefixtures("outbound_business_hours")
-async def test_api_generate_and_approve_draft_reply(db_session: AsyncSession):
-    """POST /reply/draft and POST /reply/approve execute seamlessly."""
+async def test_api_draft_cannot_execute_without_durable_review(db_session: AsyncSession):
+    """Generating text does not create an exact persisted contact approval."""
     broker = Broker(id=uuid.uuid4(), name="Draft Broker", email=f"draft_{uuid.uuid4()}@example.com")
+    await workspace(db_session,broker)
     org_id = str(broker.id)
-    lead = Lead(id=uuid.uuid4(), broker_id=broker.id, name="Draft Lead", phone="+971509990600")
+    lead = Lead(id=uuid.uuid4(), broker_id=broker.id, organization_id=broker.id, name="Draft Lead", phone="+971509990600")
     consent = CommunicationConsent(lead_id=str(lead.id), organization_id=org_id, channel="WHATSAPP", status="OPTED_IN")
     db_session.add_all([broker, lead, consent])
     await db_session.commit()
@@ -710,15 +721,14 @@ async def test_api_generate_and_approve_draft_reply(db_session: AsyncSession):
         assert "draft_body" in draft_data
         assert draft_data["language"] == "en"
 
-        # 2. Approve reply
-        approve_resp = await client.post(
-            f"/api/v1/leads/{lead.id}/conversation/reply/approve",
-            json={"approved_message_body": draft_data["draft_body"], "channel": "whatsapp"},
-        )
-        assert approve_resp.status_code == 200
-        approve_data = approve_resp.json()
-        assert approve_data["status"] == approve_data["execution"]["status"] == "FAILED"
-        assert approve_data["execution"].get("provider_message_id") is None
-        assert "execution" in approve_data
+        # 2. Legacy raw body cannot bypass the persisted proposal/review workflow.
+        with patch('app.modules.communication.channel_manager.manager.get_channel_manager') as provider_manager:
+            approve_resp = await client.post(
+                f"/api/v1/leads/{lead.id}/conversation/reply/approve",
+                json={"approved_message_body": draft_data["draft_body"], "channel": "whatsapp"},
+            )
+        assert approve_resp.status_code == 404
+        assert approve_resp.json()['detail'] == 'Review proposal not found. Generate a proposal before approval.'
+        provider_manager.assert_not_called()
 
     app.dependency_overrides.clear()

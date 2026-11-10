@@ -30,7 +30,6 @@ from datetime import datetime, timezone
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, and_, or_
 from app.infrastructure.tenancy.scope import require_organization_id
-from app.models.organization import OrganizationMember
 from app.modules.global_.currencies.fx_snapshot import FXSnapshot
 from app.modules.global_.currencies.money import FXUnavailableError, Money
 from app.modules.property_recommendation.currency_converter import DecimalCurrencyConverter
@@ -39,13 +38,11 @@ from app.models.lead import Lead
 from app.models.property_models import PropertyListing
 from app.models.prospect_intelligence_models import ProspectIntelligence
 from app.models.recommendation_models import (
-    Recommendation, RecommendationItem, RecommendationScore,
-    RecommendationExplanation, RecommendationFeedback
+    Recommendation, RecommendationItem, RecommendationFeedback
 )
 from app.modules.property_recommendation.dto import (
     PropertyRecommendationRequestDTO, PropertyRecommendationResponseDTO,
-    PropertyRecommendationItemDTO, ScoreBreakdownDTO, RequirementCoverageDTO,
-    PropertyComparisonRequestDTO, PropertyComparisonResponseDTO,
+    PropertyRecommendationItemDTO, ScoreBreakdownDTO, PropertyComparisonRequestDTO, PropertyComparisonResponseDTO,
     SimulationRequestDTO, ReverseMatchingResponseDTO, RecommendationFeedbackDTO
 )
 from app.modules.property_recommendation.requirement_normalizer import RequirementNormalizer
@@ -93,6 +90,7 @@ class PropertyRecommendationService:
         broker_id: Optional[str] = None,
         force_refresh: bool = False,
         requirement_profile: Optional[Any] = None,
+        persist: bool = True,
     ) -> PropertyRecommendationResponseDTO:
         """
         Executes end-to-end property recommendation pipeline.
@@ -112,11 +110,10 @@ class PropertyRecommendationService:
             else dto.lead_id
         )
         broker_uuid = require_organization_id(organization_id)
-        members = select(OrganizationMember.broker_id).where(OrganizationMember.organization_id == broker_uuid)
         stmt_lead = select(Lead).where(
             Lead.id == lead_uuid, Lead.deleted_at.is_(None),
             or_(Lead.organization_id == broker_uuid,
-                and_(Lead.organization_id.is_(None), Lead.broker_id.in_(members))),
+                and_(Lead.organization_id.is_(None), Lead.broker_id == broker_uuid)),
         )
         res_lead = await self.db.execute(stmt_lead)
         lead = res_lead.scalars().first()
@@ -264,6 +261,7 @@ class PropertyRecommendationService:
                 agent_talking_points=exp["agent_talking_points"] if dto.include_tradeoffs else [],
                 suggested_next_action=exp["suggested_next_action"],
                 evidence_references={
+                    "property_code": prop.property_code,
                     "scoring_version": SCORING_MODEL_VERSION,
                     "evaluated_at": datetime.now(timezone.utc).isoformat(),
                     "inventory_verified": False,
@@ -274,36 +272,37 @@ class PropertyRecommendationService:
 
         # ── 9. DB Persistence ─────────────────────────────────────────────────
         rec_id = str(uuid.uuid4())
-        rec_session = Recommendation(
-            id=rec_id,
-            lead_id=str(dto.lead_id),
-            broker_id=str(broker_id or lead.broker_id),
-            organization_id=organization_id,
-            buyer_profile_version="v1.0",
-            total_candidates_retrieved=len(raw_candidates),
-            filtered_candidates_count=len(valid_candidates),
-            recommendation_mode="hybrid_matching",
-            active_model_version=SCORING_MODEL_VERSION,
-        )
-        self.db.add(rec_session)
-
-        # Persist top recommendation items
-        for item_dto in final_item_dtos:
-            db_item = RecommendationItem(
-                id=str(uuid.uuid4()),
-                recommendation_id=rec_id,
-                property_id=item_dto.property_id,
-                rank_position=item_dto.rank_position,
-                recommendation_type=item_dto.recommendation_type,
-                match_score=item_dto.match_score,
-                conversion_relevance_score=round(item_dto.match_score * 0.95, 1),
-                commercial_priority_score=round(item_dto.match_score * 0.90, 1),
-                recommendation_confidence=None,
-                inventory_verified_at=None,
+        if persist:
+            rec_session = Recommendation(
+                id=rec_id,
+                lead_id=str(dto.lead_id),
+                broker_id=str(broker_id or lead.broker_id),
+                organization_id=organization_id,
+                buyer_profile_version="v1.0",
+                total_candidates_retrieved=len(raw_candidates),
+                filtered_candidates_count=len(valid_candidates),
+                recommendation_mode="hybrid_matching",
+                active_model_version=SCORING_MODEL_VERSION,
             )
-            self.db.add(db_item)
+            self.db.add(rec_session)
 
-        await self.db.commit()
+            # Persist top recommendation items
+            for item_dto in final_item_dtos:
+                db_item = RecommendationItem(
+                    id=str(uuid.uuid4()),
+                    recommendation_id=rec_id,
+                    property_id=item_dto.property_id,
+                    rank_position=item_dto.rank_position,
+                    recommendation_type=item_dto.recommendation_type,
+                    match_score=item_dto.match_score,
+                    conversion_relevance_score=round(item_dto.match_score * 0.95, 1),
+                    commercial_priority_score=round(item_dto.match_score * 0.90, 1),
+                    recommendation_confidence=None,
+                    inventory_verified_at=None,
+                )
+                self.db.add(db_item)
+
+            await self.db.commit()
 
         duration_ms = int((time.time() - start_time) * 1000)
         PROPERTY_RECOMMENDATION_GENERATION_DURATION.labels(
@@ -323,14 +322,63 @@ class PropertyRecommendationService:
         )
 
         # Save in Cache
-        RecommendationCacheService.set(organization_id, cache_key, response)
+        if persist:
+            RecommendationCacheService.set(organization_id, cache_key, response)
 
         logger.info(
             f"[PROPERTY_REC] Successfully generated {len(final_item_dtos)} recommendations for Lead "
-            f"'{dto.lead_id}' in {duration_ms}ms (Session: {rec_id})"
+            f"'{dto.lead_id}' in {duration_ms}ms (Result: {rec_id}; persisted={persist})"
         )
 
         return response
+
+    async def get_current_recommendation_detail(self, lead_id, identifier, organization_id, broker_id):
+        """Read an exact scoped session or its legacy property-ID detail alias.
+
+        Stored sessions are revalidated against current eligibility, without
+        rewriting recorded history or persisting a new generation on GET.
+        """
+        session=await self.db.scalar(select(Recommendation).where(
+            Recommendation.id == identifier,Recommendation.lead_id == str(lead_id),
+            Recommendation.organization_id == str(organization_id)))
+        is_session=session is not None
+        if session is None:
+            session=await self.db.scalar(select(Recommendation).join(RecommendationItem,
+                RecommendationItem.recommendation_id == Recommendation.id).where(
+                    Recommendation.lead_id == str(lead_id),Recommendation.organization_id == str(organization_id),
+                    RecommendationItem.property_id == identifier)
+                .order_by(Recommendation.created_at.desc(),Recommendation.id.desc()).limit(1))
+        if session is None:
+            raise ValueError('Recommendation is not available for this contact in this workspace.')
+        recorded=list((await self.db.execute(select(RecommendationItem.property_id,RecommendationItem.match_score)
+            .where(RecommendationItem.recommendation_id == session.id).limit(51))).all())
+        if len(recorded)>50:
+            raise ValueError('Recorded session exceeds the supported revalidation window; review its history.')
+        try:
+            property_ids={uuid.UUID(row.property_id) for row in recorded}
+        except ValueError:
+            raise ValueError('Recorded recommendation lineage is unavailable; regenerate after review.') from None
+        from app.infrastructure.security.tenant_scope import tenant_owned
+        authorized={str(value) for value in (await self.db.scalars(select(PropertyListing.id).where(
+            PropertyListing.id.in_(property_ids),PropertyListing.deleted_at.is_(None),
+            tenant_owned(PropertyListing,organization_id,broker_id)))).all()}
+        if authorized != {str(value) for value in property_ids}:
+            raise ValueError('Recorded recommendation lineage is unavailable; regenerate after review.')
+        current=await self.generate_recommendations(PropertyRecommendationRequestDTO(lead_id=str(lead_id),top_k=50),
+            organization_id=str(organization_id),broker_id=str(broker_id),force_refresh=True,persist=False)
+        if not is_session:
+            exact=next((item for item in current.items if item.property_id == identifier),None)
+            if exact is None:
+                raise ValueError('This recorded property was not returned by the current bounded match check. Refresh matching or review the listing.')
+            return exact
+        recorded_ids={row.property_id for row in recorded}
+        return dict(current.model_dump(mode='json'),recommendation_id=session.id,
+            items=[item.model_dump(mode='json') for item in current.items if item.property_id in recorded_ids],
+            detail_basis='CURRENT_REVALIDATION_OF_RECORDED_SESSION',recorded_at=session.created_at,
+            recorded_scoring_version=session.active_model_version,current_evaluation_at=datetime.now(timezone.utc),
+            recorded_item_count=len(recorded),recorded_match_scores={row.property_id:row.match_score for row in recorded},
+            historical_listing_snapshot_status='NOT_RECONSTRUCTED_FROM_CURRENT_LISTINGS',
+            current_candidate_window='Top50currentmatchesfromboundedcandidatepipeline;absenceisnotcompleteinventoryproof')
 
     async def compare_properties(
         self,

@@ -14,6 +14,7 @@ Comprehensive real database test using isolated SQLite async session:
 """
 import asyncio
 import uuid
+from tests.qualification_fixtures import workspace
 from decimal import Decimal
 from datetime import datetime, timezone, timedelta
 import pytest
@@ -73,10 +74,12 @@ async def test_part29_matching_engine_real_e2e(db_session: AsyncSession):
         phone="+919800000002"
     )
     db_session.add_all([broker, foreign_broker])
+    await workspace(db_session, broker)
+    await workspace(db_session, foreign_broker)
     await db_session.commit()
 
     # 2. Create Lead: Rahul Sharma (Budget ₹1Cr, Whitefield, 3 BHK, Parking required)
-    rahul_lead = Lead(
+    rahul_lead = Lead(budget_currency='INR', organization_id=broker.id,
         id=uuid.uuid4(),
         broker_id=broker.id,
         name="Rahul Sharma",
@@ -96,7 +99,7 @@ async def test_part29_matching_engine_real_e2e(db_session: AsyncSession):
 
     # 3. Create Properties according to Phase 64 specification:
     # Prop A: 3 BHK, Whitefield, ₹95L, Parking, Available -> Perfect match
-    prop_a = PropertyListing(
+    prop_a = PropertyListing(currency_code='INR', organization_id=broker.id,
         id=uuid.uuid4(),
         broker_id=broker.id,
         property_code="PROP-A-WF",
@@ -116,7 +119,7 @@ async def test_part29_matching_engine_real_e2e(db_session: AsyncSession):
     )
 
     # Prop B: 3 BHK, Whitefield, ₹1.10Cr, Parking, Available -> Near budget ceiling
-    prop_b = PropertyListing(
+    prop_b = PropertyListing(currency_code='INR', organization_id=broker.id,
         id=uuid.uuid4(),
         broker_id=broker.id,
         property_code="PROP-B-WF",
@@ -136,7 +139,7 @@ async def test_part29_matching_engine_real_e2e(db_session: AsyncSession):
     )
 
     # Prop C: 2 BHK, Whitefield, ₹70L, Available -> Lower due to BHK (2 instead of 3)
-    prop_c = PropertyListing(
+    prop_c = PropertyListing(currency_code='INR', organization_id=broker.id,
         id=uuid.uuid4(),
         broker_id=broker.id,
         property_code="PROP-C-WF",
@@ -156,7 +159,7 @@ async def test_part29_matching_engine_real_e2e(db_session: AsyncSession):
     )
 
     # Prop D: 3 BHK, Sarjapur, ₹85L, Parking, Available -> Lower due to location
-    prop_d = PropertyListing(
+    prop_d = PropertyListing(currency_code='INR', organization_id=broker.id,
         id=uuid.uuid4(),
         broker_id=broker.id,
         property_code="PROP-D-SJ",
@@ -176,7 +179,7 @@ async def test_part29_matching_engine_real_e2e(db_session: AsyncSession):
     )
 
     # Foreign Property: belongs to foreign_broker
-    prop_foreign = PropertyListing(
+    prop_foreign = PropertyListing(currency_code='INR', organization_id=foreign_broker.id,
         id=uuid.uuid4(),
         broker_id=foreign_broker.id,
         property_code="PROP-FOREIGN",
@@ -228,7 +231,7 @@ async def test_part29_matching_engine_real_e2e(db_session: AsyncSession):
 
     # 6. Reverse Matching (Property -> Compatible Leads, Phase 65)
     # Create Priya (Budget 60L, 2 BHK) and Amit (Budget 1.2Cr, 3 BHK Whitefield)
-    priya_lead = Lead(
+    priya_lead = Lead(budget_currency='INR', organization_id=broker.id,
         id=uuid.uuid4(),
         broker_id=broker.id,
         name="Priya Nair",
@@ -239,7 +242,7 @@ async def test_part29_matching_engine_real_e2e(db_session: AsyncSession):
         property_type="2 BHK apartment",
         preferred_locations=["Whitefield"]
     )
-    amit_lead = Lead(
+    amit_lead = Lead(budget_currency='INR', organization_id=broker.id,
         id=uuid.uuid4(),
         broker_id=broker.id,
         name="Amit Verma",
@@ -339,7 +342,7 @@ async def test_part29_matching_engine_real_e2e(db_session: AsyncSession):
     assert str(prop_a.id) not in fresh_property_ids, "Sold property must never be returned in fresh matches"
 
     # 11. Multi-Tenant Isolation Check (Phase 47)
-    foreign_lead = Lead(
+    foreign_lead = Lead(budget_currency='INR', organization_id=foreign_broker.id,
         id=uuid.uuid4(),
         broker_id=foreign_broker.id,
         name="Foreign Lead",

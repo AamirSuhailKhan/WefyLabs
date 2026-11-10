@@ -606,12 +606,15 @@ class TestConnectionCapacityReconciliation:
         assert mitigated_total == PGBOUNCER_CEILING
 
     def test_a5_nullpool_test_isolation(self):
-        """Test environment uses NullPool preventing cross-test connection exhaustion."""
+        """In-memory SQLite keeps its isolated DB; external DB pools stay bounded."""
         from app.database import engine
         pool_cls = engine.pool.__class__.__name__
-        assert pool_cls in ("NullPool", "AsyncAdaptedQueuePool"), (
-            f"Expected NullPool for test isolation, got {pool_cls}"
-        )
+        if engine.url.get_backend_name() == 'sqlite' and engine.url.database in (None,'',':memory:'):
+            assert pool_cls == 'StaticPool'
+        else:
+            assert pool_cls in ("NullPool", "AsyncAdaptedQueuePool"), (
+                f"Expected bounded external database pool, got {pool_cls}"
+            )
 
     def test_a6_snapshot_task_on_dedicated_queue(self):
         """Snapshot task registered on dedicated 'pilot-snapshot' queue."""

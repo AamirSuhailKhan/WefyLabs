@@ -58,11 +58,10 @@ class CandidateRetrievalService:
         """
         # Convert organization_id / broker_id to UUID if valid 36-char string
         broker_uuid = require_organization_id(organization_id)
-        members = select(OrganizationMember.broker_id).where(OrganizationMember.organization_id == broker_uuid)
 
         tenant_filter = or_(
             PropertyListing.organization_id == broker_uuid,
-            and_(PropertyListing.organization_id.is_(None), PropertyListing.broker_id.in_(members)),
+            and_(PropertyListing.organization_id.is_(None), PropertyListing.broker_id == broker_uuid),
         )
 
         conditions = [

@@ -20,12 +20,10 @@ import time
 import uuid
 import logging
 from decimal import Decimal
-from datetime import datetime, timezone
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional
 
-from sqlalchemy import select, and_, desc
+from sqlalchemy import select, and_
 from sqlalchemy.ext.asyncio import AsyncSession
-from fastapi import HTTPException, status
 
 from app.models.lead import Lead
 from app.models.broker import Broker
@@ -34,7 +32,6 @@ from app.models.communication_models import (
     OmnichannelConversation,
     ChannelMessage,
 )
-from app.models.follow_up_models import CommunicationConsent, ContactFatigue
 from app.models.qualification_models import (
     FactValueCategory,
     EvidenceSourceType,
@@ -50,21 +47,13 @@ from app.modules.property_recommendation.service import PropertyRecommendationSe
 from app.modules.property_recommendation.dto import PropertyRecommendationRequestDTO
 from app.modules.conversation_intelligence.taxonomies import (
     CustomerIntent,
-    BuyingSignalLevel,
     HandoffTrigger,
 )
 from app.modules.conversation_intelligence.dto import (
     InboundCustomerMessage,
     ResponseAnalysisResultDTO,
-    ExtractedIntentDTO,
-    BuyingSignalDTO,
-    ObjectionDTO,
-    NegotiationSignalDTO,
-    AppointmentIntentDTO,
     ExtractedQualificationUpdateDTO,
     PropertyRequirementUpdateDTO,
-    HumanHandoffBriefDTO,
-    DraftReplyResponseDTO,
 )
 from app.modules.conversation_intelligence.language_detector import LanguageDetector
 from app.modules.conversation_intelligence.intent_extractor import IntentExtractor
@@ -106,38 +95,11 @@ class ResponseIntelligenceService:
     async def _validate_lead_tenant(
         self, lead_id: str, organization_id: str, broker: Optional[Broker] = None
     ) -> Lead:
-        """Enforces tenant isolation for lead access."""
-        try:
-            lead_uuid = uuid.UUID(str(lead_id))
-        except Exception:
-            lead_uuid = lead_id
-
-        stmt = select(Lead).where(Lead.id == lead_uuid)
-        res = await self.db.execute(stmt)
-        lead = res.scalars().first()
-
-        if not lead:
-            raise HTTPException(
-                status_code=status.HTTP_404_NOT_FOUND,
-                detail=f"Lead '{lead_id}' not found.",
-            )
-
-        org_matches = False
-        if hasattr(lead, "organization_id") and lead.organization_id:
-            org_matches = str(lead.organization_id) == str(organization_id)
-        elif lead.broker_id and broker is not None:
-            # Compatibility for unmigrated broker-owned leads is tied to the
-            # authenticated actor, never to an organization value supplied by
-            # a caller or inferred from a stale broker field.
-            org_matches = str(lead.broker_id) == str(broker.id)
-
-        if not org_matches:
-            raise HTTPException(
-                status_code=status.HTTP_403_FORBIDDEN,
-                detail="Access denied: Cross-tenant lead intelligence is prohibited.",
-            )
-
-        return lead
+        """Apply the same current member, assignment and record scope as qualification."""
+        from app.modules.lead_qualification.service import LeadQualificationDomainService
+        return await LeadQualificationDomainService(self.db)._validate_and_get_lead(
+            lead_id, organization_id, broker
+        )
 
     async def analyze_customer_response(
         self,

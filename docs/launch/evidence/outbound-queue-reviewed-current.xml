@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="12" skipped="0" tests="12" time="38.019" timestamp="2026-11-09T20:53:39.236114+05:30" hostname="LAPTOP-MCIDT71B"><testcase classname="tests.test_master_outbound_queue" name="test_queue_preserves_confirmed_pending_failed_or_unknown_outcomes_without_resending[sent-sent-sent]" time="3.295"><failure message="AttributeError: type object 'CommunicationChannel' has no attribute 'WEB'">tests\test_master_outbound_queue.py:120: in test_queue_preserves_confirmed_pending_failed_or_unknown_outcomes_without_resending
+    engine, send, _org, _lead, message, row, execution = await queued(
+tests\test_master_outbound_queue.py:35: in queued
+    action_type=SalesActionType.ASK_QUALIFICATION,recommended_channel=CommunicationChannel.WEB,
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: type object 'CommunicationChannel' has no attribute 'WEB'</failure></testcase><testcase classname="tests.test_master_outbound_queue" name="test_queue_preserves_confirmed_pending_failed_or_unknown_outcomes_without_resending[accepted-accepted-accepted]" time="2.815"><failure message="AttributeError: type object 'CommunicationChannel' has no attribute 'WEB'">tests\test_master_outbound_queue.py:120: in test_queue_preserves_confirmed_pending_failed_or_unknown_outcomes_without_resending
+    engine, send, _org, _lead, message, row, execution = await queued(
+tests\test_master_outbound_queue.py:35: in queued
+    action_type=SalesActionType.ASK_QUALIFICATION,recommended_channel=CommunicationChannel.WEB,
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: type object 'CommunicationChannel' has no attribute 'WEB'</failure></testcase><testcase classname="tests.test_master_outbound_queue" name="test_queue_preserves_confirmed_pending_failed_or_unknown_outcomes_without_resending[no_receipt-unknown-unknown]" time="2.587"><failure message="AttributeError: type object 'CommunicationChannel' has no attribute 'WEB'">tests\test_master_outbound_queue.py:120: in test_queue_preserves_confirmed_pending_failed_or_unknown_outcomes_without_resending
+    engine, send, _org, _lead, message, row, execution = await queued(
+tests\test_master_outbound_queue.py:35: in queued
+    action_type=SalesActionType.ASK_QUALIFICATION,recommended_channel=CommunicationChannel.WEB,
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: type object 'CommunicationChannel' has no attribute 'WEB'</failure></testcase><testcase classname="tests.test_master_outbound_queue" name="test_queue_preserves_confirmed_pending_failed_or_unknown_outcomes_without_resending[exception-unknown-unknown]" time="2.490"><failure message="AttributeError: type object 'CommunicationChannel' has no attribute 'WEB'">tests\test_master_outbound_queue.py:120: in test_queue_preserves_confirmed_pending_failed_or_unknown_outcomes_without_resending
+    engine, send, _org, _lead, message, row, execution = await queued(
+tests\test_master_outbound_queue.py:35: in queued
+    action_type=SalesActionType.ASK_QUALIFICATION,recommended_channel=CommunicationChannel.WEB,
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: type object 'CommunicationChannel' has no attribute 'WEB'</failure></testcase><testcase classname="tests.test_master_outbound_queue" name="test_queue_preserves_confirmed_pending_failed_or_unknown_outcomes_without_resending[failure-failed-failed]" time="2.841"><failure message="AttributeError: type object 'CommunicationChannel' has no attribute 'WEB'">tests\test_master_outbound_queue.py:120: in test_queue_preserves_confirmed_pending_failed_or_unknown_outcomes_without_resending
+    engine, send, _org, _lead, message, row, execution = await queued(
+tests\test_master_outbound_queue.py:35: in queued
+    action_type=SalesActionType.ASK_QUALIFICATION,recommended_channel=CommunicationChannel.WEB,
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: type object 'CommunicationChannel' has no attribute 'WEB'</failure></testcase><testcase classname="tests.test_master_outbound_queue" name="test_queue_revalidates_current_policy_and_parent_before_provider_send[optout]" time="2.933"><failure message="AttributeError: type object 'CommunicationChannel' has no attribute 'WEB'">tests\test_master_outbound_queue.py:152: in test_queue_revalidates_current_policy_and_parent_before_provider_send
+    engine, send, _org, lead, message, row, _ = await queued(
+tests\test_master_outbound_queue.py:35: in queued
+    action_type=SalesActionType.ASK_QUALIFICATION,recommended_channel=CommunicationChannel.WEB,
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: type object 'CommunicationChannel' has no attribute 'WEB'</failure></testcase><testcase classname="tests.test_master_outbound_queue" name="test_queue_revalidates_current_policy_and_parent_before_provider_send[terminal]" time="2.498"><failure message="AttributeError: type object 'CommunicationChannel' has no attribute 'WEB'">tests\test_master_outbound_queue.py:152: in test_queue_revalidates_current_policy_and_parent_before_provider_send
+    engine, send, _org, lead, message, row, _ = await queued(
+tests\test_master_outbound_queue.py:35: in queued
+    action_type=SalesActionType.ASK_QUALIFICATION,recommended_channel=CommunicationChannel.WEB,
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: type object 'CommunicationChannel' has no attribute 'WEB'</failure></testcase><testcase classname="tests.test_master_outbound_queue" name="test_queue_revalidates_current_policy_and_parent_before_provider_send[recipient]" time="2.476"><failure message="AttributeError: type object 'CommunicationChannel' has no attribute 'WEB'">tests\test_master_outbound_queue.py:152: in test_queue_revalidates_current_policy_and_parent_before_provider_send
+    engine, send, _org, lead, message, row, _ = await queued(
+tests\test_master_outbound_queue.py:35: in queued
+    action_type=SalesActionType.ASK_QUALIFICATION,recommended_channel=CommunicationChannel.WEB,
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: type object 'CommunicationChannel' has no attribute 'WEB'</failure></testcase><testcase classname="tests.test_master_outbound_queue" name="test_queue_revalidates_current_policy_and_parent_before_provider_send[payload_org]" time="2.678"><failure message="AttributeError: type object 'CommunicationChannel' has no attribute 'WEB'">tests\test_master_outbound_queue.py:152: in test_queue_revalidates_current_policy_and_parent_before_provider_send
+    engine, send, _org, lead, message, row, _ = await queued(
+tests\test_master_outbound_queue.py:35: in queued
+    action_type=SalesActionType.ASK_QUALIFICATION,recommended_channel=CommunicationChannel.WEB,
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: type object 'CommunicationChannel' has no attribute 'WEB'</failure></testcase><testcase classname="tests.test_master_outbound_queue" name="test_queue_revalidates_current_policy_and_parent_before_provider_send[conversation_org]" time="2.554"><failure message="AttributeError: type object 'CommunicationChannel' has no attribute 'WEB'">tests\test_master_outbound_queue.py:152: in test_queue_revalidates_current_policy_and_parent_before_provider_send
+    engine, send, _org, lead, message, row, _ = await queued(
+tests\test_master_outbound_queue.py:35: in queued
+    action_type=SalesActionType.ASK_QUALIFICATION,recommended_channel=CommunicationChannel.WEB,
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: type object 'CommunicationChannel' has no attribute 'WEB'</failure></testcase><testcase classname="tests.test_master_outbound_queue" name="test_queue_quiet_window_is_deferred_without_claim_or_provider" time="2.387"><failure message="AttributeError: type object 'CommunicationChannel' has no attribute 'WEB'">tests\test_master_outbound_queue.py:184: in test_queue_quiet_window_is_deferred_without_claim_or_provider
+    engine, send, _, _, message, row, _ = await queued(
+tests\test_master_outbound_queue.py:35: in queued
+    action_type=SalesActionType.ASK_QUALIFICATION,recommended_channel=CommunicationChannel.WEB,
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: type object 'CommunicationChannel' has no attribute 'WEB'</failure></testcase><testcase classname="tests.test_master_outbound_queue" name="test_accepted_callback_is_scoped_idempotent_and_updates_actual_execution" time="2.505"><failure message="AttributeError: type object 'CommunicationChannel' has no attribute 'WEB'">tests\test_master_outbound_queue.py:205: in test_accepted_callback_is_scoped_idempotent_and_updates_actual_execution
+    engine, _, org, _, message, row, execution = await queued(
+tests\test_master_outbound_queue.py:35: in queued
+    action_type=SalesActionType.ASK_QUALIFICATION,recommended_channel=CommunicationChannel.WEB,
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: type object 'CommunicationChannel' has no attribute 'WEB'</failure></testcase></testsuite></testsuites>

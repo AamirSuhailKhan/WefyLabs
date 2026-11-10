@@ -1,0 +1,419 @@
+{
+  "suites": [
+    {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "75",
+      "skipped": "44",
+      "tests": "3926",
+      "time": "1273.946",
+      "timestamp": "2026-11-09T15:46:09.165072+05:30",
+      "hostname": "LAPTOP-MCIDT71B"
+    }
+  ],
+  "failures": [
+    {
+      "test": "tests.test_global_infrastructure.TestConsentService::test_granted_consent_is_detected",
+      "kind": "failure",
+      "message": "assert False is True"
+    },
+    {
+      "test": "tests.test_part21_7_conversation_intelligence::test_domain_service_opt_out_revokes_consent",
+      "kind": "failure",
+      "message": "ValueError: Withdrawal parent is unavailable."
+    },
+    {
+      "test": "tests.test_part21_7_conversation_intelligence::test_api_generate_and_approve_draft_reply",
+      "kind": "failure",
+      "message": "assert 403 == 200\n +  where 403 = <Response [403 Forbidden]>.status_code"
+    },
+    {
+      "test": "tests.test_phase2c3e_operational_truth.TestConnectionCapacityReconciliation::test_a5_nullpool_test_isolation",
+      "kind": "failure",
+      "message": "AssertionError: Expected NullPool for test isolation, got StaticPool\nassert 'StaticPool' in ('NullPool', 'AsyncAdaptedQueuePool')"
+    },
+    {
+      "test": "tests.test_part29_unit::test_controlled_alternative_relaxation",
+      "kind": "failure",
+      "message": "assert False"
+    },
+    {
+      "test": "tests.test_part21_9_e2e.TestNoFabricationAudit::test_gemini_key_is_not_placeholder",
+      "kind": "failure",
+      "message": "AssertionError: GEMINI_API_KEY must be set\nassert None is not None"
+    },
+    {
+      "test": "tests.test_calendar_production_oauth.TestGoogleCalendarProviderIntegrity::test_11_create_event_real_api_success_with_google_meet",
+      "kind": "failure",
+      "message": "app.modules.calendar.exceptions.CalendarPermissionDenied: Live calendar changes are disabled. No provider request was made."
+    },
+    {
+      "test": "tests.test_calendar_production_oauth.TestGoogleCalendarProviderIntegrity::test_12_provider_401_maps_to_authorization_expired",
+      "kind": "failure",
+      "message": "app.modules.calendar.exceptions.CalendarPermissionDenied: Live calendar changes are disabled. No provider request was made."
+    },
+    {
+      "test": "tests.test_calendar_production_oauth.TestGoogleCalendarProviderIntegrity::test_14_provider_429_maps_to_rate_limited",
+      "kind": "failure",
+      "message": "app.modules.calendar.exceptions.CalendarPermissionDenied: Live calendar changes are disabled. No provider request was made."
+    },
+    {
+      "test": "tests.test_calendar_production_oauth.TestGoogleCalendarProviderIntegrity::test_15_update_and_cancel_event_calls_google_endpoints",
+      "kind": "failure",
+      "message": "app.modules.calendar.exceptions.CalendarPermissionDenied: Live calendar changes are disabled. No provider request was made."
+    },
+    {
+      "test": "tests.test_master_build_03_omnichannel_communication::test_12_outbound_dispatch_zero_fake_success",
+      "kind": "failure",
+      "message": "AssertionError: assert ('CONFIG' in 'OUTBOUND_POLICY_BLOCKED' or 'UNAVAILABLE' in 'OUTBOUND_POLICY_BLOCKED' or 'disabled' in 'outbound_policy_blocked')\n +  where 'OUTBOUND_POLICY_BLOCKED' = <app.models.communication_models.ChannelMessage object at 0x0000026A46A988A0>.failure_reason\n +  and   'OUTBOUND_POLICY_BLOCKED' = <app.models.communication_models.ChannelMessage object at 0x0000026A46A988A0>.failure_reason\n +  and   'outbound_policy_blocked' = <built-in method lower of str object at 0x000002"
+    },
+    {
+      "test": "tests.test_part22_production_integration.TestCommunicationProvidersTruthfulness::test_whatsapp_provider_truthful_error_handling",
+      "kind": "failure",
+      "message": "AssertionError: assert <DeliveryStatusEnum.BLOCKED: 'BLOCKED'> in (<DeliveryStatusEnum.AUTH_FAILED: 'AUTH_FAILED'>, <DeliveryStatusEnum.CONFIGURATION_REQUIRED: 'CONFIGURATION_REQUIRED'>)\n +  where <DeliveryStatusEnum.BLOCKED: 'BLOCKED'> = ProviderResponse(success=False, provider_message_id=None, status='blocked', delivery_status=<DeliveryStatusEnum.BLOCKE...ve external actions are disabled.', retryable=False, rate_limit_reset_seconds=None, raw_response=None, latency_ms=None).delivery_status"
+    },
+    {
+      "test": "tests.test_part29_integration::test_integration_lead_to_property_matching",
+      "kind": "failure",
+      "message": "ValueError: Lead 'd32ff8b8-aa8f-4cf7-8850-70c5f4e9e254' not found in organization '3e4ec038-9fe9-4cbc-97d6-769fdcb28106'"
+    },
+    {
+      "test": "tests.test_part29_integration::test_integration_property_to_lead_reverse_matching",
+      "kind": "failure",
+      "message": "assert 0 >= 1\n +  where 0 = len([])"
+    },
+    {
+      "test": "tests.test_part29_api::test_api_get_lead_property_matches_canonical",
+      "kind": "failure",
+      "message": "assert 403 == 200\n +  where 403 = <Response [403 Forbidden]>.status_code"
+    },
+    {
+      "test": "tests.test_part29_api::test_api_get_lead_matches_alias",
+      "kind": "failure",
+      "message": "assert 403 == 200\n +  where 403 = <Response [403 Forbidden]>.status_code"
+    },
+    {
+      "test": "tests.test_part29_api::test_api_get_property_lead_matches_canonical",
+      "kind": "failure",
+      "message": "assert 403 == 200\n +  where 403 = <Response [403 Forbidden]>.status_code"
+    },
+    {
+      "test": "tests.test_part29_api::test_api_get_property_matches_alias",
+      "kind": "failure",
+      "message": "assert 403 == 200\n +  where 403 = <Response [403 Forbidden]>.status_code"
+    },
+    {
+      "test": "tests.test_part29_api::test_api_lead_matches_pagination_limit_offset",
+      "kind": "failure",
+      "message": "assert 403 == 200\n +  where 403 = <Response [403 Forbidden]>.status_code"
+    },
+    {
+      "test": "tests.test_part29_api::test_api_lead_matches_minimum_score_filter",
+      "kind": "failure",
+      "message": "assert 403 == 200\n +  where 403 = <Response [403 Forbidden]>.status_code"
+    },
+    {
+      "test": "tests.test_part29_api::test_api_lead_matches_property_type_filter",
+      "kind": "failure",
+      "message": "assert 403 == 200\n +  where 403 = <Response [403 Forbidden]>.status_code"
+    },
+    {
+      "test": "tests.test_part29_integration::test_integration_property_status_sold_excluded_immediately",
+      "kind": "failure",
+      "message": "ValueError: Lead '4c867bc7-c1fc-40ab-a2f0-309799f74e8e' not found in organization '36e4607e-2aec-47c7-a75e-2e022cb159d9'"
+    },
+    {
+      "test": "tests.test_part29_api::test_api_lead_matches_location_filter",
+      "kind": "failure",
+      "message": "assert 403 == 200\n +  where 403 = <Response [403 Forbidden]>.status_code"
+    },
+    {
+      "test": "tests.test_part29_api::test_api_lead_matches_sort_options",
+      "kind": "failure",
+      "message": "assert 403 == 200\n +  where 403 = <Response [403 Forbidden]>.status_code"
+    },
+    {
+      "test": "tests.test_part29_api::test_api_lead_matches_allow_alternatives",
+      "kind": "failure",
+      "message": "assert 403 == 200\n +  where 403 = <Response [403 Forbidden]>.status_code"
+    },
+    {
+      "test": "tests.test_part29_integration::test_integration_pagination_limit_and_offset",
+      "kind": "failure",
+      "message": "ValueError: Lead 'e37cd174-2715-49cd-838e-40a387af8806' not found in organization '1932929d-8156-437a-bf5e-6fa678da43d9'"
+    },
+    {
+      "test": "tests.test_part29_api::test_api_lead_matches_404_nonexistent_lead",
+      "kind": "failure",
+      "message": "assert 403 == 404\n +  where 403 = <Response [403 Forbidden]>.status_code"
+    },
+    {
+      "test": "tests.test_part29_integration::test_integration_property_type_filtering",
+      "kind": "failure",
+      "message": "ValueError: Lead '192f18d2-5219-4b9d-b6b8-37b8e8bd9e6f' not found in organization 'c2036b32-7954-44dd-9a44-48b6c5c87191'"
+    },
+    {
+      "test": "tests.test_part29_api::test_api_property_matches_404_nonexistent_property",
+      "kind": "failure",
+      "message": "assert 403 == 404\n +  where 403 = <Response [403 Forbidden]>.status_code"
+    },
+    {
+      "test": "tests.test_part29_integration::test_integration_location_filtering",
+      "kind": "failure",
+      "message": "ValueError: Lead '81dfde47-342d-4f8e-b6b3-4dffa019f770' not found in organization '7a1cc82d-aeb4-406b-8d4f-655e84c4f9ab'"
+    },
+    {
+      "test": "tests.test_part29_api::test_api_shortlist_property_endpoint",
+      "kind": "failure",
+      "message": "assert 403 == 200\n +  where 403 = <Response [403 Forbidden]>.status_code"
+    },
+    {
+      "test": "tests.test_part29_integration::test_integration_sorting_by_price",
+      "kind": "failure",
+      "message": "ValueError: Lead '2e6310f7-966c-4568-ab69-d8ed50808f5b' not found in organization '35f80566-f073-426c-bbea-1551ad689dff'"
+    },
+    {
+      "test": "tests.test_part29_api::test_api_recommend_property_endpoint",
+      "kind": "failure",
+      "message": "assert 403 == 200\n +  where 403 = <Response [403 Forbidden]>.status_code"
+    },
+    {
+      "test": "tests.test_part29_api::test_api_record_feedback_endpoint",
+      "kind": "failure",
+      "message": "assert 403 == 200\n +  where 403 = <Response [403 Forbidden]>.status_code"
+    },
+    {
+      "test": "tests.test_part29_api::test_api_compare_properties_endpoint",
+      "kind": "failure",
+      "message": "assert 403 == 200\n +  where 403 = <Response [403 Forbidden]>.status_code"
+    },
+    {
+      "test": "tests.test_part29_api::test_api_extract_requirements_endpoint",
+      "kind": "failure",
+      "message": "sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: organization_members\n[SQL: SELECT organization_members.organization_id, organization_members.role \nFROM organization_members \nWHERE organization_members.broker_id = ?]\n[parameters: ('3c8e212a2d364eee84b1b735b767a6db',)]\n(Background on this error at: https://sqlalche.me/e/20/e3q8)"
+    },
+    {
+      "test": "app.modules.calendar.tests.test_calendar_engine.TestReschedulingAndCancellation::test_reschedule_meeting",
+      "kind": "failure",
+      "message": "pydantic_core._pydantic_core.ValidationError: 1 validation error for BookingResponseDTO\ncalendar_sync_status\n  Input should be a valid string [type=string_type, input_value=None, input_type=NoneType]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_type"
+    },
+    {
+      "test": "tests.test_razorpay_production::test_emergency_payment_pause",
+      "kind": "failure",
+      "message": "assert 201 == 503\n +  where 201 = <Response [201 Created]>.status_code"
+    },
+    {
+      "test": "tests.test_part6_omnichannel::test_delivery_lifecycle",
+      "kind": "failure",
+      "message": "AssertionError: assert False\n +  where False = ProviderResponse(success=False, provider_message_id=None, status='blocked', delivery_status=<DeliveryStatusEnum.BLOCKE...OLICY_BLOCKED', error_message=None, retryable=False, rate_limit_reset_seconds=None, raw_response=None, latency_ms=None).success"
+    },
+    {
+      "test": "tests.test_live_calendar_smoketest.TestPart20_7LiveCalendarSmokeTest::test_step10_and_11_create_event_and_google_meet",
+      "kind": "failure",
+      "message": "app.modules.calendar.exceptions.CalendarPermissionDenied: Live calendar changes are disabled. No provider request was made."
+    },
+    {
+      "test": "tests.test_live_calendar_smoketest.TestPart20_7LiveCalendarSmokeTest::test_step12_and_13_reschedule_and_cancellation",
+      "kind": "failure",
+      "message": "app.modules.calendar.exceptions.CalendarPermissionDenied: Live calendar changes are disabled. No provider request was made."
+    },
+    {
+      "test": "tests.test_part6_conversion_workflow::test_idempotent_appointment_creation",
+      "kind": "failure",
+      "message": "assert 0 == 1\n +  where 0 = len([])"
+    },
+    {
+      "test": "tests.test_master_outbound_queue::test_queue_preserves_confirmed_pending_failed_or_unknown_outcomes_without_resending[sent-sent-sent]",
+      "kind": "failure",
+      "message": "AssertionError: assert 0 == 1\n +  where 0 = <AsyncMock id='2197407266672'>.await_count"
+    },
+    {
+      "test": "tests.test_master_outbound_queue::test_queue_preserves_confirmed_pending_failed_or_unknown_outcomes_without_resending[accepted-accepted-accepted]",
+      "kind": "failure",
+      "message": "AssertionError: assert 0 == 1\n +  where 0 = <AsyncMock id='2197407266000'>.await_count"
+    },
+    {
+      "test": "tests.test_master_outbound_queue::test_queue_preserves_confirmed_pending_failed_or_unknown_outcomes_without_resending[no_receipt-unknown-unknown]",
+      "kind": "failure",
+      "message": "AssertionError: assert 0 == 1\n +  where 0 = <AsyncMock id='2197315099616'>.await_count"
+    },
+    {
+      "test": "tests.test_master_outbound_queue::test_queue_preserves_confirmed_pending_failed_or_unknown_outcomes_without_resending[exception-unknown-unknown]",
+      "kind": "failure",
+      "message": "AssertionError: assert 0 == 1\n +  where 0 = <AsyncMock id='2197407267680'>.await_count"
+    },
+    {
+      "test": "tests.test_master_outbound_queue::test_queue_preserves_confirmed_pending_failed_or_unknown_outcomes_without_resending[failure-failed-failed]",
+      "kind": "failure",
+      "message": "AssertionError: assert 0 == 1\n +  where 0 = <AsyncMock id='2197407260288'>.await_count"
+    },
+    {
+      "test": "tests.test_part6_conversion_workflow::test_tenant_isolation_cross_tenant_blocked",
+      "kind": "failure",
+      "message": "AssertionError: Regex pattern did not match.\n  Expected regex: 'does not belong to organization'\n  Actual message: \"Lead ID '2884bc2f-b1b2-4e04-b9c1-e9add690d144' not found.\""
+    },
+    {
+      "test": "tests.test_part23_1_brevo_smtp::test_brevo_smtp_mime_multipart_and_message_id",
+      "kind": "failure",
+      "message": "AssertionError: assert False is True\n +  where False = ProviderResponse(success=False, provider_message_id=None, status='blocked', delivery_status=<DeliveryStatusEnum.BLOCKE...ve external actions are disabled.', retryable=False, rate_limit_reset_seconds=None, raw_response=None, latency_ms=None).success"
+    },
+    {
+      "test": "tests.test_part23_1_brevo_smtp::test_brevo_smtp_starttls_send_success",
+      "kind": "failure",
+      "message": "AssertionError: assert False is True\n +  where False = ProviderResponse(success=False, provider_message_id=None, status='blocked', delivery_status=<DeliveryStatusEnum.BLOCKE...ve external actions are disabled.', retryable=False, rate_limit_reset_seconds=None, raw_response=None, latency_ms=None).success"
+    },
+    {
+      "test": "tests.test_part23_1_brevo_smtp::test_brevo_smtp_ssl_port_465_send_success",
+      "kind": "failure",
+      "message": "AssertionError: assert False is True\n +  where False = ProviderResponse(success=False, provider_message_id=None, status='blocked', delivery_status=<DeliveryStatusEnum.BLOCKE...ve external actions are disabled.', retryable=False, rate_limit_reset_seconds=None, raw_response=None, latency_ms=None).success"
+    },
+    {
+      "test": "tests.test_part23_1_brevo_smtp::test_brevo_smtp_auth_error_handling",
+      "kind": "failure",
+      "message": "AssertionError: assert <DeliveryStat...ED: 'BLOCKED'> == <DeliveryStat...'AUTH_FAILED'>\n  \n  #x1B[0m#x1B[91m- AUTH_FAILED#x1B[39;49;00m#x1B[90m#x1B[39;49;00m\n  #x1B[92m+ BLOCKED#x1B[39;49;00m#x1B[90m#x1B[39;49;00m"
+    },
+    {
+      "test": "tests.test_part23_1_brevo_smtp::test_brevo_smtp_recipient_refused",
+      "kind": "failure",
+      "message": "AssertionError: assert <DeliveryStat...ED: 'BLOCKED'> == <DeliveryStat...ID_RECIPIENT'>\n  \n  #x1B[0m#x1B[91m- INVALID_RECIPIENT#x1B[39;49;00m#x1B[90m#x1B[39;49;00m\n  #x1B[92m+ BLOCKED#x1B[39;49;00m#x1B[90m#x1B[39;49;00m"
+    },
+    {
+      "test": "tests.test_part23_1_brevo_smtp::test_brevo_smtp_transient_connection_error",
+      "kind": "failure",
+      "message": "AssertionError: assert <DeliveryStat...ED: 'BLOCKED'> == <DeliveryStat..._UNAVAILABLE'>\n  \n  #x1B[0m#x1B[91m- PROVIDER_UNAVAILABLE#x1B[39;49;00m#x1B[90m#x1B[39;49;00m\n  #x1B[92m+ BLOCKED#x1B[39;49;00m#x1B[90m#x1B[39;49;00m"
+    },
+    {
+      "test": "tests.test_part23_1_brevo_smtp::test_brevo_smtp_notification_channel_adapter",
+      "kind": "failure",
+      "message": "assert False is True"
+    },
+    {
+      "test": "tests.test_part23_1_brevo_smtp::test_brevo_smtp_celery_task_dispatch",
+      "kind": "failure",
+      "message": "AssertionError: assert 'blocked' == 'sent'\n  \n  #x1B[0m#x1B[91m- sent#x1B[39;49;00m#x1B[90m#x1B[39;49;00m\n  #x1B[92m+ blocked#x1B[39;49;00m#x1B[90m#x1B[39;49;00m"
+    },
+    {
+      "test": "tests.test_part29_copilot::test_copilot_find_matching_properties_execution",
+      "kind": "failure",
+      "message": "assert ('matches' in {'error': \"Lead '69492b21-14a6-4013-b65a-68c6df4617b3' not found in organization '51c16198-c3af-498e-bf8a-39bc968e1b6a'\"} or 'properties' in {'error': \"Lead '69492b21-14a6-4013-b65a-68c6df4617b3' not found in organization '51c16198-c3af-498e-bf8a-39bc968e1b6a'\"} or 'items' in {'error': \"Lead '69492b21-14a6-4013-b65a-68c6df4617b3' not found in organization '51c16198-c3af-498e-bf8a-39bc968e1b6a'\"})"
+    },
+    {
+      "test": "tests.test_master_outbound_queue::test_queue_quiet_window_is_deferred_without_claim_or_provider",
+      "kind": "failure",
+      "message": "AssertionError: assert (not False and 'failed' == 'retry'\n +  where False = ProviderResponse(success=False, provider_message_id=None, status='blocked', delivery_status=<DeliveryStatusEnum.BLOCKE...OLICY_BLOCKED', error_message=None, retryable=False, rate_limit_reset_seconds=None, raw_response=None, latency_ms=None).success\n  \n  #x1B[0m#x1B[91m- retry#x1B[39;49;00m#x1B[90m#x1B[39;49;00m\n  #x1B[92m+ failed#x1B[39;49;00m#x1B[90m#x1B[39;49;00m)"
+    },
+    {
+      "test": "tests.test_part29_copilot::test_copilot_get_match_explanation_execution",
+      "kind": "failure",
+      "message": "assert ('explanation' in {'error': \"Lead '65466ad4-7845-4be7-a7aa-ca35b92f4fbb' not found in organization '80a49e9f-90ef-4473-a0da-3aed63cd7174'\"} or 'reasons' in {'error': \"Lead '65466ad4-7845-4be7-a7aa-ca35b92f4fbb' not found in organization '80a49e9f-90ef-4473-a0da-3aed63cd7174'\"} or 'match_score' in {'error': \"Lead '65466ad4-7845-4be7-a7aa-ca35b92f4fbb' not found in organization '80a49e9f-90ef-4473-a0da-3aed63cd7174'\"})"
+    },
+    {
+      "test": "tests.test_master_outbound_queue::test_accepted_callback_is_scoped_idempotent_and_updates_actual_execution",
+      "kind": "failure",
+      "message": "AssertionError: assert ('failed' == 'delivered'\n  \n  #x1B[0m#x1B[91m- delivered#x1B[39;49;00m#x1B[90m#x1B[39;49;00m\n  #x1B[92m+ failed#x1B[39;49;00m#x1B[90m#x1B[39;49;00m)"
+    },
+    {
+      "test": "tests.test_part29_copilot::test_copilot_get_match_score_breakdown_execution",
+      "kind": "failure",
+      "message": "assert ('score_breakdown' in {'error': \"Lead '00da6d85-d36a-4e71-9c38-d265dd20f516' not found in organization '31ada2c9-553a-4e21-85e6-815ed9c626a2'\"} or 'breakdown' in {'error': \"Lead '00da6d85-d36a-4e71-9c38-d265dd20f516' not found in organization '31ada2c9-553a-4e21-85e6-815ed9c626a2'\"} or 'match_score' in {'error': \"Lead '00da6d85-d36a-4e71-9c38-d265dd20f516' not found in organization '31ada2c9-553a-4e21-85e6-815ed9c626a2'\"})"
+    },
+    {
+      "test": "tests.test_part30_security::test_security_multi_tenant_inventory_gap_isolation",
+      "kind": "failure",
+      "message": "AttributeError: 'float' object has no attribute 'replace'"
+    },
+    {
+      "test": "tests.test_part12_followup_dispatch_worker::test_worker_dispatches_due_execution_through_hub",
+      "kind": "failure",
+      "message": "assert 0 == 1"
+    },
+    {
+      "test": "tests.test_part12_followup_dispatch_worker::test_second_run_does_not_redispatch",
+      "kind": "failure",
+      "message": "assert 0 == 1"
+    },
+    {
+      "test": "tests.test_part12_followup_dispatch_worker::test_stale_claim_is_reclaimed",
+      "kind": "failure",
+      "message": "assert 0 == 1"
+    },
+    {
+      "test": "tests.test_part12_followup_dispatch_worker::test_rollback_for_invalid_first_row_does_not_expire_remaining_batch",
+      "kind": "failure",
+      "message": "assert (2 == 2 and 2 == 1)"
+    },
+    {
+      "test": "tests.test_part12_sales_action_consent_alignment::test_decision_uses_available_channel_and_is_not_blocked",
+      "kind": "failure",
+      "message": "fastapi.exceptions.HTTPException: 403: Current qualification workspace membership is required."
+    },
+    {
+      "test": "tests.test_part12_sales_action_consent_alignment::test_decision_is_blocked_for_globally_opted_out_lead",
+      "kind": "failure",
+      "message": "fastapi.exceptions.HTTPException: 403: Current qualification workspace membership is required."
+    },
+    {
+      "test": "tests.test_master_workflow_actions::test_workflow_message_queues_once_and_records_only_actual_confirmed_contact",
+      "kind": "failure",
+      "message": "AssertionError: {'status': 'FAILED', 'result_data': {}, 'error_message': 'Workflow action execution failed.', 'is_retryable': True, ...}\nassert 'FAILED' == 'SUCCESS'\n  \n  #x1B[0m#x1B[91m- SUCCESS#x1B[39;49;00m#x1B[90m#x1B[39;49;00m\n  #x1B[92m+ FAILED#x1B[39;49;00m#x1B[90m#x1B[39;49;00m"
+    },
+    {
+      "test": "tests.test_part12_followup_hub_integration::test_dispatch_execution_via_hub",
+      "kind": "failure",
+      "message": "ValueError: Contact actor no longer belongs to this organization."
+    },
+    {
+      "test": "tests.test_part12_followup_hub_integration::test_dispatch_is_idempotent",
+      "kind": "failure",
+      "message": "ValueError: Contact actor no longer belongs to this organization."
+    },
+    {
+      "test": "tests.test_part35_integration::test_generate_new_high_value_match_opportunity",
+      "kind": "failure",
+      "message": "assert 0 >= 1\n +  where 0 = len([])"
+    },
+    {
+      "test": "tests.test_part35_integration::test_deduplication_guarantee",
+      "kind": "failure",
+      "message": "assert 0 == 1\n +  where 0 = len([])"
+    },
+    {
+      "test": "tests.test_part35_real_e2e::test_revenue_autopilot_full_sales_lifecycle",
+      "kind": "failure",
+      "message": "assert 0 >= 1\n +  where 0 = len([])"
+    },
+    {
+      "test": "tests.test_part29_real_e2e::test_part29_matching_engine_real_e2e",
+      "kind": "failure",
+      "message": "ValueError: Lead 'a2ad8d3f-3528-4d2b-bcea-584212d0e123' not found in organization '02628564-b80a-42c5-9ce9-88463d64462d'"
+    }
+  ],
+  "by_module": {
+    "tests.test_global_infrastructure.TestConsentService": 1,
+    "tests.test_part21_7_conversation_intelligence": 2,
+    "tests.test_phase2c3e_operational_truth.TestConnectionCapacityReconciliation": 1,
+    "tests.test_part29_unit": 1,
+    "tests.test_part21_9_e2e.TestNoFabricationAudit": 1,
+    "tests.test_calendar_production_oauth.TestGoogleCalendarProviderIntegrity": 4,
+    "tests.test_master_build_03_omnichannel_communication": 1,
+    "tests.test_part22_production_integration.TestCommunicationProvidersTruthfulness": 1,
+    "tests.test_part29_integration": 7,
+    "tests.test_part29_api": 17,
+    "app.modules.calendar.tests.test_calendar_engine.TestReschedulingAndCancellation": 1,
+    "tests.test_razorpay_production": 1,
+    "tests.test_part6_omnichannel": 1,
+    "tests.test_live_calendar_smoketest.TestPart20_7LiveCalendarSmokeTest": 2,
+    "tests.test_part6_conversion_workflow": 2,
+    "tests.test_master_outbound_queue": 7,
+    "tests.test_part23_1_brevo_smtp": 8,
+    "tests.test_part29_copilot": 3,
+    "tests.test_part30_security": 1,
+    "tests.test_part12_followup_dispatch_worker": 4,
+    "tests.test_part12_sales_action_consent_alignment": 2,
+    "tests.test_master_workflow_actions": 1,
+    "tests.test_part12_followup_hub_integration": 2,
+    "tests.test_part35_integration": 2,
+    "tests.test_part35_real_e2e": 1,
+    "tests.test_part29_real_e2e": 1
+  }
+}

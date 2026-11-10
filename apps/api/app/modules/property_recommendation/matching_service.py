@@ -551,6 +551,8 @@ class AIPropertyMatchingEngine:
             requirement_profile=requirement_profile,
         )
         response = response.model_copy(deep=True)
+        # Preserve the legacy response label without relaxing any hard filter.
+        response.recommendation_mode = 'controlled_alternatives' if allow_alternatives else response.recommendation_mode
         items = response.items
         if minimum_score is not None:
             items = [item for item in items if item.match_score >= minimum_score]
