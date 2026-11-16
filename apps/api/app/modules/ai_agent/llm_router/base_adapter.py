@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
+import math
 from typing import Any, Dict, List, Optional
 
 
@@ -15,16 +16,40 @@ class LLMResponse:
     """Normalized response from any LLM provider."""
     content: str                          # Text response from model
     tool_calls: List[Dict[str, Any]] = field(default_factory=list)  # List of {name, arguments}
-    prompt_tokens: int = 0
-    completion_tokens: int = 0
-    total_tokens: int = 0
-    cost_usd: float = 0.0
-    latency_ms: int = 0
+    prompt_tokens: Optional[int] = None
+    completion_tokens: Optional[int] = None
+    total_tokens: Optional[int] = None
+    cost_usd: Optional[float] = None
+    latency_ms: Optional[int] = None
     provider: str = ""
     model: str = ""
     finish_reason: str = "stop"
     success: bool = True
     error: Optional[str] = None
+    cost_status: str = "UNKNOWN"
+    usage_status: str = "UNKNOWN"
+    attempt_status: str = "UNKNOWN"
+    retryable: bool = False
+
+    def __post_init__(self):
+        known=0
+        for name in ('prompt_tokens','completion_tokens','total_tokens'):
+            value=getattr(self,name)
+            if type(value) is int and 0<=value<=2**31-1:
+                known+=1
+            else:
+                setattr(self,name,None)
+        self.usage_status='PROVIDER_REPORTED' if known==3 else 'PARTIAL_PROVIDER_REPORTED' if known else 'UNKNOWN'
+        if known==3 and self.prompt_tokens+self.completion_tokens!=self.total_tokens:
+            self.usage_status='INCONSISTENT_PROVIDER_REPORTED'
+        # Older callers may supply an estimate. Presence is not reconciliation.
+        try:valid=self.cost_usd is not None and not isinstance(self.cost_usd,bool) and 0<=float(self.cost_usd)<=1e12 and math.isfinite(float(self.cost_usd))
+        except (ValueError,TypeError,OverflowError):valid=False
+        if not valid:
+            self.cost_usd=None;self.cost_status='UNKNOWN'
+        elif self.cost_status not in {'ESTIMATED','DECLARED_UNVERIFIED'}:
+            self.cost_status='DECLARED_UNVERIFIED'
+        if valid:self.cost_usd=float(self.cost_usd)
 
 
 class BaseLLMAdapter(ABC):

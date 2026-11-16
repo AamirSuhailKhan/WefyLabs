@@ -1,10 +1,10 @@
 {
-  "commit_sha": "79cf156fd749dbeae3387a5eb56a156592cac2ad",
-  "source_sha256": "2f83a69401b13892883e543ca3fec569cf3ce8d390cae19a7f83f1e6146f55e2",
-  "run_at_utc": "2026-11-16T09:51:22.161881+00:00",
+  "commit_sha": "b6c88c509f326859402ffeb22648cd69f43787c5",
+  "source_sha256": "3bf930f34bc319e5379ea9eb25be663182f3ad79fc3151406033e4e2a736d76a",
+  "run_at_utc": "2026-11-16T16:05:57.831019+00:00",
   "successful": true,
   "source": "Owned synthetic V6 loopback PostgreSQL16",
-  "restored_database": "v6_restore_55228c8509f44868a3ae5001fa7bb847",
+  "restored_database": "v6_restore_f461571abb7645fdb3290a4359dce211",
   "migration_head": "0061_quota_reservations",
   "table_count": 414,
   "table_fingerprints": {
@@ -85,8 +85,8 @@
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "audit_logs": {
-      "rows": 60,
-      "content_md5": "2dfdd8738ff6ab6f098f931666bbbafe"
+      "rows": 61,
+      "content_md5": "07f82ebd562537155469e97ab861b8b6"
     },
     "availability_rules": {
       "rows": 0,
@@ -109,8 +109,8 @@
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "billing_accounts": {
-      "rows": 12,
-      "content_md5": "bf55b694c720892593118cfbfc509fe3"
+      "rows": 14,
+      "content_md5": "c2b271712893f4ea799762a490a4d74a"
     },
     "billing_adjustments": {
       "rows": 0,
@@ -133,8 +133,8 @@
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "brokers": {
-      "rows": 1145,
-      "content_md5": "e92ad9ebae8269d121f009456d4b52ed"
+      "rows": 1169,
+      "content_md5": "9d1b57404920ddfd3b4640fea4137348"
     },
     "buyer_constraints": {
       "rows": 0,
@@ -197,8 +197,8 @@
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "canonical_invoices": {
-      "rows": 0,
-      "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
+      "rows": 3,
+      "content_md5": "cc4c3958b009fbad1c01836e52d8995e"
     },
     "canonical_subscriptions": {
       "rows": 12,
@@ -289,8 +289,8 @@
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "cost_events": {
-      "rows": 0,
-      "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
+      "rows": 9,
+      "content_md5": "02171b97a121c2c185e79e5ff39a63f7"
     },
     "countries": {
       "rows": 0,
@@ -1005,12 +1005,12 @@
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "organization_members": {
-      "rows": 1145,
-      "content_md5": "9a5bcb31681c71e826ffc14e648b127c"
+      "rows": 1169,
+      "content_md5": "70167578d72a1930db3545cdc8076b20"
     },
     "organizations": {
-      "rows": 1132,
-      "content_md5": "9b61fa9a5118777c5e369b1b7c7b21f5"
+      "rows": 1156,
+      "content_md5": "fc8b7c55961fa734731653c0116c0f48"
     },
     "original_payloads": {
       "rows": 0,
@@ -1201,8 +1201,8 @@
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "project_price_books": {
-      "rows": 559,
-      "content_md5": "db105168af12375c0785d713ecd073bc"
+      "rows": 571,
+      "content_md5": "5706eeb27e3f2bd000a5f889a52192f3"
     },
     "project_unit_status_logs": {
       "rows": 75,
@@ -1233,8 +1233,8 @@
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "property_listings": {
-      "rows": 1273,
-      "content_md5": "acf6fd82aa6065fc96470a8719be7ebc"
+      "rows": 1297,
+      "content_md5": "747d9ccc42522a871d55fcabf4744ea4"
     },
     "property_media": {
       "rows": 0,
@@ -1321,8 +1321,8 @@
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "real_estate_projects": {
-      "rows": 686,
-      "content_md5": "4a62e3f2099bb7b87c1b0f035c05dd11"
+      "rows": 698,
+      "content_md5": "a8566f144154446a11c58312bffc04eb"
     },
     "recommendation_business_rules": {
       "rows": 0,
@@ -1581,8 +1581,8 @@
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "unit_economics_snapshots": {
-      "rows": 0,
-      "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
+      "rows": 2,
+      "content_md5": "04ba1d13c86bfae93c0f7af48b13b1d8"
     },
     "unit_holds": {
       "rows": 0,
@@ -1667,12 +1667,12 @@
   },
   "all_table_counts_and_contents_match": true,
   "rollback_preserved_all_tables": true,
-  "dump_sha256": "8725d1ea8697b8b03c2b3a3a0a45520e1bae9352a5cf6a0af681ff120387e8eb",
-  "dump_bytes": 2019355,
-  "dump_artifact": "backups\\v6\\v6_restore_55228c8509f44868a3ae5001fa7bb847.dump",
-  "dump_seconds": 0.558,
-  "restore_seconds": 9.873,
-  "total_seconds": 16.396,
+  "dump_sha256": "0123d35f1429ee258e158fe8c82cab19cfcd9c928196c7f601ae4a7100b5c9ee",
+  "dump_bytes": 2027811,
+  "dump_artifact": "backups\\v6\\v6_restore_f461571abb7645fdb3290a4359dce211.dump",
+  "dump_seconds": 0.641,
+  "restore_seconds": 11.657,
+  "total_seconds": 18.405,
   "dump_warnings": "",
   "snapshot": "pg_export_snapshot shared with pg_dump --snapshot",
   "scope": "Logical custom-format backup, separate local database restore, all public table row counts/content hashes and clone transaction rollback",

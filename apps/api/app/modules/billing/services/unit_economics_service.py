@@ -1,197 +1,91 @@
-"""
-WefyLabs Canonical Unit Economics & Financial Intelligence Service
-==================================================================
-Computes exact per-tenant financial metrics with complete provenance:
-- MRR / ARR
-- Gross & Net Revenue
-- Payment fees, AI costs, WhatsApp messaging costs, storage costs
-- Gross Profit & Gross Margin %
-- Persists durable UnitEconomicsSnapshot and bridges with Build 09 UnitEconomicsRecord.
-"""
+"""Recorded billing components; missing FX/charge coverage never becomes measured profit."""
 from __future__ import annotations
 
 import uuid
-import logging
-from datetime import datetime, timezone
+from datetime import UTC,datetime,timedelta
 from decimal import Decimal
-from typing import Dict, Any, Optional
 
-from sqlalchemy import select, and_, func
-from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy.orm import selectinload
+from sqlalchemy import func,select
 
-from app.models.billing_models import (
-    Invoice as CanonicalInvoice,
-    CostEvent,
-    CreditLedgerEntry,
-    CreditEntryType,
-    UnitEconomicsSnapshot,
-    Subscription as CanonicalSubscription,
-    PlanVersion,
-    PlanInterval,
-    CanonicalInvoiceStatus,
-)
-from app.models.payment_models import PaymentRefund, RefundStatus
-from app.modules.billing.domain.money import Money
-
-logger = logging.getLogger("wefylabs.billing.unit_economics")
-
-# Standard fixed reference conversion rate for reporting
-USD_TO_INR_RATE = Decimal("83.50")
+from app.models.billing_models import Invoice,CostEvent,CreditLedgerEntry,CreditEntryType,UnitEconomicsSnapshot
+from app.models.organization import Organization
+from app.models.payment_models import PaymentRefund,RefundStatus
+from app.modules.billing.domain.money import CURRENCY_EXPONENTS
 
 
 class UnitEconomicsService:
-    """
-    Computes and audits unit economics for organizations.
-    """
+    def __init__(self,db):self.db=db
 
-    def __init__(self, db: AsyncSession) -> None:
-        self.db = db
+    async def compute_snapshot(self,organization_id,period_start,period_end,reporting_currency=None):
+        org_id=uuid.UUID(str(organization_id))
+        if any(not isinstance(x,datetime) or x.utcoffset() is None for x in (period_start,period_end)):
+            raise ValueError('Financial periods require explicit timezone offsets.')
+        start,end=period_start.astimezone(UTC),period_end.astimezone(UTC)
+        if not start<end or end-start>timedelta(days=366):raise ValueError('Select a positive financial period of at most366days.')
+        org=await self.db.scalar(select(Organization).where(Organization.id==org_id,Organization.deleted_at.is_(None)))
+        if org is None:raise ValueError('Organization is unavailable.')
+        currency=reporting_currency or org.reporting_currency_code
+        if not isinstance(currency,str) or len(currency)!=3 or not currency.isascii() or not currency.isalpha():
+            raise ValueError('An explicit three-letter reporting currency is required.')
+        currency=currency.upper();missing_fx=[];invalid=0;components={}
 
-    async def compute_snapshot(
-        self,
-        organization_id: uuid.UUID,
-        period_start: datetime,
-        period_end: datetime,
-        reporting_currency: str = "INR"
-    ) -> UnitEconomicsSnapshot:
-        """
-        Computes financial snapshot for an organization within a time window.
-        """
-        currency = reporting_currency.upper()
+        def native(rows,label,minor=False):
+            nonlocal invalid
+            total=Decimal(0);valid=True;original={}
+            for code,amount,minimum,count in rows:
+                try:
+                    amount=Decimal(amount);minimum=Decimal(minimum)
+                    if not amount.is_finite() or not minimum.is_finite() or minimum<0:raise ValueError('Invalid recorded amount')
+                except (ValueError,TypeError,ArithmeticError):
+                    invalid+=count;valid=False;continue
+                if minor:
+                    if code not in CURRENCY_EXPONENTS:
+                        missing_fx.append({'component':label,'currency':code,'reason':'MINOR_UNIT_EXPONENT_UNVERIFIED'})
+                        valid=False;continue
+                    amount/=Decimal(10)**CURRENCY_EXPONENTS[code]
+                original[code or 'UNKNOWN']=str(amount)
+                if code!=currency:
+                    missing_fx.append({'component':label,'currency':code,'reporting_currency':currency,'reason':'NO_DATED_FX_EVIDENCE'})
+                    valid=False
+                else:total+=amount
+            components[label]=original
+            return total if valid else None
 
-        # 1. Gross Revenue (invoices paid in this window)
-        stmt_inv = select(func.coalesce(func.sum(CanonicalInvoice.amount_paid), Decimal("0.0"))).where(
-            and_(
-                CanonicalInvoice.organization_id == organization_id,
-                CanonicalInvoice.paid_at >= period_start,
-                CanonicalInvoice.paid_at < period_end,
-            )
-        )
-        gross_revenue = (await self.db.execute(stmt_inv)).scalar() or Decimal("0.0")
-
-        # 2. Refunds in this window
-        org_str = str(organization_id)
-        stmt_ref = select(func.coalesce(func.sum(PaymentRefund.amount), 0)).where(
-            and_(
-                PaymentRefund.organization_id == org_str,
-                PaymentRefund.status == RefundStatus.REFUNDED.value,
-                PaymentRefund.created_at >= period_start,
-                PaymentRefund.created_at < period_end,
-            )
-        )
-        refunds_paise = (await self.db.execute(stmt_ref)).scalar() or 0
-        refunds = Decimal(refunds_paise) / Decimal("100.0")  # Convert paise to INR
-
-        # 3. Credits applied in this window
-        stmt_cred = select(func.coalesce(func.sum(CreditLedgerEntry.amount), Decimal("0.0"))).where(
-            and_(
-                CreditLedgerEntry.organization_id == organization_id,
-                CreditLedgerEntry.entry_type == CreditEntryType.CREDIT_APPLIED.value,
-                CreditLedgerEntry.created_at >= period_start,
-                CreditLedgerEntry.created_at < period_end,
-            )
-        )
-        credits_applied = (await self.db.execute(stmt_cred)).scalar() or Decimal("0.0")
-
-        net_revenue = max(Decimal("0.0"), gross_revenue - refunds - credits_applied)
-
-        # 4. Variable Costs from CostEvent ledger
-        stmt_costs = (
-            select(
-                CostEvent.service,
-                CostEvent.currency,
-                func.sum(CostEvent.total_cost).label("service_cost")
-            )
-            .where(
-                and_(
-                    CostEvent.organization_id == organization_id,
-                    CostEvent.occurred_at >= period_start,
-                    CostEvent.occurred_at < period_end,
-                )
-            )
-            .group_by(CostEvent.service, CostEvent.currency)
-        )
-        cost_rows = (await self.db.execute(stmt_costs)).all()
-
-        ai_cost = Decimal("0.0")
-        messaging_cost = Decimal("0.0")
-        payment_fees = Decimal("0.0")
-        storage_cost = Decimal("0.0")
-        other_cost = Decimal("0.0")
-
-        for r in cost_rows:
-            raw_c = Decimal(str(r.service_cost or 0))
-            # Convert USD to INR if reporting in INR
-            converted_cost = raw_c * USD_TO_INR_RATE if r.currency == "USD" and currency == "INR" else raw_c
-
-            if r.service == "AI":
-                ai_cost += converted_cost
-            elif r.service in ("WHATSAPP", "MESSAGING"):
-                messaging_cost += converted_cost
-            elif r.service == "PAYMENT_FEES":
-                payment_fees += converted_cost
-            elif r.service == "STORAGE":
-                storage_cost += converted_cost
-            else:
-                other_cost += converted_cost
-
-        total_variable_cost = ai_cost + messaging_cost + payment_fees + storage_cost + other_cost
-        gross_profit = net_revenue - total_variable_cost
-
-        gross_margin_pct = Decimal("0.0")
-        if net_revenue > Decimal("0.0"):
-            gross_margin_pct = ((gross_profit / net_revenue) * Decimal("100.0")).quantize(Decimal("0.01"))
-
-        # 5. MRR / ARR from Active Subscription
-        stmt_sub = (
-            select(CanonicalSubscription)
-            .where(CanonicalSubscription.organization_id == organization_id)
-            .options(selectinload(CanonicalSubscription.plan_version))
-            .order_by(CanonicalSubscription.created_at.desc())
-        )
-        active_sub = (await self.db.execute(stmt_sub)).scalars().first()
-
-        mrr = Decimal("0.0")
-        if active_sub and active_sub.plan_version:
-            plan_price = active_sub.plan_version.price
-            if active_sub.plan_version.interval == PlanInterval.ANNUAL.value:
-                mrr = (plan_price / Decimal("12.0")).quantize(Decimal("0.01"))
-            else:
-                mrr = plan_price
-
-        arr = (mrr * Decimal("12.0")).quantize(Decimal("0.01"))
-
-        snapshot = UnitEconomicsSnapshot(
-            organization_id=organization_id,
-            period_start=period_start,
-            period_end=period_end,
-            currency=currency,
-            mrr=mrr,
-            arr=arr,
-            gross_revenue=gross_revenue,
-            net_revenue=net_revenue,
-            refunds=refunds,
-            credits=credits_applied,
-            payment_fees=payment_fees,
-            ai_cost=ai_cost,
-            messaging_cost=messaging_cost,
-            storage_cost=storage_cost,
-            other_cost=other_cost,
-            total_variable_cost=total_variable_cost,
-            gross_profit=gross_profit,
-            gross_margin_pct=gross_margin_pct,
-            data_quality_notes={
-                "usd_to_inr_exchange_rate": str(USD_TO_INR_RATE),
-                "source": "canonical_billing_and_cost_ledger",
-            }
-        )
-        self.db.add(snapshot)
-        await self.db.commit()
-        await self.db.refresh(snapshot)
-
-        logger.info(
-            f"[UnitEconomics] Org {organization_id}: NetRev={net_revenue}, Costs={total_variable_cost}, "
-            f"GrossProfit={gross_profit} ({gross_margin_pct}%), MRR={mrr}"
-        )
+        invoices=(await self.db.execute(select(Invoice.currency,func.sum(Invoice.amount_paid),func.min(Invoice.amount_paid),
+            func.count(Invoice.id)).where(Invoice.organization_id==org_id,Invoice.status=='PAID',Invoice.paid_at>=start,
+                Invoice.paid_at<end).group_by(Invoice.currency))).all()
+        gross=native(invoices,'paid_invoice_amounts')
+        undated=await self.db.scalar(select(func.count(Invoice.id)).where(Invoice.organization_id==org_id,
+            Invoice.status=='PAID',Invoice.paid_at.is_(None))) or 0
+        if undated:gross=None
+        refunds=(await self.db.execute(select(PaymentRefund.currency,func.sum(PaymentRefund.amount),func.min(PaymentRefund.amount),
+            func.count(PaymentRefund.id)).where(PaymentRefund.organization_id==str(org_id),
+                PaymentRefund.status==RefundStatus.REFUNDED.value,PaymentRefund.created_at>=start,
+                PaymentRefund.created_at<end).group_by(PaymentRefund.currency))).all()
+        refund=native(refunds,'recorded_refunds',minor=True)
+        credits=(await self.db.execute(select(CreditLedgerEntry.currency,func.sum(CreditLedgerEntry.amount),
+            func.min(CreditLedgerEntry.amount),func.count(CreditLedgerEntry.id)).where(CreditLedgerEntry.organization_id==org_id,
+                CreditLedgerEntry.entry_type==CreditEntryType.CREDIT_APPLIED.value,CreditLedgerEntry.created_at>=start,
+                CreditLedgerEntry.created_at<end).group_by(CreditLedgerEntry.currency))).all()
+        credit=native(credits,'recorded_credit_applications')
+        # Credit applications may already be included in invoice amount_paid;
+        # do not subtract the same allocation twice without cash/credit evidence.
+        net=gross-refund if gross is not None and refund is not None and credit==0 else None
+        costs=(await self.db.execute(select(CostEvent.cost_status,CostEvent.currency,func.count(CostEvent.id)).where(
+            CostEvent.organization_id==org_id,CostEvent.occurred_at>=start,CostEvent.occurred_at<end)
+            .group_by(CostEvent.cost_status,CostEvent.currency))).all()
+        notes={'source':'RECORDED_BILLING_COMPONENTS; NOT_PAYMENT_OR_COST_RECONCILIATION',
+            'original_currency_components':components,'missing_fx':missing_fx,'invalid_amount_records':invalid,
+            'undated_paid_invoices':undated,'cash_reconciliation':'UNVERIFIED','cost_coverage':'UNVERIFIED',
+            'cost_event_counts':[{'status':r[0],'currency':r[1],'count':r[2]} for r in costs],
+            'refund_basis':'REFUNDED rows by record created_at; not independently verified settlement time',
+            'credit_allocation_status':'UNRESOLVED' if credit!=0 else 'NO_RECORDED_CREDIT_APPLICATION',
+            'limitations':['No default FX rate or cross-currency addition.',
+                'Plan prices/registered users are not collected MRR or ARR.',
+                'Missing, estimated or declared costs cannot establish total expenses, profit or margin.']}
+        snapshot=UnitEconomicsSnapshot(organization_id=org_id,period_start=start,period_end=end,currency=currency,
+            mrr=None,arr=None,gross_revenue=gross,net_revenue=net,refunds=refund,credits=credit,
+            payment_fees=None,ai_cost=None,messaging_cost=None,storage_cost=None,other_cost=None,
+            total_variable_cost=None,gross_profit=None,gross_margin_pct=None,evidence_status='RECORDED_ONLY',data_quality_notes=notes)
+        self.db.add(snapshot);await self.db.flush()
         return snapshot

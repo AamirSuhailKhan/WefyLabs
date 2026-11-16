@@ -9,8 +9,6 @@ from typing import Any, Dict, List, Optional
 
 from app.modules.ai_agent.llm_router.base_adapter import BaseLLMAdapter, LLMResponse
 
-# Cost per 1000 tokens (USD) — update as pricing changes
-_COST_PER_1K = {"gpt-4o": {"input": 0.005, "output": 0.015}}
 
 
 class OpenAIAdapter(BaseLLMAdapter):
@@ -90,18 +88,16 @@ class OpenAIAdapter(BaseLLMAdapter):
                 parsed_tools.append({"name": tc.function.name, "arguments": args})
 
         usage = response.usage
-        prompt_tok = usage.prompt_tokens if usage else 0
-        comp_tok = usage.completion_tokens if usage else 0
-        cost_map = _COST_PER_1K.get(self._model, {"input": 0.005, "output": 0.015})
-        cost = (prompt_tok / 1000) * cost_map["input"] + (comp_tok / 1000) * cost_map["output"]
+        prompt_tok = getattr(usage,"prompt_tokens",None) if usage else None
+        comp_tok = getattr(usage,"completion_tokens",None) if usage else None
 
         return LLMResponse(
             content=content,
             tool_calls=parsed_tools,
             prompt_tokens=prompt_tok,
             completion_tokens=comp_tok,
-            total_tokens=prompt_tok + comp_tok,
-            cost_usd=cost,
+            total_tokens=getattr(usage,"total_tokens",None) if usage else None,
+            cost_usd=None,
             latency_ms=latency_ms,
             provider=self.provider_name,
             model=self._model,

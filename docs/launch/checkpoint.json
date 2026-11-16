@@ -2,10 +2,10 @@
   "base_sha": "1179b24e2ea2613fcfe72837b809bbd1c41879a6",
   "branch": "launch/v6-hardening",
   "release": "L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED",
-  "current_task": "Model/cost unknown evidence schema and SDK budget/ambiguous-retry enforcement; operator truth locally verified",
-  "next_command": "Add model/cost unknown-evidence regression tests; implement guarded0062migration using verified0061backup",
+  "current_task": "Conservative model timeout/retry and paid handoff budget enforcement",
+  "next_command": "Reproduce timeout duplicate-attempt and unbudgeted direct-adapter paths; fence and verify",
   "authorization": "V6 local implementation adopted by user; external actions excluded",
-  "local_database": "Owned pinned persistent PostgreSQL16+pgvector at0061;413models/414tables;493schema differences; Redis7.4.10 persistent; no demo processes.",
-  "last_verified": "Export79cf156:203PG/26browser/130frontend specs. Atomic bundle309650f:11PG/29billing. Operator/scaling11PG/56existing pass; fake controls now501/feed503.0061backup414table fingerprints and clone rollback verified; no demo processes.",
+  "local_database": "Owned pinned persistent PostgreSQL16+pgvector at0062;413models/414tables;493legacy differences; defaults unexamined; Redis7.4.10; no demo processes",
+  "last_verified": "Cost increment:242combined PG;17cost evidence;269related backend;0062fresh/empty/legacy/populated guard;414table pre0062restore hashes and rollback match. Model/provider budgets and full backend open.",
   "running_checks": []
 }

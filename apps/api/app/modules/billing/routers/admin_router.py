@@ -19,22 +19,21 @@ import uuid
 import logging
 from datetime import datetime, timezone, timedelta
 from decimal import Decimal
-from typing import Dict, Any, List, Optional
+from typing import Optional
 from pydantic import BaseModel, Field
 
-from fastapi import APIRouter, Depends, HTTPException, status, Request
-from sqlalchemy import select, and_, desc, func
+from fastapi import APIRouter, Depends, status, Response, Query, HTTPException
+from sqlalchemy import select, func
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.dependencies import get_db, require_super_admin
 from app.models.broker import Broker
+from app.models.organization import Organization
 from app.models.billing_models import (
     BillingAccount,
     Subscription as CanonicalSubscription,
     Invoice as CanonicalInvoice,
-    CreditLedgerEntry,
-    BillingAdjustment,
     AdjustmentType,
     PlanVersion,
 )
@@ -176,15 +175,20 @@ async def admin_trigger_reconciliation(
 
 @admin_router.get("/unit-economics/{organization_id}", status_code=status.HTTP_200_OK)
 async def admin_get_unit_economics(
-    organization_id: str,
-    days: int = 30,
+    organization_id: uuid.UUID,
+    response: Response,
+    currency: str = Query(...,min_length=3,max_length=3,pattern="^[A-Za-z]{3}$"),
+    days: int = Query(30,ge=1,le=366),
     db: AsyncSession = Depends(get_db),
     admin: Broker = Depends(require_super_admin),
 ):
     """
-    Computes exact unit economics snapshot (MRR, gross revenue, direct costs, margin) for a tenant.
+    Records native billing components with explicit reconciliation and FX gaps.
     """
-    org_uuid = uuid.UUID(organization_id)
+    org_uuid = organization_id
+    organization=await db.scalar(select(Organization.id).where(
+        Organization.id==org_uuid,Organization.deleted_at.is_(None)))
+    if organization is None:raise HTTPException(404,'Organization is unavailable.')
     now = datetime.now(timezone.utc)
     period_start = now - timedelta(days=days)
 
@@ -193,30 +197,35 @@ async def admin_get_unit_economics(
         organization_id=org_uuid,
         period_start=period_start,
         period_end=now,
-        reporting_currency="INR"
+        reporting_currency=currency
     )
 
+    await db.commit()
+    response.headers["Cache-Control"]="no-store"
+    def amount(value):return str(value) if value is not None else None
     return {
-        "organization_id": organization_id,
+        "organization_id": str(organization_id),
+        "evidence_status": snapshot.evidence_status,
+        "data_quality_notes": snapshot.data_quality_notes,
         "period_start": snapshot.period_start.isoformat(),
         "period_end": snapshot.period_end.isoformat(),
         "currency": snapshot.currency,
-        "mrr": str(snapshot.mrr),
-        "arr": str(snapshot.arr),
-        "gross_revenue": str(snapshot.gross_revenue),
-        "net_revenue": str(snapshot.net_revenue),
-        "refunds": str(snapshot.refunds),
-        "credits": str(snapshot.credits),
+        "mrr": amount(snapshot.mrr),
+        "arr": amount(snapshot.arr),
+        "gross_revenue": amount(snapshot.gross_revenue),
+        "net_revenue": amount(snapshot.net_revenue),
+        "refunds": amount(snapshot.refunds),
+        "credits": amount(snapshot.credits),
         "variable_costs": {
-            "ai_cost": str(snapshot.ai_cost),
-            "messaging_cost": str(snapshot.messaging_cost),
-            "payment_fees": str(snapshot.payment_fees),
-            "storage_cost": str(snapshot.storage_cost),
-            "other_cost": str(snapshot.other_cost),
-            "total_variable_cost": str(snapshot.total_variable_cost),
+            "ai_cost": amount(snapshot.ai_cost),
+            "messaging_cost": amount(snapshot.messaging_cost),
+            "payment_fees": amount(snapshot.payment_fees),
+            "storage_cost": amount(snapshot.storage_cost),
+            "other_cost": amount(snapshot.other_cost),
+            "total_variable_cost": amount(snapshot.total_variable_cost),
         },
-        "gross_profit": str(snapshot.gross_profit),
-        "gross_margin_pct": str(snapshot.gross_margin_pct),
+        "gross_profit": amount(snapshot.gross_profit),
+        "gross_margin_pct": amount(snapshot.gross_margin_pct),
     }
 
 

@@ -10,7 +10,6 @@ Migrated from deprecated google-generativeai 0.8.x to google-genai 2.x.
 """
 from __future__ import annotations
 
-import json
 import time
 import logging
 import os
@@ -20,20 +19,6 @@ from app.modules.ai_agent.llm_router.base_adapter import BaseLLMAdapter, LLMResp
 
 logger = logging.getLogger("wefylabs.llm.google")
 
-_COST_PER_1K = {
-    # Gemini 3.x pricing (Current 2026 official pay-as-you-go list rates: USD per 1K tokens)
-    "gemini-3.8-flash": {"input": 0.00075, "output": 0.00375},
-    "gemini-3.6-flash": {"input": 0.00075, "output": 0.00375},
-    "gemini-3.7-flash": {"input": 0.00075, "output": 0.00375},
-    # Gemini 2.5 series (USD per 1K tokens)
-    "gemini-2.5-flash": {"input": 0.000075, "output": 0.0003},
-    "gemini-2.5-pro": {"input": 0.00125, "output": 0.005},
-    # Retired / legacy variants mapped for cost tracking
-    "gemini-2.0-flash": {"input": 0.000075, "output": 0.0003},
-    "gemini-2.0-flash-lite": {"input": 0.000038, "output": 0.00015},
-    "gemini-3.5-flash": {"input": 0.00150, "output": 0.0090},
-    "gemini-3.1-pro": {"input": 0.00125, "output": 0.005},
-}
 
 # Only aliases for model identifiers which are not a supported stable text target.
 # Supported IDs (including gemini-2.5-flash and gemini-3.8-flash) are deliberately
@@ -61,7 +46,6 @@ def _convert_tools_to_genai(tools: List[Dict[str, Any]]) -> List[Any]:
     if not tools:
         return []
     try:
-        from google import genai  # type: ignore
         from google.genai import types as gtypes  # type: ignore
 
         declarations = []
@@ -281,10 +265,8 @@ class GoogleAdapter(BaseLLMAdapter):
 
         # ── Token usage + cost tracking ───────────────────────────────────────
         usage = getattr(response, "usage_metadata", None)
-        in_tok = getattr(usage, "prompt_token_count", 0) or 0
-        out_tok = getattr(usage, "candidates_token_count", 0) or 0
-        cost_map = _COST_PER_1K.get(self._model, {"input": 0.00125, "output": 0.005})
-        cost = (in_tok / 1000) * cost_map["input"] + (out_tok / 1000) * cost_map["output"]
+        in_tok = getattr(usage, "prompt_token_count", None)
+        out_tok = getattr(usage, "candidates_token_count", None)
 
         # ── Determine finish reason ───────────────────────────────────────────
         candidates = getattr(response, "candidates", []) or []
@@ -301,8 +283,8 @@ class GoogleAdapter(BaseLLMAdapter):
                 content="",
                 prompt_tokens=in_tok,
                 completion_tokens=out_tok,
-                total_tokens=in_tok + out_tok,
-                cost_usd=cost,
+                total_tokens=getattr(usage,"total_token_count",None),
+                cost_usd=None,
                 latency_ms=latency_ms,
                 provider=self.provider_name,
                 model=self._model,
@@ -321,8 +303,8 @@ class GoogleAdapter(BaseLLMAdapter):
             tool_calls=extracted_tool_calls,
             prompt_tokens=in_tok,
             completion_tokens=out_tok,
-            total_tokens=in_tok + out_tok,
-            cost_usd=cost,
+            total_tokens=getattr(usage,"total_token_count",None),
+            cost_usd=None,
             latency_ms=latency_ms,
             provider=self.provider_name,
             model=self._model,

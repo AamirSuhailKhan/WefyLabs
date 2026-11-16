@@ -80,16 +80,16 @@ class AzureOpenAIAdapter(BaseLLMAdapter):
                 parsed_tools.append({"name": tc.function.name, "arguments": args})
 
         usage = response.usage
-        in_tok = usage.prompt_tokens if usage else 0
-        out_tok = usage.completion_tokens if usage else 0
+        in_tok = getattr(usage,"prompt_tokens",None) if usage else None
+        out_tok = getattr(usage,"completion_tokens",None) if usage else None
 
         return LLMResponse(
             content=content,
             tool_calls=parsed_tools,
             prompt_tokens=in_tok,
             completion_tokens=out_tok,
-            total_tokens=in_tok + out_tok,
-            cost_usd=0.0,  # Azure billing is handled separately
+            total_tokens=getattr(usage,"total_tokens",None) if usage else None,
+            cost_usd=None,  # No charge evidence is returned by this completion API
             latency_ms=latency_ms,
             provider=self.provider_name,
             model=self._deployment,

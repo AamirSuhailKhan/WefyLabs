@@ -367,8 +367,11 @@ async def test_invoice_engine_generation_and_math(db: AsyncSession):
 
 @pytest.mark.asyncio
 async def test_cost_ledger_and_unit_economics_computation(db: AsyncSession):
-    """Verifies cost logging and unit economics gross profit / margin calculation."""
+    """Recorded native revenue survives; declared costs cannot prove profit."""
+    from app.models.organization import Organization
     org_id = uuid.uuid4()
+    db.add(Organization(id=org_id,name='Synthetic billing evidence',slug='cost-evidence-'+org_id.hex))
+    await db.flush()
     cat_service = CatalogService(db)
     await cat_service.ensure_default_catalog_seeded()
 
@@ -420,10 +423,16 @@ async def test_cost_ledger_and_unit_economics_computation(db: AsyncSession):
 
     assert snapshot.gross_revenue == Decimal("5000.0000")
     assert snapshot.net_revenue == Decimal("5000.0000")
-    assert snapshot.ai_cost > Decimal("0.0")
-    assert snapshot.messaging_cost > Decimal("0.0")
-    assert snapshot.gross_profit > Decimal("0.0")
-    assert snapshot.gross_margin_pct > Decimal("90.0")  # Healthy margin expected
+    assert snapshot.ai_cost is None
+    assert snapshot.messaging_cost is None
+    assert snapshot.gross_profit is None
+    assert snapshot.gross_margin_pct is None
+    assert snapshot.mrr is None and snapshot.arr is None
+    assert snapshot.evidence_status == 'RECORDED_ONLY'
+    assert snapshot.data_quality_notes['cost_coverage'] == 'UNVERIFIED'
+    events=(await db.execute(select(CostEvent).where(CostEvent.organization_id==org_id))).scalars().all()
+    assert {event.cost_status for event in events} == {'ESTIMATED','DECLARED_UNVERIFIED'}
+    assert sum(event.total_cost for event in events) == Decimal('.55')
 
 
 # ─── 9. BILLING RECONCILIATION AUDIT TESTS ───────────────────────────────────

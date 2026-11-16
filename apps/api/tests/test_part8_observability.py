@@ -99,7 +99,7 @@ def test_prometheus_metrics_export():
     assert "db_slow_queries_total 1" in exported
     assert "redis_cache_hits_total 1" in exported
     assert 'ai_prompt_tokens_total{organization_id="org-enterprise-1"} 500' in exported
-    assert 'ai_cost_usd_total{organization_id="org-enterprise-1"} 0.002500' in exported
+    assert 'ai_declared_cost_usd_total{organization_id="org-enterprise-1"} 0.002500000000' in exported
 
 
 # ─── Circuit Breaker Reliability Tests ─────────────────────────────────────────

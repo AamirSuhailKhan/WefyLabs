@@ -1,4 +1,4 @@
-"""Fresh/empty quota migration roundtrip and populated downgrade refusal on a new owned clone."""
+"""Fresh/empty migration roundtrip and populated refusal on a new marked clone."""
 import argparse
 import asyncio
 import hashlib
@@ -19,6 +19,8 @@ from safe_runtime import clean_environment,install_guard
 
 ROOT=Path(__file__).resolve().parents[2]
 OUT=ROOT/'docs/launch/evidence'
+CASES={'quota':('0061_quota_reservations','0060_visit_response_evidence','quota-reservation-migration'),
+       'cost-evidence':('0062_unknown_cost_evidence','0061_quota_reservations','cost-evidence-migration')}
 
 
 async def snapshot():
@@ -54,7 +56,43 @@ async def populate_guard():
     finally:await engine.dispose()
 
 
-def child(database_name):
+async def seed_legacy_costs():
+    import asyncpg
+    connection=await asyncpg.connect(os.environ['DATABASE_URL'].replace('postgresql+asyncpg://','postgresql://'))
+    try:
+        org=uuid.uuid4()
+        # Raw legacy columns deliberately bypass the new ORM defaults. Preserve
+        # both a historical zero and a non-finite legacy number without recoding.
+        await connection.execute("""INSERT INTO ai_request_records
+            (id,organization_id,feature,task_type,model,provider,input_tokens,output_tokens,latency_ms,cost,
+             status,retrieval_count,tool_count,human_override)
+            VALUES ($1,$2,'synthetic_migration','completion','synthetic','UNKNOWN',0,0,0,0,'FAILED',0,0,false)""",
+            uuid.uuid4(),org)
+        await connection.execute("""INSERT INTO cost_events
+            (id,organization_id,service,vendor,unit,quantity,unit_cost,total_cost,currency,occurred_at,metadata_payload)
+            VALUES ($1,$2,'SYNTHETIC','UNKNOWN','TOKENS',0,0,'NaN','USD',now(),'{}'::jsonb)""",uuid.uuid4(),org)
+    finally:await connection.close()
+
+
+async def verify_cost_evidence():
+    import asyncpg
+    connection=await asyncpg.connect(os.environ['DATABASE_URL'].replace('postgresql+asyncpg://','postgresql://'))
+    try:
+        row=await connection.fetchrow('SELECT cost,input_tokens,cost_status,usage_status FROM ai_request_records')
+        cost=await connection.fetchrow('SELECT total_cost::text,cost_status FROM cost_events')
+        if tuple(row)!=(0.0,0,'LEGACY_UNVERIFIED','LEGACY_UNVERIFIED') or tuple(cost)!=('NaN','LEGACY_UNVERIFIED'):
+            raise RuntimeError('Historical cost values or provenance changed unexpectedly.')
+        await connection.execute("""INSERT INTO ai_request_records
+            (id,organization_id,feature,task_type,model,provider,status,retrieval_count,tool_count,human_override)
+            VALUES ($1,$2,'synthetic_unknown','completion','synthetic','UNKNOWN','FAILED',0,0,false)""",
+            uuid.uuid4(),uuid.uuid4())
+        row=await connection.fetchrow("SELECT cost,input_tokens,cost_status,usage_status FROM ai_request_records WHERE feature='synthetic_unknown'")
+        if tuple(row)!=(None,None,'UNKNOWN','UNKNOWN'):
+            raise RuntimeError('New unobserved values did not remain null and UNKNOWN.')
+    finally:await connection.close()
+
+
+def child(database_name,case):
     install_guard();sys.path.insert(0,str(ROOT/'apps/api'))
     runtime=json.loads((ROOT/'docs/launch/runtime.local.json').read_text(encoding='utf-8'))
     original=urlsplit(runtime['database_url']);target=urlsplit(os.environ['DATABASE_URL'])
@@ -70,24 +108,33 @@ def child(database_name):
     config=Config(str(ROOT/'apps/api/alembic.ini'))
     config.set_main_option('script_location',str(ROOT/'apps/api/alembic'))
     identity=source_identity()
-    command.upgrade(config,'head')
+    expected,prior,filename=CASES[case]
+    command.upgrade(config,expected)
     fresh,head=asyncio.run(snapshot())
-    if head!='0061_quota_reservations' or 'entitlement_reservations' not in fresh:
-        raise RuntimeError('Fresh quota migration did not reach the expected head.')
-    command.downgrade(config,'0060_visit_response_evidence')
+    if head!=expected or 'entitlement_reservations' not in fresh:
+        raise RuntimeError('Fresh migration did not reach the expected head.')
+    command.downgrade(config,prior)
     previous,prior_head=asyncio.run(snapshot())
-    if 'entitlement_reservations' in previous or prior_head!='0060_visit_response_evidence':
-        raise RuntimeError('Empty quota migration did not downgrade correctly.')
-    command.upgrade(config,'head')
+    if prior_head!=prior or (case=='quota' and 'entitlement_reservations' in previous):
+        raise RuntimeError('Empty migration did not downgrade correctly.')
+    if case=='cost-evidence':
+        command.upgrade(config,expected)
+        empty_reupgraded,empty_head=asyncio.run(snapshot())
+        if empty_head!=expected or len(empty_reupgraded)!=len(fresh):
+            raise RuntimeError('Empty cost migration did not re-upgrade correctly.')
+        command.downgrade(config,prior)
+        asyncio.run(seed_legacy_costs())
+    command.upgrade(config,expected)
     reupgraded,head=asyncio.run(snapshot())
-    if len(reupgraded)!=len(fresh) or head!='0061_quota_reservations':
-        raise RuntimeError('Empty quota migration did not re-upgrade correctly.')
-    asyncio.run(populate_guard())
+    if len(reupgraded)!=len(fresh) or head!=expected:
+        raise RuntimeError('Migration did not re-upgrade correctly.')
+    if case=='quota':asyncio.run(populate_guard())
+    else:asyncio.run(verify_cost_evidence())
     before,head=asyncio.run(snapshot())
     refused=False
-    try:command.downgrade(config,'0060_visit_response_evidence')
+    try:command.downgrade(config,prior)
     except RuntimeError as error:
-        if 'Destructive downgrade refused.' not in str(error):raise
+        if not any(message in str(error) for message in ('Destructive downgrade refused.','Cannot downgrade populated cost/usage evidence')):raise
         refused=True
     after,after_head=asyncio.run(snapshot())
     if not refused or before!=after or head!=after_head:
@@ -95,18 +142,21 @@ def child(database_name):
     record={**identity,'successful':True,'scope':'New marked local clone only; primary database never downgraded',
         'clone_database':database_name,'fresh_table_count':len(fresh),'prior_table_count':len(previous),
         'migration_head':after_head,'empty_roundtrip_verified':True,'populated_downgrade_refused':True,
+        'legacy_values_preserved_with_unverified_provenance':case=='cost-evidence',
+        'new_unknown_values_remain_null':case=='cost-evidence',
         'all_clone_table_counts_contents_and_head_preserved':True,
         'limits':['No production migration, populated application downgrade or offsite recovery proof.',
                   'Clone retained for inspection; the existing493schema differences are a separate open gate.']}
-    (OUT/'quota-reservation-migration.json').write_text(json.dumps(record,indent=2)+'\n',encoding='utf-8')
+    (OUT/(filename+'.json')).write_text(json.dumps(record,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(record,indent=2))
 
 
 def main():
     sys.stdout.reconfigure(encoding='utf-8')
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--child',action='store_true');parser.add_argument('--database-name');args=parser.parse_args()
-    if args.child:child(args.database_name);return
+    parser.add_argument('--child',action='store_true');parser.add_argument('--database-name')
+    parser.add_argument('--case',choices=CASES,default='quota');args=parser.parse_args()
+    if args.child:child(args.database_name,args.case);return
     if args.database_name:parser.error('Parent always creates a new database; existing targets are refused.')
     start();runtime=json.loads((ROOT/'docs/launch/runtime.local.json').read_text(encoding='utf-8'))
     source=urlsplit(runtime['database_url'])
@@ -124,11 +174,12 @@ def main():
         empty=Path(temp)/'empty.env';empty.write_text('',encoding='utf-8')
         env=dict(clean_environment(),ENV_FILE=str(empty),DATABASE_URL=urlunsplit(source._replace(path='/'+database_name)),
             REDIS_URL=runtime['redis_url'],DATABASE_USE_NULLPOOL='true',V6_MIGRATION_DB_TAG=tag)
-        with (OUT/'quota-reservation-migration.log').open('w',encoding='utf-8') as log:
-            result=subprocess.run([sys.executable,str(Path(__file__).resolve()),'--child','--database-name',database_name],
+        filename=CASES[args.case][2]
+        with (OUT/(filename+'.log')).open('w',encoding='utf-8') as log:
+            result=subprocess.run([sys.executable,str(Path(__file__).resolve()),'--child','--database-name',database_name,'--case',args.case],
                 cwd=ROOT/'apps/api',env=env,stdout=log,stderr=subprocess.STDOUT,timeout=600,check=False)
         if result.returncode:print('Migration probe failed; inspect its ignored local log.')
-        else:print((OUT/'quota-reservation-migration.json').read_text(encoding='utf-8'))
+        else:print((OUT/(filename+'.json')).read_text(encoding='utf-8'))
         raise SystemExit(result.returncode)
 
 

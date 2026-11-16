@@ -1,0 +1,20 @@
+{
+  "commit_sha": "b6c88c509f326859402ffeb22648cd69f43787c5",
+  "source_sha256": "494cb374d7133e330ed95dd4b106fc23c01d53aee3089a9d63e2f5724468397a",
+  "run_at_utc": "2026-11-16T16:04:37.091867+00:00",
+  "successful": true,
+  "scope": "New marked local clone only; primary database never downgraded",
+  "clone_database": "v6_quota_roundtrip_950e8642c8534834bf8129ff528739bf",
+  "fresh_table_count": 414,
+  "prior_table_count": 414,
+  "migration_head": "0062_unknown_cost_evidence",
+  "empty_roundtrip_verified": true,
+  "populated_downgrade_refused": true,
+  "legacy_values_preserved_with_unverified_provenance": true,
+  "new_unknown_values_remain_null": true,
+  "all_clone_table_counts_contents_and_head_preserved": true,
+  "limits": [
+    "No production migration, populated application downgrade or offsite recovery proof.",
+    "Clone retained for inspection; the existing493schema differences are a separate open gate."
+  ]
+}

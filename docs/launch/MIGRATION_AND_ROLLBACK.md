@@ -36,3 +36,10 @@ The owned local primary is at0061_quota_reservations:413model/414public tables.4
 Run `python scripts/launch/migration_roundtrip.py` for a new ownership-marked clone. It performs full fresh bootstrap, empty0061->0060->0061roundtrip, creates real synthetic budget evidence, attempts populated downgrade and requires refusal with every table fingerprint/head preserved. It never downgrades the primary and retains the clone. Current proof:evidence/quota-reservation-migration.json. Any populated quota ledger must use a reviewed forward fix or independently verified restore; destructive downgrade is refused.
 
 Current graceful service-restart evidence includes all414tables and locally fsynced Redis probe at0061. This is not a power-loss/offsite or full Celery recovery proof. Fresh PostgreSQL/Redis setup now pins cached image digests. Runtime credentials and dumps remain ignored and must not be printed or staged.
+
+
+##0062 unknown cost/usage evidence
+
+The owned primary is now0062_unknown_cost_evidence. Run `python scripts/launch/migration_roundtrip.py --case cost-evidence` to create a new marked clone only. It proves fresh bootstrap, empty0062->0061->0062, legacy0/NaN incremental preservation with LEGACY_UNVERIFIED labels, future NULL/UNKNOWN defaults, and refusal of populated downgrade with all clone fingerprints/head unchanged. Proof:evidence/cost-evidence-migration.json. The default quota case now targets0061explicitly rather than a moving head.
+
+Before upgrading the populated primary, independently restored a fresh0061logical backup:414tables, all counts/content hashes match, clone rollback unchanged (restore-drill.json; dump2027811bytes). The retained ignored dump/clone contain synthetic data only. Older proof is archived as restore-drill-before-cost-evidence.json. Do not downgrade populated cost/usage tables or replace unknown amounts with zero. Actual offsite/power-loss/complete-worker/deployment recovery and493legacy schema differences/default checks remainOPEN.

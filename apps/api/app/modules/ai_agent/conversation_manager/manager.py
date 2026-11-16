@@ -325,6 +325,8 @@ class ConversationManager:
             completion_tokens=llm_response.completion_tokens,
             total_tokens=llm_response.total_tokens,
             cost_usd=llm_response.cost_usd,
+            cost_status=llm_response.cost_status,
+            usage_status=llm_response.usage_status,
             latency_ms=llm_response.latency_ms,
             success=llm_response.success,
         )

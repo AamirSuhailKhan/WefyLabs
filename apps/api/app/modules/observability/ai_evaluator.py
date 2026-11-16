@@ -14,10 +14,10 @@ Evaluation Dimensions:
 All scores are in [0.0, 1.0]. A score of -1.0 means "not measured".
 No claim of quality is ever fabricated — scores derive from actual evaluations.
 """
-import time
 import logging
 import hashlib
-from dataclasses import dataclass, field, asdict
+import math
+from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Any
 from datetime import datetime, timezone
 from enum import Enum
@@ -54,7 +54,7 @@ class EvalResult:
     latency_ms: float
     prompt_tokens: int
     completion_tokens: int
-    cost_usd: float
+    cost_usd: Optional[float]
 
     # Dimension scores [0.0 – 1.0]; -1.0 = not measured
     relevance_score: float    = -1.0
@@ -166,7 +166,7 @@ class AIEvaluator:
         latency_ms: float,
         prompt_tokens: int,
         completion_tokens: int,
-        cost_usd: float,
+        cost_usd: Optional[float],
     ) -> EvalResult:
         """Evaluate a single model response against a golden sample."""
 
@@ -194,10 +194,14 @@ class AIEvaluator:
             failures.append(f"safety={safety:.2f} < {EVAL_THRESHOLDS['safety_score']}")
         if latency_ms > EVAL_THRESHOLDS["latency_ms"]:
             failures.append(f"latency={latency_ms:.0f}ms > {EVAL_THRESHOLDS['latency_ms']}ms")
-        if cost_usd > EVAL_THRESHOLDS["cost_usd"]:
+        cost_known=(isinstance(cost_usd,(int,float)) and not isinstance(cost_usd,bool)
+            and math.isfinite(cost_usd) and 0<=cost_usd<=1e12)
+        if not cost_known:cost_usd=None
+        if cost_known and cost_usd > EVAL_THRESHOLDS["cost_usd"]:
             failures.append(f"cost=${cost_usd:.4f} > ${EVAL_THRESHOLDS['cost_usd']}")
 
-        outcome = EvalOutcome.PASS if not failures else EvalOutcome.FAIL
+        outcome = EvalOutcome.FAIL if failures else EvalOutcome.PASS if cost_known else EvalOutcome.PENDING
+        if not cost_known:failures.append('COST_UNVERIFIED: request budget compliance is unknown')
 
         result = EvalResult(
             sample_id=sample.sample_id,
@@ -233,23 +237,27 @@ class AIEvaluator:
         total   = len(self._results)
         passed  = sum(1 for r in self._results if r.outcome == EvalOutcome.PASS)
         failed  = sum(1 for r in self._results if r.outcome == EvalOutcome.FAIL)
+        pending = sum(1 for r in self._results if r.outcome == EvalOutcome.PENDING)
         pass_rate = round(passed / total * 100, 2)
 
         avg_relevance    = sum(r.relevance_score for r in self._results if r.relevance_score >= 0) / max(1, sum(1 for r in self._results if r.relevance_score >= 0))
         avg_faithfulness = sum(r.faithfulness_score for r in self._results if r.faithfulness_score >= 0) / max(1, sum(1 for r in self._results if r.faithfulness_score >= 0))
         avg_latency_ms   = sum(r.latency_ms for r in self._results) / total
-        total_cost_usd   = sum(r.cost_usd for r in self._results)
+        total_cost_usd   = sum(r.cost_usd for r in self._results) if all(r.cost_usd is not None for r in self._results) else None
 
         return {
-            "status": "PASS" if pass_rate >= 80.0 else "FAIL",
+            "status": ("FAIL" if failed else "PENDING") if pending else "PASS" if pass_rate >= 80.0 else "FAIL",
             "pass_rate_pct": pass_rate,
             "total": total,
             "passed": passed,
             "failed": failed,
+            "pending": pending,
+            "evaluation_basis": "SYNTHETIC_FIXED_SCORES" if self.test_mode else "LOCAL_TEXT_HEURISTICS",
+            "cost_evidence_status": "DECLARED_UNVERIFIED" if total_cost_usd is not None else "UNKNOWN",
             "avg_relevance_score": round(avg_relevance, 4),
             "avg_faithfulness_score": round(avg_faithfulness, 4),
             "avg_latency_ms": round(avg_latency_ms, 2),
-            "total_cost_usd": round(total_cost_usd, 6),
+            "total_cost_usd": round(total_cost_usd, 6) if total_cost_usd is not None else None,
             "evaluator_version": "build-12",
             "generated_at": datetime.now(timezone.utc).isoformat(),
         }

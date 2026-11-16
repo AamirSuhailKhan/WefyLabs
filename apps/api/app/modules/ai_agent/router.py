@@ -500,7 +500,7 @@ async def get_llm_usage_dashboard(
     tenant: TenantContext = Depends(get_current_tenant),
     db: AsyncSession = Depends(get_db)
 ):
-    """Token usage and USD financial cost breakdown per provider and model. Tenant-scoped."""
+    """Latest recorded usage metadata; unknown rows and account charges remain explicit."""
     result = await db.execute(
         select(LLMUsage)
         .where(LLMUsage.organization_id == tenant.organization_id)
@@ -508,12 +508,15 @@ async def get_llm_usage_dashboard(
         .limit(100)
     )
     records = result.scalars().all()
-    total_cost = sum(r.cost_usd for r in records)
-    total_tokens = sum(r.total_tokens for r in records)
+    known_usage=all(r.usage_status=='PROVIDER_REPORTED' and r.total_tokens is not None for r in records)
+    total_tokens = sum(r.total_tokens for r in records) if records and known_usage else None
     return {
         "organization_id": tenant.organization_id,
         "sample_count": len(records),
-        "total_cost_usd": round(total_cost, 4),
+        "total_cost_usd": None,
+        "cost_evidence_status": "ACCOUNT_CHARGES_UNRECONCILED",
+        "unknown_usage_rows": sum(r.usage_status!='PROVIDER_REPORTED' or r.total_tokens is None for r in records),
+        "scope": "Latest at most100recorded rows; not full-period usage or vendor reconciliation",
         "total_tokens": total_tokens,
         "records": records,
     }

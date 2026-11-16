@@ -8,10 +8,6 @@ from typing import Any, Dict, List, Optional
 
 from app.modules.ai_agent.llm_router.base_adapter import BaseLLMAdapter, LLMResponse
 
-_COST_PER_1K = {
-    "claude-3-5-sonnet-20241022": {"input": 0.003, "output": 0.015},
-    "claude-3-haiku-20240307": {"input": 0.00025, "output": 0.00125},
-}
 
 
 class AnthropicAdapter(BaseLLMAdapter):
@@ -90,18 +86,16 @@ class AnthropicAdapter(BaseLLMAdapter):
             elif block.type == "tool_use":
                 parsed_tools.append({"name": block.name, "arguments": block.input})
 
-        in_tok = response.usage.input_tokens
-        out_tok = response.usage.output_tokens
-        cost_map = _COST_PER_1K.get(self._model, {"input": 0.003, "output": 0.015})
-        cost = (in_tok / 1000) * cost_map["input"] + (out_tok / 1000) * cost_map["output"]
+        in_tok = getattr(response.usage,"input_tokens",None)
+        out_tok = getattr(response.usage,"output_tokens",None)
 
         return LLMResponse(
             content=content,
             tool_calls=parsed_tools,
             prompt_tokens=in_tok,
             completion_tokens=out_tok,
-            total_tokens=in_tok + out_tok,
-            cost_usd=cost,
+            total_tokens=getattr(response.usage,"total_tokens",None),
+            cost_usd=None,
             latency_ms=latency_ms,
             provider=self.provider_name,
             model=self._model,

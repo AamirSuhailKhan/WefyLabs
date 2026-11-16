@@ -18,7 +18,7 @@ from typing import Optional, List, Dict, Any
 
 from sqlalchemy import (
     String, Text, DateTime, Boolean, Integer, Numeric, JSON,
-    Index, UniqueConstraint, ForeignKey, func, CheckConstraint
+    Index, UniqueConstraint, ForeignKey, CheckConstraint
 )
 from sqlalchemy.dialects.postgresql import UUID, JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -658,7 +658,7 @@ class EntitlementReservation(Base):
 
 class CostEvent(Base):
     """
-    Immutable ledger of internal direct variable costs incurred by WefyLabs for an organization.
+    Append-only declared usage and cost evidence; provenance does not imply vendor reconciliation.
     (AI tokens, WhatsApp messages, compute, SMS, email, storage, payment processing fees).
     """
     __tablename__ = "cost_events"
@@ -668,10 +668,11 @@ class CostEvent(Base):
     service: Mapped[str] = mapped_column(String(50), nullable=False, index=True)  # AI, WHATSAPP, PAYMENT_FEES, STORAGE
     vendor: Mapped[str] = mapped_column(String(50), nullable=False)  # OPENAI, ANTHROPIC, META, RAZORPAY, AWS
     unit: Mapped[str] = mapped_column(String(50), nullable=False)  # TOKENS, MESSAGES, TRANSACTIONS, GB_DAY
-    quantity: Mapped[Decimal] = mapped_column(Numeric(precision=18, scale=4), nullable=False)
-    unit_cost: Mapped[Decimal] = mapped_column(MoneyType, nullable=False)
-    total_cost: Mapped[Decimal] = mapped_column(MoneyType, nullable=False)
-    currency: Mapped[str] = mapped_column(String(3), default="USD", nullable=False)
+    quantity: Mapped[Optional[Decimal]] = mapped_column(Numeric(precision=18, scale=4), nullable=True)
+    unit_cost: Mapped[Optional[Decimal]] = mapped_column(Numeric(28,12), nullable=True)
+    total_cost: Mapped[Optional[Decimal]] = mapped_column(Numeric(24,8), nullable=True)
+    currency: Mapped[Optional[str]] = mapped_column(String(3), nullable=True)
+    cost_status: Mapped[str] = mapped_column(String(32), nullable=False, default="UNKNOWN", server_default="UNKNOWN")
     occurred_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, index=True)
     source_reference: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)  # request_id, message_id
     metadata_payload: Mapped[Dict[str, Any]] = mapped_column(JSONBType, default=dict, nullable=False)
@@ -682,10 +683,7 @@ class CostEvent(Base):
 
 
 class UnitEconomicsSnapshot(Base, TimestampMixin):
-    """
-    Computed unit economics snapshot per organization for a given time window.
-    Strictly derived from actual Invoices, Payments, Refunds, and CostEvents.
-    """
+    """Recorded billing components with explicit gaps; not proof of collected revenue or profit."""
     __tablename__ = "unit_economics_snapshots"
 
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
@@ -694,22 +692,23 @@ class UnitEconomicsSnapshot(Base, TimestampMixin):
     period_end: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, index=True)
     currency: Mapped[str] = mapped_column(String(3), default="INR", nullable=False)
 
-    mrr: Mapped[Decimal] = mapped_column(MoneyType, default=Decimal("0.0"), nullable=False)
-    arr: Mapped[Decimal] = mapped_column(MoneyType, default=Decimal("0.0"), nullable=False)
-    gross_revenue: Mapped[Decimal] = mapped_column(MoneyType, default=Decimal("0.0"), nullable=False)
-    net_revenue: Mapped[Decimal] = mapped_column(MoneyType, default=Decimal("0.0"), nullable=False)
-    refunds: Mapped[Decimal] = mapped_column(MoneyType, default=Decimal("0.0"), nullable=False)
-    credits: Mapped[Decimal] = mapped_column(MoneyType, default=Decimal("0.0"), nullable=False)
+    mrr: Mapped[Optional[Decimal]] = mapped_column(MoneyType, nullable=True)
+    arr: Mapped[Optional[Decimal]] = mapped_column(MoneyType, nullable=True)
+    gross_revenue: Mapped[Optional[Decimal]] = mapped_column(MoneyType, nullable=True)
+    net_revenue: Mapped[Optional[Decimal]] = mapped_column(MoneyType, nullable=True)
+    refunds: Mapped[Optional[Decimal]] = mapped_column(MoneyType, nullable=True)
+    credits: Mapped[Optional[Decimal]] = mapped_column(MoneyType, nullable=True)
 
-    payment_fees: Mapped[Decimal] = mapped_column(MoneyType, default=Decimal("0.0"), nullable=False)
-    ai_cost: Mapped[Decimal] = mapped_column(MoneyType, default=Decimal("0.0"), nullable=False)
-    messaging_cost: Mapped[Decimal] = mapped_column(MoneyType, default=Decimal("0.0"), nullable=False)
-    storage_cost: Mapped[Decimal] = mapped_column(MoneyType, default=Decimal("0.0"), nullable=False)
-    other_cost: Mapped[Decimal] = mapped_column(MoneyType, default=Decimal("0.0"), nullable=False)
-    total_variable_cost: Mapped[Decimal] = mapped_column(MoneyType, default=Decimal("0.0"), nullable=False)
+    payment_fees: Mapped[Optional[Decimal]] = mapped_column(MoneyType, nullable=True)
+    ai_cost: Mapped[Optional[Decimal]] = mapped_column(MoneyType, nullable=True)
+    messaging_cost: Mapped[Optional[Decimal]] = mapped_column(MoneyType, nullable=True)
+    storage_cost: Mapped[Optional[Decimal]] = mapped_column(MoneyType, nullable=True)
+    other_cost: Mapped[Optional[Decimal]] = mapped_column(MoneyType, nullable=True)
+    total_variable_cost: Mapped[Optional[Decimal]] = mapped_column(MoneyType, nullable=True)
 
-    gross_profit: Mapped[Decimal] = mapped_column(MoneyType, default=Decimal("0.0"), nullable=False)
-    gross_margin_pct: Mapped[Decimal] = mapped_column(PctType, default=Decimal("0.0"), nullable=False)
+    gross_profit: Mapped[Optional[Decimal]] = mapped_column(MoneyType, nullable=True)
+    gross_margin_pct: Mapped[Optional[Decimal]] = mapped_column(PctType, nullable=True)
+    evidence_status: Mapped[str] = mapped_column(String(32), nullable=False, default="RECORDED_ONLY", server_default="RECORDED_ONLY")
 
     cac: Mapped[Optional[Decimal]] = mapped_column(MoneyType, nullable=True)
     ltv: Mapped[Optional[Decimal]] = mapped_column(MoneyType, nullable=True)

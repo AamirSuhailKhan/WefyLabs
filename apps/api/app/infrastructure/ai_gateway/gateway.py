@@ -14,7 +14,7 @@ from typing import Any, Dict, List, Optional, Union
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.infrastructure.tenancy.scope import as_organization_uuid, require_organization_id
+from app.infrastructure.tenancy.scope import require_organization_id
 from app.modules.ai_agent.llm_router.provider_factory import configured_router
 from app.modules.ai_agent.llm_router.base_adapter import LLMResponse
 from app.modules.ai_agent.llm_router.router import LLMRouter
@@ -44,10 +44,13 @@ class AIGatewayResult:
     provider: str = ""
     model: str = ""
     request_id: str = ""
-    input_tokens: int = 0
-    output_tokens: int = 0
-    latency_ms: int = 0
-    cost: float = 0.0
+    input_tokens: Optional[int] = None
+    output_tokens: Optional[int] = None
+    latency_ms: Optional[int] = None
+    cost: Optional[float] = None
+    declared_cost_usd: Optional[float] = None
+    cost_status: str = "UNKNOWN"
+    usage_status: str = "UNKNOWN"
     error_code: Optional[str] = None
     error_message: Optional[str] = None
     tool_calls: List[Dict[str, Any]] = field(default_factory=list)
@@ -68,6 +71,9 @@ class AIGatewayResult:
             "output_tokens": self.output_tokens,
             "latency_ms": self.latency_ms,
             "cost": self.cost,
+            "declared_cost_usd": self.declared_cost_usd,
+            "cost_status": self.cost_status,
+            "usage_status": self.usage_status,
             "error_code": self.error_code,
             "error_message": self.error_message,
             "ai_generated": self.success,
@@ -186,7 +192,7 @@ class AIGateway:
                 input_tokens=llm.prompt_tokens,
                 output_tokens=llm.completion_tokens,
                 latency_ms=llm.latency_ms,
-                cost=llm.cost_usd,
+                cost=None, declared_cost_usd=llm.cost_usd, cost_status=llm.cost_status, usage_status=llm.usage_status,
                 error_code=status.value,
                 error_message=llm.error,
             )
@@ -207,7 +213,7 @@ class AIGateway:
                     input_tokens=llm.prompt_tokens,
                     output_tokens=llm.completion_tokens,
                     latency_ms=llm.latency_ms,
-                    cost=llm.cost_usd,
+                    cost=None, declared_cost_usd=llm.cost_usd, cost_status=llm.cost_status, usage_status=llm.usage_status,
                     error_code="INVALID_STRUCTURED_OUTPUT",
                     error_message="Model output was not valid JSON and cannot execute business actions.",
                     tool_calls=llm.tool_calls,
@@ -225,7 +231,7 @@ class AIGateway:
             input_tokens=llm.prompt_tokens,
             output_tokens=llm.completion_tokens,
             latency_ms=llm.latency_ms,
-            cost=llm.cost_usd,
+            cost=None, declared_cost_usd=llm.cost_usd, cost_status=llm.cost_status, usage_status=llm.usage_status,
             tool_calls=llm.tool_calls,
         )
         await self._persist(org_uuid, actor_id, feature, task_type, result, prompt_version)
@@ -268,7 +274,9 @@ class AIGateway:
                 input_tokens=result.input_tokens,
                 output_tokens=result.output_tokens,
                 latency_ms=result.latency_ms,
-                cost=result.cost,
+                cost=result.declared_cost_usd,
+                cost_status=result.cost_status,
+                usage_status=result.usage_status,
                 status=result.status.value,
                 error_code=result.error_code,
                 tool_count=len(result.tool_calls),
