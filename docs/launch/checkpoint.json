@@ -2,10 +2,10 @@
   "base_sha": "1179b24e2ea2613fcfe72837b809bbd1c41879a6",
   "branch": "launch/v6-hardening",
   "release": "L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED",
-  "current_task": "Review/commit recovery export milestone; next model/provider handoff budgets and unknown cost/fallback truth",
-  "next_command": "Inspect direct model adapter call paths; reproduce default-off/budget and ambiguous retry defects with explicit mocked transports",
+  "current_task": "Implement conservative model transport budgets and unknown cost truth; remove fabricated super-admin metrics/controls",
+  "next_command": "Reproduce super-admin fabricated financial/health/control outputs; then model budget/ambiguous retry tests;0061 backup414tables is verified",
   "authorization": "V6 local implementation adopted by user; external actions excluded",
   "local_database": "Owned pinned persistent PostgreSQL16+pgvector at0061;413models/414tables;493schema differences; Redis7.4.10 persistent; no demo processes.",
-  "last_verified": "203source-complete PG pass;10export cases; frontend typecheck/130specs/lint/build pass; production26browser checks/132.92seconds;6axe states0violations/incomplete and320/375px probes. Demo stopped. Broad backend INCOMPLETE; affected2cases pass separately.",
+  "last_verified": "Export committed79cf156:203PG;26production browser;130frontend specs/build;6axe states. New atomic bundles11PG and29existing billing pass. Fresh0061logical restore414tables/all fingerprints/rollback pass. No demo processes.",
   "running_checks": []
 }

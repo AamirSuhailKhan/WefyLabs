@@ -1,20 +1,20 @@
 {
-  "commit_sha": "68414872c719d7fdf6239da46b3955cf876f711f",
-  "source_sha256": "a4625e7ebced504953d424089391309efbdbce079fac4e76182723f630b04605",
-  "run_at_utc": "2026-11-10T13:10:20.456000+00:00",
+  "commit_sha": "79cf156fd749dbeae3387a5eb56a156592cac2ad",
+  "source_sha256": "2f83a69401b13892883e543ca3fec569cf3ce8d390cae19a7f83f1e6146f55e2",
+  "run_at_utc": "2026-11-16T09:51:22.161881+00:00",
   "successful": true,
   "source": "Owned synthetic V6 loopback PostgreSQL16",
-  "restored_database": "v6_restore_5f8f2ace66cc4a2ebb909749774c72ff",
-  "migration_head": "0060_visit_response_evidence",
-  "table_count": 413,
+  "restored_database": "v6_restore_55228c8509f44868a3ae5001fa7bb847",
+  "migration_head": "0061_quota_reservations",
+  "table_count": 414,
   "table_fingerprints": {
     "action_executions": {
       "rows": 0,
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "activities": {
-      "rows": 7,
-      "content_md5": "a5a255112c159742b32bff73691472c4"
+      "rows": 9,
+      "content_md5": "a52df9d7a00d3742ed56664f11bf8ef8"
     },
     "adaptive_policy_rollouts": {
       "rows": 0,
@@ -58,7 +58,7 @@
     },
     "alembic_version": {
       "rows": 1,
-      "content_md5": "b4ef6780ad3f320899bf82d97da44328"
+      "content_md5": "533cc59f10a59a33ab2edb3869bbf130"
     },
     "alert_history": {
       "rows": 0,
@@ -85,8 +85,8 @@
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "audit_logs": {
-      "rows": 21,
-      "content_md5": "bebaf4bdaadfe0621b5e8a2364dfa120"
+      "rows": 60,
+      "content_md5": "2dfdd8738ff6ab6f098f931666bbbafe"
     },
     "availability_rules": {
       "rows": 0,
@@ -109,8 +109,8 @@
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "billing_accounts": {
-      "rows": 0,
-      "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
+      "rows": 12,
+      "content_md5": "bf55b694c720892593118cfbfc509fe3"
     },
     "billing_adjustments": {
       "rows": 0,
@@ -121,8 +121,8 @@
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "billing_periods": {
-      "rows": 0,
-      "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
+      "rows": 24,
+      "content_md5": "bbe99d247d49a0f1700aae082f2cce5f"
     },
     "booking_intents": {
       "rows": 0,
@@ -133,8 +133,8 @@
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "brokers": {
-      "rows": 368,
-      "content_md5": "0d1fd82faff7efa20ed168beb1f20d7d"
+      "rows": 1145,
+      "content_md5": "e92ad9ebae8269d121f009456d4b52ed"
     },
     "buyer_constraints": {
       "rows": 0,
@@ -201,16 +201,16 @@
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "canonical_subscriptions": {
-      "rows": 0,
-      "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
+      "rows": 12,
+      "content_md5": "e567d3d267e5ecb0567b1e6123563fa4"
     },
     "capacity_forecasts": {
       "rows": 0,
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "channel_messages": {
-      "rows": 119,
-      "content_md5": "68244762ab9f02cf4a036728f519bef0"
+      "rows": 153,
+      "content_md5": "48f2caab688b88e0d54b59e0e3b92c3d"
     },
     "channel_partners": {
       "rows": 0,
@@ -225,8 +225,8 @@
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "communication_consents": {
-      "rows": 17,
-      "content_md5": "5ad2a27fd4a630af17a813aa5160cbc6"
+      "rows": 21,
+      "content_md5": "2ea0e1fa9550965679fb3e98681a2022"
     },
     "compliance_audit_reports": {
       "rows": 0,
@@ -245,12 +245,12 @@
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "consent_records": {
-      "rows": 73,
-      "content_md5": "1563e2063675fda2590b71377d292d6f"
+      "rows": 90,
+      "content_md5": "8ac11ae60b51a8a2260a3a3e1c83b5b7"
     },
     "contact_fatigues": {
-      "rows": 21,
-      "content_md5": "086f494af2beab360e45bc25e4445e13"
+      "rows": 26,
+      "content_md5": "83a07a3bf9dd741476284b876e9a9096"
     },
     "contacts": {
       "rows": 0,
@@ -413,16 +413,16 @@
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "deals": {
-      "rows": 0,
-      "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
+      "rows": 9,
+      "content_md5": "136d8ec4c5c7a5a5400d2880c2a4d947"
     },
     "decision_records": {
       "rows": 0,
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "delivery_status_records": {
-      "rows": 107,
-      "content_md5": "265ffab48a1a1f3685a8d816bc871678"
+      "rows": 133,
+      "content_md5": "d0d7687ce6dab039cdcf2ef7f75eef63"
     },
     "demand_prediction_snapshots": {
       "rows": 0,
@@ -489,12 +489,16 @@
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "entitlement_consumptions": {
-      "rows": 12,
-      "content_md5": "859e297f152c8edf44111afeb81d5ee6"
+      "rows": 68,
+      "content_md5": "52f646f455b00be964e74ea951851be3"
     },
     "entitlement_grants": {
-      "rows": 24,
-      "content_md5": "dbc91dc46f84092c3d309ffa5d5d019f"
+      "rows": 257,
+      "content_md5": "e66e20dfaf836eb687b4d58842c1f00d"
+    },
+    "entitlement_reservations": {
+      "rows": 163,
+      "content_md5": "3e8a008543ff54ff6b5ef6c707987a29"
     },
     "escalations": {
       "rows": 0,
@@ -553,12 +557,12 @@
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "follow_up_executions": {
-      "rows": 3,
-      "content_md5": "ab6eca933ba2f328db9a1f34b5c87bb6"
+      "rows": 4,
+      "content_md5": "9a791c8542f7e9a0569366e66ddb3c62"
     },
     "follow_up_policies": {
-      "rows": 6,
-      "content_md5": "fd9ce839c5f8498cbc5013dffe9beec7"
+      "rows": 7,
+      "content_md5": "bf4d828191663d1b72ddfb32eef9c48e"
     },
     "follow_up_rules": {
       "rows": 0,
@@ -573,8 +577,8 @@
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "follow_ups": {
-      "rows": 15,
-      "content_md5": "1301a2c777ea8d493b55b2f394218523"
+      "rows": 18,
+      "content_md5": "4c044efd7d64bd568b3bc8ad4deccd57"
     },
     "forecast_scenario_records": {
       "rows": 0,
@@ -605,8 +609,8 @@
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "identities": {
-      "rows": 5,
-      "content_md5": "c8236d5828aeed057d904f5f36d86973"
+      "rows": 6,
+      "content_md5": "58eb75de72195b222838d1947962b1f5"
     },
     "identity_aliases": {
       "rows": 0,
@@ -621,8 +625,8 @@
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "identity_links": {
-      "rows": 5,
-      "content_md5": "4f11b9cd9ffc1406ad9fdce56b755545"
+      "rows": 6,
+      "content_md5": "e96e3627298e2fc6d4388acc78d9e94b"
     },
     "inbound_queue": {
       "rows": 0,
@@ -633,8 +637,8 @@
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "ingestion_logs": {
-      "rows": 5,
-      "content_md5": "a569c9436d29fe9ab3b45889ffbd993e"
+      "rows": 6,
+      "content_md5": "1e02677f9061abf64aeef0b0d0fbd85f"
     },
     "insight_dismissals": {
       "rows": 0,
@@ -657,8 +661,8 @@
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "inventory_availability_snapshots": {
-      "rows": 0,
-      "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
+      "rows": 8,
+      "content_md5": "d8e6936b963f4fb05e763134fd370628"
     },
     "knowledge_chunks": {
       "rows": 0,
@@ -745,8 +749,8 @@
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "lead_acquisition_events": {
-      "rows": 5,
-      "content_md5": "34a066bdf00adc499e2e011b2ffd870d"
+      "rows": 6,
+      "content_md5": "8ee445151023b43e16e24f82574ac434"
     },
     "lead_automation_states": {
       "rows": 0,
@@ -765,8 +769,8 @@
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "lead_import_batches": {
-      "rows": 5,
-      "content_md5": "6e5e8d9ac2927edb9033201a366c1b86"
+      "rows": 6,
+      "content_md5": "71afc6e0c8f68da37f1487fa340f7d0b"
     },
     "lead_import_items": {
       "rows": 0,
@@ -813,8 +817,8 @@
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "leads": {
-      "rows": 129,
-      "content_md5": "7274bbfa809ef30fdee8b5fdae784e12"
+      "rows": 203,
+      "content_md5": "4d55b58619133e6161411d7ffa6fb2b7"
     },
     "learning_events": {
       "rows": 0,
@@ -873,8 +877,8 @@
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "meeting_holds": {
-      "rows": 19,
-      "content_md5": "01bd36ebcb624da18a90f075a52d1dea"
+      "rows": 24,
+      "content_md5": "50880ba36edd140a3d257e4135e3b489"
     },
     "meeting_outcomes": {
       "rows": 0,
@@ -913,8 +917,8 @@
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "memory_records": {
-      "rows": 15,
-      "content_md5": "5c4542259bad4fe85f0db87110b8f184"
+      "rows": 18,
+      "content_md5": "732b227d095306bcd0677b64c9eb8e91"
     },
     "memory_retention_policies": {
       "rows": 0,
@@ -957,8 +961,8 @@
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "next_best_actions": {
-      "rows": 4,
-      "content_md5": "340f3499788b871c69131230125a0d46"
+      "rows": 5,
+      "content_md5": "2fec6e947b0c936fe06fbeac10b88df7"
     },
     "no_show_predictions": {
       "rows": 0,
@@ -969,16 +973,16 @@
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "notifications": {
-      "rows": 5,
-      "content_md5": "dd8f7fc33bbf3e917e83d2d47b0a03a0"
+      "rows": 6,
+      "content_md5": "ce659331512bcf81f2463a16d626d33f"
     },
     "objection_records": {
       "rows": 0,
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "omnichannel_conversations": {
-      "rows": 83,
-      "content_md5": "1e98a9ebfb42ada71ebc2a6ad5d47ac9"
+      "rows": 108,
+      "content_md5": "d7c97dd4514c8a361f40453713949523"
     },
     "onboarding_states": {
       "rows": 0,
@@ -1001,24 +1005,24 @@
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "organization_members": {
-      "rows": 368,
-      "content_md5": "b2bb923aa51932ad6baed45ad1505d89"
+      "rows": 1145,
+      "content_md5": "9a5bcb31681c71e826ffc14e648b127c"
     },
     "organizations": {
-      "rows": 362,
-      "content_md5": "9be6edd842195e97b0bfba73171e7ed4"
+      "rows": 1132,
+      "content_md5": "9b61fa9a5118777c5e369b1b7c7b21f5"
     },
     "original_payloads": {
       "rows": 0,
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "outbound_queue": {
-      "rows": 100,
-      "content_md5": "b54ac69e541ecd492d394b709c6c0c05"
+      "rows": 129,
+      "content_md5": "da9db0eb0e4bfaf7b00f09b50aa78c90"
     },
     "outbox_events": {
-      "rows": 103,
-      "content_md5": "ca1cab3917857582494ea5130aa925a2"
+      "rows": 202,
+      "content_md5": "8f402ed80a4b212185138b51f1a67172"
     },
     "outcome_events": {
       "rows": 0,
@@ -1061,8 +1065,8 @@
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "pilot_approval_items": {
-      "rows": 18,
-      "content_md5": "1203cb509658def0ebdc5d1eba0d5f71"
+      "rows": 27,
+      "content_md5": "53cc8235bcda10dd12d0511c6cea9c68"
     },
     "pilot_audit_events": {
       "rows": 0,
@@ -1113,12 +1117,12 @@
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "plan_versions": {
-      "rows": 0,
-      "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
+      "rows": 12,
+      "content_md5": "ea1ba4e5ff9fa5661db0652ef1089165"
     },
     "plans": {
-      "rows": 0,
-      "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
+      "rows": 12,
+      "content_md5": "c85d2afea1cc1bd8975565e059e039d7"
     },
     "policy_audit_logs": {
       "rows": 0,
@@ -1197,16 +1201,16 @@
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "project_price_books": {
-      "rows": 175,
-      "content_md5": "9661584cd15852315677907d73bcfd30"
+      "rows": 559,
+      "content_md5": "db105168af12375c0785d713ecd073bc"
     },
     "project_unit_status_logs": {
-      "rows": 0,
-      "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
+      "rows": 75,
+      "content_md5": "887f5fe0a4bead79ddeba374620a8d28"
     },
     "project_units": {
-      "rows": 0,
-      "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
+      "rows": 134,
+      "content_md5": "cd5e583638f59bb5999c2478df55e23e"
     },
     "prompt_versions": {
       "rows": 0,
@@ -1229,8 +1233,8 @@
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "property_listings": {
-      "rows": 373,
-      "content_md5": "5d9a53699ed478fba69b3d4727a74ddf"
+      "rows": 1273,
+      "content_md5": "acf6fd82aa6065fc96470a8719be7ebc"
     },
     "property_media": {
       "rows": 0,
@@ -1281,8 +1285,8 @@
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "qualification_facts": {
-      "rows": 20,
-      "content_md5": "b6c0402c56df33583637e5aa7ad12e65"
+      "rows": 25,
+      "content_md5": "a7c0429f08e30b235ff6008a91a07a84"
     },
     "qualification_profiles": {
       "rows": 0,
@@ -1293,8 +1297,8 @@
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "qualification_snapshots": {
-      "rows": 4,
-      "content_md5": "fc89d4c8151145f7dcb7ae32ade59b51"
+      "rows": 5,
+      "content_md5": "751c38d87483aaba39b70d40dc71ef17"
     },
     "raw_communication_events": {
       "rows": 0,
@@ -1317,8 +1321,8 @@
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "real_estate_projects": {
-      "rows": 175,
-      "content_md5": "6ad93c24b9f5abf2ccf39b3543f42b5e"
+      "rows": 686,
+      "content_md5": "4a62e3f2099bb7b87c1b0f035c05dd11"
     },
     "recommendation_business_rules": {
       "rows": 0,
@@ -1353,8 +1357,8 @@
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "recommendation_items": {
-      "rows": 5,
-      "content_md5": "7f9ba59b319b485e21e0cdb7a375c152"
+      "rows": 6,
+      "content_md5": "8effdf2f66e9bee50347b05490c1d16d"
     },
     "recommendation_model_versions": {
       "rows": 0,
@@ -1373,8 +1377,8 @@
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "recommendations": {
-      "rows": 5,
-      "content_md5": "2fee9a3f44b973ba4fd577a66ff37878"
+      "rows": 6,
+      "content_md5": "bf3ecf04c37776961e1ccb2ddecf8cf9"
     },
     "regional_pipeline_stages": {
       "rows": 0,
@@ -1457,8 +1461,8 @@
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "scheduling_meetings": {
-      "rows": 12,
-      "content_md5": "67734b5b4f40fc092d73ac3a3f58fbc8"
+      "rows": 17,
+      "content_md5": "a7ee128eb2121fca70f34948163e1324"
     },
     "scores": {
       "rows": 0,
@@ -1509,8 +1513,8 @@
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "source_attributions": {
-      "rows": 5,
-      "content_md5": "06f221541646a610c28ab251d4e4e302"
+      "rows": 6,
+      "content_md5": "9ca763d4488e0b08e0c9f50ffbd0c547"
     },
     "subscription_items": {
       "rows": 0,
@@ -1529,8 +1533,8 @@
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "tasks": {
-      "rows": 23,
-      "content_md5": "cece1a3fb963380e5fa28c99b66a82e4"
+      "rows": 33,
+      "content_md5": "5cf40ec99b7e6f5245fc92204e8394d9"
     },
     "template_variables": {
       "rows": 0,
@@ -1601,16 +1605,16 @@
       "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "viewings": {
-      "rows": 2,
-      "content_md5": "7d3ef472ee0015868160f5517df5d541"
+      "rows": 3,
+      "content_md5": "8bb9370fd587394cbf3e78c1d1c10f69"
     },
     "visit_evidence": {
-      "rows": 14,
-      "content_md5": "de18d71040930b06e20614d2a0ba6fdb"
+      "rows": 21,
+      "content_md5": "55e34a1c1af00d80044c26f00a1cceb5"
     },
     "visit_response_links": {
-      "rows": 14,
-      "content_md5": "b8ee8e7435a652d5ebdcfe0ef4f16794"
+      "rows": 20,
+      "content_md5": "7a682316ba4bf536e6b77c23697f7ce4"
     },
     "webhook_deliveries": {
       "rows": 0,
@@ -1663,12 +1667,12 @@
   },
   "all_table_counts_and_contents_match": true,
   "rollback_preserved_all_tables": true,
-  "dump_sha256": "c1c6ea7dc18c160695cb3beabdec9d338e5a3745016a79d470da2daacf8e8259",
-  "dump_bytes": 1650054,
-  "dump_artifact": "backups\\v6\\v6_restore_5f8f2ace66cc4a2ebb909749774c72ff.dump",
-  "dump_seconds": 1.295,
-  "restore_seconds": 20.996,
-  "total_seconds": 33.146,
+  "dump_sha256": "8725d1ea8697b8b03c2b3a3a0a45520e1bae9352a5cf6a0af681ff120387e8eb",
+  "dump_bytes": 2019355,
+  "dump_artifact": "backups\\v6\\v6_restore_55228c8509f44868a3ae5001fa7bb847.dump",
+  "dump_seconds": 0.558,
+  "restore_seconds": 9.873,
+  "total_seconds": 16.396,
   "dump_warnings": "",
   "snapshot": "pg_export_snapshot shared with pg_dump --snapshot",
   "scope": "Logical custom-format backup, separate local database restore, all public table row counts/content hashes and clone transaction rollback",
