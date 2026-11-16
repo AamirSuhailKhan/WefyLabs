@@ -1,0 +1,32 @@
+{
+  "commit_sha": "309650f325f1ebde6e49f12f69ded7c2a9a0bbea",
+  "source_sha256": "5294f6a549e0ea52d37e660bc854ea62a32756883a1e1fdaa176711ee578a49a",
+  "run_at_utc": "2026-11-16T10:03:20.129323+00:00",
+  "command": [
+    "C:\\Users\\aamir\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+    "-m",
+    "pytest",
+    "-q",
+    "--continue-on-collection-errors",
+    "--tb=short",
+    "--junitxml",
+    "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state\\docs\\launch\\evidence\\operator-scaling-existing.xml",
+    "--timeout",
+    "45",
+    "-n",
+    "2",
+    "--dist",
+    "loadfile",
+    "tests/test_scaling.py",
+    "tests/test_super_admin.py",
+    "tests/test_p0_security_regression.py",
+    "tests/test_master_build_12_observability_reliability.py"
+  ],
+  "base_sha": "309650f325f1ebde6e49f12f69ded7c2a9a0bbea",
+  "scope": "Disposable current tracked/staged source copy; synthetic test env; Python external network denied",
+  "local_docx_dependency_reused": true,
+  "providers": "NOT LIVE VERIFIED",
+  "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "exit_code": 0,
+  "duration_seconds": 27.69
+}

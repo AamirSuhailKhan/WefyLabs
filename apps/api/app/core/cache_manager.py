@@ -1,5 +1,4 @@
 import time
-import json
 import logging
 from typing import Any, Optional, Dict
 
@@ -44,11 +43,12 @@ class HighScaleCacheManager:
     @classmethod
     def get_performance_stats(cls) -> Dict[str, Any]:
         total = cls._STATS["hits"] + cls._STATS["misses"]
-        hit_ratio = round((cls._STATS["hits"] / total * 100.0), 2) if total > 0 else 100.0
+        hit_ratio = round((cls._STATS["hits"] / total * 100.0), 2) if total > 0 else None
         return {
             "cache_entries_count": len(cls._CACHE),
             "hits": cls._STATS["hits"],
             "misses": cls._STATS["misses"],
             "hit_ratio_pct": hit_ratio,
-            "avg_latency_ms": 1.2
+            "avg_latency_ms": None,
+            "scope": "PROCESS_LOCAL",
         }

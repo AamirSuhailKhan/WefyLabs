@@ -1,173 +1,108 @@
+"""Allowlisted operator read models; unavailable controls never claim success."""
 import time
-import secrets
-from typing import List, Dict, Any, Optional
-from fastapi import APIRouter, Depends, HTTPException, Query, status
-from pydantic import BaseModel
-from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select, func
+from datetime import UTC,datetime
+from typing import Optional
 
-from app.dependencies import get_db, get_current_broker, require_super_admin
+from fastapi import APIRouter,Depends,HTTPException
+from pydantic import BaseModel
+from sqlalchemy import func,select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.dependencies import get_db,get_current_broker,require_super_admin
 from app.models.broker import Broker
 from app.models.lead import Lead
+from app.models.ai_foundation_models import AIRequestRecord
 from app.core.cache_manager import HighScaleCacheManager
 
-router = APIRouter(
-    prefix="/super-admin",
-    tags=["Internal Enterprise Operations & Super Admin Control Platform"],
-    # This boundary applies to every present and future operation under this
-    # router. Authentication alone is not platform-operator authorization.
-    dependencies=[Depends(require_super_admin)],
-)
+router=APIRouter(prefix="/super-admin",tags=["Internal Enterprise Operations & Super Admin Control Platform"],
+    dependencies=[Depends(require_super_admin)])
 
-# --- Schemas ---
+
 class SystemHealthMetric(BaseModel):
-    component: str # Postgres, Redis, Celery, AI Providers, Webhooks
-    status: str # healthy | warning | error
-    latency_ms: float
+    component:str
+    status:str
+    latency_ms:Optional[float]=None
+    backend:Optional[str]=None
+    basis:str="NOT_CHECKED"
+
 
 class FinancialMetrics(BaseModel):
-    mrr_usd: float
-    arr_usd: float
-    active_subscriptions_count: int
-    trial_conversions_rate_pct: float
-    ai_infrastructure_cost_usd: float
-    net_profit_margin_pct: float
+    mrr_usd:Optional[float]=None
+    arr_usd:Optional[float]=None
+    active_subscriptions_count:Optional[int]=None
+    trial_conversions_rate_pct:Optional[float]=None
+    ai_infrastructure_cost_usd:Optional[float]=None
+    net_profit_margin_pct:Optional[float]=None
+    evidence_status:str="UNRECONCILED"
+
 
 class AIObservabilityMetrics(BaseModel):
-    total_prompt_tokens: int
-    total_completion_tokens: int
-    total_ai_cost_usd: float
-    avg_llm_latency_ms: float
-    fallback_rate_pct: float
-    hallucination_flag_count: int
+    total_prompt_tokens:Optional[int]=None
+    total_completion_tokens:Optional[int]=None
+    total_ai_cost_usd:Optional[float]=None
+    avg_llm_latency_ms:Optional[float]=None
+    fallback_rate_pct:Optional[float]=None
+    hallucination_flag_count:Optional[int]=None
+    recorded_request_count:int
+    recorded_prompt_tokens:int
+    recorded_completion_tokens:int
+    measured_latency_count:int
+    observability_scope:str="RECORDED_METADATA; ACCOUNT_USAGE_UNVERIFIED"
+    latency_scope:str="Positive recorded latency samples only; not an availability or SLA check"
 
-class IncidentReport(BaseModel):
-    incident_id: str
-    severity: str # P1_critical | P2_high | P3_medium | P4_low
-    title: str
-    status: str # investigating | resolved
-    impacted_services: List[str]
-    created_at: str
 
 class ImpersonationRequest(BaseModel):
-    target_broker_id: str
+    target_broker_id:str
 
-class ImpersonationResponse(BaseModel):
-    impersonation_token: str
-    target_broker_email: str
-    expires_in_seconds: int
 
 class MaintenanceModeRequest(BaseModel):
-    maintenance_enabled: bool
-    reason: Optional[str] = "Scheduled Security Maintenance"
+    maintenance_enabled:bool
+    reason:Optional[str]="Scheduled Security Maintenance"
 
-
-# --- Endpoints ---
 
 @router.get("/overview")
-async def get_super_admin_operations_overview(
-    current_broker: Broker = Depends(get_current_broker),
-    db: AsyncSession = Depends(get_db)
-):
-    """
-    Super Admin Control Center: High-level system health, financial MRR/ARR, and infrastructure performance metrics.
-    """
-    stmt = select(func.count(Broker.id))
-    res = await db.execute(stmt)
-    total_brokers = res.scalar() or 0
-
-    lead_stmt = select(func.count(Lead.id)).where(Lead.deleted_at.is_(None))
-    lead_res = await db.execute(lead_stmt)
-    total_leads = lead_res.scalar() or 0
-
-    system_health = [
-        SystemHealthMetric(component="PostgreSQL Database", status="healthy", latency_ms=1.8),
-        SystemHealthMetric(component="Redis Cache Engine", status="healthy", latency_ms=0.4),
-        SystemHealthMetric(component="Google Gemini LLM Cluster", status="healthy", latency_ms=142.0),
-        SystemHealthMetric(component="WhatsApp Webhook Ingestion Engine", status="healthy", latency_ms=8.5),
-        SystemHealthMetric(component="Celery Background Workers", status="healthy", latency_ms=2.1)
-    ]
-
-    financials = FinancialMetrics(
-        mrr_usd=float(total_brokers * 299.0),
-        arr_usd=float(total_brokers * 299.0 * 12.0),
-        active_subscriptions_count=total_brokers,
-        trial_conversions_rate_pct=42.5,
-        ai_infrastructure_cost_usd=float(total_leads * 0.002),
-        net_profit_margin_pct=78.4
-    )
-
-    return {
-        "platform_status": "OPERATIONAL",
-        "total_active_brokers": total_brokers,
-        "total_crm_leads": total_leads,
-        "financials": financials,
-        "system_health": system_health,
-        "cache_stats": HighScaleCacheManager.get_performance_stats()
-    }
+async def get_super_admin_operations_overview(current_broker:Broker=Depends(get_current_broker),
+                                               db:AsyncSession=Depends(get_db)):
+    started=time.perf_counter()
+    total_brokers=await db.scalar(select(func.count(Broker.id)).where(Broker.onboarding_status=="ONBOARDED"))
+    total_leads=await db.scalar(select(func.count(Lead.id)).where(Lead.deleted_at.is_(None)))
+    elapsed=round((time.perf_counter()-started)*1000,3)
+    backend=db.get_bind().dialect.name
+    label={"postgresql":"PostgreSQL","sqlite":"SQLite"}.get(backend,backend)
+    health=[SystemHealthMetric(component=label+" Database",status="REACHABLE",latency_ms=elapsed,
+        backend=backend,basis="Two successful aggregate queries in this request; not full database readiness")]
+    health.extend(SystemHealthMetric(component=name,status="UNKNOWN") for name in (
+        "Redis Cache Engine","External AI providers","WhatsApp Webhook Ingestion Engine","Celery Background Workers"))
+    return {"platform_status":"UNKNOWN","total_active_brokers":total_brokers or 0,
+        "active_broker_definition":"Recorded ONBOARDED brokers; not a paying-customer or subscription count",
+        "total_crm_leads":total_leads or 0,"financials":FinancialMetrics(),"system_health":health,
+        "cache_stats":HighScaleCacheManager.get_performance_stats(),"as_of":datetime.now(UTC),
+        "limitations":["Account charges, subscriptions, conversions, revenue and profit are unreconciled.",
+            "Only the named database queries ran; other dependency availability is unverified."]}
 
 
-@router.get("/ai-observability", response_model=AIObservabilityMetrics)
-async def get_ai_observability_metrics(
-    current_broker: Broker = Depends(get_current_broker)
-):
-    """
-    AI Observability Dashboard: Real-time tracking of token counts, Gemini latency, API costs, and fallback rates.
-    """
-    return AIObservabilityMetrics(
-        total_prompt_tokens=4850900,
-        total_completion_tokens=1240300,
-        total_ai_cost_usd=142.80,
-        avg_llm_latency_ms=185.0,
-        fallback_rate_pct=0.4,
-        hallucination_flag_count=0
-    )
+@router.get("/ai-observability",response_model=AIObservabilityMetrics)
+async def get_ai_observability_metrics(current_broker:Broker=Depends(get_current_broker),
+                                       db:AsyncSession=Depends(get_db)):
+    recorded=(await db.execute(select(func.count(AIRequestRecord.id),func.sum(AIRequestRecord.input_tokens),
+        func.sum(AIRequestRecord.output_tokens)))).one()
+    latency=(await db.execute(select(func.count(AIRequestRecord.id),func.avg(AIRequestRecord.latency_ms)).where(
+        AIRequestRecord.latency_ms>0))).one()
+    return AIObservabilityMetrics(recorded_request_count=recorded[0],recorded_prompt_tokens=recorded[1] or 0,
+        recorded_completion_tokens=recorded[2] or 0,measured_latency_count=latency[0],
+        avg_llm_latency_ms=round(float(latency[1]),3) if latency[0] else None)
 
 
-@router.get("/incidents", response_model=List[IncidentReport])
-async def list_active_incidents(
-    current_broker: Broker = Depends(get_current_broker)
-):
-    """
-    Incident Management & Dead Letter Queue Dashboard.
-    """
-    return [
-        IncidentReport(
-            incident_id="inc_2026_08_01",
-            severity="P4_low",
-            title="Scheduled Database Index Maintenance",
-            status="resolved",
-            impacted_services=["Read Replicas"],
-            created_at="2026-08-01T20:00:00Z"
-        )
-    ]
+@router.get("/incidents",status_code=503)
+async def list_active_incidents(current_broker:Broker=Depends(get_current_broker)):
+    raise HTTPException(503,"Incident feed is unavailable. Absence of incidents has not been established.")
 
 
-@router.post("/impersonate", response_model=ImpersonationResponse)
-async def impersonate_broker_account(
-    req: ImpersonationRequest,
-    current_broker: Broker = Depends(get_current_broker)
-):
-    """
-    Generates a secure temporary impersonation session token for enterprise support engineers.
-    """
-    imp_token = f"imp_{secrets.token_hex(24)}"
-    return ImpersonationResponse(
-        impersonation_token=imp_token,
-        target_broker_email=f"broker_{req.target_broker_id[:6]}@agency.com",
-        expires_in_seconds=3600
-    )
+@router.post("/impersonate",status_code=501)
+async def impersonate_broker_account(req:ImpersonationRequest,current_broker:Broker=Depends(get_current_broker)):
+    raise HTTPException(501,"Verified support impersonation is unavailable; no identity or session was created.")
 
 
-@router.post("/maintenance-mode", status_code=status.HTTP_200_OK)
-async def toggle_global_maintenance_mode(
-    req: MaintenanceModeRequest,
-    current_broker: Broker = Depends(get_current_broker)
-):
-    """Toggles global maintenance mode for scheduled system updates."""
-    mode_status = "ENABLED" if req.maintenance_enabled else "DISABLED"
-    return {
-        "status": "success",
-        "maintenance_mode": mode_status,
-        "reason": req.reason
-    }
+@router.post("/maintenance-mode",status_code=501)
+async def toggle_global_maintenance_mode(req:MaintenanceModeRequest,current_broker:Broker=Depends(get_current_broker)):
+    raise HTTPException(501,"Maintenance control is not implemented. No services or outbound actions were changed.")

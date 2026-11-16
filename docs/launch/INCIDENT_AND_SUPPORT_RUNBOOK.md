@@ -35,3 +35,6 @@ After an incident, document impact and uncertainty separately, time to containme
 ## Current operational gaps
 
 Only owned-local graceful PG/Redis restart and same-host logical restore are verified. Full worker recovery, power-loss/offsite restore, monitoring alert delivery, production process control, restore RPO/RTO, incident owners, support SLA and external reporting obligations remain unverified. See [migration and rollback](MIGRATION_AND_ROLLBACK.md), [security review](SECURITY_REVIEW.md) and [release status](EXECUTIVE_RELEASE_STATUS.md).
+
+
+Operator API maintenance/impersonation endpoints explicitly return501 and the incident feed503. They do not pause work or establish incident absence. Scaling metadata is operator-only and unbenchmarked; no API-triggered load benchmark is implemented. Use the approved actual process/configuration procedure above; no successful containment is implied by a UI placeholder.

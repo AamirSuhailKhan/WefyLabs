@@ -2,10 +2,10 @@
   "base_sha": "1179b24e2ea2613fcfe72837b809bbd1c41879a6",
   "branch": "launch/v6-hardening",
   "release": "L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED",
-  "current_task": "Implement conservative model transport budgets and unknown cost truth; remove fabricated super-admin metrics/controls",
-  "next_command": "Reproduce super-admin fabricated financial/health/control outputs; then model budget/ambiguous retry tests;0061 backup414tables is verified",
+  "current_task": "Model/cost unknown evidence schema and SDK budget/ambiguous-retry enforcement; operator truth locally verified",
+  "next_command": "Add model/cost unknown-evidence regression tests; implement guarded0062migration using verified0061backup",
   "authorization": "V6 local implementation adopted by user; external actions excluded",
   "local_database": "Owned pinned persistent PostgreSQL16+pgvector at0061;413models/414tables;493schema differences; Redis7.4.10 persistent; no demo processes.",
-  "last_verified": "Export committed79cf156:203PG;26production browser;130frontend specs/build;6axe states. New atomic bundles11PG and29existing billing pass. Fresh0061logical restore414tables/all fingerprints/rollback pass. No demo processes.",
+  "last_verified": "Export79cf156:203PG/26browser/130frontend specs. Atomic bundle309650f:11PG/29billing. Operator/scaling11PG/56existing pass; fake controls now501/feed503.0061backup414table fingerprints and clone rollback verified; no demo processes.",
   "running_checks": []
 }
