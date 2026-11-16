@@ -204,3 +204,12 @@ The isolated marked clone passes fresh/empty upgrade-downgrade-upgrade, legacy z
 Current frozen related regression:269passed/0failed/0errors in116.72seconds, two workers, nine billing/gateway/agent/observability files (evidence/cost-evidence-existing.xml and invocation). This is a targeted subset, not the complete backend.
 
 Combined V6 verification at this increment:242tests pass on PostgreSQL in124.348seconds (evidence/cost-evidence-combined-postgres.json). Targeted existing269pass is a separate overlapping subset. No full-suite or live-provider claim.
+
+
+## One model attempt and exact model selection (16 November 2026)
+
+Eight new adapter-double cases reproduced16failure entries (including subtests) in model-attempt-before.json. The router now makes one bounded primary attempt despite legacy retry configuration, preserves UNKNOWN after timeout/connection failure, and never starts an automatic second paid provider. An empty response is unsuccessful while retaining returned usage and RESPONSE_RECEIVED evidence. Only a known NOT_SUBMITTED failure or locally open circuit may return explicitly labelled deterministic rules. Output bounds1..2048, input JSON65,536UTF-8bytes,128messages/64tools and finite temperature0..2 are validated before adapter invocation. These bounds are local controls, not verified vendor cost ceilings.
+
+Google adapter preserves the exact configured model instead of silently mapping older identifiers to guessed newer models. Availability is not inferred. Default configured retries are0; older nonzero settings cannot multiply attempts.8new checks pass (model-attempt-after.json);100existing related tests pass/1live test skipped (model-attempt-existing.xml). Old assertions demanding two timed-out calls plus a paid fallback, silent model substitution and silent output clamping were replaced with uncertainty/no-second-attempt/exact-model/zero-call rejection assertions. No new skips or live calls. The tests are explicit adapter/SDK doubles, not provider acceptance.
+
+Transport-level SDK hidden retries, direct HTTP generation/embedding paths, availability probes and durable model/currency allowance binding still need enforcement. No paid model activation, actual charge or all-path G09/G18 completion is claimed. Next wire the existing atomic budgets to one scoped capability at the actual transport boundary. A separate source review also found invented BI revenue/CAC/ROI in tableau_bi_service.py; it remains an open truth defect, not validated financial evidence.

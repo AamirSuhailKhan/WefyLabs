@@ -10,10 +10,10 @@ from app.modules.ai_agent.llm_router.adapters.google_adapter import GoogleAdapte
 @pytest.mark.parametrize(
     ("requested", "resolved"),
     [
-        ("gemini-1.5-flash", "gemini-3.6-flash"),
-        ("gemini-1.5-pro", "gemini-3.6-flash"),
-        ("gemini-2.0-flash", "gemini-2.5-flash"),
-        ("gemini-3.1-pro", "gemini-2.5-pro"),
+        ("gemini-1.5-flash", "gemini-1.5-flash"),
+        ("gemini-1.5-pro", "gemini-1.5-pro"),
+        ("gemini-2.0-flash", "gemini-2.0-flash"),
+        ("gemini-3.1-pro", "gemini-3.1-pro"),
         ("gemini-2.5-flash", "gemini-2.5-flash"),
         ("gemini-3.8-flash", "gemini-3.8-flash"),
         ("gemini-3.6-flash", "gemini-3.6-flash"),
@@ -49,12 +49,14 @@ def _sdk(monkeypatch, response=None, error=None):
 @pytest.mark.asyncio
 async def test_complete_extracts_sdk_text(monkeypatch):
     monkeypatch.delenv("ENV", raising=False)
-    response = SimpleNamespace(text=" adapter text ", candidates=[], usage_metadata=SimpleNamespace(prompt_token_count=2, candidates_token_count=3))
+    response = SimpleNamespace(text=" adapter text ", candidates=[], usage_metadata=SimpleNamespace(prompt_token_count=2, candidates_token_count=3,total_token_count=5))
     _sdk(monkeypatch, response=response)
     result = await GoogleAdapter("test-key").complete([{"role": "user", "content": "hi"}])
     assert result.success is True
     assert result.content == "adapter text"
     assert result.total_tokens == 5
+    assert result.cost_usd is None
+    assert result.usage_status == 'PROVIDER_REPORTED'
 
 
 @pytest.mark.asyncio

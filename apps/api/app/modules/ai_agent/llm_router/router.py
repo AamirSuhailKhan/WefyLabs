@@ -1,22 +1,14 @@
-"""
-LLM Router — selects the best provider adapter for each turn.
+"""One bounded primary model attempt with explicit uncertainty and local rules.
 
-Selection criteria (in order):
-  1. Configured primary provider (from AgentConfiguration)
-  2. If primary is unavailable, fallback to secondary
-  3. If secondary is unavailable, return deterministic rule-based response
-
-Circuit breaker: after 3 consecutive failures, skip a provider for 60 seconds.
-Cost control: max_tokens is clamped to MAX_TOKENS_CAP (2048) on every call.
+Configured paid fallbacks and legacy retry settings cannot authorize additional
+requests. Invalid input/output bounds are rejected before an adapter is called.
 """
 from __future__ import annotations
 
 import logging
 import asyncio
-import os
 import time
 from typing import Any, Dict, List, Optional
-from datetime import datetime, timezone
 
 from app.modules.ai_agent.llm_router.base_adapter import BaseLLMAdapter, LLMResponse
 from app.modules.ai_agent.prompt_engine.templates import FALLBACK_RULE_RESPONSE
@@ -76,133 +68,69 @@ class _CircuitBreaker:
 # ─── LLM Router ───────────────────────────────────────────────────────────────
 
 class LLMRouter:
+    """One bounded primary attempt. Ambiguous outcomes never authorize a retry.
+
+    The fallback constructor argument is retained for old callers, but a second
+    paid provider requires its own explicit durable budget operation. Only a
+    known NOT_SUBMITTED result can select the labelled local rule response.
     """
-    Model-independent LLM router.
-    Accepts adapter instances for primary and fallback providers.
-    Swapping providers requires only changing which adapters are injected —
-    no business logic changes.
-    """
+    def __init__(self,primary:BaseLLMAdapter,fallback:Optional[BaseLLMAdapter]=None,
+                 timeout_seconds:float=25.0,max_retries:int=0):
+        import math
+        if isinstance(timeout_seconds,bool) or not isinstance(timeout_seconds,(int,float)) or not math.isfinite(timeout_seconds) or not 0<timeout_seconds<=120:
+            raise ValueError('Provider deadline must be finite and within120seconds.')
+        if type(max_retries) is not int or not 0<=max_retries<=2:
+            raise ValueError('Invalid legacy retry configuration.')
+        self.primary=primary;self.fallback=fallback;self.timeout_seconds=timeout_seconds
+        self.max_retries=0  # Legacy configuration cannot multiply paid attempts.
 
-    def __init__(
-        self,
-        primary: BaseLLMAdapter,
-        fallback: Optional[BaseLLMAdapter] = None,
-        timeout_seconds: float = 25.0,
-        max_retries: int = 0,
-    ):
-        self.primary = primary
-        self.fallback = fallback
-        self.timeout_seconds = timeout_seconds
-        self.max_retries = max_retries
+    async def _complete(self,adapter,messages,tools,max_tokens,temperature):
+        try:
+            result=await asyncio.wait_for(adapter.complete(messages,tools,max_tokens,temperature),
+                timeout=self.timeout_seconds)
+            if not isinstance(result,LLMResponse):raise TypeError('Invalid normalized provider result')
+            if result.success and result.provider!='rule_fallback':
+                result.attempt_status='RESPONSE_RECEIVED'
+                if not (result.content or result.tool_calls):
+                    result.success=False;result.error='Provider returned no usable content or tool call'
+            return result
+        except (TimeoutError,ConnectionError):
+            return LLMResponse(content='',success=False,provider=adapter.provider_name,
+                attempt_status='UNKNOWN',error='Provider outcome is unknown; do not retry without reconciliation')
+        except Exception:
+            return LLMResponse(content='',success=False,provider=adapter.provider_name,
+                attempt_status='UNKNOWN',error='Provider request failed with an unknown outcome')
 
-    async def _complete(self, adapter, messages, tools, max_tokens, temperature):
-        for attempt in range(self.max_retries + 1):
-            try:
-                return await asyncio.wait_for(
-                    adapter.complete(messages, tools, max_tokens, temperature),
-                    timeout=self.timeout_seconds,
-                )
-            except (TimeoutError, ConnectionError):
-                if attempt < self.max_retries:
-                    await asyncio.sleep(0.1 * (attempt + 1))
-                    continue
-                return LLMResponse(content="", success=False, provider=adapter.provider_name, error="AI provider timed out or is unavailable")
-            except Exception:
-                # Provider exception text can include URLs, headers or secrets.
-                return LLMResponse(content="", success=False, provider=adapter.provider_name, error="AI provider request failed")
+    async def route(self,messages:List[Dict[str,str]],tools:Optional[List[Dict[str,Any]]]=None,
+                    max_tokens:int=1024,temperature:float=.3,current_state:str='greeting')->LLMResponse:
+        import json
+        import math
+        valid=(type(max_tokens) is int and 1<=max_tokens<=MAX_TOKENS_CAP
+            and not isinstance(temperature,bool) and isinstance(temperature,(int,float))
+            and math.isfinite(temperature) and 0<=temperature<=2
+            and isinstance(messages,list) and len(messages)<=128
+            and (tools is None or isinstance(tools,list) and len(tools)<=64))
+        try:
+            if not valid or len(json.dumps({'messages':messages,'tools':tools},ensure_ascii=False,
+                    allow_nan=False).encode('utf-8'))>65536:raise ValueError('Invalid bounded model input')
+        except (ValueError,TypeError,UnicodeError,OverflowError):
+            return LLMResponse(content='',success=False,attempt_status='NOT_SUBMITTED',
+                error='Model input or output bounds are invalid')
+        if _CircuitBreaker.is_open(self.primary.provider_name):
+            return self._rule_fallback(current_state)
+        result=await self._complete(self.primary,messages,tools,max_tokens,temperature)
+        if result.success:
+            _CircuitBreaker.record_success(self.primary.provider_name)
+            return result
+        _CircuitBreaker.record_failure(self.primary.provider_name)
+        if result.attempt_status=='NOT_SUBMITTED':return self._rule_fallback(current_state)
+        # No SDK exception, refusal, empty response or missing usage is proof of
+        # an unused request. Preserve the response/usage and uncertain cost.
+        return result
 
-    async def route(
-        self,
-        messages: List[Dict[str, str]],
-        tools: Optional[List[Dict[str, Any]]] = None,
-        max_tokens: int = 1024,
-        temperature: float = 0.3,
-        current_state: str = "greeting",
-    ) -> LLMResponse:
-        """
-        Route the completion request through:
-        1. Primary adapter (if circuit not open)
-        2. Fallback adapter (if primary fails and fallback configured)
-        3. Deterministic rule response (if all adapters fail)
-
-        Cost control: `max_tokens` is silently clamped to MAX_TOKENS_CAP.
-        """
-        # ── Cost Control: clamp token budget ───────────────────────────────────
-        effective_max_tokens = min(max_tokens, MAX_TOKENS_CAP)
-        if effective_max_tokens < max_tokens:
-            logger.debug(
-                "[LLMRouter] max_tokens_clamped",
-                extra={"requested": max_tokens, "effective": effective_max_tokens, "cap": MAX_TOKENS_CAP},
-            )
-
-        call_start = time.monotonic()
-
-        # ── Try primary ────────────────────────────────────────────────────
-        if not _CircuitBreaker.is_open(self.primary.provider_name):
-            result = await self._complete(self.primary, messages, tools, effective_max_tokens, temperature)
-            duration_ms = int((time.monotonic() - call_start) * 1000)
-            if result.success:
-                _CircuitBreaker.record_success(self.primary.provider_name)
-                logger.info(
-                    "[LLMRouter] llm_call_success",
-                    extra={
-                        "provider": self.primary.provider_name,
-                        "max_tokens": effective_max_tokens,
-                        "duration_ms": duration_ms,
-                        "state": current_state,
-                    },
-                )
-                return result
-            else:
-                _CircuitBreaker.record_failure(self.primary.provider_name)
-                logger.warning(
-                    "[LLMRouter] llm_call_failed_primary",
-                    extra={"provider": self.primary.provider_name, "error": result.error, "duration_ms": duration_ms},
-                )
-
-        # ── Try fallback ───────────────────────────────────────────────────
-        if self.fallback and not _CircuitBreaker.is_open(self.fallback.provider_name):
-            result = await self._complete(self.fallback, messages, tools, effective_max_tokens, temperature)
-            duration_ms = int((time.monotonic() - call_start) * 1000)
-            if result.success:
-                _CircuitBreaker.record_success(self.fallback.provider_name)
-                logger.info(
-                    "[LLMRouter] llm_call_success_fallback",
-                    extra={
-                        "provider": self.fallback.provider_name,
-                        "max_tokens": effective_max_tokens,
-                        "duration_ms": duration_ms,
-                        "state": current_state,
-                    },
-                )
-                return result
-            else:
-                _CircuitBreaker.record_failure(self.fallback.provider_name)
-                logger.warning(
-                    "[LLMRouter] llm_call_failed_fallback",
-                    extra={"provider": self.fallback.provider_name, "error": result.error, "duration_ms": duration_ms},
-                )
-
-        # ── Deterministic fallback ───────────────────────────────────────────────
-        logger.warning("[LLMRouter] all_providers_failed_using_rule_fallback", extra={"state": current_state})
-        return self._rule_fallback(current_state)
-
-    def _rule_fallback(self, current_state: str) -> LLMResponse:
-        """
-        Return a deterministic response based on FSM state.
-        Used when all LLM providers are unavailable.
-        """
-        content = FALLBACK_RULE_RESPONSE.get(
-            current_state,
-            FALLBACK_RULE_RESPONSE["greeting"]
-        )
-        return LLMResponse(
-            content=content,
-            tool_calls=[],
-            success=True,
-            provider="rule_fallback",
-            model="deterministic",
-        )
+    def _rule_fallback(self,current_state:str)->LLMResponse:
+        return LLMResponse(content=FALLBACK_RULE_RESPONSE.get(current_state,FALLBACK_RULE_RESPONSE['greeting']),
+            success=True,provider='rule_fallback',model='deterministic',attempt_status='NOT_SUBMITTED')
 
 
 def build_router_from_env() -> LLMRouter:

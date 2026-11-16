@@ -20,20 +20,6 @@ from app.modules.ai_agent.llm_router.base_adapter import BaseLLMAdapter, LLMResp
 logger = logging.getLogger("wefylabs.llm.google")
 
 
-# Only aliases for model identifiers which are not a supported stable text target.
-# Supported IDs (including gemini-2.5-flash and gemini-3.8-flash) are deliberately
-# passed through unchanged so an operator-selected model is never silently
-# substituted with an older model.
-_MODEL_ALIAS = {
-    "gemini-1.5-flash": "gemini-3.6-flash",
-    "gemini-1.5-flash-001": "gemini-3.6-flash",
-    "gemini-1.5-flash-002": "gemini-3.6-flash",
-    "gemini-1.5-pro": "gemini-3.6-flash",
-    "gemini-2.0-flash": "gemini-2.5-flash",
-    "gemini-3.1-pro": "gemini-2.5-pro",
-}
-
-
 def _convert_tools_to_genai(tools: List[Dict[str, Any]]) -> List[Any]:
     """
     Convert OpenAI-style tool definitions to google-genai FunctionDeclaration objects.
@@ -142,10 +128,8 @@ class GoogleAdapter(BaseLLMAdapter):
             or os.getenv("DEFAULT_LLM_MODEL")
             or "gemini-3.6-flash"
         )
-        # Resolve legacy model name aliases
-        self._model = _MODEL_ALIAS.get(target_model, target_model)
-        if target_model != self._model:
-            logger.info(f"[GoogleAdapter] Model alias resolved: {target_model} -> {self._model}")
+        # Preserve the exact configured model. Availability is not inferred.
+        self._model = target_model
 
     @property
     def provider_name(self) -> str:

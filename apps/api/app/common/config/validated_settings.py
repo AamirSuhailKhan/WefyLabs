@@ -83,7 +83,7 @@ class EnterpriseSettings(BaseSettings):
     AI_FALLBACK_PROVIDER: Optional[str] = None
     AI_FALLBACK_MODEL: Optional[str] = None
     AI_TIMEOUT_SECONDS: float = 25.0
-    AI_MAX_RETRIES: int = 1
+    AI_MAX_RETRIES: int = 0
     OPENAI_API_KEY: Optional[str] = None
     ANTHROPIC_API_KEY: Optional[str] = None
     GEMINI_API_KEY: Optional[str] = None

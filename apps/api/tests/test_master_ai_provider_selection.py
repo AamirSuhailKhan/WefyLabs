@@ -52,7 +52,7 @@ async def test_gateway_rejects_empty_provider_success(monkeypatch):
 
 
 @pytest.mark.asyncio
-async def test_timeout_is_bounded_and_uses_configured_fallback():
+async def test_timeout_is_bounded_and_does_not_multiply_unknown_attempts():
     _CircuitBreaker._failures.clear()
     _CircuitBreaker._open_until.clear()
     primary, fallback = AsyncMock(), AsyncMock()
@@ -62,6 +62,7 @@ async def test_timeout_is_bounded_and_uses_configured_fallback():
     primary.complete.side_effect = slow
     fallback.complete.return_value = LLMResponse(content="Actual adapter result", provider="fallback-test-provider")
     result = await LLMRouter(primary, fallback, timeout_seconds=0.01, max_retries=1).route([])
-    assert result.provider == "fallback-test-provider"
-    assert primary.complete.await_count == 2
-    assert fallback.complete.await_count == 1
+    assert not result.success
+    assert result.attempt_status == 'UNKNOWN'
+    assert primary.complete.await_count == 1
+    fallback.complete.assert_not_awaited()

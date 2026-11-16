@@ -937,28 +937,26 @@ class TestCircuitBreakerAndCostControl:
         # Simulate timeout expiry
         _CircuitBreaker._open_until[failing.provider_name] = time.monotonic() - 1.0
 
-        # Circuit should now reset; failing primary fails again, fallback succeeds
+        # Circuit resets for a new primary attempt; uncertainty still forbids a second paid provider.
         result = await router.route(messages, current_state="greeting")
-        assert result.success is True
-        assert result.provider in (success.provider_name, "rule_fallback")
+        assert result.success is False
+        assert result.attempt_status == 'UNKNOWN'
+        assert MockSuccessAdapter._last_max_tokens == 0
 
     @pytest.mark.asyncio
     async def test_llm_max_tokens_cap_enforced(self):
         """
-        Requesting more than MAX_TOKENS_CAP must silently clamp the token
-        budget before it reaches the adapter.
+        Excessive output bounds are rejected before any provider call.
         """
         success = MockSuccessAdapter()
         router = LLMRouter(primary=success, fallback=None)
         messages = [{"role": "user", "content": "Summarize all properties."}]
         excessive_tokens = MAX_TOKENS_CAP + 5000
 
-        await router.route(messages, max_tokens=excessive_tokens)
+        result=await router.route(messages, max_tokens=excessive_tokens)
 
-        assert MockSuccessAdapter._last_max_tokens <= MAX_TOKENS_CAP, (
-            f"Adapter received {MockSuccessAdapter._last_max_tokens} tokens, "
-            f"expected ≤ {MAX_TOKENS_CAP}"
-        )
+        assert MockSuccessAdapter._last_max_tokens == 0
+        assert not result.success and result.attempt_status == 'NOT_SUBMITTED'
 
     @pytest.mark.asyncio
     async def test_llm_rule_fallback_is_deterministic(self):
