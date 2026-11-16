@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="27.079" timestamp="2026-11-10T23:59:40.068356+05:30" hostname="LAPTOP-MCIDT71B"><testcase classname="tests.test_part19_inventory" name="test_inventory_transition_remains_inside_callers_transaction" time="9.251"><failure message="AssertionError: assert 'reserved' == 'available'&#10;  &#10;  #x1B[0m#x1B[91m- available#x1B[39;49;00m#x1B[90m#x1B[39;49;00m&#10;  #x1B[92m+ reserved#x1B[39;49;00m#x1B[90m#x1B[39;49;00m">tests\test_part19_inventory.py:85: in test_inventory_transition_remains_inside_callers_transaction
+    assert persisted.inventory_status == 'available'
+E   AssertionError: assert 'reserved' == 'available'
+E     
+E     #x1B[0m#x1B[91m- available#x1B[39;49;00m#x1B[90m#x1B[39;49;00m
+E     #x1B[92m+ reserved#x1B[39;49;00m#x1B[90m#x1B[39;49;00m</failure></testcase></testsuite></testsuites>

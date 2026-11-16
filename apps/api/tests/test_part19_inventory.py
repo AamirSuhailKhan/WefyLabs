@@ -21,6 +21,7 @@ from fastapi import HTTPException
 
 import app.models
 from app.database import Base
+from tests.inventory_fixtures import inventory_context
 from app.models.broker import Broker
 from app.models.inventory_models import (
     RealEstateDeveloper, RealEstateProject, ProjectUnit, ProjectUnitStatusLog,
@@ -63,10 +64,27 @@ async def inventory_session():
             phone="+919876543210",
         )
         session.add(broker)
+        await inventory_context(session, org_id, broker_id)
         await session.commit()
         yield session, org_id, broker_id
 
     await engine.dispose()
+
+
+@pytest.mark.asyncio
+async def test_inventory_transition_remains_inside_callers_transaction(inventory_session):
+    session, org_id, broker_id = inventory_session
+    project = await ProjectService(session).create_project(org_id, broker_id, {'project_name': 'Synthetic rollback'})
+    unit = await UnitService(session).create_unit(org_id, broker_id, {
+        'project_id': project.id, 'unit_number': 'ROLLBACK-1', 'unit_type': 'apartment'})
+    await session.commit()
+    unit_id = unit.id
+    await UnitService(session).transition_status(org_id, unit_id, 'reserved', idempotency_key='rollback-intent')
+    await session.rollback()
+    persisted = await session.get(ProjectUnit, unit_id)
+    assert persisted.inventory_status == 'available'
+    logs = (await session.execute(select(ProjectUnitStatusLog).where(ProjectUnitStatusLog.unit_id == unit_id))).scalars().all()
+    assert [log.new_status for log in logs] == ['available']
 
 
 @pytest.mark.asyncio
@@ -158,7 +176,7 @@ async def test_project_crud_and_counters(inventory_session):
     await session.commit()
 
     # Transition u1 to RESERVED
-    await unit_svc.transition_status(org_id, u1.id, UnitInventoryStatus.RESERVED, reason="Token hold")
+    await unit_svc.transition_status(org_id, u1.id, UnitInventoryStatus.RESERVED, reason="Token hold", idempotency_key=str(uuid.uuid4()))
     await session.commit()
 
     # Recompute counters
@@ -206,6 +224,7 @@ async def test_unit_state_machine_and_audit_log(inventory_session):
 
     # Valid Transition 1: AVAILABLE -> RESERVED
     deal_id = uuid.uuid4()
+    await inventory_context(session, org_id, broker_id, deal_id=deal_id)
     unit = await unit_svc.transition_status(
         org_id, unit.id, UnitInventoryStatus.RESERVED,
         reason="Client token placed",
@@ -351,7 +370,7 @@ async def test_inventory_snapshot_materialization(inventory_session):
     await session.commit()
 
     # Reserve u2
-    await unit_svc.transition_status(org_id, u2.id, UnitInventoryStatus.RESERVED, reason="Hold")
+    await unit_svc.transition_status(org_id, u2.id, UnitInventoryStatus.RESERVED, reason="Hold", idempotency_key=str(uuid.uuid4()))
     await session.commit()
 
     # Materialize snapshot

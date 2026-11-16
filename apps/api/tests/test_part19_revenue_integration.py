@@ -26,6 +26,7 @@ from sqlalchemy import select
 
 import app.models
 from app.database import Base
+from tests.inventory_fixtures import inventory_context
 from app.models.broker import Broker
 from app.models.lead import Lead
 from app.models.deal_models import Deal, DealStage
@@ -69,6 +70,7 @@ async def e2e_session():
             phone="+919876549999",
         )
         session.add(broker)
+        await inventory_context(session, org_id, broker_id)
         await session.commit()
 
     yield session_factory, org_id, broker_id
@@ -159,6 +161,7 @@ async def test_full_demand_to_supply_revenue_journey(e2e_session):
             deal_id=deal.id,
             channel_partner_id=cp.id,
             reason="Commercial token placed for deal",
+            idempotency_key=str(uuid.uuid4()),
         )
         await session.commit()
 

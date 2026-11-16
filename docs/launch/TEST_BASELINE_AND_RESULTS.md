@@ -53,3 +53,23 @@ The root regression runner rejects non-testing/non-owned database configuration,
 Known remaining release failures include the 2full-backend failures in the latest frozen snapshot and required final rerun after targeted fixes,493schema differences with defaults unexamined, all-path quota reservation/release and AI/provider wiring, legacy send-path and privacy propagation coverage, unit/booking compensation races, load/latency, non-graceful/offsite durability and full Celery recovery, full accessibility, security/dependency review, operator packaging and external provider/legal/data-rights proofs. Passing focused tests does not close those gates.
 
 Complete frozen backend-post-provider finished3885passed/2failed/0errors/44skipped. The two old expectations have passing targeted replacements; another full rerun is required after subsequent source changes.
+
+
+## Inventory and source safety results (16 November 2026)
+
+| Scope | Actual result | Evidence | Limits |
+|---|---|---|---|
+| Reservation original reproduction |8tests/7failures |[before](evidence/unit-reservation-before.json) |Real synthetic PostgreSQL; expiring Redis lease double |
+| Combined V6 after reservation repair |191pass/0failures/errors/skips;228.131seconds |[combined](evidence/unit-reservation-complete-postgres.json) |Predates two added AI-policy cases and final SQLite-only transaction fix |
+| Valid-state AI policy |2failures before;17PG cases pass afterward |[before](evidence/inventory-human-action-before.json), [after](evidence/inventory-human-action-after.json) |No AI/provider call; actor-policy regression |
+| SQLite caller rollback |1failure before;37related cases pass afterward |[before](evidence/inventory-caller-rollback-before.xml), [after](evidence/inventory-transaction-final.xml) |Frozen source; includes separate-connection SQLite race and property/state-machine cases |
+| Inventory/provider-setting compatibility |85pass/4warnings |[results](evidence/inventory-legacy-final.xml) |Predates final SQLite transaction change; no live providers |
+| Property-intelligence compatibility |28pass |[results](evidence/unit-reservation-existing.xml) |Earlier overlapping scope; preserve actual parents/deals/replay fields |
+| Frontend |typecheck/130specs/lint/build pass |[results](evidence/inventory-ui-final.json) |Read-only concurrent source inclusion; no inventory browser task test |
+| Broad backend attempt |INCOMPLETE; exit3; console2951passed/2worker-failed/1skip; XML2955tests/3errors/1skip |[XML](evidence/backend-post-inventory.xml), [invocation](evidence/backend-post-inventory-invocation.json) |Crashed workers on webhook/workflow cases; xdist scheduler error;34923seconds includes interrupted host/session interval, not a benchmark |
+| Source credential shapes |Current0findings/0unreadable;2scanner tests pass |[original](evidence/security-secret-scan.json), [current](evidence/security-secret-scan-current.json) |Tracked working text only; authenticity/history/ignored data unexamined |
+
+The broad attempt does not supersede the latest completed3885pass/2fail/44skip full run. The affected worker-crash cases and a complete current-source suite require reruns. Counts above overlap and must not be summed.
+
+
+The two crashed-worker cases pass in a current frozen single-worker rerun:2passed in14.89seconds ([worker-crash-cases-current.xml](evidence/worker-crash-cases-current.xml)). This repairs neither the historical runner result nor the missing full-suite coverage; a complete uninterrupted current-source run remains required.

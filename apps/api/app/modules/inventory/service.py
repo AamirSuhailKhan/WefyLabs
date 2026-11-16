@@ -5,7 +5,7 @@ Core business logic for the supply-side OS:
   - Developer CRUD
   - Project CRUD + status lifecycle
   - Phase / Building / Floor / Unit hierarchy management
-  - Atomic unit reservation (with idempotency and distributed locking)
+  - Atomic unit reservation (with idempotency and database locking)
   - Unit status state machine enforcement
   - Price book versioning and publication
   - Channel partner registration, KYC, and project agreements
@@ -18,32 +18,32 @@ Design rules (from Part 17/18 precedent):
   - All state changes write an append-only status log.
   - Decimal arithmetic only (never float).
   - Tenant isolation enforced on every query via organization_id.
-  - Resource-level locks via Redis (or in-process fallback) for reservations.
+  - Project and unit database locks last through the caller transaction.
 """
 from __future__ import annotations
 
 import logging
+import hashlib
+import json
 import secrets
 import uuid
 from datetime import datetime, timezone, date, timedelta
 from decimal import Decimal
 from typing import Optional, List, Dict, Any, Tuple
 
-from fastapi import HTTPException, status
+from fastapi import HTTPException
 from sqlalchemy import select, and_, func, update
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.exc import OperationalError
 
 from app.models.inventory_models import (
-    RealEstateDeveloper, RealEstateProject, ProjectPhase, ProjectBuilding,
-    ProjectFloor, ProjectUnit, ProjectUnitStatusLog, ProjectPriceBook,
-    PriceBookEntry, ProjectMedia, ChannelPartner, ChannelPartnerProjectAgreement,
+    RealEstateDeveloper, RealEstateProject, ProjectUnit, ProjectUnitStatusLog, ProjectPriceBook,
+    PriceBookEntry, ChannelPartner, ChannelPartnerProjectAgreement,
     ChannelPartnerCommission, InventoryAvailabilitySnapshot,
     UnitInventoryStatus, DeveloperStatus, ProjectStatus, PriceBookStatus,
     ChannelPartnerStatus, ChannelPartnerTier,
 )
 from app.infrastructure.outbox.outbox_service import OutboxService
-from app.models.outbox_models import OutboxEvent
-from app.common.redis.distributed_lock import RedisDistributedLock
 
 logger = logging.getLogger("wefylabs.inventory.service")
 
@@ -223,6 +223,8 @@ class ProjectService:
                 func.count(ProjectUnit.id).label("cnt")
             ).where(
                 and_(ProjectUnit.project_id == project_id,
+                     ProjectUnit.organization_id == select(RealEstateProject.organization_id).where(
+                         RealEstateProject.id == project_id).scalar_subquery(),
                      ProjectUnit.deleted_at.is_(None))
             ).group_by(ProjectUnit.inventory_status)
         )).all()
@@ -291,16 +293,15 @@ class UnitService:
         logger.info(f"[Unit] Created {unit.unit_code} project={data['project_id']}")
         return unit
 
-    async def get_unit(self, org_id: uuid.UUID, unit_id: uuid.UUID) -> ProjectUnit:
-        result = await self.db.execute(
-            select(ProjectUnit).where(
-                and_(ProjectUnit.id == unit_id,
-                     ProjectUnit.organization_id == org_id,
-                     ProjectUnit.deleted_at.is_(None))
-            )
-        )
-        unit = result.scalar_one_or_none()
-        if not unit:
+    async def get_unit(self, org_id: uuid.UUID, unit_id: uuid.UUID, *, for_update=False) -> ProjectUnit:
+        query = select(ProjectUnit).where(
+            ProjectUnit.id == unit_id, ProjectUnit.organization_id == org_id,
+            ProjectUnit.deleted_at.is_(None),
+        ).execution_options(populate_existing=True)
+        if for_update:
+            query = query.with_for_update()
+        unit = (await self.db.execute(query)).scalar_one_or_none()
+        if unit is None:
             raise HTTPException(status_code=404, detail="Unit not found")
         return unit
 
@@ -337,125 +338,186 @@ class UnitService:
         reservation_ttl_hours: int = 48,
         channel_partner_id: Optional[uuid.UUID] = None,
     ) -> ProjectUnit:
+        """Serialize transitions until commit; roll back all effects on failure.
+
+        The caller owns commit. The savepoint prevents a caught outbox/counter
+        exception from leaving a partially successful transition to commit.
         """
-        Atomically transition a unit's inventory_status.
-        Validates the state machine, writes a status log, and emits an OutboxEvent.
-        """
-        unit = await self.get_unit(org_id, unit_id)
-        from_status = unit.inventory_status
-
-        # 1. Idempotency guard for reservation
-        if to_status == UnitInventoryStatus.RESERVED and idempotency_key:
-            if unit.last_reservation_idempotency_key == idempotency_key:
-                logger.info(f"[Unit] Idempotent reservation replay key={idempotency_key}")
-                return unit
-
-        # 2. Concurrency lock for reservation
-        lock_token = None
-        lock_name = None
-        if to_status == UnitInventoryStatus.RESERVED:
-            lock_name = f"inventory:unit:{unit_id}:reservation"
-            acquired, lock_token = RedisDistributedLock.acquire(lock_name, ttl_seconds=30)
-            if not acquired:
-                raise HTTPException(
-                    status_code=409,
-                    detail=f"Unit {unit.unit_code} is currently undergoing a concurrent reservation."
-                )
-
         try:
-            if not UnitInventoryStatus.can_transition(from_status, to_status):
-                raise HTTPException(
-                    status_code=409,
-                    detail=f"Cannot transition unit from '{from_status}' to '{to_status}'"
+            if self.db.get_bind().dialect.name == 'sqlite':
+                connection = await self.db.connection()
+                raw = await connection.get_raw_connection()
+                if not raw.driver_connection.in_transaction:
+                    # Legacy sqlite3 mode does not BEGIN before a SELECT or
+                    # SAVEPOINT. An outermost savepoint would commit on release,
+                    # escaping the caller rollback. Own a real write transaction.
+                    await connection.exec_driver_sql('BEGIN IMMEDIATE')
+            async with self.db.begin_nested():
+                return await self._transition_locked(
+                    org_id, unit_id, to_status, reason, actor_id, actor_type, deal_id,
+                    idempotency_key, reservation_ttl_hours, channel_partner_id,
                 )
+        except OperationalError as exc:
+            # SQLite has no row locks. A competing writer/snapshot conflict is
+            # a failed transition, never a successful second reservation.
+            if (self.db.get_bind().dialect.name == 'sqlite'
+                and getattr(exc.orig, 'sqlite_errorcode', 0) & 255 in {5, 6}):
+                raise HTTPException(409, "Concurrent inventory write; reload current state") from None
+            raise
 
-            now = datetime.now(timezone.utc)
-            unit.inventory_status = to_status
+    async def _transition_locked(self, org_id, unit_id, to_status, reason, actor_id,
+                                 actor_type, deal_id, idempotency_key,
+                                 reservation_ttl_hours, channel_partner_id):
+        from app.models.organization import Organization, OrganizationMember
+        from app.models.broker import Broker
+        from app.models.deal_models import Deal
+        from app.models.property_models import PropertyListing
+        from app.infrastructure.security.tenant_scope import tenant_owned
 
-            if to_status == UnitInventoryStatus.RESERVED:
-                unit.reserved_by_deal_id = deal_id
-                unit.reserved_at = now
-                unit.reservation_expires_at = now + timedelta(hours=reservation_ttl_hours)
-                unit.last_reservation_idempotency_key = idempotency_key
-                if channel_partner_id:
-                    unit.channel_partner_id = channel_partner_id
-            elif to_status == UnitInventoryStatus.BOOKED:
-                unit.booked_by_deal_id = deal_id
-                unit.booked_at = now
-            elif to_status == UnitInventoryStatus.SOLD:
-                unit.sold_at = now
-            elif to_status == UnitInventoryStatus.AVAILABLE:
-                # Release from reservation/return
-                unit.reserved_by_deal_id = None
-                unit.reserved_at = None
-                unit.reservation_expires_at = None
+        if not isinstance(to_status, str) or to_status.strip().lower() not in UnitInventoryStatus.VALID_TRANSITIONS:
+            raise HTTPException(422, "Invalid inventory status")
+        to_status = to_status.strip().lower()
+        if reason is not None and (not isinstance(reason, str) or len(reason) > 255):
+            raise HTTPException(422, "Reason must contain at most 255 characters")
+        if type(reservation_ttl_hours) is not int or not 1 <= reservation_ttl_hours <= 168:
+            raise HTTPException(422, "Reservation lifetime must be 1 to 168 whole hours")
+        if to_status == UnitInventoryStatus.RESERVED and (
+            not isinstance(idempotency_key, str) or not idempotency_key.strip()
+            or len(idempotency_key) > 128
+        ):
+            raise HTTPException(422, "A reservation idempotency key is required (1 to 128 characters)")
 
-            unit.updated_at = now
+        # Lock the parent before the unit: different units share counter writes.
+        # NO KEY UPDATE also allows ordinary FK references to the project.
+        project_id = await self.db.scalar(select(ProjectUnit.project_id).where(
+            ProjectUnit.id == unit_id, ProjectUnit.organization_id == org_id,
+            ProjectUnit.deleted_at.is_(None),
+        ))
+        if project_id is None:
+            raise HTTPException(404, "Unit not found")
+        project = await self.db.scalar(select(RealEstateProject).where(
+            RealEstateProject.id == project_id, RealEstateProject.organization_id == org_id,
+            RealEstateProject.deleted_at.is_(None),
+        ).with_for_update(key_share=True).execution_options(populate_existing=True))
+        if project is None:
+            raise HTTPException(404, "Unit project unavailable")
+        unit = await self.get_unit(org_id, unit_id, for_update=True)
+        if unit.project_id != project_id:
+            raise HTTPException(409, "Unit project changed; reload inventory")
+        actor_id = actor_id or unit.broker_id
+        role = await self.db.scalar(select(OrganizationMember.role).join(Organization,
+            Organization.id == OrganizationMember.organization_id).join(Broker,
+            Broker.id == OrganizationMember.broker_id).where(
+            OrganizationMember.organization_id == org_id, OrganizationMember.broker_id == actor_id,
+            Organization.deleted_at.is_(None), Broker.onboarding_status != "SUSPENDED",
+        ).with_for_update(read=True, of=OrganizationMember))
+        if not role or role.lower() not in {'owner', 'admin', 'manager', 'agent'}:
+            raise HTTPException(403, "Current inventory write permission required")
+        if role.lower() == 'agent' and actor_id != unit.broker_id:
+            raise HTTPException(403, "Unit is assigned to another agent")
+        if (to_status in {UnitInventoryStatus.RESERVED, UnitInventoryStatus.BOOKED,
+                         UnitInventoryStatus.ALLOCATED, UnitInventoryStatus.SOLD}
+            and actor_type not in {'user', 'human'}):
+            raise HTTPException(403, "Human inventory action required; AI may only recommend")
 
-            # Sync to linked PropertyListing if connected
-            if unit.property_listing_id:
-                try:
-                    from app.models.property_models import PropertyListing
-                    stmt_listing = select(PropertyListing).where(PropertyListing.id == unit.property_listing_id)
-                    listing_res = await self.db.execute(stmt_listing)
-                    listing = listing_res.scalars().first()
-                    if listing:
-                        listing.status = to_status
-                        listing.updated_at = now
-                        from app.infrastructure.cache.query_cache import AsyncQueryCacheService
-                        AsyncQueryCacheService.invalidate_tag(f"tenant:{org_id}:property:{unit.property_listing_id}")
-                        AsyncQueryCacheService.invalidate_tag(f"tenant:{org_id}:search")
-                except Exception as sync_exc:
-                    logger.warning(f"[Unit] Failed to sync status to linked listing {unit.property_listing_id}: {sync_exc}")
+        listing = None
+        if unit.property_listing_id:
+            listing = await self.db.scalar(select(PropertyListing).where(
+                PropertyListing.id == unit.property_listing_id,
+                tenant_owned(PropertyListing, org_id, actor_id), PropertyListing.deleted_at.is_(None),
+            ).with_for_update().execution_options(populate_existing=True))
+            if listing is None:
+                raise HTTPException(404, "Linked listing unavailable")
+        if deal_id:
+            deal = await self.db.scalar(select(Deal).where(
+                Deal.id == deal_id, Deal.organization_id == org_id, Deal.deleted_at.is_(None),
+            ).with_for_update(key_share=True).execution_options(populate_existing=True))
+            if deal is None:
+                raise HTTPException(404, "Deal unavailable")
+            if deal.property_id and deal.property_id != unit.property_listing_id:
+                raise HTTPException(409, "Deal belongs to another listing")
+        if channel_partner_id:
+            partner = await self.db.scalar(select(ChannelPartner).where(
+                ChannelPartner.id == channel_partner_id, ChannelPartner.organization_id == org_id,
+                ChannelPartner.deleted_at.is_(None),
+                ChannelPartner.status.in_([ChannelPartnerStatus.ACTIVE, ChannelPartnerStatus.KYC_VERIFIED]),
+            ).with_for_update(key_share=True))
+            if partner is None:
+                raise HTTPException(404, "Channel partner unavailable")
 
-            # Recompute project inventory counters
-            try:
-                await ProjectService(self.db).update_project_inventory_counters(unit.project_id)
-            except Exception as cnt_exc:
-                logger.warning(f"[Unit] Failed to update project counters: {cnt_exc}")
+        if (to_status in {UnitInventoryStatus.BOOKED, UnitInventoryStatus.ALLOCATED}
+            and unit.reserved_by_deal_id and unit.reserved_by_deal_id != deal_id):
+            raise HTTPException(409, "Reservation belongs to another deal")
+        if (to_status == UnitInventoryStatus.SOLD and unit.booked_by_deal_id
+            and unit.booked_by_deal_id != deal_id):
+            raise HTTPException(409, "Booking belongs to another deal")
 
-            # Write status log (append-only)
-            log_entry = await self._write_status_log(
-                unit, previous=from_status, new=to_status,
-                reason=reason, actor_id=actor_id, actor_type=actor_type, deal_id=deal_id
-            )
+        metadata = None
+        if to_status == UnitInventoryStatus.RESERVED:
+            request = dict(organization_id=str(org_id), unit_id=str(unit_id), project_id=str(project_id),
+                listing_id=str(unit.property_listing_id), actor_id=str(actor_id), actor_type=actor_type,
+                deal_id=str(deal_id), partner_id=str(channel_partner_id), ttl=reservation_ttl_hours, reason=reason)
+            fingerprint = hashlib.sha256(json.dumps(request, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+            prior = await self.db.scalar(select(ProjectUnitStatusLog).where(
+                ProjectUnitStatusLog.organization_id == org_id, ProjectUnitStatusLog.unit_id == unit_id,
+                ProjectUnitStatusLog.new_status == UnitInventoryStatus.RESERVED,
+                ProjectUnitStatusLog.metadata_json['reservation_key'].as_string() == idempotency_key,
+            ).limit(1))
+            if prior or unit.last_reservation_idempotency_key == idempotency_key:
+                if (prior is None or (prior.metadata_json or {}).get('request_sha256') != fingerprint
+                    or unit.last_reservation_idempotency_key != idempotency_key
+                    or unit.inventory_status != UnitInventoryStatus.RESERVED):
+                    raise HTTPException(409, "Reservation key conflicts with prior request or lifecycle")
+                return unit
+            metadata = {'reservation_key': idempotency_key, 'request_sha256': fingerprint}
 
-            # Write outbox event (transactional outbox pattern)
-            try:
-                await OutboxService.record_event(
-                    self.db,
-                    tenant_id=str(org_id),
-                    event_type=f"inventory.unit.{to_status}",
-                    aggregate_type="unit",
-                    aggregate_id=str(unit.id),
-                    payload={
-                        "unit_id": str(unit.id),
-                        "unit_code": unit.unit_code,
-                        "project_id": str(unit.project_id),
-                        "property_listing_id": str(unit.property_listing_id) if unit.property_listing_id else None,
-                        "from_status": from_status,
-                        "to_status": to_status,
-                        "deal_id": str(deal_id) if deal_id else None,
-                        "reason": reason,
-                        "actor_id": str(actor_id) if actor_id else None,
-                        "organization_id": str(org_id),
-                    },
-                    idempotency_key=f"inv_{unit.id}_{to_status}_{now.timestamp()}",
-                )
-            except Exception as e:
-                logger.warning(f"[Unit] Outbox record_event: {e}")
-
-            await self.db.flush()
-            logger.info(f"[Unit] {unit.unit_code} {from_status}->{to_status} deal={deal_id}")
-            return unit
-        finally:
-            if lock_name and lock_token:
-                RedisDistributedLock.release(lock_name, lock_token)
+        from_status = unit.inventory_status
+        if not UnitInventoryStatus.can_transition(from_status, to_status):
+            raise HTTPException(409, f"Cannot transition unit from '{from_status}' to '{to_status}'")
+        now = datetime.now(timezone.utc)
+        unit.inventory_status = to_status
+        unit.updated_at = now
+        if to_status == UnitInventoryStatus.RESERVED:
+            unit.reserved_by_deal_id = deal_id
+            unit.reserved_at = now
+            unit.reservation_expires_at = now + timedelta(hours=reservation_ttl_hours)
+            unit.last_reservation_idempotency_key = idempotency_key
+            unit.channel_partner_id = channel_partner_id
+        elif to_status == UnitInventoryStatus.BOOKED:
+            unit.booked_by_deal_id = deal_id
+            unit.booked_at = now
+        elif to_status == UnitInventoryStatus.SOLD:
+            unit.sold_at = now
+        elif to_status == UnitInventoryStatus.AVAILABLE:
+            unit.reserved_by_deal_id = None
+            unit.reserved_at = None
+            unit.reservation_expires_at = None
+        if listing is not None:
+            listing.status = to_status
+            listing.updated_at = now
+            from app.infrastructure.cache.query_cache import AsyncQueryCacheService
+            AsyncQueryCacheService.invalidate_tag(f"tenant:{org_id}:property:{unit.property_listing_id}")
+            AsyncQueryCacheService.invalidate_tag(f"tenant:{org_id}:search")
+        await self.db.flush()
+        await ProjectService(self.db).update_project_inventory_counters(project_id)
+        log = await self._write_status_log(unit, previous=from_status, new=to_status,
+            reason=reason, actor_id=actor_id, actor_type=actor_type, deal_id=deal_id, metadata=metadata)
+        await self.db.flush()
+        await OutboxService.record_event(self.db, tenant_id=str(org_id),
+            event_type=f"inventory.unit.{to_status}", aggregate_type="unit", aggregate_id=str(unit.id),
+            payload={'unit_id': str(unit.id), 'unit_code': unit.unit_code, 'project_id': str(project_id),
+                'property_listing_id': str(unit.property_listing_id) if unit.property_listing_id else None,
+                'from_status': from_status, 'to_status': to_status, 'deal_id': str(deal_id) if deal_id else None,
+                'reason': reason, 'actor_id': str(actor_id), 'organization_id': str(org_id)},
+            idempotency_key=f"inventory-transition:{log.id}")
+        await self.db.flush()
+        return unit
 
     async def _write_status_log(
         self, unit: ProjectUnit, previous: Optional[str], new: str,
         reason: Optional[str] = None, actor_id: Optional[uuid.UUID] = None,
         actor_type: str = "system", deal_id: Optional[uuid.UUID] = None,
+        metadata: Optional[Dict[str, Any]] = None,
     ) -> ProjectUnitStatusLog:
         log = ProjectUnitStatusLog(
             unit_id=unit.id,
@@ -466,6 +528,7 @@ class UnitService:
             changed_by_id=actor_id,
             changed_by_type=actor_type,
             deal_id=deal_id,
+            metadata_json=metadata,
         )
         self.db.add(log)
         return log

@@ -31,6 +31,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 from fastapi import HTTPException
 
+from tests.inventory_fixtures import inventory_context
 from app.models.broker import Broker
 from app.models.lead import Lead
 from app.models.organization import Organization, OrganizationMember
@@ -206,6 +207,7 @@ async def test_03_inventory_state_machine_transitions(db_session: AsyncSession):
     assert unit.inventory_status == UnitInventoryStatus.AVAILABLE
 
     # 1. Invalid jump: AVAILABLE -> SOLD directly must raise 409 Conflict
+    await inventory_context(db_session, org_id, broker_id, prj_id)
     with pytest.raises(HTTPException) as exc_info:
         await unit_svc.transition_status(org_id, unit.id, to_status=UnitInventoryStatus.SOLD)
     assert exc_info.value.status_code == 409
@@ -218,11 +220,13 @@ async def test_03_inventory_state_machine_transitions(db_session: AsyncSession):
     )
     assert unit_hold.inventory_status == UnitInventoryStatus.HOLD
 
+    deal_id = uuid.uuid4()
+    await inventory_context(db_session, org_id, broker_id, prj_id, deal_id)
     # 3. Valid transition: HOLD -> RESERVED
     unit_res = await unit_svc.transition_status(
         org_id, unit.id,
-        to_status=UnitInventoryStatus.RESERVED,
-        deal_id=uuid.uuid4(),
+        idempotency_key=str(uuid.uuid4()), to_status=UnitInventoryStatus.RESERVED,
+        deal_id=deal_id,
         reason="Token advance received"
     )
     assert unit_res.inventory_status == UnitInventoryStatus.RESERVED
@@ -231,6 +235,7 @@ async def test_03_inventory_state_machine_transitions(db_session: AsyncSession):
     unit_booked = await unit_svc.transition_status(
         org_id, unit.id,
         to_status=UnitInventoryStatus.BOOKED,
+        deal_id=deal_id,
         reason="Agreement of Sale executed"
     )
     assert unit_booked.inventory_status == UnitInventoryStatus.BOOKED
@@ -239,6 +244,7 @@ async def test_03_inventory_state_machine_transitions(db_session: AsyncSession):
     unit_sold = await unit_svc.transition_status(
         org_id, unit.id,
         to_status=UnitInventoryStatus.SOLD,
+        deal_id=deal_id,
         reason="Registration deed stamped"
     )
     assert unit_sold.inventory_status == UnitInventoryStatus.SOLD
@@ -272,6 +278,7 @@ async def test_04_inventory_concurrency_and_idempotency(db_session: AsyncSession
     idempotency_key = f"idem-res-{uuid.uuid4()}"
 
     # First reservation succeeds
+    await inventory_context(db_session, org_id, broker_id, prj_id)
     res1 = await unit_svc.transition_status(
         org_id=org_id,
         unit_id=unit.id,
@@ -286,7 +293,8 @@ async def test_04_inventory_concurrency_and_idempotency(db_session: AsyncSession
         org_id=org_id,
         unit_id=unit.id,
         to_status=UnitInventoryStatus.RESERVED,
-        idempotency_key=idempotency_key
+        idempotency_key=idempotency_key,
+        reason="First buyer holds token"
     )
     assert res_replay.id == res1.id
     assert res_replay.inventory_status == UnitInventoryStatus.RESERVED
@@ -382,7 +390,8 @@ async def test_06_availability_truth_and_status_logs(db_session: AsyncSession):
     assert avail_before["status"] == "available"
 
     # Transition unit to RESERVED
-    await unit_svc.transition_status(org_id, unit.id, to_status=UnitInventoryStatus.RESERVED, reason="Token booked")
+    await inventory_context(db_session, org_id, broker_id, prj_id)
+    await unit_svc.transition_status(org_id, unit.id, idempotency_key=str(uuid.uuid4()), to_status=UnitInventoryStatus.RESERVED, reason="Token booked")
 
     # Re-verify availability via PropertyIntelligenceService
     avail_after = await intel_svc.check_availability(org_id, prop.id)
@@ -948,10 +957,11 @@ async def test_17_outbox_event_integration_on_mutations(db_session: AsyncSession
     })
 
     # Transition status emitting outbox event
+    await inventory_context(db_session, org_id, broker_id, prj_id)
     await unit_svc.transition_status(
         org_id=org_id,
         unit_id=unit.id,
-        to_status=UnitInventoryStatus.RESERVED,
+        idempotency_key=str(uuid.uuid4()), to_status=UnitInventoryStatus.RESERVED,
         reason="Advance token deposited"
     )
 

@@ -26,6 +26,7 @@ from decimal import Decimal
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 
+from tests.inventory_fixtures import inventory_context
 from app.models.broker import Broker
 from app.models.lead import Lead
 from app.models.inventory_models import (
@@ -149,15 +150,17 @@ async def test_02_unit_inventory_state_machine_and_status_log(db_session: AsyncS
 
     # 1. Invalid direct transition: AVAILABLE -> SOLD should raise 409
     from fastapi import HTTPException
+    await inventory_context(db_session, org_id, broker_id, prj_id)
     with pytest.raises(HTTPException) as exc_info:
         await unit_svc.transition_status(org_id, unit.id, to_status=UnitInventoryStatus.SOLD)
     assert exc_info.value.status_code == 409
 
     # 2. Valid transition: AVAILABLE -> RESERVED
     deal_id = uuid.uuid4()
+    await inventory_context(db_session, org_id, broker_id, prj_id, deal_id)
     reserved_unit = await unit_svc.transition_status(
         org_id, unit.id,
-        to_status=UnitInventoryStatus.RESERVED,
+        idempotency_key=str(uuid.uuid4()), to_status=UnitInventoryStatus.RESERVED,
         deal_id=deal_id,
         reason="Client paid token deposit"
     )
@@ -230,9 +233,10 @@ async def test_03_unit_to_property_listing_synchronization(db_session: AsyncSess
     })
 
     # Transition unit to RESERVED
+    await inventory_context(db_session, org_id, broker_id, prj_id)
     await unit_svc.transition_status(
         org_id, unit.id,
-        to_status=UnitInventoryStatus.RESERVED,
+        idempotency_key=str(uuid.uuid4()), to_status=UnitInventoryStatus.RESERVED,
         reason="Agent hold"
     )
 
@@ -613,9 +617,10 @@ async def test_10_golden_path_e2e(db_session: AsyncSession):
 
     # 8. Reserve Unit via UnitService & verify listing updates synchronously
     unit_svc = UnitService(db_session)
+    await inventory_context(db_session, tenant_id, tenant_id, prj.id)
     await unit_svc.transition_status(
         tenant_id, unit.id,
-        to_status=UnitInventoryStatus.RESERVED,
+        idempotency_key=str(uuid.uuid4()), to_status=UnitInventoryStatus.RESERVED,
         reason="VIP Client deposit received"
     )
     await db_session.refresh(listing)

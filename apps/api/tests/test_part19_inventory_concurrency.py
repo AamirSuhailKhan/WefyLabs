@@ -13,11 +13,11 @@ import uuid
 from decimal import Decimal
 from datetime import datetime, timezone, timedelta
 from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession, async_sessionmaker
-from sqlalchemy.pool import StaticPool
 from fastapi import HTTPException
 
 import app.models
 from app.database import Base
+from tests.inventory_fixtures import inventory_context
 from app.models.broker import Broker
 from app.models.inventory_models import (
     RealEstateProject, ProjectUnit, UnitInventoryStatus
@@ -26,12 +26,11 @@ from app.modules.inventory.service import ProjectService, UnitService
 
 
 @pytest.fixture
-async def concurrency_session_factory():
-    """In-memory SQLite engine with multi-connection concurrency support."""
+async def concurrency_session_factory(tmp_path):
+    """File-backed SQLite independent connections; PostgreSQL races have separate V6 coverage."""
     engine = create_async_engine(
-        "sqlite+aiosqlite:///:memory:",
+        f"sqlite+aiosqlite:///{(tmp_path / 'inventory-race.db').as_posix()}",
         echo=False,
-        poolclass=StaticPool,
         connect_args={"check_same_thread": False},
     )
     async with engine.begin() as conn:
@@ -55,6 +54,7 @@ async def concurrency_session_factory():
             phone="+919811002233",
         )
         session.add(broker)
+        await inventory_context(session, org_id, broker_id)
 
         proj_svc = ProjectService(session)
         proj = await proj_svc.create_project(org_id, broker_id, {
@@ -90,6 +90,10 @@ async def test_concurrent_simultaneous_reservations(concurrency_session_factory)
 
     num_concurrent = 5
     deal_ids = [uuid.uuid4() for _ in range(num_concurrent)]
+    async with session_factory() as setup:
+        for deal_id in deal_ids:
+            await inventory_context(setup, org_id, broker_id, deal_id=deal_id)
+        await setup.commit()
 
     async def attempt_reservation(deal_id: uuid.UUID):
         async with session_factory() as session:
@@ -143,6 +147,8 @@ async def test_idempotent_reservation_replay(concurrency_session_factory):
 
     async with session_factory() as session:
         unit_svc = UnitService(session)
+        await inventory_context(session, org_id, broker_id, deal_id=deal_id)
+        await session.commit()
         # First attempt -> succeeds
         u1 = await unit_svc.transition_status(
             org_id=org_id,
@@ -179,10 +185,14 @@ async def test_released_unit_can_be_reserved_again(concurrency_session_factory):
     async with session_factory() as session:
         unit_svc = UnitService(session)
 
+        await inventory_context(session, org_id, broker_id, deal_id=deal_a)
+        await inventory_context(session, org_id, broker_id, deal_id=deal_b)
+        await session.commit()
         # 1. Buyer A reserves
         await unit_svc.transition_status(
             org_id, unit_id, UnitInventoryStatus.RESERVED,
-            deal_id=deal_a, reason="Buyer A token"
+            deal_id=deal_a, reason="Buyer A token",
+            idempotency_key=str(uuid.uuid4()),
         )
         await session.commit()
 
@@ -196,7 +206,8 @@ async def test_released_unit_can_be_reserved_again(concurrency_session_factory):
         # 3. Buyer B reserves -> should succeed cleanly
         unit_b = await unit_svc.transition_status(
             org_id, unit_id, UnitInventoryStatus.RESERVED,
-            deal_id=deal_b, reason="Buyer B new reservation"
+            deal_id=deal_b, reason="Buyer B new reservation",
+            idempotency_key=str(uuid.uuid4()),
         )
         await session.commit()
 

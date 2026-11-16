@@ -145,7 +145,7 @@ def test_production_environment_requires_only_gemini_and_local_ocr():
         DATABASE_URL="postgresql+asyncpg://prod_user:prod_pass@db.internal:5432/leadscore_prod",
         SECRET_KEY="c" * 32,
         SUPABASE_JWT_SECRET="s" * 32,
-        GEMINI_API_KEY="AIzaSy_valid_production_gemini_key_12345",
+        GEMINI_API_KEY=("AIza" + "0" * 35),
         WHATSAPP_VERIFY_TOKEN="w" * 32,
         RAZORPAY_KEY_ID="rzp_live_real_key_123456",
         RAZORPAY_KEY_SECRET="sec_live_key_" + "k" * 20,
@@ -156,6 +156,6 @@ def test_production_environment_requires_only_gemini_and_local_ocr():
         KNOWLEDGE_EMBEDDING_PROVIDER="gemini",
         STORAGE_BACKEND="s3",
     )
-    assert settings.GEMINI_API_KEY == "AIzaSy_valid_production_gemini_key_12345"
+    assert settings.GEMINI_API_KEY == ("AIza" + "0" * 35)
     assert settings.KNOWLEDGE_OCR_PROVIDER == "tesseract"
     assert settings.KNOWLEDGE_EMBEDDING_PROVIDER == "gemini"

@@ -2,10 +2,10 @@
   "base_sha": "1179b24e2ea2613fcfe72837b809bbd1c41879a6",
   "branch": "launch/v6-hardening",
   "release": "L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED",
-  "current_task": "Reproduce/fix unit reservation race and linked parent scope; then finish budget caller enforcement and remaining V6 gates",
-  "next_command": "python scripts/launch/run_pytest.py --label backend-next-complete --workers 4",
+  "current_task": "Finish source-safety/inventory review commit; then implement budget handoff callers and remaining V6 gates",
+  "next_command": "Inspect worker-crash-cases-current results; enforce export/model/provider budget boundaries",
   "authorization": "V6 local implementation adopted by user; external actions excluded",
   "local_database": "Owned pinned persistent PostgreSQL16+pgvector at0061;413models/414tables;493schema differences; Redis7.4.10 persistent; no demo processes.",
-  "last_verified": "175combined PG;17expanded quota cases;29existing billing.0061:413models/414tables;493legacy differences. Fresh/empty/populated guard and graceful414table/Redis restart pass. Latest full3885pass/2fail/44skip; later30compatibility pass; final full rerun required.",
+  "last_verified": "191combined PG;17human-action PG;37transaction/property;85inventory/provider-setting; frontend typecheck/130specs/lint/build pass. Full backend attempt INCOMPLETE: worker crashes/internal xdist error exit3;2951partial passes. Current source scanner0findings/0unreadable;2scanner tests. Two historical worker-crash cases now pass in a current frozen rerun.",
   "running_checks": []
 }

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   Building2, Layers, Plus, RefreshCw, X, Shield, Lock, CheckCircle2,
   AlertCircle, ArrowRight, DollarSign, Clock, FileText, ChevronRight,
@@ -52,6 +52,7 @@ export default function SupplyInventoryPage() {
   const [transitionSuccess, setTransitionSuccess] = useState<string | null>(null);
   const [transitionError, setTransitionError] = useState<string | null>(null);
   const [isTransitioning, setIsTransitioning] = useState(false);
+  const reservationRequest = useRef<{ signature: string; key: string } | null>(null);
 
   // Modals
   const [isCreateProjectOpen, setIsCreateProjectOpen] = useState(false);
@@ -146,7 +147,15 @@ export default function SupplyInventoryPage() {
       if (transitionDealId.trim()) {
         payload.deal_id = transitionDealId.trim();
       }
+      if (transitionStatus === 'reserved') {
+        const signature = JSON.stringify([activeUnitId, payload]);
+        if (reservationRequest.current?.signature !== signature) {
+          reservationRequest.current = { signature, key: crypto.randomUUID() };
+        }
+        payload.idempotency_key = reservationRequest.current.key;
+      }
       await api.inventoryOS.transitionUnitStatus(activeUnitId, payload);
+      reservationRequest.current = null;
       setTransitionSuccess(`Unit status successfully updated to ${transitionStatus.toUpperCase()}`);
       // Refresh unit details & grid
       const updated = await api.inventoryOS.getUnit(activeUnitId);

@@ -36,3 +36,12 @@ Use the existing per-organization PostgreSQL transaction lock for both direct co
 Before adding its migration, retain a verified owned-local backup, run actual PostgreSQL concurrency/expiry/replay/rollback cases and verify fresh/empty roundtrip migration behavior. Populated audit/budget state must refuse destructive downgrade. No live provider, model, tariff purchase or production migration is authorized.
 
 Fresh/empty/populated-guard migration evidence and graceful414table restart are recorded. Server-default/schema parity, API/provider/AI wiring and actual currency/tariff bounds remainOPEN; the primitive alone does not establish a complete spending fence.
+
+
+## Transaction-held inventory reservation (16 November 2026)
+
+Canonical UnitService now locks the owned current project before the unit, retaining locks through caller commit. Project serialization keeps counters coherent for different units; unit refresh avoids a cached pre-lock status. PostgreSQL uses FOR NO KEY UPDATE on the parent and FOR UPDATE on the unit; Redis lease expiry/release is no longer the correctness boundary. Parent/key-share compatibility follows the [PostgreSQL locking contract](https://www.postgresql.org/docs/16/explicit-locking.html) and [SQLAlchemy locking options](https://docs.sqlalchemy.org/en/20/core/selectable.html). Linked listing, deal and partner scope are validated before mutation. Agents may change assigned units; commercial transitions require a human actor.
+
+Reservation key/hash metadata lives in the existing append-only status log; no new migration/table is required. Exact replay does not extend expiry or emit another log/outbox; changed payload/actor/lifecycle conflicts. TTL is an explicit engineering bound of1through168whole hours, default48; it is not a jurisdictional/business guarantee. Older keys lacking request evidence fail closed. Expiry is recorded, not proof that a cleanup worker or commercial compensation has completed.
+
+A savepoint makes unit/listing/counters/history/outbox changes atomic even when a caller catches an exception. The service never commits the caller session. SQLite legacy transaction mode can release an outermost savepoint before caller rollback; the reproduced case is fixed by BEGIN IMMEDIATE only when no physical SQLite transaction exists. This follows the documented [SQLite savepoint limitation](https://docs.sqlalchemy.org/en/20/dialects/sqlite.html#legacy-transaction-mode-with-the-sqlite3-driver). Busy/locked SQLite writers return409. PostgreSQL proof and SQLite compatibility are recorded separately.

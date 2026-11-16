@@ -403,7 +403,7 @@ class TestPhaseMProductionConfig:
                 DATABASE_URL="sqlite:///test.db",
                 SECRET_KEY="x" * 40,
                 SUPABASE_JWT_SECRET="x" * 35,
-                GEMINI_API_KEY="AIzaSy_real_key_for_testing_purposes_only",
+                GEMINI_API_KEY=("AIza" + "0" * 35),
                 WHATSAPP_VERIFY_TOKEN="a" * 33,
                 RAZORPAY_KEY_ID="rzp_live_testkey",
                 RAZORPAY_KEY_SECRET="x" * 20,

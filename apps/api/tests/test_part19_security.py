@@ -22,6 +22,7 @@ from fastapi import HTTPException
 
 import app.models
 from app.database import Base
+from tests.inventory_fixtures import inventory_context
 from app.models.broker import Broker
 from app.models.inventory_models import (
     RealEstateDeveloper, RealEstateProject, ProjectUnit,
@@ -187,7 +188,8 @@ async def test_tenant_isolation_on_units(multi_tenant_session):
         with pytest.raises(HTTPException) as exc_info:
             await unit_svc.transition_status(
                 ctx["org_a"], ctx["unit_b_id"], "reserved",
-                reason="Cross tenant reservation attack"
+                reason="Cross tenant reservation attack",
+            idempotency_key=str(uuid.uuid4()),
             )
         assert exc_info.value.status_code == 404
 

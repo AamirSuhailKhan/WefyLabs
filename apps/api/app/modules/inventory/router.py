@@ -6,11 +6,12 @@ Endpoints for Developers, Projects, Units, Price Books, Channel Partners.
 from __future__ import annotations
 
 import uuid
-from datetime import date, datetime, timezone
+from datetime import datetime, timezone
 from decimal import Decimal
-from typing import Optional, List, Any, Dict
+from typing import Optional, Any, Dict
 
-from fastapi import APIRouter, Depends, Query, Path, HTTPException, status, Body
+from fastapi import APIRouter, Depends, Query, Path, HTTPException, Body
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, and_, func, or_
 
@@ -19,7 +20,7 @@ from app.dependencies import get_current_broker, get_current_tenant
 from app.models.broker import Broker
 from app.models.lead import Lead
 from app.models.inventory_models import (
-    RealEstateDeveloper, RealEstateProject, ProjectUnit, ProjectUnitStatusLog,
+    RealEstateProject, ProjectUnit, ProjectUnitStatusLog,
     ChannelPartner, ChannelPartnerProjectAgreement, ChannelPartnerCommission,
 )
 from app.modules.inventory.service import (
@@ -232,10 +233,35 @@ async def list_units(
     }
 
 
+class UnitTransitionRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    to_status: str
+    reason: Optional[str] = Field(default=None, max_length=255)
+    deal_id: Optional[uuid.UUID] = None
+    channel_partner_id: Optional[uuid.UUID] = None
+    idempotency_key: Optional[str] = Field(default=None, min_length=1, max_length=128)
+    reservation_ttl_hours: int = Field(default=48, strict=True, ge=1, le=168)
+
+    @field_validator("to_status")
+    @classmethod
+    def valid_status(cls, value):
+        from app.models.inventory_models import UnitInventoryStatus
+        value = value.strip().lower()
+        if value not in UnitInventoryStatus.VALID_TRANSITIONS:
+            raise ValueError("Unknown inventory status")
+        return value
+
+    @model_validator(mode="after")
+    def reservation_requires_key(self):
+        if self.to_status == "reserved" and not (self.idempotency_key or "").strip():
+            raise ValueError("Reservation idempotency key required")
+        return self
+
+
 @inventory_router.post("/units/{unit_id}/transition", summary="Transition unit inventory status")
 async def transition_unit_status(
     unit_id: uuid.UUID = Path(...),
-    data: Dict[str, Any] = Body(...),
+    data: UnitTransitionRequest = Body(...),
     broker: Broker = Depends(get_current_broker),
     db: AsyncSession = Depends(get_db),
 ):
@@ -243,14 +269,14 @@ async def transition_unit_status(
     unit = await svc.transition_status(
         org_id=_org(broker),
         unit_id=unit_id,
-        to_status=data["to_status"],
-        reason=data.get("reason"),
+        to_status=data.to_status,
+        reason=data.reason,
         actor_id=_bid(broker),
         actor_type="user",
-        deal_id=uuid.UUID(data["deal_id"]) if data.get("deal_id") else None,
-        idempotency_key=data.get("idempotency_key"),
-        reservation_ttl_hours=data.get("reservation_ttl_hours", 48),
-        channel_partner_id=uuid.UUID(data["channel_partner_id"]) if data.get("channel_partner_id") else None,
+        deal_id=data.deal_id,
+        idempotency_key=data.idempotency_key,
+        reservation_ttl_hours=data.reservation_ttl_hours,
+        channel_partner_id=data.channel_partner_id,
     )
     # Materialize snapshot
     snap_svc = InventorySnapshotService(db)
@@ -797,7 +823,7 @@ async def extract_candidate_inventory_from_brochure(
             raw_text = parsed_doc.full_text
         except HTTPException:
             raise
-        except Exception as exc:
+        except Exception:
             raw_text = payload.get("fallback_text", "")
 
     if not raw_text.strip():

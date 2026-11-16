@@ -19,6 +19,7 @@ from fastapi import HTTPException
 
 import app.models
 from app.database import Base
+from tests.inventory_fixtures import inventory_context
 from app.models.broker import Broker
 from app.models.inventory_models import (
     RealEstateProject, ProjectUnit, UnitInventoryStatus, ProjectPriceBook, PriceBookEntry
@@ -56,6 +57,7 @@ async def ai_inventory_session():
             phone="+919800112233",
         )
         session.add(broker)
+        await inventory_context(session, org_id, broker_id)
 
         proj_svc = ProjectService(session)
         proj = await proj_svc.create_project(org_id, broker_id, {
@@ -79,7 +81,7 @@ async def ai_inventory_session():
             "floor_number": 2,
             "total_price": 12500000,
         })
-        await unit_svc.transition_status(org_id, u_res.id, UnitInventoryStatus.RESERVED, reason="Hold lock")
+        await unit_svc.transition_status(org_id, u_res.id, UnitInventoryStatus.RESERVED, reason="Hold lock", idempotency_key=str(uuid.uuid4()))
         await session.commit()
 
         project_id = proj.id
@@ -130,7 +132,7 @@ async def test_ai_safety_boundary_prohibits_autonomous_booking(ai_inventory_sess
         unit_svc = UnitService(session)
 
         # Attempt: AI requests unit PC-101 to transition directly from AVAILABLE -> SOLD
-        # Expected: 409 Conflict (invalid state machine transition)
+        # Explicit human-action policy blocks the AI actor before any mutation.
         with pytest.raises(HTTPException) as exc_info:
             await unit_svc.transition_status(
                 org_id=org_id,
@@ -139,5 +141,5 @@ async def test_ai_safety_boundary_prohibits_autonomous_booking(ai_inventory_sess
                 reason="Autonomous AI agent attempted closing without deal workflow",
                 actor_type="ai_agent",
             )
-        assert exc_info.value.status_code == 409
-        assert "Cannot transition unit from 'available' to 'sold'" in exc_info.value.detail
+        assert exc_info.value.status_code == 403
+        assert "Human inventory action required" in exc_info.value.detail
