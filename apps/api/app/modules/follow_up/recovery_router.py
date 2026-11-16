@@ -9,8 +9,7 @@ import json
 import uuid
 from datetime import UTC, date, datetime, time, timedelta
 
-from fastapi import APIRouter, Depends, HTTPException, Query
-from fastapi.responses import Response
+from fastapi import APIRouter, Depends, HTTPException, Query, Header
 from pydantic import BaseModel, Field
 from typing import Literal
 from app.modules.sales_action.approval_store import POLICY_VERSION
@@ -281,23 +280,19 @@ async def results(start:date,end:date,db=Depends(get_db),tenant=Depends(get_curr
 
 
 @router.get('/results.csv')
-async def export_results(start:date,end:date,db=Depends(get_db),tenant=Depends(get_current_tenant)):
-    if tenant.role.upper() not in MANAGERS:
-        raise HTTPException(403,'An owner, admin or manager is required for a cohort export.')
-    data=await cohort_results(db,tenant,start,end)
-    output=io.StringIO(newline='');writer=csv.writer(output)
-    writer.writerow(['metric','value','basis'])
-    for key,value in data.items():
-        if not isinstance(value,(list,dict)):
-            writer.writerow([sanitize_csv_cell(key),sanitize_csv_cell('UNKNOWN' if value is None else value),
-                'RECORDED_LOCAL_DATA; NOT_CAUSAL_ATTRIBUTION'])
-        elif key == 'simulation':
-            for metric,number in value.items():
-                writer.writerow([sanitize_csv_cell('simulation.'+metric),sanitize_csv_cell(number),'SIMULATED_LOCAL_ONLY'])
-    from app.models.audit_log import AuditLog
-    db.add(AuditLog(organization_id=uuid.UUID(tenant.organization_id),actor_id=uuid.UUID(str(tenant.broker_id)),
-        action='recovery.cohort_export',resource_type='cohort',resource_id=f'{start}:{end}',
-        new_values={'contacts':data['contacts'],'format':'aggregate_csv','contains_contact_pii':False}))
-    await db.commit()
-    return Response(output.getvalue(),media_type='text/csv; charset=utf-8',
-        headers={'Content-Disposition':'attachment; filename="recovery-cohort.csv"','Cache-Control':'no-store'})
+async def export_results(start:date,end:date,idempotency_key:str|None=Header(default=None,alias='Idempotency-Key'),
+                         db=Depends(get_db),tenant=Depends(get_current_tenant)):
+    from app.modules.follow_up.export_budget import bounded_export
+    async def generate():
+        data=await cohort_results(db,tenant,start,end)
+        output=io.StringIO(newline='');writer=csv.writer(output)
+        writer.writerow(['metric','value','basis'])
+        for key,value in data.items():
+            if not isinstance(value,(list,dict)):
+                writer.writerow([sanitize_csv_cell(key),sanitize_csv_cell('UNKNOWN' if value is None else value),
+                    'RECORDED_LOCAL_DATA; NOT_CAUSAL_ATTRIBUTION'])
+            elif key=='simulation':
+                for metric,number in value.items():
+                    writer.writerow([sanitize_csv_cell('simulation.'+metric),sanitize_csv_cell(number),'SIMULATED_LOCAL_ONLY'])
+        return output.getvalue(),data['contacts']
+    return await bounded_export(db,tenant,start,end,idempotency_key,generate)

@@ -198,12 +198,17 @@ export function ResultsScreen() {
   const today = new Date().toISOString().slice(0, 10);
   const [start, setStart] = useState(today.slice(0, 8) + '01'); const [end, setEnd] = useState(today);
   const [range, setRange] = useState({ start, end }); const [exportError, setExportError] = useState(''); const [exporting, setExporting] = useState(false);
+  const exportRequest = useRef<{ signature: string; key: string } | null>(null);
   const query = `start=${encodeURIComponent(range.start)}&end=${encodeURIComponent(range.end)}`;
   const { data, loading, error, reload } = useRecovery<Results>(`/recovery/results?${query}`);
-  async function download() { setExporting(true); setExportError(''); try { const response = await fetch(`${getApiBase()}/recovery/results.csv?${query}`, { credentials: 'include', cache: 'no-store', headers: { Authorization: `Bearer ${getToken()}`, 'X-WefyLabs-Organization-Id': getOrganizationId() } });
-      if (!response.ok) { const error = new Error('Export unavailable. Refresh your membership and cohort selection.') as Error & { status: number }; error.status = response.status; throw error; }
+  async function download() { setExporting(true); setExportError(''); try {
+      const signature = `${getOrganizationId()}:${query}`;
+      if (exportRequest.current?.signature !== signature) exportRequest.current = { signature, key: crypto.randomUUID() };
+      const response = await fetch(`${getApiBase()}/recovery/results.csv?${query}`, { credentials: 'include', cache: 'no-store', headers: { Authorization: `Bearer ${getToken()}`, 'X-WefyLabs-Organization-Id': getOrganizationId(), 'Idempotency-Key': exportRequest.current.key } });
+      if (!response.ok) { const body = await response.json().catch(() => null); const error = new Error(typeof body?.detail === 'string' ? body.detail : 'Export unavailable. Refresh your membership and cohort selection.') as Error & { status: number }; error.status = response.status; throw error; }
       const url = URL.createObjectURL(await response.blob()); const link = document.createElement('a'); link.href = url; link.download = 'recovery-cohort.csv'; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
-    } catch (error) { setExportError(message(error)); } finally { setExporting(false); } }
+      exportRequest.current = null;
+    } catch (error) { const value = error as { status?: number; message?: string }; setExportError(value.status === 429 ? value.message || 'Export allowance unavailable. Review your workspace allowance.' : message(error)); } finally { setExporting(false); } }
   const metrics: [string, number | null | undefined, string][] = data ? [
     ['Contacts in cohort', data.contacts, 'Contacts created in the selected UTC date window'],
     ['Confirmed contact', data.contacts_with_confirmed_send, 'Distinct contacts with a recorded sent, delivered or read message'],
@@ -213,6 +218,7 @@ export function ResultsScreen() {
     ['Verified attendance', data.independently_verified_attendance, 'Requires independent attendance evidence'],
   ] : [];
   return <Workspace title="Numbers you can explain." eyebrow="04 / Results & trust"><form className="rescue-toolbar rescue-dates" onSubmit={event => { event.preventDefault(); setRange({ start, end }); }}><label htmlFor="cohort-start">Cohort start (UTC)<input id="cohort-start" type="date" required value={start} onChange={event => setStart(event.target.value)} /></label><label htmlFor="cohort-end">Cohort end (UTC)<input id="cohort-end" type="date" required value={end} min={start} onChange={event => setEnd(event.target.value)} /></label><button type="submit">Apply cohort</button><button type="button" className="secondary" disabled={!data || exporting} onClick={download}>Export aggregate CSV</button></form>
+    <p className="rescue-note">Each generated CSV uses one export from your workspace allowance. Retrying an unchanged failed request returns the recorded file without using another export.</p>
     {exportError && <p role="alert" className="rescue-alert">{exportError}</p>}<State loading={loading} error={error} reload={reload} />{data && <>{data.is_demo_workspace && <p className="rescue-notice">Synthetic demo workspace. These records do not establish customer or market outcomes.</p>}<p className="rescue-note">{data.definitions} Updated {formatTime(data.as_of)}.</p><div className="rescue-metrics">{metrics.map(([label, value, basis]) => <section className="rescue-panel" key={label}><h2>{label}</h2><p className="rescue-number">{value == null ? 'Unknown' : value.toLocaleString()}</p><p>{basis}</p></section>)}</div><section className="rescue-panel"><h2>Message outcomes</h2><dl className="rescue-outcomes"><dt>Recorded outbound attempts</dt><dd>{data.messages_attempted}</dd><dt>Queued or accepted only</dt><dd>{data.messages_accepted_only}</dd><dt>Sent or better</dt><dd>{data.messages_sent_or_better}</dd><dt>Failed or suppressed</dt><dd>{data.messages_failed_or_suppressed}</dd><dt>Unconfirmed / needs reconciliation</dt><dd>{data.messages_unknown}</dd></dl><p>Provider cost: {data.provider_cost == null ? 'Unknown' : data.provider_cost}. Attributable ROI: {data.roi == null ? 'Not established' : data.roi}.</p><ul>{data.limitations.map(item => <li key={item}>{item}</li>)}</ul></section>{data.is_demo_workspace && <section className="rescue-panel"><h2>Local simulation evidence</h2><p>{data.simulation.messages_accepted} simulated acknowledgements · {data.simulation.buyer_fixture_replies} synthetic buyer replies · {data.simulation.booked_visits} simulated bookings.</p><p>These are excluded from real message and visit outcome counts. They do not establish delivery or attendance.</p></section>}</>}
   </Workspace>;
 }

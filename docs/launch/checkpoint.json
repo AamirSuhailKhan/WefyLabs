@@ -2,10 +2,10 @@
   "base_sha": "1179b24e2ea2613fcfe72837b809bbd1c41879a6",
   "branch": "launch/v6-hardening",
   "release": "L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED",
-  "current_task": "Finish source-safety/inventory review commit; then implement budget handoff callers and remaining V6 gates",
-  "next_command": "Inspect worker-crash-cases-current results; enforce export/model/provider budget boundaries",
+  "current_task": "Review/commit recovery export milestone; next model/provider handoff budgets and unknown cost/fallback truth",
+  "next_command": "Inspect direct model adapter call paths; reproduce default-off/budget and ambiguous retry defects with explicit mocked transports",
   "authorization": "V6 local implementation adopted by user; external actions excluded",
   "local_database": "Owned pinned persistent PostgreSQL16+pgvector at0061;413models/414tables;493schema differences; Redis7.4.10 persistent; no demo processes.",
-  "last_verified": "191combined PG;17human-action PG;37transaction/property;85inventory/provider-setting; frontend typecheck/130specs/lint/build pass. Full backend attempt INCOMPLETE: worker crashes/internal xdist error exit3;2951partial passes. Current source scanner0findings/0unreadable;2scanner tests. Two historical worker-crash cases now pass in a current frozen rerun.",
+  "last_verified": "203source-complete PG pass;10export cases; frontend typecheck/130specs/lint/build pass; production26browser checks/132.92seconds;6axe states0violations/incomplete and320/375px probes. Demo stopped. Broad backend INCOMPLETE; affected2cases pass separately.",
   "running_checks": []
 }

@@ -114,6 +114,13 @@ try{
   const download=page.waitForEvent('download');await page.getByRole('button',{name:'Export aggregate CSV',exact:true}).click();const file=await download;
   const output=path.join(evidence,'recovery-browser-export.csv');await file.saveAs(output);const exported=await fs.readFile(output,'utf8');
   check('Actual aggregate CSV preserves simulation labels and omits contact PII',exported.includes('SIMULATED_LOCAL_ONLY')&&!exported.includes('browser-buyer@example.invalid')&&!exported.includes('+12025550131'));
+  for(let extra=0;extra<2;extra++){
+    const next=page.waitForEvent('download');
+    await page.getByRole('button',{name:'Export aggregate CSV',exact:true}).click();await next;
+  }
+  await page.getByRole('button',{name:'Export aggregate CSV',exact:true}).click();
+  await page.getByRole('alert').filter({hasText:'Export allowance is exhausted'}).waitFor();
+  check('Finite synthetic export allowance is enforced through the real429 UI response');
   await screenshot('07-results-trust');
   const denied=await api(`/recovery/leads/${lead}`,state.foreign_token,state.foreign_organization_id);check('Valid foreign tenant JWT cannot read this contact',denied.status===404);
   const agent=await context(state.agent_token,state.organization_id);const agentPage=await agent.newPage();await agentPage.goto(origin+'/dashboard/recovery/results');

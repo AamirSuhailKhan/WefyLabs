@@ -41,3 +41,10 @@ Ignored local runtime files contain synthetic local credentials and session mate
 ## Open acceptance work
 
 The current complete backend snapshot has3885passes/2failures/0errors/44skips; the later30-test compatibility subset passes, but the final full rerun is pending. Current privacy gates still require the complete tenant/role matrix, linked erasure/retention map, reversible import, all-path export and source-rights review, upload/SSRF/dependency checks, manual accessibility, operational recovery and actual authorized provider/legal evidence. The budget reservation primitive has local tests; HTTP/model/provider cost wiring and actual tariffs are not yet verified.
+
+
+## Recorded aggregate export artifacts (16 November 2026)
+
+Recovery exports now preserve the exact generated aggregate CSV in the existing tenant-scoped AuditLog with content hash, request fingerprint and quota reservation ID. These bytes contain cohort dates, aggregate metrics, simulation labels and unknown-value markers; no contact phone/email/name is exported by this path. The artifact is a dated snapshot and may differ from later live results. One quota unit means generated/persisted artifact, not verified receipt or download. Current owner/admin/manager permission and original actor/request binding are required on replay.
+
+Artifact retention and erasure treatment must be included in the unresolved audit/backup/DSR policy. Storing an aggregate artifact does not establish anonymization, compliance or unlimited retention rights. Missing/corrupted artifact evidence or uncertain materialization must fail closed and retain the budget hold until authorized reconciliation; do not regenerate silently under the same key. No new provider data or paid action is created.

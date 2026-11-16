@@ -21,6 +21,7 @@
     "Real report excludes simulated bookings and sends",
     "Report does not invent independent attendance, cost or ROI",
     "Actual aggregate CSV preserves simulation labels and omits contact PII",
+    "Finite synthetic export allowance is enforced through the real429 UI response",
     "Valid foreign tenant JWT cannot read this contact",
     "Agent export restriction appears through the actual403 response",
     "Queue page fits a375px viewport",
@@ -28,11 +29,12 @@
     "Reconnection reloads actual records"
   ],
   "source_identity": {
-    "commit_sha": "a1c81963bc2b2f5a11a817e21da03f3d2aa2be1c",
-    "source_sha256": "b39a374dd8778f95c1d17b509051a656f3c96ef74fd87e9310b989951bf71955",
-    "run_at_utc": "2026-11-09T10:03:26.842736+00:00"
+    "commit_sha": "0bc2e8c6e2212aa39656ab768a9e2bb0244ae8fc",
+    "source_sha256": "7d84355e17dd738cffed553c4c5d692aaa57ec5aa4d8a75c81a19e727cc5312d",
+    "run_at_utc": "2026-11-16T09:29:33.660224+00:00"
   },
-  "duration_seconds": 179.99,
+  "duration_seconds": 132.92,
+  "frontend_mode": "production",
   "scope": "Real headless Edge; frozen Next/API; real PostgreSQL/Redis/Celery; synthetic JWT/CSV; explicit synthetic consent/reply fixtures; simulated ACCEPTED only",
   "live_provider_verified": false,
   "independent_physical_attendance_verified": false,

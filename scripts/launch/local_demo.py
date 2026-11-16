@@ -55,6 +55,7 @@ async def seed(state):
     from app.models.broker import Broker
     from app.models.property_models import PropertyListing
     from app.models.follow_up_models import FollowUpPolicy
+    from app.models.billing_models import EntitlementGrant
     from app.config import settings
     import jwt
     from datetime import UTC,datetime,timedelta
@@ -79,6 +80,9 @@ async def seed(state):
             FollowUpPolicy(organization_id=str(org_id),autonomy_level='LEVEL_1',allowed_channels=['EMAIL'],
                 quiet_hours_start='00:00',quiet_hours_end='00:00',working_days=[1,2,3,4,5,6,7],
                 max_messages_per_day=20,max_messages_per_week=50,min_hours_between_msgs=0)])
+        db.add(EntitlementGrant(organization_id=org_id,entitlement_key='exports',limit_value=3,
+            valid_from=datetime.now(UTC)-timedelta(minutes=1),valid_to=datetime.now(UTC)+timedelta(hours=24),
+            source='SYNTHETIC_LOCAL_DEMO'))
         await db.commit()
     now=datetime.now(UTC)
     def token(broker):

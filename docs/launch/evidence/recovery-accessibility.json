@@ -1,9 +1,9 @@
 {
   "successful": true,
   "source_identity": {
-    "commit_sha": "a1c81963bc2b2f5a11a817e21da03f3d2aa2be1c",
-    "source_sha256": "b39a374dd8778f95c1d17b509051a656f3c96ef74fd87e9310b989951bf71955",
-    "run_at_utc": "2026-11-09T10:03:26.842736+00:00"
+    "commit_sha": "0bc2e8c6e2212aa39656ab768a9e2bb0244ae8fc",
+    "source_sha256": "7d84355e17dd738cffed553c4c5d692aaa57ec5aa4d8a75c81a19e727cc5312d",
+    "run_at_utc": "2026-11-16T09:29:33.660224+00:00"
   },
   "frontend_mode": "production",
   "axe_version": "4.14.0",
@@ -16,15 +16,15 @@
     "best-practice"
   ],
   "harness_sha256": "8084320261e04a7e8cc9d44fe962266279cf429f3405345d3eab009f2e6c4745",
-  "run_at_utc": "2026-11-09T10:09:10.403Z",
+  "run_at_utc": "2026-11-16T09:35:21.034Z",
   "pages": [
     {
       "name": "Recovery queue",
       "route": "/dashboard/recovery",
       "violations": [],
       "incomplete": [],
-      "passed_rules": 37,
-      "inapplicable_rules": 54,
+      "passed_rules": 36,
+      "inapplicable_rules": 55,
       "keyboard": {
         "focused_tag": "A",
         "focus_outline_style": "solid",
@@ -72,7 +72,7 @@
     },
     {
       "name": "Lead review",
-      "route": "/dashboard/recovery/leads/7770d4c2-92e5-4460-b486-46df1e9ecf67",
+      "route": "/dashboard/recovery/leads/97ef4ee6-b4a1-4b03-b62e-9a2e2c37c6f4",
       "violations": [],
       "incomplete": [],
       "passed_rules": 38,

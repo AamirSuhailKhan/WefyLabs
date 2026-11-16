@@ -73,3 +73,6 @@ The broad attempt does not supersede the latest completed3885pass/2fail/44skip f
 
 
 The two crashed-worker cases pass in a current frozen single-worker rerun:2passed in14.89seconds ([worker-crash-cases-current.xml](evidence/worker-crash-cases-current.xml)). This repairs neither the historical runner result nor the missing full-suite coverage; a complete uninterrupted current-source run remains required.
+
+
+16November2026 export increment:203PG tests pass in [source-complete evidence](evidence/export-budget-source-complete-postgres.json), including10export budget cases. Typecheck/130frontend specs/lint/production build pass in [export UI checks](evidence/export-budget-ui-final.json). [Production browser](evidence/recovery-browser.json) passes26checks in132.92seconds, including quota429/agent403; six [axe states](evidence/recovery-accessibility.json) have0violations/incomplete findings and320/375px fit probes. Dedicated finite export reservations and exact recorded-artifact replay cover only recovery/results.csv; model/provider/other callers and all-path G09/G18 remainOPEN. Broad current backend remainsINCOMPLETE; no L0green or external outcome claim. Owned demo processes stopped.

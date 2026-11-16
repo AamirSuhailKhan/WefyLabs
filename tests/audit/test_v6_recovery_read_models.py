@@ -1,17 +1,17 @@
 """Real JWT/HTTP/PostgreSQL recovery projections; no auth or database mocks."""
 import unittest
 import uuid
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 
 from sqlalchemy import delete, select
-from v6_fixtures import TenantFixture
+from v6_fixtures import POSTGRES,TenantFixture
 from app.models.lead import Lead
 from app.models.organization import OrganizationMember
 
 
 class RecoveryReadTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
-        self.f=TenantFixture(separate_organizations=True)
+        self.f=TenantFixture(transactional=False,separate_organizations=True)
         self.addAsyncCleanup(self.f.teardown)
         await self.f.setup()
         self.own=Lead(id=uuid.uuid4(),broker_id=self.f.a,organization_id=self.f.org_a,
@@ -19,6 +19,12 @@ class RecoveryReadTests(unittest.IsolatedAsyncioTestCase):
         self.foreign=Lead(id=uuid.uuid4(),broker_id=self.f.b,organization_id=self.f.org_b,
             name='FOREIGN_PRIVATE_CONTACT',phone='+19995550392',source='v6',status='active')
         self.f.db.add_all([self.own,self.foreign]);await self.f.db.commit()
+        if POSTGRES:
+            from app.models.billing_models import EntitlementGrant
+            self.f.db.add(EntitlementGrant(organization_id=self.f.org_a,entitlement_key='exports',limit_value=2,
+                valid_from=datetime.now(UTC)-timedelta(minutes=1),valid_to=datetime.now(UTC)+timedelta(hours=1),
+                source='SYNTHETIC_READ_MODEL_TEST'))
+            await self.f.db.commit()
 
     async def test_queue_search_detail_and_counts_are_scoped_to_selected_workspace(self):
         response=await self.f.client.get('/api/v1/recovery/queue?page_size=1')
@@ -49,7 +55,11 @@ class RecoveryReadTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result['contacts_with_confirmed_send'],0)
         self.assertIsNone(result['roi'])
         self.assertIsNone(result['independently_verified_attendance'])
-        response=await self.f.client.get('/api/v1/recovery/results.csv',params={'start':today,'end':today})
+        response=await self.f.client.get('/api/v1/recovery/results.csv',params={'start':today,'end':today},
+            headers={'Idempotency-Key':str(uuid.uuid4())})
+        if not POSTGRES:
+            self.assertEqual(response.status_code,503,response.text)
+            return  # Unsupported durable budget backend must fail closed.
         self.assertEqual(response.status_code,200,response.text)
         self.assertIn('UNKNOWN',response.text)
         self.assertNotIn(self.own.phone,response.text)

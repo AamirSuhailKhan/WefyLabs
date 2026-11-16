@@ -22,6 +22,11 @@ def main():
     parser.add_argument('--child', action='store_true')
     parser.add_argument('--postgres', action='store_true')
     args = parser.parse_args()
+    untracked = subprocess.check_output(['git','ls-files','--others','--exclude-standard','apps/api/app'],
+        cwd=ROOT,text=True).splitlines()
+    missing_source = [name for name in untracked if name.endswith('.py')]
+    if missing_source:
+        parser.error('Stage new application source before recording test identity: '+', '.join(missing_source))
     OUT.mkdir(parents=True, exist_ok=True)
     if args.child:
         install_guard()
