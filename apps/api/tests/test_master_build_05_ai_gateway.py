@@ -139,7 +139,7 @@ class TestAIGatewayStructuredOutput:
             s.GEMINI_API_KEY = "real-key"; s.GEMINI_MODEL = "gemini-2.5-flash"; s.GEMINI_LIGHT_MODEL = None
             gw = AIGateway()
             with patch.object(gw, "_build_router") as mb:
-                mr = MagicMock(); mr.route = AsyncMock(return_value=mock_resp); mb.return_value = mr
+                mr = MagicMock(); gw._dispatch = AsyncMock(return_value=mock_resp); mb.return_value = mr
                 result = await gw.complete(organization_id=_org(), feature="f",
                                            messages=[{"role": "user", "content": "hi"}], expect_json=True)
         assert result.status == OperationStatus.VALIDATION_ERROR
@@ -161,7 +161,7 @@ class TestAIGatewayStructuredOutput:
             s.GEMINI_API_KEY = "real-key"; s.GEMINI_MODEL = "gemini-2.5-flash"; s.GEMINI_LIGHT_MODEL = None
             gw = AIGateway()
             with patch.object(gw, "_build_router") as mb:
-                mr = MagicMock(); mr.route = AsyncMock(return_value=mock_resp); mb.return_value = mr
+                mr = MagicMock(); gw._dispatch = AsyncMock(return_value=mock_resp); mb.return_value = mr
                 result = await gw.complete(organization_id=_org(), feature="f",
                                            messages=[{"role": "user", "content": "hi"}], expect_json=True)
         assert result.success
@@ -181,7 +181,7 @@ class TestAIGatewayStructuredOutput:
             s.GEMINI_API_KEY = "real-key"; s.GEMINI_MODEL = "gemini-2.5-flash"; s.GEMINI_LIGHT_MODEL = None
             gw = AIGateway()
             with patch.object(gw, "_build_router") as mb:
-                mr = MagicMock(); mr.route = AsyncMock(return_value=mock_resp); mb.return_value = mr
+                mr = MagicMock(); gw._dispatch = AsyncMock(return_value=mock_resp); mb.return_value = mr
                 result = await gw.complete(organization_id=_org(), feature="f",
                                            messages=[{"role": "user", "content": "hi"}], expect_json=True)
         assert result.success
@@ -549,18 +549,29 @@ class TestMemoryService:
 
 class TestAIGatewayObservability:
 
+    async def principal(self,db):
+        from app.models.organization import Organization,OrganizationMember
+        from app.models.broker import Broker
+        org,actor=uuid.uuid4(),uuid.uuid4()
+        db.add_all([Organization(id=org,name='Synthetic gateway trace',slug='trace-'+org.hex),
+            Broker(id=actor,name='Synthetic gateway actor',email=actor.hex+'@example.invalid')])
+        await db.flush()
+        db.add(OrganizationMember(organization_id=org,broker_id=actor,role='owner'))
+        await db.commit()
+        return org,str(actor)
+
     @pytest.mark.asyncio
     async def test_configuration_required_is_persisted(self, db_session):
         from app.infrastructure.ai_gateway.gateway import AIGateway, OperationStatus
         from sqlalchemy import text
-        org_id = _org()
+        org_id,actor = await self.principal(db_session)
         with patch("app.config.settings") as s:
             s.AI_PROVIDER = "gemini"
             s.AI_MODEL = None
             s.AI_FALLBACK_PROVIDER = None
             s.GEMINI_API_KEY = ""; s.GEMINI_MODEL = "gemini-2.5-flash"; s.GEMINI_LIGHT_MODEL = None
             gw = AIGateway(db=db_session)
-            result = await gw.complete(organization_id=org_id, feature="obs_test", messages=[])
+            result = await gw.complete(organization_id=org_id,actor_id=actor, feature="obs_test", messages=[])
             await db_session.commit()
         assert result.status == OperationStatus.CONFIGURATION_REQUIRED
         row = await db_session.execute(
@@ -576,7 +587,7 @@ class TestAIGatewayObservability:
         from app.infrastructure.ai_gateway.gateway import AIGateway, OperationStatus
         from app.modules.ai_agent.llm_router.base_adapter import LLMResponse
         from sqlalchemy import text
-        org_id = _org()
+        org_id,actor = await self.principal(db_session)
         mock_resp = LLMResponse(content="Hello", success=True, provider="google",
                                 model="gemini-2.5-flash", prompt_tokens=10,
                                 completion_tokens=5, latency_ms=150, cost_usd=0.001)
@@ -587,8 +598,8 @@ class TestAIGatewayObservability:
             s.GEMINI_API_KEY = "real-key"; s.GEMINI_MODEL = "gemini-2.5-flash"; s.GEMINI_LIGHT_MODEL = None
             gw = AIGateway(db=db_session)
             with patch.object(gw, "_build_router") as mb:
-                mr = MagicMock(); mr.route = AsyncMock(return_value=mock_resp); mb.return_value = mr
-                result = await gw.complete(organization_id=org_id, feature="success_test",
+                mr = MagicMock(); gw._dispatch = AsyncMock(return_value=mock_resp); mb.return_value = mr
+                result = await gw.complete(organization_id=org_id,actor_id=actor, feature="success_test",
                                            messages=[{"role": "user", "content": "hi"}])
                 await db_session.commit()
         assert result.success

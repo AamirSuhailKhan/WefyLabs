@@ -14,10 +14,8 @@ Design principles:
 from __future__ import annotations
 
 import hashlib
-import json
 import logging
 import math
-import os
 import time
 from abc import ABC, abstractmethod
 from typing import Dict, List, Optional
@@ -107,6 +105,11 @@ class EmbeddingProvider(ABC):
 
 # ─── Google Gemini Embedding Provider ─────────────────────────────────────────
 
+def require_embedding_budget():
+    """Legacy embedding API lacks actor/operation context; activation is unavailable."""
+    raise RuntimeError('Scoped durable embedding budgets are unavailable; no external embedding was attempted.')
+
+
 class GeminiEmbeddingProvider(EmbeddingProvider):
     """
     Google Gemini text-embedding-004 provider.
@@ -136,6 +139,7 @@ class GeminiEmbeddingProvider(EmbeddingProvider):
             raise ValueError("Unsupported embedding model configuration")
         if task_type not in ("RETRIEVAL_DOCUMENT", "RETRIEVAL_QUERY"):
             raise ValueError("Unsupported embedding task")
+        require_embedding_budget()
         start = time.monotonic()
         results = []
         # One bounded async REST boundary; no blocking SDK retry or secret-bearing URL.

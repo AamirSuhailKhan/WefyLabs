@@ -84,6 +84,8 @@ class EnterpriseSettings(BaseSettings):
     AI_FALLBACK_MODEL: Optional[str] = None
     AI_TIMEOUT_SECONDS: float = 25.0
     AI_MAX_RETRIES: int = 0
+    AI_EXTERNAL_GENERATION_ENABLED: bool = False
+    AI_BUDGET_POLICY_JSON: Optional[str] = None
     OPENAI_API_KEY: Optional[str] = None
     ANTHROPIC_API_KEY: Optional[str] = None
     GEMINI_API_KEY: Optional[str] = None
@@ -348,19 +350,15 @@ class EnterpriseSettings(BaseSettings):
                     "Schema DDL must be managed authoritatively via Alembic migrations."
                 )
             
-            # 3. Selected AI provider; do not require an unused vendor's key.
-            has_gemini = bool(
-                self.GEMINI_API_KEY 
-                and not self.GEMINI_API_KEY.startswith("placeholder") 
-                and not self.GEMINI_API_KEY.startswith("AIzaSy_placeholder")
-            )
-            if self.AI_PROVIDER == "gemini" and not has_gemini:
-                errors.append("GEMINI_API_KEY is not configured with production credentials!")
-            elif self.AI_PROVIDER != "gemini":
-                selected_key = self.OPENAI_API_KEY if self.AI_PROVIDER == "openai" else self.ANTHROPIC_API_KEY
-                if not selected_key or "placeholder" in selected_key.lower() or not self.AI_MODEL:
-                    errors.append("The selected AI provider requires production credentials and AI_MODEL!")
-            
+            # Disabled model transports need no vendor credential merely to boot.
+            # Runtime scoped budgets and current policy are still mandatory when enabled.
+            if self.AI_EXTERNAL_GENERATION_ENABLED and self.LIVE_EXTERNAL_ACTIONS_ENABLED:
+                selected_key={'gemini':self.GEMINI_API_KEY,'openai':self.OPENAI_API_KEY,
+                    'anthropic':self.ANTHROPIC_API_KEY}.get(self.AI_PROVIDER)
+                if (not selected_key or 'placeholder' in selected_key.lower()
+                    or selected_key.startswith('mock-') or not (self.AI_MODEL or self.AI_PROVIDER=='gemini' and self.GEMINI_MODEL)):
+                    errors.append('The selected enabled AI provider requires credentials and an explicit model!')
+
             # 4. WhatsApp Webhook Token
             known_dummy_tokens = {"beetlelabs_webhook_secret_123", "leadscore_webhook_secret_123", "placeholder", "wa-placeholder"}
             if not self.WHATSAPP_VERIFY_TOKEN or self.WHATSAPP_VERIFY_TOKEN in known_dummy_tokens or len(self.WHATSAPP_VERIFY_TOKEN) < 32:

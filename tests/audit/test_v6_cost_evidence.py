@@ -57,7 +57,9 @@ class CostEvidenceTests(unittest.IsolatedAsyncioTestCase):
             create=AsyncMock(return_value=response))),close=AsyncMock())
         constructor=MagicMock(return_value=client)
         module=types.ModuleType('openai');module.AsyncOpenAI=constructor
-        with patch.dict(sys.modules,{'openai':module}):
+        # SDK parser isolation only; durable handoff issuance has separate real-PG tests.
+        with patch.dict(sys.modules,{'openai':module}),patch(
+                'app.modules.ai_agent.llm_router.adapters.openai_adapter.consume_model_handoff'):
             result=await OpenAIAdapter('synthetic-offline-key',model='operator-selected-model').complete(
                 [{'role':'user','content':'Synthetic parser fixture'}])
         self.assertEqual(constructor.call_args.kwargs['max_retries'],0)

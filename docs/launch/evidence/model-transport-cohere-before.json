@@ -1,0 +1,12 @@
+{
+  "commit_sha": "cd92fa83fff8333c76493dc2707a1a38954a1158",
+  "source_sha256": "8976277531ae49ea5cfb6a990a9b89eef1c067e9508311aaa59d723038e81228",
+  "run_at_utc": "2026-11-17T04:20:43.484489+00:00",
+  "tests_run": 7,
+  "failures": 1,
+  "errors": 0,
+  "skipped": 0,
+  "successful": false,
+  "database_backend": "sqlite",
+  "scope": "Real local synthetic rows/HTTP where named; no production or provider calls"
+}

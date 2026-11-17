@@ -31,7 +31,7 @@ The existing repository compose/CI files are not certified production manifests.
 
 ## Environment and ownership contract
 
-[v6.staging.env.example](../../config/templates/v6.staging.env.example) is an inert supported-setting template; blank resource URLs/secrets deliberately fail startup. Keep secrets in an approved secret manager, inject them separately into API/workers/schedulers, and never place them in frontend public variables or image layers. The current staging validator requires a model credential even when external transports are disabled; that configuration contract must be resolved and tested before rollout. A default-off messaging flag does not establish that every legacy AI/provider path is gated.
+[v6.staging.env.example](../../config/templates/v6.staging.env.example) is an inert supported-setting template; blank resource URLs/secrets deliberately fail startup. Keep secrets in an approved secret manager, inject them separately into API/workers/schedulers, and never place them in frontend public variables or image layers. Model transports now default off and can boot without a vendor key; enabling requires both external/model flags, selected credentials, current operator policy and finite scoped request/currency budgets. No model transport has been activated. A default-off messaging flag does not establish that every legacy AI/provider path is gated.
 
 | Required decision | Current state | Review evidence needed |
 |---|---|---|

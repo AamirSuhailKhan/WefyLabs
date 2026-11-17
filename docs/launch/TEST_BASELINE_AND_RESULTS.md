@@ -1,5 +1,7 @@
 # Executed tests and remaining failures
 
+17November2026:278V6 tests pass on actual PostgreSQL in107.262seconds ([combined evidence](evidence/model-budget-combined-postgres.json));283related frozen backend tests pass/1existing live test skipped in97.41seconds ([XML](evidence/model-budget-existing-final.xml), [invocation](evidence/model-budget-existing-final-invocation.json)). Final36model boundary checks pass. Installed SDKs use in-process HTTP doubles; no provider/account traffic. Counts overlap. The earlier related231pass/2fail/1skip snapshot is retained; actual principal fixtures correct its two trace tests. A complete current backend and fresh production browser remain required; no full-green claim.
+
 10 November 2026. L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED. Counts below are separate, overlapping suites; do not add them together. Evidence source hashes identify each tested increment.
 
 | Scope | Actual result | Evidence | Limits |

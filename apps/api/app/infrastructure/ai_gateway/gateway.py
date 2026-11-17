@@ -51,6 +51,7 @@ class AIGatewayResult:
     declared_cost_usd: Optional[float] = None
     cost_status: str = "UNKNOWN"
     usage_status: str = "UNKNOWN"
+    attempt_status: str = "NOT_SUBMITTED"
     error_code: Optional[str] = None
     error_message: Optional[str] = None
     tool_calls: List[Dict[str, Any]] = field(default_factory=list)
@@ -74,6 +75,7 @@ class AIGatewayResult:
             "declared_cost_usd": self.declared_cost_usd,
             "cost_status": self.cost_status,
             "usage_status": self.usage_status,
+            "attempt_status": self.attempt_status,
             "error_code": self.error_code,
             "error_message": self.error_message,
             "ai_generated": self.success,
@@ -147,8 +149,12 @@ class AIGateway:
         prompt_version: str = "v1",
         max_tokens: int = 1024,
         temperature: float = 0.3,
+        operation_id: Optional[str] = None,
     ) -> AIGatewayResult:
         request_id = str(uuid.uuid4())
+        if operation_id is not None:
+            try:request_id=str(uuid.UUID(str(operation_id)))
+            except (ValueError,TypeError,AttributeError):pass
         try:
             org_uuid = require_organization_id(organization_id)
         except Exception as exc:
@@ -174,12 +180,14 @@ class AIGateway:
             await self._persist(org_uuid, actor_id, feature, task_type, result, prompt_version)
             return result
 
-        llm: LLMResponse = await router.route(
-            messages=messages,
-            tools=tools,
-            max_tokens=max_tokens,
-            temperature=temperature,
-        )
+        from app.infrastructure.ai_gateway.model_budget import ModelBudgetError
+        try:
+            llm: LLMResponse = await self._dispatch(org_uuid,actor_id,operation_id,feature,task_type,prompt_version,
+                router,model,messages,tools,max_tokens,temperature,expect_json)
+        except ModelBudgetError as error:
+            return AIGatewayResult(status=OperationStatus(error.status),request_id=request_id,
+                provider=router.primary.provider_name,model=model,error_code='MODEL_'+error.status,error_message=str(error),
+                attempt_status='UNKNOWN' if error.status=='PENDING' else 'NOT_SUBMITTED')
         if not llm.success or llm.provider == "rule_fallback" or not (llm.content or llm.tool_calls):
             status = OperationStatus.PROVIDER_UNAVAILABLE
             if llm.error and "not configured" in llm.error.lower():
@@ -192,7 +200,7 @@ class AIGateway:
                 input_tokens=llm.prompt_tokens,
                 output_tokens=llm.completion_tokens,
                 latency_ms=llm.latency_ms,
-                cost=None, declared_cost_usd=llm.cost_usd, cost_status=llm.cost_status, usage_status=llm.usage_status,
+                cost=None, declared_cost_usd=llm.cost_usd, cost_status=llm.cost_status, usage_status=llm.usage_status,attempt_status=llm.attempt_status,
                 error_code=status.value,
                 error_message=llm.error,
             )
@@ -213,7 +221,7 @@ class AIGateway:
                     input_tokens=llm.prompt_tokens,
                     output_tokens=llm.completion_tokens,
                     latency_ms=llm.latency_ms,
-                    cost=None, declared_cost_usd=llm.cost_usd, cost_status=llm.cost_status, usage_status=llm.usage_status,
+                    cost=None, declared_cost_usd=llm.cost_usd, cost_status=llm.cost_status, usage_status=llm.usage_status,attempt_status=llm.attempt_status,
                     error_code="INVALID_STRUCTURED_OUTPUT",
                     error_message="Model output was not valid JSON and cannot execute business actions.",
                     tool_calls=llm.tool_calls,
@@ -231,11 +239,15 @@ class AIGateway:
             input_tokens=llm.prompt_tokens,
             output_tokens=llm.completion_tokens,
             latency_ms=llm.latency_ms,
-            cost=None, declared_cost_usd=llm.cost_usd, cost_status=llm.cost_status, usage_status=llm.usage_status,
+            cost=None, declared_cost_usd=llm.cost_usd, cost_status=llm.cost_status, usage_status=llm.usage_status,attempt_status=llm.attempt_status,
             tool_calls=llm.tool_calls,
         )
         await self._persist(org_uuid, actor_id, feature, task_type, result, prompt_version)
         return result
+
+    async def _dispatch(self,*args):
+        from app.infrastructure.ai_gateway.model_budget import bounded_model_call
+        return await bounded_model_call(self.db,*args)
 
     def _parse_json(self, content: str) -> Optional[Dict[str, Any]]:
         text = (content or "").strip()
@@ -262,6 +274,10 @@ class AIGateway:
             return
         try:
             from app.models.ai_foundation_models import AIRequestRecord
+            from app.infrastructure.ai_gateway.model_budget import _authorize
+            # Configuration failures must not let a supplied organization or
+            # actor append traces to a foreign tenant.
+            await _authorize(self.db,organization_id,uuid.UUID(str(actor_id)))
 
             record = AIRequestRecord(
                 organization_id=organization_id,

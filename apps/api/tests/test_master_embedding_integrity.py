@@ -20,6 +20,9 @@ def test_production_embedding_factory_never_uses_mock_or_unknown_provider(monkey
 @pytest.mark.asyncio
 @pytest.mark.parametrize("failure", ["incomplete", "short", "nan", "zero", "forbidden", "timeout"])
 async def test_embedding_rejects_invalid_batches_without_secret_errors(monkeypatch, failure):
+    # Isolate the legacy HTTP/vector contract using a non-network transport.
+    # Actual production embedding access remains denied by the scope guard.
+    monkeypatch.setattr('app.modules.knowledge.providers.embedding_provider.require_embedding_budget',lambda:None)
     real_client = httpx.AsyncClient
     def boundary(request):
         assert "synthetic-private-key" not in str(request.url)
@@ -40,6 +43,9 @@ async def test_embedding_rejects_invalid_batches_without_secret_errors(monkeypat
 
 @pytest.mark.asyncio
 async def test_embedding_query_and_document_use_correct_tasks(monkeypatch):
+    # Isolate the legacy HTTP/vector contract using a non-network transport.
+    # Actual production embedding access remains denied by the scope guard.
+    monkeypatch.setattr('app.modules.knowledge.providers.embedding_provider.require_embedding_budget',lambda:None)
     real_client = httpx.AsyncClient
     observed = []
     def boundary(request):

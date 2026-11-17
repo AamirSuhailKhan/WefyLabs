@@ -7,6 +7,7 @@ import time
 from typing import Any, Dict, List, Optional
 
 from app.modules.ai_agent.llm_router.base_adapter import BaseLLMAdapter, LLMResponse
+from app.infrastructure.ai_gateway.model_budget import consume_model_handoff,ModelHandoffDenied
 
 
 
@@ -35,7 +36,13 @@ class AnthropicAdapter(BaseLLMAdapter):
         except ImportError:
             return LLMResponse(content="", success=False,
                                error="anthropic package not installed",
-                               provider=self.provider_name, model=self._model)
+                               provider=self.provider_name, model=self._model,attempt_status='NOT_SUBMITTED')
+
+        try:
+            consume_model_handoff(self.provider_name,self._model,messages,tools,max_tokens,temperature)
+        except ModelHandoffDenied as error:
+            return LLMResponse(content='',success=False,provider=self.provider_name,model=self._model,
+                attempt_status='NOT_SUBMITTED',error=str(error))
 
         client = anthropic.AsyncAnthropic(api_key=self._api_key, max_retries=0, timeout=25.0)
 
@@ -101,17 +108,9 @@ class AnthropicAdapter(BaseLLMAdapter):
             model=self._model,
             finish_reason=response.stop_reason or "stop",
             success=True,
+            attempt_status="RESPONSE_RECEIVED",
         )
 
     async def is_available(self) -> bool:
-        try:
-            import anthropic
-            client = anthropic.AsyncAnthropic(api_key=self._api_key, max_retries=0, timeout=25.0)
-            try:
-                await client.messages.create(model=self._model, max_tokens=5,
-                    messages=[{"role": "user", "content": "ping"}])
-                return True
-            finally:
-                await client.close()
-        except Exception:
-            return False
+        """No unbudgeted remote probe; this is not a provider health observation."""
+        return False

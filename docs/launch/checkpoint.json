@@ -2,10 +2,10 @@
   "base_sha": "1179b24e2ea2613fcfe72837b809bbd1c41879a6",
   "branch": "launch/v6-hardening",
   "release": "L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED",
-  "current_task": "Actual model SDK/direct HTTP handoff gates and finite scoped model cost budgets",
-  "next_command": "Reproduce unbudgeted concrete SDK/direct HTTP access; add one-use budget capability and regression tests",
+  "current_task": "Commit scoped model budget/transport increment, run full backend and repair remaining BI financial truth",
+  "next_command": "Complete source safety and0062restore; commit owned files; full frozen backend; reproduce BI unknown-economics defects",
   "authorization": "V6 local implementation adopted by user; external actions excluded",
   "local_database": "Owned pinned persistent PostgreSQL16+pgvector at0062;413models/414tables;493legacy differences; defaults unexamined; Redis7.4.10; no demo processes",
-  "last_verified": "Cost increment:242combined PG;17cost evidence;269related backend;0062fresh/empty/legacy/populated guard;414table pre0062restore hashes and rollback match. Model/provider budgets and full backend open. One-attempt router8new/100existing pass,1existing live skip; exact operator models preserved.",
+  "last_verified": "278combined PG;36model boundaries;19model-budget PG;283related backend pass/1existing live skip. SDK HTTP doubles only; actual charges UNKNOWN.0062/413models/414tables/493legacy differences. Refreshed0062restore414table fingerprints/rollback match;36post-cleanup model checks pass.",
   "running_checks": []
 }

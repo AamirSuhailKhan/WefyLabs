@@ -1,5 +1,7 @@
 # Unit economics, metering and bounded usage
 
+17November2026 update: the canonical model gateway now reserves finite request and declared-currency bounds atomically, issues one exact transport handoff and retains unknown charges.278combined PG and283related backend tests pass; these overlap. [MODEL_BUDGET_CONTRACT.md](MODEL_BUDGET_CONTRACT.md) defines microunits, binding, replay and unresolved reconciliation/caller/SDK limits. No vendor tariff, account cost or measured margin is verified. Earlier sections below are dated milestones; G09/G18 remainOPEN.
+
 Assessment:10November2026. L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED. No real customer payment, provider charge, measured customer usage, WTP, renewal, margin or ROI has been verified. Source catalog values are configured offers, not evidence of sales or vendor tariffs.
 
 ## What is implemented and measured

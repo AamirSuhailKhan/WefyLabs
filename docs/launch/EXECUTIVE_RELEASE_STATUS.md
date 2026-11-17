@@ -1,5 +1,7 @@
 # Release status
 
+17November2026: **L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED.** Latest scoped evidence:278combined PG tests and283related backend tests pass/1existing live skip. Canonical model budgets and concrete guards are implemented locally; unknown vendor charges stay held and unsupported legacy paths are unavailable. [Model contract](MODEL_BUDGET_CONTRACT.md). Complete backend/browser reruns, BI financial truth,493schema differences/default review, remaining provider/HTTP/export callers and V6 research/commercial/handoff deliverables remain open. No deployment, live spend or launch readiness is claimed. Earlier dated snapshots follow.
+
 10 November 2026. **L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED.** The local supervised workflow is demonstrated. The complete V6 launch programme is unfinished.
 
 The current combined regression suite passes175tests on real PostgreSQL; a later five-test conversation scope regression also passes. A frozen production browser rehearsal passes25checks across the four screens using actual API/PostgreSQL/Redis/Celery and explicitly synthetic fixtures. Current frozen frontend typecheck,130specs,lint and production build pass. Six rendered accessibility states have zero automated axe findings, with320/375px overflow probes passing. Logical restore and actual recovery after missing disposable containers both match413tables to the verified backup. See [TEST_BASELINE_AND_RESULTS.md](TEST_BASELINE_AND_RESULTS.md) and [FULL_STACK_DEMO.md](FULL_STACK_DEMO.md).

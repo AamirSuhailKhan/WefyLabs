@@ -35,6 +35,7 @@ async def test_gateway_does_not_claim_rule_fallback_as_ai_success(monkeypatch):
     router.route.return_value = LLMResponse(content="A rule-based greeting", provider="rule_fallback", model="deterministic", success=True)
     gateway = AIGateway()
     monkeypatch.setattr(gateway, "_build_router", lambda model: router)
+    monkeypatch.setattr(gateway, "_dispatch", AsyncMock(return_value=router.route.return_value))
     result = await gateway.complete(organization_id=uuid.uuid4(), feature="summary", messages=[])
     assert result.status == OperationStatus.PROVIDER_UNAVAILABLE
     assert not result.success
@@ -47,6 +48,7 @@ async def test_gateway_rejects_empty_provider_success(monkeypatch):
     router.route.return_value = LLMResponse(content="", provider="openai", success=True)
     gateway = AIGateway()
     monkeypatch.setattr(gateway, "_build_router", lambda model: router)
+    monkeypatch.setattr(gateway, "_dispatch", AsyncMock(return_value=router.route.return_value))
     result = await gateway.complete(organization_id=uuid.uuid4(), feature="summary", messages=[])
     assert result.status == OperationStatus.PROVIDER_UNAVAILABLE
 

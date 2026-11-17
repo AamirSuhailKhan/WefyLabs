@@ -6,26 +6,19 @@ and security guardrails for the product-native AI Copilot.
 """
 from __future__ import annotations
 
-import json
 import logging
 import time
 import uuid
 from datetime import datetime, timezone
 from typing import Dict, Any, List, Optional, Tuple
 
-import httpx
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select, desc
 
-from app.config import settings
 from app.models.broker import Broker
 from app.models.copilot_models import CopilotConversation, CopilotMessage
 from app.modules.copilot.tools.tool_registry import (
-    COPILOT_TOOL_REGISTRY,
-    ToolRiskLevel,
-    get_all_tool_declarations
+    COPILOT_TOOL_REGISTRY
 )
-from app.modules.copilot.knowledge.product_knowledge import search_product_knowledge
 
 logger = logging.getLogger("beetlelabs.copilot.agent")
 
@@ -200,42 +193,17 @@ class CopilotAgentEngine:
                     "action_preview": None
                 }
 
-        # 5. Build Agent System Instruction & Context
-        system_instruction = (
-            f"You are the enterprise AI Copilot for WefyLabs Real Estate CRM.\n"
-            f"Authenticated User: {broker.name} (Email: {broker.email}, Role: Broker/Agent, City: {broker.city or 'Bengaluru'}).\n"
-            f"Active Workspace Route: {route_path}\n\n"
-            f"RULES:\n"
-            f"1. You have access to authorized tools for the user's workspace. ALWAYS call tools to retrieve live CRM facts.\n"
-            f"2. Never guess or invent CRM data, lead names, counts, or dates.\n"
-            f"3. Clearly distinguish FACT (actual database information), ANALYSIS (AI interpretation), and RECOMMENDATION (suggested next action).\n"
-            f"4. For destructive actions (e.g. deleting leads) or high-risk writes (e.g. sending client emails, scheduling calendar meetings), explain what will happen and request confirmation.\n"
-            f"5. WhatsApp messaging is DISABLED. If the user asks for WhatsApp, clearly state it is not currently enabled.\n"
-            f"6. Indicative pricing (not yet finalized): Starter Plan is approximately ₹2,999/month, Pro Plan is approximately ₹4,999/month. Always qualify pricing as 'indicative' or 'subject to change'. Never invent other currencies or rates.\n"
-            f"7. Use clean Markdown formatting (bullet points, bold text, headings)."
-        )
-
         executed_tools_log = []
         citations = []
         action_preview = None
         final_answer = ""
         reasoning_text = ""
 
-        # Fast deterministic tool invocation for tests or when Gemini is mocked
-        is_test_env = settings.ENV in ("testing", "test")
-        has_gemini_key = bool(settings.GEMINI_API_KEY and not settings.GEMINI_API_KEY.startswith("AIzaSy_placeholder"))
-
-        if is_test_env or not has_gemini_key:
-            # Deterministic Semantic Tool Dispatch
-            final_answer, executed_tools_log, citations, action_preview = await cls._dispatch_deterministic_tools(
-                db, broker, query, route_path
-            )
-            reasoning_text = f"Analyzed intent from route '{route_path}'. Retrieved live CRM facts via tool calling."
-        else:
-            # Full Live Gemini Function Calling Loop
-            final_answer, executed_tools_log, citations, action_preview, reasoning_text = await cls._run_gemini_loop(
-                db, broker, query, route_path, system_instruction, history
-            )
+        # This legacy entry point has no actor-scoped operation/currency budget.
+        # Keep factual local tools available without a paid model loop.
+        final_answer,executed_tools_log,citations,action_preview=await cls._dispatch_deterministic_tools(
+            db,broker,query,route_path)
+        reasoning_text='Local deterministic tools; external model generation requires a scoped durable operation budget.'
 
         # Generate Action Buttons & Dynamic Suggested Followups
         action_buttons, suggested_followups = cls._generate_suggestions(query, route_path, executed_tools_log)
@@ -436,129 +404,8 @@ class CopilotAgentEngine:
         history: Optional[List[Dict[str, str]]] = None
     ) -> Tuple[str, List[Dict[str, Any]], List[str], Optional[Dict[str, Any]], str]:
         """Executes full Gemini function calling loop with up to MAX_AGENT_ITERATIONS turns."""
-        configured_model = getattr(settings, "GEMINI_MODEL", "gemini-3.5-flash")
-        gemini_url = f"https://generativelanguage.googleapis.com/v1beta/models/{configured_model}:generateContent?key={settings.GEMINI_API_KEY}"
-
-        tools_declarations = get_all_tool_declarations()
-        gemini_tools = [{"function_declarations": tools_declarations}]
-
-        # Prepare messages
-        contents = []
-        if history:
-            for h in history[-6:]:
-                role = "user" if h.get("sender") == "user" or h.get("role") == "user" else "model"
-                text_content = h.get("text") or h.get("content") or ""
-                if text_content:
-                    contents.append({"role": role, "parts": [{"text": text_content}]})
-
-        contents.append({
-            "role": "user",
-            "parts": [{"text": f"System Guidelines:\n{system_instruction}\n\nUser Request: {query}"}]
-        })
-
-        executed_tools_log = []
-        citations = []
-        action_preview = None
-        final_answer = ""
-        reasoning_text = f"Processed request using {configured_model} with function calling."
-
-        async with httpx.AsyncClient(timeout=20.0) as client:
-            for iteration in range(MAX_AGENT_ITERATIONS):
-                payload = {
-                    "contents": contents,
-                    "tools": gemini_tools,
-                    "generationConfig": {
-                        "temperature": 0.2,
-                        "maxOutputTokens": 1200
-                    }
-                }
-
-                try:
-                    resp = await client.post(gemini_url, json=payload)
-                    if resp.status_code != 200:
-                        logger.warning(f"[Copilot Gemini HTTP {resp.status_code}]: {resp.text[:300]}")
-                        # Fallback to deterministic tools
-                        answer, ex_tools, cits, preview = await cls._dispatch_deterministic_tools(db, broker, query, route_path)
-                        return answer, ex_tools, cits, preview, reasoning_text
-
-                    resp_data = resp.json()
-                    candidates = resp_data.get("candidates", [])
-                    if not candidates:
-                        break
-
-                    candidate_part = candidates[0].get("content", {}).get("parts", [{}])[0]
-
-                    # 1. Did Gemini emit a functionCall?
-                    function_call = candidate_part.get("functionCall")
-                    if function_call:
-                        tool_name = function_call.get("name")
-                        tool_args = function_call.get("args") or {}
-
-                        if tool_name not in COPILOT_TOOL_REGISTRY:
-                            tool_result = {"error": f"Tool '{tool_name}' is not recognized."}
-                        else:
-                            tool = COPILOT_TOOL_REGISTRY[tool_name]
-
-                            # Check if tool requires confirmation preview
-                            if tool.requires_confirmation:
-                                token = f"confirm-{uuid.uuid4()}"
-                                action_preview = {
-                                    "tool_name": tool_name,
-                                    "title": f"Confirmation Required: {tool.name.replace('_', ' ').title()}",
-                                    "summary": f"Please confirm execution of {tool.name}.",
-                                    "impacted_records": 1,
-                                    "is_destructive": tool.risk_level == ToolRiskLevel.DESTRUCTIVE,
-                                    "confirmation_token": token,
-                                    "arguments": tool_args
-                                }
-                                citations.append(f"Action Guardrail ({tool_name})")
-                                final_answer = (
-                                    f"⚠️ **Action Confirmation Required:**\n\n"
-                                    f"I am ready to execute **{tool_name.replace('_', ' ').title()}** with the provided details. "
-                                    f"Would you like me to proceed?"
-                                )
-                                executed_tools_log.append({"tool_name": tool_name, "arguments": tool_args})
-                                return final_answer, executed_tools_log, citations, action_preview, reasoning_text
-
-                            # Execute read / low-risk tool
-                            tool_result = await tool.handler(db, broker, tool_args)
-                            if "_citation" in tool_result:
-                                citations.append(tool_result["_citation"])
-
-                        executed_tools_log.append({"tool_name": tool_name, "arguments": tool_args})
-
-                        # Feed function response back to Gemini for the next turn
-                        contents.append({
-                            "role": "model",
-                            "parts": [{"functionCall": function_call}]
-                        })
-                        contents.append({
-                            "role": "function",
-                            "parts": [{
-                                "functionResponse": {
-                                    "name": tool_name,
-                                    "response": {"output": tool_result}
-                                }
-                            }]
-                        })
-                        continue
-
-                    # 2. Gemini emitted final text answer
-                    text_ans = candidate_part.get("text", "")
-                    if text_ans:
-                        final_answer = text_ans.strip()
-                        break
-
-                except Exception as exc:
-                    logger.error(f"[Copilot Gemini Loop Exception]: {exc}")
-                    answer, ex_tools, cits, preview = await cls._dispatch_deterministic_tools(db, broker, query, route_path)
-                    return answer, ex_tools, cits, preview, reasoning_text
-
-        if not final_answer:
-            answer, ex_tools, cits, preview = await cls._dispatch_deterministic_tools(db, broker, query, route_path)
-            return answer, ex_tools, cits, preview, reasoning_text
-
-        return final_answer, executed_tools_log, citations, action_preview, reasoning_text
+        answer,tools,citations,preview=await cls._dispatch_deterministic_tools(db,broker,query,route_path)
+        return answer,tools,citations,preview,'Local deterministic tools; external model loop is unavailable without scoped budgets.'
 
     @classmethod
     def _generate_suggestions(

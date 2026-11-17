@@ -233,50 +233,7 @@ class CohereRerankerProvider(RerankerProvider):
         top_n: int = 5,
         context: Optional[Dict[str, Any]] = None,
     ) -> List[RankedDocument]:
-        try:
-            import cohere
-            import asyncio
-
-            client = cohere.Client(self._api_key)
-            texts = [d.text[:2000] for d in documents]  # Cohere limit
-
-            loop = asyncio.get_event_loop()
-            response = await loop.run_in_executor(
-                None,
-                lambda: client.rerank(
-                    model=self._model,
-                    query=query,
-                    documents=texts,
-                    top_n=top_n,
-                ),
-            )
-
-            ranked: List[RankedDocument] = []
-            for result in response.results:
-                original = documents[result.index]
-                ranked.append(RankedDocument(
-                    chunk_id=original.chunk_id,
-                    document_id=original.document_id,
-                    text=original.text,
-                    initial_score=original.initial_score,
-                    reranker_score=result.relevance_score,
-                    final_score=round(result.relevance_score, 4),
-                    rank_position=len(ranked) + 1,
-                    metadata=original.metadata,
-                ))
-
-            logger.info(
-                f"[RERANKER:Cohere] query='{query[:40]}' "
-                f"input={len(documents)} output={len(ranked)}"
-            )
-            return ranked
-
-        except ImportError:
-            logger.warning("[RERANKER:Cohere] cohere SDK not installed, falling back to ScoreBoost")
-            return await ScoreBoostRerankerProvider().rerank(query, documents, top_n, context)
-        except Exception as exc:
-            logger.error(f"[RERANKER:Cohere] Error: {exc}", exc_info=True)
-            return await ScoreBoostRerankerProvider().rerank(query, documents, top_n, context)
+        raise RuntimeError('Scoped durable reranking budgets are unavailable; no Cohere request was attempted.')
 
 
 # ─── Factory ──────────────────────────────────────────────────────────────────

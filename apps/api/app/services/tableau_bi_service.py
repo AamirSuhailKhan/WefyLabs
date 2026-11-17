@@ -1,11 +1,8 @@
-import json
 import logging
-import httpx
-from typing import Dict, Any, List, Optional
+from typing import List
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select, func, desc
+from sqlalchemy import select
 
-from app.config import settings
 from app.models.lead import Lead
 from app.models.broker import Broker
 from app.core.domain.bi.entities import (
@@ -33,9 +30,6 @@ class TableauBIService:
         leads = res.scalars().all()
 
         total = len(leads)
-        hot = len([l for l in leads if l.score == "hot"])
-        warm = len([l for l in leads if l.score == "warm"])
-        cold = len([l for l in leads if l.score == "cold"])
         qualified = len([l for l in leads if l.status == "qualified"])
 
         total_pipeline = sum([(float(l.budget_max or l.budget_min or 0.0)) for l in leads if l.score in ("hot", "warm")])
@@ -90,37 +84,8 @@ class TableauBIService:
         hot = len([l for l in leads if l.score == "hot"])
         warm = len([l for l in leads if l.score == "warm"])
 
-        # Attempt Google Gemini LLM Processing
-        if settings.GEMINI_API_KEY and not settings.GEMINI_API_KEY.startswith("AIzaSy_placeholder"):
-            try:
-                model_name = getattr(settings, "GEMINI_MODEL", "gemini-3.5-flash")
-                gemini_url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={settings.GEMINI_API_KEY}"
-                prompt = (
-                    f"You are Tableau AI Executive Analytics Engine for {broker.name} ({broker.agency_name or 'Apex Realty'}).\n"
-                    f"Live Data: {total} total leads ({hot} HOT, {warm} WARM).\n"
-                    f"User Analytics Query: {query}\n\n"
-                    f"Provide an executive root-cause analysis, chart interpretation, and actionable C-suite advice in clean Markdown."
-                )
-
-                payload = {"contents": [{"parts": [{"text": prompt}]}]}
-                async with httpx.AsyncClient(timeout=10.0) as client:
-                    resp = await client.post(gemini_url, json=payload)
-                    if resp.status_code == 200:
-                        raw_text = resp.json().get("candidates", [{}])[0].get("content", {}).get("parts", [{}])[0].get("text", "")
-                        if raw_text:
-                            return NaturalLanguageQueryEntity(
-                                query=query,
-                                chart_type="bar",
-                                explanation_markdown=raw_text,
-                                data_points=[
-                                    {"category": "Hot Leads", "count": hot},
-                                    {"category": "Warm Leads", "count": warm},
-                                    {"category": "Total Pipeline", "count": total}
-                                ]
-                            )
-            except Exception as e:
-                logger.warning(f"[Tableau BI Gemini Exception] {e}")
-
+        # Legacy BI generation has no scoped operation budget. Do not contact
+        # a vendor merely because a credential exists; retain actual local counts.
         # Strict Fallback Standard
         return NaturalLanguageQueryEntity(
             query=query,

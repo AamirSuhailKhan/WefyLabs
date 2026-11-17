@@ -1,6 +1,6 @@
 """Contract tests for normalized Google adapter behavior; all provider I/O is mocked."""
 from types import SimpleNamespace
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock,AsyncMock
 
 import pytest
 
@@ -33,7 +33,10 @@ def test_google_adapter_env_override(monkeypatch):
 def _sdk(monkeypatch, response=None, error=None):
     from google import genai
 
+    # Parser/SDK construction isolation; this double does not prove budget authorization.
+    monkeypatch.setattr('app.modules.ai_agent.llm_router.adapters.google_adapter.consume_model_handoff',lambda *args:None)
     client = MagicMock()
+    client.aio.aclose=AsyncMock()
     chat = MagicMock()
 
     async def send_message(_parts):
@@ -81,7 +84,9 @@ async def test_complete_normalizes_provider_failures(monkeypatch, provider_error
     _sdk(monkeypatch, error=provider_error)
     result = await GoogleAdapter("test-key").complete([{"role": "user", "content": "hi"}])
     assert result.success is False
-    assert str(provider_error) in result.error
+    assert type(provider_error).__name__ in result.error
+    assert str(provider_error) not in result.error
+    assert result.attempt_status == "UNKNOWN"
 
 
 @pytest.mark.asyncio
@@ -89,7 +94,8 @@ async def test_complete_prohibits_network_in_test_mode(monkeypatch):
     monkeypatch.setenv("ENV", "testing")
     result = await GoogleAdapter("test-key").complete([{"role": "user", "content": "hi"}])
     assert result.success is False
-    assert "disabled" in result.error.lower()
+    assert result.attempt_status == "NOT_SUBMITTED"
+    assert "budget" in result.error.lower()
 
 
 @pytest.mark.asyncio

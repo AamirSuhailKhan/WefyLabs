@@ -16,6 +16,7 @@ import os
 from typing import Any, Dict, List, Optional
 
 from app.modules.ai_agent.llm_router.base_adapter import BaseLLMAdapter, LLMResponse
+from app.infrastructure.ai_gateway.model_budget import consume_model_handoff,ModelHandoffDenied
 
 logger = logging.getLogger("wefylabs.llm.google")
 
@@ -158,20 +159,10 @@ class GoogleAdapter(BaseLLMAdapter):
                 content="",
                 success=False,
                 error="GEMINI_API_KEY not configured",
+                attempt_status="NOT_SUBMITTED",
                 provider=self.provider_name,
                 model=self._model,
             )
-
-        import os
-        if os.getenv("ENV") == "testing" and os.getenv("ALLOW_LIVE_AI_CALLS_IN_TESTS", "0") != "1":
-            return LLMResponse(
-                content="",
-                success=False,
-                error="Live AI network calls disabled during automated tests",
-                provider=self.provider_name,
-                model=self._model,
-            )
-
 
         try:
             from google import genai  # type: ignore
@@ -180,12 +171,19 @@ class GoogleAdapter(BaseLLMAdapter):
             return LLMResponse(
                 content="",
                 success=False,
-                error="google-genai package not installed. Run: pip install google-genai",
+                error="google-genai package not installed",
+                attempt_status="NOT_SUBMITTED",
                 provider=self.provider_name,
                 model=self._model,
             )
 
         # ── Separate system messages from conversation history ────────────────
+        try:
+            consume_model_handoff(self.provider_name,self._model,messages,tools,max_tokens,temperature)
+        except ModelHandoffDenied as error:
+            return LLMResponse(content='',success=False,provider=self.provider_name,model=self._model,
+                attempt_status='NOT_SUBMITTED',error=str(error))
+
         system_parts: List[str] = []
         history: List[gtypes.Content] = []
 
@@ -215,6 +213,7 @@ class GoogleAdapter(BaseLLMAdapter):
             temperature=temperature,
             max_output_tokens=max_tokens,
             system_instruction=system_instruction,
+            automatic_function_calling=gtypes.AutomaticFunctionCallingConfig(disable=True),
         )
 
         # ── Wire tools if provided ────────────────────────────────────────────
@@ -223,9 +222,13 @@ class GoogleAdapter(BaseLLMAdapter):
             gen_config.tools = genai_tools
 
         # ── Create client and send message ────────────────────────────────────
+        import httpx
         t0 = time.monotonic()
+        client=None
+        transport=httpx.AsyncHTTPTransport(retries=0)
         try:
-            client = genai.Client(api_key=self._api_key)
+            client = genai.Client(api_key=self._api_key,http_options=gtypes.HttpOptions(timeout=25000,
+                retry_options=gtypes.HttpRetryOptions(attempts=1),async_client_args={'transport':transport}))
             chat = client.aio.chats.create(
                 model=self._model,
                 history=history,
@@ -233,14 +236,21 @@ class GoogleAdapter(BaseLLMAdapter):
             )
             response = await chat.send_message(last_user_content.parts)
         except Exception as exc:
-            logger.error(f"[GoogleAdapter] Gemini API error: {exc}", exc_info=True)
+            logger.warning("Google request failed (%s)",type(exc).__name__)
             return LLMResponse(
                 content="",
                 success=False,
-                error=str(exc),
+                error=f"Google request failed ({type(exc).__name__})",
                 provider=self.provider_name,
                 model=self._model,
             )
+        finally:
+            if client is not None:
+                try:await client.aio.aclose()
+                except Exception:logger.warning('Google async client cleanup was unavailable')
+                try:client.close()
+                except Exception:logger.warning('Google sync client cleanup was unavailable')
+            await transport.aclose()
         latency_ms = int((time.monotonic() - t0) * 1000)
 
         # ── Extract text and tool calls from response ─────────────────────────
@@ -274,6 +284,7 @@ class GoogleAdapter(BaseLLMAdapter):
                 model=self._model,
                 finish_reason=finish_reason,
                 success=False,
+                attempt_status="RESPONSE_RECEIVED",
                 error="Gemini returned no text or tool call" + (" (output token limit reached)" if token_limited else ""),
             )
 
@@ -294,14 +305,9 @@ class GoogleAdapter(BaseLLMAdapter):
             model=self._model,
             finish_reason=finish_reason,
             success=True,
+            attempt_status="RESPONSE_RECEIVED",
         )
 
     async def is_available(self) -> bool:
-        """Lightweight ping to check if Gemini is reachable."""
-        try:
-            from google import genai  # type: ignore
-            client = genai.Client(api_key=self._api_key)
-            await client.aio.models.get(model=self._model)
-            return True
-        except Exception:
-            return False
+        """No unbudgeted remote probe; provider health remains unobserved."""
+        return False

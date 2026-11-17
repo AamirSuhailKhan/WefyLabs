@@ -1,5 +1,7 @@
 # Current repository architecture
 
+17November2026 update: owned PostgreSQL is0062_unknown_cost_evidence,413models/414tables;493legacy differences/default review remain open. [Model budget contract](MODEL_BUDGET_CONTRACT.md) now documents the gateway's dedicated atomic request/currency transactions and one-use SDK capability. Known local deterministic tools remain available; unscoped paid model/embedding/reranking paths are unavailable. This is scoped enforcement, not all-provider readiness.278combined PG and283related tests pass at the recorded snapshots.
+
 Assessment: 10 November 2026. L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED. This records the locally inspected implementation; it does not certify the entire application or any live integration.
 
 ## Mounted API and ownership

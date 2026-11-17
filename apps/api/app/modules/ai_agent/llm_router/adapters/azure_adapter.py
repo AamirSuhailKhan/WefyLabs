@@ -7,6 +7,7 @@ import time
 from typing import Any, Dict, List, Optional
 
 from app.modules.ai_agent.llm_router.base_adapter import BaseLLMAdapter, LLMResponse
+from app.infrastructure.ai_gateway.model_budget import consume_model_handoff,ModelHandoffDenied
 
 
 class AzureOpenAIAdapter(BaseLLMAdapter):
@@ -42,12 +43,19 @@ class AzureOpenAIAdapter(BaseLLMAdapter):
         except ImportError:
             return LLMResponse(content="", success=False,
                                error="openai package not installed",
-                               provider=self.provider_name, model=self._deployment)
+                               provider=self.provider_name, model=self._deployment,attempt_status='NOT_SUBMITTED')
+
+        try:
+            consume_model_handoff(self.provider_name,self._deployment,messages,tools,max_tokens,temperature)
+        except ModelHandoffDenied as error:
+            return LLMResponse(content='',success=False,provider=self.provider_name,model=self._deployment,
+                attempt_status='NOT_SUBMITTED',error=str(error))
 
         client = AsyncAzureOpenAI(
             api_key=self._api_key,
             azure_endpoint=self._endpoint,
             api_version=self._api_version,
+            max_retries=0,timeout=25.0,
         )
         kwargs: Dict[str, Any] = {
             "model": self._deployment,
@@ -63,8 +71,10 @@ class AzureOpenAIAdapter(BaseLLMAdapter):
         try:
             response = await client.chat.completions.create(**kwargs)
         except Exception as exc:
-            return LLMResponse(content="", success=False, error=str(exc),
+            return LLMResponse(content="", success=False, error=f"Azure request failed ({type(exc).__name__})",
                                provider=self.provider_name, model=self._deployment)
+        finally:
+            await client.close()
         latency_ms = int((time.monotonic() - t0) * 1000)
 
         choice = response.choices[0]
@@ -95,17 +105,9 @@ class AzureOpenAIAdapter(BaseLLMAdapter):
             model=self._deployment,
             finish_reason=choice.finish_reason or "stop",
             success=True,
+            attempt_status="RESPONSE_RECEIVED",
         )
 
     async def is_available(self) -> bool:
-        try:
-            from openai import AsyncAzureOpenAI  # type: ignore
-            client = AsyncAzureOpenAI(
-                api_key=self._api_key,
-                azure_endpoint=self._endpoint,
-                api_version=self._api_version,
-            )
-            await client.models.list()
-            return True
-        except Exception:
-            return False
+        """No unbudgeted remote probe; this is not a provider health observation."""
+        return False

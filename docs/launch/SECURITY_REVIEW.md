@@ -1,5 +1,7 @@
 # Scoped security review
 
+17November2026: current model admission requires actor membership, finite request/currency reservations and one exact one-use SDK handoff. No unscoped availability probe opens a client; legacy extraction/embeddings/Cohere and direct Copilot/BI model calls are disabled or use labelled local tools.36model boundary checks pass, including independent-session races, current-role revocation, copied contexts and settlement uncertainty; SDK/HTTP evidence is synthetic. [Contract and limits](MODEL_BUDGET_CONTRACT.md). This does not close wider provider/HTTP/privacy/security or actual financial reconciliation gates.
+
 10 November 2026. L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED. This is an engineering threat review of a local synthetic environment, not a penetration-test certificate or an assertion that every endpoint is secure.
 
 ## Boundaries and adversaries

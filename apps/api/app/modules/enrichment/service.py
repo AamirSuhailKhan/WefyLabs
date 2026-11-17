@@ -8,10 +8,9 @@ External Provider Lookups -> Classifiers -> Confidence Scoring & Provenance Guar
 import time
 import uuid
 import logging
-from typing import Dict, Any, Optional, List
-from datetime import datetime, timezone
+from typing import Dict, Any, Optional
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select, update
+from sqlalchemy import select
 
 from app.models.lead import Lead
 from app.models.enrichment_models import LeadEnrichment, ConfidenceScore, EnrichmentHistory
@@ -115,6 +114,13 @@ class LeadEnrichmentService:
             llm_extracted = self.llm_extractor.extract(raw_notes, lead_dto)
 
         ai_token_cost = llm_extracted.get("token_cost", 0.0)
+        ai_cost_basis='DECLARED_UNVERIFIED' if llm_extracted else 'NO_EXTERNAL_MODEL_ATTEMPT'
+        if ai_token_cost is None:
+            if llm_extracted.get('attempt_status')!='NOT_SUBMITTED':
+                raise RuntimeError('Unknown enrichment cost requires explicit nullable evidence storage.')
+            # This extractor is disabled before any I/O. Zero here describes
+            # the known unused local operation, never free-tier/account charges.
+            ai_token_cost=0.0;ai_cost_basis='NO_EXTERNAL_MODEL_ATTEMPT'
 
         # 3. Stage 2: Normalizers
         phone_norm = PhoneNormalizer.normalize(raw_phone)
@@ -328,7 +334,8 @@ class LeadEnrichmentService:
             trigger_event=trigger_source,
             fields_modified=["identity_profile", "location_profile", "financial_profile", "intent_profile"],
             previous_values={},
-            new_values={"quality_tier": quality_classified["quality_tier"], "quality_score": quality_classified["overall_quality_score"]},
+            new_values={"quality_tier": quality_classified["quality_tier"], "quality_score": quality_classified["overall_quality_score"],
+                "ai_cost_basis":ai_cost_basis,"vendor_charges_reconciled":False},
             execution_time_ms=execution_time_ms,
             ai_token_cost=ai_token_cost,
             status="success"
