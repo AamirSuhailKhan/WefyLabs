@@ -32,3 +32,6 @@ Transport-level SDK hidden retries, direct HTTP generation/embedding paths, avai
 
 
 17November2026 persisted action boundary:307combined PostgreSQL checks pass, including19approval cases. Current actor/workspace, finite canonical parameter binding, exact key replay and single committed consumption are verified locally. HTTP execution ignores a body-supplied actor and known mutation types require approval regardless of model boolean. Known policy denial preserves the approval. Generic resource/issuance provenance and durable caller handoff/unknown-outcome reconciliation remain open; see ACTION_AUTHORIZATION_CONTRACT.md. This does not establish every tool's safety or model/provider acceptance.
+
+
+18November2026 local checkpoint: brochure candidates now expose exact unverified source observations, quarantine detected instruction-like content and preserve missing/unassociated money/area/availability/confidence. Fourteen scoped PG/JWT and23related checks pass;321combined PG checks pass. No model used and no extraction-accuracy benchmark claimed. Actual PDF extraction is unavailable until isolated resource limits/acceptance exist; broader language/attachment/injection and human review/save workflows remain open. See BROCHURE_CANDIDATE_CONTRACT.md.

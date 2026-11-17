@@ -29,7 +29,6 @@ Prompt injection defense:
 """
 from __future__ import annotations
 
-import json
 import logging
 import re
 import uuid
@@ -119,6 +118,9 @@ class ExtractedFact:
         property_id: Optional[str] = None,
         effective_at: Optional[datetime] = None,
         expires_at: Optional[datetime] = None,
+        source_match: Optional[str] = None,
+        source_start: Optional[int] = None,
+        source_end: Optional[int] = None,
     ):
         self.id = str(uuid.uuid4())
         self.document_id = document_id
@@ -140,6 +142,9 @@ class ExtractedFact:
         self.source_text = source_text
         self.effective_at = effective_at
         self.expires_at = expires_at
+        self.source_match = source_match
+        self.source_start = source_start
+        self.source_end = source_end
         self.verification_status = "UNVERIFIED"
         self.created_at = datetime.now(timezone.utc)
         self.updated_at = self.created_at
@@ -253,7 +258,7 @@ class FactExtractionService:
                     if value < 100:
                         continue
 
-                    dedup_key = f"{currency}:{value:.0f}"
+                    dedup_key = f"{currency}:{raw_value}:{scale}"
                     if dedup_key in seen:
                         continue
                     seen.add(dedup_key)
@@ -265,6 +270,7 @@ class FactExtractionService:
                         currency=currency,
                         confidence=0.80,
                         extraction_method="regex",
+                        source_match=match.group(0), source_start=match.start(), source_end=match.end(),
                         **kwargs,
                     ))
                 except Exception:
@@ -290,7 +296,7 @@ class FactExtractionService:
                     if unit == "sqm" and not (10 < value < 10_000):
                         continue
 
-                    dedup_key = f"{value:.0f}:{unit}"
+                    dedup_key = f"{match.group('value')}:{unit}"
                     if dedup_key in seen:
                         continue
                     seen.add(dedup_key)
@@ -302,6 +308,7 @@ class FactExtractionService:
                         unit=unit,
                         confidence=0.85,
                         extraction_method="regex",
+                        source_match=match.group(0), source_start=match.start(), source_end=match.end(),
                         **kwargs,
                     ))
                 except Exception:
@@ -337,6 +344,7 @@ class FactExtractionService:
                         value_text=f"{int(beds)} BHK" if beds > 0 else "Studio",
                         confidence=0.90,
                         extraction_method="regex",
+                        source_match=match.group(0), source_start=match.start(), source_end=match.end(),
                         **kwargs,
                     ))
                 except Exception:
@@ -397,7 +405,7 @@ class ConflictDetectionService:
         Returns list of conflict records to be persisted.
         """
         from sqlalchemy import select
-        from app.models.knowledge_models import KnowledgeFact, KnowledgeConflict
+        from app.models.knowledge_models import KnowledgeFact
 
         conflicts: List[Dict[str, Any]] = []
         conflictable_types = {"PRICE", "AREA", "AVAILABILITY"}

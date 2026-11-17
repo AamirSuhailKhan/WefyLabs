@@ -261,3 +261,15 @@ See ACTION_AUTHORIZATION_CONTRACT.md for the exact contract and remaining limits
 
 
 Final authorization compatibility snapshot:103tests pass/0failures/0errors/0skips across the four frozen sales-agent/tools/tenant-matrix/phase2 files in143.58seconds. Its source digest matches the307-test PG selection:7ef629097fd9d151753fe8e6fff27b71f572e7313a75d04899c3974fb1f1c9df. Owned process cleanup and source removal are verified. Evidence:action-authorization-existing-final.xml and invocation. These are overlapping selected tests, not the full backend.
+
+
+## Brochure missing-fact and source-observation boundary (17 November 2026)
+
+Nine actual PostgreSQL/JWT cases reproduced11failure entries/2errors: fabricated unit/price/area/city/confidence, unrelated document minima assigned to unit types, mixed-currency numeric ranges, malformed input accepted or crashing, deleted duplicates and injection content promoted into candidates. Replaced synthesis with bounded unverified source observations, current selected-workspace duplicate/developer checks, null financial/area/availability/confidence fields, exact raw regex spans and no persistence. Known bedroom/studio mentions remain review candidates; no random price or75percent carpet calculation is supplied. Shared extractor adds optional exact-match offsets and preserves distinct decimal mentions without changing legacy numeric persistence.
+
+First9checks pass. Expanded14had1test failure comparing per-request trace IDs/timestamps; comparison now preserves all public existence semantics and excludes only those metadata fields. Final14PG/JWT checks pass (brochure-truth-final.json); source/header bounds, exact large/decimal text, studio, mixed units/currencies, developer unavailable semantics, injection quarantine and no inventory/model/allowance writes are covered. Scoped F lint passes. No extraction accuracy, verified source rights or commercial facts are inferred.
+
+The old synchronous PDF/fallback branch is explicitly unavailable501 until isolated parser resource limits and actual acceptance are implemented. Supply bounded extracted text for this review boundary. Byte/signature checks are not actual PDF parsing proof. Actual bounded PDF parser and review/save UI remain OPEN. See BROCHURE_CANDIDATE_CONTRACT.md. No external provider/account was used; all launch gates remain unchanged. Host/session time jumped during this work; gaps are not uninterrupted work or performance evidence.
+
+
+18November2026 local-date checkpoint: brochure compatibility23tests pass in43.43seconds; combined current V6 PostgreSQL321tests pass in108.957seconds. Both proofs share source digest697be253f663a6887cc8d9cadb9e265acb557f9d214fbb9bc0a268a3f6ac2a11; artifacts retain their actual17NovemberUTC timestamps. No new skips. Counts overlap earlier subsets and are not additive. Compatibility source/process cleanup verified; no full-backend or PDF acceptance claim.

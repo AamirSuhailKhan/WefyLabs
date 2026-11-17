@@ -2,10 +2,10 @@
   "base_sha": "1179b24e2ea2613fcfe72837b809bbd1c41879a6",
   "branch": "launch/v6-hardening",
   "release": "L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED",
-  "current_task": "Reproduce and repair missing-fact brochure candidates; then legacy executor truth and remaining V6",
-  "next_command": "Run brochure PG baseline; remove inferred commercial facts and unsupported associations; verify current selected scope",
+  "current_task": "Reproduce non-finite money and unknown currency exponent defects; continue remaining V6",
+  "next_command": "Add focused canonical money regressions; preserve unknown exponent instead of defaulting to2; inspect actual existing financial tests",
   "authorization": "V6 local implementation adopted by user; external actions excluded",
   "local_database": "Owned pinned persistent PostgreSQL16+pgvector at0062;413models/414tables;493legacy differences; defaults unexamined; Redis7.4.10; demo processes stopped",
-  "last_verified": "307combined PG in152.870s; final19approval cases included. Original8cases16failure entries+1error;3caller regressions fixed. Existing29fixture-corrected pass; final4file compatibility103pass in143.58s; exact source digest matches307PG. BI21browser/2axe and recovery26browser/6axe states pass. Broad backend remainsINCOMPLETE; owned demo stopped.",
+  "last_verified": "321combined PG in108.957s and23brochure-related in43.43s, identical source digest. Brochure14PG/JWT; authorization19PG/103related; BI21browser/2axe and recovery26browser/6axe states pass at their own source snapshots. Broad backend INCOMPLETE. Actual bounded PDF parser/review UI and generic durable handoff remain OPEN. Demo stopped.",
   "running_checks": []
 }
