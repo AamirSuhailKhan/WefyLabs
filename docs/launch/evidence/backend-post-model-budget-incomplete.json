@@ -1,0 +1,13 @@
+{
+  "status": "INCOMPLETE",
+  "base_sha": "67c7721c416890b8b690eaaf24ae48fdd1b89f61",
+  "parent_deadline_seconds": 2400,
+  "worker_crash_observed": true,
+  "parent_timeout": true,
+  "cleanup_failed_with_live_children": true,
+  "source_sha256": null,
+  "source_identity_limit": "Old runner wrote metadata only after completion; timeout lost its exact frozen-source digest.",
+  "scope": "Frozen backend attempt before BI changes; no completed full-suite claim.",
+  "xml_status": "NOT_WRITTEN",
+  "timing_limit": "Host/session gaps occurred during this attempt. Elapsed wall time is not an uninterrupted test-runtime benchmark."
+}

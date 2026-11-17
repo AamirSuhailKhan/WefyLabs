@@ -1,0 +1,52 @@
+{
+  "commit_sha": "67c7721c416890b8b690eaaf24ae48fdd1b89f61",
+  "source_sha256": "031b6cdbacfab4a4068b405b66e8e5cc108c4ff3cfe13e2708406aac0373ca16",
+  "run_at_utc": "2026-11-17T13:45:20.168922+00:00",
+  "command": [
+    "C:\\Users\\aamir\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+    "-m",
+    "pytest",
+    "-q",
+    "--continue-on-collection-errors",
+    "--tb=short",
+    "--junitxml",
+    "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state\\docs\\launch\\evidence\\runner-lifecycle-v1.xml",
+    "--timeout",
+    "45",
+    "../../scripts/launch/test_owned_process.py"
+  ],
+  "base_sha": "67c7721c416890b8b690eaaf24ae48fdd1b89f61",
+  "scope": "Disposable current tracked/staged source copy; synthetic test env; Python external network denied",
+  "local_docx_dependency_reused": true,
+  "providers": "NOT LIVE VERIFIED",
+  "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "execution_status": "COMPLETED",
+  "started_at_utc": "2026-11-17T13:45:20.208188+00:00",
+  "parent_deadline_seconds": 2400,
+  "per_test_deadline_seconds": 45,
+  "exit_code": 0,
+  "parent_timed_out": false,
+  "interrupted": false,
+  "duration_seconds": 5.94,
+  "observed_process_count": 9,
+  "owned_process_cleanup_verified": true,
+  "surviving_owned_pids": [],
+  "resource_observations": {
+    "total_memory_mb": 7975,
+    "minimum_available_memory_mb": 13,
+    "peak_observed_tree_rss_mb": 89,
+    "basis": "Periodic process/system samples; correlation only, not a crash cause or benchmark"
+  },
+  "finished_at_utc": "2026-11-17T13:45:26.229116+00:00",
+  "worker_crash_observed": false,
+  "last_worker_checkpoints": {
+    "runner-lifecycle-v1-0344b67caa4d44be9ec7efafab3df633-progress-controller": {
+      "event": "finish",
+      "nodeid": "scripts/launch/test_owned_process.py::OwnedProcessTests::test_normal_exit_preserves_status_and_closes_the_tree",
+      "worker": "controller",
+      "at_utc": "2026-11-17T13:45:25.103187+00:00"
+    }
+  },
+  "source_cleanup": "REMOVED",
+  "source_cleanup_processes": []
+}

@@ -2,10 +2,12 @@
   "base_sha": "1179b24e2ea2613fcfe72837b809bbd1c41879a6",
   "branch": "launch/v6-hardening",
   "release": "L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED",
-  "current_task": "Commit scoped model budget/transport increment, run full backend and repair remaining BI financial truth",
-  "next_command": "Complete source safety and0062restore; commit owned files; full frozen backend; reproduce BI unknown-economics defects",
+  "current_task": "Verify BI accessibility fixes; then remaining P0 authorization and complete backend",
+  "next_command": "Run new production BI browser/axe; retain prior failures; finish BI ledger/commit",
   "authorization": "V6 local implementation adopted by user; external actions excluded",
   "local_database": "Owned pinned persistent PostgreSQL16+pgvector at0062;413models/414tables;493legacy differences; defaults unexamined; Redis7.4.10; no demo processes",
-  "last_verified": "278combined PG;36model boundaries;19model-budget PG;283related backend pass/1existing live skip. SDK HTTP doubles only; actual charges UNKNOWN.0062/413models/414tables/493legacy differences. Refreshed0062restore414table fingerprints/rollback match;36post-cleanup model checks pass.",
-  "running_checks": []
+  "last_verified": "278combined PG;36model boundaries;19model-budget PG;283related backend pass/1existing live skip. SDK HTTP doubles only; actual charges UNKNOWN.0062/413models/414tables/493legacy differences. Refreshed0062restore414table fingerprints/rollback match;36post-cleanup model checks pass. BI10PG/12existing and frontend checks pass; first BI browser exposes contrast/name/320px issues, fixes await fresh browser. Runner lifecycle2/normalCLI7/controlled deadline proof pass; broad backend INCOMPLETE.",
+  "running_checks": [
+    "Fresh owned production demo launch"
+  ]
 }
