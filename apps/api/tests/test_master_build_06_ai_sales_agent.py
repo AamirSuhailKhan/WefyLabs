@@ -30,8 +30,6 @@ Tests:
 from __future__ import annotations
 
 import asyncio
-import hashlib
-import json
 import time
 import uuid
 from datetime import datetime, timedelta, timezone
@@ -41,24 +39,18 @@ import pytest
 import pytest_asyncio
 from httpx import AsyncClient, ASGITransport
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine, async_sessionmaker
-from sqlalchemy import select
 
 from app.models import Base
 from app.models.broker import Broker
 from app.models.lead import Lead
+from app.models.organization import Organization, OrganizationMember
 from app.models.communication_models import (
     OmnichannelConversation,
     ConversationControl,
-    ChannelMessage,
-    CanonicalSenderType,
 )
 from app.models.ai_foundation_models import AIActionAuthorization
 from app.infrastructure.ai_gateway.action_auth import (
     AIActionAuthorizer,
-    CONFIRM,
-    EXECUTE,
-    READ,
-    SUGGEST,
 )
 from app.modules.ai_agent import (
     SalesAgent,
@@ -70,12 +62,9 @@ from app.modules.ai_agent import (
     ProposedActionDTO,
     ActionPolicyEngine,
     ObjectionCategory,
-    ObjectionAnalysis,
-    ObjectionResponseDTO,
     ObjectionIntelligenceEngine,
     NextBestActionEngine,
     GovernedActionExecutor,
-    ActionResultDTO,
     AgentTraceDTO,
     AgentTraceRecorder,
 )
@@ -119,6 +108,11 @@ async def _seed_broker_and_lead(db: AsyncSession, org_id: str) -> tuple[Broker, 
         password_hash="hashed_pw_test",
     )
     db.add(broker)
+    await db.flush()
+    if await db.get(Organization, uuid.UUID(org_id)) is None:
+        db.add(Organization(id=uuid.UUID(org_id), name="Synthetic sales test", slug=f"sales-{org_id}"))
+        await db.flush()
+    db.add(OrganizationMember(organization_id=uuid.UUID(org_id), broker_id=broker.id, role="owner"))
     await db.flush()
 
     lead = Lead(
@@ -362,7 +356,7 @@ class TestGovernedActionExecution:
         authorizer = AIActionAuthorizer(db_session)
         params = {"lead_id": str(lead.id), "conversation_id": conv.id}
 
-        # Issue authorization token with backdated TTL
+        # Issue a valid bounded approval, then model elapsed time in its stored timestamps.
         token = await authorizer.issue_authorization(
             organization_id=org_id,
             actor_id=str(broker.id),
@@ -370,8 +364,12 @@ class TestGovernedActionExecution:
             resource_type="lead",
             resource_id=str(lead.id),
             parameters=params,
-            ttl_seconds=-10,  # Already expired
+            ttl_seconds=300,
         )
+        expired = await db_session.get(AIActionAuthorization, uuid.UUID(token))
+        expired.created_at = datetime.now(timezone.utc) - timedelta(seconds=400)
+        expired.expires_at = expired.created_at + timedelta(seconds=300)
+        await db_session.flush()
 
         executor = GovernedActionExecutor(db_session)
         proposal = ProposedActionDTO(
@@ -525,7 +523,7 @@ class TestGovernedActionExecution:
         )
         assert not res.success
         assert res.status == "REJECTED"
-        assert "Organization mismatch" in (res.error_message or "")
+        assert res.error_message == "AI action authorization is unavailable."
 
 
 # ==============================================================================
@@ -643,7 +641,7 @@ class TestZeroFakeSuccessAndReliability:
 
             res = await executor.execute(
                 organization_id=org_id,
-                actor_id="ai_agent",
+                actor_id=str(broker.id),
                 proposal=proposal,
                 parameters=proposal.parameters,
             )

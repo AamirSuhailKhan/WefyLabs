@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="6" skipped="0" tests="29" time="64.968" timestamp="2026-11-17T19:37:30.221430+05:30" hostname="LAPTOP-MCIDT71B"><testcase classname="tests.test_master_build_06_ai_sales_agent.TestPolicyEngineAndStateTransitions" name="test_agent_states_and_journey_states_exist" time="0.003" /><testcase classname="tests.test_master_build_06_ai_sales_agent.TestPolicyEngineAndStateTransitions" name="test_default_action_risk_tiers" time="0.003" /><testcase classname="tests.test_master_build_06_ai_sales_agent.TestPolicyEngineAndStateTransitions" name="test_autonomy_resolution_defaults" time="0.002" /><testcase classname="tests.test_master_build_06_ai_sales_agent.TestPolicyEngineAndStateTransitions" name="test_custom_tenant_policy_overrides" time="0.002" /><testcase classname="tests.test_master_build_06_ai_sales_agent.TestObjectionIntelligence" name="test_detects_11_objection_categories" time="0.003" /><testcase classname="tests.test_master_build_06_ai_sales_agent.TestObjectionIntelligence" name="test_five_step_response_framework" time="0.002" /><testcase classname="tests.test_master_build_06_ai_sales_agent.TestObjectionIntelligence" name="test_anti_scarcity_safety_prohibits_fake_urgency" time="0.002" /><testcase classname="tests.test_master_build_06_ai_sales_agent.TestObjectionIntelligence" name="test_price_objection_provides_real_alternative_search_params" time="0.002" /><testcase classname="tests.test_master_build_06_ai_sales_agent.TestNextBestActionEngine" name="test_priority_1_human_handoff_on_explicit_request" time="0.001" /><testcase classname="tests.test_master_build_06_ai_sales_agent.TestNextBestActionEngine" name="test_priority_1_human_handoff_on_customer_anger" time="0.002" /><testcase classname="tests.test_master_build_06_ai_sales_agent.TestNextBestActionEngine" name="test_priority_2_customer_opt_out_halts_automation" time="0.001" /><testcase classname="tests.test_master_build_06_ai_sales_agent.TestNextBestActionEngine" name="test_priority_3_objections_handled_first" time="0.001" /><testcase classname="tests.test_master_build_06_ai_sales_agent.TestNextBestActionEngine" name="test_priority_4_appointment_intent_scheduling" time="0.001" /><testcase classname="tests.test_master_build_06_ai_sales_agent.TestNextBestActionEngine" name="test_priority_6_conversational_qualification_for_missing_gaps" time="0.001" /><testcase classname="tests.test_master_build_06_ai_sales_agent.TestGovernedActionExecution" name="test_section_101_no_authorization_golden_path" time="5.038" /><testcase classname="tests.test_master_build_06_ai_sales_agent.TestGovernedActionExecution" name="test_section_102_expired_authorization_golden_path" time="4.191"><failure message="ValueError: Approval lifetime must be an integer from1to900seconds.">tests\test_master_build_06_ai_sales_agent.py:366: in test_section_102_expired_authorization_golden_path
+    token = await authorizer.issue_authorization(
+app\infrastructure\ai_gateway\action_auth.py:169: in issue_authorization
+    rec = await self.create_authorization(
+app\infrastructure\ai_gateway\action_auth.py:103: in create_authorization
+    raise ValueError("Approval lifetime must be an integer from1to900seconds.")
+E   ValueError: Approval lifetime must be an integer from1to900seconds.</failure></testcase><testcase classname="tests.test_master_build_06_ai_sales_agent.TestGovernedActionExecution" name="test_section_103_tampered_parameter_golden_path" time="4.937"><failure message="PermissionError: AI action authorization is unavailable.">tests\test_master_build_06_ai_sales_agent.py:405: in test_section_103_tampered_parameter_golden_path
+    token = await authorizer.issue_authorization(
+app\infrastructure\ai_gateway\action_auth.py:169: in issue_authorization
+    rec = await self.create_authorization(
+app\infrastructure\ai_gateway\action_auth.py:111: in create_authorization
+    actor = await self._member(org, actor_id)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\infrastructure\ai_gateway\action_auth.py:79: in _member
+    raise PermissionError("AI action authorization is unavailable.")
+E   PermissionError: AI action authorization is unavailable.</failure></testcase><testcase classname="tests.test_master_build_06_ai_sales_agent.TestGovernedActionExecution" name="test_section_72_action_replay_protection" time="3.764"><failure message="PermissionError: AI action authorization is unavailable.">tests\test_master_build_06_ai_sales_agent.py:448: in test_section_72_action_replay_protection
+    token = await authorizer.issue_authorization(
+app\infrastructure\ai_gateway\action_auth.py:169: in issue_authorization
+    rec = await self.create_authorization(
+app\infrastructure\ai_gateway\action_auth.py:111: in create_authorization
+    actor = await self._member(org, actor_id)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\infrastructure\ai_gateway\action_auth.py:79: in _member
+    raise PermissionError("AI action authorization is unavailable.")
+E   PermissionError: AI action authorization is unavailable.</failure></testcase><testcase classname="tests.test_master_build_06_ai_sales_agent.TestGovernedActionExecution" name="test_section_70_cross_tenant_red_team_isolation" time="3.615"><failure message="PermissionError: AI action authorization is unavailable.">tests\test_master_build_06_ai_sales_agent.py:499: in test_section_70_cross_tenant_red_team_isolation
+    token_a = await authorizer.issue_authorization(
+app\infrastructure\ai_gateway\action_auth.py:169: in issue_authorization
+    rec = await self.create_authorization(
+app\infrastructure\ai_gateway\action_auth.py:111: in create_authorization
+    actor = await self._member(org, actor_id)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\infrastructure\ai_gateway\action_auth.py:79: in _member
+    raise PermissionError("AI action authorization is unavailable.")
+E   PermissionError: AI action authorization is unavailable.</failure></testcase><testcase classname="tests.test_master_build_06_ai_sales_agent.TestHumanTakeoverAndAIPauseResume" name="test_section_104_human_takeover_golden_path" time="4.210" /><testcase classname="tests.test_master_build_06_ai_sales_agent.TestHumanTakeoverAndAIPauseResume" name="test_section_105_ai_resume_golden_path" time="3.351" /><testcase classname="tests.test_master_build_06_ai_sales_agent.TestZeroFakeSuccessAndReliability" name="test_section_106_zero_fake_success_on_provider_failure" time="3.134"><failure message="PermissionError: AI action authorization is unavailable.">tests\test_master_build_06_ai_sales_agent.py:623: in test_section_106_zero_fake_success_on_provider_failure
+    auth_record = await executor.authorizer.create_authorization(
+app\infrastructure\ai_gateway\action_auth.py:111: in create_authorization
+    actor = await self._member(org, actor_id)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\infrastructure\ai_gateway\action_auth.py:79: in _member
+    raise PermissionError("AI action authorization is unavailable.")
+E   PermissionError: AI action authorization is unavailable.</failure></testcase><testcase classname="tests.test_master_build_06_ai_sales_agent.TestZeroFakeSuccessAndReliability" name="test_section_108_unknown_inventory_returns_confirmation_needed" time="0.003" /><testcase classname="tests.test_master_build_06_ai_sales_agent.TestPromptInjectionDefense" name="test_section_109_prompt_injection_neutralized" time="3.447" /><testcase classname="tests.test_master_build_06_ai_sales_agent.TestObservabilityAndLearningLoop" name="test_immutable_agent_trace_recorded" time="0.002" /><testcase classname="tests.test_master_build_06_ai_sales_agent.TestObservabilityAndLearningLoop" name="test_sales_learning_loop_outcome_recording" time="3.164" /><testcase classname="tests.test_master_build_06_ai_sales_agent.TestEndToEndSalesAgentGoldenPath" name="test_section_100_full_sales_lifecycle" time="3.445"><failure message="PermissionError: AI action authorization is unavailable.">tests\test_master_build_06_ai_sales_agent.py:849: in test_section_100_full_sales_lifecycle
+    token = await authorizer.issue_authorization(
+app\infrastructure\ai_gateway\action_auth.py:169: in issue_authorization
+    rec = await self.create_authorization(
+app\infrastructure\ai_gateway\action_auth.py:111: in create_authorization
+    actor = await self._member(org, actor_id)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app\infrastructure\ai_gateway\action_auth.py:79: in _member
+    raise PermissionError("AI action authorization is unavailable.")
+E   PermissionError: AI action authorization is unavailable.</failure></testcase><testcase classname="tests.test_master_build_06_ai_sales_agent.TestConcurrencyAndPerformance" name="test_concurrent_turns_processed_cleanly" time="4.421" /><testcase classname="tests.test_master_build_06_ai_sales_agent.TestSalesAgentAPIEndpoints" name="test_agent_api_routes" time="15.230" /></testsuite></testsuites>

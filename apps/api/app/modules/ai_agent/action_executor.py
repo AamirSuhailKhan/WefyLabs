@@ -23,9 +23,9 @@ from typing import Any, Dict, Optional, Union
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.infrastructure.ai_gateway.action_auth import AIActionAuthorizer, CONFIRM, EXECUTE, READ, SUGGEST
+from app.infrastructure.ai_gateway.action_auth import AIActionAuthorizer
 from app.infrastructure.tenancy.scope import require_organization_id
-from app.modules.ai_agent.action_policy import ActionRiskTier, NextBestActionType, ProposedActionDTO
+from app.modules.ai_agent.action_policy import NextBestActionType, ProposedActionDTO
 
 logger = logging.getLogger(__name__)
 
@@ -120,9 +120,15 @@ class GovernedActionExecutor:
         params = parameters if parameters is not None else proposal.parameters
         auth_id = authorization_id or proposal.authorization_id
         has_approval = False
+        auth_args = None
 
         # ── Step 1: Authorization Gate (Enforces Token Integrity, Expiry & Replay Protection) ──
-        if proposal.requires_authorization:
+        approval_actions = {
+            NextBestActionType.ASK_QUALIFICATION, NextBestActionType.SEND_PROPERTY,
+            NextBestActionType.FOLLOW_UP, NextBestActionType.SCHEDULE_APPOINTMENT,
+            NextBestActionType.CONFIRM_APPOINTMENT, NextBestActionType.HANDOFF_HUMAN,
+        }
+        if proposal.requires_authorization or action_type in approval_actions or auth_id:
             if not auth_id:
                 logger.warning(
                     f"[ActionExecutor] Action {action_type.value} rejected: authorization required but absent."
@@ -139,26 +145,22 @@ class GovernedActionExecutor:
             resource_id = str(params.get("resource_id", params.get("lead_id", "default")))
 
             try:
-                # Verifies tenant match, expiry, hash integrity, and consumes the token
-                auth_record = await self.authorizer.verify(
-                    authorization_id=auth_id,
-                    organization_id=org,
-                    action_type=action_type.value,
-                    resource_type=resource_type,
-                    resource_id=resource_id,
-                    parameters=params,
-                    consume=True,
-                )
+                # Hold the approval lock through policy evaluation. A known
+                # pre-dispatch denial must not consume the reviewed action.
+                auth_args = dict(authorization_id=auth_id, organization_id=org,
+                    actor_id=actor_id, action_type=action_type.value,
+                    resource_type=resource_type, resource_id=resource_id, parameters=params)
+                await self.authorizer.verify(**auth_args, consume=False)
                 has_approval = True
             except Exception as exc:
-                logger.warning(f"[ActionExecutor] Authorization verification failed: {exc}")
+                logger.warning("[ActionExecutor] Authorization verification failed: %s", type(exc).__name__)
                 return ActionResultDTO(
                     action_type=action_type,
                     success=False,
                     status="REJECTED",
                     execution_id=exec_id,
                     authorization_id=str(auth_id),
-                    error_message=str(exc),
+                    error_message=str(exc) if isinstance(exc, (PermissionError, ValueError)) else "Action authorization is unavailable.",
                 )
 
         # ── Step 2: Phase 2 Governance Enforcement Gate (Sections 4, 5, 6) ─────
@@ -198,6 +200,8 @@ class GovernedActionExecutor:
 
         # ── Step 2: Dispatch to Underlying Domain Subsystem ───────────────────
         try:
+            if auth_args is not None:
+                await self.authorizer.verify(**auth_args, consume=True)
             return await self._dispatch(
                 org=org,
                 actor_id=actor_id,

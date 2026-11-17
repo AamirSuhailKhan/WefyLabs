@@ -1,0 +1,22 @@
+# Persisted AI action approval boundary
+
+17 November 2026. Local synthetic implementation; release remains L0 RED / L1 BLOCKED / L2 EXTERNAL_BLOCKED.
+
+The generic AIActionAuthorizer is an internal primitive. Its caller must authenticate the human, authorize the actual resource and obtain an exact human review before issuance. A model-supplied confirmation or actor field is insufficient. This primitive does not establish those product workflows by itself, and it does not replace the canonical recovery approval store.
+
+Issuance checks the current persisted organization, broker and membership. Deleted workspaces, suspended actors and roles outside OWNER/ADMIN/MANAGER/AGENT are denied. Identifiers and finite JSON parameters are bounded; string coercion, NaN/infinity, non-string JSON keys, excessive nesting and oversized content are rejected. Lifetime is an integer from 1 to 900 seconds. Confirmation method must be human.
+
+An external idempotency key is hashed with the organization and actor into a database-safe key. A PostgreSQL transaction advisory lock serializes competing issuance. Exact retry preserves the original record and expiry; changed action/resource/parameters/safety/method/lifetime, consumption or expiry cannot silently renew it. A same-scope legacy raw key is checked conservatively; unverifiable binding is rejected. Another tenant or actor cannot receive that record through the key lookup. Historical parameter hashes are not rewritten or treated as a fresh human review.
+
+Verification requires the current actor and current membership, scopes the record by organization and actor, locks the row and refreshes SQLAlchemy's identity map. Foreign and missing records share one public unavailable error without an unscoped existence lookup. Action, resource and canonical parameter hash must match. READ/SUGGEST do not grant execution; CONFIRM/EXECUTE with a bounded stored lifetime and human confirmation are required. Independent cached PostgreSQL connections cannot both consume a committed approval.
+
+The primitive flushes changes and never commits the caller's transaction. A non-consuming check holds the row lock through the transaction. Rollback undoes consumption. Callers remain responsible for durable transaction boundaries, side-effect fencing and recovery from an uncertain handoff. Passing this primitive's concurrency tests does not prove that every external executor persists a claim before transport.
+
+GovernedActionExecutor independently requires approval for its known send, scheduling and handoff action types, regardless of a proposal's boolean/risk label. It performs a locked non-consuming check, evaluates current policy, then consumes before dispatch. Known policy denial preserves the approval. The legacy HTTP execute route always requires approval and uses the authenticated broker; its deprecated body actor field cannot impersonate another approver.
+
+Initial eight PostgreSQL cases reproduced sixteen failure entries and one database error. The first repair passed all eight; an expanded fifteen passed. Three additional caller tests reproduced actor impersonation, boolean bypass and consumption on a known policy denial; all eighteen passed after repair. The final combined proof adds READ/SUGGEST and unbounded historical-lifetime rejection. Artifacts under evidence/action-authorization-* retain each source snapshot and result. Existing fixture corrections add actual organizations/members and represent expiry through stored elapsed time rather than permitting negative issuance TTL. They preserve the original negative assertions and generic anti-enumeration expectation.
+
+Still open: complete approval UI/issuance provenance, resource ownership and assignment across all generic callers, durable pre-transport claims and unknown-outcome reconciliation, legacy executor truth (including draft/intent versus actual execution), every route/control path, current full backend verification and actual provider acceptance. No external account, customer action or paid request was used.
+
+
+Final authorization compatibility snapshot:103tests pass/0failures/0errors/0skips across the four frozen sales-agent/tools/tenant-matrix/phase2 files in143.58seconds. Its source digest matches the307-test PG selection:7ef629097fd9d151753fe8e6fff27b71f572e7313a75d04899c3974fb1f1c9df. Owned process cleanup and source removal are verified. Evidence:action-authorization-existing-final.xml and invocation. These are overlapping selected tests, not the full backend.

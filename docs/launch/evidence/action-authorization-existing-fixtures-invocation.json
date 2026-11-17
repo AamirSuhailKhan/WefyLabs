@@ -1,0 +1,52 @@
+{
+  "commit_sha": "a074f4556ffb680cc866ff2e81307a717bae4116",
+  "source_sha256": "9dc74e0ef57675069bc19eb7893ed2e8471428ee44e63a4cfaf0535a770f89d0",
+  "run_at_utc": "2026-11-17T14:10:51.223422+00:00",
+  "command": [
+    "C:\\Users\\aamir\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+    "-m",
+    "pytest",
+    "-q",
+    "--continue-on-collection-errors",
+    "--tb=short",
+    "--junitxml",
+    "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state\\docs\\launch\\evidence\\action-authorization-existing-fixtures.xml",
+    "--timeout",
+    "45",
+    "tests/test_master_build_06_ai_sales_agent.py"
+  ],
+  "base_sha": "a074f4556ffb680cc866ff2e81307a717bae4116",
+  "scope": "Disposable current tracked/staged source copy; synthetic test env; Python external network denied",
+  "local_docx_dependency_reused": true,
+  "providers": "NOT LIVE VERIFIED",
+  "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "execution_status": "COMPLETED",
+  "started_at_utc": "2026-11-17T14:10:51.261301+00:00",
+  "parent_deadline_seconds": 600,
+  "per_test_deadline_seconds": 45,
+  "exit_code": 0,
+  "parent_timed_out": false,
+  "interrupted": false,
+  "duration_seconds": 63.58,
+  "observed_process_count": 2,
+  "owned_process_cleanup_verified": true,
+  "surviving_owned_pids": [],
+  "resource_observations": {
+    "total_memory_mb": 7975,
+    "minimum_available_memory_mb": 13,
+    "peak_observed_tree_rss_mb": 292,
+    "basis": "Periodic process/system samples; correlation only, not a crash cause or benchmark"
+  },
+  "finished_at_utc": "2026-11-17T14:11:54.864622+00:00",
+  "worker_crash_observed": false,
+  "last_worker_checkpoints": {
+    "action-authorization-existing-fixtures-2e329c8a93994e26b0821eff589fdfb0-progress-controller": {
+      "event": "finish",
+      "nodeid": "tests/test_master_build_06_ai_sales_agent.py::TestSalesAgentAPIEndpoints::test_agent_api_routes",
+      "worker": "controller",
+      "at_utc": "2026-11-17T14:11:51.513634+00:00"
+    }
+  },
+  "source_cleanup": "REMOVED",
+  "source_cleanup_processes": []
+}

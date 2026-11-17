@@ -34,7 +34,7 @@ from app.database import get_db
 from app.dependencies import get_current_tenant, get_current_broker, TenantContext
 from app.models.agent_models import (
     AgentSession, ConversationState, QualificationProfile, Escalation,
-    DecisionRecord, ToolExecution, PromptVersion, LLMUsage, AgentConfiguration
+    DecisionRecord, ToolExecution, PromptVersion, LLMUsage
 )
 from app.modules.ai_agent.conversation_manager.manager import (
     ConversationManager, IncomingMessage, OutgoingMessage
@@ -604,7 +604,7 @@ async def compare_session_properties(
     db: AsyncSession = Depends(get_db),
 ):
     """Compare multiple properties side-by-side with verified data. Tenant-scoped."""
-    session = await _get_session_for_tenant(session_id, tenant, db)
+    await _get_session_for_tenant(session_id, tenant, db)
 
     from app.modules.ai_agent.tool_executor.services import ComparisonService
     svc = ComparisonService(db)
@@ -661,7 +661,7 @@ class ProposeActionRequestDTO(BaseModel):
 
 
 class ExecuteActionRequestDTO(BaseModel):
-    actor_id: str
+    actor_id: Optional[str] = Field(default=None, description="Deprecated; authenticated actor is always used.")
     action_type: str
     parameters: Dict[str, Any]
     authorization_token: Optional[str] = None
@@ -730,6 +730,7 @@ async def propose_next_action(
 async def execute_governed_action(
     dto: ExecuteActionRequestDTO,
     tenant: TenantContext = Depends(get_current_tenant),
+    broker = Depends(get_current_broker),
     db: AsyncSession = Depends(get_db),
 ):
     """Executes an authorized action with single-use token verification. MANAGER+ required."""
@@ -752,13 +753,13 @@ async def execute_governed_action(
         action_type=action_type_enum,
         reason=dto.parameters.get("reason", "API requested action"),
         risk_tier=risk_enum,
-        requires_authorization=True if dto.authorization_token else False,
+        requires_authorization=True,
         parameters=dto.parameters,
     )
 
     result = await agent.execute_authorized_action(
         organization_id=tenant.organization_id,
-        actor_id=dto.actor_id,
+        actor_id=str(broker.id),
         proposal=proposal,
         parameters=dto.parameters,
         authorization_token=dto.authorization_token,
