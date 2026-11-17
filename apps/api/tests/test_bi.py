@@ -10,6 +10,14 @@ from app.modules.auth.service import create_access_token
 
 @pytest.mark.asyncio
 async def test_executive_analytics_bi_endpoints(db_session: AsyncSession, test_broker: Broker, test_lead: Lead):
+    import uuid
+    from app.models.organization import Organization,OrganizationMember
+    org=uuid.uuid4()
+    db_session.add(Organization(id=org,name='Synthetic BI endpoint',slug='bi-'+org.hex))
+    await db_session.flush()
+    db_session.add(OrganizationMember(organization_id=org,broker_id=test_broker.id,role='owner'))
+    test_lead.organization_id=org
+    await db_session.commit()
     async def override_get_db():
         yield db_session
     app.dependency_overrides[get_db] = override_get_db
@@ -25,7 +33,10 @@ async def test_executive_analytics_bi_endpoints(db_session: AsyncSession, test_b
         assert "revenue_ytd" in data_summary
         assert "pipeline_total_value" in data_summary
         assert "anomalies" in data_summary
-        assert len(data_summary["anomalies"]) >= 1
+        assert data_summary['lead_counts']['total']==1
+        assert data_summary['revenue_ytd'] is None
+        assert data_summary['pipeline_total_value'] is None
+        assert data_summary['anomalies']==[]  # A hot contact at contacted stage does not match hot/new.
 
         # 2. Ask Natural Language Analytics Query
         nl_payload = {"query": "Why did conversion rate change this month?"}
@@ -35,5 +46,6 @@ async def test_executive_analytics_bi_endpoints(db_session: AsyncSession, test_b
         assert data_nl["query"] == "Why did conversion rate change this month?"
         assert "explanation_markdown" in data_nl
         assert len(data_nl["data_points"]) >= 1
+        assert data_nl['analysis_status']=='NOT_GENERATED'
 
     app.dependency_overrides.clear()

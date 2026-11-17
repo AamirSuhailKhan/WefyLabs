@@ -1315,22 +1315,32 @@ export const api = {
   // Executive BI & Tableau AI
   bi: {
     getExecutiveSummary: () => fetcher<{
-      revenue_ytd: number;
-      pipeline_total_value: number;
-      avg_customer_acquisition_cost: number;
-      marketing_campaign_roi_pct: number;
-      conversion_rate_overall_pct: number;
+      revenue_ytd: number | null;
+      pipeline_total_value: number | null;
+      avg_customer_acquisition_cost: number | null;
+      marketing_campaign_roi_pct: number | null;
+      conversion_rate_overall_pct: number | null;
+      organization_id: string;
+      statistics_scope: 'ASSIGNED_CONTACTS' | 'WORKSPACE_CONTACTS';
+      statistics_basis: string;
+      as_of: string;
+      qualification_rate_pct: number | null;
+      lead_counts: Record<'total' | 'hot' | 'warm' | 'qualified' | 'converted' | 'hot_at_new_stage', number>;
       anomalies: Array<{
         id: string;
         severity: string;
         metric_name: string;
         description: string;
-        root_cause: string;
+        root_cause: string | null;
         action: string;
       }>;
     }>('/bi/executive-summary'),
     askQuery: (query: string) => fetcher<{
       query: string;
+      organization_id: string;
+      statistics_scope: string;
+      statistics_basis: string;
+      analysis_status: 'NOT_GENERATED';
       chart_type: string;
       explanation_markdown: string;
       data_points: Array<{ category: string; count: number }>;

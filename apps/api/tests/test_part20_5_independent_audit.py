@@ -296,45 +296,34 @@ class TestIndependentConversionPropensity:
 # ─── 4. Tableau BI Pipeline Valuation Without Default Fallbacks ──────────────
 
 class TestIndependentTableauBIService:
-    """Verifies TableauBIService does not use hardcoded 5,000,000 fallbacks."""
+    """Actual authorized records cannot establish financial metrics from budgets."""
+    async def principal(self,db):
+        from app.models.organization import Organization,OrganizationMember
+        org=uuid.uuid4()
+        broker=Broker(id=uuid.uuid4(),name='Synthetic BI actor',email=uuid.uuid4().hex+'@example.invalid')
+        db.add_all([Organization(id=org,name='Synthetic BI workspace',slug='bi-'+org.hex),broker])
+        await db.flush()
+        db.add(OrganizationMember(organization_id=org,broker_id=broker.id,role='owner'))
+        await db.commit()
+        return org,broker
 
     @pytest.mark.asyncio
-    async def test_empty_leads_produces_zero_pipeline_and_revenue(self):
-        """When a broker has 0 leads, pipeline value and YTD revenue are 0.0."""
-        broker = Broker(id=uuid.uuid4(), name="New Broker", email="new@broker.com")
-        db_mock = AsyncMock()
-        mock_res = MagicMock()
-        mock_res.scalars.return_value.all.return_value = []
-        db_mock.execute.return_value = mock_res
-
-        summary = await TableauBIService.async_get_executive_summary(db=db_mock, broker=broker)
-
-        assert summary.pipeline_total_value == 0.0
-        assert summary.revenue_ytd == 0.0
-        assert summary.conversion_rate_overall_pct == 0.0
+    async def test_empty_leads_have_zero_recorded_contacts_and_unknown_financials(self,db_session):
+        org,broker=await self.principal(db_session)
+        summary=await TableauBIService.async_get_executive_summary(db=db_session,broker=broker,organization_id=org)
+        assert summary.lead_counts['total']==0
+        assert summary.pipeline_total_value is None and summary.revenue_ytd is None
+        assert summary.conversion_rate_overall_pct is None and summary.qualification_rate_pct is None
+        assert summary.anomalies==[]
 
     @pytest.mark.asyncio
-    async def test_lead_without_budget_does_not_inflate_pipeline_by_5m(self):
-        """Lead with None budget contributes 0.0 to pipeline instead of 5,000,000."""
-        broker = Broker(id=uuid.uuid4(), name="Broker A", email="a@broker.com")
-        lead_no_budget = Lead(
-            id=uuid.uuid4(),
-            broker_id=broker.id,
-            name="Lead No Budget",
-            phone="+919000000000",
-            score="hot",
-            budget_min=None,
-            budget_max=None,
-            status="qualified",
-        )
-
-        db_mock = AsyncMock()
-        mock_res = MagicMock()
-        mock_res.scalars.return_value.all.return_value = [lead_no_budget]
-        db_mock.execute.return_value = mock_res
-
-        summary = await TableauBIService.async_get_executive_summary(db=db_mock, broker=broker)
-
-        # Must be 0.0, NOT 5,000,000!
-        assert summary.pipeline_total_value == 0.0
-        assert summary.revenue_ytd == 0.0
+    async def test_lead_without_budget_does_not_invent_deal_value_or_revenue(self,db_session):
+        org,broker=await self.principal(db_session)
+        db_session.add(Lead(id=uuid.uuid4(),organization_id=org,broker_id=broker.id,name='Synthetic no budget',
+            phone='+19995550129',score='hot',budget_min=None,budget_max=None,status='qualified'))
+        await db_session.commit()
+        summary=await TableauBIService.async_get_executive_summary(db=db_session,broker=broker,organization_id=org)
+        assert summary.lead_counts['total']==1 and summary.lead_counts['qualified']==1
+        assert summary.qualification_rate_pct==100.0
+        assert summary.pipeline_total_value is None and summary.revenue_ytd is None
+        assert summary.avg_customer_acquisition_cost is None and summary.marketing_campaign_roi_pct is None

@@ -29,11 +29,11 @@
     "Reconnection reloads actual records"
   ],
   "source_identity": {
-    "commit_sha": "0bc2e8c6e2212aa39656ab768a9e2bb0244ae8fc",
-    "source_sha256": "7d84355e17dd738cffed553c4c5d692aaa57ec5aa4d8a75c81a19e727cc5312d",
-    "run_at_utc": "2026-11-16T09:29:33.660224+00:00"
+    "commit_sha": "67c7721c416890b8b690eaaf24ae48fdd1b89f61",
+    "source_sha256": "250baf1516ff534b799f482d563bc08213ec85c6b28d4655eb433995003ecc6d",
+    "run_at_utc": "2026-11-17T13:39:00.908688+00:00"
   },
-  "duration_seconds": 132.92,
+  "duration_seconds": 154.03,
   "frontend_mode": "production",
   "scope": "Real headless Edge; frozen Next/API; real PostgreSQL/Redis/Celery; synthetic JWT/CSV; explicit synthetic consent/reply fixtures; simulated ACCEPTED only",
   "live_provider_verified": false,

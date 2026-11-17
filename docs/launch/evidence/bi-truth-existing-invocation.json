@@ -1,0 +1,30 @@
+{
+  "commit_sha": "67c7721c416890b8b690eaaf24ae48fdd1b89f61",
+  "source_sha256": "015d0a2a405d0647225a509a559508f886a44dc466aa12589e518f4f40e9bd86",
+  "run_at_utc": "2026-11-17T04:37:49.070943+00:00",
+  "command": [
+    "C:\\Users\\aamir\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+    "-m",
+    "pytest",
+    "-q",
+    "--continue-on-collection-errors",
+    "--tb=short",
+    "--junitxml",
+    "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state\\docs\\launch\\evidence\\bi-truth-existing.xml",
+    "--timeout",
+    "45",
+    "-n",
+    "1",
+    "--dist",
+    "loadfile",
+    "tests/test_bi.py",
+    "tests/test_part20_5_independent_audit.py"
+  ],
+  "base_sha": "67c7721c416890b8b690eaaf24ae48fdd1b89f61",
+  "scope": "Disposable current tracked/staged source copy; synthetic test env; Python external network denied",
+  "local_docx_dependency_reused": true,
+  "providers": "NOT LIVE VERIFIED",
+  "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "exit_code": 0,
+  "duration_seconds": 43.58
+}

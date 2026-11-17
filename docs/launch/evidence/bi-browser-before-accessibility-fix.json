@@ -1,0 +1,92 @@
+{
+  "successful": false,
+  "run_at_utc": "2026-11-17T04:47:59.753Z",
+  "duration_seconds": 28.85,
+  "checks": [
+    "Real owner JWT and BI API succeed",
+    "Financial values are actual JSON nulls",
+    "Summary is scoped and noncacheable",
+    "Rendered count equals the actual scoped API count",
+    "All four financial cards preserve Unknown",
+    "No invented commission or fixed CAC/ROI appears",
+    "Snapshot button uses the actual permissioned API",
+    "Snapshot is labelled not generated",
+    "Snapshot count matches current recorded view"
+  ],
+  "scans": [
+    {
+      "name": "Recorded BI and snapshot",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".sm\\:p-6 > .text-gray-500"
+              ],
+              "failure_summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.14 (foreground color: #6b7280, background color: #f0ede8, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "help_url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "button[title=\"Universal Search (⌘K / Ctrl+K)\"]"
+              ],
+              "failure_summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "target": [
+                ".sm\\:flex"
+              ],
+              "failure_summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "target": [
+                ".h-8"
+              ],
+              "failure_summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ],
+      "incomplete": [],
+      "mobile": [
+        {
+          "width": 375,
+          "document_width": 375,
+          "no_horizontal_overflow": true
+        },
+        {
+          "width": 320,
+          "document_width": 358,
+          "no_horizontal_overflow": false
+        }
+      ]
+    }
+  ],
+  "error": "AssertionError [ERR_ASSERTION]: Recorded BI and snapshot has no automated accessibility violations\n    at check (file:///C:/Users/aamir/OneDrive/Desktop/crm%20real%20state/scripts/launch/browser_bi.mjs:22:44)\n    at scan (file:///C:/Users/aamir/OneDrive/Desktop/crm%20real%20state/scripts/launch/browser_bi.mjs:39:3)\n    at async file:///C:/Users/aamir/OneDrive/Desktop/crm%20real%20state/scripts/launch/browser_bi.mjs:74:3",
+  "browser_runtime_errors": [],
+  "source_identity": {
+    "commit_sha": "67c7721c416890b8b690eaaf24ae48fdd1b89f61",
+    "source_sha256": "613651c7a6e03f525cbe2a8c8839b558266245e31c1c651e64652cbf8e8730f7",
+    "run_at_utc": "2026-11-17T04:39:39.877083+00:00"
+  },
+  "harness_sha256": "07d698408c46fb3cd80e61bb8a4d2e0ecd952204cbdfc4537711e7d8804baa95",
+  "frontend_mode": "production",
+  "axe_version": "4.14.0",
+  "scope": "Headless Edge; actual synthetic JWT/API/PostgreSQL; external browser requests blocked; no API/auth response mocking",
+  "limits": [
+    "No live provider or actual financial outcome.",
+    "Automated axe and width probes do not establish full accessibility conformance.",
+    "Full keyboard/screen-reader/zoom and broader application checks remain open."
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "successful": true,
+  "source_identity": {
+    "commit_sha": "0bc2e8c6e2212aa39656ab768a9e2bb0244ae8fc",
+    "source_sha256": "7d84355e17dd738cffed553c4c5d692aaa57ec5aa4d8a75c81a19e727cc5312d",
+    "run_at_utc": "2026-11-16T09:29:33.660224+00:00"
+  },
+  "frontend_mode": "production",
+  "axe_version": "4.14.0",
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa",
+    "best-practice"
+  ],
+  "harness_sha256": "8084320261e04a7e8cc9d44fe962266279cf429f3405345d3eab009f2e6c4745",
+  "run_at_utc": "2026-11-16T09:35:21.034Z",
+  "pages": [
+    {
+      "name": "Recovery queue",
+      "route": "/dashboard/recovery",
+      "violations": [],
+      "incomplete": [],
+      "passed_rules": 36,
+      "inapplicable_rules": 55,
+      "keyboard": {
+        "focused_tag": "A",
+        "focus_outline_style": "solid",
+        "focus_outline_width": "3px",
+        "focused_target_visible": true
+      },
+      "mobile": [
+        {
+          "width": 375,
+          "document_width": 375,
+          "no_horizontal_overflow": true
+        },
+        {
+          "width": 320,
+          "document_width": 320,
+          "no_horizontal_overflow": true
+        }
+      ]
+    },
+    {
+      "name": "Permissioned import",
+      "route": "/dashboard/recovery",
+      "violations": [],
+      "incomplete": [],
+      "passed_rules": 37,
+      "inapplicable_rules": 54,
+      "keyboard": {
+        "focused_tag": "BUTTON",
+        "focus_outline_style": "solid",
+        "focus_outline_width": "3px",
+        "focused_target_visible": true
+      },
+      "mobile": [
+        {
+          "width": 375,
+          "document_width": 375,
+          "no_horizontal_overflow": true
+        },
+        {
+          "width": 320,
+          "document_width": 320,
+          "no_horizontal_overflow": true
+        }
+      ]
+    },
+    {
+      "name": "Lead review",
+      "route": "/dashboard/recovery/leads/97ef4ee6-b4a1-4b03-b62e-9a2e2c37c6f4",
+      "violations": [],
+      "incomplete": [],
+      "passed_rules": 38,
+      "inapplicable_rules": 53,
+      "keyboard": {
+        "focused_tag": "A",
+        "focus_outline_style": "solid",
+        "focus_outline_width": "3px",
+        "focused_target_visible": true
+      },
+      "mobile": [
+        {
+          "width": 375,
+          "document_width": 375,
+          "no_horizontal_overflow": true
+        },
+        {
+          "width": 320,
+          "document_width": 320,
+          "no_horizontal_overflow": true
+        }
+      ]
+    },
+    {
+      "name": "Visits and evidence",
+      "route": "/dashboard/recovery/visits",
+      "violations": [],
+      "incomplete": [],
+      "passed_rules": 34,
+      "inapplicable_rules": 57,
+      "keyboard": {
+        "focused_tag": "A",
+        "focus_outline_style": "solid",
+        "focus_outline_width": "3px",
+        "focused_target_visible": true
+      },
+      "mobile": [
+        {
+          "width": 375,
+          "document_width": 375,
+          "no_horizontal_overflow": true
+        },
+        {
+          "width": 320,
+          "document_width": 320,
+          "no_horizontal_overflow": true
+        }
+      ]
+    },
+    {
+      "name": "Results and trust",
+      "route": "/dashboard/recovery/results",
+      "violations": [],
+      "incomplete": [],
+      "passed_rules": 40,
+      "inapplicable_rules": 51,
+      "keyboard": {
+        "focused_tag": "A",
+        "focus_outline_style": "solid",
+        "focus_outline_width": "3px",
+        "focused_target_visible": true
+      },
+      "mobile": [
+        {
+          "width": 375,
+          "document_width": 375,
+          "no_horizontal_overflow": true
+        },
+        {
+          "width": 320,
+          "document_width": 320,
+          "no_horizontal_overflow": true
+        }
+      ]
+    },
+    {
+      "name": "Guest invalid link",
+      "route": "/visit-response",
+      "violations": [],
+      "incomplete": [],
+      "passed_rules": 27,
+      "inapplicable_rules": 64,
+      "keyboard": {
+        "focused_tag": "A",
+        "focus_outline_style": "solid",
+        "focus_outline_width": "3px",
+        "focused_target_visible": true
+      },
+      "mobile": [
+        {
+          "width": 375,
+          "document_width": 375,
+          "no_horizontal_overflow": true
+        },
+        {
+          "width": 320,
+          "document_width": 320,
+          "no_horizontal_overflow": true
+        }
+      ]
+    }
+  ],
+  "scope": "Rendered headless Edge; real synthetic API/JWT; installed axe rules plus first-tab focus and320/375px overflow probes; no suppressed axe rules",
+  "limits": [
+    "Automated scan is not full WCAG conformance. Incomplete findings require human review.",
+    "Complete keyboard workflows, screen-reader output, zoom/reflow, semantic translation and assistive-device testing remain open."
+  ],
+  "sources": [
+    "https://github.com/dequelabs/axe-core/blob/develop/doc/API.md"
+  ]
+}

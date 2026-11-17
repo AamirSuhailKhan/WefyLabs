@@ -1,169 +1,103 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { TableauNLQueryBar } from '@/components/analytics/TableauNLQueryBar';
 import { AlertTriangle, RefreshCw } from 'lucide-react';
-import { useRegion } from '@/lib/i18n/region-context';
-import { formatCurrency } from '@/lib/i18n/currency';
 import { api } from '@/lib/api-client';
 
-export default function ExecutiveAnalyticsPage() {
-  const { region } = useRegion();
-  const [loading, setLoading] = useState(true);
-  const [summary, setSummary] = useState<{
-    revenue_ytd: number;
-    pipeline_total_value: number;
-    avg_customer_acquisition_cost: number;
-    marketing_campaign_roi_pct: number;
-    conversion_rate_overall_pct: number;
-    anomalies: Array<{
-      id: string;
-      severity: string;
-      metric_name: string;
-      description: string;
-      root_cause: string;
-      action: string;
-    }>;
-  } | null>(null);
+type Summary = Awaited<ReturnType<typeof api.bi.getExecutiveSummary>>;
 
-  const fetchSummary = async () => {
-    setLoading(true);
+export default function ExecutiveAnalyticsPage() {
+  const [loading, setLoading] = useState(true);
+  const [summary, setSummary] = useState<Summary | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const sequence = useRef(0);
+  const fetchSummary = useCallback(async () => {
+    const request = ++sequence.current;
+    setLoading(true); setSummary(null); setError(null);
     try {
       const data = await api.bi.getExecutiveSummary();
-      setSummary(data);
-    } catch (e) {
-      console.error('Failed to load executive summary:', e);
+      if (request === sequence.current) setSummary(data);
+    } catch (failure) {
+      if (request === sequence.current) setError(failure instanceof Error ? failure.message : 'Recorded analytics are unavailable.');
     } finally {
-      setLoading(false);
+      if (request === sequence.current) setLoading(false);
     }
-  };
-
-  useEffect(() => {
-    fetchSummary();
   }, []);
 
-  const anomalies = summary?.anomalies || [];
-  const pipelineVal = summary?.pipeline_total_value || 0;
-  const revYtd = summary?.revenue_ytd || 0;
-  const convRate = summary?.conversion_rate_overall_pct || 0;
-  const cac = summary?.avg_customer_acquisition_cost || 0;
-  const roi = summary?.marketing_campaign_roi_pct || 0;
+  useEffect(() => {
+    void fetchSummary();
+    const changed = () => { void fetchSummary(); };
+    window.addEventListener('wefylabs:org_changed', changed);
+    return () => { sequence.current++; window.removeEventListener('wefylabs:org_changed', changed); };
+  }, [fetchSummary]);
+
+  const metric = (value: number | null | undefined, suffix = '') => loading ? 'Loading...' : error ? 'Unavailable' : value == null ? 'Unknown' : `${value.toLocaleString()}${suffix}`;
+  const cards = [
+    ['Recorded contacts', metric(summary?.lead_counts.total), 'Current contacts in this view'],
+    ['Marked hot', metric(summary?.lead_counts.hot), 'Recorded CRM label; not a probability'],
+    ['Qualified status share', metric(summary?.qualification_rate_pct, '%'), 'Current qualified rows / current contacts'],
+    ['Marked converted', metric(summary?.lead_counts.converted), 'Recorded status; not verified revenue'],
+  ];
+  const financial = [
+    ['Collected revenue', 'Payment reconciliation is unavailable.'],
+    ['Deal pipeline value', 'Buyer budgets do not establish deal value.'],
+    ['Acquisition cost', 'Acquisition spend and paid cohorts are unverified.'],
+    ['Campaign ROI', 'Attributed spend and collected returns are unverified.'],
+  ];
 
   return (
-    <div className="p-6 space-y-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="p-4 sm:p-6 space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold font-mono text-[#1A1A1A]">Executive BI & C-Suite Dashboard</h1>
-          <p className="text-xs text-[#6B6B6B] font-sans">
-            Executive summary, automated anomaly alerts, and natural language analytics powered by live CRM data.
-          </p>
+          <h1 className="text-xl font-bold font-mono text-[#1A1A1A]">Recorded workspace analytics</h1>
+          <p className="mt-1 text-sm text-[#6B6B6B]">Current CRM status counts, with financial evidence kept separate.</p>
         </div>
-
-        <div className="flex items-center gap-2">
-          <button
-            onClick={fetchSummary}
-            disabled={loading}
-            className="p-2 bg-white border border-[#D4D0C8] rounded-xl hover:bg-[#F0EDE8] transition-colors"
-            title="Refresh BI Data"
-          >
-            <RefreshCw className={`w-3.5 h-3.5 text-[#1A1A1A] ${loading ? 'animate-spin' : ''}`} />
-          </button>
-          <span className="bg-[#E8F5A8] text-[#1A1A1A] text-xs font-mono font-bold px-3 py-1.5 rounded-xl border border-[#D4D0C8]">
-            Est. Commission: {revYtd > 0 ? formatCurrency(revYtd, region) : '₹0'}
-          </span>
-        </div>
+        <button onClick={() => { void fetchSummary(); }} disabled={loading}
+          className="min-h-11 flex items-center gap-2 px-4 py-2 bg-white border border-[#D4D0C8] rounded-xl disabled:opacity-60"
+          aria-label="Refresh recorded analytics">
+          <RefreshCw aria-hidden="true" className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} /> Refresh
+        </button>
       </div>
 
-      {/* Natural Language Analytics Query Bar */}
+      {error && <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-900">{error}</div>}
+      <p role="status" className="text-xs text-[#6B6B6B]">
+        {loading ? 'Loading recorded analytics...' : summary ? `${summary.statistics_scope === 'ASSIGNED_CONTACTS' ? 'Your assigned contacts' : 'Selected workspace contacts'}. Read at ${new Date(summary.as_of).toLocaleString()}.` : 'No analytics are available for this view.'}
+      </p>
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        {cards.map(([label, value, note]) => <div key={label} className="bg-white border border-[#D4D0C8] p-4 rounded-2xl space-y-2">
+          <h2 className="text-xs font-mono font-bold text-gray-600">{label}</h2>
+          <p className="text-2xl font-bold font-mono text-[#1A1A1A]">{value}</p>
+          <p className="text-xs text-gray-600">{note}</p>
+        </div>)}
+      </div>
+      <p className="text-xs text-gray-600">A current status snapshot is not a conversion cohort, forecast or verified business outcome.</p>
+
+      <section aria-labelledby="financial-evidence" className="space-y-3">
+        <h2 id="financial-evidence" className="font-mono font-bold text-[#1A1A1A]">Financial evidence</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          {financial.map(([label, note]) => <div key={label} className="bg-[#FAF7F2] border border-[#D4D0C8] p-4 rounded-2xl space-y-2">
+            <h3 className="text-xs font-mono font-bold text-gray-600">{label}</h3>
+            <p className="text-lg font-bold text-[#1A1A1A]">Unknown</p>
+            <p className="text-xs text-gray-600">{note}</p>
+          </div>)}
+        </div>
+      </section>
+
+      <section aria-labelledby="recorded-checks" className="space-y-3">
+        <h2 id="recorded-checks" className="font-mono font-bold flex items-center gap-2 text-[#1A1A1A]">
+          <AlertTriangle aria-hidden="true" className="w-4 h-4 text-amber-600" /> Recorded-state checks
+        </h2>
+        {summary?.anomalies.length ? summary.anomalies.map(alert => <div key={alert.id} className="rounded-2xl border border-[#D4D0C8] bg-white p-4 space-y-2">
+          <h3 className="text-sm font-bold">{alert.metric_name}</h3>
+          <p className="text-sm text-gray-700">{alert.description}</p>
+          <p className="text-xs text-gray-600">Cause: {alert.root_cause ?? 'Unknown'}</p>
+          <p className="text-xs text-gray-700">{alert.action}</p>
+        </div>) : <p className="rounded-2xl border border-[#D4D0C8] bg-white p-4 text-sm text-gray-600">
+          {loading ? 'Loading recorded checks...' : error ? 'Recorded checks are unavailable.' : 'No matching hot/new contacts were recorded in this view. This check does not establish overall CRM health.'}
+        </p>}
+      </section>
       <TableauNLQueryBar />
-
-      {/* Anomaly Detection Alerts Section */}
-      <div className="space-y-3">
-        <h3 className="text-xs font-mono font-bold uppercase text-gray-500 flex items-center gap-1.5">
-          <AlertTriangle className="w-4 h-4 text-amber-500" />
-          <span>Automated AI Anomaly Detection Alerts ({anomalies.length})</span>
-        </h3>
-
-        {anomalies.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {anomalies.map((anom) => (
-              <div
-                key={anom.id}
-                className={`p-4 rounded-2xl border space-y-2 shadow-xs ${
-                  anom.severity === 'critical'
-                    ? 'bg-red-50 border-red-200 text-red-950'
-                    : 'bg-indigo-50 border-indigo-200 text-indigo-950'
-                }`}
-              >
-                <div className="flex items-center justify-between font-mono font-bold text-xs">
-                  <span>{anom.metric_name || anom.description}</span>
-                  <span
-                    className={`text-[9px] uppercase px-2 py-0.5 rounded font-extrabold ${
-                      anom.severity === 'critical' ? 'bg-red-200 text-red-900' : 'bg-indigo-200 text-indigo-900'
-                    }`}
-                  >
-                    {anom.severity}
-                  </span>
-                </div>
-                <p className="text-xs font-sans opacity-90">{anom.description}</p>
-                {anom.action && (
-                  <div className="text-[11px] font-mono font-bold pt-1 border-t border-black/10">
-                    👉 Recommended Action: {anom.action}
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        ) : (
-          <div className="bg-white border border-[#D4D0C8] rounded-2xl p-6 text-center text-xs font-mono text-gray-500">
-            No pipeline anomalies detected. CRM operating within standard parameters.
-          </div>
-        )}
-      </div>
-
-      {/* C-Suite Core KPI Metrics */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white border border-[#D4D0C8] p-4 rounded-2xl shadow-xs space-y-1">
-          <span className="text-[10px] font-mono uppercase text-gray-500 font-bold">Total Pipeline Value</span>
-          <div className="text-xl font-extrabold font-mono text-[#1A1A1A]">
-            {pipelineVal > 0 ? formatCurrency(pipelineVal, region) : '₹0'}
-          </div>
-          <span className="text-[10px] text-gray-400 font-mono">
-            {pipelineVal > 0 ? 'Active hot & warm pipeline' : 'No active leads'}
-          </span>
-        </div>
-
-        <div className="bg-white border border-[#D4D0C8] p-4 rounded-2xl shadow-xs space-y-1">
-          <span className="text-[10px] font-mono uppercase text-gray-500 font-bold">Est. Acquisition Cost</span>
-          <div className="text-xl font-extrabold font-mono text-emerald-700">
-            {cac > 0 ? formatCurrency(cac, region) : '--'}
-          </div>
-          <span className="text-[10px] text-gray-400 font-mono">
-            {cac > 0 ? 'Estimated CAC per acquisition' : 'Insufficient closed deal data'}
-          </span>
-        </div>
-
-        <div className="bg-white border border-[#D4D0C8] p-4 rounded-2xl shadow-xs space-y-1">
-          <span className="text-[10px] font-mono uppercase text-gray-500 font-bold">Campaign ROI Index</span>
-          <div className="text-xl font-extrabold font-mono text-indigo-700">
-            {roi > 0 ? `${roi}% ROI` : '--'}
-          </div>
-          <span className="text-[10px] text-gray-400 font-mono">
-            {roi > 0 ? 'Calculated from pipeline conversion' : 'No attribution data'}
-          </span>
-        </div>
-
-        <div className="bg-white border border-[#D4D0C8] p-4 rounded-2xl shadow-xs space-y-1">
-          <span className="text-[10px] font-mono uppercase text-gray-500 font-bold">Overall Conversion Rate</span>
-          <div className="text-xl font-extrabold font-mono text-[#1A1A1A]">
-            {convRate > 0 ? `${convRate}%` : '0%'}
-          </div>
-          <span className="text-[10px] text-gray-400 font-mono">
-            {convRate > 0 ? 'Live CRM qualification rate' : 'No leads qualified yet'}
-          </span>
-        </div>
-      </div>
     </div>
   );
 }

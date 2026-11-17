@@ -1,0 +1,73 @@
+{
+  "successful": false,
+  "run_at_utc": "2026-11-17T13:50:33.971Z",
+  "duration_seconds": 15.06,
+  "checks": [
+    "Real owner JWT and BI API succeed",
+    "Financial values are actual JSON nulls",
+    "Summary is scoped and noncacheable",
+    "Rendered count equals the actual scoped API count",
+    "All four financial cards preserve Unknown",
+    "No invented commission or fixed CAC/ROI appears",
+    "Snapshot button uses the actual permissioned API",
+    "Snapshot is labelled not generated",
+    "Snapshot count matches current recorded view",
+    "Recorded BI and snapshot has no automated accessibility violations",
+    "Recorded BI and snapshot fits320/375/768/1024px"
+  ],
+  "scans": [
+    {
+      "name": "Recorded BI and snapshot",
+      "violations": [],
+      "incomplete": [],
+      "mobile": [
+        {
+          "width": 375,
+          "document_width": 375,
+          "no_horizontal_overflow": true
+        },
+        {
+          "width": 320,
+          "document_width": 320,
+          "no_horizontal_overflow": true
+        },
+        {
+          "width": 768,
+          "document_width": 768,
+          "no_horizontal_overflow": true
+        },
+        {
+          "width": 1024,
+          "document_width": 1024,
+          "no_horizontal_overflow": true
+        }
+      ]
+    }
+  ],
+  "captures": [
+    {
+      "name": "01-recorded",
+      "available": true
+    },
+    {
+      "name": "02-mobile",
+      "available": true
+    }
+  ],
+  "error": "locator.waitFor: Error: strict mode violation: getByRole('alert') resolved to 2 elements:\n    1) <div role=\"alert\" class=\"rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-900\">You do not belong to the selected organization.</div> aka getByText('You do not belong to the')\n    2) <div role=\"alert\" aria-live=\"assertive\" id=\"__next-route-announcer__\"></div> aka locator('[id=\"__next-route-announcer__\"]')\n\nCall log:\n\u001b[2m  - waiting for getByRole('alert') to be visible\u001b[22m\n\n    at C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state\\scripts\\launch\\browser_bi.mjs:88:46",
+  "browser_runtime_errors": [],
+  "source_identity": {
+    "commit_sha": "67c7721c416890b8b690eaaf24ae48fdd1b89f61",
+    "source_sha256": "250baf1516ff534b799f482d563bc08213ec85c6b28d4655eb433995003ecc6d",
+    "run_at_utc": "2026-11-17T13:39:00.908688+00:00"
+  },
+  "harness_sha256": "287371bb75aa07f3b943238b7778f5d9457903fc6ecaacf029971687a8420ba6",
+  "frontend_mode": "production",
+  "axe_version": "4.14.0",
+  "scope": "Headless Edge; actual synthetic JWT/API/PostgreSQL; external browser requests blocked; no API/auth response mocking",
+  "limits": [
+    "No live provider or actual financial outcome.",
+    "Automated axe and width probes do not establish full accessibility conformance.",
+    "Full keyboard/screen-reader/zoom and broader application checks remain open."
+  ]
+}

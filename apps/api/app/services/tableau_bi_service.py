@@ -1,99 +1,62 @@
-import logging
-from typing import List
-from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select
+"""Current authorized CRM status counts; no inferred revenue or AI causation."""
+import uuid
+from datetime import UTC,datetime
+
+from fastapi import HTTPException
+from sqlalchemy import case,func,select
 
 from app.models.lead import Lead
 from app.models.broker import Broker
-from app.core.domain.bi.entities import (
-    ExecutiveAnalyticsEntity, AnomalyAlertEntity, NaturalLanguageQueryEntity
-)
+from app.models.organization import Organization,OrganizationMember
+from app.infrastructure.tenancy.scope import resolve_organization_id_for_broker
+from app.infrastructure.security.tenant_scope import tenant_owned
+from app.core.domain.bi.entities import ExecutiveAnalyticsEntity,AnomalyAlertEntity,NaturalLanguageQueryEntity
 
-logger = logging.getLogger(__name__)
 
 class TableauBIService:
-    """
-    Tableau & Salesforce Grade Executive Analytics BI Engine.
-    Computes real-time workspace metrics and uses Google Gemini AI to generate
-    root-cause explanations, anomaly alerts, and C-suite decision recommendations.
-    """
+    @classmethod
+    async def _counts(cls,db,broker,organization_id=None):
+        if organization_id is None:
+            organization_id=await resolve_organization_id_for_broker(db,broker.id)
+        try:org=uuid.UUID(str(organization_id));actor=uuid.UUID(str(broker.id))
+        except (ValueError,TypeError,AttributeError):raise HTTPException(403,'A current analytics workspace is required.') from None
+        role=await db.scalar(select(OrganizationMember.role).join(Organization,
+            Organization.id==OrganizationMember.organization_id).join(Broker,Broker.id==OrganizationMember.broker_id)
+            .where(OrganizationMember.organization_id==org,OrganizationMember.broker_id==actor,
+                Organization.deleted_at.is_(None),Broker.onboarding_status!='SUSPENDED')
+            .with_for_update(read=True,of=(OrganizationMember,Organization,Broker)))
+        if not role or role.upper() not in {'OWNER','ADMIN','MANAGER','AGENT'}:
+            raise HTTPException(403,'Current analytics workspace membership is required.')
+        scope=[tenant_owned(Lead,org,actor),Lead.deleted_at.is_(None)]
+        if role.upper()=='AGENT':scope.append(Lead.broker_id==actor)
+        def counted(condition):return func.sum(case((condition,1),else_=0))
+        row=(await db.execute(select(func.count(Lead.id),counted(Lead.score=='hot'),counted(Lead.score=='warm'),
+            counted(Lead.status=='qualified'),counted(Lead.status=='converted'),
+            counted((Lead.score=='hot') & (Lead.pipeline_stage=='new'))).where(*scope))).one()
+        counts=dict(zip(['total','hot','warm','qualified','converted','hot_at_new_stage'],[int(x or 0) for x in row]))
+        return str(org),'ASSIGNED_CONTACTS' if role.upper()=='AGENT' else 'WORKSPACE_CONTACTS',counts
 
     @classmethod
-    async def async_get_executive_summary(
-        cls,
-        db: AsyncSession,
-        broker: Broker
-    ) -> ExecutiveAnalyticsEntity:
-        # Fetch real workspace lead metrics
-        stmt = select(Lead).where(Lead.broker_id == broker.id, Lead.deleted_at.is_(None))
-        res = await db.execute(stmt)
-        leads = res.scalars().all()
-
-        total = len(leads)
-        qualified = len([l for l in leads if l.status == "qualified"])
-
-        total_pipeline = sum([(float(l.budget_max or l.budget_min or 0.0)) for l in leads if l.score in ("hot", "warm")])
-        conv_rate = round((qualified / total * 100.0), 1) if total > 0 else 0.0
-
-        # Anomaly Alerts based on live CRM state
-        anomalies: List[AnomalyAlertEntity] = []
-        
-        uncontacted_hot = [l for l in leads if l.score == "hot" and l.pipeline_stage == "new"]
-        if uncontacted_hot:
-            anomalies.append(AnomalyAlertEntity(
-                id="anom_uncontacted_hot",
-                severity="critical",
-                metric_name="Uncontacted HOT Leads Alert",
-                anomaly_description=f"{len(uncontacted_hot)} HOT leads remain in 'New' stage without immediate agent call.",
-                root_cause_explanation="High inbound lead volume during peak hours exceeded agent response capacity.",
-                recommended_action="Execute automated round-robin lead routing or trigger 1-tap WhatsApp response."
-            ))
-
-        if total > 0:
-            anomalies.append(AnomalyAlertEntity(
-                id="anom_conversion_trend",
-                severity="info",
-                metric_name="Lead Conversion Velocity",
-                anomaly_description=f"Overall lead qualification rate is currently at {conv_rate}%.",
-                root_cause_explanation="AI-assisted qualification based on live CRM conversation signals.",
-                recommended_action="Focus follow-up workflows on active warm and hot pipeline segments."
-            ))
-
-        return ExecutiveAnalyticsEntity(
-            revenue_ytd=float(total_pipeline * 0.02) if total_pipeline > 0 else 0.0,
-            pipeline_total_value=float(total_pipeline),
-            avg_customer_acquisition_cost=420.0 if total > 0 else 0.0,
-            marketing_campaign_roi_pct=348.0 if total > 0 else 0.0,
-            conversion_rate_overall_pct=conv_rate,
-            anomalies=anomalies
-        )
+    async def async_get_executive_summary(cls,db,broker,organization_id=None):
+        org,scope,counts=await cls._counts(db,broker,organization_id)
+        alerts=[]
+        if counts['hot_at_new_stage']:
+            alerts.append(AnomalyAlertEntity(id='recorded_hot_at_new_stage',severity='info',
+                metric_name='Marked hot at new stage',
+                anomaly_description=f"{counts['hot_at_new_stage']} current contacts are marked hot and at the new stage.",
+                root_cause_explanation=None,
+                recommended_action='Review contact history and current consent before deciding whether follow-up is appropriate.'))
+        return ExecutiveAnalyticsEntity(revenue_ytd=None,pipeline_total_value=None,avg_customer_acquisition_cost=None,
+            marketing_campaign_roi_pct=None,conversion_rate_overall_pct=None,anomalies=alerts,
+            organization_id=org,statistics_scope=scope,statistics_basis='CURRENT_RECORDED_CRM_STATUS',lead_counts=counts,
+            qualification_rate_pct=round(counts['qualified']/counts['total']*100,2) if counts['total'] else None,
+            as_of=datetime.now(UTC).isoformat())
 
     @classmethod
-    async def async_process_nl_analytics_query(
-        cls,
-        db: AsyncSession,
-        broker: Broker,
-        query: str
-    ) -> NaturalLanguageQueryEntity:
-        """Parses natural language analytics queries and generates AI chart explanations via Google Gemini."""
-        stmt = select(Lead).where(Lead.broker_id == broker.id, Lead.deleted_at.is_(None))
-        res = await db.execute(stmt)
-        leads = res.scalars().all()
-
-        total = len(leads)
-        hot = len([l for l in leads if l.score == "hot"])
-        warm = len([l for l in leads if l.score == "warm"])
-
-        # Legacy BI generation has no scoped operation budget. Do not contact
-        # a vendor merely because a credential exists; retain actual local counts.
-        # Strict Fallback Standard
-        return NaturalLanguageQueryEntity(
-            query=query,
-            chart_type="line",
-            explanation_markdown="I'm unable to generate a response right now.",
-            data_points=[
-                {"category": "Hot Leads", "count": hot},
-                {"category": "Warm Leads", "count": warm},
-                {"category": "Total Leads", "count": total}
-            ]
-        )
+    async def async_process_nl_analytics_query(cls,db,broker,query,organization_id=None):
+        org,scope,counts=await cls._counts(db,broker,organization_id)
+        return NaturalLanguageQueryEntity(query=query,chart_type='bar',
+            explanation_markdown='Natural language analysis is unavailable. These are current recorded CRM status counts; they do not explain causes, forecast revenue or verify business outcomes.',
+            organization_id=org,statistics_scope=scope,
+            data_points=[{'category':'Hot Leads','count':counts['hot']},{'category':'Warm Leads','count':counts['warm']},
+                {'category':'Total Leads','count':counts['total']}])

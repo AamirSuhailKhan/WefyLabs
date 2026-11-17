@@ -1,0 +1,42 @@
+{
+  "successful": true,
+  "checks": [
+    "Real synthetic JWT authenticates through frontend proxy",
+    "Fresh tenant has a genuine empty recovery queue",
+    "CSV preview reconciles the actual parsed source",
+    "Permissioned import commits through the real API",
+    "Import receipt balances and grants no outreach consent",
+    "Explicit separate synthetic consent fixture recorded",
+    "Canonical service generated a nonempty grounded draft",
+    "Real Redis/Celery worker records simulated ACCEPTED after approval",
+    "Simulation does not claim real delivery",
+    "Explicit synthetic buyer reply is visible from canonical message persistence",
+    "Canonical recommendation API returns the eligible scoped listing",
+    "Visit booked through canonical calendar API",
+    "Calendar response is explicitly simulated",
+    "Guest confirmation uses a real one-use purpose-bound token",
+    "Visits page fits a375px viewport",
+    "Buyer attendance self-report is recorded after the real appointment start",
+    "Buyer and agent contradiction is disputed without overwriting either source",
+    "Real report excludes simulated bookings and sends",
+    "Report does not invent independent attendance, cost or ROI",
+    "Actual aggregate CSV preserves simulation labels and omits contact PII",
+    "Finite synthetic export allowance is enforced through the real429 UI response",
+    "Valid foreign tenant JWT cannot read this contact",
+    "Agent export restriction appears through the actual403 response",
+    "Queue page fits a375px viewport",
+    "Offline state is visible without inventing zero counts",
+    "Reconnection reloads actual records"
+  ],
+  "source_identity": {
+    "commit_sha": "0bc2e8c6e2212aa39656ab768a9e2bb0244ae8fc",
+    "source_sha256": "7d84355e17dd738cffed553c4c5d692aaa57ec5aa4d8a75c81a19e727cc5312d",
+    "run_at_utc": "2026-11-16T09:29:33.660224+00:00"
+  },
+  "duration_seconds": 132.92,
+  "frontend_mode": "production",
+  "scope": "Real headless Edge; frozen Next/API; real PostgreSQL/Redis/Celery; synthetic JWT/CSV; explicit synthetic consent/reply fixtures; simulated ACCEPTED only",
+  "live_provider_verified": false,
+  "independent_physical_attendance_verified": false,
+  "accessibility": "Structural labels, role-denied/offline state and375px overflow probes; full WCAG audit not included"
+}

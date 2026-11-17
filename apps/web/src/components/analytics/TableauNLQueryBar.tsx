@@ -1,132 +1,54 @@
 'use client';
 
-import React, { useState } from 'react';
-import { Sparkles, Search, Send, BarChart2, RefreshCw } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { BarChart2, RefreshCw } from 'lucide-react';
 import { api } from '@/lib/api-client';
 
-interface Props {
-  onExecuteQuery?: (query: string) => void;
-}
+type Snapshot = Awaited<ReturnType<typeof api.bi.askQuery>>;
+interface Props { onExecuteQuery?: (query: string) => void; }
 
 export function TableauNLQueryBar({ onExecuteQuery }: Props) {
-  const [inputQuery, setInputQuery] = useState('');
   const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState<any>(null);
+  const [result, setResult] = useState<Snapshot | null>(null);
   const [error, setError] = useState<string | null>(null);
-
-  const sampleQueries = [
-    "What is the breakdown of hot vs warm leads?",
-    "Summarize current pipeline conversion health",
-    "Identify bottleneck stages in lead pipeline",
-    "Forecast quarterly revenue from qualified leads"
-  ];
-
-  const handleSend = async (qStr?: string) => {
-    const q = qStr || inputQuery;
-    if (!q.trim()) return;
-
-    setLoading(true);
-    setResult(null);
-    setError(null);
-
+  const sequence = useRef(0);
+  useEffect(() => {
+    const changed = () => { sequence.current++; setResult(null); setError(null); setLoading(false); };
+    window.addEventListener('wefylabs:org_changed', changed);
+    return () => { sequence.current++; window.removeEventListener('wefylabs:org_changed', changed); };
+  }, []);
+  const load = async () => {
+    const request = ++sequence.current;
+    const query = 'Show current recorded contact counts';
+    setLoading(true); setResult(null); setError(null);
     try {
-      const res = await api.bi.askQuery(q);
-      setResult({
-        query: res.query,
-        summary: "Executive Analytics Root-Cause Analysis",
-        explanation: res.explanation_markdown,
-        dataPoints: (res.data_points || []).map((dp: any) => ({
-          label: dp.category || dp.label || 'Metric',
-          value: dp.count !== undefined ? String(dp.count) : dp.value || '--'
-        }))
-      });
-      onExecuteQuery?.(q);
-    } catch (err: any) {
-      setError(err?.message || 'Unable to process analytics query at this time.');
+      const data = await api.bi.askQuery(query);
+      if (request === sequence.current) { setResult(data); onExecuteQuery?.(query); }
+    } catch (failure) {
+      if (request === sequence.current) setError(failure instanceof Error ? failure.message : 'Recorded counts are unavailable.');
     } finally {
-      setLoading(false);
+      if (request === sequence.current) setLoading(false);
     }
   };
 
-  return (
-    <div className="bg-[#FAF7F2] border border-[#D4D0C8] rounded-3xl p-5 space-y-4 shadow-xs">
-      <div className="flex items-center justify-between border-b border-[#EAE7E1] pb-2">
-        <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-[#1A1A1A]">
-          <Sparkles className="w-4 h-4 text-indigo-600 fill-indigo-200" />
-          <span>Tableau AI Natural Language Analytics Engine</span>
-        </div>
-        <span className="bg-[#E8F5A8] text-[#1A1A1A] text-[10px] font-mono font-bold px-2 py-0.5 rounded-full border border-[#D4D0C8]">
-          Ask Any Business Question
-        </span>
-      </div>
-
-      {/* Query Input */}
-      <div className="flex items-center gap-2">
-        <div className="relative flex-1">
-          <Search className="w-4 h-4 text-gray-400 absolute left-3 top-3" />
-          <input
-            type="text"
-            value={inputQuery}
-            onChange={(e) => setInputQuery(e.target.value)}
-            onKeyDown={(e) => e.key === 'Enter' && handleSend()}
-            placeholder="Ask any question e.g. What is the breakdown of hot vs warm leads?"
-            className="w-full pl-9 pr-3.5 py-2.5 bg-white border border-[#D4D0C8] rounded-2xl text-xs text-[#1A1A1A] placeholder-gray-400 focus:outline-none"
-          />
-        </div>
-
-        <button onClick={() => handleSend()} disabled={loading} className="btn-lime px-4 py-2.5 text-xs flex items-center gap-1.5">
-          {loading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5" />}
-          <span>Query</span>
-        </button>
-      </div>
-
-      {/* Sample Quick Action Chips */}
-      <div className="flex flex-wrap gap-1.5">
-        {sampleQueries.map((sq, idx) => (
-          <button
-            key={idx}
-            onClick={() => {
-              setInputQuery(sq);
-              handleSend(sq);
-            }}
-            className="text-[10px] font-mono bg-white hover:bg-[#E8F5A8] text-gray-700 border border-[#D4D0C8] px-2.5 py-1 rounded-lg transition-colors"
-          >
-            {sq}
-          </button>
-        ))}
-      </div>
-
-      {/* Error Panel */}
-      {error && (
-        <div className="bg-red-50 text-red-800 text-xs font-mono p-3 rounded-xl border border-red-200">
-          {error}
-        </div>
-      )}
-
-      {/* Result Panel */}
-      {result && (
-        <div className="bg-white border border-[#D4D0C8] rounded-2xl p-4 space-y-3 shadow-xs">
-          <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#1A1A1A]">
-            <BarChart2 className="w-4 h-4 text-emerald-600" />
-            <span>{result.summary}</span>
-          </div>
-
-          <div className="text-xs text-gray-800 font-sans leading-relaxed bg-[#FAF7F2] p-3 rounded-xl border border-[#D4D0C8] whitespace-pre-wrap">
-            {result.explanation}
-          </div>
-
-          {result.dataPoints && result.dataPoints.length > 0 && (
-            <div className="grid grid-cols-3 gap-2">
-              {result.dataPoints.map((dp: any, i: number) => (
-                <div key={i} className="bg-[#FAF7F2] p-2 rounded-xl text-center border border-[#EAE7E1]">
-                  <span className="text-[10px] font-mono text-gray-500 block">{dp.label}</span>
-                  <span className="text-xs font-bold font-mono text-[#1A1A1A]">{dp.value}</span>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-      )}
-    </div>
-  );
+  return <section aria-labelledby="recorded-count-snapshot" className="bg-[#FAF7F2] border border-[#D4D0C8] rounded-2xl p-4 sm:p-5 space-y-4">
+    <h2 id="recorded-count-snapshot" className="font-mono font-bold text-[#1A1A1A] flex items-center gap-2">
+      <BarChart2 aria-hidden="true" className="w-4 h-4" /> Recorded contact snapshot
+    </h2>
+    <p className="text-sm text-gray-600">Natural language analysis is unavailable. You can load current recorded contact counts.</p>
+    <button onClick={() => { void load(); }} disabled={loading} className="min-h-11 flex items-center gap-2 rounded-xl border border-[#D4D0C8] bg-white px-4 py-2 text-sm font-bold disabled:opacity-60">
+      {loading && <RefreshCw aria-hidden="true" className="w-4 h-4 animate-spin" />}
+      {loading ? 'Loading counts...' : 'Load recorded counts'}
+    </button>
+    {error && <p role="alert" className="text-sm text-red-800">{error}</p>}
+    {result && <div className="space-y-3" role="status">
+      <p className="text-xs text-gray-600">{result.explanation_markdown}</p>
+      <dl className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        {result.data_points.map(point => <div key={point.category} className="rounded-xl border border-[#D4D0C8] bg-white p-3">
+          <dt className="text-xs text-gray-600">{point.category}</dt>
+          <dd className="mt-1 font-mono font-bold text-[#1A1A1A]">{point.count.toLocaleString()}</dd>
+        </div>)}
+      </dl>
+    </div>}
+  </section>;
 }

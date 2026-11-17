@@ -158,13 +158,13 @@ export default function DashboardNav({ onAddLead }: DashboardNavProps) {
 
       {/* Main Navigation Bar */}
       <nav
-        className={`h-16 w-full transition-all duration-200 ${
+        className={`min-h-16 w-full transition-all duration-200 ${
           scrolled
             ? 'bg-[rgba(240,237,232,0.98)] backdrop-blur-xl border-b border-[#D4D0C8] shadow-xs'
             : 'bg-[rgba(240,237,232,0.92)] backdrop-blur-md border-b border-[#D4D0C8]'
         }`}
       >
-        <div className="max-w-[1440px] mx-auto px-3 sm:px-6 h-full flex items-center justify-between gap-2 sm:gap-4">
+        <div className="max-w-[1440px] mx-auto px-3 sm:px-6 py-2 min-h-16 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
           {/* Left: Brand Logo & Product Badge */}
           <div className="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
             <WefyLabsLogo href="/dashboard" iconSize={24} textSize="text-base sm:text-lg" />
@@ -350,13 +350,14 @@ export default function DashboardNav({ onAddLead }: DashboardNavProps) {
           </div>
 
           {/* Right: Actions, Entitlement & Profile */}
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <div className="ml-auto flex items-center gap-1.5 sm:gap-2 shrink-0">
             {/* Universal Search Trigger */}
             <button
               onClick={() => openCommandMenu()}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-[#D4D0C8] bg-white text-[#6B6B6B] hover:text-[#1A1A1A] hover:border-[#1A1A1A] text-xs transition-colors shadow-2xs cursor-pointer"
+              className="min-h-11 min-w-11 flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-[#D4D0C8] bg-white text-[#6B6B6B] hover:text-[#1A1A1A] hover:border-[#1A1A1A] text-xs transition-colors shadow-2xs cursor-pointer"
               title="Universal Search (⌘K / Ctrl+K)"
-              aria-label="Universal Search"
+              aria-label="Search CRM... ⌘K"
+              aria-keyshortcuts="Control+K Meta+K"
             >
               <Search className="w-3.5 h-3.5 text-gray-600 shrink-0" />
               <span className="hidden xl:inline text-[11px] font-medium text-gray-700">Search CRM...</span>
@@ -370,7 +371,7 @@ export default function DashboardNav({ onAddLead }: DashboardNavProps) {
                   window.dispatchEvent(new CustomEvent('wefylabs:toggle-copilot'));
                 }
               }}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-teal-200 bg-teal-50/80 text-[#0F766E] hover:bg-teal-100 hover:border-teal-400 text-xs font-semibold transition-colors shadow-2xs cursor-pointer shrink-0"
+              className="min-h-11 min-w-11 flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-teal-200 bg-teal-50/80 text-[#0F766E] hover:bg-teal-100 hover:border-teal-400 text-xs font-semibold transition-colors shadow-2xs cursor-pointer shrink-0"
               title="Toggle AI Copilot"
               aria-label="Toggle AI Copilot"
             >
@@ -405,7 +406,7 @@ export default function DashboardNav({ onAddLead }: DashboardNavProps) {
               onClick={handleAddLeadClick}
               className="hidden sm:flex items-center gap-1.5 px-2.5 2xl:px-3 py-1.5 rounded-xl border border-[#D4D0C8] bg-[#FAF7F2] text-[#1A1A1A] text-xs font-semibold hover:bg-[#E8F5A8] transition-colors shadow-2xs cursor-pointer shrink-0"
               title="Add New Lead"
-              aria-label="Add New Lead"
+              aria-label="Add Lead"
             >
               <UserPlus className="w-3.5 h-3.5 text-[#1A1A1A] shrink-0" />
               <span className="hidden md:inline">Add Lead</span>
@@ -418,9 +419,9 @@ export default function DashboardNav({ onAddLead }: DashboardNavProps) {
             >
               <button
                 onClick={() => setProfileOpen(!profileOpen)}
-                className="h-8 px-2 sm:px-2.5 rounded-full bg-[#FAF7F2] border border-[#D4D0C8] flex items-center gap-1.5 text-[#1A1A1A] text-xs font-bold shrink-0 hover:border-[#1A1A1A] transition-all cursor-pointer select-none shadow-2xs max-w-[130px]"
+                className="min-h-11 px-2 sm:px-2.5 rounded-full bg-[#FAF7F2] border border-[#D4D0C8] flex items-center gap-1.5 text-[#1A1A1A] text-xs font-bold shrink-0 hover:border-[#1A1A1A] transition-all cursor-pointer select-none shadow-2xs max-w-[130px]"
                 title={broker?.name ? `Signed in as ${broker.name}` : `Signed in as ${firstName}`}
-                aria-label="User Account Menu"
+                aria-label={`${firstName || 'Broker'} account menu`}
               >
                 <span className="w-2 h-2 rounded-full bg-[#10B981] shrink-0" />
                 <span className="truncate">{firstName || 'Broker'}</span>
@@ -486,7 +487,7 @@ export default function DashboardNav({ onAddLead }: DashboardNavProps) {
 
             {/* Mobile Hamburger Toggle (Visible on < 1024px) */}
             <button
-              className="lg:hidden p-1.5 sm:p-2 text-[#1A1A1A] hover:bg-[#FAF7F2] rounded-xl border border-transparent hover:border-[#D4D0C8] transition-colors shrink-0"
+              className="min-h-11 min-w-11 lg:hidden p-1.5 sm:p-2 text-[#1A1A1A] hover:bg-[#FAF7F2] rounded-xl border border-transparent hover:border-[#D4D0C8] transition-colors shrink-0"
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label="Toggle mobile menu"
             >
