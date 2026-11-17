@@ -1,11 +1,11 @@
 # V6 quality gates
 
-L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED. Local tests are not production verification. Updated 9 November2026. Owner: V6 engineering. Source head:5d02626e4434ccb3dfed2ed5ac9b15abc5dbc275 plus uncommitted increment. Each new evidence JSON records its actual source hash.
+L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED. Local tests are not production verification. Updated18November2026 local checkpoint. Source:bb982fa plus current finite-money increment; each evidence artifact retains its actual source hash/timestamp. Latest334combined PG and87related money checks pass; complete backend remainsINCOMPLETE.
 
 | Gate | Scope | Evidence state | Gate | Actual result / command | Artifact | Residual risk / next proof |
 |---|---|---|---|---|---|---|
 | G01 | Workspace/source | TEST_VERIFIED | PASS scoped | Frozen sanitized source checks; unrelated landing edits preserved | [WORKLOG.md](WORKLOG.md) | Working increment not committed; exact source hashes recorded |
-| G02 | Tenant/role boundaries | PARTIAL | OPEN |175combined V6 PG tests;71existing qualification tests pass; real foreign/agent browser denials | [evidence/reservation-primitive-complete-postgres.json](evidence/reservation-primitive-complete-postgres.json) | Complete API matrix and full backend still open |
+| G02 | Tenant/role boundaries | PARTIAL | OPEN |334combined V6 PG tests; prior71qualification and scoped foreign/agent browser denials | [evidence/money-values-combined-postgres.json](evidence/money-values-combined-postgres.json) | Complete API matrix and full backend still open |
 | G03 | Hard filters/FX | TEST_VERIFIED | PASS scoped | Strict eligibility and dated/missing/stale FX cases pass | [evidence/p0-calendar-membership-postgres.json](evidence/p0-calendar-membership-postgres.json) | No market/provider FX feed live verified; other recommendation engine contracts pending |
 | G04 | Security/erasure truth | TEST_VERIFIED | PASS scoped | UNKNOWN certifications and PARTIAL erasure assertions pass | [evidence/v6-communication-checkpoint.json](evidence/v6-communication-checkpoint.json) | Complete erasure across linked records/providers remains open |
 | G05 | All-path STOP/consent | PARTIAL | OPEN | Signed STOP, queued manual suppression, claim-gap STOP and restart pass | [evidence/send-fence-crash-v2.json](evidence/send-fence-crash-v2.json) | Remaining legacy send/notification entry points and policy adapters require audit |

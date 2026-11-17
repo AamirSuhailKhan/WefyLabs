@@ -11,11 +11,8 @@ from __future__ import annotations
 
 import logging
 from dataclasses import dataclass, field
-from decimal import Decimal, ROUND_HALF_UP, InvalidOperation
-from typing import Optional, TYPE_CHECKING
-
-if TYPE_CHECKING:
-    from app.modules.global_.currencies.exchange_rate_service import ExchangeRateService
+from decimal import Decimal, ROUND_HALF_UP
+from app.core.domain.money_validation import currency_label, precision_digits, finite_decimal, calculation_context, quantized
 
 logger = logging.getLogger(__name__)
 
@@ -50,17 +47,15 @@ class Money:
                 f"Money.amount must be Decimal, not {type(self.amount).__name__}. "
                 f"Convert before constructing: Money(Decimal('{self.amount}'), '{self.currency_code}')"
             )
-        if not self.currency_code or len(self.currency_code) != 3:
-            raise ValueError(f"currency_code must be a 3-character ISO 4217 code, got: '{self.currency_code}'")
+        finite_decimal(self.amount)
+        precision_digits(self.decimal_digits)
+        object.__setattr__(self, "currency_code", currency_label(self.currency_code))
 
     @classmethod
     def of(cls, amount: int | float | str | Decimal, currency_code: str, decimal_digits: int = 2) -> "Money":
         """Convenience factory that accepts int/float/str and converts safely."""
-        try:
-            decimal_amount = Decimal(str(amount))
-        except InvalidOperation as e:
-            raise ValueError(f"Cannot convert {amount!r} to Decimal: {e}") from e
-        return cls(decimal_amount, currency_code.upper(), decimal_digits)
+        decimal_amount = finite_decimal(amount, allow_float=True)
+        return cls(decimal_amount, currency_label(currency_code), decimal_digits)
 
     def add(self, other: "Money") -> "Money":
         """Add two Money values — must share the same currency_code."""
@@ -69,27 +64,26 @@ class Money:
                 f"Cannot add {self.currency_code} and {other.currency_code}. "
                 "Convert to a common currency first via ExchangeRateService."
             )
-        return Money(self.amount + other.amount, self.currency_code, self.decimal_digits)
+        with calculation_context():
+            return Money(self.amount + other.amount, self.currency_code, self.decimal_digits)
 
     def subtract(self, other: "Money") -> "Money":
         if self.currency_code != other.currency_code:
             raise ValueError(f"Cannot subtract {self.currency_code} from {other.currency_code}.")
-        return Money(self.amount - other.amount, self.currency_code, self.decimal_digits)
+        with calculation_context():
+            return Money(self.amount - other.amount, self.currency_code, self.decimal_digits)
 
     def multiply(self, factor: Decimal | int | str) -> "Money":
         """Multiply by a factor (e.g. tax rate). Returns new Money."""
-        d_factor = Decimal(str(factor))
-        return Money(
-            (self.amount * d_factor).quantize(COMPUTATION_PRECISION, rounding=FINANCIAL_ROUNDING),
-            self.currency_code,
-            self.decimal_digits
-        )
+        d_factor = finite_decimal(factor)
+        with calculation_context():
+            amount = quantized(self.amount * d_factor, 8)
+        return Money(amount, self.currency_code, self.decimal_digits)
 
     def rounded(self) -> "Money":
         """Round to display precision (decimal_digits)."""
-        precision = Decimal(10) ** -self.decimal_digits
         return Money(
-            self.amount.quantize(precision, rounding=FINANCIAL_ROUNDING),
+            quantized(self.amount, self.decimal_digits),
             self.currency_code,
             self.decimal_digits
         )
