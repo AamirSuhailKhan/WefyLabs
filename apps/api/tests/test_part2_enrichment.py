@@ -5,7 +5,7 @@ import uuid
 import pytest
 from httpx import AsyncClient, ASGITransport
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select
+from sqlalchemy import select, func
 
 from app.main import app
 from app.database import get_db
@@ -16,12 +16,12 @@ from app.modules.enrichment.normalizers import (
     PhoneNormalizer, CurrencyNormalizer, LocationNormalizer, PropertyNormalizer
 )
 from app.modules.enrichment.extractors import (
-    RegexExtractor, DictionaryExtractor, RuleExtractor
+    RegexExtractor, RuleExtractor
 )
 from app.modules.enrichment.classifiers import (
-    IntentClassifier, BudgetClassifier, QualityClassifier
+    BudgetClassifier, QualityClassifier
 )
-from app.modules.enrichment.confidence import ScoringEngine, ProvenanceManager
+from app.modules.enrichment.confidence import ProvenanceManager
 from app.modules.enrichment.service import LeadEnrichmentService
 
 
@@ -45,15 +45,19 @@ def test_phone_normalizer():
 
 def test_currency_normalizer():
     res1 = CurrencyNormalizer.normalize("1.5M AED")
-    assert res1["amount"] == 1500000.0
+    assert res1["amount"] == "1500000.0"
     assert res1["currency"] == "AED"
-    assert res1["amount_aed"] == 1500000.0
-    assert res1["amount_usd"] > 400000.0
+    assert res1["amount_aed"] == "1500000.0"
+    assert res1["amount_usd"] is None
+    assert res1["confidence"] is None
+    assert res1["fx_status"] == "IDENTITY_ONLY"
 
     res2 = CurrencyNormalizer.normalize("$500k")
-    assert res2["amount"] == 500000.0
-    assert res2["currency"] == "USD"
-    assert res2["amount_aed"] == round(500000.0 * 3.6725, 2)
+    assert res2["amount"] == "500000"
+    assert res2["currency"] is None
+    assert res2["amount_aed"] is None
+    assert res2["amount_usd"] is None
+    assert res2["currency_source"] == "SYMBOL_REQUIRES_REVIEW"
 
 
 def test_location_normalizer():
@@ -102,8 +106,9 @@ def test_quality_and_budget_classifiers():
     assert q_res["overall_quality_score"] >= 75.0
 
     b_res = BudgetClassifier.classify(budget_aed=3000000.0, property_type="2bhk")
-    assert b_res["budget_tier"] == "luxury"
-    assert b_res["is_realistic"] is True
+    assert b_res["budget_tier"] == "unknown"
+    assert b_res["is_realistic"] is None
+    assert b_res["budget_confidence"] is None
 
 
 # ─── 3. Unit Tests: Data Provenance Guard ────────────────────────────────────
@@ -138,7 +143,7 @@ def test_provenance_manager():
 # ─── 4. Integration Tests: Service & DB Persistence ──────────────────────────
 
 @pytest.mark.asyncio
-async def test_enrichment_service_full_pipeline(db_session: AsyncSession):
+async def test_unavailable_enrichment_preserves_lead_and_profiles(db_session: AsyncSession):
     broker = Broker(
         id=uuid.uuid4(),
         name="Enrichment Test Broker",
@@ -175,25 +180,17 @@ async def test_enrichment_service_full_pipeline(db_session: AsyncSession):
     }
     result = await service.enrich_lead(lead_dto=lead_dto, trigger_source="UnitTest")
 
-    assert result["status"] == "completed"
-    assert result["quality_tier"] in ["hot", "warm"]
-    assert result["financial_profile"]["amount_canonical_aed"] == 2000000.0
-    assert result["location_profile"]["city"] == "Dubai"
-    assert "Dubai Marina" in result["location_profile"]["preferred_locations"]
-
-    # Verify DB persistence
-    await db_session.flush()
-    stmt = select(LeadEnrichment).where(LeadEnrichment.lead_id == str(lead.id))
-    res = await db_session.execute(stmt)
-    enrichment_record = res.scalar_one_or_none()
-    assert enrichment_record is not None, "LeadEnrichment record should be saved in DB"
-    assert enrichment_record.overall_quality_score > 0.0
-
-    # Verify ConfidenceScore records
-    c_stmt = select(ConfidenceScore).where(ConfidenceScore.lead_id == str(lead.id))
-    c_res = await db_session.execute(c_stmt)
-    scores = c_res.scalars().all()
-    assert len(scores) > 0, "ConfidenceScore records should be saved in DB"
+    assert result["status"] == "NOT_IMPLEMENTED"
+    assert result["provider_attempted"] is False
+    assert result["records_changed"] is False
+    await db_session.refresh(lead)
+    assert lead.score == "pending"
+    assert lead.budget_max == 2000000
+    assert lead.budget_currency is None
+    assert lead.country_code is None
+    for model in [LeadEnrichment, ConfidenceScore, EnrichmentHistory]:
+        count = await db_session.scalar(select(func.count()).select_from(model).where(model.lead_id == str(lead.id)))
+        assert count == 0
 
 
 # ─── 5. Integration Tests: API Endpoints ──────────────────────────────────────
@@ -235,24 +232,18 @@ async def test_enrichment_api_endpoints(db_session: AsyncSession):
 
     try:
         async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as ac:
-            # 1. Trigger Enrich Endpoint
-            enrich_res = await ac.post(f"/api/v1/enrichment/enrich/{lead.id}")
-            assert enrich_res.status_code == 200
-            data = enrich_res.json()
-            assert data["status"] == "completed"
-            assert data["quality_tier"] in ["hot", "warm"]
-
-            # 2. Get Profile Endpoint
-            profile_res = await ac.get(f"/api/v1/enrichment/profile/{lead.id}")
-            assert profile_res.status_code == 200
-            p_data = profile_res.json()
-            assert p_data["lead_id"] == str(lead.id)
-            assert len(p_data["confidence_scores"]) > 0
-
-            # 3. Metrics Endpoint
-            metrics_res = await ac.get("/api/v1/enrichment/metrics")
-            assert metrics_res.status_code == 200
-            m_data = metrics_res.json()
-            assert m_data["total_enrichments"] >= 1
+            for method, path in [
+                ("POST", f"/api/v1/enrichment/enrich/{lead.id}"),
+                ("POST", f"/api/v1/enrichment/replay/{lead.id}"),
+                ("GET", f"/api/v1/enrichment/profile/{lead.id}"),
+                ("GET", "/api/v1/enrichment/metrics"),
+            ]:
+                response = await ac.request(method, path)
+                assert response.status_code == 501
+                assert response.headers["cache-control"] == "no-store"
+                assert "unavailable" in response.json()["detail"]
+            await db_session.refresh(lead)
+            assert lead.score == "pending"
+            assert lead.budget_currency is None
     finally:
         app.dependency_overrides.clear()

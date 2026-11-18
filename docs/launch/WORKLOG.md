@@ -294,3 +294,15 @@ With real rows available,9cases reproduced15failure entries/1date-codec error. F
 
 
 Final FX source-complete verification:16PG cases pass after a checkout regression reproduced1error. Full-resource integrity now normalizes onlyCRLF/LF before its pinned checksum; semantic metadata/data changes still fail. Both checkout formats are tested. Current109frozen related tests pass in62.32seconds;350combined PG tests pass in121.734seconds, with identical source digestcebe16471b8cb9952c2a0168c0afe274405598d9ab6009f43b31404add91df86. Prior349/109pre-checkout proofs and the actual failed checkout proof are retained. Scoped F lint passes; no new skips. These overlapping selections are not the complete backend. Host/session gaps are not continuous work or a benchmark.
+
+
+## Hide unfinished enrichment and preserve unknown FX (18November2026 local checkpoint)
+
+Ten initial parser/pipeline cases recorded21failure entries/1error; four actual PostgreSQL/JWT admission cases recorded6failures. The real seeder isolation probe showed an existing1.23456789quote rewritten83.5and stamped current while retaining its original provider label. Removed fabricated FX defaults and the entire bootstrap quote-write phase; preserved all existing data. Known seed_data observations are no longer eligible current/historical FX evidence.
+
+Following V6's explicit permission to hide unsafe unfinished modules, the legacy enrichment pipeline/API/worker entry points now return unavailable without model work, score promotion, events, writes or fake queued acknowledgments. Four actualJWT/PG cases pass, including anonymous authentication, unchanged profile counts, unchanged actual quote SQL and known seed rejection. Twelve exact parser/service/worker cases pass; legacy tests are updated to assert this boundary instead of fabricated Dubai/AED profiles.
+
+Expanded actual API checks reproduced4missing no-store failures and a seed test lookup error after import cleanup. Corrected the test's engine/session factory lookup without replacing SQL; the broader shared HTTP handler was independently shown to discard authentication/retry headers (3cases/2errors). Passing exc.headers preserves these semantics and the error envelope. Final3header cases and4PG/JWT cases pass. Related/combined verification is running. See ENRICHMENT_AVAILABILITY_CONTRACT.md. The active complete backend run is frozen at9eac405 before this increment; its result will be a baseline, not this changed source. All launch gates remain unchanged.
+
+
+Final related enrichment/security/recommendation selection44tests pass in20.77seconds, no new skips, with owned source/process cleanup verified. It shares source digeste74b2136771959dbd155767a43c2b643ac1adb870a6d261f75087e6a2833dd78with4PG/JWT admission and3header cases. Combined current PG verification remains running at this checkpoint; the frozen full baseline has6SDK lifecycle failure reports so far, not a final outcome. Source shape scanner3572text files/0findings/0unreadable and staged private-runtime comparison0findings. Local host gaps are not continuous work or benchmarks.

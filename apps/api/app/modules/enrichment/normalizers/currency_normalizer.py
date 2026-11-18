@@ -1,108 +1,85 @@
-"""
-Volume 2 PART 2 — Currency Normalizer (Canonical Currency in AED & USD)
-"""
+"""Parse reported quantities without inventing a currency or an FX observation."""
+import math
 import re
-from typing import Dict, Any, Optional
+from decimal import Decimal
 
-# Static FX rates to AED (Canonical Base: 1 USD = 3.6725 AED)
-FX_RATES_TO_AED = {
-    "AED": 1.0,
-    "USD": 3.6725,
-    "EUR": 3.98,
-    "GBP": 4.65,
-    "INR": 0.044,
-    "SAR": 0.98,
-    "QAR": 1.01,
-    "KWD": 11.95,
-    "EGP": 0.076,
-    "CAD": 2.72,
-    "AUD": 2.45,
-}
+from app.core.domain.currency_reference import minor_unit_exponent
+from app.core.domain.money_validation import calculation_context, currency_label, finite_decimal
+
+_NUMBER = r"[+-]?(?:\d{1,3}(?:,\d{3})+|\d{1,2}(?:,\d{2})*,\d{3}|\d+)(?:\.\d+)?"
+_SCALE = r"thousand|million|billion|crores|crore|lakhs|lakh|lac|cr|k|m|b|l"
+_AMOUNT = re.compile(rf"^\s*(?P<before>[A-Za-z]{{3}})?\s*(?P<symbol>[$\u20ac\u00a3\u20b9])?\s*"
+    rf"(?P<number>{_NUMBER})\s*(?P<scale>{_SCALE})?\s*(?P<after>[A-Za-z]{{3}})?\s*$", re.IGNORECASE)
+_MULTIPLIERS = {"k":1000,"thousand":1000,"m":1000000,"million":1000000,
+    "b":1000000000,"billion":1000000000,"l":100000,"lac":100000,"lakh":100000,"lakhs":100000,
+    "cr":10000000,"crore":10000000,"crores":10000000}
+
+
+def _parse(value):
+    if isinstance(value, bool):
+        raise ValueError("A boolean is not a reported quantity.")
+    if isinstance(value, (int, float, Decimal)):
+        return finite_decimal(value, allow_float=True), [], False
+    if not isinstance(value, str) or len(value) > 256:
+        raise ValueError("A bounded monetary expression is required.")
+    match = _AMOUNT.fullmatch(value)
+    if match is None:
+        raise ValueError("The reported quantity is ambiguous or unsupported.")
+    amount = finite_decimal(match["number"].replace(",", ""))
+    with calculation_context():
+        amount *= _MULTIPLIERS.get((match["scale"] or "").lower(), 1)
+    codes = [item.upper() for item in [match["before"], match["after"]] if item]
+    return finite_decimal(amount), codes, match["symbol"] is not None
 
 
 class CurrencyNormalizer:
     @staticmethod
-    def parse_amount(val_str: str) -> Optional[float]:
-        """Parses numeric amount from strings like '1.5M', '500k', '2,500,000'."""
-        if not val_str:
-            return None
-        
-        s = val_str.lower().strip()
-        multiplier = 1.0
-        if "m" in s or "million" in s:
-            multiplier = 1000000.0
-            s = re.sub(r"[m|million]", "", s)
-        elif "k" in s or "thousand" in s:
-            multiplier = 1000.0
-            s = re.sub(r"[k|thousand]", "", s)
-        elif "b" in s or "billion" in s:
-            multiplier = 1000000000.0
-            s = re.sub(r"[b|billion]", "", s)
-
-        s = re.sub(r"[^\d.]", "", s)
+    def parse_amount(value):
         try:
-            val = float(s)
-            return val * multiplier
-        except ValueError:
+            amount, _, _ = _parse(value)
+            return amount if amount >= 0 else None
+        except (ValueError, TypeError):
             return None
 
     @classmethod
-    def normalize(cls, val_str_or_num: Any, default_currency: str = "AED") -> Dict[str, Any]:
-        """
-        Converts budget / income amounts into canonical AED and USD.
-        """
-        if val_str_or_num is None:
-            return {
-                "raw": None,
-                "amount_aed": None,
-                "amount_usd": None,
-                "currency": default_currency,
-                "confidence": 0.0
-            }
-
-        if isinstance(val_str_or_num, (int, float)):
-            amount = float(val_str_or_num)
-            currency = default_currency.upper()
-        else:
-            s = str(val_str_or_num).upper()
-            currency = default_currency.upper()
-
-            # Detect currency symbols/codes
-            if "USD" in s or "$" in s:
-                currency = "USD"
-            elif "EUR" in s or "€" in s:
-                currency = "EUR"
-            elif "GBP" in s or "£" in s:
-                currency = "GBP"
-            elif "INR" in s or "₹" in s:
-                currency = "INR"
-            elif "SAR" in s:
-                currency = "SAR"
-            elif "EGP" in s:
-                currency = "EGP"
-            elif "AED" in s or "DH" in s or "DIRHAM" in s:
-                currency = "AED"
-
-            amount = cls.parse_amount(str(val_str_or_num))
-
-        if amount is None or amount <= 0:
-            return {
-                "raw": val_str_or_num,
-                "amount_aed": None,
-                "amount_usd": None,
-                "currency": currency,
-                "confidence": 0.1
-            }
-
-        fx_rate = FX_RATES_TO_AED.get(currency, 1.0)
-        amount_aed = round(amount * fx_rate, 2)
-        amount_usd = round(amount_aed / FX_RATES_TO_AED["USD"], 2)
-
-        return {
-            "raw": val_str_or_num,
-            "amount": amount,
-            "currency": currency,
-            "amount_aed": amount_aed,
-            "amount_usd": amount_usd,
-            "confidence": 0.9
-        }
+    def normalize(cls, val_str_or_num, default_currency=None):
+        value = val_str_or_num
+        raw = value if value is None or isinstance(value, (str, int, bool)) else None
+        if isinstance(value, str) and len(value) > 256:
+            raw = None
+        if isinstance(value, Decimal) or isinstance(value, float):
+            raw = str(value) if isinstance(value, Decimal) or not math.isfinite(value) else value
+        result = dict(raw=raw, amount=None, currency=None, amount_aed=None, amount_usd=None,
+            confidence=None, confidence_status="NOT_CALIBRATED", parse_status="MISSING" if value is None else "INVALID_INPUT",
+            fx_status="UNAVAILABLE", currency_source="MISSING")
+        if value is None:
+            return result
+        try:
+            amount, codes, has_symbol = _parse(value)
+            if amount < 0:
+                return result
+            result.update(amount=format(amount, "f"), parse_status="REPORTED_UNVERIFIED")
+            context = None
+            if default_currency is not None:
+                context = currency_label(default_currency)
+                minor_unit_exponent(context)
+            if has_symbol:
+                result.update(currency_source="SYMBOL_REQUIRES_REVIEW")
+                return result
+            observed = set(codes)
+            if len(observed) > 1 or observed and context and context not in observed:
+                result.update(currency_source="CONFLICTING_DECLARATIONS")
+                return result
+            code = next(iter(observed)) if observed else context
+            if code is None:
+                return result
+            code = currency_label(code)
+            minor_unit_exponent(code)
+            result.update(currency=code, currency_source="EXPLICIT_CODE" if observed else "DECLARED_CONTEXT")
+            if code == "AED":
+                result.update(amount_aed=result["amount"], fx_status="IDENTITY_ONLY")
+            elif code == "USD":
+                result.update(amount_usd=result["amount"], fx_status="IDENTITY_ONLY")
+            return result
+        except (ValueError, TypeError):
+            return result

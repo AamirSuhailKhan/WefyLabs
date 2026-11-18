@@ -14,7 +14,6 @@ Architecture: All data seeded here — NEVER hardcoded in application code.
 import asyncio
 import sys
 import os
-from decimal import Decimal
 
 # Allow running from project root
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
@@ -412,46 +411,19 @@ MARKETS = [
     },
 ]
 
-# Baseline FX rates (USD base — seeded as starting point, overridden by live FX)
-BASELINE_FX_RATES = [
-    {"base": "USD", "quote": "INR", "rate": "83.50"},
-    {"base": "USD", "quote": "AED", "rate": "3.67"},
-    {"base": "USD", "quote": "SAR", "rate": "3.75"},
-    {"base": "USD", "quote": "GBP", "rate": "0.79"},
-    {"base": "USD", "quote": "CAD", "rate": "1.36"},
-    {"base": "USD", "quote": "AUD", "rate": "1.52"},
-    {"base": "USD", "quote": "SGD", "rate": "1.35"},
-    {"base": "USD", "quote": "QAR", "rate": "3.64"},
-    {"base": "USD", "quote": "OMR", "rate": "0.385"},
-    {"base": "USD", "quote": "BHD", "rate": "0.376"},
-    {"base": "USD", "quote": "KWD", "rate": "0.307"},
-    # AED cross-rates (common in UAE)
-    {"base": "AED", "quote": "INR", "rate": "22.74"},
-    {"base": "AED", "quote": "USD", "rate": "0.272"},
-    {"base": "AED", "quote": "GBP", "rate": "0.215"},
-    {"base": "AED", "quote": "SAR", "rate": "1.022"},
-    # INR cross-rates
-    {"base": "INR", "quote": "USD", "rate": "0.01198"},
-    {"base": "INR", "quote": "AED", "rate": "0.04398"},
-    # GBP cross-rates
-    {"base": "GBP", "quote": "USD", "rate": "1.265"},
-    {"base": "GBP", "quote": "AED", "rate": "4.646"},
-    {"base": "GBP", "quote": "INR", "rate": "105.70"},
-]
+# Retained import name for compatibility; bootstrap metadata is not an FX feed.
+BASELINE_FX_RATES = []
 
 
 async def seed(database_url: str):
     """Run the global data seed."""
-    from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession
-    from sqlalchemy.orm import sessionmaker
-    from datetime import datetime, timezone, date
 
     engine = create_async_engine(database_url, echo=False)
     async_session = sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)
 
     async with async_session() as session:
         from app.models.global_models import (
-            Country, Currency, Market, ExchangeRate, ExchangeRateSnapshot
+            Country, Currency, Market
         )
 
         print("🌍 Seeding currencies...")
@@ -489,7 +461,8 @@ async def seed(database_url: str):
 
         print("🌍 Seeding markets...")
         market_count = 0
-        for m_data in MARKETS:
+        for market_data in MARKETS:
+            m_data = dict(market_data)
             country_iso2 = m_data.pop("country_iso2")
             country = country_map.get(country_iso2)
             if not country:
@@ -511,54 +484,7 @@ async def seed(database_url: str):
         await session.flush()
         print(f"   ✅ {market_count} markets seeded")
 
-        print("🌍 Seeding baseline FX rates...")
-        now = datetime.now(timezone.utc)
-        today = now.date()
-        fx_count = 0
-        for rate_data in BASELINE_FX_RATES:
-            stmt = select(ExchangeRate).where(
-                (ExchangeRate.base_currency == rate_data["base"]) &
-                (ExchangeRate.quote_currency == rate_data["quote"]) &
-                (ExchangeRate.is_active == True)
-            )
-            result = await session.execute(stmt)
-            existing = result.scalar_one_or_none()
-            if existing:
-                # Update rate
-                existing.rate = Decimal(rate_data["rate"])
-                existing.valid_from = now
-            else:
-                session.add(ExchangeRate(
-                    base_currency=rate_data["base"],
-                    quote_currency=rate_data["quote"],
-                    rate=Decimal(rate_data["rate"]),
-                    rate_type="MARKET",
-                    provider="seed_data",
-                    valid_from=now,
-                    is_active=True,
-                ))
-
-            # Upsert snapshot
-            stmt2 = select(ExchangeRateSnapshot).where(
-                (ExchangeRateSnapshot.base_currency == rate_data["base"]) &
-                (ExchangeRateSnapshot.quote_currency == rate_data["quote"]) &
-                (ExchangeRateSnapshot.snapshot_date == today) &
-                (ExchangeRateSnapshot.provider == "seed_data")
-            )
-            result2 = await session.execute(stmt2)
-            snap = result2.scalar_one_or_none()
-            if not snap:
-                session.add(ExchangeRateSnapshot(
-                    base_currency=rate_data["base"],
-                    quote_currency=rate_data["quote"],
-                    rate=Decimal(rate_data["rate"]),
-                    snapshot_date=today,
-                    provider="seed_data",
-                ))
-            fx_count += 1
-
-        await session.flush()
-        print(f"   ✅ {fx_count} FX rate pairs seeded")
+        print("FX observations are not seeded. Existing rates and snapshots are unchanged.")
 
         await session.commit()
         print("\n✅ Global data seed complete!")

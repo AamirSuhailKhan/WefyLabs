@@ -7,22 +7,14 @@ Base anchor currency: AED (United Arab Emirates Dirham).
 
 import logging
 from typing import Any, Dict, Optional, Tuple
-from datetime import datetime, timezone
 from app.modules.global_.currencies.fx_snapshot import FXSnapshot
 from app.modules.global_.currencies.money import Money
 
 logger = logging.getLogger(__name__)
 
-# Production FX Rate Reference relative to 1 AED anchor
-DEFAULT_FX_RATES_TO_AED: Dict[str, float] = {
-    "AED": 1.0,
-    "USD": 3.6725,     # 1 USD = 3.6725 AED
-    "INR": 0.0442,     # 1 INR = 0.0442 AED (~22.6 INR per AED)
-    "EUR": 3.9850,     # 1 EUR = 3.9850 AED
-    "GBP": 4.6500,     # 1 GBP = 4.6500 AED
-    "SAR": 0.9790,     # 1 SAR = 0.9790 AED
-    "QAR": 1.0080,     # 1 QAR = 1.0080 AED
-}
+# Deprecated compatibility export. Cross-currency observations require a dated
+# supplied snapshot; no numeric market-rate default is available.
+DEFAULT_FX_RATES_TO_AED: Dict[str, float] = {}
 
 class FXConverter:
     """

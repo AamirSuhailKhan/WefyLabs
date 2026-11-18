@@ -23,6 +23,7 @@ logger = logging.getLogger(__name__)
 
 # Maximum age of a cached rate before it's considered stale
 RATE_STALE_THRESHOLD_MINUTES = 60
+UNSOURCED_QUOTE_PROVIDERS = frozenset({"seed_data"})
 
 # Legacy compatibility container only. Tuples do not establish current evidence.
 _rate_cache: Dict[Tuple[str, str], Tuple[Decimal, datetime, str]] = {}
@@ -92,7 +93,8 @@ class ExchangeRateService:
     def _positive_rate(result, base, quote):
         try:
             rate = finite_decimal(result.rate)
-            if result.status != "OK" or result.is_stale or rate <= 0 or not result.provider or result.provider == "none":
+            if (result.status != "OK" or result.is_stale or rate <= 0 or not result.provider
+                or result.provider == "none" or result.provider in UNSOURCED_QUOTE_PROVIDERS):
                 raise ValueError()
             return rate
         except (ValueError, TypeError):
@@ -186,6 +188,7 @@ class ExchangeRateService:
                 ExchangeRateSnapshot.base_currency == base,
                 ExchangeRateSnapshot.quote_currency == quote,
                 ExchangeRateSnapshot.snapshot_date == snapshot_date,
+                ExchangeRateSnapshot.provider.not_in(UNSOURCED_QUOTE_PROVIDERS),
             ))
             .order_by(desc(ExchangeRateSnapshot.created_at))
             .limit(1)
@@ -320,6 +323,7 @@ class ExchangeRateService:
             raise ValueError("A positive exact rate fitting the configured decimal storage is required.") from None
         if (base_currency == quote_currency or not isinstance(provider, str) or not provider.strip()
             or provider != provider.strip() or len(provider) > 50 or any(ord(char) < 32 or ord(char) == 127 for char in provider)
+            or provider in UNSOURCED_QUOTE_PROVIDERS
             or not isinstance(rate_type, str) or rate_type not in {"MARKET", "MANUAL"}):
             raise ValueError("An explicit bounded global rate source is required; tenant and historical overrides are unavailable here.")
         now = datetime.now(timezone.utc)
@@ -383,6 +387,7 @@ class ExchangeRateService:
                 ExchangeRate.base_currency == base,
                 ExchangeRate.quote_currency == quote,
                 ExchangeRate.is_active == True,
+                ExchangeRate.provider.not_in(UNSOURCED_QUOTE_PROVIDERS),
                 ExchangeRate.valid_from <= now,
                 ExchangeRate.valid_from >= now - timedelta(minutes=RATE_STALE_THRESHOLD_MINUTES),
                 or_(ExchangeRate.valid_until.is_(None), ExchangeRate.valid_until > now),
@@ -414,6 +419,7 @@ class ExchangeRateService:
                 ExchangeRateSnapshot.quote_currency == quote,
                 ExchangeRateSnapshot.snapshot_date >= from_date,
                 ExchangeRateSnapshot.snapshot_date <= to_date,
+                ExchangeRateSnapshot.provider.not_in(UNSOURCED_QUOTE_PROVIDERS),
             ))
             .order_by(
                 func.abs(
