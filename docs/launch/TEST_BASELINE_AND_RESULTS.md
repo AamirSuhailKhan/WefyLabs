@@ -173,3 +173,6 @@ With real rows available,9cases reproduced15failure entries/1date-codec error. F
 
 
 Final FX source-complete verification:16PG cases pass after a checkout regression reproduced1error. Full-resource integrity now normalizes onlyCRLF/LF before its pinned checksum; semantic metadata/data changes still fail. Both checkout formats are tested. Current109frozen related tests pass in62.32seconds;350combined PG tests pass in121.734seconds, with identical source digestcebe16471b8cb9952c2a0168c0afe274405598d9ab6009f43b31404add91df86. Prior349/109pre-checkout proofs and the actual failed checkout proof are retained. Scoped F lint passes; no new skips. These overlapping selections are not the complete backend. Host/session gaps are not continuous work or a benchmark.
+
+
+18November2026 enrichment checkpoint:369combined V6 PostgreSQL tests pass in255.208seconds;44related frozen backend pass in20.77seconds, no new skips. Source digest e74b2136771959dbd155767a43c2b643ac1adb870a6d261f75087e6a2833dd78 matches final4admission and3header checks. Source was committed as81c4b01 while the combined selection ran; it is not a complete backend pass. Frozen full baseline remains running at9eac405;6SDK lifecycle failed reports are independently reproduced in sdk-lifecycle-admission-before.xml.

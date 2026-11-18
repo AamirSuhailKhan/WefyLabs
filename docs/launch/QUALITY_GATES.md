@@ -1,6 +1,6 @@
 # V6 quality gates
 
-L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED. Local tests are not production verification. Updated18November2026 local checkpoint. Source:90b456e plus the currency/FX increment; each evidence artifact retains its actual source hash/timestamp. Latest350combined PG and109related currency/financial checks pass; complete backend remainsINCOMPLETE.
+L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED. Updated18November2026 local checkpoint. Enrichment boundary81c4b01:369combined PG and44related pass on identical sourcee74b2136. Complete frozen backend9eac405 remains running with6SDK lifecycle failed reports so far. No launch claim.
 
 | Gate | Scope | Evidence state | Gate | Actual result / command | Artifact | Residual risk / next proof |
 |---|---|---|---|---|---|---|

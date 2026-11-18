@@ -2,17 +2,12 @@
   "base_sha": "1179b24e2ea2613fcfe72837b809bbd1c41879a6",
   "branch": "launch/v6-hardening",
   "release": "L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED",
-  "current_task": "Enrichment boundary combined verification; then legacy executor truth and full-baseline compatibility",
-  "next_command": "Collect combined PostgreSQL result; reproduce false legacy action execution and preserve approvals on known non-execution",
+  "current_task": "Reproduce and repair legacy executor truth and past/ambiguous scheduling",
+  "next_command": "Add actual PostgreSQL/JWT invalid-action and non-effect cases; preserve approvals before dispatch",
   "authorization": "V6 local implementation adopted by user; external actions excluded",
   "local_database": "Owned pinned persistent PostgreSQL16+pgvector at0062;413models/414tables;490remaining differences; defaults unexamined; Redis7.4.10; no demo processes",
-  "last_verified": "12parser/service/worker unit cases;4actualPG/JWT admission cases;3HTTP header cases;44related frozen backend pass in20.77s. Related/header/admission sourcee74b2136771959dbd155767a43c2b643ac1adb870a6d261f75087e6a2833dd78. Previous350combined PG at committed9eac405; latest combined still running.",
+  "last_verified": "Enrichment81c4b01:369combined PG in255.208s and44related in20.77s at sourcee74b2136. Offline SDK lifecycle6pass in3.25s plus9unchanged transport denial checks pass at sourced6755b1f; lifecycle uses explicit admission double, not live/locked SDK acceptance.",
   "running_checks": [
-    {
-      "label": "enrichment-boundary-complete-postgres",
-      "status": "RUNNING",
-      "source_sha256": "e74b2136771959dbd155767a43c2b643ac1adb870a6d261f75087e6a2833dd78"
-    },
     {
       "label": "backend-after-fx-reference",
       "status": "RUNNING FROZEN BASELINE",

@@ -306,3 +306,9 @@ Expanded actual API checks reproduced4missing no-store failures and a seed test 
 
 
 Final related enrichment/security/recommendation selection44tests pass in20.77seconds, no new skips, with owned source/process cleanup verified. It shares source digeste74b2136771959dbd155767a43c2b643ac1adb870a6d261f75087e6a2833dd78with4PG/JWT admission and3header cases. Combined current PG verification remains running at this checkpoint; the frozen full baseline has6SDK lifecycle failure reports so far, not a final outcome. Source shape scanner3572text files/0findings/0unreadable and staged private-runtime comparison0findings. Local host gaps are not continuous work or benchmarks.
+
+
+Enrichment source-complete result:369combined V6 PostgreSQL tests pass in255.208seconds,0failures/0errors/0skips, sourcee74b2136771959dbd155767a43c2b643ac1adb870a6d261f75087e6a2833dd78. This matches the44related frozen backend and final4admission/3header artifacts. The frozen full backend remains running and is older source;6SDK lifecycle failures were separately reproduced because direct unit calls no longer bypass admission. Updating only the offline lifecycle double preserves production admission and client lifecycle assertions; exact locked SDK/account acceptance remainsOPEN.
+
+
+SDK lifecycle compatibility:6direct adapter tests independently fail because new one-use budget admission correctly prevents client construction. The lifecycle tests now explicitly replace admission with a non-network double and assert its exact request binding; all close/retry/timeout/cancellation/error-redaction assertions remain. Final6pass in3.25seconds and9unchanged concrete-transport denial checks pass on sourced6755b1f2efd954beae140151b48db2eceb5776c1625e65eee1b418c114ae3e2. No production guard, SDK package or network policy changed. Full frozen baseline still runs older tests/source, so its6known failures are expected to remain in that artifact. No exact locked-SDK or live-account claim.

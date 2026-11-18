@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="6" skipped="0" tests="6" time="2.192" timestamp="2026-11-18T10:56:35.744465+05:30" hostname="LAPTOP-MCIDT71B"><testcase classname="tests.test_master_sdk_lifecycle" name="test_sdk_client_lifecycle_and_safe_errors[success-openai]" time="0.015"><failure message="AssertionError: assert False is ('success' == 'success'&#10; +  where False = LLMResponse(content='', tool_calls=[], prompt_tokens=None, completion_tokens=None, total_tokens=None, cost_usd=None, l...ble operation budget.', cost_status='UNKNOWN', usage_status='UNKNOWN', attempt_status='NOT_SUBMITTED', retryable=False).success&#10;  &#10;    success)">tests\test_master_sdk_lifecycle.py:39: in test_sdk_client_lifecycle_and_safe_errors
+    assert response.success is (outcome == "success")
+E   AssertionError: assert False is ('success' == 'success'
+E    +  where False = LLMResponse(content='', tool_calls=[], prompt_tokens=None, completion_tokens=None, total_tokens=None, cost_usd=None, l...ble operation budget.', cost_status='UNKNOWN', usage_status='UNKNOWN', attempt_status='NOT_SUBMITTED', retryable=False).success
+E     
+E       success)</failure></testcase><testcase classname="tests.test_master_sdk_lifecycle" name="test_sdk_client_lifecycle_and_safe_errors[success-anthropic]" time="0.006"><failure message="AssertionError: assert False is ('success' == 'success'&#10; +  where False = LLMResponse(content='', tool_calls=[], prompt_tokens=None, completion_tokens=None, total_tokens=None, cost_usd=None, l...ble operation budget.', cost_status='UNKNOWN', usage_status='UNKNOWN', attempt_status='NOT_SUBMITTED', retryable=False).success&#10;  &#10;    success)">tests\test_master_sdk_lifecycle.py:39: in test_sdk_client_lifecycle_and_safe_errors
+    assert response.success is (outcome == "success")
+E   AssertionError: assert False is ('success' == 'success'
+E    +  where False = LLMResponse(content='', tool_calls=[], prompt_tokens=None, completion_tokens=None, total_tokens=None, cost_usd=None, l...ble operation budget.', cost_status='UNKNOWN', usage_status='UNKNOWN', attempt_status='NOT_SUBMITTED', retryable=False).success
+E     
+E       success)</failure></testcase><testcase classname="tests.test_master_sdk_lifecycle" name="test_sdk_client_lifecycle_and_safe_errors[error-openai]" time="0.005"><failure message="AssertionError: Expected mock to have been awaited once. Awaited 0 times.">tests\test_master_sdk_lifecycle.py:41: in test_sdk_client_lifecycle_and_safe_errors
+    client.close.assert_awaited_once()
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\unittest\mock.py:2376: in assert_awaited_once
+    raise AssertionError(msg)
+E   AssertionError: Expected mock to have been awaited once. Awaited 0 times.</failure></testcase><testcase classname="tests.test_master_sdk_lifecycle" name="test_sdk_client_lifecycle_and_safe_errors[error-anthropic]" time="0.006"><failure message="AssertionError: Expected mock to have been awaited once. Awaited 0 times.">tests\test_master_sdk_lifecycle.py:41: in test_sdk_client_lifecycle_and_safe_errors
+    client.close.assert_awaited_once()
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\unittest\mock.py:2376: in assert_awaited_once
+    raise AssertionError(msg)
+E   AssertionError: Expected mock to have been awaited once. Awaited 0 times.</failure></testcase><testcase classname="tests.test_master_sdk_lifecycle" name="test_sdk_client_lifecycle_and_safe_errors[cancel-openai]" time="0.007"><failure message="Failed: DID NOT RAISE CancelledError">tests\test_master_sdk_lifecycle.py:35: in test_sdk_client_lifecycle_and_safe_errors
+    with pytest.raises(asyncio.CancelledError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE CancelledError</failure></testcase><testcase classname="tests.test_master_sdk_lifecycle" name="test_sdk_client_lifecycle_and_safe_errors[cancel-anthropic]" time="0.008"><failure message="Failed: DID NOT RAISE CancelledError">tests\test_master_sdk_lifecycle.py:35: in test_sdk_client_lifecycle_and_safe_errors
+    with pytest.raises(asyncio.CancelledError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE CancelledError</failure></testcase></testsuite></testsuites>

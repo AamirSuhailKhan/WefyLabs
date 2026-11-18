@@ -11,6 +11,7 @@ from app.modules.ai_agent.llm_router.adapters.anthropic_adapter import Anthropic
 @pytest.mark.parametrize("provider", ["openai", "anthropic"])
 @pytest.mark.parametrize("outcome", ["success", "error", "cancel"])
 async def test_sdk_client_lifecycle_and_safe_errors(provider, outcome):
+    """SDK lifecycle under an explicit offline admission double, not budget acceptance."""
     client = SimpleNamespace(close=AsyncMock())
     if provider == "openai":
         completion = SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content="Synthetic answer", tool_calls=[]), finish_reason="stop")], usage=SimpleNamespace(prompt_tokens=4, completion_tokens=3))
@@ -30,7 +31,8 @@ async def test_sdk_client_lifecycle_and_safe_errors(provider, outcome):
         create.side_effect = RuntimeError("token=synthetic-do-not-expose")
     elif outcome == "cancel":
         create.side_effect = asyncio.CancelledError()
-    with patch.dict(sys.modules, {provider: module}):
+    admission_path = f"app.modules.ai_agent.llm_router.adapters.{provider}_adapter.consume_model_handoff"
+    with patch.dict(sys.modules, {provider: module}), patch(admission_path) as admission:
         if outcome == "cancel":
             with pytest.raises(asyncio.CancelledError):
                 await adapter.complete([{"role": "user", "content": "Synthetic request"}])
@@ -39,5 +41,7 @@ async def test_sdk_client_lifecycle_and_safe_errors(provider, outcome):
             assert response.success is (outcome == "success")
             assert "synthetic-do-not-expose" not in (response.error or "")
         client.close.assert_awaited_once()
+        admission.assert_called_once_with(provider, "operator-selected-model",
+            [{"role": "user", "content": "Synthetic request"}], None, 1024, 0.3)
         assert factory.call_args.kwargs["max_retries"] == 0
         assert factory.call_args.kwargs["timeout"] == 25.0
