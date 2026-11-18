@@ -1,6 +1,6 @@
 # V6 quality gates
 
-L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED. Updated18November2026 local checkpoint. Enrichment boundary81c4b01:369combined PG and44related pass on identical sourcee74b2136. Complete frozen backend9eac405 remains running with6SDK lifecycle failed reports so far. No launch claim.
+L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED.18November2026:381combined PG and114related backend pass on matching source7fef1ff1. Older complete9eac405baseline:3881pass/7fail/44skip; all7named fixtures pass in the current related selection. Current complete backend and wider release requirements remainOPEN.
 
 | Gate | Scope | Evidence state | Gate | Actual result / command | Artifact | Residual risk / next proof |
 |---|---|---|---|---|---|---|

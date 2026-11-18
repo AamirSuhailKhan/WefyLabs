@@ -9,7 +9,7 @@ import logging
 import uuid
 import hashlib
 from datetime import datetime, timezone, timedelta
-from typing import Optional, Dict, Any
+from typing import Optional
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 from app.models.organization import OrganizationMember
@@ -17,7 +17,6 @@ from app.infrastructure.security.tenant_scope import tenant_owned
 
 from app.models.calendar_models import Meeting, Viewing, MeetingReminder
 from app.models.lead import Lead
-from app.models.broker import Broker
 from app.models.property_models import PropertyListing
 from app.modules.calendar.booking_lock.lock_manager import BookingLockManager
 from app.modules.calendar.providers.provider_interface import CalendarProvider, MockCalendarProvider
@@ -99,6 +98,10 @@ class BookingService:
                 return BookingResponseDTO.model_validate(existing)
 
         slot_start = dto.slot_start_utc
+        if slot_start.tzinfo is None or slot_start.utcoffset() is None or slot_start <= datetime.now(timezone.utc):
+            raise ValueError("A future appointment time with an explicit timezone is required.")
+        if type(dto.duration_minutes) is not int or not 15 <= dto.duration_minutes <= 180:
+            raise ValueError("Appointment duration must be 15 through 180 whole minutes.")
         slot_end = slot_start + timedelta(minutes=dto.duration_minutes)
 
         # 3. Acquire Distributed Hold Lock (5 Mins)

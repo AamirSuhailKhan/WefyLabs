@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="2.568" timestamp="2026-11-18T15:59:25.689737+05:30" hostname="LAPTOP-MCIDT71B"><testcase classname="tests.test_phase2a_runtime_integration" name="test_runtime_governed_action_executor_step0_blocking" time="0.110"><failure message="AssertionError: assert 'REJECTED' == 'BLOCKED'&#10;  &#10;  - BLOCKED&#10;  + REJECTED">tests\test_phase2a_runtime_integration.py:904: in test_runtime_governed_action_executor_step0_blocking
+    assert res.status == "BLOCKED"
+E   AssertionError: assert 'REJECTED' == 'BLOCKED'
+E     
+E     - BLOCKED
+E     + REJECTED</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,55 @@
+{
+  "commit_sha": "40b83721170f4bdbb196b7ede9f71d0dd2e65e95",
+  "source_sha256": "46bb10d7757b64e8345acf3c3e70b4bc77effc9a3e9301b6425695eeb8562106",
+  "run_at_utc": "2026-11-18T05:33:46.281500+00:00",
+  "command": [
+    "C:\\Users\\aamir\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+    "-m",
+    "pytest",
+    "-q",
+    "--continue-on-collection-errors",
+    "--tb=short",
+    "--junitxml",
+    "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state\\docs\\launch\\evidence\\legacy-action-existing-first.xml",
+    "--timeout",
+    "45",
+    "tests/test_master_build_06_ai_sales_agent.py",
+    "tests/test_ai_sales_agent_tools.py",
+    "tests/test_part6_conversion_workflow.py",
+    "tests/test_e2e_platform_integration.py"
+  ],
+  "base_sha": "40b83721170f4bdbb196b7ede9f71d0dd2e65e95",
+  "scope": "Disposable current tracked/staged source copy; synthetic test env; Python external network denied",
+  "local_docx_dependency_reused": true,
+  "providers": "NOT LIVE VERIFIED",
+  "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "execution_status": "COMPLETED_WITH_FAILURES",
+  "started_at_utc": "2026-11-18T05:33:46.327546+00:00",
+  "parent_deadline_seconds": 900,
+  "per_test_deadline_seconds": 45,
+  "exit_code": 1,
+  "parent_timed_out": false,
+  "interrupted": false,
+  "duration_seconds": 195.73,
+  "observed_process_count": 2,
+  "owned_process_cleanup_verified": true,
+  "surviving_owned_pids": [],
+  "resource_observations": {
+    "total_memory_mb": 7975,
+    "minimum_available_memory_mb": 4,
+    "peak_observed_tree_rss_mb": 287,
+    "basis": "Periodic process/system samples; correlation only, not a crash cause or benchmark"
+  },
+  "finished_at_utc": "2026-11-18T05:37:02.099185+00:00",
+  "worker_crash_observed": false,
+  "last_worker_checkpoints": {
+    "legacy-action-existing-first-a1b5001b7934441286ec49c1d4421d33-progress-controller": {
+      "event": "finish",
+      "nodeid": "tests/test_e2e_platform_integration.py::TestEndToEndPlatformIntegration::test_full_lead_lifecycle_journey",
+      "worker": "controller",
+      "at_utc": "2026-11-18T05:36:52.697062+00:00"
+    }
+  },
+  "source_cleanup": "REMOVED",
+  "source_cleanup_processes": []
+}

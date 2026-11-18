@@ -176,3 +176,6 @@ Final FX source-complete verification:16PG cases pass after a checkout regressio
 
 
 18November2026 enrichment checkpoint:369combined V6 PostgreSQL tests pass in255.208seconds;44related frozen backend pass in20.77seconds, no new skips. Source digest e74b2136771959dbd155767a43c2b643ac1adb870a6d261f75087e6a2833dd78 matches final4admission and3header checks. Source was committed as81c4b01 while the combined selection ran; it is not a complete backend pass. Frozen full baseline remains running at9eac405;6SDK lifecycle failed reports are independently reproduced in sdk-lifecycle-admission-before.xml.
+
+
+Final current-source proof:381combined V6 PostgreSQL tests pass in146.914seconds;114frozen related backend tests pass in130.87seconds with matching source digest7fef1ff1b563d44397ab2511d825b148752c1de7af0726e525b87fa2d4e142be. No new skips. The matching source includes timestamp truth, strict scheduling, corrected replay/policy fixtures and6offline SDK lifecycle cases. Owned frozen source/process cleanup verified. Scoped F lint passes. These overlap and are not a current complete backend or live-provider pass. The older complete baseline remains3881pass/7fail/44skip at9eac405; all7named failures now pass in the current related selection. No launch gate was promoted.

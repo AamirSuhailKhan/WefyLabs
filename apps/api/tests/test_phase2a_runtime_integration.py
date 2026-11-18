@@ -881,7 +881,7 @@ async def test_runtime_orchestrator_guard_chain_phase2_blocking():
 
 @pytest.mark.asyncio
 async def test_runtime_governed_action_executor_step0_blocking():
-    """Verifies GovernedActionExecutor Step 0 blocks when Phase 2 Governance denies."""
+    """Missing approval rejects first; an offline approval preview cannot bypass policy."""
     from app.modules.ai_agent.action_policy import ActionRiskTier
     mock_db = AsyncMock()
     executor = GovernedActionExecutor(mock_db)
@@ -890,7 +890,9 @@ async def test_runtime_governed_action_executor_step0_blocking():
         action_type=NextBestActionType.SEND_PROPERTY,
         risk_tier=ActionRiskTier.MEDIUM,
         reason="Send verified property recommendation",
-        parameters={"property_id": "p1"},
+        parameters={"property_id": "p1", "conversation_id": "synthetic-conversation",
+            "recipient": "synthetic-recipient", "content": "Synthetic reviewed message"},
+        requires_authorization=True,
     )
     test_engine = RevenueActionPolicyEngine()
     test_engine.set_shadow_mode(org_id)
@@ -901,8 +903,18 @@ async def test_runtime_governed_action_executor_step0_blocking():
             proposal=proposal,
         )
         assert res.success is False
+        assert res.status == "REJECTED"
+        # Isolate policy with an explicit non-network approval double. Real actor,
+        # parameter and consumed-row semantics are covered by the PG/JWT suite.
+        executor.authorizer.verify = AsyncMock()
+        executor._dispatch = AsyncMock()
+        res = await executor.execute_proposed_action(organization_id=org_id,
+            actor_id="test_actor", proposal=proposal, authorization_id=str(uuid.uuid4()))
         assert res.status == "BLOCKED"
         assert res.details.get("governance_blocked") is True
+        executor.authorizer.verify.assert_awaited_once()
+        assert executor.authorizer.verify.call_args.kwargs["consume"] is False
+        executor._dispatch.assert_not_awaited()
 
 
 @pytest.mark.asyncio

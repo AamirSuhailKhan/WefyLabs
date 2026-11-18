@@ -197,7 +197,8 @@ class ActionAuthorizationTests(unittest.IsolatedAsyncioTestCase):
             self.assertNotEqual(result,'synthetic-dispatch-double')
             executor._dispatch.assert_not_awaited()
             # Exact parameters, including resource identity, must be human-bound.
-            params=self.create_args()['parameters']|{'resource_id':self.resource}
+            params=self.create_args()['parameters']|{'resource_id':self.resource,
+                'conversation_id':'synthetic-conversation','recipient':'synthetic-recipient','content':'Synthetic reviewed text'}
             exact=await self.service.create_authorization(**self.create_args(parameters=params,idempotency_key=uuid.uuid4().hex))
             result=await executor.execute(organization_id=self.f.org_a,actor_id=str(self.f.a),proposal=proposal,
                 parameters=params,authorization_id=exact.id)

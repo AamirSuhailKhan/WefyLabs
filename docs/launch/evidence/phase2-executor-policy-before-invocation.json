@@ -1,0 +1,52 @@
+{
+  "commit_sha": "40b83721170f4bdbb196b7ede9f71d0dd2e65e95",
+  "source_sha256": "128140a53d26741648d3d104d3110902b6f8f4bd6080d7a809ef7b3777a211ff",
+  "run_at_utc": "2026-11-18T10:29:19.966334+00:00",
+  "command": [
+    "C:\\Users\\aamir\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+    "-m",
+    "pytest",
+    "-q",
+    "--continue-on-collection-errors",
+    "--tb=short",
+    "--junitxml",
+    "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state\\docs\\launch\\evidence\\phase2-executor-policy-before.xml",
+    "--timeout",
+    "45",
+    "tests/test_phase2a_runtime_integration.py::test_runtime_governed_action_executor_step0_blocking"
+  ],
+  "base_sha": "40b83721170f4bdbb196b7ede9f71d0dd2e65e95",
+  "scope": "Disposable current tracked/staged source copy; synthetic test env; Python external network denied",
+  "local_docx_dependency_reused": true,
+  "providers": "NOT LIVE VERIFIED",
+  "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "execution_status": "COMPLETED_WITH_FAILURES",
+  "started_at_utc": "2026-11-18T10:29:20.003760+00:00",
+  "parent_deadline_seconds": 300,
+  "per_test_deadline_seconds": 45,
+  "exit_code": 1,
+  "parent_timed_out": false,
+  "interrupted": false,
+  "duration_seconds": 9.29,
+  "observed_process_count": 2,
+  "owned_process_cleanup_verified": true,
+  "surviving_owned_pids": [],
+  "resource_observations": {
+    "total_memory_mb": 7975,
+    "minimum_available_memory_mb": 479,
+    "peak_observed_tree_rss_mb": 171,
+    "basis": "Periodic process/system samples; correlation only, not a crash cause or benchmark"
+  },
+  "finished_at_utc": "2026-11-18T10:29:29.303721+00:00",
+  "worker_crash_observed": false,
+  "last_worker_checkpoints": {
+    "phase2-executor-policy-before-37c0a481a357426c90ec74650ca9a8f3-progress-controller": {
+      "event": "finish",
+      "nodeid": "tests/test_phase2a_runtime_integration.py::test_runtime_governed_action_executor_step0_blocking",
+      "worker": "controller",
+      "at_utc": "2026-11-18T10:29:28.256420+00:00"
+    }
+  },
+  "source_cleanup": "REMOVED",
+  "source_cleanup_processes": []
+}

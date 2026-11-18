@@ -1,0 +1,51 @@
+{
+  "commit_sha": "9eac405bc233fed507cd4d5b333eec4a733fb68f",
+  "source_sha256": "cebe16471b8cb9952c2a0168c0afe274405598d9ab6009f43b31404add91df86",
+  "run_at_utc": "2026-11-18T04:54:59.281122+00:00",
+  "command": [
+    "C:\\Users\\aamir\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+    "-m",
+    "pytest",
+    "-q",
+    "--continue-on-collection-errors",
+    "--tb=short",
+    "--junitxml",
+    "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state\\docs\\launch\\evidence\\backend-after-fx-reference.xml",
+    "--timeout",
+    "45"
+  ],
+  "base_sha": "9eac405bc233fed507cd4d5b333eec4a733fb68f",
+  "scope": "Disposable current tracked/staged source copy; synthetic test env; Python external network denied",
+  "local_docx_dependency_reused": true,
+  "providers": "NOT LIVE VERIFIED",
+  "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "execution_status": "COMPLETED_WITH_FAILURES",
+  "started_at_utc": "2026-11-18T04:54:59.323891+00:00",
+  "parent_deadline_seconds": 7200,
+  "per_test_deadline_seconds": 45,
+  "exit_code": 1,
+  "parent_timed_out": false,
+  "interrupted": false,
+  "duration_seconds": 4465.42,
+  "observed_process_count": 3,
+  "owned_process_cleanup_verified": true,
+  "surviving_owned_pids": [],
+  "resource_observations": {
+    "total_memory_mb": 7975,
+    "minimum_available_memory_mb": 4,
+    "peak_observed_tree_rss_mb": 897,
+    "basis": "Periodic process/system samples; correlation only, not a crash cause or benchmark"
+  },
+  "finished_at_utc": "2026-11-18T06:09:24.760447+00:00",
+  "worker_crash_observed": false,
+  "last_worker_checkpoints": {
+    "backend-after-fx-reference-8ea9b9e7d5fd40c6b9b365c3da5ff28e-progress-controller": {
+      "event": "finish",
+      "nodeid": "app/modules/workflow/tests/test_workflow_engine.py::TestApprovalRejection::test_rejection_resolves_ticket",
+      "worker": "controller",
+      "at_utc": "2026-11-18T06:09:03.593538+00:00"
+    }
+  },
+  "source_cleanup": "REMOVED",
+  "source_cleanup_processes": []
+}

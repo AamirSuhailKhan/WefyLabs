@@ -60,7 +60,7 @@ class BookingRequestDTO(BaseModel):
     meeting_type: str = "PROPERTY_VIEWING"
     property_id: Optional[str] = None
     slot_start_utc: datetime
-    duration_minutes: int = 45
+    duration_minutes: int = Field(45, ge=15, le=180, strict=True)
     location_type: str = "PROPERTY"
     location_address: Optional[str] = None
     virtual_provider: str = "NONE" # GOOGLE_MEET | MICROSOFT_TEAMS | ZOOM | NONE

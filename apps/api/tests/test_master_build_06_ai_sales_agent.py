@@ -354,7 +354,8 @@ class TestGovernedActionExecution:
         broker, lead, conv = await _seed_broker_and_lead(db_session, org_id)
 
         authorizer = AIActionAuthorizer(db_session)
-        params = {"lead_id": str(lead.id), "conversation_id": conv.id}
+        params = {"lead_id": str(lead.id), "conversation_id": conv.id,
+            "start_time": (datetime.now(timezone.utc) + timedelta(days=2)).isoformat()}
 
         # Issue a valid bounded approval, then model elapsed time in its stored timestamps.
         token = await authorizer.issue_authorization(
@@ -441,7 +442,8 @@ class TestGovernedActionExecution:
         broker, lead, conv = await _seed_broker_and_lead(db_session, org_id)
 
         authorizer = AIActionAuthorizer(db_session)
-        params = {"lead_id": str(lead.id), "conversation_id": conv.id}
+        params = {"lead_id": str(lead.id), "conversation_id": conv.id,
+            "start_time": (datetime.now(timezone.utc) + timedelta(days=2)).isoformat()}
 
         token = await authorizer.issue_authorization(
             organization_id=org_id,
@@ -470,7 +472,8 @@ class TestGovernedActionExecution:
             parameters=params,
             authorization_token=token,
         )
-        assert res1.status in ("EXECUTED", "SUCCESS")
+        assert res1.status == "SIMULATED"
+        assert res1.side_effect_id is not None
 
         # 2nd Execution (Replay): Must be rejected!
         res2 = await executor.execute(
@@ -646,8 +649,9 @@ class TestZeroFakeSuccessAndReliability:
                 parameters=proposal.parameters,
             )
             assert not res.success
-            assert res.status == "FAILED"
-            assert "503" in (res.error_message or "")
+            assert res.status == "UNKNOWN"
+            assert res.details["retryable"] is False
+            assert "503" not in (res.error_message or "")
 
     @pytest.mark.asyncio
     async def test_section_108_unknown_inventory_returns_confirmation_needed(self):
@@ -841,7 +845,7 @@ class TestEndToEndSalesAgentGoldenPath:
         auth_params = {
             "lead_id": str(lead.id),
             "conversation_id": conv.id,
-            "preferred_date": "2026-10-03T11:00:00Z",
+            "preferred_date": (datetime.now(timezone.utc) + timedelta(days=3)).isoformat(),
             "title": "Gurgaon 3 BHK Site Visit",
         }
         token = await authorizer.issue_authorization(
@@ -864,14 +868,19 @@ class TestEndToEndSalesAgentGoldenPath:
             authorization_token=token,
         )
         assert exec_res.success is True
-        assert exec_res.status == "EXECUTED"
+        assert exec_res.status == "SIMULATED"
+        from app.models.calendar_models import Meeting
+        stored = await db_session.get(Meeting, exec_res.side_effect_id)
+        assert stored is not None
+        assert stored.calendar_sync_status == "SIMULATED"
+        assert exec_res.details["booking"]["buyer_confirmation_status"] == "NOT_RECORDED"
 
-        # Step 10: Learning loop & trace verification
+        # Step 10: Record only the simulated observation, never a real buyer outcome.
         agent.learn_from_outcome(
             organization_id=org_id,
             action_type="SCHEDULE_APPOINTMENT",
             execution_id=exec_res.execution_id,
-            outcome="appointment_booked",
+            outcome="simulated_calendar_recorded",
         )
         traces = AgentTraceRecorder.get_traces_for_org(org_id)
         assert len(traces) >= 0

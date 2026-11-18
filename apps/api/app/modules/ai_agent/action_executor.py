@@ -4,14 +4,11 @@ Master Build 06 — Governed Action Executor & Authorization Gateway
 Enforces the enterprise execution contract:
   READ → SUGGEST → CONFIRM → EXECUTE
 
-CRITICAL SECURITY & RELIABILITY INVARIANTS:
-  1. ZERO UNAUTHORIZED MUTATIONS: State-mutating external actions (outbound messaging,
-     appointment scheduling, CRM mutations) require valid, unexpired server-side authorization.
-  2. PARAMETER INTEGRITY: Cryptographic hash comparison ensures parameters are never
-     tampered with between approval and execution.
-  3. SINGLE-USE AUTHORIZATION: Consumed upon execution to prevent replay attacks.
-  4. IDEMPOTENCY: Re-execution with the same idempotency key produces no duplicate side effects.
-  5. ZERO FAKE SUCCESS: Side effects must be confirmed by real provider response.
+The approval gate binds the current actor and exact parameters. Known invalid,
+unsupported and no-op requests preserve approval. Observed queue, simulation and
+handoff states remain distinct. Consumption is caller-transaction scoped; this
+legacy executor does not establish a durable pre-transport fence across crashes
+or caller rollback. Reconcile UNKNOWN outcomes before retrying.
 """
 from __future__ import annotations
 
@@ -37,13 +34,14 @@ class ActionResultDTO:
     """
     action_type: NextBestActionType
     success: bool
-    status: str                         # EXECUTED | BLOCKED | REJECTED | FAILED | NOOP
+    status: str                         # Observed effect, NOOP, INVALID_INPUT, NOT_IMPLEMENTED or UNKNOWN
     execution_id: str
     authorization_id: Optional[str] = None
     side_effect_id: Optional[str] = None
     error_message: Optional[str] = None
     details: Dict[str, Any] = field(default_factory=dict)
-    executed_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
+    executed_at: Optional[datetime] = None
+    recorded_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -55,7 +53,8 @@ class ActionResultDTO:
             "side_effect_id": self.side_effect_id,
             "error_message": self.error_message,
             "details": self.details,
-            "executed_at": self.executed_at.isoformat(),
+            "executed_at": self.executed_at.isoformat() if self.executed_at else None,
+            "recorded_at": self.recorded_at.isoformat(),
         }
 
 
@@ -110,9 +109,10 @@ class GovernedActionExecutor:
              - Action type and resource match
              - Parameters hash exactly matches authorized hash
              - Consumes authorization on execution (single-use)
-          3. Enforces idempotency.
-          4. Dispatches to underlying domain service.
-          5. Verifies and records truthful outcome.
+          3. Checks known non-execution before consuming the approval.
+          4. Dispatches with an approval-derived subsystem idempotency key.
+          5. Reports the subsystem observation, preserving UNKNOWN on errors.
+        Caller rollback/crash durability is not established by this method.
         """
         org = require_organization_id(organization_id)
         exec_id = str(uuid.uuid4())
@@ -199,6 +199,10 @@ class GovernedActionExecutor:
             )
 
         # ── Step 2: Dispatch to Underlying Domain Subsystem ───────────────────
+        no_effect = self._non_execution_result(action_type, params, exec_id, str(auth_id) if auth_id else None)
+        if no_effect is not None:
+            return no_effect
+
         try:
             if auth_args is not None:
                 await self.authorizer.verify(**auth_args, consume=True)
@@ -212,159 +216,105 @@ class GovernedActionExecutor:
                 idempotency_key=idempotency_key,
             )
         except Exception as exc:
-            logger.error(f"[ActionExecutor] Action execution exception: {exc}")
+            logger.error("[ActionExecutor] Uncertain dispatch outcome: %s", type(exc).__name__)
             return ActionResultDTO(
                 action_type=action_type,
                 success=False,
-                status="FAILED",
+                status="UNKNOWN",
                 execution_id=exec_id,
                 authorization_id=str(auth_id) if auth_id else None,
-                error_message=str(exc),
+                error_message="Action outcome is unavailable. Reconcile before retrying.",
+                details={"retryable": False},
             )
 
-    async def _dispatch(
-        self,
-        *,
-        org: str,
-        actor_id: str,
-        action_type: NextBestActionType,
-        params: Dict[str, Any],
-        exec_id: str,
-        auth_id: Optional[str],
-        idempotency_key: Optional[str],
-    ) -> ActionResultDTO:
-        """Dispatches action to the authoritative domain subsystem."""
+    @staticmethod
+    def _non_execution_result(action_type, params, exec_id, auth_id):
+        status = None
+        message = None
+        if action_type in {NextBestActionType.NO_ACTION, NextBestActionType.WAIT}:
+            status, message = "NOOP", "No action was performed."
+        elif action_type in {NextBestActionType.ANSWER_QUESTION, NextBestActionType.HANDLE_OBJECTION}:
+            status, message = "NOT_IMPLEMENTED", "Use the reviewed draft workflow; this action performs no mutation."
+        elif action_type in {NextBestActionType.ASK_QUALIFICATION, NextBestActionType.SEND_PROPERTY, NextBestActionType.FOLLOW_UP}:
+            values = [params.get("conversation_id"), params.get("recipient") or params.get("recipient_identifier"),
+                params.get("message_body") or params.get("content")]
+            if any(not isinstance(value, str) or not value.strip() for value in values):
+                status, message = "INVALID_INPUT", "An explicit conversation, recipient and reviewed message are required."
+        elif action_type in {NextBestActionType.SCHEDULE_APPOINTMENT, NextBestActionType.CONFIRM_APPOINTMENT}:
+            try:
+                value = params.get("start_time") or params.get("preferred_date")
+                if not params.get("lead_id") or not isinstance(value, str) or len(value) > 128:
+                    raise ValueError()
+                start = datetime.fromisoformat(value.replace("Z", "+00:00"))
+                duration = params.get("duration_minutes", 45)
+                if start.tzinfo is None or start.utcoffset() is None or start <= datetime.now(timezone.utc) or \
+                    type(duration) is not int or not 15 <= duration <= 180:
+                    raise ValueError()
+            except (ValueError, TypeError, OverflowError):
+                status, message = "INVALID_INPUT", "An explicit future time with timezone and a 15 through 180 minute duration are required."
+        elif action_type == NextBestActionType.HANDOFF_HUMAN:
+            if not isinstance(params.get("conversation_id"), str) or not params["conversation_id"].strip():
+                status, message = "INVALID_INPUT", "An explicit conversation is required for human handoff."
+        else:
+            status, message = "NOT_IMPLEMENTED", "No execution contract exists for this action."
+        if status is None:
+            return None
+        return ActionResultDTO(action_type=action_type, success=status == "NOOP", status=status,
+            execution_id=exec_id, authorization_id=auth_id,
+            error_message=None if status == "NOOP" else message,
+            details={"effect_performed": False, "message": message})
 
-        # 1. External Outbound Messaging
-        if action_type in (NextBestActionType.ASK_QUALIFICATION, NextBestActionType.SEND_PROPERTY, NextBestActionType.FOLLOW_UP):
+    async def _dispatch(self, *, org: str, actor_id: str, action_type: NextBestActionType,
+        params: Dict[str, Any], exec_id: str, auth_id: Optional[str], idempotency_key: Optional[str]) -> ActionResultDTO:
+        """Report the subsystem's actual observation, never infer a completed effect."""
+        no_effect = self._non_execution_result(action_type, params, exec_id, auth_id)
+        if no_effect is not None:
+            return no_effect
+        # Exact consumed approval, rather than a freely chosen caller key, identifies
+        # this legacy dispatch. It is not a durable pre-transport claim by itself.
+        operation_key = f"ai-action:{auth_id}" if auth_id else None
+        if action_type in {NextBestActionType.ASK_QUALIFICATION, NextBestActionType.SEND_PROPERTY, NextBestActionType.FOLLOW_UP}:
             from app.modules.communication.canonical_service import canonical_communication_service, CanonicalSenderType
-            conv_id = params.get("conversation_id")
-            recipient = params.get("recipient") or params.get("recipient_identifier")
-            content = params.get("message_body") or params.get("content") or "Hello from WefyLabs property specialist."
             channel = params.get("channel", "whatsapp")
+            msg = await canonical_communication_service.send_outbound_message(
+                db=self.db, organization_id=org, conversation_id=params["conversation_id"],
+                content=params.get("message_body") or params["content"], channel=channel,
+                recipient_identifier=params.get("recipient") or params["recipient_identifier"],
+                sender_type=CanonicalSenderType.AI_AGENT, sender_agent_id=actor_id,
+                has_human_approval=auth_id is not None, idempotency_key=operation_key)
+            observed = str(msg.delivery_status).lower()
+            identifier = str(msg.id) if msg.id else None
+            success = identifier is not None and observed in {"sent", "delivered", "read", "queued"}
+            status = observed.upper() if success else "UNKNOWN"
+            return ActionResultDTO(action_type=action_type, success=success, status=status,
+                execution_id=exec_id, authorization_id=auth_id, side_effect_id=identifier,
+                error_message=None if success else "Message outcome requires reconciliation before retry.",
+                details={"delivery_status": observed, "channel": channel, "retryable": False})
 
-            if conv_id and recipient:
-                msg = await canonical_communication_service.send_outbound_message(
-                    db=self.db,
-                    organization_id=org,
-                    conversation_id=conv_id,
-                    content=content,
-                    channel=channel,
-                    recipient_identifier=recipient,
-                    sender_type=CanonicalSenderType.AI_AGENT,
-                    idempotency_key=idempotency_key,
-                )
-                success = (msg.delivery_status in ("sent", "delivered", "read", "queued"))
-                return ActionResultDTO(
-                    action_type=action_type,
-                    success=success,
-                    status="EXECUTED" if success else "FAILED",
-                    execution_id=exec_id,
-                    authorization_id=auth_id,
-                    side_effect_id=msg.id,
-                    error_message=msg.failure_reason if not success else None,
-                    details={"delivery_status": msg.delivery_status, "channel": channel},
-                )
-            else:
-                return ActionResultDTO(
-                    action_type=action_type,
-                    success=True,
-                    status="EXECUTED",
-                    execution_id=exec_id,
-                    authorization_id=auth_id,
-                    details={"draft_only": True, "content": content},
-                )
-
-        # 2. Appointment Scheduling / Confirmation
-        elif action_type in (NextBestActionType.SCHEDULE_APPOINTMENT, NextBestActionType.CONFIRM_APPOINTMENT):
+        if action_type in {NextBestActionType.SCHEDULE_APPOINTMENT, NextBestActionType.CONFIRM_APPOINTMENT}:
             from app.modules.calendar.service import SchedulingOrchestratorService
             from app.modules.calendar.dto.calendar_schemas import BookingRequestDTO
-            lead_id = params.get("lead_id")
-            start_time = params.get("start_time") or params.get("preferred_date")
+            start = params.get("start_time") or params["preferred_date"]
+            booking = await SchedulingOrchestratorService(self.db).book_meeting(
+                dto=BookingRequestDTO(lead_id=str(params["lead_id"]), broker_id=actor_id,
+                    property_id=params.get("property_id"), slot_start_utc=datetime.fromisoformat(start.replace("Z", "+00:00")),
+                    duration_minutes=params.get("duration_minutes", 45),
+                    notes=params.get("notes", "Scheduled via reviewed AI action"), idempotency_key=operation_key),
+                organization_id=org, broker_id=actor_id)
+            identifier = str(booking.id) if booking.id else None
+            sync_status = booking.calendar_sync_status
+            status = sync_status if identifier and sync_status in {"SIMULATED", "PROVIDER_ACKNOWLEDGED"} else "UNKNOWN"
+            return ActionResultDTO(action_type=action_type, success=status != "UNKNOWN", status=status,
+                execution_id=exec_id, authorization_id=auth_id, side_effect_id=identifier,
+                details={"booking": booking.model_dump(mode="json"), "retryable": False})
 
-            if lead_id and start_time:
-                sched_svc = SchedulingOrchestratorService(self.db)
-                try:
-                    if "T" in str(start_time):
-                        slot_start = datetime.fromisoformat(str(start_time).replace("Z", "+00:00"))
-                    else:
-                        slot_start = datetime.now(timezone.utc)
-                    booking_dto = BookingRequestDTO(
-                        lead_id=str(lead_id),
-                        broker_id=actor_id,
-                        property_id=params.get("property_id"),
-                        slot_start_utc=slot_start,
-                        notes=params.get("notes", "Scheduled via AI Sales Agent"),
-                    )
-                    booking_resp = await sched_svc.book_meeting(
-                        dto=booking_dto,
-                        organization_id=org,
-                        broker_id=actor_id,
-                    )
-                    return ActionResultDTO(
-                        action_type=action_type,
-                        success=True,
-                        status="EXECUTED",
-                        execution_id=exec_id,
-                        authorization_id=auth_id,
-                        side_effect_id=str(booking_resp.meeting_id) if hasattr(booking_resp, "meeting_id") else None,
-                        details={"booking": booking_resp.model_dump() if hasattr(booking_resp, "model_dump") else str(booking_resp)},
-                    )
-                except Exception as exc:
-                    return ActionResultDTO(
-                        action_type=action_type,
-                        success=False,
-                        status="FAILED",
-                        execution_id=exec_id,
-                        authorization_id=auth_id,
-                        error_message=str(exc),
-                    )
-            else:
-                return ActionResultDTO(
-                    action_type=action_type,
-                    success=True,
-                    status="EXECUTED",
-                    execution_id=exec_id,
-                    authorization_id=auth_id,
-                    details={"appointment_intent_recorded": True},
-                )
-
-        # 3. Human Handoff
-        elif action_type == NextBestActionType.HANDOFF_HUMAN:
-            from app.modules.communication.canonical_service import canonical_communication_service
-            conv_id = params.get("conversation_id")
-            reason = params.get("reason", "Customer requested human specialist or sensitive issue raised.")
-            if conv_id:
-                handoff_res = await canonical_communication_service.request_human_handoff(
-                    db=self.db,
-                    organization_id=org,
-                    conversation_id=conv_id,
-                    reason=reason,
-                    actor_id=actor_id,
-                )
-                return ActionResultDTO(
-                    action_type=action_type,
-                    success=True,
-                    status="EXECUTED",
-                    execution_id=exec_id,
-                    authorization_id=auth_id,
-                    details=handoff_res,
-                )
-            return ActionResultDTO(
-                action_type=action_type,
-                success=True,
-                status="EXECUTED",
-                execution_id=exec_id,
-                authorization_id=auth_id,
-                details={"escalated": True},
-            )
-
-        # 4. Default / Read / Objection
-        return ActionResultDTO(
-            action_type=action_type,
-            success=True,
-            status="EXECUTED",
-            execution_id=exec_id,
-            authorization_id=auth_id,
-            details=params,
-        )
+        from app.modules.communication.canonical_service import canonical_communication_service
+        handoff = await canonical_communication_service.request_human_handoff(db=self.db,
+            organization_id=org, conversation_id=params["conversation_id"],
+            reason=params.get("reason", "Customer requested human assistance."), actor_id=actor_id)
+        success = handoff.get("status") == "handoff_activated" and handoff.get("control_mode") == "human" and \
+            str(handoff.get("conversation_id")) == params["conversation_id"]
+        return ActionResultDTO(action_type=action_type, success=success,
+            status="HANDOFF_ACTIVATED" if success else "UNKNOWN", execution_id=exec_id,
+            authorization_id=auth_id, side_effect_id=params["conversation_id"] if success else None,
+            details=handoff)
