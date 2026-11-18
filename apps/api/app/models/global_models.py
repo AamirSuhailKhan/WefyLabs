@@ -17,7 +17,7 @@ from sqlalchemy import (
 from sqlalchemy.dialects.postgresql import UUID, JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.database import Base
-from app.models.base_mixins import TimestampMixin, SoftDeleteMixin
+from app.models.base_mixins import TimestampMixin
 
 JSONBType = JSONB().with_variant(JSON(), "sqlite")
 NumericType = Numeric(precision=20, scale=8)  # Decimal-safe — NEVER use Float for money
@@ -187,7 +187,9 @@ class Currency(Base, TimestampMixin):
     """
     __tablename__ = "currencies"
 
-    code: Mapped[str] = mapped_column(String(3), primary_key=True)         # "AED", "INR"
+    # Match the existing0014 PostgreSQL table: UUID identity and unique code.
+    id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    code: Mapped[str] = mapped_column(String(3), nullable=False, unique=True)  # "AED", "INR"
     name: Mapped[str] = mapped_column(String(100), nullable=False)          # "UAE Dirham"
     native_name: Mapped[str] = mapped_column(String(100), nullable=False)   # "درهم"
     symbol: Mapped[str] = mapped_column(String(10), nullable=False)         # "AED"
@@ -198,6 +200,8 @@ class Currency(Base, TimestampMixin):
     display_unit: Mapped[str] = mapped_column(
         String(30), default="standard", nullable=False
     )  # "standard" | "lakhs_crores" | "millions_billions"
+
+    __table_args__ = (Index("ix_currencies_code", "code", unique=True),)
 
 
 class ExchangeRate(Base, TimestampMixin):

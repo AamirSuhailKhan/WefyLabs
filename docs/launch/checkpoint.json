@@ -2,10 +2,10 @@
   "base_sha": "1179b24e2ea2613fcfe72837b809bbd1c41879a6",
   "branch": "launch/v6-hardening",
   "release": "L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED",
-  "current_task": "Repair global currency and FX precision using pinned primary reference; then remaining P0 execution and V6",
-  "next_command": "Use retrieved SIX reference metadata; reproduce JPY/KWD/CLF/unknown precision and current/historical FX faults; keep account FX outcomes unknown",
+  "current_task": "Remove hardcoded legacy enrichment/seed FX and implicit currencies; then remaining P0 execution and V6",
+  "next_command": "Reproduce CurrencyNormalizer guesses and seed quotes; preserve unknown amounts/FX/confidence and raw source; verify consumer compatibility",
   "authorization": "V6 local implementation adopted by user; external actions excluded",
-  "local_database": "Owned pinned persistent PostgreSQL16+pgvector at0062;413models/414tables;493legacy differences; defaults unexamined; Redis7.4.10; demo processes stopped",
-  "last_verified": "334combined PG in118.637s and87financial-related in78.07s; identical source digest88183ad9256beea226945d972f5c81ac16e2012fd1f87ac272101e7753b86968. Money13unit; brochure14PG/23related; authorization19PG/103related; BI21browser/2axe and recovery26browser/6axe states pass at own snapshots. Full backend INCOMPLETE; demo stopped. SIX178code reference downloaded, not yet wired.",
+  "local_database": "Owned pinned persistent PostgreSQL16+pgvector at0062;413models/414tables;490remaining differences; defaults unexamined; Redis7.4.10; no demo processes",
+  "last_verified": "350combined PG in121.734s and109related in62.32s, same sourcecebe16471b8cb9952c2a0168c0afe274405598d9ab6009f43b31404add91df86; FX16PG including LF/CRLF integrity; schema0062/413models/414tables/490remaining/defaults open. Previous scoped browser/other proofs retained. Full backend remainsINCOMPLETE; no demo processes; actual quotes/accounts remainUNKNOWN.",
   "running_checks": []
 }

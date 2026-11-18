@@ -23,7 +23,9 @@ class MoneyValueTests(unittest.TestCase):
                 BillingMoney.from_minor_units(value,'USD')
 
     def test_unconfigured_currency_exponent_is_never_guessed_as_two(self):
-        for currency in ['KRW','ZZZ']:
+        # KRW now has a primary-reference exponent in the next increment;
+        # unknown labels remain unavailable rather than acquiring a default.
+        for currency in ['XYZ','ZZZ']:
             with self.subTest(currency=currency),self.assertRaises(ValueError):
                 BillingMoney.from_minor_units(12345,currency)
             money=BillingMoney('123.45',currency)
@@ -69,6 +71,7 @@ class MoneyValueTests(unittest.TestCase):
     def test_known_configured_minor_units_and_exact_arithmetic_remain_usable(self):
         self.assertEqual(BillingMoney.from_minor_units(12345,'USD').amount,Decimal('123.4500'))
         self.assertEqual(BillingMoney.from_minor_units(12345,'JPY').amount,Decimal('12345.0000'))
+        self.assertEqual(BillingMoney.from_minor_units(12345,'KRW').amount,Decimal('12345.0000'))
         self.assertEqual((BillingMoney('1.10','USD')+BillingMoney('2.20','USD')).to_minor_units(),330)
         self.assertEqual(GlobalMoney.of('1.10','USD').add(GlobalMoney.of('2.20','USD')).amount,Decimal('3.30'))
 

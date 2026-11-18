@@ -14,6 +14,7 @@ from decimal import Decimal, ROUND_HALF_UP, ROUND_HALF_EVEN, ROUND_FLOOR, ROUND_
 from enum import Enum
 from typing import Union, Optional, Tuple
 from app.core.domain.money_validation import currency_label, precision_digits, finite_decimal, calculation_context, quantized
+from app.core.domain.currency_reference import configured_minor_units, minor_unit_exponent
 
 
 class RoundingPolicy(str, Enum):
@@ -30,26 +31,12 @@ _ROUNDING_MAP = {
     RoundingPolicy.CEIL: ROUND_CEILING,
 }
 
-# Existing configured minor-unit exponents. Missing entries are unavailable;
-# this subset is not an exhaustive or newly verified ISO 4217 registry.
-CURRENCY_EXPONENTS: dict[str, int] = {
-    "USD": 2,
-    "INR": 2,
-    "AED": 2,
-    "EUR": 2,
-    "GBP": 2,
-    "JPY": 0,
-    "BHD": 3,
-    "KWD": 3,
-    "OMR": 3,
-}
+# Compatibility read-only mapping from the pinned primary reference.
+CURRENCY_EXPONENTS = configured_minor_units()
 
 
 def _exponent(currency):
-    code = currency_label(currency)
-    if code not in CURRENCY_EXPONENTS:
-        raise ValueError("Minor-unit exponent is not configured for this currency.")
-    return precision_digits(CURRENCY_EXPONENTS[code])
+    return minor_unit_exponent(currency)
 
 
 class CurrencyMismatchError(ValueError):

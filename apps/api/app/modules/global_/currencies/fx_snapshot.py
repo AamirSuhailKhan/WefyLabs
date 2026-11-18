@@ -48,7 +48,7 @@ class FXSnapshot:
             if a is None or b is None or not a.is_finite() or not b.is_finite() or a<=0 or b<=0:
                 raise FXUnavailableError(original,target,'Valid source and target rates are required')
             rate = a/b
-        converted = Money(money.amount*rate,target,money.decimal_digits)
+        converted = Money(money.amount*rate,target)
         return converted, {'status':'IDENTITY' if original==target else 'DATED_RATE',
             'original_amount':str(money.amount),'original_currency':original,'target_currency':target,
             'converted_amount':str(converted.amount),'fx_rate':str(rate),'fx_source':provider,

@@ -1,14 +1,8 @@
-"""
-Exchange Rate Service
-=====================
-Production-grade FX service with live rates, caching, historical snapshots,
-and explicit FX_UNAVAILABLE status — never silent 1:1 fallback.
+"""Recorded FX lookup and conversion with explicit unavailable states.
 
-Architecture Rules:
-- NEVER use 1:1 as a silent fallback
-- NEVER use stale rates without marking them as STALE
-- Return FX_UNAVAILABLE explicitly if no valid rate exists
-- Historical reports MUST use the rate from the transaction date
+No external feed is called. Persisted rate windows and provider labels do not
+independently verify an account quote. Precision uses a pinned primary reference;
+conversion additionally requires matching active currency configuration.
 """
 from __future__ import annotations
 
@@ -20,15 +14,17 @@ from typing import Optional, Dict, Tuple
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, and_, or_, desc, func
 
-from app.models.global_models import ExchangeRate, ExchangeRateSnapshot
-from app.modules.global_.currencies.money import Money, MoneyConversionResult, FXUnavailableError, FINANCIAL_ROUNDING
+from app.models.global_models import Currency, ExchangeRate, ExchangeRateSnapshot
+from app.modules.global_.currencies.money import Money, MoneyConversionResult, FXUnavailableError
+from app.core.domain.money_validation import currency_label, finite_decimal, calculation_context, quantized
+from app.core.domain.currency_reference import minor_unit_exponent, precision_provenance
 
 logger = logging.getLogger(__name__)
 
 # Maximum age of a cached rate before it's considered stale
 RATE_STALE_THRESHOLD_MINUTES = 60
 
-# In-memory cache: (base, quote) -> (rate, timestamp, provider)
+# Legacy compatibility container only. Tuples do not establish current evidence.
 _rate_cache: Dict[Tuple[str, str], Tuple[Decimal, datetime, str]] = {}
 
 
@@ -60,22 +56,47 @@ class ExchangeRateResult:
 
 
 class ExchangeRateService:
-    """
-    Authoritative FX rate resolver.
-
-    Resolution order:
-    1. In-memory cache (if fresh < RATE_STALE_THRESHOLD_MINUTES)
-    2. Database (exchange_rates table, is_active=True)
-    3. External provider adapter (if configured)
-    4. FX_UNAVAILABLE — explicit, never silent
-
-    Historical rates (for reports):
-    - Queries exchange_rate_snapshots by exact date
-    - Falls back to nearest available snapshot with explicit marking
+    """Resolve known-currency identity, current positive persisted rates or
+    recorded reverse rates. Legacy cache tuples never authorize a lookup.
+    Historical nearest-date reads are marked stale; conversion requires the
+    exact requested date and a suitable precision reference version.
     """
 
     def __init__(self, db: AsyncSession):
         self._db = db
+
+    @staticmethod
+    def _unavailable(base, quote):
+        return ExchangeRateResult(base_currency=base, quote_currency=quote, rate=Decimal("0"),
+            rate_type="NONE", provider="none", valid_from=datetime.now(timezone.utc), status="FX_UNAVAILABLE")
+
+    @staticmethod
+    def _codes(base, quote):
+        base, quote = currency_label(base), currency_label(quote)
+        minor_unit_exponent(base)
+        minor_unit_exponent(quote)
+        return base, quote
+
+    async def _conversion_precision(self, base, quote):
+        rows = (await self._db.execute(select(Currency.code, Currency.decimal_digits, Currency.is_active).where(
+            Currency.code.in_({base, quote})))).all()
+        configured = {row.code: row for row in rows}
+        for code in {base, quote}:
+            row = configured.get(code)
+            expected = minor_unit_exponent(code)
+            if row is None or row.is_active is not True or type(row.decimal_digits) is not int or row.decimal_digits != expected:
+                raise FXUnavailableError(base, quote, "Active currency precision configuration is unavailable or conflicting.")
+        return minor_unit_exponent(quote)
+
+    @staticmethod
+    def _positive_rate(result, base, quote):
+        try:
+            rate = finite_decimal(result.rate)
+            if result.status != "OK" or result.is_stale or rate <= 0 or not result.provider or result.provider == "none":
+                raise ValueError()
+            return rate
+        except (ValueError, TypeError):
+            raise FXUnavailableError(base, quote, "A positive exact-date/current recorded rate is required.") from None
 
     async def get_rate(
         self,
@@ -87,8 +108,10 @@ class ExchangeRateService:
         Get current FX rate for base → quote.
         Never uses 1:1 silently. Returns status=FX_UNAVAILABLE if no rate found.
         """
-        base = base_currency.upper()
-        quote = quote_currency.upper()
+        try:
+            base, quote = self._codes(base_currency, quote_currency)
+        except ValueError:
+            return self._unavailable("UNKNOWN", "UNKNOWN")
 
         # Same currency — trivial case
         if base == quote:
@@ -99,35 +122,14 @@ class ExchangeRateService:
                 status="OK"
             )
 
-        # 1. Check in-memory cache
-        cache_key = (base, quote)
-        if cache_key in _rate_cache:
-            cached_rate, cached_at, cached_provider = _rate_cache[cache_key]
-            age_minutes = (datetime.now(timezone.utc) - cached_at).total_seconds() / 60
-            if age_minutes < RATE_STALE_THRESHOLD_MINUTES:
-                return ExchangeRateResult(
-                    base_currency=base, quote_currency=quote,
-                    rate=cached_rate, rate_type="CACHED",
-                    provider=cached_provider, valid_from=cached_at,
-                    status="OK"
-                )
-            elif allow_stale:
-                logger.warning(f"[FX] Using stale rate {base}/{quote} ({age_minutes:.0f}m old)")
-                return ExchangeRateResult(
-                    base_currency=base, quote_currency=quote,
-                    rate=cached_rate, rate_type="CACHED",
-                    provider=cached_provider, valid_from=cached_at,
-                    is_stale=True, status="RATE_STALE"
-                )
-
+        # Cache tuples lack row identity/expiry/revocation evidence. Revalidate
+        # actual persisted evidence on each request; never authorize from them.
         # 2. Query database for active rate
         db_result = await self._get_rate_from_db(base, quote)
         if db_result:
-            # Update cache
-            _rate_cache[(base, quote)] = (db_result.rate, db_result.valid_from, db_result.provider)
             return ExchangeRateResult(
                 base_currency=base, quote_currency=quote,
-                rate=db_result.rate, rate_type="LIVE",
+                rate=db_result.rate, rate_type="RECORDED_CURRENT",
                 provider=db_result.provider, valid_from=db_result.valid_from,
                 status="OK"
             )
@@ -136,10 +138,9 @@ class ExchangeRateService:
         reverse_result = await self._get_rate_from_db(quote, base)
         if reverse_result and reverse_result.rate > Decimal("0"):
             inverted_rate = (Decimal("1") / reverse_result.rate).quantize(Decimal("0.00000001"))
-            _rate_cache[(base, quote)] = (inverted_rate, reverse_result.valid_from, reverse_result.provider)
             return ExchangeRateResult(
                 base_currency=base, quote_currency=quote,
-                rate=inverted_rate, rate_type="LIVE_INVERTED",
+                rate=inverted_rate, rate_type="RECORDED_INVERTED",
                 provider=reverse_result.provider, valid_from=reverse_result.valid_from,
                 status="OK"
             )
@@ -164,8 +165,12 @@ class ExchangeRateService:
         Used for reconstructing historical financial reports.
         MUST use the rate from the date, NOT today's rate.
         """
-        base = base_currency.upper()
-        quote = quote_currency.upper()
+        try:
+            base, quote = self._codes(base_currency, quote_currency)
+        except ValueError:
+            return self._unavailable("UNKNOWN", "UNKNOWN")
+        if type(snapshot_date) is not date or snapshot_date > datetime.now(timezone.utc).date():
+            return self._unavailable(base, quote)
 
         if base == quote:
             return ExchangeRateResult(
@@ -184,11 +189,14 @@ class ExchangeRateService:
             ))
             .order_by(desc(ExchangeRateSnapshot.created_at))
             .limit(1)
+            .execution_options(populate_existing=True)
         )
         result = await self._db.execute(stmt)
         snapshot = result.scalar_one_or_none()
 
         if snapshot:
+            if not snapshot.rate.is_finite() or snapshot.rate <= 0 or not snapshot.provider:
+                return self._unavailable(base, quote)
             valid_from = datetime.combine(snapshot.snapshot_date, datetime.min.time()).replace(tzinfo=timezone.utc)
             return ExchangeRateResult(
                 base_currency=base, quote_currency=quote,
@@ -235,13 +243,15 @@ class ExchangeRateService:
         if rate_result.status == "FX_UNAVAILABLE":
             raise FXUnavailableError(
                 money.currency_code, to_currency,
-                f"No rate found in database or cache."
+                "No rate found in database or cache."
             )
 
-        converted_amount = (money.amount * rate_result.rate).quantize(
-            Decimal("0.01"), rounding=FINANCIAL_ROUNDING
-        )
-        converted = Money(converted_amount, to_currency.upper())
+        base, quote = self._codes(money.currency_code, to_currency)
+        rate = self._positive_rate(rate_result, base, quote)
+        digits = await self._conversion_precision(base, quote)
+        with calculation_context():
+            converted_amount = quantized(money.amount * rate, digits)
+        converted = Money(converted_amount, quote, digits)
 
         return MoneyConversionResult(
             original=money,
@@ -252,6 +262,7 @@ class ExchangeRateService:
             timestamp=rate_result.valid_from.isoformat(),
             is_fallback=rate_result.is_stale,
             status=rate_result.status,
+            currency_precision=precision_provenance(quote),
         )
 
     async def convert_historical(
@@ -269,18 +280,24 @@ class ExchangeRateService:
                 f"No historical snapshot for {historical_date}."
             )
 
-        converted_amount = (money.amount * rate_result.rate).quantize(
-            Decimal("0.01"), rounding=FINANCIAL_ROUNDING
-        )
+        base, quote = self._codes(money.currency_code, to_currency)
+        rate = self._positive_rate(rate_result, base, quote)
+        digits = await self._conversion_precision(base, quote)
+        evidence = precision_provenance(quote)
+        if historical_date < date.fromisoformat(evidence["published"]):
+            raise FXUnavailableError(base, quote, "Dated currency precision reference is unavailable for this historical date.")
+        with calculation_context():
+            converted_amount = quantized(money.amount * rate, digits)
         return MoneyConversionResult(
             original=money,
-            converted=Money(converted_amount, to_currency.upper()),
+            converted=Money(converted_amount, quote, digits),
             rate=rate_result.rate,
             rate_type=rate_result.rate_type,
             provider=rate_result.provider,
             timestamp=rate_result.valid_from.isoformat(),
             is_fallback=rate_result.is_stale,
             status=rate_result.status,
+            currency_precision=evidence,
         )
 
     async def upsert_rate(
@@ -292,6 +309,19 @@ class ExchangeRateService:
         rate_type: str = "MARKET",
     ) -> ExchangeRate:
         """Persist a fresh rate to the database and update snapshot."""
+        # Validate before touching any prior record. Numeric(20,8) must not
+        # silently round a supplied quote or deactivate evidence on bad input.
+        base_currency, quote_currency = self._codes(base_currency, quote_currency)
+        try:
+            rate = finite_decimal(rate)
+            if rate <= 0 or rate >= Decimal("1e12") or quantized(rate, 8) != rate:
+                raise ValueError()
+        except (TypeError, ValueError):
+            raise ValueError("A positive exact rate fitting the configured decimal storage is required.") from None
+        if (base_currency == quote_currency or not isinstance(provider, str) or not provider.strip()
+            or provider != provider.strip() or len(provider) > 50 or any(ord(char) < 32 or ord(char) == 127 for char in provider)
+            or not isinstance(rate_type, str) or rate_type not in {"MARKET", "MANUAL"}):
+            raise ValueError("An explicit bounded global rate source is required; tenant and historical overrides are unavailable here.")
         now = datetime.now(timezone.utc)
 
         # Deactivate old active rates for this pair
@@ -360,11 +390,12 @@ class ExchangeRateService:
             ))
             .order_by(desc(ExchangeRate.valid_from))
             .limit(1)
+            .execution_options(populate_existing=True)
         )
         result = await self._db.execute(stmt)
         row = result.scalar_one_or_none()
         if row is not None:
-            if not row.rate.is_finite():
+            if not row.rate.is_finite() or not row.provider:
                 return None
             if row.valid_from.tzinfo is None:
                 row.valid_from = row.valid_from.replace(tzinfo=timezone.utc)
@@ -387,7 +418,7 @@ class ExchangeRateService:
             .order_by(
                 func.abs(
                     func.extract("epoch", ExchangeRateSnapshot.snapshot_date) -
-                    func.extract("epoch", func.cast(str(target_date), ExchangeRateSnapshot.snapshot_date.type))
+                    func.extract("epoch", func.cast(target_date, ExchangeRateSnapshot.snapshot_date.type))
                 )
             )
             .limit(1)

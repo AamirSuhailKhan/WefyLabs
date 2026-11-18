@@ -13,6 +13,7 @@ import logging
 from dataclasses import dataclass, field
 from decimal import Decimal, ROUND_HALF_UP
 from app.core.domain.money_validation import currency_label, precision_digits, finite_decimal, calculation_context, quantized
+from app.core.domain.currency_reference import optional_minor_unit, precision_provenance
 
 logger = logging.getLogger(__name__)
 
@@ -39,7 +40,7 @@ class Money:
     """
     amount: Decimal
     currency_code: str  # ISO 4217: "AED", "INR", "USD"
-    decimal_digits: int = field(default=2, compare=False)
+    decimal_digits: int | None = field(default=None, compare=False)
 
     def __post_init__(self):
         if not isinstance(self.amount, Decimal):
@@ -48,11 +49,17 @@ class Money:
                 f"Convert before constructing: Money(Decimal('{self.amount}'), '{self.currency_code}')"
             )
         finite_decimal(self.amount)
-        precision_digits(self.decimal_digits)
-        object.__setattr__(self, "currency_code", currency_label(self.currency_code))
+        code = currency_label(self.currency_code)
+        resolved = optional_minor_unit(code)
+        if self.decimal_digits is not None:
+            precision_digits(self.decimal_digits)
+            if resolved is None or self.decimal_digits != resolved:
+                raise ValueError("Declared display precision conflicts with the pinned currency reference.")
+        object.__setattr__(self, "currency_code", code)
+        object.__setattr__(self, "decimal_digits", resolved)
 
     @classmethod
-    def of(cls, amount: int | float | str | Decimal, currency_code: str, decimal_digits: int = 2) -> "Money":
+    def of(cls, amount: int | float | str | Decimal, currency_code: str, decimal_digits: int | None = None) -> "Money":
         """Convenience factory that accepts int/float/str and converts safely."""
         decimal_amount = finite_decimal(amount, allow_float=True)
         return cls(decimal_amount, currency_label(currency_code), decimal_digits)
@@ -82,6 +89,8 @@ class Money:
 
     def rounded(self) -> "Money":
         """Round to display precision (decimal_digits)."""
+        if self.decimal_digits is None:
+            raise ValueError("Currency display precision is unavailable.")
         return Money(
             quantized(self.amount, self.decimal_digits),
             self.currency_code,
@@ -123,6 +132,7 @@ class Money:
             "amount": str(self.amount),
             "currency_code": self.currency_code,
             "decimal_digits": self.decimal_digits,
+            "currency_precision": precision_provenance(self.currency_code),
         }
 
     def __repr__(self) -> str:
@@ -146,6 +156,13 @@ class MoneyConversionResult:
     timestamp: str          # ISO8601 UTC
     is_fallback: bool
     status: str             # OK | FX_UNAVAILABLE | RATE_STALE
+    currency_precision: dict = field(default_factory=dict)
+
+    def to_dict(self):
+        return dict(original=self.original.to_dict(), converted=self.converted.to_dict(),
+            rate=str(self.rate), rate_type=self.rate_type, provider=self.provider,
+            timestamp=self.timestamp, is_fallback=self.is_fallback, status=self.status,
+            currency_precision=dict(self.currency_precision))
 
     @property
     def is_ok(self) -> bool:
