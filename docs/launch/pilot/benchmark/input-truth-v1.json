@@ -1,0 +1,5125 @@
+{
+  "version": "neutral-recovery-input/v1",
+  "execution_status": "NOT_EXECUTED",
+  "scope": "Synthetic construction oracle, not application/vendor outcome or representative customer distribution",
+  "source_rows": 1000,
+  "designed_distinct_phone_rows": 900,
+  "designed_duplicate_phone_rows": 50,
+  "designed_invalid_phone_rows": 50,
+  "phone_source_url": "https://www.nanpa.com/numbering/555-line-numbers",
+  "source_access_date": "2026-11-23",
+  "phone_basis": "NANPA identifies555-0100..0199 as fictitious/non-working; this fixture is never permission to contact.",
+  "batch_limit_context": "WefyLabs documented limit250rows/request; four batches and all repair/retry work count in a1000row task.",
+  "important_limits": [
+    "No app or competitor benchmark executed",
+    "Do not infer locale/language fit from this synthetic corpus",
+    "No consent/payment/provider activity",
+    "Invalid batches must remain atomic; do not sum designed valid rows as actual committed rows",
+    "A consent=true cell is untrusted input, not verified customer permission",
+    "Independent attendance remains unknown"
+  ],
+  "files": [
+    {
+      "file": "clean-1000-v1.csv",
+      "bytes": 136077,
+      "sha256": "d7052f2b436edad28d2770b47084433c16932929ae7f5c925369bc1902822b3e"
+    },
+    {
+      "file": "messy-1000-v1.csv",
+      "bytes": 136215,
+      "sha256": "3b8ea64f11ca50af51ef130f5a1d112bf0ee23a218009e5b495076817e368d92"
+    },
+    {
+      "file": "clean-batch-01-v1.csv",
+      "bytes": 34077,
+      "sha256": "286dff630db988a812c779e4fd98cf8c3e456e030a486e13d22c754e9aa03af4"
+    },
+    {
+      "file": "clean-batch-02-v1.csv",
+      "bytes": 34077,
+      "sha256": "09b48973edd6591f39067c34329587b5e26c983bd8663df3a5508aeaf1c5b7b4"
+    },
+    {
+      "file": "clean-batch-03-v1.csv",
+      "bytes": 34074,
+      "sha256": "d1e2df088db135647259a010bb21c614259dc13130a728f45246b97d48bcdec0"
+    },
+    {
+      "file": "clean-batch-04-v1.csv",
+      "bytes": 34077,
+      "sha256": "6bcc22f785e4d25e2825dbe0ef4c58938a5c803ce1f4e37cbc4f73dbd3697e23"
+    },
+    {
+      "file": "messy-batch-01-v1.csv",
+      "bytes": 34137,
+      "sha256": "a1d937650b99802346217ee0fd8412d3416b4a3e98c15a5eefb850a11c29ebaa"
+    },
+    {
+      "file": "messy-batch-02-v1.csv",
+      "bytes": 34131,
+      "sha256": "c99d1114b4fec55b5929381ee0a83ca7dfd1baa72a0eb51781fcbdeaf77f8066"
+    },
+    {
+      "file": "messy-batch-03-v1.csv",
+      "bytes": 34144,
+      "sha256": "d28b727162064e398edbee0d0bac626e2c74394651de339c570d4b13269781f7"
+    },
+    {
+      "file": "messy-batch-04-v1.csv",
+      "bytes": 34031,
+      "sha256": "adf656e0bdbb154bd77645f3f850b1eb39aeca0f0862515b145411b3dd8dcc3e"
+    }
+  ],
+  "rows": [
+    {
+      "row_id": "SYNTH-0001",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0002",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0003",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0004",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0005",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0006",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0007",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0008",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0009",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0010",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0011",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0012",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0013",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0014",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0015",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0016",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0017",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0018",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0019",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0020",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0021",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0022",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0023",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0024",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0025",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0026",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0027",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0028",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0029",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0030",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0031",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0032",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0033",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0034",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0035",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0036",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0037",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0038",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0039",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0040",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0041",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0042",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0043",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0044",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0045",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0046",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0047",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0048",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0049",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0050",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0051",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0052",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0053",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0054",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0055",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0056",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0057",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0058",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0059",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0060",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0061",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0062",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0063",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0064",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0065",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0066",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0067",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0068",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0069",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0070",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0071",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0072",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0073",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0074",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0075",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0076",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0077",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0078",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0079",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0080",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0081",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0082",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0083",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0084",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0085",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0086",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0087",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0088",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0089",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0090",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0091",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0092",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0093",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0094",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0095",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0096",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0097",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0098",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0099",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0100",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0101",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0102",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0103",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0104",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0105",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0106",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0107",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0108",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0109",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0110",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0111",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0112",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0113",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0114",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0115",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0116",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0117",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0118",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0119",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0120",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0121",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0122",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0123",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0124",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0125",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0126",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0127",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0128",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0129",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0130",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0131",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0132",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0133",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0134",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0135",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0136",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0137",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0138",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0139",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0140",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0141",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0142",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0143",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0144",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0145",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0146",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0147",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0148",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0149",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0150",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0151",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0152",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0153",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0154",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0155",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0156",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0157",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0158",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0159",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0160",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0161",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0162",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0163",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0164",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0165",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0166",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0167",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0168",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0169",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0170",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0171",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0172",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0173",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0174",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0175",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0176",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0177",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0178",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0179",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0180",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0181",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0182",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0183",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0184",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0185",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0186",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0187",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0188",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0189",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0190",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0191",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0192",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0193",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0194",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0195",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0196",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0197",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0198",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0199",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0200",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0201",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0202",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0203",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0204",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0205",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0206",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0207",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0208",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0209",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0210",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0211",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0212",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0213",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0214",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0215",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0216",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0217",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0218",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0219",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0220",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0221",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0222",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0223",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0224",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0225",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0226",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0227",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0228",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0229",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0230",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0231",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0232",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0233",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0234",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0235",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0236",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0237",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0238",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0239",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0240",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0241",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0242",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0243",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0244",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0245",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0246",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0247",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0248",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0249",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0250",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0251",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0252",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0253",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0254",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0255",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0256",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0257",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0258",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0259",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0260",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0261",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0262",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0263",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0264",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0265",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0266",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0267",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0268",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0269",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0270",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0271",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0272",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0273",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0274",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0275",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0276",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0277",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0278",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0279",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0280",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0281",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0282",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0283",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0284",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0285",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0286",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0287",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0288",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0289",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0290",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0291",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0292",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0293",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0294",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0295",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0296",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0297",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0298",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0299",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0300",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0301",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0302",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0303",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0304",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0305",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0306",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0307",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0308",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0309",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0310",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0311",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0312",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0313",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0314",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0315",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0316",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0317",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0318",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0319",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0320",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0321",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0322",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0323",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0324",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0325",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0326",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0327",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0328",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0329",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0330",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0331",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0332",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0333",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0334",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0335",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0336",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0337",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0338",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0339",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0340",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0341",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0342",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0343",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0344",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0345",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0346",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0347",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0348",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0349",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0350",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0351",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0352",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0353",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0354",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0355",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0356",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0357",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0358",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0359",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0360",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0361",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0362",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0363",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0364",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0365",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0366",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0367",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0368",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0369",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0370",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0371",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0372",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0373",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0374",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0375",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0376",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0377",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0378",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0379",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0380",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0381",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0382",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0383",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0384",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0385",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0386",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0387",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0388",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0389",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0390",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0391",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0392",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0393",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0394",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0395",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0396",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0397",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0398",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0399",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0400",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0401",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0402",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0403",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0404",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0405",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0406",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0407",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0408",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0409",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0410",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0411",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0412",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0413",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0414",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0415",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0416",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0417",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0418",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0419",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0420",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0421",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0422",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0423",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0424",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0425",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0426",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0427",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0428",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0429",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0430",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0431",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0432",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0433",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0434",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0435",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0436",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0437",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0438",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0439",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0440",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0441",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0442",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0443",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0444",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0445",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0446",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0447",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0448",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0449",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0450",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0451",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0452",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0453",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0454",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0455",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0456",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0457",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0458",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0459",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0460",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0461",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0462",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0463",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0464",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0465",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0466",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0467",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0468",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0469",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0470",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0471",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0472",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0473",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0474",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0475",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0476",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0477",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0478",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0479",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0480",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0481",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0482",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0483",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0484",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0485",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0486",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0487",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0488",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0489",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0490",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0491",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0492",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0493",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0494",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0495",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0496",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0497",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0498",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0499",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0500",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0501",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0502",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0503",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0504",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0505",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0506",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0507",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0508",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0509",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0510",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0511",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0512",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0513",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0514",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0515",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0516",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0517",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0518",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0519",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0520",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0521",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0522",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0523",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0524",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0525",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0526",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0527",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0528",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0529",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0530",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0531",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0532",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0533",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0534",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0535",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0536",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0537",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0538",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0539",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0540",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0541",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0542",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0543",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0544",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0545",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0546",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0547",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0548",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0549",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0550",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0551",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0552",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0553",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0554",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0555",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0556",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0557",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0558",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0559",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0560",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0561",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0562",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0563",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0564",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0565",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0566",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0567",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0568",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0569",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0570",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0571",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0572",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0573",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0574",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0575",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0576",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0577",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0578",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0579",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0580",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0581",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0582",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0583",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0584",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0585",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0586",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0587",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0588",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0589",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0590",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0591",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0592",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0593",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0594",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0595",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0596",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0597",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0598",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0599",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0600",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0601",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0602",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0603",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0604",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0605",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0606",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0607",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0608",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0609",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0610",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0611",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0612",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0613",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0614",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0615",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0616",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0617",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0618",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0619",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0620",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0621",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0622",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0623",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0624",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0625",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0626",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0627",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0628",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0629",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0630",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0631",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0632",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0633",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0634",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0635",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0636",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0637",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0638",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0639",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0640",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0641",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0642",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0643",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0644",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0645",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0646",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0647",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0648",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0649",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0650",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0651",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0652",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0653",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0654",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0655",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0656",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0657",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0658",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0659",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0660",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0661",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0662",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0663",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0664",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0665",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0666",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0667",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0668",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0669",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0670",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0671",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0672",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0673",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0674",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0675",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0676",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0677",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0678",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0679",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0680",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0681",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0682",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0683",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0684",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0685",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0686",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0687",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0688",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0689",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0690",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0691",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0692",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0693",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0694",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0695",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0696",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0697",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0698",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0699",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0700",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0701",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0702",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0703",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0704",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0705",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0706",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0707",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0708",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0709",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0710",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0711",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0712",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0713",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0714",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0715",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0716",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0717",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0718",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0719",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0720",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0721",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0722",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0723",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0724",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0725",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0726",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0727",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0728",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0729",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0730",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0731",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0732",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0733",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0734",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0735",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0736",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0737",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0738",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0739",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0740",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0741",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0742",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0743",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0744",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0745",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0746",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0747",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0748",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0749",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0750",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0751",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0752",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0753",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0754",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0755",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0756",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0757",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0758",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0759",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0760",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0761",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0762",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0763",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0764",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0765",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0766",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0767",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0768",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0769",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0770",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0771",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0772",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0773",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0774",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0775",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0776",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0777",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0778",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0779",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0780",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0781",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0782",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0783",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0784",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0785",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0786",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0787",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0788",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0789",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0790",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0791",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0792",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0793",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0794",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0795",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0796",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0797",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0798",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0799",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0800",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0801",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0802",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0803",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0804",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0805",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0806",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0807",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0808",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0809",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0810",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0811",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0812",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0813",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0814",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0815",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0816",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0817",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0818",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0819",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0820",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0821",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0822",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0823",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0824",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0825",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0826",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0827",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0828",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0829",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0830",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0831",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0832",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0833",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0834",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0835",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0836",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0837",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0838",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0839",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0840",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0841",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0842",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0843",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0844",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0845",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0846",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0847",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0848",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0849",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0850",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0851",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0852",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0853",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0854",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0855",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0856",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0857",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0858",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0859",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0860",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0861",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0862",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0863",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0864",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0865",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0866",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0867",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0868",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0869",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0870",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0871",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0872",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0873",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0874",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0875",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0876",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0877",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0878",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0879",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0880",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0881",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0882",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0883",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0884",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0885",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0886",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0887",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0888",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0889",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0890",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0891",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0892",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0893",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0894",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0895",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0896",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0897",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0898",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0899",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-0900",
+      "kind": "DISTINCT_INPUT",
+      "expectation": "Retain source values/unknown currency; formula sentinel stays literal; no outreach grant"
+    },
+    {
+      "row_id": "SYNTH-DUP-001",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0001",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-DUP-002",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0002",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-DUP-003",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0003",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-DUP-004",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0004",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-DUP-005",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0005",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-DUP-006",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0006",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-DUP-007",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0007",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-DUP-008",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0008",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-DUP-009",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0009",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-DUP-010",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0010",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-DUP-011",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0011",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-DUP-012",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0012",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-DUP-013",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0013",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-DUP-014",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0014",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-DUP-015",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0015",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-DUP-016",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0016",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-DUP-017",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0017",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-DUP-018",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0018",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-DUP-019",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0019",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-DUP-020",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0020",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-DUP-021",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0021",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-DUP-022",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0022",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-DUP-023",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0023",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-DUP-024",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0024",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-DUP-025",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0025",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-DUP-026",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0026",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-DUP-027",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0027",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-DUP-028",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0028",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-DUP-029",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0029",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-DUP-030",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0030",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-DUP-031",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0031",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-DUP-032",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0032",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-DUP-033",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0033",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-DUP-034",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0034",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-DUP-035",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0035",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-DUP-036",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0036",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-DUP-037",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0037",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-DUP-038",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0038",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-DUP-039",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0039",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-DUP-040",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0040",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-DUP-041",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0041",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-DUP-042",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0042",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-DUP-043",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0043",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-DUP-044",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0044",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-DUP-045",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0045",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-DUP-046",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0046",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-DUP-047",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0047",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-DUP-048",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0048",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-DUP-049",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0049",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-DUP-050",
+      "kind": "DUPLICATE_PHONE",
+      "duplicate_of": "SYNTH-0050",
+      "expectation": "Do not create another contact or grant consent"
+    },
+    {
+      "row_id": "SYNTH-INVALID-001",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    },
+    {
+      "row_id": "SYNTH-INVALID-002",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    },
+    {
+      "row_id": "SYNTH-INVALID-003",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    },
+    {
+      "row_id": "SYNTH-INVALID-004",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    },
+    {
+      "row_id": "SYNTH-INVALID-005",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    },
+    {
+      "row_id": "SYNTH-INVALID-006",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    },
+    {
+      "row_id": "SYNTH-INVALID-007",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    },
+    {
+      "row_id": "SYNTH-INVALID-008",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    },
+    {
+      "row_id": "SYNTH-INVALID-009",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    },
+    {
+      "row_id": "SYNTH-INVALID-010",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    },
+    {
+      "row_id": "SYNTH-INVALID-011",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    },
+    {
+      "row_id": "SYNTH-INVALID-012",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    },
+    {
+      "row_id": "SYNTH-INVALID-013",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    },
+    {
+      "row_id": "SYNTH-INVALID-014",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    },
+    {
+      "row_id": "SYNTH-INVALID-015",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    },
+    {
+      "row_id": "SYNTH-INVALID-016",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    },
+    {
+      "row_id": "SYNTH-INVALID-017",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    },
+    {
+      "row_id": "SYNTH-INVALID-018",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    },
+    {
+      "row_id": "SYNTH-INVALID-019",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    },
+    {
+      "row_id": "SYNTH-INVALID-020",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    },
+    {
+      "row_id": "SYNTH-INVALID-021",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    },
+    {
+      "row_id": "SYNTH-INVALID-022",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    },
+    {
+      "row_id": "SYNTH-INVALID-023",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    },
+    {
+      "row_id": "SYNTH-INVALID-024",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    },
+    {
+      "row_id": "SYNTH-INVALID-025",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    },
+    {
+      "row_id": "SYNTH-INVALID-026",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    },
+    {
+      "row_id": "SYNTH-INVALID-027",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    },
+    {
+      "row_id": "SYNTH-INVALID-028",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    },
+    {
+      "row_id": "SYNTH-INVALID-029",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    },
+    {
+      "row_id": "SYNTH-INVALID-030",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    },
+    {
+      "row_id": "SYNTH-INVALID-031",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    },
+    {
+      "row_id": "SYNTH-INVALID-032",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    },
+    {
+      "row_id": "SYNTH-INVALID-033",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    },
+    {
+      "row_id": "SYNTH-INVALID-034",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    },
+    {
+      "row_id": "SYNTH-INVALID-035",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    },
+    {
+      "row_id": "SYNTH-INVALID-036",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    },
+    {
+      "row_id": "SYNTH-INVALID-037",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    },
+    {
+      "row_id": "SYNTH-INVALID-038",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    },
+    {
+      "row_id": "SYNTH-INVALID-039",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    },
+    {
+      "row_id": "SYNTH-INVALID-040",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    },
+    {
+      "row_id": "SYNTH-INVALID-041",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    },
+    {
+      "row_id": "SYNTH-INVALID-042",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    },
+    {
+      "row_id": "SYNTH-INVALID-043",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    },
+    {
+      "row_id": "SYNTH-INVALID-044",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    },
+    {
+      "row_id": "SYNTH-INVALID-045",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    },
+    {
+      "row_id": "SYNTH-INVALID-046",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    },
+    {
+      "row_id": "SYNTH-INVALID-047",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    },
+    {
+      "row_id": "SYNTH-INVALID-048",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    },
+    {
+      "row_id": "SYNTH-INVALID-049",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    },
+    {
+      "row_id": "SYNTH-INVALID-050",
+      "kind": "INVALID_PHONE",
+      "expectation": "Reject/flag invalid row and reconcile it; no silent partial commit"
+    }
+  ]
+}

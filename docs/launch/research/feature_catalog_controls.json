@@ -1,0 +1,12 @@
+{
+  "feature_count": 122,
+  "unique_ids": 122,
+  "static_relocated_features": 88,
+  "unresolved_legacy_features": 5,
+  "record_sha256": "9d1f1158eb72a189c30ff999a6482d9ea3ee0e798a884d067aab956456745d21",
+  "record_hash_basis": "UTF-8 text with LF newlines; Windows CRLF transport is normalized",
+  "limits": [
+    "No heuristic import list is runtime coverage.",
+    "No prior vendor price or market-size value is refreshed by this script."
+  ]
+}

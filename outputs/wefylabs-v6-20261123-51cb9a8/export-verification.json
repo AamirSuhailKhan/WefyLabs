@@ -1,0 +1,50 @@
+{
+  "successful": true,
+  "file": "outputs/wefylabs-v6-20261123-51cb9a8/feature_truth.xlsx",
+  "bytes": 81521,
+  "sha256": "a33fd36583b9d445989953643ebd76327e382649bf084c5149d12ade50a3498e",
+  "checks": [
+    "5 sheets",
+    "122 source-bound feature IDs",
+    "122 blank validated review inputs",
+    "formula presence and cached count values",
+    "0 error-typed cells",
+    "4 bounded filter tables",
+    "row/column freeze panes",
+    "numeric typed dates",
+    "248 text M49 codes preserve zeros",
+    "no macros or external workbook links"
+  ],
+  "source_sha256": "14be1e12c242d63a19b42351652f7a13547829431c43a03fdf98382ee8a95638",
+  "native_excel_acceptance": false,
+  "panes": {
+    "Features": {
+      "xSplit": "2",
+      "ySplit": "6",
+      "topLeftCell": "C7",
+      "activePane": "bottomRight",
+      "state": "frozen"
+    },
+    "Competitors": {
+      "xSplit": "2",
+      "ySplit": "6",
+      "topLeftCell": "C7",
+      "activePane": "bottomRight",
+      "state": "frozen"
+    },
+    "Countries": {
+      "xSplit": "2",
+      "ySplit": "6",
+      "topLeftCell": "C7",
+      "activePane": "bottomRight",
+      "state": "frozen"
+    },
+    "Directory": {
+      "xSplit": "2",
+      "ySplit": "6",
+      "topLeftCell": "C7",
+      "activePane": "bottomRight",
+      "state": "frozen"
+    }
+  }
+}

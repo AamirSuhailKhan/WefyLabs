@@ -1,0 +1,1 @@
+run_id,system,edition_version,source_sha,task_id,operator_id,input_sha256,started_at_utc,finished_at_utc,elapsed_seconds,clicks_taps,correct_items,incorrect_items,unknown_items,expected_items,errors,support_minutes,failed_followups,evidence_type,software_cost_amount,labor_cost_amount,currency_code,cost_basis,source_reference,notes

@@ -1,5 +1,7 @@
 # V6 quality gates
 
+Research/preparation23November2026: five-sheet122feature workbook passes recalculation/input-restore, actual exported-file checks and16representative rendered regions.33primary publisher records,25partial country entries and248M49directory entries retain explicit gaps;0decision-grade countries and no WTP/market-size/launch inference. Benchmark instruments/1,000row synthetic fixtures and pilot/operator/commercial/90day drafts are prepared, not executed or accepted. See [research limits](FEATURE_TRUTH_AND_MARKET_RESEARCH.md) and [pilot protocol](pilot/NEUTRAL_TASK_BENCHMARK.md). These do not close engineering, legal, commercial or external authorization gates.
+
 23 November2026: L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED.415combined PG tests and40related workforce/tools/audit tests pass at source14be1e12. Unsafe legacy workforce booking is unavailable; failed tools cannot produce a confirmed appointment receipt. Latest complete51cb9a8backend:3,887pass/1fail/44skip, predating this repair; a fresh full run is in progress. Recorded prices/expiry retain their earlier scoped proof. Scheduled worker/review UI, compensation, source rights/freshness/defaults, wider tenant/STOP/privacy/budgets, import reversal, schema/default review, recovery/load/manual accessibility, exact locked runtimes and research/commercial/handoff work remainOPEN. No live account/customer/provider/deployment/payment proof.
 
 | Gate | Scope | Evidence state | Gate | Actual result / command | Artifact | Residual risk / next proof |

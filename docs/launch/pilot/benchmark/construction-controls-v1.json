@@ -1,0 +1,63 @@
+{
+  "successful": true,
+  "verification": "Fixture construction and round-trip only; no system benchmark result",
+  "clean_rows": 1000,
+  "messy_rows": 1000,
+  "batches": 8,
+  "real_contacts": 0,
+  "observations": 0,
+  "selected_real_firms": 0,
+  "files": [
+    {
+      "file": "clean-1000-v1.csv",
+      "bytes": 136077,
+      "sha256": "d7052f2b436edad28d2770b47084433c16932929ae7f5c925369bc1902822b3e"
+    },
+    {
+      "file": "messy-1000-v1.csv",
+      "bytes": 136215,
+      "sha256": "3b8ea64f11ca50af51ef130f5a1d112bf0ee23a218009e5b495076817e368d92"
+    },
+    {
+      "file": "clean-batch-01-v1.csv",
+      "bytes": 34077,
+      "sha256": "286dff630db988a812c779e4fd98cf8c3e456e030a486e13d22c754e9aa03af4"
+    },
+    {
+      "file": "clean-batch-02-v1.csv",
+      "bytes": 34077,
+      "sha256": "09b48973edd6591f39067c34329587b5e26c983bd8663df3a5508aeaf1c5b7b4"
+    },
+    {
+      "file": "clean-batch-03-v1.csv",
+      "bytes": 34074,
+      "sha256": "d1e2df088db135647259a010bb21c614259dc13130a728f45246b97d48bcdec0"
+    },
+    {
+      "file": "clean-batch-04-v1.csv",
+      "bytes": 34077,
+      "sha256": "6bcc22f785e4d25e2825dbe0ef4c58938a5c803ce1f4e37cbc4f73dbd3697e23"
+    },
+    {
+      "file": "messy-batch-01-v1.csv",
+      "bytes": 34137,
+      "sha256": "a1d937650b99802346217ee0fd8412d3416b4a3e98c15a5eefb850a11c29ebaa"
+    },
+    {
+      "file": "messy-batch-02-v1.csv",
+      "bytes": 34131,
+      "sha256": "c99d1114b4fec55b5929381ee0a83ca7dfd1baa72a0eb51781fcbdeaf77f8066"
+    },
+    {
+      "file": "messy-batch-03-v1.csv",
+      "bytes": 34144,
+      "sha256": "d28b727162064e398edbee0d0bac626e2c74394651de339c570d4b13269781f7"
+    },
+    {
+      "file": "messy-batch-04-v1.csv",
+      "bytes": 34031,
+      "sha256": "adf656e0bdbb154bd77645f3f850b1eb39aeca0f0862515b145411b3dd8dcc3e"
+    }
+  ],
+  "generated_outreach_consent_grants": 0
+}

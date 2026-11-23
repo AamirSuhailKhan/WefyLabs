@@ -1,0 +1,952 @@
+{
+  "scope": "Historical discovery/proposals only; not current runtime, market, cost or legal evidence",
+  "discovery_date": "2026-11-07",
+  "sources": {
+    "feature_truth_matrix.csv": {
+      "path": "docs/audit/v5/feature_truth_matrix.csv",
+      "sha256": "ded9a53850b6a4549f871820709d0a29776825809b872e42112da7304d760bd8",
+      "selected_fields": [
+        "id",
+        "Feature",
+        "Domain",
+        "User job",
+        "source_evidence",
+        "Acceptance test"
+      ]
+    },
+    "country_market_atlas.csv": {
+      "path": "docs/audit/v5/country_market_atlas.csv",
+      "sha256": "c9ffb15b7cbc75bdf773793cbe85ff7870a95cb3829c22e64acf46f8ed2b6ec9",
+      "selected_fields": [
+        "country_iso",
+        "country",
+        "region",
+        "currency",
+        "primary_languages"
+      ]
+    }
+  },
+  "features": [
+    {
+      "id": "FEATURE-001",
+      "Feature": "Lead list",
+      "Domain": "CRM",
+      "User job": "Find overdue leads",
+      "source_evidence": "apps/api/app/modules/leads/router.py:23::get_leads",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to find overdue leads, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-002",
+      "Feature": "Lead capture",
+      "Domain": "CRM",
+      "User job": "Record a new buyer inquiry",
+      "source_evidence": "apps/api/app/modules/leads/router.py:53::create_new_lead",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to record a new buyer inquiry, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-003",
+      "Feature": "Lead update",
+      "Domain": "CRM",
+      "User job": "Correct buyer requirements",
+      "source_evidence": "apps/api/app/modules/leads/router.py:75::update_lead;apps/api/app/modules/leads/router.py:75::update_lead;apps/api/app/presentation/api/v1/crm_services_router.py:751::update_lead_stage_endpoint;apps/api/app/modules/lead_acquisition/controller/acquisition_controller.py:128::update_lead_source;apps/api/app/modules/lead_acquisition/controller/acquisition_controller.py:189::update_lead_campaign",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to correct buyer requirements, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-004",
+      "Feature": "Lead soft deletion",
+      "Domain": "CRM",
+      "User job": "Remove an obsolete inquiry",
+      "source_evidence": "apps/api/app/modules/leads/router.py:152::delete_lead;apps/api/app/presentation/api/v1/crm_services_router.py:1003::delete_lead_note;apps/api/app/presentation/api/v1/crm_services_router.py:1003::delete_lead_note",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to remove an obsolete inquiry, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-005",
+      "Feature": "Pipeline stage",
+      "Domain": "CRM",
+      "User job": "Keep opportunity progress current",
+      "source_evidence": "apps/api/app/modules/leads/router.py:116::patch_lead_stage",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to keep opportunity progress current, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-006",
+      "Feature": "Lead notes",
+      "Domain": "CRM",
+      "User job": "Preserve handoff context",
+      "source_evidence": "apps/api/app/modules/leads/router.py:134::create_lead_note;apps/api/app/presentation/api/v1/crm_services_router.py:966::create_lead_note",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to preserve handoff context, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-007",
+      "Feature": "Customer 360",
+      "Domain": "CRM",
+      "User job": "Understand the full buyer journey",
+      "source_evidence": "apps/api/app/modules/crm/controller/crm_controller.py:69::get_customer_360",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to understand the full buyer journey, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-008",
+      "Feature": "Agent assignment",
+      "Domain": "CRM",
+      "User job": "Assign an accountable owner",
+      "source_evidence": "apps/api/app/modules/crm/controller/crm_controller.py:189::reassign_lead",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to assign an accountable owner, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-009",
+      "Feature": "Unified ingestion",
+      "Domain": "Ingestion",
+      "User job": "Capture incoming inquiries once",
+      "source_evidence": "apps/api/app/modules/ingestion/controller/ingestion_controller.py:22::submit_lead",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to capture incoming inquiries once, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-010",
+      "Feature": "Connector webhook",
+      "Domain": "Ingestion",
+      "User job": "Receive authorized portal leads",
+      "source_evidence": "apps/api/app/modules/ingestion/controller/ingestion_controller.py:43::receive_webhook_lead",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to receive authorized portal leads, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-011",
+      "Feature": "File import",
+      "Domain": "Ingestion",
+      "User job": "Import lead spreadsheets",
+      "source_evidence": "apps/api/app/modules/ingestion/controller/ingestion_controller.py:96::import_lead_file",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to import lead spreadsheets, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-012",
+      "Feature": "Import batches",
+      "Domain": "Ingestion",
+      "User job": "Reconcile import totals",
+      "source_evidence": "apps/api/app/modules/ingestion/controller/ingestion_controller.py:122::list_import_batches",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to reconcile import totals, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-013",
+      "Feature": "Failed intake review",
+      "Domain": "Ingestion",
+      "User job": "Recover rejected input safely",
+      "source_evidence": "apps/api/app/modules/ingestion/controller/ingestion_controller.py:167::list_dlq_failed_items",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to recover rejected input safely, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-014",
+      "Feature": "Import preview",
+      "Domain": "Ingestion",
+      "User job": "See field errors before commit",
+      "source_evidence": "apps/api/app/modules/onboarding/router.py:198::preview_csv_import_endpoint",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to see field errors before commit, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-015",
+      "Feature": "Import commit",
+      "Domain": "Ingestion",
+      "User job": "Commit reviewed rows exactly once",
+      "source_evidence": "apps/api/app/modules/onboarding/router.py:225::commit_csv_import_endpoint",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to commit reviewed rows exactly once, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-016",
+      "Feature": "Identity resolution",
+      "Domain": "Identity",
+      "User job": "Connect duplicate inquiries",
+      "source_evidence": "apps/api/app/modules/identity_resolution/router.py:97::resolve_lead",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to connect duplicate inquiries, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-017",
+      "Feature": "Manual merge",
+      "Domain": "Identity",
+      "User job": "Resolve ambiguous duplicate buyers",
+      "source_evidence": "apps/api/app/modules/identity_resolution/router.py:194::manual_merge",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to resolve ambiguous duplicate buyers, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-018",
+      "Feature": "Undo merge",
+      "Domain": "Identity",
+      "User job": "Reverse a mistaken identity merge",
+      "source_evidence": "apps/api/app/modules/identity_resolution/router.py:221::undo_merge",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to reverse a mistaken identity merge, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-019",
+      "Feature": "Merge preview",
+      "Domain": "Identity",
+      "User job": "Review records before merging",
+      "source_evidence": "apps/api/app/modules/identity_resolution/router.py:244::simulate_merge",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to review records before merging, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-020",
+      "Feature": "Review queue",
+      "Domain": "Identity",
+      "User job": "Avoid incorrect automatic merges",
+      "source_evidence": "apps/api/app/modules/identity_resolution/router.py:265::get_review_queue",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to avoid incorrect automatic merges, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-021",
+      "Feature": "Lead score",
+      "Domain": "Scoring",
+      "User job": "Prioritize by declared business rules",
+      "source_evidence": "apps/api/app/modules/lead_intelligence/router.py:74::score_lead",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to prioritize by declared business rules, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-022",
+      "Feature": "Rule administration",
+      "Domain": "Scoring",
+      "User job": "Control scoring criteria",
+      "source_evidence": "apps/api/app/modules/lead_intelligence/router.py:197::create_scoring_rule",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to control scoring criteria, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-023",
+      "Feature": "Inbound assistant",
+      "Domain": "AI",
+      "User job": "Extract buyer intent with human fallback",
+      "source_evidence": "apps/api/app/modules/ai_agent/router.py:127::process_inbound_message",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to extract buyer intent with human fallback, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-024",
+      "Feature": "Human escalation",
+      "Domain": "AI",
+      "User job": "Take over a stalled conversation",
+      "source_evidence": "apps/api/app/modules/ai_agent/router.py:299::force_session_escalation",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to take over a stalled conversation, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-025",
+      "Feature": "Human reply",
+      "Domain": "AI",
+      "User job": "Respond personally after takeover",
+      "source_evidence": "apps/api/app/modules/ai_agent/router.py:321::human_agent_reply",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to respond personally after takeover, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-026",
+      "Feature": "Prompt versions",
+      "Domain": "AI",
+      "User job": "Control prompt changes",
+      "source_evidence": "apps/api/app/modules/ai_agent/router.py:452::create_prompt_version",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to control prompt changes, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-027",
+      "Feature": "Usage visibility",
+      "Domain": "AI",
+      "User job": "Understand model consumption",
+      "source_evidence": "",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to understand model consumption, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-028",
+      "Feature": "Requirement profile",
+      "Domain": "Buyer",
+      "User job": "Maintain explicit budget and needs",
+      "source_evidence": "apps/api/app/modules/customer_intelligence/router.py:83::get_customer_requirement_profile",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to maintain explicit budget and needs, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-029",
+      "Feature": "Requirements update",
+      "Domain": "Buyer",
+      "User job": "Correct extracted preferences",
+      "source_evidence": "apps/api/app/modules/customer_intelligence/router.py:103::update_customer_requirements",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to correct extracted preferences, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-030",
+      "Feature": "Project create",
+      "Domain": "Inventory",
+      "User job": "Record authorized project inventory",
+      "source_evidence": "apps/api/app/modules/inventory/router.py:115::create_project",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to record authorized project inventory, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-031",
+      "Feature": "Unit create",
+      "Domain": "Inventory",
+      "User job": "Maintain unit-level availability",
+      "source_evidence": "apps/api/app/modules/inventory/router.py:188::create_unit",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to maintain unit-level availability, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-032",
+      "Feature": "Unit transition",
+      "Domain": "Inventory",
+      "User job": "Prevent pitching sold units",
+      "source_evidence": "apps/api/app/modules/inventory/router.py:235::transition_unit_status",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to prevent pitching sold units, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-033",
+      "Feature": "Availability snapshot",
+      "Domain": "Inventory",
+      "User job": "See current unit status",
+      "source_evidence": "apps/api/app/modules/inventory/router.py:269::get_availability_snapshot",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to see current unit status, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-034",
+      "Feature": "Price book create",
+      "Domain": "Inventory",
+      "User job": "Manage authorized price versions",
+      "source_evidence": "apps/api/app/modules/inventory/router.py:297::create_price_book",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to manage authorized price versions, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-035",
+      "Feature": "Price book publish",
+      "Domain": "Inventory",
+      "User job": "Publish reviewed prices",
+      "source_evidence": "apps/api/app/modules/inventory/router.py:310::publish_price_book",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to publish reviewed prices, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-036",
+      "Feature": "Truth lookup",
+      "Domain": "Inventory",
+      "User job": "Inspect source and freshness",
+      "source_evidence": "apps/api/app/modules/property_intelligence/router.py:54::get_property_truth_endpoint",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to inspect source and freshness, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-037",
+      "Feature": "Availability verification",
+      "Domain": "Inventory",
+      "User job": "Check before making availability claims",
+      "source_evidence": "apps/api/app/modules/property_intelligence/router.py:95::check_property_availability_endpoint",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to check before making availability claims, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-038",
+      "Feature": "Legacy recommendations",
+      "Domain": "Matching",
+      "User job": "Find properties for a buyer",
+      "source_evidence": "apps/api/app/modules/recommendation/router.py:24::generate_recommendations_endpoint",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to find properties for a buyer, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-039",
+      "Feature": "Recommendation simulation",
+      "Domain": "Matching",
+      "User job": "Explain budget tradeoffs",
+      "source_evidence": "apps/api/app/modules/recommendation/router.py:99::simulate_recommendation_endpoint;apps/api/app/modules/property_recommendation/router.py:211::simulate_recommendation_endpoint",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to explain budget tradeoffs, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-040",
+      "Feature": "Recommendation refresh",
+      "Domain": "Matching",
+      "User job": "Recheck inventory before reuse",
+      "source_evidence": "apps/api/app/modules/recommendation/router.py:117::refresh_recommendation_endpoint",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to recheck inventory before reuse, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-041",
+      "Feature": "Property comparison",
+      "Domain": "Matching",
+      "User job": "Compare eligible options",
+      "source_evidence": "apps/api/app/modules/property_intelligence/router.py:153::compare_properties_endpoint;apps/api/app/modules/recommendation/router.py:83::compare_properties_endpoint;apps/api/app/modules/property_recommendation/router.py:189::compare_properties_endpoint",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to compare eligible options, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-042",
+      "Feature": "Reverse matching",
+      "Domain": "Matching",
+      "User job": "Find eligible buyers for a listing",
+      "source_evidence": "",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to find eligible buyers for a listing, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-043",
+      "Feature": "Webhook handshake",
+      "Domain": "Messaging",
+      "User job": "Authenticate provider setup",
+      "source_evidence": "apps/api/app/modules/communication/router.py:971::verify_webhook_handshake",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to authenticate provider setup, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-044",
+      "Feature": "Inbound receipt",
+      "Domain": "Messaging",
+      "User job": "Reconcile delivery and incoming replies",
+      "source_evidence": "apps/api/app/modules/communication/router.py:995::inbound_webhook",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to reconcile delivery and incoming replies, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-045",
+      "Feature": "Outbound send",
+      "Domain": "Messaging",
+      "User job": "Send an approved eligible message",
+      "source_evidence": "apps/api/app/modules/customer_intelligence/router.py:164::send_message;apps/api/app/modules/communication/router.py:264::send_message;apps/api/app/modules/communication/router.py:488::direct_send_message;apps/api/app/modules/portal/router.py:202::send_message",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to send an approved eligible message, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-046",
+      "Feature": "Draft reply",
+      "Domain": "Messaging",
+      "User job": "Review grounded suggested wording",
+      "source_evidence": "apps/api/app/modules/conversation_intelligence/router.py:153::generate_draft_reply",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to review grounded suggested wording, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-047",
+      "Feature": "Approve reply",
+      "Domain": "Messaging",
+      "User job": "Authorize the final message",
+      "source_evidence": "apps/api/app/modules/conversation_intelligence/router.py:190::approve_draft_reply",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to authorize the final message, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-048",
+      "Feature": "Sales action preview",
+      "Domain": "Messaging",
+      "User job": "Review a proposed next action",
+      "source_evidence": "",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to review a proposed next action, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-049",
+      "Feature": "Sales action approval",
+      "Domain": "Messaging",
+      "User job": "Control outbound execution",
+      "source_evidence": "apps/api/app/modules/sales_action/router.py:109::approve_sales_action_endpoint",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to control outbound execution, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-050",
+      "Feature": "Sales action execution",
+      "Domain": "Messaging",
+      "User job": "Execute one authorized action",
+      "source_evidence": "apps/api/app/modules/sales_action/router.py:140::execute_sales_action_endpoint",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to execute one authorized action, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-051",
+      "Feature": "Cancel action",
+      "Domain": "Messaging",
+      "User job": "Stop queued outreach",
+      "source_evidence": "apps/api/app/modules/sales_action/router.py:171::cancel_sales_action_endpoint",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to stop queued outreach, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-052",
+      "Feature": "Followup pause",
+      "Domain": "Followup",
+      "User job": "Respect takeover or buyer requests",
+      "source_evidence": "apps/api/app/modules/sales_action/router.py:225::pause_follow_up_endpoint",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to respect takeover or buyer requests, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-053",
+      "Feature": "Followup resume",
+      "Domain": "Followup",
+      "User job": "Resume only eligible contact",
+      "source_evidence": "apps/api/app/modules/sales_action/router.py:251::resume_follow_up_endpoint",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to resume only eligible contact, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-054",
+      "Feature": "Automation state",
+      "Domain": "Autonomy",
+      "User job": "Inspect automation status",
+      "source_evidence": "apps/api/app/modules/autonomous_loop/router.py:66::get_automation_state",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to inspect automation status, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-055",
+      "Feature": "Automation pause",
+      "Domain": "Autonomy",
+      "User job": "Stop automation immediately",
+      "source_evidence": "apps/api/app/modules/autonomous_loop/router.py:152::pause_automation",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to stop automation immediately, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-056",
+      "Feature": "Human takeover",
+      "Domain": "Autonomy",
+      "User job": "Return control to an agent",
+      "source_evidence": "apps/api/app/modules/autonomous_loop/router.py:207::force_broker_takeover",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to return control to an agent, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-057",
+      "Feature": "Approve pending action",
+      "Domain": "Autonomy",
+      "User job": "Approve a bounded proposed action",
+      "source_evidence": "apps/api/app/modules/autonomous_loop/router.py:249::approve_pending_action",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to approve a bounded proposed action, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-058",
+      "Feature": "Reject pending action",
+      "Domain": "Autonomy",
+      "User job": "Block an unsuitable action",
+      "source_evidence": "apps/api/app/modules/autonomous_loop/router.py:299::reject_pending_action",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to block an unsuitable action, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-059",
+      "Feature": "Dead letter review",
+      "Domain": "Autonomy",
+      "User job": "Investigate stuck automation",
+      "source_evidence": "apps/api/app/modules/autonomous_loop/router.py:414::list_dead_letters",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to investigate stuck automation, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-060",
+      "Feature": "Site visit create",
+      "Domain": "Calendar",
+      "User job": "Book an accountable visit",
+      "source_evidence": "apps/api/app/modules/sales_pipeline/router.py:370::create_site_visit",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to book an accountable visit, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-061",
+      "Feature": "Visit status",
+      "Domain": "Calendar",
+      "User job": "Track visit progression",
+      "source_evidence": "apps/api/app/modules/sales_pipeline/router.py:408::update_site_visit_status",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to track visit progression, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-062",
+      "Feature": "Visit outcome",
+      "Domain": "Calendar",
+      "User job": "Record evidence of attendance",
+      "source_evidence": "apps/api/app/modules/sales_pipeline/router.py:434::record_site_visit_outcome",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to record evidence of attendance, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-063",
+      "Feature": "Buyer confirmation",
+      "Domain": "Calendar",
+      "User job": "Obtain independent buyer confirmation",
+      "source_evidence": "apps/api/app/modules/portal/router.py:178::confirm_appointment",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to obtain independent buyer confirmation, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-064",
+      "Feature": "Offer submission",
+      "Domain": "Deals",
+      "User job": "Record a negotiated offer",
+      "source_evidence": "apps/api/app/modules/deals/controller/deal_controller.py:395::submit_offer",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to record a negotiated offer, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-065",
+      "Feature": "Offer response",
+      "Domain": "Deals",
+      "User job": "Preserve approval or rejection",
+      "source_evidence": "apps/api/app/modules/deals/controller/deal_controller.py:424::respond_to_offer",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to preserve approval or rejection, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-066",
+      "Feature": "Reservation",
+      "Domain": "Deals",
+      "User job": "Hold an available unit safely",
+      "source_evidence": "apps/api/app/modules/deals/controller/deal_controller.py:452::create_reservation",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to hold an available unit safely, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-067",
+      "Feature": "Booking approval",
+      "Domain": "Deals",
+      "User job": "Separate request from confirmed booking",
+      "source_evidence": "apps/api/app/modules/deals/controller/deal_controller.py:490::request_booking_approval",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to separate request from confirmed booking, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-068",
+      "Feature": "Booking confirmation",
+      "Domain": "Deals",
+      "User job": "Verify a booking before reporting it",
+      "source_evidence": "apps/api/app/modules/deals/controller/deal_controller.py:520::approve_and_confirm_booking",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to verify a booking before reporting it, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-069",
+      "Feature": "Commission record",
+      "Domain": "Revenue",
+      "User job": "Record earned commission separately",
+      "source_evidence": "apps/api/app/modules/deals/controller/deal_controller.py:552::record_commission;apps/api/app/modules/inventory/router.py:389::record_commission",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to record earned commission separately, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-070",
+      "Feature": "Commission settlement",
+      "Domain": "Revenue",
+      "User job": "Reconcile collected brokerage",
+      "source_evidence": "apps/api/app/modules/deals/controller/deal_controller.py:593::settle_commission",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to reconcile collected brokerage, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-071",
+      "Feature": "Commission dispute",
+      "Domain": "Revenue",
+      "User job": "Resolve disputed attribution",
+      "source_evidence": "apps/api/app/modules/deals/controller/deal_controller.py:636::dispute_commission",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to resolve disputed attribution, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-072",
+      "Feature": "Commission reversal",
+      "Domain": "Revenue",
+      "User job": "Reverse an invalid settlement",
+      "source_evidence": "apps/api/app/modules/deals/controller/deal_controller.py:666::reverse_settlement",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to reverse an invalid settlement, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-073",
+      "Feature": "Funnel summary",
+      "Domain": "Revenue",
+      "User job": "See conversion denominators",
+      "source_evidence": "apps/api/app/modules/revenue_intelligence/router.py:112::get_funnel_summary;apps/api/app/modules/revenue_intelligence/router_b09.py:153::get_funnel_summary",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to see conversion denominators, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-074",
+      "Feature": "Leakage report",
+      "Domain": "Revenue",
+      "User job": "Inspect at-risk pipeline estimates",
+      "source_evidence": "apps/api/app/modules/revenue_intelligence/router.py:148::get_leakage_report;apps/api/app/modules/revenue_intelligence/router_b09.py:380::get_leakage_report",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to inspect at-risk pipeline estimates, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-075",
+      "Feature": "Outcome summary",
+      "Domain": "Revenue",
+      "User job": "Separate verified outcomes",
+      "source_evidence": "apps/api/app/modules/revenue_intelligence/router.py:188::get_outcome_summary",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to separate verified outcomes, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-076",
+      "Feature": "Action queue",
+      "Domain": "Revenue",
+      "User job": "Choose the next supervised task",
+      "source_evidence": "apps/api/app/modules/revenue_autopilot/router.py:119::get_action_queue_endpoint",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to choose the next supervised task, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-077",
+      "Feature": "Plan catalog",
+      "Domain": "Billing",
+      "User job": "See authoritative prices",
+      "source_evidence": "",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to see authoritative prices, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-078",
+      "Feature": "Subscription create",
+      "Domain": "Billing",
+      "User job": "Purchase a permitted plan",
+      "source_evidence": "apps/api/app/routers/billing.py:343::create_subscription_legacy",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to purchase a permitted plan, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-079",
+      "Feature": "Billing webhook",
+      "Domain": "Billing",
+      "User job": "Reconcile signed payment events",
+      "source_evidence": "apps/api/app/routers/billing.py:322::razorpay_webhook_endpoint",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to reconcile signed payment events, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-080",
+      "Feature": "Account login",
+      "Domain": "Security",
+      "User job": "Authenticate an authorized agent",
+      "source_evidence": "apps/api/app/modules/auth/router.py:167::login",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to authenticate an authorized agent, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-081",
+      "Feature": "Logout revocation",
+      "Domain": "Security",
+      "User job": "Revoke a session immediately",
+      "source_evidence": "apps/api/app/modules/auth/router.py:288::logout",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to revoke a session immediately, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-082",
+      "Feature": "API key rotation",
+      "Domain": "Security",
+      "User job": "Rotate integration access safely",
+      "source_evidence": "apps/api/app/modules/api_keys/controller/api_key_controller.py:47::rotate_api_key",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to rotate integration access safely, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-083",
+      "Feature": "Audit search",
+      "Domain": "Security",
+      "User job": "Explain a sensitive action",
+      "source_evidence": "apps/api/app/modules/audit/controller/audit_controller.py:15::search_audit_logs",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to explain a sensitive action, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-084",
+      "Feature": "Governed export",
+      "Domain": "Security",
+      "User job": "Export only authorized customer records",
+      "source_evidence": "apps/api/app/modules/security/router.py:198::request_governed_export",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to export only authorized customer records, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-085",
+      "Feature": "Account deletion",
+      "Domain": "Security",
+      "User job": "Request scoped account removal",
+      "source_evidence": "apps/api/app/modules/auth/router.py:399::delete_account_me",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to request scoped account removal, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-086",
+      "Feature": "Backup listing",
+      "Domain": "Security",
+      "User job": "Inspect recovery evidence",
+      "source_evidence": "apps/api/app/modules/security/controller/security_controller.py:79::list_backups",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to inspect recovery evidence, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-087",
+      "Feature": "File scan",
+      "Domain": "Security",
+      "User job": "Reject unsafe uploads",
+      "source_evidence": "apps/api/app/modules/security/controller/security_controller.py:58::scan_file_upload",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to reject unsafe uploads, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-088",
+      "Feature": "Market settings",
+      "Domain": "Global",
+      "User job": "Configure a supported jurisdiction",
+      "source_evidence": "",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to configure a supported jurisdiction, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-089",
+      "Feature": "Activation",
+      "Domain": "Onboarding",
+      "User job": "See real activation blockers",
+      "source_evidence": "apps/api/app/modules/onboarding/router.py:120::get_tenant_activation_endpoint",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to see real activation blockers, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-090",
+      "Feature": "Team invitation",
+      "Domain": "Onboarding",
+      "User job": "Assign staff access",
+      "source_evidence": "apps/api/app/modules/onboarding/router.py:269::invite_team_member_endpoint",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to assign staff access, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-091",
+      "Feature": "Readiness",
+      "Domain": "Observability",
+      "User job": "See dependency failure honestly",
+      "source_evidence": "apps/api/app/presentation/api/health.py:45::readiness_check;apps/api/app/presentation/api/health.py:45::readiness_check;apps/api/app/presentation/api/health.py:45::readiness_check;apps/api/app/presentation/api/health.py:45::readiness_check",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to see dependency failure honestly, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-092",
+      "Feature": "Incidents",
+      "Domain": "Observability",
+      "User job": "Investigate service interruptions",
+      "source_evidence": "apps/api/app/modules/incident/controller/incident_controller.py:13::list_incidents",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to investigate service interruptions, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    },
+    {
+      "id": "FEATURE-093",
+      "Feature": "Metrics",
+      "Domain": "Observability",
+      "User job": "Observe reliability and performance",
+      "source_evidence": "apps/api/app/modules/metrics/metrics_controller.py:10::export_prometheus_metrics",
+      "Acceptance test": "Given authorized tenant A and a conflicting tenant B record, when a user attempts to observe reliability and performance, then verify permitted state change and receipt, reject B access, and show a recoverable error on failure."
+    }
+  ],
+  "countries": [
+    {
+      "country_iso": "IN",
+      "country": "India",
+      "region": "Asia",
+      "currency": "INR",
+      "primary_languages": "Hindi;English;state language required (localization proposal)"
+    },
+    {
+      "country_iso": "AE",
+      "country": "United Arab Emirates",
+      "region": "Asia",
+      "currency": "AED",
+      "primary_languages": "Arabic;English (localization proposal)"
+    },
+    {
+      "country_iso": "SG",
+      "country": "Singapore",
+      "region": "Asia",
+      "currency": "SGD",
+      "primary_languages": "English;buyer-preferred language (localization proposal)"
+    },
+    {
+      "country_iso": "US",
+      "country": "United States of America",
+      "region": "Americas",
+      "currency": "USD",
+      "primary_languages": "English;Spanish (localization proposal)"
+    },
+    {
+      "country_iso": "CA",
+      "country": "Canada",
+      "region": "Americas",
+      "currency": "CAD",
+      "primary_languages": "English;French (localization proposal)"
+    },
+    {
+      "country_iso": "GB",
+      "country": "United Kingdom of Great Britain and Northern Ireland",
+      "region": "Europe",
+      "currency": "GBP",
+      "primary_languages": "English (localization proposal)"
+    },
+    {
+      "country_iso": "IE",
+      "country": "Ireland",
+      "region": "Europe",
+      "currency": "EUR",
+      "primary_languages": "English;Irish localization if required (localization proposal)"
+    },
+    {
+      "country_iso": "DE",
+      "country": "Germany",
+      "region": "Europe",
+      "currency": "EUR",
+      "primary_languages": "German (localization proposal)"
+    },
+    {
+      "country_iso": "FR",
+      "country": "France",
+      "region": "Europe",
+      "currency": "EUR",
+      "primary_languages": "French (localization proposal)"
+    },
+    {
+      "country_iso": "ES",
+      "country": "Spain",
+      "region": "Europe",
+      "currency": "EUR",
+      "primary_languages": "Spanish;regional buyer language (localization proposal)"
+    },
+    {
+      "country_iso": "NL",
+      "country": "Netherlands (Kingdom of the)",
+      "region": "Europe",
+      "currency": "EUR",
+      "primary_languages": "Dutch;English (localization proposal)"
+    },
+    {
+      "country_iso": "PL",
+      "country": "Poland",
+      "region": "Europe",
+      "currency": "PLN",
+      "primary_languages": "Polish (localization proposal)"
+    },
+    {
+      "country_iso": "PT",
+      "country": "Portugal",
+      "region": "Europe",
+      "currency": "EUR",
+      "primary_languages": "Portuguese (localization proposal)"
+    },
+    {
+      "country_iso": "AU",
+      "country": "Australia",
+      "region": "Oceania",
+      "currency": "AUD",
+      "primary_languages": "English (localization proposal)"
+    },
+    {
+      "country_iso": "NZ",
+      "country": "New Zealand",
+      "region": "Oceania",
+      "currency": "NZD",
+      "primary_languages": "English;buyer-preferred language (localization proposal)"
+    },
+    {
+      "country_iso": "MY",
+      "country": "Malaysia",
+      "region": "Asia",
+      "currency": "MYR",
+      "primary_languages": "Malay;English;buyer-preferred language (localization proposal)"
+    },
+    {
+      "country_iso": "PH",
+      "country": "Philippines",
+      "region": "Asia",
+      "currency": "PHP",
+      "primary_languages": "Filipino;English (localization proposal)"
+    },
+    {
+      "country_iso": "JP",
+      "country": "Japan",
+      "region": "Asia",
+      "currency": "JPY",
+      "primary_languages": "Japanese (localization proposal)"
+    },
+    {
+      "country_iso": "KR",
+      "country": "Republic of Korea",
+      "region": "Asia",
+      "currency": "KRW",
+      "primary_languages": "Korean (localization proposal)"
+    },
+    {
+      "country_iso": "BR",
+      "country": "Brazil",
+      "region": "Americas",
+      "currency": "BRL",
+      "primary_languages": "Portuguese (localization proposal)"
+    },
+    {
+      "country_iso": "ZA",
+      "country": "South Africa",
+      "region": "Africa",
+      "currency": "ZAR",
+      "primary_languages": "English;buyer-preferred local language (localization proposal)"
+    },
+    {
+      "country_iso": "SA",
+      "country": "Saudi Arabia",
+      "region": "Asia",
+      "currency": "SAR",
+      "primary_languages": "Arabic;English (localization proposal)"
+    },
+    {
+      "country_iso": "BH",
+      "country": "Bahrain",
+      "region": "Asia",
+      "currency": "BHD",
+      "primary_languages": "Arabic;English (localization proposal)"
+    },
+    {
+      "country_iso": "QA",
+      "country": "Qatar",
+      "region": "Asia",
+      "currency": "QAR",
+      "primary_languages": "Arabic;English (localization proposal)"
+    },
+    {
+      "country_iso": "OM",
+      "country": "Oman",
+      "region": "Asia",
+      "currency": "OMR",
+      "primary_languages": "Arabic;English (localization proposal)"
+    }
+  ]
+}

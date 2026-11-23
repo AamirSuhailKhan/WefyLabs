@@ -1,0 +1,98 @@
+{
+  "review_date": "2026-11-23",
+  "workbook": "outputs/wefylabs-v6-20261123-51cb9a8/feature_truth.xlsx",
+  "workbook_sha256": "a33fd36583b9d445989953643ebd76327e382649bf084c5149d12ade50a3498e",
+  "source_sha256": "14be1e12c242d63a19b42351652f7a13547829431c43a03fdf98382ee8a95638",
+  "features": 122,
+  "publisher_product_records": 33,
+  "selected_country_entries": 25,
+  "decision_grade_countries": 0,
+  "m49_directory_entries": 248,
+  "formula_recalculation_and_input_restore": true,
+  "export_file_checks": [
+    "5 sheets",
+    "122 source-bound feature IDs",
+    "122 blank validated review inputs",
+    "formula presence and cached count values",
+    "0 error-typed cells",
+    "4 bounded filter tables",
+    "row/column freeze panes",
+    "numeric typed dates",
+    "248 text M49 codes preserve zeros",
+    "no macros or external workbook links"
+  ],
+  "visual_review": "16representative rendered regions across5sheets, all horizontal evidence/source sections and new unavailable rows; not every row or native Excel",
+  "observations": [
+    "Readable headers/body and wrapped source limits in inspected regions",
+    "Missing proof remains visible and amber review controls are blank",
+    "M49zero padding corrected while exported values remain text",
+    "No clipped required content observed in inspected regions"
+  ],
+  "native_excel_acceptance": false,
+  "images": [
+    {
+      "file": "competitors-opening.png",
+      "sha256": "6320c956c58e73df9053ca8413347adce6ce8ed631e4df5c72800d0bb16c2483"
+    },
+    {
+      "file": "competitors-proof.png",
+      "sha256": "dcba3a9899a22caa84b7fc859a83ff1ecb416baeacb292490dbd91205bbd9956"
+    },
+    {
+      "file": "competitors-scope.png",
+      "sha256": "5383ec1972647f261276e578690cd229bb31e10e105d42a8ca0e470aa14b2061"
+    },
+    {
+      "file": "countries-opening.png",
+      "sha256": "48a40944a5db5d4673bd8bc5a5b82030f52ddede9f66557208664d6c213bddf2"
+    },
+    {
+      "file": "countries-sources.png",
+      "sha256": "c86218c4d024594adc68f8f27e82d9e5c01db33552968c477c32375eb24fd6b5"
+    },
+    {
+      "file": "countries-unknowns.png",
+      "sha256": "2009a5f19fbea7e3df830df4c951ae6d0d50ab323858dac145ea0f4dfb92a7d1"
+    },
+    {
+      "file": "directory-limits.png",
+      "sha256": "0cb47cc58c83436033aef10ec51dc0559c774ef1056946a3923bac4d103cd8e5"
+    },
+    {
+      "file": "directory-opening.png",
+      "sha256": "483c9810b94ec67a87ef89e60a7de64b96e976898fa2eda71685453d80073481"
+    },
+    {
+      "file": "features-effort.png",
+      "sha256": "b268b034492ad9b46f1e42cb764818a82b427244038b11a2f5619dd81714d5c2"
+    },
+    {
+      "file": "features-evidence.png",
+      "sha256": "a534ab507948788a0ef6eb0fa804ae869745ba8f86e476de7ae4b93ebc880140"
+    },
+    {
+      "file": "features-opening.png",
+      "sha256": "b293aa06389bdcc99d158b837e28f172e555732b811fc5aa3df343d4a3062747"
+    },
+    {
+      "file": "features-review.png",
+      "sha256": "31c1dd39c35195b91d395a15ae29900e07c22ccc1ae28f53f7c08d55e361ab64"
+    },
+    {
+      "file": "features-tail-evidence.png",
+      "sha256": "a9588b0635615d370bb9dab260d7a9049d70b979430d85955b6e135b02418b8a"
+    },
+    {
+      "file": "features-tail-review.png",
+      "sha256": "2a7e695a844384730faefd425e08af07fc5b4bc436c48c083e0284541f653c80"
+    },
+    {
+      "file": "features-tail.png",
+      "sha256": "1619b82efb6caf4678df1a78f9ae2f37ee22d45a2e617a7a1a23200204880ef8"
+    },
+    {
+      "file": "summary.png",
+      "sha256": "3ec71b67edad36aeeb7195d66933f545f81fdba7c5bd96052d0626892d3a6869"
+    }
+  ]
+}

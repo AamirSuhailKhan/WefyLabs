@@ -1,0 +1,21 @@
+{
+  "file": "outputs/wefylabs-v6-20261123-51cb9a8/feature_truth.xlsx",
+  "bytes": 81521,
+  "sha256": "a33fd36583b9d445989953643ebd76327e382649bf084c5149d12ade50a3498e",
+  "features": 122,
+  "competitors": 33,
+  "selected_countries": 25,
+  "decision_grade_countries": 0,
+  "formulas_recalculated": true,
+  "review_input_perturbation_and_restore": true,
+  "m49_directory_entries": 248,
+  "complete_iso_directory": false,
+  "render_regions": 16,
+  "source_commit": "27533335d3795b4dbabd05fb9e77898c5b1639fc",
+  "source_sha256": "14be1e12c242d63a19b42351652f7a13547829431c43a03fdf98382ee8a95638",
+  "limits": [
+    "No native Excel acceptance claimed",
+    "Visual QA required after rendering",
+    "Research and runtime gaps remain explicit"
+  ]
+}
