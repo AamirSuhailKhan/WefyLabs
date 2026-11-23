@@ -452,6 +452,17 @@ class UnitService:
             and unit.booked_by_deal_id != deal_id):
             raise HTTPException(409, "Booking belongs to another deal")
 
+        if unit.inventory_status == UnitInventoryStatus.RESERVED and to_status in {
+            UnitInventoryStatus.RESERVED, UnitInventoryStatus.BOOKED,
+            UnitInventoryStatus.ALLOCATED, UnitInventoryStatus.SOLD,
+        }:
+            expiry = unit.reservation_expires_at
+            if expiry is not None and expiry.tzinfo is None and self.db.get_bind().dialect.name == 'sqlite':
+                # sqlite drops offsets from this UTC-only application timestamp.
+                expiry = expiry.replace(tzinfo=timezone.utc)
+            if expiry is None or expiry.tzinfo is None or expiry <= datetime.now(timezone.utc):
+                raise HTTPException(409, "Reservation expired or expiry is unknown; release or review it before a new action")
+
         metadata = None
         if to_status == UnitInventoryStatus.RESERVED:
             request = dict(organization_id=str(org_id), unit_id=str(unit_id), project_id=str(project_id),
@@ -804,57 +815,51 @@ class InventorySnapshotService:
     def __init__(self, db: AsyncSession):
         self.db = db
 
-    async def materialize_snapshot(self, org_id: uuid.UUID, project_id: uuid.UUID) -> InventoryAvailabilitySnapshot:
+    async def materialize_snapshot(self, org_id: uuid.UUID, project_id: uuid.UUID,
+        *, include_price_range: bool = True) -> InventoryAvailabilitySnapshot:
+        """Record one scoped count observation; expiry release requests counts only.
+
+        Legacy financial roll-up callers remain a separate currency-truth audit.
         """
-        Build and persist a fresh InventoryAvailabilitySnapshot for a project.
-        This is called after any unit status transition.
-        """
-        # Aggregate by status
-        rows = (await self.db.execute(
-            select(
-                ProjectUnit.inventory_status,
-                func.count(ProjectUnit.id).label("cnt")
-            ).where(
-                and_(ProjectUnit.project_id == project_id,
-                     ProjectUnit.deleted_at.is_(None))
-            ).group_by(ProjectUnit.inventory_status)
-        )).all()
-        status_map = {r.inventory_status: r.cnt for r in rows}
+        project = await self.db.scalar(select(RealEstateProject.id).where(
+            RealEstateProject.id == project_id, RealEstateProject.organization_id == org_id,
+            RealEstateProject.deleted_at.is_(None)))
+        if project is None:
+            raise HTTPException(404, "Project unavailable")
+        # Derive both views from the same statement/snapshot, including malformed
+        # historical unit-parent associations only when their organization matches.
+        rows = (await self.db.execute(select(ProjectUnit.unit_type, ProjectUnit.inventory_status,
+            func.count(ProjectUnit.id).label("cnt")).where(ProjectUnit.project_id == project_id,
+                ProjectUnit.organization_id == org_id, ProjectUnit.deleted_at.is_(None))
+            .group_by(ProjectUnit.unit_type, ProjectUnit.inventory_status))).all()
+        by_type: Dict = {}
+        status_map: Dict = {}
+        for row in rows:
+            by_type.setdefault(row.unit_type, {})[row.inventory_status] = row.cnt
+            status_map[row.inventory_status] = status_map.get(row.inventory_status, 0) + row.cnt
         total = sum(status_map.values())
 
-        # Aggregate by unit_type
-        type_rows = (await self.db.execute(
-            select(
-                ProjectUnit.unit_type,
-                ProjectUnit.inventory_status,
-                func.count(ProjectUnit.id).label("cnt")
-            ).where(
-                and_(ProjectUnit.project_id == project_id,
-                     ProjectUnit.deleted_at.is_(None))
-            ).group_by(ProjectUnit.unit_type, ProjectUnit.inventory_status)
-        )).all()
-        by_type: Dict = {}
-        for r in type_rows:
-            by_type.setdefault(r.unit_type, {})[r.inventory_status] = r.cnt
-
-        # Price range of available units
-        price_row = (await self.db.execute(
-            select(
-                func.min(ProjectUnit.total_price).label("min_p"),
-                func.max(ProjectUnit.total_price).label("max_p"),
-            ).where(
-                and_(ProjectUnit.project_id == project_id,
-                     ProjectUnit.inventory_status == UnitInventoryStatus.AVAILABLE,
-                     ProjectUnit.deleted_at.is_(None))
-            )
-        )).one_or_none()
         price_range = None
-        if price_row and price_row.min_p is not None:
-            price_range = {
-                "min": float(price_row.min_p),
-                "max": float(price_row.max_p),
-                "currency": "INR",  # TODO: pull from project
-            }
+        if include_price_range:
+            # Price range of available units
+            price_row = (await self.db.execute(
+                select(
+                    func.min(ProjectUnit.total_price).label("min_p"),
+                    func.max(ProjectUnit.total_price).label("max_p"),
+                ).where(
+                    and_(ProjectUnit.project_id == project_id,
+                         ProjectUnit.organization_id == org_id,
+                         ProjectUnit.inventory_status == UnitInventoryStatus.AVAILABLE,
+                         ProjectUnit.deleted_at.is_(None))
+                )
+            )).one_or_none()
+            price_range = None
+            if price_row and price_row.min_p is not None:
+                price_range = {
+                    "min": float(price_row.min_p),
+                    "max": float(price_row.max_p),
+                    "currency": "INR",  # TODO: pull from project
+                }
 
         snapshot = InventoryAvailabilitySnapshot(
             organization_id=org_id,

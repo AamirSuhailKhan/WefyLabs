@@ -1,6 +1,6 @@
 # V6 quality gates
 
-L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED.18November2026:381combined PG and114related backend pass on matching source7fef1ff1. Older complete9eac405baseline:3881pass/7fail/44skip; all7named fixtures pass in the current related selection. Current complete backend and wider release requirements remainOPEN.
+L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED.23 November 2026:395combined PG and29related inventory/security tests pass on sourcec20eabf2. Earlier114related action tests passed on7fef1ff1. Older complete9eac405baseline:3881pass/7fail/44skip; all7named fixtures passed in the later action selection. Current complete backend and wider release requirements remainOPEN.
 
 | Gate | Scope | Evidence state | Gate | Actual result / command | Artifact | Residual risk / next proof |
 |---|---|---|---|---|---|---|
@@ -11,7 +11,7 @@ L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED.18November2026:381combined PG and114rela
 | G05 | All-path STOP/consent | PARTIAL | OPEN | Signed STOP, queued manual suppression, claim-gap STOP and restart pass | [evidence/send-fence-crash-v2.json](evidence/send-fence-crash-v2.json) | Remaining legacy send/notification entry points and policy adapters require audit |
 | G06 | Provider/receipt contracts | PARTIAL | OPEN | Selected adapter readiness, known429retry and uncertain503no-repeat checks pass in23approval tests | [evidence/persisted-policy-after.json](evidence/persisted-policy-after.json) | Mock/simulated transport only; live accounts external |
 | G07 | PostgreSQL migrations/parity | PARTIAL | OPEN |0062fresh/empty/legacy preservation/populated guard;413models/414tables | [MIGRATION_AND_ROLLBACK.md](MIGRATION_AND_ROLLBACK.md) |490remaining differences/default review remain open |
-| G08 | Visit/unit races | PARTIAL | OPEN | Calendar and unit last-capacity races;17expanded unit PG cases pass | [WORKLOG.md](WORKLOG.md) | Reservation expiry cleanup and booking compensation remain open |
+| G08 | Visit/unit races | PARTIAL | OPEN | Calendar and unit last-capacity races;17expanded unit PG cases pass | [WORKLOG.md](WORKLOG.md) | Scoped expiry API passes14PG cases; scheduled worker/review UI and commercial/booking compensation remain open |
 | G09 | Entitlements/quotas | PARTIAL | OPEN | Atomic request/currency model budgets and aggregate export; replay/races/revocation verified locally | [MODEL_BUDGET_CONTRACT.md](MODEL_BUDGET_CONTRACT.md) | Other HTTP/provider/export callers and reconciliation UX remain open |
 | G10 | Outcome evidence | PARTIAL | OPEN | One-use response tokens, append-only corrections and dispute logic verified; simulation excluded | [WORKLOG.md](WORKLOG.md) | Buyer self-report is not independent attendance; physical evidence remains UNKNOWN |
 | G11 | Frontend/browser workflow | TEST_VERIFIED | PASS scoped |26prior production-browser checks;130frontend specs/typecheck/lint/build pass | [evidence/recovery-browser.json](evidence/recovery-browser.json) | Synthetic only; fresh source rehearsal and wider app remain open |

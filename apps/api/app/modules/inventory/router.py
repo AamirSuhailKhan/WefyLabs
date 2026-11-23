@@ -234,6 +234,21 @@ async def list_units(
     }
 
 
+class ReservationExpiryRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    limit: int = Field(default=50, strict=True, ge=1, le=100)
+
+
+@inventory_router.post("/reservations/release-expired", summary="Release eligible expired inventory holds")
+async def release_expired_reservations(data: ReservationExpiryRequest,
+    response: Response, broker: Broker = Depends(get_current_broker), db: AsyncSession = Depends(get_db)):
+    from app.modules.inventory.reservation_expiry import ReservationExpiryService
+    result = await ReservationExpiryService(db).release_expired(_org(broker), _bid(broker), limit=data.limit)
+    await db.commit()
+    response.headers["Cache-Control"] = "no-store"
+    return result
+
+
 class UnitTransitionRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     to_status: str

@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="27.230" timestamp="2026-11-23T14:55:08.942458+05:30" hostname="LAPTOP-MCIDT71B"><testcase classname="tests.test_part19_inventory_concurrency" name="test_idempotent_reservation_replay" time="24.901" /></testsuite></testsuites>

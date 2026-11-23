@@ -1,0 +1,28 @@
+{
+  "commit_sha": "90926372ab36ab6e16846e9598ee0fb70aec89cb",
+  "source_sha256": "c20eabf246b3131495c661f1a8d63e9324dfd146860fb7d6ab1e8afe64fb47fd",
+  "run_at_utc": "2026-11-23T09:27:40.963883+00:00",
+  "successful": true,
+  "services": [
+    {
+      "container": "wefylabs-v6-pg-79917495",
+      "owned_label_matches": true,
+      "running": true,
+      "binding": "127.0.0.1:53928",
+      "loopback_only": true
+    },
+    {
+      "container": "wefylabs-v6-redis-79917495",
+      "owned_label_matches": true,
+      "running": true,
+      "binding": "127.0.0.1:53929",
+      "loopback_only": true
+    }
+  ],
+  "database_head": "0062_unknown_cost_evidence",
+  "database_tables": 414,
+  "scope": "Existing owned synthetic containers resumed after local Docker Desktop startup; no replacement, reset or external account",
+  "limits": [
+    "Readiness and ownership only; not a table-content fingerprint, crash-recovery or offsite durability proof"
+  ]
+}
