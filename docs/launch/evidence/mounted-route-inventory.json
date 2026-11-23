@@ -1,10 +1,10 @@
 {
-  "commit_sha": "5d02626e4434ccb3dfed2ed5ac9b15abc5dbc275",
-  "source_sha256": "fe83cb9ea51850be811fc974ae0ce6a4fc460fa71007fac36927c44aa0973d1c",
-  "run_at_utc": "2026-11-09T15:19:11.628432+00:00",
+  "commit_sha": "51cb9a82414b35ca95a2db14479ada14b40c7ddc",
+  "source_sha256": "14be1e12c242d63a19b42351652f7a13547829431c43a03fdf98382ee8a95638",
+  "run_at_utc": "2026-11-23T16:16:19.397612+00:00",
   "fastapi_version": "0.139.2",
-  "route_method_count": 1073,
-  "distinct_method_paths": 1073,
+  "route_method_count": 1074,
+  "distinct_method_paths": 1074,
   "duplicate_method_paths": {},
   "routes": [
     {
@@ -2770,10 +2770,10 @@
     },
     {
       "order": 222,
-      "method": "POST",
-      "path": "/api/v1/enrichment/enrich/{lead_id}",
-      "endpoint": "app.modules.enrichment.router.enrich_lead_endpoint",
-      "source": "apps/api/app/modules/enrichment/router.py:48",
+      "method": "GET",
+      "path": "/api/v1/enrichment/profile/{lead_id}",
+      "endpoint": "app.modules.enrichment.router.unavailable_lead_enrichment",
+      "source": "apps/api/app/modules/enrichment/router.py:22",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -2784,10 +2784,10 @@
     },
     {
       "order": 223,
-      "method": "GET",
-      "path": "/api/v1/enrichment/profile/{lead_id}",
-      "endpoint": "app.modules.enrichment.router.get_enriched_profile",
-      "source": "apps/api/app/modules/enrichment/router.py:79",
+      "method": "POST",
+      "path": "/api/v1/enrichment/replay/{lead_id}",
+      "endpoint": "app.modules.enrichment.router.unavailable_lead_enrichment",
+      "source": "apps/api/app/modules/enrichment/router.py:22",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -2799,9 +2799,9 @@
     {
       "order": 224,
       "method": "POST",
-      "path": "/api/v1/enrichment/replay/{lead_id}",
-      "endpoint": "app.modules.enrichment.router.replay_enrichment",
-      "source": "apps/api/app/modules/enrichment/router.py:137",
+      "path": "/api/v1/enrichment/enrich/{lead_id}",
+      "endpoint": "app.modules.enrichment.router.unavailable_lead_enrichment",
+      "source": "apps/api/app/modules/enrichment/router.py:22",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -2814,8 +2814,8 @@
       "order": 225,
       "method": "GET",
       "path": "/api/v1/enrichment/metrics",
-      "endpoint": "app.modules.enrichment.router.get_enrichment_metrics",
-      "source": "apps/api/app/modules/enrichment/router.py:167",
+      "endpoint": "app.modules.enrichment.router.unavailable_enrichment_metrics",
+      "source": "apps/api/app/modules/enrichment/router.py:29",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -3263,7 +3263,7 @@
       "method": "GET",
       "path": "/api/v1/ai-agent/v1/channels",
       "endpoint": "app.modules.ai_agent.router.list_supported_channels",
-      "source": "apps/api/app/modules/ai_agent/router.py:524",
+      "source": "apps/api/app/modules/ai_agent/router.py:527",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -3277,7 +3277,7 @@
       "method": "GET",
       "path": "/api/v1/ai-agent/v1/sessions/{session_id}/shortlist",
       "endpoint": "app.modules.ai_agent.router.get_session_shortlist",
-      "source": "apps/api/app/modules/ai_agent/router.py:552",
+      "source": "apps/api/app/modules/ai_agent/router.py:555",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -3291,7 +3291,7 @@
       "method": "POST",
       "path": "/api/v1/ai-agent/v1/sessions/{session_id}/shortlist",
       "endpoint": "app.modules.ai_agent.router.add_to_session_shortlist",
-      "source": "apps/api/app/modules/ai_agent/router.py:571",
+      "source": "apps/api/app/modules/ai_agent/router.py:574",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -3305,7 +3305,7 @@
       "method": "GET",
       "path": "/api/v1/ai-agent/v1/sessions/{session_id}/comparison",
       "endpoint": "app.modules.ai_agent.router.compare_session_properties",
-      "source": "apps/api/app/modules/ai_agent/router.py:596",
+      "source": "apps/api/app/modules/ai_agent/router.py:599",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -3319,7 +3319,7 @@
       "method": "GET",
       "path": "/api/v1/ai-agent/v1/slots/{organization_id}",
       "endpoint": "app.modules.ai_agent.router.get_viewing_slots",
-      "source": "apps/api/app/modules/ai_agent/router.py:616",
+      "source": "apps/api/app/modules/ai_agent/router.py:619",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -3333,7 +3333,7 @@
       "method": "POST",
       "path": "/api/v1/ai-agent/v1/agent/turn",
       "endpoint": "app.modules.ai_agent.router.execute_agent_turn",
-      "source": "apps/api/app/modules/ai_agent/router.py:684",
+      "source": "apps/api/app/modules/ai_agent/router.py:687",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -3347,7 +3347,7 @@
       "method": "POST",
       "path": "/api/v1/ai-agent/v1/agent/propose-action",
       "endpoint": "app.modules.ai_agent.router.propose_next_action",
-      "source": "apps/api/app/modules/ai_agent/router.py:705",
+      "source": "apps/api/app/modules/ai_agent/router.py:708",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -3361,7 +3361,7 @@
       "method": "POST",
       "path": "/api/v1/ai-agent/v1/agent/execute-action",
       "endpoint": "app.modules.ai_agent.router.execute_governed_action",
-      "source": "apps/api/app/modules/ai_agent/router.py:726",
+      "source": "apps/api/app/modules/ai_agent/router.py:729",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -3375,7 +3375,7 @@
       "method": "POST",
       "path": "/api/v1/ai-agent/v1/agent/handoff",
       "endpoint": "app.modules.ai_agent.router.request_agent_handoff",
-      "source": "apps/api/app/modules/ai_agent/router.py:766",
+      "source": "apps/api/app/modules/ai_agent/router.py:770",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -3389,7 +3389,7 @@
       "method": "POST",
       "path": "/api/v1/ai-agent/v1/agent/pause",
       "endpoint": "app.modules.ai_agent.router.pause_agent",
-      "source": "apps/api/app/modules/ai_agent/router.py:786",
+      "source": "apps/api/app/modules/ai_agent/router.py:790",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -3403,7 +3403,7 @@
       "method": "POST",
       "path": "/api/v1/ai-agent/v1/agent/resume",
       "endpoint": "app.modules.ai_agent.router.resume_agent",
-      "source": "apps/api/app/modules/ai_agent/router.py:805",
+      "source": "apps/api/app/modules/ai_agent/router.py:809",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -3417,7 +3417,7 @@
       "method": "GET",
       "path": "/api/v1/ai-agent/v1/agent/state",
       "endpoint": "app.modules.ai_agent.router.get_agent_state",
-      "source": "apps/api/app/modules/ai_agent/router.py:823",
+      "source": "apps/api/app/modules/ai_agent/router.py:827",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -3431,7 +3431,7 @@
       "method": "GET",
       "path": "/api/v1/ai-agent/v1/agent/trace",
       "endpoint": "app.modules.ai_agent.router.get_agent_traces",
-      "source": "apps/api/app/modules/ai_agent/router.py:857",
+      "source": "apps/api/app/modules/ai_agent/router.py:861",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -5033,8 +5033,13 @@
       "method": "GET",
       "path": "/api/v1/scale/metrics",
       "endpoint": "app.presentation.api.v1.scaling_benchmarks.get_scaling_metrics",
-      "source": "apps/api/app/presentation/api/v1/scaling_benchmarks.py:34",
-      "dependencies": [],
+      "source": "apps/api/app/presentation/api/v1/scaling_benchmarks.py:26",
+      "dependencies": [
+        "app.database.get_db",
+        "app.dependencies.get_current_broker",
+        "app.dependencies.require_super_admin",
+        "fastapi.security.http.HTTPBearer"
+      ],
       "include_in_schema": true
     },
     {
@@ -5042,10 +5047,11 @@
       "method": "POST",
       "path": "/api/v1/scale/load-test",
       "endpoint": "app.presentation.api.v1.scaling_benchmarks.execute_load_test_simulation",
-      "source": "apps/api/app/presentation/api/v1/scaling_benchmarks.py:50",
+      "source": "apps/api/app/presentation/api/v1/scaling_benchmarks.py:32",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
+        "app.dependencies.require_super_admin",
         "fastapi.security.http.HTTPBearer"
       ],
       "include_in_schema": true
@@ -5181,7 +5187,7 @@
       "method": "GET",
       "path": "/api/v1/super-admin/overview",
       "endpoint": "app.presentation.api.v1.super_admin.get_super_admin_operations_overview",
-      "source": "apps/api/app/presentation/api/v1/super_admin.py:67",
+      "source": "apps/api/app/presentation/api/v1/super_admin.py:63",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -5195,7 +5201,7 @@
       "method": "GET",
       "path": "/api/v1/super-admin/ai-observability",
       "endpoint": "app.presentation.api.v1.super_admin.get_ai_observability_metrics",
-      "source": "apps/api/app/presentation/api/v1/super_admin.py:110",
+      "source": "apps/api/app/presentation/api/v1/super_admin.py:84",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -5209,7 +5215,7 @@
       "method": "GET",
       "path": "/api/v1/super-admin/incidents",
       "endpoint": "app.presentation.api.v1.super_admin.list_active_incidents",
-      "source": "apps/api/app/presentation/api/v1/super_admin.py:127",
+      "source": "apps/api/app/presentation/api/v1/super_admin.py:96",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -5223,7 +5229,7 @@
       "method": "POST",
       "path": "/api/v1/super-admin/impersonate",
       "endpoint": "app.presentation.api.v1.super_admin.impersonate_broker_account",
-      "source": "apps/api/app/presentation/api/v1/super_admin.py:146",
+      "source": "apps/api/app/presentation/api/v1/super_admin.py:101",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -5237,7 +5243,7 @@
       "method": "POST",
       "path": "/api/v1/super-admin/maintenance-mode",
       "endpoint": "app.presentation.api.v1.super_admin.toggle_global_maintenance_mode",
-      "source": "apps/api/app/presentation/api/v1/super_admin.py:162",
+      "source": "apps/api/app/presentation/api/v1/super_admin.py:106",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -5847,10 +5853,11 @@
       "method": "GET",
       "path": "/api/v1/bi/executive-summary",
       "endpoint": "app.presentation.api.v1.bi.get_executive_summary_endpoint",
-      "source": "apps/api/app/presentation/api/v1/bi.py:15",
+      "source": "apps/api/app/presentation/api/v1/bi.py:18",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
+        "app.dependencies.get_current_tenant",
         "fastapi.security.http.HTTPBearer"
       ],
       "include_in_schema": true
@@ -5860,10 +5867,11 @@
       "method": "POST",
       "path": "/api/v1/bi/ask-nl-query",
       "endpoint": "app.presentation.api.v1.bi.ask_natural_language_analytics_endpoint",
-      "source": "apps/api/app/presentation/api/v1/bi.py:40",
+      "source": "apps/api/app/presentation/api/v1/bi.py:31",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
+        "app.dependencies.get_current_tenant",
         "fastapi.security.http.HTTPBearer"
       ],
       "include_in_schema": true
@@ -6083,7 +6091,7 @@
       "method": "GET",
       "path": "/api/v1/billing/admin/overview/{organization_id}",
       "endpoint": "app.modules.billing.routers.admin_router.get_tenant_billing_overview",
-      "source": "apps/api/app/modules/billing/routers/admin_router.py:72",
+      "source": "apps/api/app/modules/billing/routers/admin_router.py:71",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -6097,7 +6105,7 @@
       "method": "POST",
       "path": "/api/v1/billing/admin/credits",
       "endpoint": "app.modules.billing.routers.admin_router.admin_issue_credit",
-      "source": "apps/api/app/modules/billing/routers/admin_router.py:128",
+      "source": "apps/api/app/modules/billing/routers/admin_router.py:127",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -6111,7 +6119,7 @@
       "method": "POST",
       "path": "/api/v1/billing/admin/reconcile/{organization_id}",
       "endpoint": "app.modules.billing.routers.admin_router.admin_trigger_reconciliation",
-      "source": "apps/api/app/modules/billing/routers/admin_router.py:161",
+      "source": "apps/api/app/modules/billing/routers/admin_router.py:160",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -6125,7 +6133,7 @@
       "method": "GET",
       "path": "/api/v1/billing/admin/unit-economics/{organization_id}",
       "endpoint": "app.modules.billing.routers.admin_router.admin_get_unit_economics",
-      "source": "apps/api/app/modules/billing/routers/admin_router.py:177",
+      "source": "apps/api/app/modules/billing/routers/admin_router.py:176",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -6139,7 +6147,7 @@
       "method": "GET",
       "path": "/api/v1/billing/admin/health",
       "endpoint": "app.modules.billing.routers.admin_router.get_billing_system_health",
-      "source": "apps/api/app/modules/billing/routers/admin_router.py:225",
+      "source": "apps/api/app/modules/billing/routers/admin_router.py:234",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -9232,7 +9240,7 @@
       "method": "GET",
       "path": "/api/v1/leads/{lead_id}/recommendations",
       "endpoint": "app.modules.property_recommendation.router.get_lead_recommendations_endpoint",
-      "source": "apps/api/app/modules/property_recommendation/router.py:42",
+      "source": "apps/api/app/modules/property_recommendation/router.py:41",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -9246,7 +9254,7 @@
       "method": "POST",
       "path": "/api/v1/leads/{lead_id}/recommendations/generate",
       "endpoint": "app.modules.property_recommendation.router.generate_lead_recommendations_endpoint",
-      "source": "apps/api/app/modules/property_recommendation/router.py:71",
+      "source": "apps/api/app/modules/property_recommendation/router.py:70",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -9260,7 +9268,7 @@
       "method": "POST",
       "path": "/api/v1/leads/{lead_id}/recommendations/refresh",
       "endpoint": "app.modules.property_recommendation.router.refresh_lead_recommendations_endpoint",
-      "source": "apps/api/app/modules/property_recommendation/router.py:101",
+      "source": "apps/api/app/modules/property_recommendation/router.py:100",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -9274,7 +9282,7 @@
       "method": "GET",
       "path": "/api/v1/leads/{lead_id}/recommendations/{recommendation_id}",
       "endpoint": "app.modules.property_recommendation.router.get_single_recommendation_endpoint",
-      "source": "apps/api/app/modules/property_recommendation/router.py:129",
+      "source": "apps/api/app/modules/property_recommendation/router.py:128",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -9288,7 +9296,7 @@
       "method": "POST",
       "path": "/api/v1/leads/{lead_id}/recommendations/{recommendation_id}/feedback",
       "endpoint": "app.modules.property_recommendation.router.record_recommendation_feedback_endpoint",
-      "source": "apps/api/app/modules/property_recommendation/router.py:154",
+      "source": "apps/api/app/modules/property_recommendation/router.py:153",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -9302,7 +9310,7 @@
       "method": "GET",
       "path": "/api/v1/leads/{lead_id}/matches",
       "endpoint": "app.modules.property_recommendation.router.get_lead_property_matches_endpoint",
-      "source": "apps/api/app/modules/property_recommendation/router.py:194",
+      "source": "apps/api/app/modules/property_recommendation/router.py:193",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -9316,7 +9324,7 @@
       "method": "GET",
       "path": "/api/v1/leads/{lead_id}/property-matches",
       "endpoint": "app.modules.property_recommendation.router.get_lead_property_matches_endpoint",
-      "source": "apps/api/app/modules/property_recommendation/router.py:194",
+      "source": "apps/api/app/modules/property_recommendation/router.py:193",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -9330,7 +9338,7 @@
       "method": "GET",
       "path": "/api/v1/properties/{property_id}/matches",
       "endpoint": "app.modules.property_recommendation.router.get_property_lead_matches_endpoint",
-      "source": "apps/api/app/modules/property_recommendation/router.py:240",
+      "source": "apps/api/app/modules/property_recommendation/router.py:239",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -9344,7 +9352,7 @@
       "method": "GET",
       "path": "/api/v1/properties/{property_id}/lead-matches",
       "endpoint": "app.modules.property_recommendation.router.get_property_lead_matches_endpoint",
-      "source": "apps/api/app/modules/property_recommendation/router.py:240",
+      "source": "apps/api/app/modules/property_recommendation/router.py:239",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -9358,7 +9366,7 @@
       "method": "POST",
       "path": "/api/v1/matches/shortlist",
       "endpoint": "app.modules.property_recommendation.router.shortlist_match_endpoint",
-      "source": "apps/api/app/modules/property_recommendation/router.py:275",
+      "source": "apps/api/app/modules/property_recommendation/router.py:274",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -9372,7 +9380,7 @@
       "method": "POST",
       "path": "/api/v1/matches/recommend",
       "endpoint": "app.modules.property_recommendation.router.recommend_match_endpoint",
-      "source": "apps/api/app/modules/property_recommendation/router.py:296",
+      "source": "apps/api/app/modules/property_recommendation/router.py:295",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -9386,7 +9394,7 @@
       "method": "POST",
       "path": "/api/v1/matches/feedback",
       "endpoint": "app.modules.property_recommendation.router.record_match_feedback_endpoint",
-      "source": "apps/api/app/modules/property_recommendation/router.py:317",
+      "source": "apps/api/app/modules/property_recommendation/router.py:316",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -9400,7 +9408,7 @@
       "method": "POST",
       "path": "/api/v1/matches/compare",
       "endpoint": "app.modules.property_recommendation.router.compare_matched_properties_endpoint",
-      "source": "apps/api/app/modules/property_recommendation/router.py:339",
+      "source": "apps/api/app/modules/property_recommendation/router.py:338",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -9414,7 +9422,7 @@
       "method": "GET",
       "path": "/api/v1/matches/alternatives/{lead_id}",
       "endpoint": "app.modules.property_recommendation.router.get_alternatives_endpoint",
-      "source": "apps/api/app/modules/property_recommendation/router.py:359",
+      "source": "apps/api/app/modules/property_recommendation/router.py:358",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -9428,7 +9436,7 @@
       "method": "GET",
       "path": "/api/v1/matches/dashboard",
       "endpoint": "app.modules.property_recommendation.router.get_matching_dashboard_endpoint",
-      "source": "apps/api/app/modules/property_recommendation/router.py:382",
+      "source": "apps/api/app/modules/property_recommendation/router.py:381",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -9442,7 +9450,7 @@
       "method": "POST",
       "path": "/api/v1/matches/extract-requirements",
       "endpoint": "app.modules.property_recommendation.router.extract_requirements_endpoint",
-      "source": "apps/api/app/modules/property_recommendation/router.py:398",
+      "source": "apps/api/app/modules/property_recommendation/router.py:397",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -9456,7 +9464,7 @@
       "method": "GET",
       "path": "/api/v1/leads/{lead_id}/shortlist",
       "endpoint": "app.modules.property_recommendation.router.get_lead_shortlist_endpoint",
-      "source": "apps/api/app/modules/property_recommendation/router.py:413",
+      "source": "apps/api/app/modules/property_recommendation/router.py:412",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -9470,7 +9478,7 @@
       "method": "DELETE",
       "path": "/api/v1/leads/{lead_id}/shortlist/{property_id}",
       "endpoint": "app.modules.property_recommendation.router.remove_lead_shortlist_endpoint",
-      "source": "apps/api/app/modules/property_recommendation/router.py:439",
+      "source": "apps/api/app/modules/property_recommendation/router.py:438",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -9484,7 +9492,7 @@
       "method": "POST",
       "path": "/api/v1/matches/interaction",
       "endpoint": "app.modules.property_recommendation.router.record_property_interaction_endpoint",
-      "source": "apps/api/app/modules/property_recommendation/router.py:460",
+      "source": "apps/api/app/modules/property_recommendation/router.py:459",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -9498,7 +9506,7 @@
       "method": "GET",
       "path": "/api/v1/leads/{lead_id}/matches/{property_id}/explain",
       "endpoint": "app.modules.property_recommendation.router.explain_property_match_endpoint",
-      "source": "apps/api/app/modules/property_recommendation/router.py:483",
+      "source": "apps/api/app/modules/property_recommendation/router.py:482",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -9848,7 +9856,7 @@
       "method": "POST",
       "path": "/api/v1/recovery/imports",
       "endpoint": "app.modules.follow_up.recovery_router.permissioned_import",
-      "source": "apps/api/app/modules/follow_up/recovery_router.py:42",
+      "source": "apps/api/app/modules/follow_up/recovery_router.py:41",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -9862,7 +9870,7 @@
       "method": "GET",
       "path": "/api/v1/recovery/queue",
       "endpoint": "app.modules.follow_up.recovery_router.queue",
-      "source": "apps/api/app/modules/follow_up/recovery_router.py:127",
+      "source": "apps/api/app/modules/follow_up/recovery_router.py:126",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -9876,7 +9884,7 @@
       "method": "GET",
       "path": "/api/v1/recovery/leads/{lead_id}",
       "endpoint": "app.modules.follow_up.recovery_router.detail",
-      "source": "apps/api/app/modules/follow_up/recovery_router.py:155",
+      "source": "apps/api/app/modules/follow_up/recovery_router.py:154",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -9890,7 +9898,7 @@
       "method": "GET",
       "path": "/api/v1/recovery/visits",
       "endpoint": "app.modules.follow_up.recovery_router.visits",
-      "source": "apps/api/app/modules/follow_up/recovery_router.py:184",
+      "source": "apps/api/app/modules/follow_up/recovery_router.py:183",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -9904,7 +9912,7 @@
       "method": "GET",
       "path": "/api/v1/recovery/results",
       "endpoint": "app.modules.follow_up.recovery_router.results",
-      "source": "apps/api/app/modules/follow_up/recovery_router.py:278",
+      "source": "apps/api/app/modules/follow_up/recovery_router.py:277",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -9918,7 +9926,7 @@
       "method": "GET",
       "path": "/api/v1/recovery/results.csv",
       "endpoint": "app.modules.follow_up.recovery_router.export_results",
-      "source": "apps/api/app/modules/follow_up/recovery_router.py:283",
+      "source": "apps/api/app/modules/follow_up/recovery_router.py:282",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -11754,7 +11762,7 @@
       "method": "POST",
       "path": "/api/v1/inventory/developers",
       "endpoint": "app.modules.inventory.router.create_developer",
-      "source": "apps/api/app/modules/inventory/router.py:50",
+      "source": "apps/api/app/modules/inventory/router.py:52",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -11768,7 +11776,7 @@
       "method": "GET",
       "path": "/api/v1/inventory/developers",
       "endpoint": "app.modules.inventory.router.list_developers",
-      "source": "apps/api/app/modules/inventory/router.py:67",
+      "source": "apps/api/app/modules/inventory/router.py:69",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -11782,7 +11790,7 @@
       "method": "GET",
       "path": "/api/v1/inventory/developers/{developer_id}",
       "endpoint": "app.modules.inventory.router.get_developer",
-      "source": "apps/api/app/modules/inventory/router.py:83",
+      "source": "apps/api/app/modules/inventory/router.py:85",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -11796,7 +11804,7 @@
       "method": "PATCH",
       "path": "/api/v1/inventory/developers/{developer_id}",
       "endpoint": "app.modules.inventory.router.update_developer",
-      "source": "apps/api/app/modules/inventory/router.py:99",
+      "source": "apps/api/app/modules/inventory/router.py:101",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -11810,7 +11818,7 @@
       "method": "POST",
       "path": "/api/v1/inventory/projects",
       "endpoint": "app.modules.inventory.router.create_project",
-      "source": "apps/api/app/modules/inventory/router.py:115",
+      "source": "apps/api/app/modules/inventory/router.py:117",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -11824,7 +11832,7 @@
       "method": "GET",
       "path": "/api/v1/inventory/projects",
       "endpoint": "app.modules.inventory.router.list_projects",
-      "source": "apps/api/app/modules/inventory/router.py:132",
+      "source": "apps/api/app/modules/inventory/router.py:134",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -11838,7 +11846,7 @@
       "method": "GET",
       "path": "/api/v1/inventory/projects/{project_id}",
       "endpoint": "app.modules.inventory.router.get_project",
-      "source": "apps/api/app/modules/inventory/router.py:156",
+      "source": "apps/api/app/modules/inventory/router.py:158",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -11852,7 +11860,7 @@
       "method": "POST",
       "path": "/api/v1/inventory/projects/{project_id}/units",
       "endpoint": "app.modules.inventory.router.create_unit",
-      "source": "apps/api/app/modules/inventory/router.py:188",
+      "source": "apps/api/app/modules/inventory/router.py:190",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -11866,7 +11874,7 @@
       "method": "GET",
       "path": "/api/v1/inventory/projects/{project_id}/units",
       "endpoint": "app.modules.inventory.router.list_units",
-      "source": "apps/api/app/modules/inventory/router.py:208",
+      "source": "apps/api/app/modules/inventory/router.py:210",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -11878,9 +11886,9 @@
     {
       "order": 907,
       "method": "POST",
-      "path": "/api/v1/inventory/units/{unit_id}/transition",
-      "endpoint": "app.modules.inventory.router.transition_unit_status",
-      "source": "apps/api/app/modules/inventory/router.py:235",
+      "path": "/api/v1/inventory/reservations/release-expired",
+      "endpoint": "app.modules.inventory.router.release_expired_reservations",
+      "source": "apps/api/app/modules/inventory/router.py:242",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -11891,10 +11899,10 @@
     },
     {
       "order": 908,
-      "method": "GET",
-      "path": "/api/v1/inventory/projects/{project_id}/availability",
-      "endpoint": "app.modules.inventory.router.get_availability_snapshot",
-      "source": "apps/api/app/modules/inventory/router.py:269",
+      "method": "POST",
+      "path": "/api/v1/inventory/units/{unit_id}/transition",
+      "endpoint": "app.modules.inventory.router.transition_unit_status",
+      "source": "apps/api/app/modules/inventory/router.py:277",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -11905,10 +11913,10 @@
     },
     {
       "order": 909,
-      "method": "POST",
-      "path": "/api/v1/inventory/projects/{project_id}/price-books",
-      "endpoint": "app.modules.inventory.router.create_price_book",
-      "source": "apps/api/app/modules/inventory/router.py:297",
+      "method": "GET",
+      "path": "/api/v1/inventory/projects/{project_id}/availability",
+      "endpoint": "app.modules.inventory.router.get_availability_snapshot",
+      "source": "apps/api/app/modules/inventory/router.py:311",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -11920,9 +11928,9 @@
     {
       "order": 910,
       "method": "POST",
-      "path": "/api/v1/inventory/price-books/{price_book_id}/publish",
-      "endpoint": "app.modules.inventory.router.publish_price_book",
-      "source": "apps/api/app/modules/inventory/router.py:310",
+      "path": "/api/v1/inventory/projects/{project_id}/price-books",
+      "endpoint": "app.modules.inventory.router.create_price_book",
+      "source": "apps/api/app/modules/inventory/router.py:343",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -11934,9 +11942,9 @@
     {
       "order": 911,
       "method": "POST",
-      "path": "/api/v1/inventory/price-books/{price_book_id}/entries",
-      "endpoint": "app.modules.inventory.router.add_price_entry",
-      "source": "apps/api/app/modules/inventory/router.py:321",
+      "path": "/api/v1/inventory/price-books/{price_book_id}/publish",
+      "endpoint": "app.modules.inventory.router.publish_price_book",
+      "source": "apps/api/app/modules/inventory/router.py:356",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -11948,9 +11956,9 @@
     {
       "order": 912,
       "method": "POST",
-      "path": "/api/v1/inventory/channel-partners",
-      "endpoint": "app.modules.inventory.router.register_channel_partner",
-      "source": "apps/api/app/modules/inventory/router.py:337",
+      "path": "/api/v1/inventory/price-books/{price_book_id}/entries",
+      "endpoint": "app.modules.inventory.router.add_price_entry",
+      "source": "apps/api/app/modules/inventory/router.py:367",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -11961,10 +11969,10 @@
     },
     {
       "order": 913,
-      "method": "GET",
+      "method": "POST",
       "path": "/api/v1/inventory/channel-partners",
-      "endpoint": "app.modules.inventory.router.list_channel_partners",
-      "source": "apps/api/app/modules/inventory/router.py:348",
+      "endpoint": "app.modules.inventory.router.register_channel_partner",
+      "source": "apps/api/app/modules/inventory/router.py:383",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -11975,10 +11983,10 @@
     },
     {
       "order": 914,
-      "method": "POST",
-      "path": "/api/v1/inventory/channel-partners/{cp_id}/kyc-verify",
-      "endpoint": "app.modules.inventory.router.verify_kyc",
-      "source": "apps/api/app/modules/inventory/router.py:365",
+      "method": "GET",
+      "path": "/api/v1/inventory/channel-partners",
+      "endpoint": "app.modules.inventory.router.list_channel_partners",
+      "source": "apps/api/app/modules/inventory/router.py:394",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -11990,9 +11998,9 @@
     {
       "order": 915,
       "method": "POST",
-      "path": "/api/v1/inventory/channel-partners/{cp_id}/project-agreements",
-      "endpoint": "app.modules.inventory.router.create_agreement",
-      "source": "apps/api/app/modules/inventory/router.py:376",
+      "path": "/api/v1/inventory/channel-partners/{cp_id}/kyc-verify",
+      "endpoint": "app.modules.inventory.router.verify_kyc",
+      "source": "apps/api/app/modules/inventory/router.py:411",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -12004,9 +12012,9 @@
     {
       "order": 916,
       "method": "POST",
-      "path": "/api/v1/inventory/channel-partners/{cp_id}/commissions",
-      "endpoint": "app.modules.inventory.router.record_commission",
-      "source": "apps/api/app/modules/inventory/router.py:389",
+      "path": "/api/v1/inventory/channel-partners/{cp_id}/project-agreements",
+      "endpoint": "app.modules.inventory.router.create_agreement",
+      "source": "apps/api/app/modules/inventory/router.py:422",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -12017,10 +12025,10 @@
     },
     {
       "order": 917,
-      "method": "GET",
-      "path": "/api/v1/inventory/dashboard",
-      "endpoint": "app.modules.inventory.router.get_inventory_dashboard",
-      "source": "apps/api/app/modules/inventory/router.py:409",
+      "method": "POST",
+      "path": "/api/v1/inventory/channel-partners/{cp_id}/commissions",
+      "endpoint": "app.modules.inventory.router.record_commission",
+      "source": "apps/api/app/modules/inventory/router.py:435",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -12032,9 +12040,9 @@
     {
       "order": 918,
       "method": "GET",
-      "path": "/api/v1/inventory/units/{unit_id}",
-      "endpoint": "app.modules.inventory.router.get_unit_details",
-      "source": "apps/api/app/modules/inventory/router.py:461",
+      "path": "/api/v1/inventory/dashboard",
+      "endpoint": "app.modules.inventory.router.get_inventory_dashboard",
+      "source": "apps/api/app/modules/inventory/router.py:455",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -12046,9 +12054,9 @@
     {
       "order": 919,
       "method": "GET",
-      "path": "/api/v1/inventory/search",
-      "endpoint": "app.modules.inventory.router.search_inventory",
-      "source": "apps/api/app/modules/inventory/router.py:510",
+      "path": "/api/v1/inventory/units/{unit_id}",
+      "endpoint": "app.modules.inventory.router.get_unit_details",
+      "source": "apps/api/app/modules/inventory/router.py:507",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -12060,9 +12068,9 @@
     {
       "order": 920,
       "method": "GET",
-      "path": "/api/v1/inventory/channel-partners/{cp_id}",
-      "endpoint": "app.modules.inventory.router.get_channel_partner_detail",
-      "source": "apps/api/app/modules/inventory/router.py:571",
+      "path": "/api/v1/inventory/search",
+      "endpoint": "app.modules.inventory.router.search_inventory",
+      "source": "apps/api/app/modules/inventory/router.py:556",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -12073,10 +12081,10 @@
     },
     {
       "order": 921,
-      "method": "POST",
-      "path": "/api/v1/inventory/channel-partners/{cp_id}/leads",
-      "endpoint": "app.modules.inventory.router.register_partner_lead",
-      "source": "apps/api/app/modules/inventory/router.py:630",
+      "method": "GET",
+      "path": "/api/v1/inventory/channel-partners/{cp_id}",
+      "endpoint": "app.modules.inventory.router.get_channel_partner_detail",
+      "source": "apps/api/app/modules/inventory/router.py:617",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -12087,10 +12095,10 @@
     },
     {
       "order": 922,
-      "method": "GET",
-      "path": "/api/v1/inventory/channel-partners/{cp_id}/portal",
-      "endpoint": "app.modules.inventory.router.get_channel_partner_portal",
-      "source": "apps/api/app/modules/inventory/router.py:699",
+      "method": "POST",
+      "path": "/api/v1/inventory/channel-partners/{cp_id}/leads",
+      "endpoint": "app.modules.inventory.router.register_partner_lead",
+      "source": "apps/api/app/modules/inventory/router.py:676",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -12101,10 +12109,10 @@
     },
     {
       "order": 923,
-      "method": "POST",
-      "path": "/api/v1/inventory/brochure/extract-candidate-inventory",
-      "endpoint": "app.modules.inventory.router.extract_candidate_inventory_from_brochure",
-      "source": "apps/api/app/modules/inventory/router.py:765",
+      "method": "GET",
+      "path": "/api/v1/inventory/channel-partners/{cp_id}/portal",
+      "endpoint": "app.modules.inventory.router.get_channel_partner_portal",
+      "source": "apps/api/app/modules/inventory/router.py:745",
       "dependencies": [
         "app.database.get_db",
         "app.dependencies.get_current_broker",
@@ -12115,6 +12123,20 @@
     },
     {
       "order": 924,
+      "method": "POST",
+      "path": "/api/v1/inventory/brochure/extract-candidate-inventory",
+      "endpoint": "app.modules.inventory.router.extract_candidate_inventory_from_brochure",
+      "source": "apps/api/app/modules/inventory/router.py:811",
+      "dependencies": [
+        "app.database.get_db",
+        "app.dependencies.get_current_broker",
+        "app.dependencies.get_current_tenant",
+        "fastapi.security.http.HTTPBearer"
+      ],
+      "include_in_schema": true
+    },
+    {
+      "order": 925,
       "method": "POST",
       "path": "/api/v1/marketing/campaigns",
       "endpoint": "app.modules.marketing.router.create_campaign",
@@ -12128,7 +12150,7 @@
       "include_in_schema": true
     },
     {
-      "order": 925,
+      "order": 926,
       "method": "GET",
       "path": "/api/v1/marketing/campaigns",
       "endpoint": "app.modules.marketing.router.list_campaigns",
@@ -12142,7 +12164,7 @@
       "include_in_schema": true
     },
     {
-      "order": 926,
+      "order": 927,
       "method": "GET",
       "path": "/api/v1/marketing/campaigns/{campaign_id}",
       "endpoint": "app.modules.marketing.router.get_campaign",
@@ -12156,7 +12178,7 @@
       "include_in_schema": true
     },
     {
-      "order": 927,
+      "order": 928,
       "method": "POST",
       "path": "/api/v1/marketing/campaigns/{campaign_id}/status",
       "endpoint": "app.modules.marketing.router.transition_campaign_status",
@@ -12170,7 +12192,7 @@
       "include_in_schema": true
     },
     {
-      "order": 928,
+      "order": 929,
       "method": "POST",
       "path": "/api/v1/marketing/campaigns/{campaign_id}/approval-request",
       "endpoint": "app.modules.marketing.router.request_campaign_approval",
@@ -12184,7 +12206,7 @@
       "include_in_schema": true
     },
     {
-      "order": 929,
+      "order": 930,
       "method": "POST",
       "path": "/api/v1/marketing/approvals/{approval_id}/decide",
       "endpoint": "app.modules.marketing.router.decide_campaign_approval",
@@ -12198,7 +12220,7 @@
       "include_in_schema": true
     },
     {
-      "order": 930,
+      "order": 931,
       "method": "PUT",
       "path": "/api/v1/marketing/campaigns/{campaign_id}/metrics",
       "endpoint": "app.modules.marketing.router.update_campaign_metrics",
@@ -12212,7 +12234,7 @@
       "include_in_schema": true
     },
     {
-      "order": 931,
+      "order": 932,
       "method": "POST",
       "path": "/api/v1/marketing/listings",
       "endpoint": "app.modules.marketing.router.create_listing",
@@ -12226,7 +12248,7 @@
       "include_in_schema": true
     },
     {
-      "order": 932,
+      "order": 933,
       "method": "GET",
       "path": "/api/v1/marketing/listings",
       "endpoint": "app.modules.marketing.router.list_listings",
@@ -12240,7 +12262,7 @@
       "include_in_schema": true
     },
     {
-      "order": 933,
+      "order": 934,
       "method": "GET",
       "path": "/api/v1/marketing/listings/{listing_id}",
       "endpoint": "app.modules.marketing.router.get_listing",
@@ -12254,7 +12276,7 @@
       "include_in_schema": true
     },
     {
-      "order": 934,
+      "order": 935,
       "method": "POST",
       "path": "/api/v1/marketing/listings/{listing_id}/publish",
       "endpoint": "app.modules.marketing.router.publish_listing",
@@ -12268,7 +12290,7 @@
       "include_in_schema": true
     },
     {
-      "order": 935,
+      "order": 936,
       "method": "GET",
       "path": "/api/v1/marketing/listings/diagnostics/stale",
       "endpoint": "app.modules.marketing.router.detect_stale_listings",
@@ -12282,7 +12304,7 @@
       "include_in_schema": true
     },
     {
-      "order": 936,
+      "order": 937,
       "method": "POST",
       "path": "/api/v1/marketing/landing-pages",
       "endpoint": "app.modules.marketing.router.create_landing_page",
@@ -12296,7 +12318,7 @@
       "include_in_schema": true
     },
     {
-      "order": 937,
+      "order": 938,
       "method": "GET",
       "path": "/api/v1/marketing/landing-pages",
       "endpoint": "app.modules.marketing.router.list_landing_pages",
@@ -12310,7 +12332,7 @@
       "include_in_schema": true
     },
     {
-      "order": 938,
+      "order": 939,
       "method": "POST",
       "path": "/api/v1/marketing/landing-pages/{page_id}/publish",
       "endpoint": "app.modules.marketing.router.publish_landing_page",
@@ -12324,7 +12346,7 @@
       "include_in_schema": true
     },
     {
-      "order": 939,
+      "order": 940,
       "method": "POST",
       "path": "/api/v1/marketing/tracking-links",
       "endpoint": "app.modules.marketing.router.create_tracking_link",
@@ -12338,7 +12360,7 @@
       "include_in_schema": true
     },
     {
-      "order": 940,
+      "order": 941,
       "method": "GET",
       "path": "/api/v1/marketing/tracking-links",
       "endpoint": "app.modules.marketing.router.list_tracking_links",
@@ -12352,7 +12374,7 @@
       "include_in_schema": true
     },
     {
-      "order": 941,
+      "order": 942,
       "method": "GET",
       "path": "/api/v1/marketing/t/{short_token}",
       "endpoint": "app.modules.marketing.router.resolve_tracking_link",
@@ -12363,7 +12385,7 @@
       "include_in_schema": false
     },
     {
-      "order": 942,
+      "order": 943,
       "method": "POST",
       "path": "/api/v1/marketing/assets",
       "endpoint": "app.modules.marketing.router.create_asset",
@@ -12377,7 +12399,7 @@
       "include_in_schema": true
     },
     {
-      "order": 943,
+      "order": 944,
       "method": "POST",
       "path": "/api/v1/marketing/assets/{asset_id}/approve",
       "endpoint": "app.modules.marketing.router.approve_asset",
@@ -12391,7 +12413,7 @@
       "include_in_schema": true
     },
     {
-      "order": 944,
+      "order": 945,
       "method": "GET",
       "path": "/api/v1/marketing/assets",
       "endpoint": "app.modules.marketing.router.list_assets",
@@ -12405,7 +12427,7 @@
       "include_in_schema": true
     },
     {
-      "order": 945,
+      "order": 946,
       "method": "POST",
       "path": "/api/v1/marketing/launches",
       "endpoint": "app.modules.marketing.router.create_launch",
@@ -12419,7 +12441,7 @@
       "include_in_schema": true
     },
     {
-      "order": 946,
+      "order": 947,
       "method": "PATCH",
       "path": "/api/v1/marketing/launches/{launch_id}/gate",
       "endpoint": "app.modules.marketing.router.update_launch_gate",
@@ -12433,7 +12455,7 @@
       "include_in_schema": true
     },
     {
-      "order": 947,
+      "order": 948,
       "method": "POST",
       "path": "/api/v1/marketing/launches/{launch_id}/approve-and-launch",
       "endpoint": "app.modules.marketing.router.approve_and_launch",
@@ -12447,7 +12469,7 @@
       "include_in_schema": true
     },
     {
-      "order": 948,
+      "order": 949,
       "method": "GET",
       "path": "/api/v1/marketing/launches",
       "endpoint": "app.modules.marketing.router.list_launches",
@@ -12461,7 +12483,7 @@
       "include_in_schema": true
     },
     {
-      "order": 949,
+      "order": 950,
       "method": "GET",
       "path": "/api/v1/marketing/intelligence/campaigns/{campaign_id}/funnel",
       "endpoint": "app.modules.marketing.router.get_campaign_funnel",
@@ -12475,7 +12497,7 @@
       "include_in_schema": true
     },
     {
-      "order": 950,
+      "order": 951,
       "method": "GET",
       "path": "/api/v1/marketing/intelligence/stale-listings",
       "endpoint": "app.modules.marketing.router.stale_listings_alert",
@@ -12489,7 +12511,7 @@
       "include_in_schema": true
     },
     {
-      "order": 951,
+      "order": 952,
       "method": "GET",
       "path": "/api/v1/marketing/intelligence/pending-approvals",
       "endpoint": "app.modules.marketing.router.pending_approvals",
@@ -12503,7 +12525,7 @@
       "include_in_schema": true
     },
     {
-      "order": 952,
+      "order": 953,
       "method": "POST",
       "path": "/api/v1/portal/auth/exchange",
       "endpoint": "app.modules.portal.router.exchange_token",
@@ -12514,7 +12536,7 @@
       "include_in_schema": true
     },
     {
-      "order": 953,
+      "order": 954,
       "method": "POST",
       "path": "/api/v1/portal/auth/magic-link",
       "endpoint": "app.modules.portal.router.request_magic_link",
@@ -12525,7 +12547,7 @@
       "include_in_schema": true
     },
     {
-      "order": 954,
+      "order": 955,
       "method": "GET",
       "path": "/api/v1/portal/auth/me",
       "endpoint": "app.modules.portal.router.get_current_customer",
@@ -12538,7 +12560,7 @@
       "include_in_schema": true
     },
     {
-      "order": 955,
+      "order": 956,
       "method": "GET",
       "path": "/api/v1/portal/overview",
       "endpoint": "app.modules.portal.router.get_overview",
@@ -12551,7 +12573,7 @@
       "include_in_schema": true
     },
     {
-      "order": 956,
+      "order": 957,
       "method": "GET",
       "path": "/api/v1/portal/deal",
       "endpoint": "app.modules.portal.router.get_active_deal_room",
@@ -12564,7 +12586,7 @@
       "include_in_schema": true
     },
     {
-      "order": 957,
+      "order": 958,
       "method": "GET",
       "path": "/api/v1/portal/deals/{deal_id}",
       "endpoint": "app.modules.portal.router.get_deal_room_by_id",
@@ -12577,7 +12599,7 @@
       "include_in_schema": true
     },
     {
-      "order": 958,
+      "order": 959,
       "method": "GET",
       "path": "/api/v1/portal/documents",
       "endpoint": "app.modules.portal.router.list_documents",
@@ -12590,7 +12612,7 @@
       "include_in_schema": true
     },
     {
-      "order": 959,
+      "order": 960,
       "method": "POST",
       "path": "/api/v1/portal/documents/{document_id}/upload",
       "endpoint": "app.modules.portal.router.upload_document",
@@ -12603,7 +12625,7 @@
       "include_in_schema": true
     },
     {
-      "order": 960,
+      "order": 961,
       "method": "GET",
       "path": "/api/v1/portal/payments",
       "endpoint": "app.modules.portal.router.get_payments",
@@ -12616,7 +12638,7 @@
       "include_in_schema": true
     },
     {
-      "order": 961,
+      "order": 962,
       "method": "POST",
       "path": "/api/v1/portal/payments/proof",
       "endpoint": "app.modules.portal.router.submit_payment_proof",
@@ -12629,7 +12651,7 @@
       "include_in_schema": true
     },
     {
-      "order": 962,
+      "order": 963,
       "method": "GET",
       "path": "/api/v1/portal/appointments",
       "endpoint": "app.modules.portal.router.list_appointments",
@@ -12642,7 +12664,7 @@
       "include_in_schema": true
     },
     {
-      "order": 963,
+      "order": 964,
       "method": "POST",
       "path": "/api/v1/portal/appointments/{appointment_id}/confirm",
       "endpoint": "app.modules.portal.router.confirm_appointment",
@@ -12655,7 +12677,7 @@
       "include_in_schema": true
     },
     {
-      "order": 964,
+      "order": 965,
       "method": "GET",
       "path": "/api/v1/portal/messages",
       "endpoint": "app.modules.portal.router.list_messages",
@@ -12668,7 +12690,7 @@
       "include_in_schema": true
     },
     {
-      "order": 965,
+      "order": 966,
       "method": "POST",
       "path": "/api/v1/portal/messages",
       "endpoint": "app.modules.portal.router.send_message",
@@ -12681,7 +12703,7 @@
       "include_in_schema": true
     },
     {
-      "order": 966,
+      "order": 967,
       "method": "POST",
       "path": "/api/v1/portal/support",
       "endpoint": "app.modules.portal.router.create_support_ticket",
@@ -12694,7 +12716,7 @@
       "include_in_schema": true
     },
     {
-      "order": 967,
+      "order": 968,
       "method": "POST",
       "path": "/api/v1/portal/post-sale/feedback",
       "endpoint": "app.modules.portal.router.submit_feedback",
@@ -12707,7 +12729,7 @@
       "include_in_schema": true
     },
     {
-      "order": 968,
+      "order": 969,
       "method": "POST",
       "path": "/api/v1/portal/acknowledgements",
       "endpoint": "app.modules.portal.router.acknowledge_terms",
@@ -12720,7 +12742,7 @@
       "include_in_schema": true
     },
     {
-      "order": 969,
+      "order": 970,
       "method": "POST",
       "path": "/api/v1/portal/ai/query",
       "endpoint": "app.modules.portal.router.customer_ai_query",
@@ -12733,7 +12755,7 @@
       "include_in_schema": true
     },
     {
-      "order": 970,
+      "order": 971,
       "method": "POST",
       "path": "/api/v1/portal/admin/invites",
       "endpoint": "app.modules.portal.router.broker_generate_invite",
@@ -12746,7 +12768,7 @@
       "include_in_schema": true
     },
     {
-      "order": 971,
+      "order": 972,
       "method": "POST",
       "path": "/api/v1/portal/admin/documents/{document_id}/review",
       "endpoint": "app.modules.portal.router.broker_review_document",
@@ -12759,7 +12781,7 @@
       "include_in_schema": true
     },
     {
-      "order": 972,
+      "order": 973,
       "method": "POST",
       "path": "/api/v1/portal/admin/payments/proofs/{proof_id}/review",
       "endpoint": "app.modules.portal.router.broker_review_payment_proof",
@@ -12772,7 +12794,7 @@
       "include_in_schema": true
     },
     {
-      "order": 973,
+      "order": 974,
       "method": "POST",
       "path": "/api/v1/pipelines",
       "endpoint": "app.modules.sales_pipeline.router.create_pipeline",
@@ -12786,7 +12808,7 @@
       "include_in_schema": true
     },
     {
-      "order": 974,
+      "order": 975,
       "method": "GET",
       "path": "/api/v1/pipelines",
       "endpoint": "app.modules.sales_pipeline.router.list_pipelines",
@@ -12800,7 +12822,7 @@
       "include_in_schema": true
     },
     {
-      "order": 975,
+      "order": 976,
       "method": "POST",
       "path": "/api/v1/opportunities/{deal_id}/stage",
       "endpoint": "app.modules.sales_pipeline.router.advance_opportunity_stage",
@@ -12814,7 +12836,7 @@
       "include_in_schema": true
     },
     {
-      "order": 976,
+      "order": 977,
       "method": "POST",
       "path": "/api/v1/opportunities/{deal_id}/lost",
       "endpoint": "app.modules.sales_pipeline.router.mark_opportunity_lost",
@@ -12828,7 +12850,7 @@
       "include_in_schema": true
     },
     {
-      "order": 977,
+      "order": 978,
       "method": "GET",
       "path": "/api/v1/opportunities/{deal_id}/timeline",
       "endpoint": "app.modules.sales_pipeline.router.get_opportunity_timeline",
@@ -12842,7 +12864,7 @@
       "include_in_schema": true
     },
     {
-      "order": 978,
+      "order": 979,
       "method": "GET",
       "path": "/api/v1/opportunities/{deal_id}/properties",
       "endpoint": "app.modules.sales_pipeline.router.get_opportunity_shortlist",
@@ -12856,7 +12878,7 @@
       "include_in_schema": true
     },
     {
-      "order": 979,
+      "order": 980,
       "method": "POST",
       "path": "/api/v1/opportunities/{deal_id}/properties",
       "endpoint": "app.modules.sales_pipeline.router.add_property_to_shortlist",
@@ -12870,7 +12892,7 @@
       "include_in_schema": true
     },
     {
-      "order": 980,
+      "order": 981,
       "method": "POST",
       "path": "/api/v1/site-visits",
       "endpoint": "app.modules.sales_pipeline.router.create_site_visit",
@@ -12884,7 +12906,7 @@
       "include_in_schema": true
     },
     {
-      "order": 981,
+      "order": 982,
       "method": "PATCH",
       "path": "/api/v1/site-visits/{visit_id}",
       "endpoint": "app.modules.sales_pipeline.router.update_site_visit_status",
@@ -12898,7 +12920,7 @@
       "include_in_schema": true
     },
     {
-      "order": 982,
+      "order": 983,
       "method": "POST",
       "path": "/api/v1/site-visits/{visit_id}/outcome",
       "endpoint": "app.modules.sales_pipeline.router.record_site_visit_outcome",
@@ -12912,7 +12934,7 @@
       "include_in_schema": true
     },
     {
-      "order": 983,
+      "order": 984,
       "method": "GET",
       "path": "/api/v1/site-visits/opportunity/{deal_id}",
       "endpoint": "app.modules.sales_pipeline.router.list_opportunity_site_visits",
@@ -12926,7 +12948,7 @@
       "include_in_schema": true
     },
     {
-      "order": 984,
+      "order": 985,
       "method": "POST",
       "path": "/api/v1/offers",
       "endpoint": "app.modules.sales_pipeline.router.submit_negotiation_round",
@@ -12940,7 +12962,7 @@
       "include_in_schema": true
     },
     {
-      "order": 985,
+      "order": 986,
       "method": "POST",
       "path": "/api/v1/offers/{round_id}/approve",
       "endpoint": "app.modules.sales_pipeline.router.approve_ai_negotiation_round",
@@ -12954,7 +12976,7 @@
       "include_in_schema": true
     },
     {
-      "order": 986,
+      "order": 987,
       "method": "GET",
       "path": "/api/v1/offers/opportunity/{deal_id}",
       "endpoint": "app.modules.sales_pipeline.router.get_negotiation_history",
@@ -12968,7 +12990,7 @@
       "include_in_schema": true
     },
     {
-      "order": 987,
+      "order": 988,
       "method": "POST",
       "path": "/api/v1/booking-intents",
       "endpoint": "app.modules.sales_pipeline.router.create_booking_intent",
@@ -12982,7 +13004,7 @@
       "include_in_schema": true
     },
     {
-      "order": 988,
+      "order": 989,
       "method": "POST",
       "path": "/api/v1/holds",
       "endpoint": "app.modules.sales_pipeline.router.create_unit_hold",
@@ -12997,7 +13019,7 @@
       "include_in_schema": true
     },
     {
-      "order": 989,
+      "order": 990,
       "method": "POST",
       "path": "/api/v1/holds/{hold_id}/release",
       "endpoint": "app.modules.sales_pipeline.router.release_unit_hold",
@@ -13012,7 +13034,7 @@
       "include_in_schema": true
     },
     {
-      "order": 990,
+      "order": 991,
       "method": "GET",
       "path": "/api/v1/reconciliation/tasks",
       "endpoint": "app.modules.sales_pipeline.router.list_open_reconciliation_tasks",
@@ -13026,7 +13048,7 @@
       "include_in_schema": true
     },
     {
-      "order": 991,
+      "order": 992,
       "method": "POST",
       "path": "/api/v1/reconciliation/tasks/{task_id}/resolve",
       "endpoint": "app.modules.sales_pipeline.router.resolve_reconciliation_task",
@@ -13040,7 +13062,7 @@
       "include_in_schema": true
     },
     {
-      "order": 992,
+      "order": 993,
       "method": "GET",
       "path": "/api/v1/revenue-events/opportunity/{deal_id}",
       "endpoint": "app.modules.sales_pipeline.router.get_opportunity_revenue_events",
@@ -13054,7 +13076,7 @@
       "include_in_schema": true
     },
     {
-      "order": 993,
+      "order": 994,
       "method": "GET",
       "path": "/api/v1/analytics/revenue",
       "endpoint": "app.modules.revenue_intelligence.router_b09.get_revenue_summary",
@@ -13067,7 +13089,7 @@
       "include_in_schema": true
     },
     {
-      "order": 994,
+      "order": 995,
       "method": "GET",
       "path": "/api/v1/analytics/overview",
       "endpoint": "app.modules.revenue_intelligence.router_b09.get_revenue_overview",
@@ -13080,7 +13102,7 @@
       "include_in_schema": true
     },
     {
-      "order": 995,
+      "order": 996,
       "method": "GET",
       "path": "/api/v1/analytics/funnel",
       "endpoint": "app.modules.revenue_intelligence.router_b09.get_funnel_summary",
@@ -13093,7 +13115,7 @@
       "include_in_schema": true
     },
     {
-      "order": 996,
+      "order": 997,
       "method": "GET",
       "path": "/api/v1/analytics/funnel/velocity",
       "endpoint": "app.modules.revenue_intelligence.router_b09.get_funnel_velocity",
@@ -13106,7 +13128,7 @@
       "include_in_schema": true
     },
     {
-      "order": 997,
+      "order": 998,
       "method": "GET",
       "path": "/api/v1/analytics/pipeline",
       "endpoint": "app.modules.revenue_intelligence.router_b09.get_pipeline_summary",
@@ -13119,7 +13141,7 @@
       "include_in_schema": true
     },
     {
-      "order": 998,
+      "order": 999,
       "method": "POST",
       "path": "/api/v1/analytics/attribution/touchpoint",
       "endpoint": "app.modules.revenue_intelligence.router_b09.record_touchpoint",
@@ -13132,7 +13154,7 @@
       "include_in_schema": true
     },
     {
-      "order": 999,
+      "order": 1000,
       "method": "POST",
       "path": "/api/v1/analytics/attribution/compute",
       "endpoint": "app.modules.revenue_intelligence.router_b09.compute_attribution",
@@ -13145,7 +13167,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1000,
+      "order": 1001,
       "method": "GET",
       "path": "/api/v1/analytics/attribution",
       "endpoint": "app.modules.revenue_intelligence.router_b09.get_attribution_report",
@@ -13158,7 +13180,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1001,
+      "order": 1002,
       "method": "POST",
       "path": "/api/v1/analytics/forecast",
       "endpoint": "app.modules.revenue_intelligence.router_b09.generate_forecast",
@@ -13171,7 +13193,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1002,
+      "order": 1003,
       "method": "POST",
       "path": "/api/v1/analytics/forecast/{snapshot_id}/reconcile",
       "endpoint": "app.modules.revenue_intelligence.router_b09.reconcile_forecast",
@@ -13184,7 +13206,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1003,
+      "order": 1004,
       "method": "GET",
       "path": "/api/v1/analytics/leakage",
       "endpoint": "app.modules.revenue_intelligence.router_b09.get_leakage_report",
@@ -13197,7 +13219,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1004,
+      "order": 1005,
       "method": "POST",
       "path": "/api/v1/analytics/leakage/scan",
       "endpoint": "app.modules.revenue_intelligence.router_b09.scan_leakage",
@@ -13210,7 +13232,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1005,
+      "order": 1006,
       "method": "POST",
       "path": "/api/v1/analytics/leakage/{leakage_id}/resolve",
       "endpoint": "app.modules.revenue_intelligence.router_b09.resolve_leakage",
@@ -13223,7 +13245,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1006,
+      "order": 1007,
       "method": "POST",
       "path": "/api/v1/analytics/anomalies/scan",
       "endpoint": "app.modules.revenue_intelligence.router_b09.scan_anomalies",
@@ -13236,7 +13258,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1007,
+      "order": 1008,
       "method": "POST",
       "path": "/api/v1/analytics/unit-economics",
       "endpoint": "app.modules.revenue_intelligence.router_b09.compute_unit_economics",
@@ -13249,7 +13271,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1008,
+      "order": 1009,
       "method": "POST",
       "path": "/api/v1/analytics/reconciliation",
       "endpoint": "app.modules.revenue_intelligence.router_b09.run_reconciliation",
@@ -13262,7 +13284,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1009,
+      "order": 1010,
       "method": "GET",
       "path": "/api/v1/analytics/ai/revenue-summary",
       "endpoint": "app.modules.revenue_intelligence.router_b09.ai_revenue_summary",
@@ -13275,7 +13297,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1010,
+      "order": 1011,
       "method": "GET",
       "path": "/api/v1/analytics/ai/funnel",
       "endpoint": "app.modules.revenue_intelligence.router_b09.ai_funnel",
@@ -13288,7 +13310,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1011,
+      "order": 1012,
       "method": "GET",
       "path": "/api/v1/analytics/ai/leakage",
       "endpoint": "app.modules.revenue_intelligence.router_b09.ai_leakage",
@@ -13301,7 +13323,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1012,
+      "order": 1013,
       "method": "GET",
       "path": "/api/v1/analytics/ai/pipeline",
       "endpoint": "app.modules.revenue_intelligence.router_b09.ai_pipeline",
@@ -13314,7 +13336,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1013,
+      "order": 1014,
       "method": "POST",
       "path": "/api/v1/intelligence/outcomes",
       "endpoint": "app.modules.intelligence.router.record_outcome",
@@ -13327,7 +13349,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1014,
+      "order": 1015,
       "method": "GET",
       "path": "/api/v1/intelligence/outcomes",
       "endpoint": "app.modules.intelligence.router.list_outcomes",
@@ -13340,7 +13362,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1015,
+      "order": 1016,
       "method": "POST",
       "path": "/api/v1/intelligence/learning/signals",
       "endpoint": "app.modules.intelligence.router.record_learning_signal",
@@ -13353,7 +13375,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1016,
+      "order": 1017,
       "method": "POST",
       "path": "/api/v1/intelligence/learning/signals/{id}/verify",
       "endpoint": "app.modules.intelligence.router.verify_learning_signal",
@@ -13366,7 +13388,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1017,
+      "order": 1018,
       "method": "GET",
       "path": "/api/v1/intelligence/learning/profile",
       "endpoint": "app.modules.intelligence.router.get_learning_profile",
@@ -13379,7 +13401,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1018,
+      "order": 1019,
       "method": "POST",
       "path": "/api/v1/intelligence/graph/edges",
       "endpoint": "app.modules.intelligence.router.add_graph_edge",
@@ -13392,7 +13414,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1019,
+      "order": 1020,
       "method": "GET",
       "path": "/api/v1/intelligence/graph/leads/{lead_id}/journey",
       "endpoint": "app.modules.intelligence.router.get_lead_journey",
@@ -13405,7 +13427,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1020,
+      "order": 1021,
       "method": "POST",
       "path": "/api/v1/intelligence/ai-actions",
       "endpoint": "app.modules.intelligence.router.record_ai_action_outcome",
@@ -13418,7 +13440,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1021,
+      "order": 1022,
       "method": "POST",
       "path": "/api/v1/intelligence/ai-actions/{id}/override",
       "endpoint": "app.modules.intelligence.router.record_human_override",
@@ -13431,7 +13453,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1022,
+      "order": 1023,
       "method": "POST",
       "path": "/api/v1/intelligence/objections",
       "endpoint": "app.modules.intelligence.router.record_objection",
@@ -13444,7 +13466,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1023,
+      "order": 1024,
       "method": "GET",
       "path": "/api/v1/intelligence/objections/analytics",
       "endpoint": "app.modules.intelligence.router.get_objection_analytics",
@@ -13457,7 +13479,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1024,
+      "order": 1025,
       "method": "POST",
       "path": "/api/v1/intelligence/funnel/transitions",
       "endpoint": "app.modules.intelligence.router.record_funnel_transition",
@@ -13470,7 +13492,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1025,
+      "order": 1026,
       "method": "GET",
       "path": "/api/v1/intelligence/funnel/metrics",
       "endpoint": "app.modules.intelligence.router.get_funnel_metrics",
@@ -13483,7 +13505,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1026,
+      "order": 1027,
       "method": "POST",
       "path": "/api/v1/intelligence/experiments",
       "endpoint": "app.modules.intelligence.router.create_experiment",
@@ -13496,7 +13518,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1027,
+      "order": 1028,
       "method": "POST",
       "path": "/api/v1/intelligence/experiments/{id}/assign",
       "endpoint": "app.modules.intelligence.router.assign_experiment_variant",
@@ -13509,7 +13531,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1028,
+      "order": 1029,
       "method": "POST",
       "path": "/api/v1/intelligence/experiments/{id}/convert",
       "endpoint": "app.modules.intelligence.router.record_experiment_conversion",
@@ -13522,7 +13544,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1029,
+      "order": 1030,
       "method": "GET",
       "path": "/api/v1/intelligence/experiments/{id}/evaluate",
       "endpoint": "app.modules.intelligence.router.evaluate_experiment",
@@ -13535,7 +13557,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1030,
+      "order": 1031,
       "method": "POST",
       "path": "/api/v1/intelligence/benchmarks/definitions",
       "endpoint": "app.modules.intelligence.router.create_benchmark_definition",
@@ -13548,7 +13570,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1031,
+      "order": 1032,
       "method": "POST",
       "path": "/api/v1/intelligence/benchmarks/snapshots/compute",
       "endpoint": "app.modules.intelligence.router.compute_benchmark_snapshot",
@@ -13561,7 +13583,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1032,
+      "order": 1033,
       "method": "GET",
       "path": "/api/v1/intelligence/benchmarks/compare",
       "endpoint": "app.modules.intelligence.router.compare_to_benchmark",
@@ -13574,7 +13596,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1033,
+      "order": 1034,
       "method": "POST",
       "path": "/api/v1/intelligence/snapshots/generate",
       "endpoint": "app.modules.intelligence.router.generate_intelligence_snapshot",
@@ -13587,7 +13609,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1034,
+      "order": 1035,
       "method": "GET",
       "path": "/api/v1/intelligence/insights",
       "endpoint": "app.modules.intelligence.router.get_insights",
@@ -13600,7 +13622,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1035,
+      "order": 1036,
       "method": "GET",
       "path": "/api/v1/intelligence/data-quality/report",
       "endpoint": "app.modules.intelligence.router.get_data_quality_report",
@@ -13613,7 +13635,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1036,
+      "order": 1037,
       "method": "POST",
       "path": "/api/v1/intelligence/policies/registry",
       "endpoint": "app.modules.intelligence.router.register_policy_entry",
@@ -13626,7 +13648,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1037,
+      "order": 1038,
       "method": "POST",
       "path": "/api/v1/intelligence/policies/registry/{id}/promote",
       "endpoint": "app.modules.intelligence.router.promote_policy_entry",
@@ -13639,7 +13661,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1038,
+      "order": 1039,
       "method": "POST",
       "path": "/api/v1/intelligence/replay",
       "endpoint": "app.modules.intelligence.router.replay_events",
@@ -13652,7 +13674,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1039,
+      "order": 1040,
       "method": "POST",
       "path": "/api/v1/intelligence/backfill",
       "endpoint": "app.modules.intelligence.router.backfill_operational_outcomes",
@@ -13665,7 +13687,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1040,
+      "order": 1041,
       "method": "GET",
       "path": "/api/v1/intelligence/dashboards/executive",
       "endpoint": "app.modules.intelligence.router.get_executive_intelligence_dashboard",
@@ -13678,7 +13700,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1041,
+      "order": 1042,
       "method": "GET",
       "path": "/api/v1/intelligence/dashboards/manager",
       "endpoint": "app.modules.intelligence.router.get_manager_intelligence_dashboard",
@@ -13691,7 +13713,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1042,
+      "order": 1043,
       "method": "GET",
       "path": "/api/v1/intelligence/dashboards/sales",
       "endpoint": "app.modules.intelligence.router.get_sales_intelligence_dashboard",
@@ -13704,7 +13726,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1043,
+      "order": 1044,
       "method": "GET",
       "path": "/api/v1/intelligence/moat/metrics",
       "endpoint": "app.modules.intelligence.router.get_moat_metrics",
@@ -13717,7 +13739,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1044,
+      "order": 1045,
       "method": "GET",
       "path": "/api/v1/intelligence/competitive/matrix",
       "endpoint": "app.modules.intelligence.router.get_competitive_matrix",
@@ -13730,7 +13752,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1045,
+      "order": 1046,
       "method": "GET",
       "path": "/api/v1/intelligence/channels/analytics",
       "endpoint": "app.modules.intelligence.router.get_channel_analytics",
@@ -13743,7 +13765,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1046,
+      "order": 1047,
       "method": "GET",
       "path": "/api/v1/intelligence/coaching/signals",
       "endpoint": "app.modules.intelligence.router.get_coaching_signals",
@@ -13756,7 +13778,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1047,
+      "order": 1048,
       "method": "GET",
       "path": "/api/v1/intelligence/playbook",
       "endpoint": "app.modules.intelligence.router.get_organization_playbook",
@@ -13769,7 +13791,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1048,
+      "order": 1049,
       "method": "POST",
       "path": "/api/v1/intelligence/policies/registry/{policy_id}/approve",
       "endpoint": "app.modules.intelligence.router.approve_policy",
@@ -13782,7 +13804,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1049,
+      "order": 1050,
       "method": "POST",
       "path": "/api/v1/intelligence/policies/registry/{policy_id}/pilot-check",
       "endpoint": "app.modules.intelligence.router.run_pilot_cohort_check",
@@ -13795,7 +13817,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1050,
+      "order": 1051,
       "method": "POST",
       "path": "/api/v1/intelligence/policies/registry/{policy_id}/activate",
       "endpoint": "app.modules.intelligence.router.activate_policy",
@@ -13808,7 +13830,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1051,
+      "order": 1052,
       "method": "POST",
       "path": "/api/v1/intelligence/policies/registry/{policy_id}/emergency-pause",
       "endpoint": "app.modules.intelligence.router.emergency_pause_rollout",
@@ -13821,7 +13843,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1052,
+      "order": 1053,
       "method": "POST",
       "path": "/api/v1/intelligence/policies/registry/{policy_id}/rollback",
       "endpoint": "app.modules.intelligence.router.rollback_policy",
@@ -13834,7 +13856,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1053,
+      "order": 1054,
       "method": "GET",
       "path": "/api/v1/intelligence/policies/registry/{policy_id}/rollout",
       "endpoint": "app.modules.intelligence.router.get_rollout_status",
@@ -13847,7 +13869,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1054,
+      "order": 1055,
       "method": "GET",
       "path": "/api/v1/intelligence/policies/registry/{policy_id}/audit-trail",
       "endpoint": "app.modules.intelligence.router.get_policy_audit_trail",
@@ -13860,7 +13882,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1055,
+      "order": 1056,
       "method": "GET",
       "path": "/api/v1/intelligence/health",
       "endpoint": "app.modules.intelligence.router.intelligence_health",
@@ -13873,7 +13895,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1056,
+      "order": 1057,
       "method": "POST",
       "path": "/api/v1/intelligence/revenue-leakage/candidates",
       "endpoint": "app.modules.intelligence.router.create_leakage_candidate",
@@ -13886,7 +13908,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1057,
+      "order": 1058,
       "method": "GET",
       "path": "/api/v1/intelligence/revenue-leakage/candidates",
       "endpoint": "app.modules.intelligence.router.list_leakage_candidates",
@@ -13899,7 +13921,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1058,
+      "order": 1059,
       "method": "POST",
       "path": "/api/v1/intelligence/revenue-leakage/candidates/{candidate_id}/engage",
       "endpoint": "app.modules.intelligence.router.engage_leakage_candidate",
@@ -13912,7 +13934,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1059,
+      "order": 1060,
       "method": "POST",
       "path": "/api/v1/intelligence/revenue-leakage/candidates/{candidate_id}/resolve",
       "endpoint": "app.modules.intelligence.router.resolve_leakage_candidate",
@@ -13925,7 +13947,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1060,
+      "order": 1061,
       "method": "GET",
       "path": "/api/v1/intelligence/revenue-leakage/summary",
       "endpoint": "app.modules.intelligence.router.get_leakage_summary",
@@ -13938,7 +13960,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1061,
+      "order": 1062,
       "method": "POST",
       "path": "/api/v1/intelligence/data-quality/issues/{issue_id}/acknowledge",
       "endpoint": "app.modules.intelligence.router.acknowledge_dq_issue",
@@ -13951,7 +13973,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1062,
+      "order": 1063,
       "method": "POST",
       "path": "/api/v1/intelligence/data-quality/issues/{issue_id}/in-review",
       "endpoint": "app.modules.intelligence.router.in_review_dq_issue",
@@ -13964,7 +13986,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1063,
+      "order": 1064,
       "method": "POST",
       "path": "/api/v1/intelligence/data-quality/issues/{issue_id}/resolve",
       "endpoint": "app.modules.intelligence.router.resolve_dq_issue",
@@ -13977,7 +13999,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1064,
+      "order": 1065,
       "method": "POST",
       "path": "/api/v1/intelligence/data-quality/issues/{issue_id}/ignore",
       "endpoint": "app.modules.intelligence.router.ignore_dq_issue",
@@ -13990,7 +14012,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1065,
+      "order": 1066,
       "method": "POST",
       "path": "/api/v1/intelligence/data-quality/issues/{issue_id}/reopen",
       "endpoint": "app.modules.intelligence.router.reopen_dq_issue",
@@ -14003,7 +14025,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1066,
+      "order": 1067,
       "method": "GET",
       "path": "/api/v1/intelligence/data-quality/dashboard",
       "endpoint": "app.modules.intelligence.router.get_dq_dashboard",
@@ -14016,7 +14038,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1067,
+      "order": 1068,
       "method": "POST",
       "path": "/api/v1/intelligence/nba/feedback",
       "endpoint": "app.modules.intelligence.router.record_nba_feedback",
@@ -14029,7 +14051,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1068,
+      "order": 1069,
       "method": "GET",
       "path": "/api/v1/intelligence/nba/overrides/analysis",
       "endpoint": "app.modules.intelligence.router.get_override_analysis",
@@ -14042,7 +14064,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1069,
+      "order": 1070,
       "method": "GET",
       "path": "/metrics",
       "endpoint": "app.main.metrics",
@@ -14051,7 +14073,7 @@
       "include_in_schema": true
     },
     {
-      "order": 1070,
+      "order": 1071,
       "method": "GET",
       "path": "/",
       "endpoint": "app.main.root",

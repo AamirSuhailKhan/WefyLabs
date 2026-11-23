@@ -7,7 +7,6 @@ Runs read-only tools in parallel; write tools sequentially.
 """
 from __future__ import annotations
 
-import asyncio
 import time
 import uuid
 from dataclasses import dataclass
@@ -178,6 +177,7 @@ async def _handle_book_viewing(args: Dict[str, Any], ctx: Dict[str, Any]) -> Too
         error=data.get("error") if not success else None,
         source_verified=data.get("source_verified", True),
         data_source="crm_service",
+        status="success" if success else "unavailable",
     )
 
 

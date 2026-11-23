@@ -1,0 +1,15 @@
+# Legacy workforce appointment availability
+
+23 November2026. L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED.
+
+The complete frozen backend at51cb9a8 finished with3,887passed,1failed,44skipped and0errors in5,718.141test seconds. The failing appointment test expected a confirmed booking for a hard-coded past date. Inspection also found a real reporting defect: the specialist returned SUCCESS and a successfully-confirmed summary even when its tool returned failure. The adapter guessed dates/timezones, accepted a boolean confirmation without actor-bound approval provenance, and labelled a returned calendar record confirmed without preserving simulation/buyer-response evidence.
+
+The legacy `CRMService.create_meeting` write adapter now returns NOT_IMPLEMENTED, null booking_id, source_verified=false, records_changed=false and provider_attempted=false. It performs no query, hold, meeting, task or provider operation. The lower-level `book_viewing` tool preserves an unavailable outcome. This deliberately hides an unsafe unfinished write path; a legacy boolean cannot activate it. No environment flag re-enables it.
+
+The Appointment Assistant returns FAILED/NOT_IMPLEMENTED immediately for an explicit legacy confirmation flag. It creates no action receipt and dispatches no tool. Its unconfirmed read path may return slot suggestions for human review, labelled SUGGESTED_UNVERIFIED, with no booking or recorded buyer confirmation. It no longer substitutes a default property/date or claims verified provider availability. Failed, error-bearing or malformed slot payloads produce FAILED/UNAVAILABLE with no suggestions. A tool audit row on the read path is distinct from a meeting/hold effect.
+
+Canonical authenticated calendar and Recovery workflows retain their existing contracts and scoped tests. A recorded SIMULATED calendar event still does not establish provider acknowledgement or buyer confirmation. This change does not certify all legacy read tools, tenant resolution, generic workforce approvals or all calendar callers.
+
+The historical confirmation test now checks the unavailable contract; the cross-tenant audit test checks that the adapter exposes no booking/effect. New tests independently assert no dispatch/query/canonical booking, missing-date preservation, truthy-string behavior, malformed/error slot handling and unchanged actual PostgreSQL meeting/hold counts after caller commit. An initial7test run had5error entries because preview fixtures omitted the required tenant context; that fixture was corrected without changing the policy gate. Its result remains retained. Final matching source-complete evidence is recorded in WORKLOG.md; earlier overlapping checks are not added together.
+
+Reactivation requires a reviewed current actor/resource authorization path, exact timezone-aware future input, selected property/lead ownership, durable approval/replay semantics, actual persisted event and simulation/provider state, and separately recorded buyer response. Do not restore guessed dates, source_verified=true by default or a success summary derived from a boolean.

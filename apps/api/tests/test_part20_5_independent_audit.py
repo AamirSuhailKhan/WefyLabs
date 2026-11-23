@@ -145,8 +145,10 @@ class TestIndependentTenantIsolation:
             preferred_date="2026-09-01T10:00:00Z",
             organization_id=str(org_a_id),
         )
-        assert meeting.get("status") == "error"
-        assert "not found" in meeting.get("error", "").lower()
+        assert meeting.get("status") == "NOT_IMPLEMENTED"
+        assert meeting.get("booking_id") is None
+        assert meeting.get("records_changed") is False
+        assert meeting.get("provider_attempted") is False
 
     @pytest.mark.asyncio
     async def test_ai_tool_executor_passes_tenant_context(self):

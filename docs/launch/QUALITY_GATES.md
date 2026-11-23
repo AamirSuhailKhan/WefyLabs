@@ -1,6 +1,6 @@
 # V6 quality gates
 
-23 November 2026: L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED.408combined PG and29related inventory/security tests pass on sourcea7c93ee5. Recorded price summaries retain exact values and explicit unknowns; scoped expiry release preserves commercial review. Current complete backend, scheduled worker/review UI, commercial compensation, source rights/freshness and unit currency defaults, wider tenant/STOP/privacy/provider budgets, import reversal, schema/default review, recovery/load/manual accessibility, exact locked runtimes and V6 research/commercial/handoff work remainOPEN. No live account/customer/provider/deployment/payment proof.
+23 November2026: L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED.415combined PG tests and40related workforce/tools/audit tests pass at source14be1e12. Unsafe legacy workforce booking is unavailable; failed tools cannot produce a confirmed appointment receipt. Latest complete51cb9a8backend:3,887pass/1fail/44skip, predating this repair; a fresh full run is in progress. Recorded prices/expiry retain their earlier scoped proof. Scheduled worker/review UI, compensation, source rights/freshness/defaults, wider tenant/STOP/privacy/budgets, import reversal, schema/default review, recovery/load/manual accessibility, exact locked runtimes and research/commercial/handoff work remainOPEN. No live account/customer/provider/deployment/payment proof.
 
 | Gate | Scope | Evidence state | Gate | Actual result / command | Artifact | Residual risk / next proof |
 |---|---|---|---|---|---|---|

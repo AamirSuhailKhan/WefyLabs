@@ -335,7 +335,7 @@ async def test_appointment_assistant_confirmation_gating(db_session, test_broker
     """
     Appointment Assistant returns CONFIRMATION_REQUIRED when booking is requested
     without trusted confirmation flag.
-    When confirmed, returns confirmed ActionReceiptDTO.
+    A legacy confirmation flag cannot activate the unavailable write adapter.
     """
     from app.models.property_models import PropertyListing
     prop = PropertyListing(
@@ -370,7 +370,7 @@ async def test_appointment_assistant_confirmation_gating(db_session, test_broker
     assert res1.confirmation_required is True
     assert "slots" in res1.tool_results[0]["result"]
 
-    # 2. Confirmed attempt -> ActionReceiptDTO returned
+    # 2. A boolean intent is not actor-bound approval or a booking receipt.
     ctx_confirmed = {
         "organization_id": org_id,
         "lead_id": str(test_lead.id),
@@ -379,10 +379,11 @@ async def test_appointment_assistant_confirmation_gating(db_session, test_broker
         "confirmed_action": True,
     }
     res2 = await asst.execute(db_session, ctx_confirmed)
-    assert res2.status == HandoffStatus.SUCCESS
-    assert res2.receipt is not None
-    assert res2.receipt.status == "confirmed"
-    assert res2.receipt.action_type == "book_viewing"
+    assert res2.status == HandoffStatus.FAILED
+    assert res2.receipt is None
+    assert res2.data["status"] == "NOT_IMPLEMENTED"
+    assert res2.data["records_changed"] is False
+    assert res2.tool_results == []
 
 
 # ─── 9. Prompt Injection Neutralization ───────────────────────────────────────

@@ -1,0 +1,54 @@
+{
+  "commit_sha": "51cb9a82414b35ca95a2db14479ada14b40c7ddc",
+  "source_sha256": "14be1e12c242d63a19b42351652f7a13547829431c43a03fdf98382ee8a95638",
+  "run_at_utc": "2026-11-23T16:16:13.123723+00:00",
+  "command": [
+    "C:\\Users\\aamir\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+    "-m",
+    "pytest",
+    "-q",
+    "--continue-on-collection-errors",
+    "--tb=short",
+    "--junitxml",
+    "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state\\docs\\launch\\evidence\\workforce-booking-source-existing.xml",
+    "--timeout",
+    "45",
+    "tests/test_part10_ai_workforce.py",
+    "tests/test_part20_5_independent_audit.py",
+    "tests/test_ai_sales_agent_tools.py"
+  ],
+  "base_sha": "51cb9a82414b35ca95a2db14479ada14b40c7ddc",
+  "scope": "Disposable current tracked/staged source copy; synthetic test env; Python external network denied",
+  "local_docx_dependency_reused": true,
+  "providers": "NOT LIVE VERIFIED",
+  "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "execution_status": "COMPLETED",
+  "started_at_utc": "2026-11-23T16:16:13.170633+00:00",
+  "parent_deadline_seconds": 1800,
+  "per_test_deadline_seconds": 45,
+  "exit_code": 0,
+  "parent_timed_out": false,
+  "interrupted": false,
+  "duration_seconds": 72.19,
+  "observed_process_count": 2,
+  "owned_process_cleanup_verified": true,
+  "surviving_owned_pids": [],
+  "resource_observations": {
+    "total_memory_mb": 7975,
+    "minimum_available_memory_mb": 367,
+    "peak_observed_tree_rss_mb": 224,
+    "basis": "Periodic process/system samples; correlation only, not a crash cause or benchmark"
+  },
+  "finished_at_utc": "2026-11-23T16:17:25.379761+00:00",
+  "worker_crash_observed": false,
+  "last_worker_checkpoints": {
+    "workforce-booking-source-existing-4bc5b0d8d5c2416086f7929d7950ba0a-progress-controller": {
+      "event": "finish",
+      "nodeid": "tests/test_ai_sales_agent_tools.py::test_run_parallel_tool_calls",
+      "worker": "controller",
+      "at_utc": "2026-11-23T16:17:22.912980+00:00"
+    }
+  },
+  "source_cleanup": "REMOVED",
+  "source_cleanup_processes": []
+}

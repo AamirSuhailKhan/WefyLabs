@@ -299,98 +299,16 @@ class CRMService:
         notes: Optional[str] = None,
         organization_id: Optional[str] = None,
     ) -> Dict[str, Any]:
-        """Create a property viewing meeting using canonical BookingService with tenant verification."""
-        try:
-            from app.models.lead import Lead
-            from app.modules.calendar.booking.booking_service import BookingService
-            from app.modules.calendar.booking_lock.lock_manager import BookingLockManager
-            from app.modules.calendar.dto.calendar_schemas import BookingRequestDTO
-            from datetime import datetime, timezone, timedelta
-
-            # Verify lead belongs to tenant if organization_id supplied
-            l_uuid = None
-            try:
-                l_uuid = uuid.UUID(str(lead_id))
-            except Exception:
-                l_uuid = lead_id
-
-            stmt_lead = select(Lead).where(Lead.id == l_uuid, Lead.deleted_at.is_(None))
-            if organization_id:
-                try:
-                    org_uuid = uuid.UUID(str(organization_id))
-                    stmt_lead = stmt_lead.where(Lead.broker_id == org_uuid)
-                except Exception:
-                    pass
-            chk = await self.db.execute(stmt_lead)
-            lead = chk.scalar_one_or_none()
-            if not lead:
-                return {"booking_id": None, "status": "error", "error": "Lead not found in organization", "source_verified": False}
-
-            # Parse start time from preferred_date and preferred_time
-            parsed_dt = None
-            try:
-                if "T" in preferred_date:
-                    parsed_dt = datetime.fromisoformat(preferred_date)
-                elif preferred_time:
-                    try:
-                        combined_str = f"{preferred_date} {preferred_time}"
-                        parsed_dt = datetime.strptime(combined_str, "%Y-%m-%d %I:%M %p").replace(tzinfo=timezone.utc)
-                    except Exception:
-                        parsed_dt = datetime.fromisoformat(preferred_date).replace(tzinfo=timezone.utc)
-                else:
-                    parsed_dt = datetime.fromisoformat(preferred_date).replace(tzinfo=timezone.utc)
-            except Exception:
-                parsed_dt = datetime.now(timezone.utc) + timedelta(days=2, hours=10)
-
-            if parsed_dt.tzinfo is None:
-                parsed_dt = parsed_dt.replace(tzinfo=timezone.utc)
-
-            org_id_str = str(organization_id or lead.broker_id)
-            broker_id_str = str(lead.broker_id)
-
-            lock_mgr = BookingLockManager(self.db)
-            booking_svc = BookingService(self.db, lock_mgr)
-
-            idempotency_key = f"ai_booking_{lead_id}_{property_id}_{parsed_dt.strftime('%Y%m%d%H%M')}"
-
-            dto = BookingRequestDTO(
-                lead_id=str(lead.id),
-                broker_id=broker_id_str,
-                property_id=str(property_id) if property_id else None,
-                meeting_type="PROPERTY_VIEWING",
-                slot_start_utc=parsed_dt,
-                duration_minutes=45,
-                notes=notes,
-                idempotency_key=idempotency_key
-            )
-
-            booking_resp = await booking_svc.book_appointment(
-                dto=dto,
-                organization_id=org_id_str,
-                authenticated_broker_id=broker_id_str
-            )
-
-            return {
-                "booking_id": booking_resp.id,
-                "property_id": property_id,
-                "date": booking_resp.start_utc.strftime("%Y-%m-%d"),
-                "time": booking_resp.start_utc.strftime("%I:%M %p"),
-                "status": "confirmed",
-                "customer_timezone": booking_resp.customer_timezone,
-                "meeting_url": booking_resp.meeting_url,
-                "location": booking_resp.location_address,
-                "crm_task_created": True,
-                "crm_meeting_created": True,
-                "source_verified": True,
-            }
-        except Exception as exc:
-            logger.error(f"CRMService.create_meeting error: {exc}")
-            return {
-                "booking_id": None,
-                "status": "error",
-                "error": str(exc),
-                "source_verified": False,
-            }
+        """Legacy write adapter is unavailable pending reviewed authorization wiring."""
+        return {
+            "booking_id": None,
+            "status": "NOT_IMPLEMENTED",
+            "error": "Legacy AI booking is unavailable; use the reviewed calendar workflow.",
+            "source_verified": False,
+            "records_changed": False,
+            "provider_attempted": False,
+            "buyer_confirmation_status": "NOT_RECORDED",
+        }
 
 
 # ─── KnowledgeService ─────────────────────────────────────────────────────────
