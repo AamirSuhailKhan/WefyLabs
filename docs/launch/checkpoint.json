@@ -2,10 +2,10 @@
   "base_sha": "1179b24e2ea2613fcfe72837b809bbd1c41879a6",
   "branch": "launch/v6-hardening",
   "release": "L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED",
-  "current_task": "Reproduce and repair legacy inventory snapshot financial truth; then continue remaining V6 launch gates",
-  "next_command": "Commit expiry increment; reproduce guessed INR/mixed currency/precision and legacy snapshot presentation with actual rows/JWT before financial repair.",
+  "current_task": "Current full backend regression and V6 feature truth/research/operator deliverables",
+  "next_command": "Commit price-summary increment; start frozen complete backend. Build required100?150row feature truth workbook with actual source/test references and explicit external unknowns; primary research20+countries/30+competitors.",
   "authorization": "V6 local implementation adopted by user; external actions excluded",
   "local_database": "Existing owned pinned PostgreSQL/Redis resumed 23November2026; migration0062;414tables; no replacement/reset. Prior413models/490remaining schema differences/defaults unexamined. No demo processes.",
-  "last_verified": "23 November 2026 final expiry checkpoint: 395 combined V6 PostgreSQL tests pass in 191.717 seconds; 29 frozen related inventory/security tests pass in 128.61 seconds, with matching source digest c20eabf246b3131495c661f1a8d63e9324dfd146860fb7d6ab1e8afe64fb47fd. No new skips. Earlier compatibility selection timed out in SQLite fixture setup; its isolated unchanged case passed and the full selected rerun passed without timeout changes. Retained incomplete and successful artifacts. Existing owned services resumed with matching labels, loopback bindings, head 0062 and 414 tables; readiness is not a content-fingerprint or disaster-recovery proof. Scoped F lint passes. These overlapping selections are not a complete current backend or live-provider pass. Scheduled worker, commercial compensation, review UI and legacy snapshot financial truth remain OPEN.",
+  "last_verified": "23 November 2026 price-summary source-complete verification:408combined V6 PostgreSQL tests pass in176.150seconds;29frozen related inventory/security tests pass in125.32seconds. Both share source digesta7c93ee509b411da5f825a1500711d0c770e3f71d10de5b995227886a92a2004, matching the final13PG/JWT cases. No new skips; scoped F lint and owned source/process cleanup pass. These overlapping selections do not establish a complete current backend, live quote or launch readiness. Earlier failures and the13case malformed-JSON regression remain retained.",
   "running_checks": []
 }

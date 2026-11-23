@@ -383,8 +383,12 @@ async def test_inventory_snapshot_materialization(inventory_session):
     assert snapshot.sold_units == 0
     assert snapshot.by_unit_type["2 BHK"]["available"] == 1
     assert snapshot.by_unit_type["3 BHK"]["reserved"] == 1
-    assert snapshot.price_range_available["min"] == 22000000.0
-    assert snapshot.price_range_available["max"] == 32500000.0
+    # This fixture uses SQLite; its float-backed numeric storage cannot prove
+    # an exact financial range. Real PostgreSQL/Decimal coverage is in V6.
+    assert snapshot.price_range_available["status"] == "UNAVAILABLE"
+    assert snapshot.price_range_available["reason"] == "POSTGRESQL_REQUIRED"
+    assert snapshot.price_range_available["min"] is None
+    assert snapshot.price_range_available["max"] is None
 
     # Retrieve latest snapshot
     retrieved = await snap_svc.get_latest_snapshot(org_id, proj.id)

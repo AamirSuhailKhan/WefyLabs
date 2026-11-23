@@ -310,13 +310,17 @@ async def transition_unit_status(
 
 @inventory_router.get("/projects/{project_id}/availability", summary="Get latest inventory availability snapshot")
 async def get_availability_snapshot(
+    response: Response,
     project_id: uuid.UUID = Path(...),
     broker: Broker = Depends(get_current_broker),
     db: AsyncSession = Depends(get_db),
 ):
     snap = await InventorySnapshotService(db).get_latest_snapshot(_org(broker), project_id)
     if not snap:
-        raise HTTPException(status_code=404, detail="No snapshot found for this project. Add units first.")
+        raise HTTPException(status_code=404, detail="No snapshot found for this project. Add units first.",
+            headers={"Cache-Control": "no-store"})
+    from app.modules.inventory.snapshot_prices import present_price_range
+    response.headers["Cache-Control"] = "no-store"
     return {
         "project_id": str(snap.project_id),
         "snapshot_at": snap.snapshot_at.isoformat(),
@@ -328,7 +332,7 @@ async def get_availability_snapshot(
         "blocked_units": snap.blocked_units,
         "under_offer_units": snap.under_offer_units,
         "by_unit_type": snap.by_unit_type,
-        "price_range_available": snap.price_range_available,
+        "price_range_available": present_price_range(snap.price_range_available, snap.available_units),
     }
 
 

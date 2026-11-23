@@ -826,40 +826,31 @@ class InventorySnapshotService:
             RealEstateProject.deleted_at.is_(None)))
         if project is None:
             raise HTTPException(404, "Project unavailable")
-        # Derive both views from the same statement/snapshot, including malformed
-        # historical unit-parent associations only when their organization matches.
-        rows = (await self.db.execute(select(ProjectUnit.unit_type, ProjectUnit.inventory_status,
-            func.count(ProjectUnit.id).label("cnt")).where(ProjectUnit.project_id == project_id,
-                ProjectUnit.organization_id == org_id, ProjectUnit.deleted_at.is_(None))
-            .group_by(ProjectUnit.unit_type, ProjectUnit.inventory_status))).all()
+        # Counts and prices share one PostgreSQL statement snapshot. Financial
+        # values are unavailable on SQLite, whose numeric storage uses floats.
+        from app.modules.inventory.snapshot_prices import recorded_price_range, unavailable
+        prices_enabled = include_price_range and self.db.get_bind().dialect.name == 'postgresql'
+        columns = [ProjectUnit.unit_type, ProjectUnit.inventory_status, func.count(ProjectUnit.id).label("cnt")]
+        grouping = [ProjectUnit.unit_type, ProjectUnit.inventory_status]
+        if prices_enabled:
+            columns.extend([ProjectUnit.currency, func.count(ProjectUnit.total_price).label("priced_count"),
+                func.min(ProjectUnit.total_price).label("min_price"), func.max(ProjectUnit.total_price).label("max_price"),
+                func.max(func.min_scale(ProjectUnit.total_price)).label("max_scale")])
+            grouping.append(ProjectUnit.currency)
+        rows = (await self.db.execute(select(*columns).where(ProjectUnit.project_id == project_id,
+            ProjectUnit.organization_id == org_id, ProjectUnit.deleted_at.is_(None)).group_by(*grouping))).all()
         by_type: Dict = {}
         status_map: Dict = {}
         for row in rows:
-            by_type.setdefault(row.unit_type, {})[row.inventory_status] = row.cnt
+            per_type = by_type.setdefault(row.unit_type, {})
+            per_type[row.inventory_status] = per_type.get(row.inventory_status, 0) + row.cnt
             status_map[row.inventory_status] = status_map.get(row.inventory_status, 0) + row.cnt
         total = sum(status_map.values())
-
+        available = status_map.get(UnitInventoryStatus.AVAILABLE, 0)
         price_range = None
         if include_price_range:
-            # Price range of available units
-            price_row = (await self.db.execute(
-                select(
-                    func.min(ProjectUnit.total_price).label("min_p"),
-                    func.max(ProjectUnit.total_price).label("max_p"),
-                ).where(
-                    and_(ProjectUnit.project_id == project_id,
-                         ProjectUnit.organization_id == org_id,
-                         ProjectUnit.inventory_status == UnitInventoryStatus.AVAILABLE,
-                         ProjectUnit.deleted_at.is_(None))
-                )
-            )).one_or_none()
-            price_range = None
-            if price_row and price_row.min_p is not None:
-                price_range = {
-                    "min": float(price_row.min_p),
-                    "max": float(price_row.max_p),
-                    "currency": "INR",  # TODO: pull from project
-                }
+            price_range = recorded_price_range(rows, available) if prices_enabled else unavailable(
+                'POSTGRESQL_REQUIRED', available)
 
         snapshot = InventoryAvailabilitySnapshot(
             organization_id=org_id,
@@ -880,6 +871,10 @@ class InventorySnapshotService:
         return snapshot
 
     async def get_latest_snapshot(self, org_id: uuid.UUID, project_id: uuid.UUID) -> Optional[InventoryAvailabilitySnapshot]:
+        project = await self.db.scalar(select(RealEstateProject.id).where(RealEstateProject.id == project_id,
+            RealEstateProject.organization_id == org_id, RealEstateProject.deleted_at.is_(None)))
+        if project is None:
+            return None
         result = await self.db.execute(
             select(InventoryAvailabilitySnapshot).where(
                 and_(InventoryAvailabilitySnapshot.project_id == project_id,

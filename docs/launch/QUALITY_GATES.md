@@ -1,6 +1,6 @@
 # V6 quality gates
 
-L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED.23 November 2026:395combined PG and29related inventory/security tests pass on sourcec20eabf2. Earlier114related action tests passed on7fef1ff1. Older complete9eac405baseline:3881pass/7fail/44skip; all7named fixtures passed in the later action selection. Current complete backend and wider release requirements remainOPEN.
+23 November 2026: L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED.408combined PG and29related inventory/security tests pass on sourcea7c93ee5. Recorded price summaries retain exact values and explicit unknowns; scoped expiry release preserves commercial review. Current complete backend, scheduled worker/review UI, commercial compensation, source rights/freshness and unit currency defaults, wider tenant/STOP/privacy/provider budgets, import reversal, schema/default review, recovery/load/manual accessibility, exact locked runtimes and V6 research/commercial/handoff work remainOPEN. No live account/customer/provider/deployment/payment proof.
 
 | Gate | Scope | Evidence state | Gate | Actual result / command | Artifact | Residual risk / next proof |
 |---|---|---|---|---|---|---|

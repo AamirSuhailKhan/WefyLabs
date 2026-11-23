@@ -1,6 +1,6 @@
 # Current blockers
 
-23 November 2026: L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED.395combined PG and29related inventory/security tests pass on sourcec20eabf2. Expiry cleanup is scoped, bounded and transactional; commercial holds require review. Scheduled cleanup worker, review UI and compensation remain open. Current full backend, durable legacy pre-transport fencing, snapshot financial truth, broader tenant/STOP/privacy/provider budgets, import reversal, full recovery/load/manual accessibility, research/commercial/handoff and exact locked runtimes remain unfinished. Owned PostgreSQL0062/414tables resumed; prior490schema differences/default review remain open. External launch/customer/provider/payment/legal prerequisites remain separately blocked.
+23 November 2026: L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED.408combined PG and29related inventory/security tests pass on sourcea7c93ee5. Recorded price summaries retain exact values and explicit unknowns; scoped expiry release preserves commercial review. Current complete backend, scheduled worker/review UI, commercial compensation, source rights/freshness and unit currency defaults, wider tenant/STOP/privacy/provider budgets, import reversal, schema/default review, recovery/load/manual accessibility, exact locked runtimes and V6 research/commercial/handoff work remainOPEN. No live account/customer/provider/deployment/payment proof.
 
 ## Historical checkpoints
 
