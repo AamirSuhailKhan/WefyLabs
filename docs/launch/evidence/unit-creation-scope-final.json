@@ -1,0 +1,97 @@
+{
+  "commit_sha": "fe1182db325108e0d324ce7bab5cbf6f36a3921c",
+  "source_sha256": "71bdcd3de19a0f4184d0c6a341a7ee71939bcb2b313ab96d899c12b9c9b3a292",
+  "run_at_utc": "2026-11-24T07:07:24.106824+00:00",
+  "scope": "Tracked working files only; no git history, ignored files, remote or credential validation",
+  "files_scanned": 3706,
+  "binary_files_skipped": 60,
+  "alternate_decoding": [
+    {
+      "path": "WEFYLABS_BUILD15_PRODUCTION_LAUNCH_CHECKLIST.md",
+      "encoding": "latin-1-byte-preserving"
+    },
+    {
+      "path": "apps/api/.gitignore",
+      "encoding": "utf-16"
+    },
+    {
+      "path": "docs/audits/WEFYLABS_MASTER_BUILD_15_PHASE0_AUDIT.md",
+      "encoding": "latin-1-byte-preserving"
+    },
+    {
+      "path": "scratch/master-container-freeze.txt",
+      "encoding": "utf-16"
+    },
+    {
+      "path": "scratch/master-fresh-integrity-independent.json",
+      "encoding": "utf-16"
+    },
+    {
+      "path": "scratch/master-full-ruff.json",
+      "encoding": "utf-16"
+    },
+    {
+      "path": "scratch/master-linux-exit-events.json",
+      "encoding": "utf-16"
+    },
+    {
+      "path": "scratch/master-original-vector.py",
+      "encoding": "utf-16"
+    },
+    {
+      "path": "scratch/master-pool-budget-current.json",
+      "encoding": "utf-16"
+    },
+    {
+      "path": "scratch/master-pool-budget-revised.json",
+      "encoding": "utf-16"
+    },
+    {
+      "path": "scratch/master-pre-full-0058-state.json",
+      "encoding": "utf-16"
+    },
+    {
+      "path": "scratch/master-production-npm-audit-latest.json",
+      "encoding": "utf-16"
+    },
+    {
+      "path": "scratch/master-s3-sdk-pins.txt",
+      "encoding": "utf-16"
+    },
+    {
+      "path": "scratch/master-web-container-package.json",
+      "encoding": "utf-16"
+    },
+    {
+      "path": "scratch/master-web-development-audit.json",
+      "encoding": "utf-16"
+    },
+    {
+      "path": "scratch/master-web-production-audit-final.json",
+      "encoding": "utf-16"
+    },
+    {
+      "path": "scratch/master-web-production-audit-retest.json",
+      "encoding": "utf-16"
+    },
+    {
+      "path": "scratch/master-web-production-audit.json",
+      "encoding": "utf-16"
+    },
+    {
+      "path": "scratch/master_prompt_9.txt",
+      "encoding": "utf-16"
+    },
+    {
+      "path": "scratch/pytest_collect_p14.txt",
+      "encoding": "utf-16"
+    },
+    {
+      "path": "scratch/pytest_current_node_ids.txt",
+      "encoding": "utf-16"
+    }
+  ],
+  "unreadable": [],
+  "findings": [],
+  "successful": true
+}

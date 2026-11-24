@@ -34,7 +34,7 @@ from typing import Optional, List, Dict, Any, Tuple
 from fastapi import HTTPException
 from sqlalchemy import select, and_, func, update
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy.exc import OperationalError
+from sqlalchemy.exc import OperationalError, IntegrityError
 
 from app.models.inventory_models import (
     RealEstateDeveloper, RealEstateProject, ProjectUnit, ProjectUnitStatusLog, ProjectPriceBook,
@@ -253,6 +253,25 @@ class UnitService:
         self.outbox = outbox
 
     async def create_unit(self, organization_id: uuid.UUID, broker_id: uuid.UUID, data: Dict[str, Any]) -> ProjectUnit:
+        """Create only within current actor/parent scope; caller owns commit."""
+        if self.db.get_bind().dialect.name == 'sqlite':
+            connection = await self.db.connection()
+            raw = await connection.get_raw_connection()
+            if not raw.driver_connection.in_transaction:
+                await connection.exec_driver_sql('BEGIN IMMEDIATE')
+        try:
+            async with self.db.begin_nested():
+                from app.modules.inventory.unit_creation_scope import creation_scope
+                values = await creation_scope(self.db, organization_id, broker_id, data)
+                return await self._create_unit_scoped(organization_id, broker_id, values)
+        except IntegrityError as exc:
+            message = str(exc.orig)
+            if ('uq_unit_code_per_project' in message
+                or 'UNIQUE constraint failed: project_units.project_id, project_units.unit_code' in message):
+                raise HTTPException(409, 'Unit code already exists in this project') from None
+            raise
+
+    async def _create_unit_scoped(self, organization_id, broker_id, data):
         code = data.get("unit_code") or _generate_code("UNIT")
         unit = ProjectUnit(
             organization_id=organization_id,
@@ -289,7 +308,20 @@ class UnitService:
         self.db.add(unit)
         await self.db.flush()
         # Write initial status log
-        await self._write_status_log(unit, previous=None, new=UnitInventoryStatus.AVAILABLE, reason="unit_created", actor_type="system")
+        log = await self._write_status_log(unit, previous=None, new=UnitInventoryStatus.AVAILABLE,
+            reason="unit_created", actor_id=broker_id, actor_type="user")
+        await self.db.flush()
+        await ProjectService(self.db).update_project_inventory_counters(unit.project_id)
+        await InventorySnapshotService(self.db).materialize_snapshot(organization_id,unit.project_id,
+            include_price_range=False)
+        event = await OutboxService.record_event(self.db, tenant_id=str(organization_id),
+            event_type='inventory.unit.created', aggregate_type='unit', aggregate_id=str(unit.id),
+            payload={'unit_id':str(unit.id),'project_id':str(unit.project_id),
+                'organization_id':str(organization_id),'actor_id':str(broker_id),
+                'inventory_status':unit.inventory_status},
+            idempotency_key=f'inventory-create:{unit.id}')
+        log.outbox_event_id = event.id
+        await self.db.flush()
         logger.info(f"[Unit] Created {unit.unit_code} project={data['project_id']}")
         return unit
 

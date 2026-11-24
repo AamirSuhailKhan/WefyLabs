@@ -1,5 +1,11 @@
 # V6 implementation worklog
 
+## Current unit creation boundary (24November2026)
+
+Real PG/JWT baseline proves foreign/deleted project/hierarchy/listing insertion, read-only/revoked write admission, missing human actor/event/counters and a partial row after caught log failure. First9cases12failure entries+1fixture log-attribute error; corrected-field baseline13failure entries/0errors, retained. Current scope helper rechecks actor/workspace/role and locked parent relationships; agents remain assigned-resource scoped. Savepoint includes actual-user log, counts-only snapshot/counters and pending linked outbox event; caller owns commit. Existing duplicate code returns409with no second bundle; no request-level replay claim. No defaults/migration changed.
+
+First9pass; expanded17pass; final19PG include actual two-session distinct/same-code races, ancestor checks, current suspension/deletion, snapshot/log/outbox failure and caller rollback.434combined V6 PG pass in277.497seconds and18related frozen inventory/security pass in69.06seconds match source71bdcd3d. No new skips; counts overlap. Prior complete3,888pass/44skip at14be1e12predates this source. Current unit amount/currency/projection and exact-runtime checks continue before the next full rerun. See UNIT_CREATION_BOUNDARY_CONTRACT.md. L0RED/L1BLOCKED/L2EXTERNAL_BLOCKED.
+
 ## Current-source backend and read-only schema inventory (24November2026 review)
 
 The frozen backend-after-workforce-booking-truth run completed3,888passed/0failures/0errors/44skipped. XML reports5,433.387test seconds; parent5,452.37seconds. Its staged source at51cb9a8has digest14be1e12, matching current application/test source at95444b3review. Owned descendant/source cleanup is verified.44skip reasons remain explicit, including isolated PG/worker/Redis/vector/ClamAV environments and2live-AI cases; not passes.415combinedPG and40related checks overlap. This closes the complete local backend rerun condition for the source only. The client/session advanced to24November; that gap is not continuous work or a production benchmark. L0RED/L1BLOCKED/L2EXTERNAL_BLOCKED remain.
