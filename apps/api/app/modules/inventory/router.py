@@ -24,6 +24,7 @@ from app.models.inventory_models import (
     ChannelPartner, ChannelPartnerProjectAgreement, ChannelPartnerCommission,
 )
 from app.modules.inventory.brochure_candidates import BrochureCandidateRequest, brochure_candidates
+from app.modules.inventory.unit_amounts import unit_amounts
 from app.modules.inventory.service import (
     DeveloperService, ProjectService, UnitService,
     PriceBookService, ChannelPartnerService, InventorySnapshotService,
@@ -189,6 +190,7 @@ async def get_project(
 
 @inventory_router.post("/projects/{project_id}/units", status_code=201, summary="Add a unit to a project")
 async def create_unit(
+    response: Response,
     project_id: uuid.UUID = Path(...),
     data: Dict[str, Any] = Body(...),
     broker: Broker = Depends(get_current_broker),
@@ -197,18 +199,21 @@ async def create_unit(
     data["project_id"] = project_id
     svc = UnitService(db)
     unit = await svc.create_unit(_org(broker), _bid(broker), data)
-    await db.commit()
-    return {
+    result = {
         "id": str(unit.id),
         "unit_code": unit.unit_code,
         "unit_type": unit.unit_type,
         "inventory_status": unit.inventory_status,
-        "total_price": float(unit.total_price) if unit.total_price else None,
+        **unit_amounts(unit, postgresql=db.get_bind().dialect.name == "postgresql"),
     }
+    await db.commit()
+    response.headers["Cache-Control"] = "no-store"
+    return result
 
 
 @inventory_router.get("/projects/{project_id}/units", summary="List units in a project")
 async def list_units(
+    response: Response,
     project_id: uuid.UUID = Path(...),
     inventory_status: Optional[str] = Query(None),
     unit_type: Optional[str] = Query(None),
@@ -219,6 +224,7 @@ async def list_units(
 ):
     svc = UnitService(db)
     items, total = await svc.list_units(_org(broker), project_id, inventory_status=inventory_status, unit_type=unit_type, limit=limit, offset=offset)
+    response.headers["Cache-Control"] = "no-store"
     return {
         "total": total,
         "items": [{
@@ -227,8 +233,7 @@ async def list_units(
             "floor_number": u.floor_number, "facing": u.facing,
             "carpet_area": float(u.carpet_area) if u.carpet_area else None,
             "bedrooms": u.bedrooms, "bathrooms": u.bathrooms,
-            "base_price": float(u.base_price) if u.base_price else None,
-            "total_price": float(u.total_price) if u.total_price else None,
+            **unit_amounts(u, postgresql=db.get_bind().dialect.name == "postgresql"),
             "inventory_status": u.inventory_status,
         } for u in items],
     }
@@ -454,6 +459,7 @@ async def record_commission(
 
 @inventory_router.get("/dashboard", summary="Supply Command Center dashboard KPIs")
 async def get_inventory_dashboard(
+    response: Response,
     broker: Broker = Depends(get_current_broker),
     db: AsyncSession = Depends(get_db),
 ):
@@ -471,16 +477,6 @@ async def get_inventory_dashboard(
         )
     )).one_or_none()
 
-    value_res = (await db.execute(
-        select(
-            func.sum(ProjectUnit.total_price).label("total_inventory_value"),
-            func.avg(ProjectUnit.price_per_sqft).label("avg_price_per_sqft"),
-        ).where(
-            and_(ProjectUnit.organization_id == org_id,
-                 ProjectUnit.deleted_at.is_(None))
-        )
-    )).one_or_none()
-
     cp_count = (await db.execute(
         select(func.count(ChannelPartner.id)).where(
             and_(ChannelPartner.organization_id == org_id,
@@ -488,14 +484,17 @@ async def get_inventory_dashboard(
         )
     )).scalar() or 0
 
+    response.headers["Cache-Control"] = "no-store"
     return {
         "total_projects": (projects_res.total_projects or 0) if projects_res else 0,
         "total_units": (projects_res.total_units or 0) if projects_res else 0,
         "available_units": (projects_res.available_units or 0) if projects_res else 0,
         "reserved_units": (projects_res.reserved_units or 0) if projects_res else 0,
         "sold_units": (projects_res.sold_units or 0) if projects_res else 0,
-        "total_inventory_value": float(value_res.total_inventory_value) if (value_res and value_res.total_inventory_value) else 0.0,
-        "avg_price_per_sqft": float(value_res.avg_price_per_sqft) if (value_res and value_res.avg_price_per_sqft) else 0.0,
+        "total_inventory_value": None,
+        "avg_price_per_sqft": None,
+        "financial_evidence_status": "UNAVAILABLE",
+        "financial_evidence_reason": "UNVERIFIED_PRICE_CURRENCY_PROVENANCE",
         "active_channel_partners": cp_count,
     }
 
@@ -506,6 +505,7 @@ async def get_inventory_dashboard(
 
 @inventory_router.get("/units/{unit_id}", summary="Get unit details and status history")
 async def get_unit_details(
+    response: Response,
     unit_id: uuid.UUID = Path(...),
     broker: Broker = Depends(get_current_broker),
     db: AsyncSession = Depends(get_db),
@@ -521,6 +521,7 @@ async def get_unit_details(
         ).order_by(ProjectUnitStatusLog.created_at.desc()).limit(20)
     )).scalars().all()
 
+    response.headers["Cache-Control"] = "no-store"
     return {
         "id": str(unit.id),
         "unit_code": unit.unit_code,
@@ -534,9 +535,7 @@ async def get_unit_details(
         "super_built_up_area": float(unit.super_built_up_area) if unit.super_built_up_area else None,
         "bedrooms": unit.bedrooms,
         "bathrooms": unit.bathrooms,
-        "base_price": float(unit.base_price) if unit.base_price else None,
-        "price_per_sqft": float(unit.price_per_sqft) if unit.price_per_sqft else None,
-        "total_price": float(unit.total_price) if unit.total_price else None,
+        **unit_amounts(unit, postgresql=db.get_bind().dialect.name == "postgresql"),
         "inventory_status": unit.inventory_status,
         "reserved_by_deal_id": str(unit.reserved_by_deal_id) if unit.reserved_by_deal_id else None,
         "reservation_expires_at": unit.reservation_expires_at.isoformat() if unit.reservation_expires_at else None,

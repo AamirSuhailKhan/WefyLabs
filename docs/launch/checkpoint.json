@@ -2,12 +2,18 @@
   "base_sha": "1179b24e2ea2613fcfe72837b809bbd1c41879a6",
   "branch": "launch/v6-hardening",
   "release": "L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED",
-  "current_task": "Unit creation scope/atomicity verified:434combined PG,19focused and18related checks; creation money/UI and exact locked-runtime acceptance next",
-  "next_command": "Commit unit creation boundary and retained failures; reproduce finite/exact amount/currency/HTTP/UI gaps. Verify sanitized current source with cached Python3.11exact SDK image offline; then collect matching scoped/full checks. No legacy data rewrite or external activation.",
+  "current_task": "Unit amounts:445combined PG;44related backend;26production browser;134frontend specs. Exact pinned SDK offline proof39tests/18subtests. Full backend running.",
+  "next_command": "Observe backend-after-unit-recorded-amounts frozen full run; retain failures/skips and verify owned cleanup. Continue independent local B01 import engineering rehearsal and unresolved V6 readiness work; no external activation.",
   "authorization": "V6 local implementation adopted by user; external actions excluded",
   "local_database": "Owned pinned PostgreSQL/Redis;0062;413models/414tables.24Novemberread-only audit retains490differences and6105column-default metadata entries; all semantic/migration decisions OPEN, vector reflection unrecognized. No replacement/reset/DDL or demo processes.",
-  "last_verified": "24Novemberunit creation:434combinedPG in277.497seconds;19focused PG/race cases;18frozen related in69.06seconds, matching source71bdcd3d. Current membership/parent graph, actual actor, counters/snapshot/log/outbox and caught-error/caller rollback verified. Prior full3888pass/44skip at14be1e12is older source. Read-only490differences/6105default metadata remains semantically OPEN. No shipping/runtime/live-provider/launch proof.",
-  "running_checks": [],
+  "last_verified": "24November:445PG pass281.647seconds;44related pass223.96seconds. Exact amount/currency and unavailable financial evidence;26production browser checks;134frontend specs with typecheck/lint/build at named snapshots. Python3.11.18 cached image matches104pins;39selected SDK tests plus18subtests pass; zero provider requests. Prior full3888pass/44skip is older source14be1e12.",
+  "running_checks": [
+    {
+      "label": "backend-after-unit-recorded-amounts",
+      "status": "RUNNING; no final result yet",
+      "source_sha256": "2a644c25654b073ffe158d588d55b4903ecbb70c6747b728b41059043a558e7b"
+    }
+  ],
   "latest_complete_backend": {
     "label": "backend-after-workforce-booking-truth",
     "source_commit": "51cb9a82414b35ca95a2db14479ada14b40c7ddc",
@@ -17,6 +23,6 @@
     "errors": 0,
     "skipped": 44,
     "test_seconds": 5433.387,
-    "status": "COMPLETED; current application/test digest matches at24Novemberreview;44skips remain unverified"
+    "status": "Historical complete pass at14be1e12; predates current unit creation/amount changes;44skips remain unverified"
   }
 }

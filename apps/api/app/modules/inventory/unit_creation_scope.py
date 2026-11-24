@@ -9,6 +9,7 @@ from app.models.broker import Broker
 from app.models.inventory_models import RealEstateProject,ProjectPhase,ProjectBuilding,ProjectFloor
 from app.models.organization import Organization,OrganizationMember
 from app.models.property_models import PropertyListing
+from app.modules.inventory.unit_amounts import creation_amounts
 
 
 def identifier(value,name,*,optional=False):
@@ -23,7 +24,7 @@ def identifier(value,name,*,optional=False):
 async def creation_scope(db,organization_id,actor_id,data):
     if not isinstance(data,dict):
         raise HTTPException(422,'Unit data must be an object')
-    values=dict(data)
+    values=creation_amounts(data)
     organization_id=identifier(organization_id,'organization_id')
     actor_id=identifier(actor_id,'actor_id')
     values['project_id']=identifier(values.get('project_id'),'project_id')
@@ -34,7 +35,7 @@ async def creation_scope(db,organization_id,actor_id,data):
         if name=='unit_code' and value is None:
             continue
         if not isinstance(value,str) or not value.strip() or len(value)>limit:
-            raise HTTPException(422,f'{name} must contain1to{limit}characters')
+            raise HTTPException(422,f'{name.replace("_"," ").capitalize()} must contain 1 to {limit} characters')
 
     role=await db.scalar(select(OrganizationMember.role).join(Organization,
         Organization.id==OrganizationMember.organization_id).join(Broker,

@@ -64,7 +64,7 @@ async def concurrency_session_factory(tmp_path):
         })
 
         unit_svc = UnitService(session)
-        unit = await unit_svc.create_unit(org_id, broker_id, {
+        unit = await unit_svc.create_unit(org_id, broker_id, {'currency': 'INR',
             "project_id": proj.id,
             "unit_number": "T1-804",
             "unit_type": "2 BHK",

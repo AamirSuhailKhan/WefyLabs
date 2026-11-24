@@ -127,6 +127,7 @@ async def test_01_canonical_project_hierarchy(db_session: AsyncSession):
 
     # 5. Unit
     unit_svc = UnitService(db_session)
+    await inventory_context(db_session, org_id, broker_id, prj.id)
     unit = await unit_svc.create_unit(org_id, broker_id, {
         "project_id": prj.id,
         "phase_id": phase.id,
@@ -161,7 +162,8 @@ async def test_02_stable_unit_identity_preservation(db_session: AsyncSession):
     prj_id = uuid.uuid4()
 
     unit_svc = UnitService(db_session)
-    unit = await unit_svc.create_unit(org_id, broker_id, {
+    await inventory_context(db_session, org_id, broker_id, prj_id)
+    unit = await unit_svc.create_unit(org_id, broker_id, {'currency': 'INR',
         "project_id": prj_id,
         "unit_number": "804",
         "unit_type": "2BHK",
@@ -197,7 +199,8 @@ async def test_03_inventory_state_machine_transitions(db_session: AsyncSession):
     prj_id = uuid.uuid4()
 
     unit_svc = UnitService(db_session)
-    unit = await unit_svc.create_unit(org_id, broker_id, {
+    await inventory_context(db_session, org_id, broker_id, prj_id)
+    unit = await unit_svc.create_unit(org_id, broker_id, {'currency': 'INR',
         "project_id": prj_id,
         "unit_number": "301",
         "unit_type": "3BHK",
@@ -267,7 +270,8 @@ async def test_04_inventory_concurrency_and_idempotency(db_session: AsyncSession
     prj_id = uuid.uuid4()
 
     unit_svc = UnitService(db_session)
-    unit = await unit_svc.create_unit(org_id, broker_id, {
+    await inventory_context(db_session, org_id, broker_id, prj_id)
+    unit = await unit_svc.create_unit(org_id, broker_id, {'currency': 'INR',
         "project_id": prj_id,
         "unit_number": "505",
         "unit_type": "2BHK",
@@ -357,7 +361,8 @@ async def test_06_availability_truth_and_status_logs(db_session: AsyncSession):
     prj_id = uuid.uuid4()
 
     unit_svc = UnitService(db_session)
-    unit = await unit_svc.create_unit(org_id, broker_id, {
+    await inventory_context(db_session, org_id, broker_id, prj_id)
+    unit = await unit_svc.create_unit(org_id, broker_id, {'currency': 'INR',
         "project_id": prj_id,
         "unit_number": "702",
         "unit_type": "2BHK",
@@ -367,11 +372,8 @@ async def test_06_availability_truth_and_status_logs(db_session: AsyncSession):
 
     # Link with commercial listing
     commercial_svc = CommercialPropertyService(db_session)
-    broker = Broker(id=broker_id, name="Test Agent", email=f"agent_{uuid.uuid4().hex[:6]}@test.com")
-    org = Organization(id=org_id, name="Test Realty", slug=f"realty-{uuid.uuid4().hex[:6]}")
-    mem = OrganizationMember(organization_id=org_id, broker_id=broker_id, role="owner")
-    db_session.add_all([broker, org, mem])
-    await db_session.flush()
+    broker = await db_session.get(Broker, broker_id)
+    assert broker is not None  # Reuse the current persisted creation actor.
 
     prop = await commercial_svc.create_property(broker, {
         "title": "Tower 2 Unit 702",
@@ -948,7 +950,8 @@ async def test_17_outbox_event_integration_on_mutations(db_session: AsyncSession
 
     unit_svc = UnitService(db_session)
 
-    unit = await unit_svc.create_unit(org_id, broker_id, {
+    await inventory_context(db_session, org_id, broker_id, prj_id)
+    unit = await unit_svc.create_unit(org_id, broker_id, {'currency': 'INR',
         "project_id": prj_id,
         "unit_number": "1002",
         "unit_type": "2BHK",

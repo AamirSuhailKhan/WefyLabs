@@ -92,7 +92,7 @@ async def test_full_demand_to_supply_revenue_journey(e2e_session):
             "city": "Gurugram",
             "locality": "Sector 42",
         })
-        unit = await unit_svc.create_unit(org_id, broker_id, {
+        unit = await unit_svc.create_unit(org_id, broker_id, {'currency': 'INR',
             "project_id": proj.id,
             "unit_number": "T2-1502",
             "unit_type": "3 BHK",

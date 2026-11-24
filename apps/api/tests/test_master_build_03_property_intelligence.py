@@ -109,6 +109,7 @@ async def test_01_physical_hierarchy_creation(db_session: AsyncSession):
 
     # 5. Unit
     unit_svc = UnitService(db_session)
+    await inventory_context(db_session, org_id, broker_id, prj.id)
     unit = await unit_svc.create_unit(org_id, broker_id, {
         "project_id": prj.id,
         "phase_id": phase.id,
@@ -139,7 +140,8 @@ async def test_02_unit_inventory_state_machine_and_status_log(db_session: AsyncS
     prj_id = uuid.uuid4()
 
     unit_svc = UnitService(db_session)
-    unit = await unit_svc.create_unit(org_id, broker_id, {
+    await inventory_context(db_session, org_id, broker_id, prj_id)
+    unit = await unit_svc.create_unit(org_id, broker_id, {'currency': 'INR',
         "project_id": prj_id,
         "unit_number": "502",
         "unit_type": "2BHK",
@@ -223,7 +225,8 @@ async def test_03_unit_to_property_listing_synchronization(db_session: AsyncSess
 
     # Create physical unit linked to listing
     unit_svc = UnitService(db_session)
-    unit = await unit_svc.create_unit(org_id, broker_id, {
+    await inventory_context(db_session, org_id, broker_id, prj_id)
+    unit = await unit_svc.create_unit(org_id, broker_id, {'currency': 'INR',
         "project_id": prj_id,
         "unit_number": "1402",
         "unit_type": "3BHK",

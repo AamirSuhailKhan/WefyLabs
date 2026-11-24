@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { PageContainer } from '@/components/ui/PageContainer';
 import { api } from '@/lib/api-client';
+import { formatRecordedUnitAmount as formatCurrency } from '@/lib/recorded-unit-amount';
 
 const STATUS_COLORS: Record<string, { bg: string; text: string; border: string }> = {
   available: { bg: 'bg-emerald-50 dark:bg-emerald-950/40', text: 'text-emerald-700 dark:text-emerald-300', border: 'border-emerald-200 dark:border-emerald-800' },
@@ -20,16 +21,10 @@ const STATUS_COLORS: Record<string, { bg: string; text: string; border: string }
   returned: { bg: 'bg-zinc-100 dark:bg-zinc-800', text: 'text-zinc-700 dark:text-zinc-300', border: 'border-zinc-300 dark:border-zinc-700' },
 };
 
-function formatCurrency(amount?: number | null, currency: string = 'INR'): string {
-  if (amount === null || amount === undefined || isNaN(amount)) return '—';
-  if (amount >= 10000000) {
-    return `${currency} ${(amount / 10000000).toFixed(2)} Cr`;
-  }
-  if (amount >= 100000) {
-    return `${currency} ${(amount / 100000).toFixed(2)} L`;
-  }
-  return `${currency} ${Number(amount).toLocaleString('en-IN')}`;
-}
+const EMPTY_UNIT_FORM = {
+  unit_number: '', unit_type: '', floor_number: '', facing: '', carpet_area: '',
+  currency: '', base_price: '', total_price: '',
+};
 
 export default function SupplyInventoryPage() {
   const [dashboard, setDashboard] = useState<any>(null);
@@ -74,17 +69,7 @@ export default function SupplyInventoryPage() {
   });
 
   // Unit Form
-  const [unitForm, setUnitForm] = useState({
-    unit_number: 'A-1204',
-    unit_type: '3 BHK',
-    floor_number: 12,
-    facing: 'Sea Facing',
-    carpet_area: 1450,
-    bedrooms: 3,
-    bathrooms: 3,
-    base_price: 32000000,
-    total_price: 34500000,
-  });
+  const [unitForm, setUnitForm] = useState({ ...EMPTY_UNIT_FORM });
 
   const loadDashboardData = async () => {
     setIsLoading(true);
@@ -210,15 +195,15 @@ export default function SupplyInventoryPage() {
       await api.inventoryOS.createUnit(projId, {
         unit_number: unitForm.unit_number.trim(),
         unit_type: unitForm.unit_type,
-        floor_number: Number(unitForm.floor_number),
-        facing: unitForm.facing,
-        carpet_area: Number(unitForm.carpet_area),
-        bedrooms: Number(unitForm.bedrooms),
-        bathrooms: Number(unitForm.bathrooms),
-        base_price: Number(unitForm.base_price),
-        total_price: Number(unitForm.total_price),
+        floor_number: unitForm.floor_number === '' ? undefined : Number(unitForm.floor_number),
+        facing: unitForm.facing.trim() || undefined,
+        carpet_area: unitForm.carpet_area.trim() || undefined,
+        currency: unitForm.currency.trim().toUpperCase(),
+        base_price: unitForm.base_price.trim() || null,
+        total_price: unitForm.total_price.trim() || null,
       });
       setIsAddUnitOpen(false);
+      setUnitForm({ ...EMPTY_UNIT_FORM });
       loadDashboardData();
     } catch (err: any) {
       setFormError(err?.message || 'Failed to add unit to project');
@@ -256,7 +241,7 @@ export default function SupplyInventoryPage() {
               Real Estate Supply & Inventory Command Center
             </h1>
             <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
-              Authoritative developers, multi-tower projects, floor plans, live unit reservations, and pricing books.
+              Recorded developers, projects, units, and status history.
             </p>
           </div>
 
@@ -290,7 +275,7 @@ export default function SupplyInventoryPage() {
             <div className="text-2xl font-bold mt-1 text-zinc-900 dark:text-zinc-50">
               {dashboard?.total_projects ?? projects.length}
             </div>
-            <div className="text-xs text-zinc-500 mt-0.5">Active developments</div>
+            <div className="text-xs text-zinc-500 mt-0.5">Recorded projects</div>
           </div>
 
           <div className="p-4 rounded-xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-zinc-900/60 shadow-xs">
@@ -306,7 +291,7 @@ export default function SupplyInventoryPage() {
             <div className="text-2xl font-bold mt-1 text-emerald-700 dark:text-emerald-400">
               {dashboard?.available_units ?? units.filter(u => u.inventory_status === 'available').length}
             </div>
-            <div className="text-xs text-emerald-600/80 dark:text-emerald-400/60 mt-0.5">Live bookable</div>
+            <div className="text-xs text-emerald-600/80 dark:text-emerald-400/60 mt-0.5">Recorded available</div>
           </div>
 
           <div className="p-4 rounded-xl border border-amber-200/60 dark:border-amber-800/40 bg-amber-50/40 dark:bg-amber-950/20 shadow-xs">
@@ -314,7 +299,7 @@ export default function SupplyInventoryPage() {
             <div className="text-2xl font-bold mt-1 text-amber-700 dark:text-amber-400">
               {dashboard?.reserved_units ?? units.filter(u => u.inventory_status === 'reserved').length}
             </div>
-            <div className="text-xs text-amber-600/80 dark:text-amber-400/60 mt-0.5">Active hold locks</div>
+            <div className="text-xs text-amber-600/80 dark:text-amber-400/60 mt-0.5">Recorded reserved</div>
           </div>
 
           <div className="p-4 rounded-xl border border-purple-200/60 dark:border-purple-800/40 bg-purple-50/40 dark:bg-purple-950/20 shadow-xs">
@@ -322,15 +307,15 @@ export default function SupplyInventoryPage() {
             <div className="text-2xl font-bold mt-1 text-purple-700 dark:text-purple-400">
               {(dashboard?.sold_units ?? 0) + (dashboard?.booked_units ?? 0)}
             </div>
-            <div className="text-xs text-purple-600/80 dark:text-purple-400/60 mt-0.5">Committed revenue</div>
+            <div className="text-xs text-purple-600/80 dark:text-purple-400/60 mt-0.5">Booked or sold units</div>
           </div>
 
           <div className="p-4 rounded-xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-zinc-900/60 shadow-xs">
             <div className="text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Inventory Value</div>
             <div className="text-xl font-bold mt-1 text-zinc-900 dark:text-zinc-50 truncate">
-              {formatCurrency(dashboard?.total_inventory_value)}
+              Unavailable
             </div>
-            <div className="text-xs text-zinc-500 mt-0.5">Gross book value</div>
+            <div className="text-xs text-zinc-500 mt-0.5">Price and currency sources unverified</div>
           </div>
         </div>
 
@@ -448,12 +433,12 @@ export default function SupplyInventoryPage() {
 
                         <td className="py-3.5 px-4">
                           <span className="font-medium text-zinc-800 dark:text-zinc-200">{u.unit_type}</span>
-                          <div className="text-xs text-zinc-500">{u.bedrooms} Bed · {u.bathrooms || 1} Bath</div>
+                          <div className="text-xs text-zinc-500">{u.bedrooms ?? '—'} Bed · {u.bathrooms ?? '—'} Bath</div>
                         </td>
 
                         <td className="py-3.5 px-4">
                           <div className="text-zinc-800 dark:text-zinc-200">Floor {u.floor_number ?? '—'}</div>
-                          <div className="text-xs text-zinc-500">{u.facing || 'Standard View'}</div>
+                          <div className="text-xs text-zinc-500">{u.facing || 'Not recorded'}</div>
                         </td>
 
                         <td className="py-3.5 px-4 font-mono text-zinc-800 dark:text-zinc-200">
@@ -462,11 +447,11 @@ export default function SupplyInventoryPage() {
 
                         <td className="py-3.5 px-4">
                           <div className="font-semibold text-zinc-900 dark:text-zinc-100">
-                            {formatCurrency(u.total_price)}
+                            {formatCurrency(u.total_price, u.currency)}
                           </div>
                           {u.base_price && (
                             <div className="text-xs text-zinc-500">
-                              Base: {formatCurrency(u.base_price)}
+                              Base: {formatCurrency(u.base_price, u.currency)}
                             </div>
                           )}
                         </td>
@@ -546,7 +531,7 @@ export default function SupplyInventoryPage() {
                       </div>
                       <div>
                         <div className="text-xs text-zinc-400">Floor & Facing</div>
-                        <div className="font-semibold text-zinc-900 dark:text-zinc-100">Floor {activeUnit.floor_number} · {activeUnit.facing || 'East'}</div>
+                        <div className="font-semibold text-zinc-900 dark:text-zinc-100">Floor {activeUnit.floor_number ?? '—'} · {activeUnit.facing || 'Not recorded'}</div>
                       </div>
                       <div>
                         <div className="text-xs text-zinc-400">Carpet Area</div>
@@ -562,22 +547,23 @@ export default function SupplyInventoryPage() {
                   {/* Financial Breakdown */}
                   <div className="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/50">
                     <h3 className="text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-3">
-                      Authoritative Price Sheet
+                      Recorded amounts
                     </h3>
                     <div className="space-y-2 text-sm">
                       <div className="flex justify-between text-zinc-600 dark:text-zinc-400">
                         <span>Base Price:</span>
-                        <span className="font-mono text-zinc-900 dark:text-zinc-100">{formatCurrency(activeUnit.base_price)}</span>
+                        <span className="font-mono text-zinc-900 dark:text-zinc-100">{formatCurrency(activeUnit.base_price, activeUnit.currency)}</span>
                       </div>
                       <div className="flex justify-between text-zinc-600 dark:text-zinc-400">
                         <span>Rate per sq.ft:</span>
-                        <span className="font-mono text-zinc-900 dark:text-zinc-100">{activeUnit.price_per_sqft ? `₹ ${Number(activeUnit.price_per_sqft).toLocaleString()}/sqft` : '—'}</span>
+                        <span className="font-mono text-zinc-900 dark:text-zinc-100">{formatCurrency(activeUnit.price_per_sqft, activeUnit.currency)}</span>
                       </div>
                       <div className="border-t border-zinc-200 dark:border-zinc-800 pt-2 flex justify-between font-bold text-base text-zinc-900 dark:text-zinc-100">
-                        <span>Total Published Price:</span>
-                        <span className="font-mono text-emerald-600 dark:text-emerald-400">{formatCurrency(activeUnit.total_price)}</span>
+                        <span>Recorded total:</span>
+                        <span className="font-mono text-emerald-600 dark:text-emerald-400">{formatCurrency(activeUnit.total_price, activeUnit.currency)}</span>
                       </div>
                     </div>
+                    <p className="text-sm text-zinc-500 mt-3">Stored amounts and currency labels have unverified sources. These records do not establish a current offer or revenue.</p>
                   </div>
 
                   {/* State Machine Transition Guard */}
@@ -659,7 +645,7 @@ export default function SupplyInventoryPage() {
                         ) : (
                           <Lock className="w-3.5 h-3.5" />
                         )}
-                        Execute Authoritative Transition
+                        Update recorded status
                       </button>
                     </form>
                   </div>
@@ -797,18 +783,18 @@ export default function SupplyInventoryPage() {
       {/* Add Unit Modal */}
       {isAddUnitOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
-          <div className="bg-white dark:bg-[#121316] rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-zinc-200 dark:border-zinc-800">
+          <div role="dialog" aria-modal="true" aria-labelledby="add-unit-heading" className="bg-white dark:bg-[#121316] rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl border border-zinc-200 dark:border-zinc-800">
             <div className="flex justify-between items-center pb-4 border-b border-zinc-200 dark:border-zinc-800">
-              <h2 className="text-lg font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
+              <h2 id="add-unit-heading" className="text-lg font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
                 <Plus className="w-5 h-5 text-emerald-600" /> Add Inventory Unit
               </h2>
-              <button onClick={() => setIsAddUnitOpen(false)} className="text-zinc-400 hover:text-zinc-600">
+              <button aria-label="Close add unit dialog" onClick={() => setIsAddUnitOpen(false)} className="text-zinc-400 hover:text-zinc-600">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {formError && (
-              <div className="my-3 p-3 rounded-lg bg-rose-100 text-rose-800 text-xs flex items-center gap-2">
+              <div className="my-3 p-3 rounded-lg bg-rose-100 text-rose-800 text-sm flex items-center gap-2">
                 <AlertCircle className="w-4 h-4" /> {formError}
               </div>
             )}
@@ -816,23 +802,27 @@ export default function SupplyInventoryPage() {
             <form onSubmit={handleAddUnit} className="space-y-3.5 mt-4">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">Unit Number</label>
+                  <label htmlFor="unit-number" className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">Unit Number</label>
                   <input
+                    id="unit-number"
                     type="text"
                     required
                     placeholder="e.g. Tower B - 1402"
                     value={unitForm.unit_number}
                     onChange={(e) => setUnitForm({ ...unitForm, unit_number: e.target.value })}
-                    className="w-full text-xs bg-zinc-50 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 rounded-lg p-2.5 focus:outline-none"
+                    className="w-full text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 rounded-lg p-2.5 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">Unit Type / BHK</label>
+                  <label htmlFor="unit-type" className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">Unit Type / BHK</label>
                   <select
+                    id="unit-type"
+                    required
                     value={unitForm.unit_type}
                     onChange={(e) => setUnitForm({ ...unitForm, unit_type: e.target.value })}
-                    className="w-full text-xs bg-zinc-50 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 rounded-lg p-2.5 focus:outline-none"
+                    className="w-full text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 rounded-lg p-2.5 focus:outline-none"
                   >
+                    <option value="">Choose unit type</option>
                     <option value="1 BHK">1 BHK</option>
                     <option value="2 BHK">2 BHK</option>
                     <option value="3 BHK">3 BHK</option>
@@ -845,67 +835,83 @@ export default function SupplyInventoryPage() {
 
               <div className="grid grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">Floor No.</label>
+                  <label htmlFor="unit-floor" className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">Floor No.</label>
                   <input
+                    id="unit-floor"
                     type="number"
                     value={unitForm.floor_number}
-                    onChange={(e) => setUnitForm({ ...unitForm, floor_number: Number(e.target.value) })}
-                    className="w-full text-xs bg-zinc-50 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 rounded-lg p-2.5 focus:outline-none"
+                    onChange={(e) => setUnitForm({ ...unitForm, floor_number: e.target.value })}
+                    className="w-full text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 rounded-lg p-2.5 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">Carpet (sqft)</label>
+                  <label htmlFor="unit-carpet" className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">Carpet (sqft)</label>
                   <input
+                    id="unit-carpet"
                     type="number"
                     value={unitForm.carpet_area}
-                    onChange={(e) => setUnitForm({ ...unitForm, carpet_area: Number(e.target.value) })}
-                    className="w-full text-xs bg-zinc-50 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 rounded-lg p-2.5 focus:outline-none"
+                    onChange={(e) => setUnitForm({ ...unitForm, carpet_area: e.target.value })}
+                    className="w-full text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 rounded-lg p-2.5 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">Facing</label>
+                  <label htmlFor="unit-facing" className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">Facing</label>
                   <input
+                    id="unit-facing"
                     type="text"
                     value={unitForm.facing}
                     onChange={(e) => setUnitForm({ ...unitForm, facing: e.target.value })}
-                    className="w-full text-xs bg-zinc-50 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 rounded-lg p-2.5 focus:outline-none"
+                    className="w-full text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 rounded-lg p-2.5 focus:outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">Base Price (₹)</label>
+                  <label htmlFor="unit-base-price" className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">Recorded base amount</label>
                   <input
-                    type="number"
+                    id="unit-base-price"
+                    type="text"
+                    inputMode="decimal"
                     value={unitForm.base_price}
-                    onChange={(e) => setUnitForm({ ...unitForm, base_price: Number(e.target.value) })}
-                    className="w-full text-xs bg-zinc-50 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 rounded-lg p-2.5 focus:outline-none font-mono"
+                    onChange={(e) => setUnitForm({ ...unitForm, base_price: e.target.value })}
+                    className="w-full text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 rounded-lg p-2.5 focus:outline-none font-mono"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">Total Price (₹)</label>
+                  <label htmlFor="unit-total-price" className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">Recorded total amount</label>
                   <input
-                    type="number"
+                    id="unit-total-price"
+                    type="text"
+                    inputMode="decimal"
                     value={unitForm.total_price}
-                    onChange={(e) => setUnitForm({ ...unitForm, total_price: Number(e.target.value) })}
-                    className="w-full text-xs bg-zinc-50 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 rounded-lg p-2.5 focus:outline-none font-mono"
+                    onChange={(e) => setUnitForm({ ...unitForm, total_price: e.target.value })}
+                    className="w-full text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 rounded-lg p-2.5 focus:outline-none font-mono"
                   />
                 </div>
+              </div>
+
+              <div>
+                <label htmlFor="unit-currency" className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">Recorded currency code</label>
+                <input id="unit-currency" type="text" required pattern="[A-Za-z]{3}" maxLength={3}
+                  placeholder="e.g. USD" value={unitForm.currency}
+                  onChange={(e) => setUnitForm({ ...unitForm, currency: e.target.value })}
+                  className="w-full text-sm bg-zinc-50 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 rounded-lg p-2.5 focus:outline-none" />
+                <p className="text-sm text-zinc-500 mt-2">Enter the currency shown in your source. Amounts are stored as unverified records; no currency conversion is applied.</p>
               </div>
 
               <div className="flex justify-end gap-2 pt-3 border-t border-zinc-200 dark:border-zinc-800">
                 <button
                   type="button"
                   onClick={() => setIsAddUnitOpen(false)}
-                  className="px-4 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 text-xs font-medium"
+                  className="px-4 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 text-sm font-medium"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1.5"
+                  className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold flex items-center gap-1.5"
                 >
                   {isSubmitting ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Check className="w-3.5 h-3.5" />}
                   Save Unit

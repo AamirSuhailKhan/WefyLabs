@@ -1,0 +1,26 @@
+{
+  "run_at_utc": "2026-11-24T11:44:06.441150+00:00",
+  "source_before": {
+    "commit_sha": "f2740d635c3227c1a9e10e5dbf2381977053d338",
+    "source_sha256": "067fae55bacd0ac7e80e88f2b8957a66b9d254f55af3667ab9426750ca768327",
+    "run_at_utc": "2026-11-24T11:43:55.599098+00:00"
+  },
+  "source_after": {
+    "commit_sha": "f2740d635c3227c1a9e10e5dbf2381977053d338",
+    "source_sha256": "067fae55bacd0ac7e80e88f2b8957a66b9d254f55af3667ab9426750ca768327",
+    "run_at_utc": "2026-11-24T11:44:06.440973+00:00"
+  },
+  "allowlisted_source_manifest_sha256": "35fa4daab09b4976e9ada64df75dfd94868baf30033cfba8a30bff5551eb4879",
+  "allowlisted_source_file_count": 1067,
+  "cached_dependency_image_id": "sha256:e79d0547913361538e3bbc9269f1bbcd855f9f7a93161cfb627b7dd8a998fb46",
+  "harness_sha256": "c23eb6bd0d82473ccea7f2653e854a980d42f425fd57ce67ec13b8e760e69c53",
+  "result": null,
+  "error": "Child did not produce a result; inspect the retained local log",
+  "owned_container_removed": true,
+  "scope": "Current allowlisted API source in cached exact dependency image; no pull/build, accounts, requests or database",
+  "limits": [
+    "Not a rebuilt release image or full backend/worker acceptance.",
+    "Constructor/interface checks and transport/normalization doubles do not prove live provider/model/account availability."
+  ],
+  "successful": false
+}

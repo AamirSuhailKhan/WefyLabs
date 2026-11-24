@@ -67,14 +67,14 @@ async def ai_inventory_session():
         })
 
         unit_svc = UnitService(session)
-        u_avail = await unit_svc.create_unit(org_id, broker_id, {
+        u_avail = await unit_svc.create_unit(org_id, broker_id, {'currency': 'INR',
             "project_id": proj.id,
             "unit_number": "PC-101",
             "unit_type": "2 BHK",
             "floor_number": 1,
             "total_price": 8500000,
         })
-        u_res = await unit_svc.create_unit(org_id, broker_id, {
+        u_res = await unit_svc.create_unit(org_id, broker_id, {'currency': 'INR',
             "project_id": proj.id,
             "unit_number": "PC-201",
             "unit_type": "3 BHK",

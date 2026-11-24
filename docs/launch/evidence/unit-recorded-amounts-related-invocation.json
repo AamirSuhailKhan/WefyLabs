@@ -1,0 +1,58 @@
+{
+  "commit_sha": "f2740d635c3227c1a9e10e5dbf2381977053d338",
+  "source_sha256": "067fae55bacd0ac7e80e88f2b8957a66b9d254f55af3667ab9426750ca768327",
+  "run_at_utc": "2026-11-24T11:41:32.317725+00:00",
+  "command": [
+    "C:\\Users\\aamir\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+    "-m",
+    "pytest",
+    "-q",
+    "--continue-on-collection-errors",
+    "--tb=short",
+    "--junitxml",
+    "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state\\docs\\launch\\evidence\\unit-recorded-amounts-related.xml",
+    "--timeout",
+    "45",
+    "tests/test_part19_inventory.py",
+    "tests/test_part19_ai_inventory.py",
+    "tests/test_part19_inventory_concurrency.py",
+    "tests/test_part19_revenue_integration.py",
+    "tests/test_part19_security.py",
+    "tests/test_master_build_03_property_intelligence.py",
+    "tests/test_master_build_04_property_intelligence.py"
+  ],
+  "base_sha": "f2740d635c3227c1a9e10e5dbf2381977053d338",
+  "scope": "Disposable current tracked/staged source copy; synthetic test env; Python external network denied",
+  "local_docx_dependency_reused": true,
+  "providers": "NOT LIVE VERIFIED",
+  "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "execution_status": "COMPLETED_WITH_FAILURES",
+  "started_at_utc": "2026-11-24T11:41:32.448020+00:00",
+  "parent_deadline_seconds": 1800,
+  "per_test_deadline_seconds": 45,
+  "exit_code": 1,
+  "parent_timed_out": false,
+  "interrupted": false,
+  "duration_seconds": 266.84,
+  "observed_process_count": 2,
+  "owned_process_cleanup_verified": true,
+  "surviving_owned_pids": [],
+  "resource_observations": {
+    "total_memory_mb": 7975,
+    "minimum_available_memory_mb": 321,
+    "peak_observed_tree_rss_mb": 227,
+    "basis": "Periodic process/system samples; correlation only, not a crash cause or benchmark"
+  },
+  "finished_at_utc": "2026-11-24T11:45:59.312157+00:00",
+  "worker_crash_observed": false,
+  "last_worker_checkpoints": {
+    "unit-recorded-amounts-related-42e43e9d7a0945589f4b7d65e8c5e1d1-progress-controller": {
+      "event": "finish",
+      "nodeid": "tests/test_master_build_04_property_intelligence.py::test_18_golden_path_conversation_to_matching",
+      "worker": "controller",
+      "at_utc": "2026-11-24T11:45:56.005802+00:00"
+    }
+  },
+  "source_cleanup": "REMOVED",
+  "source_cleanup_processes": []
+}

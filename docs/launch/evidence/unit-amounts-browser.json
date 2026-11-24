@@ -1,0 +1,68 @@
+{
+  "successful": true,
+  "run_at_utc": "2026-11-24T11:49:52.778Z",
+  "duration_seconds": 21.72,
+  "checks": [
+    "Synthetic project created through actual authenticated API",
+    "Unit Number starts without fabricated data",
+    "Floor No. starts without fabricated data",
+    "Carpet (sqft) starts without fabricated data",
+    "Facing starts without fabricated data",
+    "Recorded base amount starts without fabricated data",
+    "Recorded total amount starts without fabricated data",
+    "Recorded currency code starts without fabricated data",
+    "Unit type requires an explicit choice",
+    "Amount fields preserve decimal strings",
+    "Unit dialog fits 320px",
+    "Unit dialog fits 375px",
+    "Unit dialog fits 768px",
+    "Unit dialog fits 1440px",
+    "Unsupported currency is rejected by actual API",
+    "Rejected form creates no unit",
+    "Explicit exact amount is accepted by actual API",
+    "Browser sends exact decimal strings and explicit currency",
+    "API returns exact recorded amount and unverified provenance",
+    "Table preserves all large decimal digits and currency",
+    "Explicit zero remains visible",
+    "Detail makes the price evidence limitation visible",
+    "No authoritative price or committed revenue claims",
+    "Next create starts with blank prices and currency",
+    "No browser runtime errors"
+  ],
+  "widths": [
+    {
+      "width": 320,
+      "dialog_has_no_horizontal_overflow": true
+    },
+    {
+      "width": 375,
+      "dialog_has_no_horizontal_overflow": true
+    },
+    {
+      "width": 768,
+      "dialog_has_no_horizontal_overflow": true
+    },
+    {
+      "width": 1440,
+      "dialog_has_no_horizontal_overflow": true
+    }
+  ],
+  "captures": [
+    "01-blank-form.png",
+    "02-exact-record.png"
+  ],
+  "error": null,
+  "browser_runtime_errors": [],
+  "source_identity": {
+    "commit_sha": "f2740d635c3227c1a9e10e5dbf2381977053d338",
+    "source_sha256": "aa4337a65018cfd49a8c6a549a5a2bdf17b32116c00d33e83b88ed9f2b84a813",
+    "run_at_utc": "2026-11-24T11:47:51.493476+00:00"
+  },
+  "harness_sha256": "ec49303c00041a3964ed25e44ef2633aaf59047af95595dee64d1ebc2ce658c0",
+  "frontend_mode": "production",
+  "scope": "Headless Edge; actual synthetic JWT/API/PostgreSQL; external browser requests blocked; no API/auth response mocks",
+  "limits": [
+    "No real listing rights, provider calls, quote, FX or revenue proof.",
+    "Width checks are not full accessibility acceptance."
+  ]
+}

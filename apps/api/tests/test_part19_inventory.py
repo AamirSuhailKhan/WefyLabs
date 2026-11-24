@@ -75,7 +75,7 @@ async def inventory_session():
 async def test_inventory_transition_remains_inside_callers_transaction(inventory_session):
     session, org_id, broker_id = inventory_session
     project = await ProjectService(session).create_project(org_id, broker_id, {'project_name': 'Synthetic rollback'})
-    unit = await UnitService(session).create_unit(org_id, broker_id, {
+    unit = await UnitService(session).create_unit(org_id, broker_id, {'currency': 'INR',
         'project_id': project.id, 'unit_number': 'ROLLBACK-1', 'unit_type': 'apartment'})
     await session.commit()
     unit_id = unit.id
@@ -157,7 +157,7 @@ async def test_project_crud_and_counters(inventory_session):
     assert proj.status == ProjectStatus.ANNOUNCED
 
     # 2. Add units and test inventory counters
-    u1 = await unit_svc.create_unit(org_id, broker_id, {
+    u1 = await unit_svc.create_unit(org_id, broker_id, {'currency': 'INR',
         "project_id": proj.id,
         "unit_number": "T1-1001",
         "unit_type": "4 BHK",
@@ -165,7 +165,7 @@ async def test_project_crud_and_counters(inventory_session):
         "carpet_area": 4500,
         "total_price": 200000000,
     })
-    u2 = await unit_svc.create_unit(org_id, broker_id, {
+    u2 = await unit_svc.create_unit(org_id, broker_id, {'currency': 'INR',
         "project_id": proj.id,
         "unit_number": "T1-1002",
         "unit_type": "4 BHK",
@@ -202,7 +202,7 @@ async def test_unit_state_machine_and_audit_log(inventory_session):
     })
     await session.commit()
 
-    unit = await unit_svc.create_unit(org_id, broker_id, {
+    unit = await unit_svc.create_unit(org_id, broker_id, {'currency': 'INR',
         "project_id": proj.id,
         "unit_number": "WO-4501",
         "unit_type": "3 BHK",
@@ -358,13 +358,13 @@ async def test_inventory_snapshot_materialization(inventory_session):
     await session.commit()
 
     # Create 3 units
-    u1 = await unit_svc.create_unit(org_id, broker_id, {
+    u1 = await unit_svc.create_unit(org_id, broker_id, {'currency': 'INR',
         "project_id": proj.id, "unit_number": "A-101", "unit_type": "2 BHK", "total_price": 22000000
     })
-    u2 = await unit_svc.create_unit(org_id, broker_id, {
+    u2 = await unit_svc.create_unit(org_id, broker_id, {'currency': 'INR',
         "project_id": proj.id, "unit_number": "A-102", "unit_type": "3 BHK", "total_price": 31000000
     })
-    u3 = await unit_svc.create_unit(org_id, broker_id, {
+    u3 = await unit_svc.create_unit(org_id, broker_id, {'currency': 'INR',
         "project_id": proj.id, "unit_number": "A-103", "unit_type": "3 BHK", "total_price": 32500000
     })
     await session.commit()

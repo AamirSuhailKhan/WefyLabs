@@ -86,7 +86,8 @@ async def multi_tenant_session():
             "project_name": "Tenant B Secret Project",
             "city": "Bengaluru",
         })
-        unit_b = await UnitService(session).create_unit(org_b, org_b, {
+        await inventory_context(session, org_b, org_b, proj_b.id)
+        unit_b = await UnitService(session).create_unit(org_b, org_b, {'currency': 'INR',
             "project_id": proj_b.id,
             "unit_number": "B-999",
             "unit_type": "Penthouse",

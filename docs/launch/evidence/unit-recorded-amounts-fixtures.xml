@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="32" time="118.268" timestamp="2026-11-24T17:16:36.680021+05:30" hostname="LAPTOP-MCIDT71B"><testcase classname="tests.test_master_build_03_property_intelligence" name="test_01_physical_hierarchy_creation" time="4.114" /><testcase classname="tests.test_master_build_03_property_intelligence" name="test_02_unit_inventory_state_machine_and_status_log" time="3.077" /><testcase classname="tests.test_master_build_03_property_intelligence" name="test_03_unit_to_property_listing_synchronization" time="3.153" /><testcase classname="tests.test_master_build_03_property_intelligence" name="test_04_strict_multi_tenant_isolation" time="3.119" /><testcase classname="tests.test_master_build_03_property_intelligence" name="test_05_deterministic_7_stage_search" time="3.376" /><testcase classname="tests.test_master_build_03_property_intelligence" name="test_06_deterministic_property_comparison" time="4.376" /><testcase classname="tests.test_master_build_03_property_intelligence" name="test_07_prompt_injection_defense" time="4.756" /><testcase classname="tests.test_master_build_03_property_intelligence" name="test_08_multi_currency_converter_provenance" time="0.005" /><testcase classname="tests.test_master_build_03_property_intelligence" name="test_09_csv_import_dry_run_and_idempotency" time="4.412" /><testcase classname="tests.test_master_build_03_property_intelligence" name="test_10_golden_path_e2e" time="4.459" /><testcase classname="tests.test_master_build_04_property_intelligence" name="test_01_canonical_project_hierarchy" time="4.249" /><testcase classname="tests.test_master_build_04_property_intelligence" name="test_02_stable_unit_identity_preservation" time="3.739" /><testcase classname="tests.test_master_build_04_property_intelligence" name="test_03_inventory_state_machine_transitions" time="3.339" /><testcase classname="tests.test_master_build_04_property_intelligence" name="test_04_inventory_concurrency_and_idempotency" time="3.203" /><testcase classname="tests.test_master_build_04_property_intelligence" name="test_05_price_truth_and_history_logging" time="3.283" /><testcase classname="tests.test_master_build_04_property_intelligence" name="test_06_availability_truth_and_status_logs" time="2.953"><failure message="sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: brokers.id&#10;[SQL: INSERT INTO brokers (id, email, google_subject, phone, name, agency_name, city, whatsapp_number, password_hash, auth_version, subscription_status, onboarding_status, trial_ends_at, subscription_plan, is_demo, razorpay_customer_id, razorpay_subscription_id, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)]&#10;[parameters: ('b0d675153fa54c33b64d7c7e5b240e4f', 'agent_be5e39@test.com', None, None, 'Test Agent', None, None, None, None, 0, 'trial', 'AUTHENTICATED_NOT_ONBOARDED', '2026-12-01 11:47:33.315815', None, 0, None, None, '2026-11-24 11:47:33.315823', '2026-11-24 11:47:33.315824')]&#10;(Background on this error at: https://sqlalche.me/e/20/gkpj)">..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1969: in _exec_single_context
+    self.dialect.do_execute(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\default.py:952: in do_execute
+    cursor.execute(statement, parameters)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py:183: in execute
+    self._adapt_connection._handle_exception(error)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py:343: in _handle_exception
+    raise error
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py:165: in execute
+    self.await_(_cursor.execute(operation, parameters))
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:132: in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:196: in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\aiosqlite\cursor.py:40: in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\aiosqlite\cursor.py:32: in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\aiosqlite\core.py:160: in _execute
+    return await future
+           ^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\aiosqlite\core.py:63: in _connection_worker_thread
+    result = function()
+             ^^^^^^^^^^
+E   sqlite3.IntegrityError: UNIQUE constraint failed: brokers.id
+
+The above exception was the direct cause of the following exception:
+tests\test_master_build_04_property_intelligence.py:379: in test_06_availability_truth_and_status_logs
+    await db_session.flush()
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\ext\asyncio\session.py:786: in flush
+    await greenlet_spawn(self.sync_session.flush, objects=objects)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:203: in greenlet_spawn
+    result = context.switch(value)
+             ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py:4353: in flush
+    self._flush(objects)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py:4488: in _flush
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py:4449: in _flush
+    flush_context.execute()
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\unitofwork.py:465: in execute
+    rec.execute(self)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\unitofwork.py:641: in execute
+    util.preloaded.orm_persistence.save_obj(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\persistence.py:94: in save_obj
+    _emit_insert_statements(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\persistence.py:1234: in _emit_insert_statements
+    result = connection.execute(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1421: in execute
+    return meth(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\sql\elements.py:526: in _execute_on_connection
+    return connection._execute_clauseelement(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1643: in _execute_clauseelement
+    ret = self._execute_context(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1848: in _execute_context
+    return self._exec_single_context(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1988: in _exec_single_context
+    self._handle_dbapi_exception(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:2365: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1969: in _exec_single_context
+    self.dialect.do_execute(
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\default.py:952: in do_execute
+    cursor.execute(statement, parameters)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py:183: in execute
+    self._adapt_connection._handle_exception(error)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py:343: in _handle_exception
+    raise error
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\dialects\sqlite\aiosqlite.py:165: in execute
+    self.await_(_cursor.execute(operation, parameters))
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:132: in await_only
+    return current.parent.switch(awaitable)  # type: ignore[no-any-return,attr-defined] # noqa: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:196: in greenlet_spawn
+    value = await result
+            ^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\aiosqlite\cursor.py:40: in execute
+    await self._execute(self._cursor.execute, sql, parameters)
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\aiosqlite\cursor.py:32: in _execute
+    return await self._conn._execute(fn, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\aiosqlite\core.py:160: in _execute
+    return await future
+           ^^^^^^^^^^^^
+..\..\..\..\..\Python\pythoncore-3.14-64\Lib\site-packages\aiosqlite\core.py:63: in _connection_worker_thread
+    result = function()
+             ^^^^^^^^^^
+E   sqlalchemy.exc.IntegrityError: (sqlite3.IntegrityError) UNIQUE constraint failed: brokers.id
+E   [SQL: INSERT INTO brokers (id, email, google_subject, phone, name, agency_name, city, whatsapp_number, password_hash, auth_version, subscription_status, onboarding_status, trial_ends_at, subscription_plan, is_demo, razorpay_customer_id, razorpay_subscription_id, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)]
+E   [parameters: ('b0d675153fa54c33b64d7c7e5b240e4f', 'agent_be5e39@test.com', None, None, 'Test Agent', None, None, None, None, 0, 'trial', 'AUTHENTICATED_NOT_ONBOARDED', '2026-12-01 11:47:33.315815', None, 0, None, None, '2026-11-24 11:47:33.315823', '2026-11-24 11:47:33.315824')]
+E   (Background on this error at: https://sqlalche.me/e/20/gkpj)</failure></testcase><testcase classname="tests.test_master_build_04_property_intelligence" name="test_07_source_trust_and_conflict_resolution" time="2.765" /><testcase classname="tests.test_master_build_04_property_intelligence" name="test_08_property_field_freshness_engine" time="3.437" /><testcase classname="tests.test_master_build_04_property_intelligence" name="test_09_deterministic_7_stage_search" time="3.265" /><testcase classname="tests.test_master_build_04_property_intelligence" name="test_10_geosearch_with_haversine_radius" time="3.584" /><testcase classname="tests.test_master_build_04_property_intelligence" name="test_11_amenity_taxonomy_normalization" time="0.002" /><testcase classname="tests.test_master_build_04_property_intelligence" name="test_12_csv_import_pipeline_idempotency_and_dry_run" time="4.756" /><testcase classname="tests.test_master_build_04_property_intelligence" name="test_13_fail_closed_tenant_isolation" time="4.554" /><testcase classname="tests.test_master_build_04_property_intelligence" name="test_14_property_matching_with_hard_and_soft_constraints" time="4.795" /><testcase classname="tests.test_master_build_04_property_intelligence" name="test_15_match_safety_no_sold_or_blocked_recommendations" time="4.768" /><testcase classname="tests.test_master_build_04_property_intelligence" name="test_16_ai_property_tools_and_prompt_injection_defense" time="5.228" /><testcase classname="tests.test_master_build_04_property_intelligence" name="test_17_outbox_event_integration_on_mutations" time="4.112" /><testcase classname="tests.test_master_build_04_property_intelligence" name="test_18_golden_path_conversation_to_matching" time="4.624" /><testcase classname="tests.test_part19_security" name="test_tenant_isolation_on_developers" time="3.640" /><testcase classname="tests.test_part19_security" name="test_tenant_isolation_on_projects" time="3.205" /><testcase classname="tests.test_part19_security" name="test_tenant_isolation_on_units" time="3.484" /><testcase classname="tests.test_part19_security" name="test_tenant_isolation_on_channel_partners" time="3.832" /></testsuite></testsuites>
