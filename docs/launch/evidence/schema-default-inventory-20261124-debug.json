@@ -1,0 +1,106 @@
+{
+  "commit_sha": "95444b38d17769c9cceb85933ad74911f2074a15",
+  "source_sha256": "14be1e12c242d63a19b42351652f7a13547829431c43a03fdf98382ee8a95638",
+  "run_at_utc": "2026-11-24T06:39:14.467608+00:00",
+  "execution_status": "FAILED",
+  "error_type": "UnsupportedCompilationError",
+  "audit_tool_sha256": "2837be1f813010808ce656d2b771f81bda3dc1d7a74d85117f68c5ebe610b5e6",
+  "trace_frames": [
+    {
+      "file": "inspect_schema.py",
+      "line": 247,
+      "function": "main"
+    },
+    {
+      "file": "runners.py",
+      "line": 205,
+      "function": "run"
+    },
+    {
+      "file": "runners.py",
+      "line": 128,
+      "function": "run"
+    },
+    {
+      "file": "base_events.py",
+      "line": 719,
+      "function": "run_until_complete"
+    },
+    {
+      "file": "inspect_schema.py",
+      "line": 208,
+      "function": "inspect_database"
+    },
+    {
+      "file": "engine.py",
+      "line": 888,
+      "function": "run_sync"
+    },
+    {
+      "file": "_concurrency_py3k.py",
+      "line": 203,
+      "function": "greenlet_spawn"
+    },
+    {
+      "file": "inspect_schema.py",
+      "line": 208,
+      "function": "<lambda>"
+    },
+    {
+      "file": "inspect_schema.py",
+      "line": 163,
+      "function": "inspect_sync"
+    },
+    {
+      "file": "inspect_schema.py",
+      "line": 71,
+      "function": "server_default"
+    },
+    {
+      "file": "elements.py",
+      "line": 326,
+      "function": "__str__"
+    },
+    {
+      "file": "elements.py",
+      "line": 311,
+      "function": "compile"
+    },
+    {
+      "file": "elements.py",
+      "line": 323,
+      "function": "_compiler"
+    },
+    {
+      "file": "compiler.py",
+      "line": 1462,
+      "function": "__init__"
+    },
+    {
+      "file": "compiler.py",
+      "line": 902,
+      "function": "__init__"
+    },
+    {
+      "file": "compiler.py",
+      "line": 948,
+      "function": "process"
+    },
+    {
+      "file": "compiler.py",
+      "line": 539,
+      "function": "<lambda>"
+    },
+    {
+      "file": "compiler.py",
+      "line": 592,
+      "function": "__call__"
+    },
+    {
+      "file": "compiler.py",
+      "line": 526,
+      "function": "_wrap_existing_dispatch"
+    }
+  ],
+  "scope": "Read-only audit failed; no migration/default evaluation requested; not schema parity evidence"
+}

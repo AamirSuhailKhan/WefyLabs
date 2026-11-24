@@ -1,0 +1,50 @@
+{
+  "database_tables": 414,
+  "model_tables": 413,
+  "missing_model_tables": [],
+  "missing_columns": [],
+  "raw_difference_groups": 490,
+  "default_classification_counts": {
+    "ABSENT_BOTH": 5068,
+    "TEXT_IDENTICAL_NOT_SEMANTIC_REVIEWED": 471,
+    "DATABASE_ONLY_SERVER_DEFAULT": 543,
+    "TEXT_DIFFERENT_EQUIVALENCE_UNKNOWN": 23
+  },
+  "commit_sha": "95444b38d17769c9cceb85933ad74911f2074a15",
+  "source_sha256": "14be1e12c242d63a19b42351652f7a13547829431c43a03fdf98382ee8a95638",
+  "run_at_utc": "2026-11-24T06:40:21.235776+00:00",
+  "execution_status": "COMPLETED_READ_ONLY",
+  "transaction_read_only": "on",
+  "migration_heads": [
+    "0062_unknown_cost_evidence"
+  ],
+  "schema_difference_operations": 490,
+  "classification_counts": {
+    "UNIQUE_INDEX_REPRESENTATION_CANDIDATE": 30,
+    "INDEX_REVIEW_REQUIRED": 243,
+    "INDEX_SIGNATURE_NAME_CHANGE_CANDIDATE": 182,
+    "LEGACY_COLUMN_PRESERVE": 26,
+    "CONSTRAINT_PRESERVE_AND_REVIEW": 9
+  },
+  "default_columns_reviewed_as_metadata": 6105,
+  "semantic_defaults_reviewed": 0,
+  "audit_tool_sha256": "a966b5a6d708919a96a185ffac26c8e5280865e3998fb22b40b98bce7c479038",
+  "sqlalchemy": "2.0.51",
+  "alembic": "1.18.5",
+  "artifacts": {
+    "docs/launch/evidence/schema-default-inventory-20261124-final-defaults.json": "f2c1c8b3cd71260faa709b268b48a1a880590c1a7e3c293d095a62510c6f6bd3",
+    "docs/launch/evidence/schema-default-inventory-20261124-final-differences.json": "9d52258980f369d697bc9c0e70330ce019e51da62e7a810e4098371e1ba2eba6"
+  },
+  "scope": "Owned synthetic PostgreSQL catalog/metadata only. No migration, DDL, row change, default invocation or semantic-equivalence conclusion.",
+  "source_documentation": [
+    "https://alembic.sqlalchemy.org/en/latest/autogenerate.html",
+    "https://alembic.sqlalchemy.org/en/latest/api/runtime.html#alembic.runtime.environment.EnvironmentContext.configure.params.compare_server_default"
+  ],
+  "limits": [
+    "Every difference/default remains OPEN",
+    "Name/signature/unique-index candidates are not permission to drop/recreate objects",
+    "No generated migration was applied",
+    "No defaults evaluated for equality",
+    "No real customer/hosted/schema parity claim"
+  ]
+}

@@ -2,28 +2,21 @@
   "base_sha": "1179b24e2ea2613fcfe72837b809bbd1c41879a6",
   "branch": "launch/v6-hardening",
   "release": "L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED",
-  "current_task": "122feature workbook and partial source registers verified; pilot/operator drafts and synthetic benchmark inputs prepared; fresh full backend running",
-  "next_command": "Commit owned research/artifact/pack after source/private checks; continue read-only schema/default classification and selected-market/rights evidence while full backend runs. Do not promote partial research or unexecuted benchmark to readiness.",
+  "current_task": "Current-source full backend passes3888with44skips; read-only490schema/6105default metadata inventory prepared for domain reconciliation",
+  "next_command": "Commit current-source full backend and read-only audit evidence after source/private checks; prioritize explicit inventory currency/source behavior and exact shipping-runtime acceptance. Preserve legacy data and all external gates.",
   "authorization": "V6 local implementation adopted by user; external actions excluded",
-  "local_database": "Existing owned pinned PostgreSQL/Redis resumed 23November2026; migration0062;414tables; no replacement/reset. Prior413models/490remaining schema differences/defaults unexamined. No demo processes.",
-  "last_verified": "23November2026:415combined V6 PostgreSQL tests pass in190.853seconds;40frozen related workforce/tools/audit tests pass in65.83seconds at matching source14be1e12c242d63a19b42351652f7a13547829431c43a03fdf98382ee8a95638. No new skips. Scoped F lint, tracked scanner and private staged-value comparison pass. Disabled legacy write preserves actual PG meeting/hold counts; no fake confirmed receipt. These overlapping selections are not full backend/shipping/live-provider proof.",
-  "running_checks": [
-    {
-      "label": "backend-after-workforce-booking-truth",
-      "status": "RUNNING",
-      "source_commit": "51cb9a82414b35ca95a2db14479ada14b40c7ddc",
-      "source_sha256": "14be1e12c242d63a19b42351652f7a13547829431c43a03fdf98382ee8a95638"
-    }
-  ],
+  "local_database": "Owned pinned PostgreSQL/Redis;0062;413models/414tables.24Novemberread-only audit retains490differences and6105column-default metadata entries; all semantic/migration decisions OPEN, vector reflection unrecognized. No replacement/reset/DDL or demo processes.",
+  "last_verified": "24Novemberreview: full sanitized backend3888pass/0fail/0errors/44skip in5433.387XMLseconds; source14be1e12matches current application/test source at review.415combinedPG/40related earlier overlap. Read-only catalog/default inventory completes without migrations/default execution; semantic review remains OPEN. Scoped F lint and tracked/private-source checks pass. No shipping/runtime/live-provider/launch proof.",
+  "running_checks": [],
   "latest_complete_backend": {
-    "label": "backend-after-expiry-price-truth",
+    "label": "backend-after-workforce-booking-truth",
     "source_commit": "51cb9a82414b35ca95a2db14479ada14b40c7ddc",
-    "source_sha256": "a7c93ee509b411da5f825a1500711d0c770e3f71d10de5b995227886a92a2004",
-    "passed": 3887,
-    "failed": 1,
+    "source_sha256": "14be1e12c242d63a19b42351652f7a13547829431c43a03fdf98382ee8a95638",
+    "passed": 3888,
+    "failed": 0,
     "errors": 0,
     "skipped": 44,
-    "test_seconds": 5718.141,
-    "status": "COMPLETED_WITH_FAILURES; predates legacy workforce booking repair"
+    "test_seconds": 5433.387,
+    "status": "COMPLETED; current application/test digest matches at24Novemberreview;44skips remain unverified"
   }
 }
