@@ -131,7 +131,7 @@ class PredictionOutcomeResponse(BaseModel):
 # ─── Model Registry DTOs ───────────────────────────────────────────────────────
 
 class ApproveModelRequest(BaseModel):
-    approved_by: str = Field(..., description="Name / email of model approver")
+    approved_by: Optional[str] = Field(None, description="Legacy caller label; grants no approval authority", deprecated=True)
     approval_notes: Optional[str] = None
 
 

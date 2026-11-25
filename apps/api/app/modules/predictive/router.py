@@ -170,21 +170,24 @@ async def simulate_what_if_scenario(
 @router.post(
     "/outcomes/{prediction_id}",
     response_model=PredictionOutcomeResponse,
-    summary="Record Ground Truth Outcome for Continuous Learning"
+    summary="Outcome recording unavailable pending evidence support",
+    responses={503: {'description': 'Outcome evidence/provenance contract is unavailable'}},
 )
 async def record_outcome(
     prediction_id: str,
     req: RecordOutcomeRequest,
+    tenant: TenantContext = Depends(get_current_tenant),
     current_broker: Broker = Depends(get_current_broker),
     db: AsyncSession = Depends(get_db)
 ):
-    """Records the actual conversion / deal loss outcome linked to a historical prediction."""
+    """Validate current prediction access, then report the unavailable evidence contract."""
     service = PredictiveEngineService(db)
     try:
         return await service.record_prediction_outcome(
             prediction_id=prediction_id,
             actual_outcome=req.actual_outcome,
-            outcome_revenue_aed=req.outcome_revenue_aed
+            outcome_revenue_aed=req.outcome_revenue_aed,
+            organization_id=tenant.organization_id, actor_id=current_broker.id,
         )
     except ValueError as ve:
         raise HTTPException(status_code=404, detail=str(ve))
@@ -195,21 +198,23 @@ async def record_outcome(
 @router.get(
     "/models",
     response_model=List[PredictionModelResponse],
-    summary="List Registered ML Models & Deployment Statuses"
+    summary="Global model registry unavailable pending validated evidence",
+    responses={503: {'description': 'Validated registry evidence contract is unavailable'}},
 )
 async def list_models(
     current_broker: Broker = Depends(get_current_broker),
     db: AsyncSession = Depends(get_db)
 ):
-    """Lists registered predictive models, versions, ROC-AUC scores, and active traffic states."""
+    """Require platform authority; unverified registry rows are not published as validated models."""
     service = PredictiveEngineService(db)
-    return await service.list_models()
+    return await service.list_models(actor_id=current_broker.id)
 
 
 @router.post(
     "/models/{version_id}/approve",
     response_model=ModelVersionResponse,
-    summary="Approve Model Version for Deployment Gate"
+    summary="Model approval unavailable pending validated governance",
+    responses={503: {'description': 'Validated approval evidence contract is unavailable'}},
 )
 async def approve_model_version(
     version_id: str,
@@ -217,10 +222,11 @@ async def approve_model_version(
     current_broker: Broker = Depends(get_current_broker),
     db: AsyncSession = Depends(get_db)
 ):
-    """Formally approves an evaluated model version for canary or production rollout."""
+    """Caller labels do not grant approval; validated governance support is unavailable."""
     service = PredictiveEngineService(db)
     try:
-        return await service.approve_model_version(version_id, req.approved_by, req.approval_notes)
+        return await service.approve_model_version(version_id, req.approved_by, req.approval_notes,
+            actor_id=current_broker.id)
     except ValueError as ve:
         raise HTTPException(status_code=404, detail=str(ve))
 
@@ -228,7 +234,8 @@ async def approve_model_version(
 @router.post(
     "/models/{version_id}/deploy",
     response_model=ModelVersionResponse,
-    summary="Deploy Model Version (Canary or Full Production)"
+    summary="Model deployment unavailable pending validated governance",
+    responses={503: {'description': 'Validated deployment evidence contract is unavailable'}},
 )
 async def deploy_model_version(
     version_id: str,
@@ -236,10 +243,11 @@ async def deploy_model_version(
     current_broker: Broker = Depends(get_current_broker),
     db: AsyncSession = Depends(get_db)
 ):
-    """Deploys an approved model to CANARY (partial traffic) or PRODUCTION (100% traffic)."""
+    """Require current platform authority and fail closed without validated deployment support."""
     service = PredictiveEngineService(db)
     try:
-        return await service.deploy_model_version(version_id, req.deployment_mode, req.traffic_pct)
+        return await service.deploy_model_version(version_id, req.deployment_mode, req.traffic_pct,
+            actor_id=current_broker.id)
     except ValueError as ve:
         raise HTTPException(status_code=400, detail=str(ve))
 

@@ -2,17 +2,17 @@
   "base_sha": "1179b24e2ea2613fcfe72837b809bbd1c41879a6",
   "branch": "launch/v6-hardening",
   "release": "L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED",
-  "current_task": "466combined actualPG pass; predictive boundary20host and20pinned3.11PG+14subtests pass;78related pass. Fresh full pinned backend running; prior full3887pass/1allowlist failure/44skip retained.",
-  "next_command": "Collect pinned-backend-current-20261125 with exact source/failure/skip/cleanup evidence. Continue predictive outcomes/registry authorization and unvalidated claims, remaining privacy/budget/worker/recovery proof; no external activation.",
+  "current_task": "478combined governance PG pass at1a3de6b7;12focused and78related pass. Training-truth baseline3cases/5failure entries; repair next. Full pinned af66c0d2 predates later governance/training work.",
+  "next_command": "Repair unsupported simulated training metrics; run focused truth/related checks. Collect earlier pinned-backend-current-20261125 af66c0d2 result; pinned governance/current integration remains OPEN. Continue unresolved prediction/privacy/budget/worker/recovery gates; no external activation.",
   "authorization": "V6 local implementation adopted by user; external actions excluded",
   "local_database": "Owned pinned PostgreSQL/Redis;0062;413models/414tables.24Novemberread-only audit retains490differences and6105column-default metadata entries; all semantic/migration decisions OPEN, vector reflection unrecognized. No replacement/reset/DDL or demo processes.",
-  "last_verified": "25November scoped predictive access repair:20actual JWT/PG host tests;20pinnedPython3.11PG tests+14subtests;78related algorithm/workflow tests pass. Prior full pinned2d3f7477 completed3887pass/1missing requirements.txt harness failure/44skip; existing file now included. Predictive algorithm/calibration claims remain OPEN. Combined current466V6 PostgreSQL tests pass in231.898seconds,0failures/errors/skips at af66c0d2; no provider calls.",
+  "last_verified": "25November:predictive-governance-expanded12actualJWT/PG pass; governance-related78pass at f194a2d0. Earlier466combinedPG and20pinned3.11PG+14subtests verified the lead read access repair. Later governance availability has not yet been verified in pinned3.11. No launch promotion. Combined governance478PG pass378.750seconds,0failures/errors/skips at1a3de6b7. Later three training-truth baseline cases are outside that selection and currently fail as expected.",
   "running_checks": [
     {
       "label": "pinned-backend-current-20261125",
       "status": "RUNNING",
       "source_sha256": "af66c0d26df7f43134565d8fc6fc100167ae8bb214e28c79fca031432e5b4ace",
-      "scope": "Frozen current API/test source; pinned cached Python3.11 dependency environment; network none; no real DB/provider/worker"
+      "scope": "Frozen af66c0d2 API/test source at invocation, BEFORE later governance availability repair; cached pinned3.11offline; no real DB/provider/worker"
     }
   ],
   "latest_complete_backend": {

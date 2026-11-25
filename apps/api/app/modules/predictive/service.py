@@ -118,27 +118,31 @@ class PredictiveEngineService:
         self,
         prediction_id: str,
         actual_outcome: str,
-        outcome_revenue_aed: Optional[float] = None
+        outcome_revenue_aed: Optional[float] = None,
+        *, organization_id=None, actor_id=None,
     ) -> PredictionOutcomeRecord:
-        return await self.outcome_tracker.record_prediction_outcome(prediction_id, actual_outcome, outcome_revenue_aed)
+        return await self.outcome_tracker.record_prediction_outcome(prediction_id, actual_outcome, outcome_revenue_aed,
+            organization_id=organization_id, actor_id=actor_id)
 
     # ─── Model Registry Governance ─────────────────────────────────────────────
 
-    async def list_models(self) -> List[PredictionModelEntity]:
-        return await self.registry.list_models()
+    async def list_models(self, *, actor_id=None) -> List[PredictionModelEntity]:
+        return await self.registry.list_models(actor_id=actor_id)
 
     async def approve_model_version(
         self,
         version_id: str,
         approved_by: str,
-        notes: Optional[str] = None
+        notes: Optional[str] = None,
+        *, actor_id=None,
     ) -> PredictionModelVersionEntity:
-        return await self.registry.approve_model_version(version_id, approved_by, notes)
+        return await self.registry.approve_model_version(version_id, approved_by, notes, actor_id=actor_id)
 
     async def deploy_model_version(
         self,
         version_id: str,
         mode: str = "PRODUCTION",
-        traffic_pct: float = 100.0
+        traffic_pct: float = 100.0,
+        *, actor_id=None,
     ) -> PredictionModelVersionEntity:
-        return await self.registry.deploy_model_version(version_id, mode, traffic_pct)
+        return await self.registry.deploy_model_version(version_id, mode, traffic_pct, actor_id=actor_id)

@@ -16,25 +16,13 @@ Tests:
 
 import pytest
 import uuid
-import math
 from datetime import datetime, timezone, timedelta
 from unittest.mock import AsyncMock, MagicMock, patch
 
 from app.models.lead import Lead
 from app.models.property_models import PropertyListing
-from app.models.predictive_models import (
-    PredictionModelEntity, PredictionModelVersionEntity,
-    PredictionInferenceRecord, PredictionOutcomeRecord,
-    ForecastSnapshotRecord, ForecastScenarioRecord,
-    DemandPredictionSnapshot, SalesCyclePredictionSnapshot,
-    PredictionDriftRecord
-)
-from app.modules.predictive.models.base_model import FeatureAttribution, PredictionExplanationResult
 from app.modules.predictive.models.calibrated_conversion_model import CalibratedConversionModel
 from app.modules.predictive.calibration.calibration_engine import CalibrationEngine
-from app.modules.predictive.explainability.shap_explainer import ShapExplainer
-from app.modules.predictive.features.predictive_feature_store import PredictiveFeatureStore
-from app.modules.predictive.conversion.conversion_service import ConversionPredictionService
 from app.modules.predictive.close_date.close_date_service import CloseDatePredictionService
 from app.modules.predictive.revenue.revenue_forecast_service import RevenueForecastService
 from app.modules.predictive.demand.demand_forecast_service import DemandForecastService
@@ -42,7 +30,6 @@ from app.modules.predictive.scenarios.scenario_simulator import ScenarioSimulato
 from app.modules.predictive.drift.drift_monitor import DriftMonitorService
 from app.modules.predictive.outcomes.outcome_tracker import OutcomeTrackerService
 from app.modules.predictive.model_registry.model_registry_service import ModelRegistryService
-from app.modules.predictive.service import PredictiveEngineService
 
 
 @pytest.fixture
@@ -284,84 +271,36 @@ class TestDriftMonitoring:
 
 
 class TestOutcomeTracker:
-    """Test ground truth outcome recording and loss evaluation."""
+    """Legacy outcome assertions cannot create verified observations."""
 
     @pytest.mark.asyncio
-    async def test_record_outcome_converted(self, mock_db):
+    async def test_actorless_outcome_is_denied_before_effects(self, mock_db):
+        from fastapi import HTTPException
         service = OutcomeTrackerService(mock_db)
-        pred_id = str(uuid.uuid4())
-
-        fake_pred = PredictionInferenceRecord(
-            id=pred_id,
-            organization_id="org_test",
-            entity_id=str(uuid.uuid4()),
-            entity_type="LEAD",
-            prediction_type="CONVERSION",
-            raw_score=0.75,
-            calibrated_probability=0.80,
-            confidence_score=0.90,
-            model_version_tag="v1.0.0",
-            feature_schema_version="v1.0.0",
-            features_snapshot={},
-            positive_drivers=[],
-            negative_drivers=[],
-            explanation_text="Test",
-            generated_at=datetime.now(timezone.utc),
-            valid_until=datetime.now(timezone.utc) + timedelta(days=7)
-        )
-
-        mock_res = MagicMock()
-        mock_res.scalar_one_or_none.side_effect = [fake_pred, None]
-        mock_db.execute.return_value = mock_res
-
-        outcome = await service.record_prediction_outcome(
-            prediction_id=pred_id,
-            actual_outcome="CONVERTED",
-            outcome_revenue_aed=3_000_000.0
-        )
-
-        assert outcome.actual_outcome == "CONVERTED"
-        assert outcome.outcome_value == 1.0
-        assert outcome.brier_error == round((0.80 - 1.0) ** 2, 4)
-        assert outcome.outcome_revenue_aed == 3_000_000.0
+        with pytest.raises(HTTPException) as error:
+            await service.record_prediction_outcome(str(uuid.uuid4()), "CONVERTED", 3_000_000.0)
+        assert error.value.status_code == 403
+        mock_db.execute.assert_not_awaited()
+        mock_db.commit.assert_not_awaited()
+        mock_db.add.assert_not_called()
 
 
 class TestModelRegistry:
-    """Test model registration, formal approval gate, and canary rollout."""
+    """Unavailable legacy governance must not manufacture metrics or effects."""
 
     @pytest.mark.asyncio
-    async def test_model_lifecycle_flow(self, mock_db):
+    async def test_actorless_model_lifecycle_is_denied_before_effects(self, mock_db):
+        from fastapi import HTTPException
         registry = ModelRegistryService(mock_db)
-
-        # 1. Register new model
-        mock_res1 = MagicMock()
-        mock_res1.scalar_one_or_none.return_value = None
-        mock_db.execute.return_value = mock_res1
-
-        ver = await registry.register_model_version(
-            model_key="lead_conversion",
-            version_tag="v2.0.0",
-            algorithm_type="GRADIENT_BOOSTING",
-            weights={"intercept": -1.1},
-            roc_auc=0.91
-        )
-        assert ver.lifecycle_state == "TRAINED"
-        assert ver.roc_auc_score == 0.91
-
-        # 2. Approve model
-        mock_res2 = MagicMock()
-        mock_res2.scalar_one_or_none.return_value = ver
-        mock_db.execute.return_value = mock_res2
-
-        appr = await registry.approve_model_version(ver.id, approved_by="Chief Data Scientist")
-        assert appr.lifecycle_state == "APPROVED"
-        assert appr.approved_by == "Chief Data Scientist"
-
-        # 3. Deploy canary
-        mock_res3 = MagicMock()
-        mock_res3.scalar_one_or_none.return_value = ver
-        mock_db.execute.return_value = mock_res3
-
-        deployed = await registry.deploy_model_version(ver.id, deployment_mode="CANARY", traffic_pct=15.0)
-        assert deployed.lifecycle_state == "CANARY"
-        assert deployed.traffic_allocation_pct == 15.0
+        for operation, args in [
+            (registry.list_models, ()),
+            (registry.register_model_version, ("lead_conversion", "synthetic", "UNVALIDATED", {})),
+            (registry.approve_model_version, (str(uuid.uuid4()), "Untrusted caller label")),
+            (registry.deploy_model_version, (str(uuid.uuid4()), "CANARY", 15.0)),
+        ]:
+            with pytest.raises(HTTPException) as error:
+                await operation(*args)
+            assert error.value.status_code == 403
+        mock_db.execute.assert_not_awaited()
+        mock_db.commit.assert_not_awaited()
+        mock_db.add.assert_not_called()

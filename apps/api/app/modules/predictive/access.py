@@ -28,8 +28,8 @@ def organization_filter(model, organization_id):
     return column == (org_id if column.type.python_type is uuid.UUID else str(org_id))
 
 
-async def require_lead(db: AsyncSession, lead_id, organization_id, actor_id) -> Lead:
-    """Hold current membership, workspace, actor and lead locks through the read."""
+async def require_workspace(db: AsyncSession, organization_id, actor_id):
+    """Require the current actor and membership, including direct service calls."""
     org_id, actor = identifier(organization_id), identifier(actor_id)
     role = await db.scalar(
         select(OrganizationMember.role)
@@ -45,6 +45,12 @@ async def require_lead(db: AsyncSession, lead_id, organization_id, actor_id) -> 
     )
     if not role or role.lower() not in {"owner", "admin", "manager", "agent"}:
         raise denied(403, "Current predictive workspace membership required")
+    return org_id, actor, role.lower()
+
+
+async def require_lead(db: AsyncSession, lead_id, organization_id, actor_id) -> Lead:
+    """Hold current membership, workspace, actor and lead locks through the read."""
+    org_id, actor, role = await require_workspace(db, organization_id, actor_id)
     try:
         lead_uuid = uuid.UUID(str(lead_id))
     except (ValueError, TypeError, AttributeError):
@@ -57,7 +63,7 @@ async def require_lead(db: AsyncSession, lead_id, organization_id, actor_id) -> 
     )
     if lead is None:
         raise denied(404, "Predictive contact unavailable")
-    if role.lower() == "agent" and lead.broker_id != actor:
+    if role == "agent" and lead.broker_id != actor:
         raise denied(403, "Predictive contact unavailable for this assignment")
     return lead
 

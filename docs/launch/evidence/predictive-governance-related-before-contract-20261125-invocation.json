@@ -1,0 +1,54 @@
+{
+  "commit_sha": "3337dd8328ed82dd1e3369641f65118392d92503",
+  "source_sha256": "829c3888458e3c106d0cd7f62ff43460ce5ca01ea476e82f9db25286e14fd847",
+  "run_at_utc": "2026-11-25T17:01:39.244218+00:00",
+  "command": [
+    "C:\\Users\\aamir\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+    "-m",
+    "pytest",
+    "-q",
+    "--continue-on-collection-errors",
+    "--tb=short",
+    "--junitxml",
+    "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state\\docs\\launch\\evidence\\predictive-governance-related-before-contract-20261125.xml",
+    "--timeout",
+    "45",
+    "app/modules/predictive/tests/test_predictive_engine.py",
+    "tests/test_part16_predictive_intelligence.py",
+    "app/modules/workflow/tests/test_workflow_engine.py"
+  ],
+  "base_sha": "3337dd8328ed82dd1e3369641f65118392d92503",
+  "scope": "Disposable current tracked/staged source copy; synthetic test env; Python external network denied",
+  "local_docx_dependency_reused": true,
+  "providers": "NOT LIVE VERIFIED",
+  "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "execution_status": "COMPLETED_WITH_FAILURES",
+  "started_at_utc": "2026-11-25T17:01:39.342461+00:00",
+  "parent_deadline_seconds": 1200,
+  "per_test_deadline_seconds": 45,
+  "exit_code": 1,
+  "parent_timed_out": false,
+  "interrupted": false,
+  "duration_seconds": 64.45,
+  "observed_process_count": 2,
+  "owned_process_cleanup_verified": true,
+  "surviving_owned_pids": [],
+  "resource_observations": {
+    "total_memory_mb": 7975,
+    "minimum_available_memory_mb": 13,
+    "peak_observed_tree_rss_mb": 199,
+    "basis": "Periodic process/system samples; correlation only, not a crash cause or benchmark"
+  },
+  "finished_at_utc": "2026-11-25T17:02:43.834129+00:00",
+  "worker_crash_observed": false,
+  "last_worker_checkpoints": {
+    "predictive-governance-related-before-contract-20261125-47103df670f740c591251a8ead638f5e-progress-controller": {
+      "event": "finish",
+      "nodeid": "app/modules/workflow/tests/test_workflow_engine.py::TestApprovalRejection::test_rejection_resolves_ticket",
+      "worker": "controller",
+      "at_utc": "2026-11-25T17:02:39.409118+00:00"
+    }
+  },
+  "source_cleanup": "REMOVED",
+  "source_cleanup_processes": []
+}
