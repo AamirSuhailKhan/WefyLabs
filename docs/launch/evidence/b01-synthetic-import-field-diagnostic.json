@@ -1,0 +1,32 @@
+{
+  "organization_id": "d4926760-533d-455d-a24c-f32a03b22627",
+  "lead_count": 900,
+  "field_mismatch_counts": {
+    "preferred_locations": 900
+  },
+  "location_samples": [
+    {
+      "expected": [
+        "Synthetic Harbour",
+        "Synthetic North"
+      ],
+      "actual": [
+        "Synthetic North",
+        "Synthetic Harbour"
+      ],
+      "same_members": true
+    },
+    {
+      "expected": [
+        "Synthetic Harbour",
+        "Synthetic North"
+      ],
+      "actual": [
+        "Synthetic North",
+        "Synthetic Harbour"
+      ],
+      "same_members": true
+    }
+  ],
+  "database_transaction": "READ ONLY"
+}

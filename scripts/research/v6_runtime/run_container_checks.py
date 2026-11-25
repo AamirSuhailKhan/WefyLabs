@@ -1,6 +1,7 @@
-"""Offline current-source SDK checks using an existing pinned local test image.
+"""Current-source checks using an existing pinned local test image.
 
-No pulls/builds, credentials, provider requests, database connections or deployment.
+No pulls/builds, live credentials, provider requests or deployment. The explicit
+unit-postgres selection reuses the verified owned synthetic PostgreSQL server.
 The selected cached image is a dependency environment, not a current release image.
 """
 import argparse
@@ -26,6 +27,11 @@ IMAGE='sha256:e79d0547913361538e3bbc9269f1bbcd855f9f7a93161cfb627b7dd8a998fb46'
 TESTS=['tests/test_master_sdk_lifecycle.py','tests/test_google_adapter_contract.py',
     '/verification/source/tests/audit/test_v6_model_transport.py',
     '/verification/source/tests/audit/test_v6_model_attempts.py']
+INVENTORY_TESTS=['tests/'+name for name in ['test_part19_inventory.py','test_part19_ai_inventory.py',
+    'test_part19_inventory_concurrency.py','test_part19_revenue_integration.py','test_part19_security.py',
+    'test_master_build_03_property_intelligence.py','test_master_build_04_property_intelligence.py']]
+UNIT_POSTGRES_TESTS=['/verification/source/tests/audit/'+name for name in [
+    'test_v6_unit_creation_boundary.py','test_v6_unit_recorded_amounts.py','test_v6_import.py']]
 OUT=ROOT/'docs/launch/evidence'
 
 
@@ -34,7 +40,7 @@ def docker(*args,timeout=30):
         errors='replace',env=clean_environment(),timeout=timeout,check=True).stdout
 
 
-def freeze(destination):
+def freeze(destination,suite='sdk'):
     names=subprocess.check_output(['git','ls-files','-z','apps/api/app'],cwd=ROOT).decode().rstrip('\0').split('\0')
     names=[name for name in names if name.endswith('.py')]
     names+=['apps/api/app/core/domain/currency_reference_2026_09_17.json',
@@ -43,6 +49,18 @@ def freeze(destination):
         'apps/api/tests/test_master_sdk_lifecycle.py','apps/api/tests/test_google_adapter_contract.py',
         'tests/audit/test_v6_model_transport.py','tests/audit/test_v6_model_attempts.py',
         'scripts/launch/safe_runtime.py']
+    if suite!='sdk':
+        names+=subprocess.check_output(['git','ls-files','-z','apps/api/tests'],cwd=ROOT).decode().rstrip('\0').split('\0')
+        names.append('apps/api/pyproject.toml')
+    if suite=='backend':
+        names+=subprocess.check_output(['git','ls-files','-z','apps/api/alembic'],cwd=ROOT).decode().rstrip('\0').split('\0')
+        names+=['apps/api/alembic.ini','apps/api/Dockerfile.prod','apps/api/entrypoint.sh','apps/api/Procfile',
+            'apps/api/scripts/init_db.py','apps/api/scripts/connection_budget.py',
+            '.env.example','apps/api/.env.production.example','apps/web/.env.production.example',
+            'render.yaml','.github/workflows/ci.yml']
+    if suite=='unit-postgres':
+        names+=['tests/audit/'+name for name in ['v6_fixtures.py','test_v6_unit_reservations.py',
+            'test_v6_unit_creation_boundary.py','test_v6_unit_recorded_amounts.py','test_v6_import.py']]
     manifest={}
     for name in sorted(set(names)):
         original=ROOT/name
@@ -55,7 +73,7 @@ def freeze(destination):
     return hashlib.sha256(json.dumps(manifest,sort_keys=True).encode()).hexdigest(),len(manifest)
 
 
-def child():
+def child(suite_name):
     import asyncio
     import importlib.metadata as metadata
     import platform
@@ -76,7 +94,8 @@ def child():
     mismatch={key:{'expected':value,'actual':installed[key]} for key,value in expected.items() if installed[key]!=value}
     result={'python':platform.python_version(),'locked_distributions':len(expected),
         'versions':installed,'pin_mismatches':mismatch,'native_sdk_checks':[],
-        'network':'Docker network none plus Python external socket/DNS denial',
+        'network':('Verified owned PostgreSQL network namespace; Python external socket/DNS denial'
+            if suite_name=='unit-postgres' else 'Docker network none plus Python external socket/DNS denial'),
         'provider_requests':0,'provider_acceptance':'NOT VERIFIED'}
     if mismatch or sys.version_info[:2]!=(3,11):
         result['successful']=False
@@ -107,19 +126,28 @@ def child():
         import pytest
         class Collection:
             collected=None
+            outcomes=None
             def pytest_collection_finish(self,session):self.collected=len(session.items)
+            def pytest_terminal_summary(self,terminalreporter):
+                self.outcomes={key:len(value) for key,value in terminalreporter.stats.items()}
         collection=Collection()
-        code=pytest.main(['-q','-p','no:cacheprovider','--tb=short','--timeout=45',
-            '-k','not test_complete_safe_live_inference_path_when_authorized',
-            '--junitxml=/tmp/sdk-checks.xml',*TESTS],plugins=[collection])
-        suite=ET.parse('/tmp/sdk-checks.xml').getroot()
+        selection=(TESTS if suite_name=='sdk' else INVENTORY_TESTS if suite_name=='inventory'
+            else UNIT_POSTGRES_TESTS if suite_name=='unit-postgres' else [])
+        xml_path='/verification-results/checks.xml'
+        arguments=['-q','-p','no:cacheprovider','--tb=short','--timeout=45','--junitxml='+xml_path]
+        if suite_name=='sdk':arguments+=['-k','not test_complete_safe_live_inference_path_when_authorized']
+        code=pytest.main([*arguments,*selection],plugins=[collection])
+        suite=ET.parse(xml_path).getroot()
         rows=list(suite.iter('testsuite'))
         result['pytest']={key:sum(int(row.get(key,0)) for row in rows) for key in ['tests','failures','errors','skipped']}
         result['pytest']['exit_code']=int(code)
         result['pytest']['selected_collected_tests']=collection.collected
+        result['pytest']['terminal_outcome_counts']=collection.outcomes
         result['pytest']['xml_test_count_includes_subtests']=True
-        result['excluded_live_test']='test_complete_safe_live_inference_path_when_authorized; live provider calls are outside this offline selection'
-        result['successful']=code==0 and result['pytest']['tests']>0 and result['pytest']['skipped']==0
+        result['skipped_test_reasons']=[{'name':case.get('name'),'class':case.get('classname'),
+            'reason':skip.get('message')} for case in suite.iter('testcase') for skip in case.findall('skipped')]
+        result['excluded_live_test']='test_complete_safe_live_inference_path_when_authorized' if suite_name=='sdk' else None
+        result['successful']=code==0 and result['pytest']['tests']>0 and (suite_name=='backend' or result['pytest']['skipped']==0)
     print('V6_RUNTIME_RESULT='+json.dumps(result),flush=True)
     return 0 if result['successful'] else 1
 
@@ -127,11 +155,13 @@ def child():
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--child',action='store_true');parser.add_argument('--label',default='pinned-sdk-offline')
+    parser.add_argument('--suite',choices=['sdk','inventory','backend','unit-postgres'],default='sdk')
     args=parser.parse_args()
-    if args.child:return child()
+    if args.child:return child(args.suite)
     if not args.label.replace('-','').replace('_','').isalnum():parser.error('Invalid label')
     OUT.mkdir(parents=True,exist_ok=True);target=OUT/(args.label+'.json')
-    if target.exists():parser.error('Use a fresh label; prior evidence is retained')
+    if any((OUT/(args.label+suffix)).exists() for suffix in ['.json','-invocation.json','.xml','-source-manifest.json','.log']):
+        parser.error('Use a fresh label; prior evidence is retained')
     image=json.loads(docker('image','inspect',IMAGE))[0]
     # Refuse unexpected baked application secrets. Only base/runtime settings
     # observed in this cached image are eligible; values are never printed.
@@ -142,31 +172,66 @@ def main():
     if image['Id']!=IMAGE:raise RuntimeError('Cached dependency image identity mismatch')
     run_id=uuid.uuid4().hex;name='wefylabs-v6-sdk-'+run_id[:12]
     before=source_identity();result=None;created=False;failure=None
+    network='none';pg_url=None
+    if args.suite=='unit-postgres':
+        from urllib.parse import urlsplit,urlunsplit
+        runtime=json.loads((ROOT/'docs/launch/runtime.local.json').read_text(encoding='utf-8'))
+        database_target=urlsplit(runtime['database_url'])
+        if database_target.hostname!='127.0.0.1' or database_target.path!='/wefylabs_v6':raise RuntimeError('Unexpected local database target')
+        # Reuse the exact owned server network namespace, reaching only its
+        # loopback5432. No host gateway, port publication or replacement server.
+        candidates=[item for item in runtime['containers'] if item.startswith('wefylabs-v6-pg-')]
+        if len(candidates)!=1:raise RuntimeError('Expected one existing owned PostgreSQL container')
+        pg=json.loads(docker('inspect',candidates[0]))[0]
+        if pg['Config']['Labels'].get('wefylabs.v6.workspace')!=LABEL or not pg['State']['Running']:
+            raise RuntimeError('PostgreSQL ownership/running check failed')
+        network='container:'+pg['Id']
+        pg_url=urlunsplit(database_target._replace(netloc=database_target.netloc.rsplit('@',1)[0]+'@127.0.0.1:5432'))
     with tempfile.TemporaryDirectory(prefix='wefylabs-v6-sdk-') as temp:
-        workspace=Path(temp);source=workspace/'source'
-        digest,count=freeze(source)
+        workspace=Path(temp);source=workspace/'source';results=workspace/'results';results.mkdir()
+        digest,count=freeze(source,args.suite)
+        shutil.copyfile(source/'source-manifest.json',OUT/(args.label+'-source-manifest.json'))
         shutil.copyfile(Path(__file__),workspace/'probe.py')
         env=clean_environment()
         entries=['ENV','DATABASE_URL','REDIS_URL','SUPABASE_JWT_SECRET','PYTHONDONTWRITEBYTECODE','PYTHONIOENCODING']
+        if pg_url:
+            env.update(DATABASE_URL=pg_url,V6_LOCAL_POSTGRES_ALLOWED='1',DATABASE_USE_NULLPOOL='true')
+            entries+=['V6_LOCAL_POSTGRES_ALLOWED','DATABASE_USE_NULLPOOL']
         command=['create','--name',name,'--label','wefylabs.v6.workspace='+LABEL,
-            '--label','wefylabs.v6.run='+run_id,'--network','none','--read-only','--memory','768m',
+            '--label','wefylabs.v6.run='+run_id,'--network',network,'--no-healthcheck','--read-only','--memory',
+            '1536m' if args.suite=='backend' else '768m',
             '--cpus','1','--pids-limit','128','--cap-drop','ALL','--security-opt','no-new-privileges',
             '--tmpfs','/tmp:rw,noexec,nosuid,size=128m','--mount',f'type=bind,source={workspace},target=/verification,readonly',
+            '--mount',f'type=bind,source={results},target=/verification-results',
             '--workdir','/tmp','--entrypoint','python']
-        for key in entries:command+=['--env',key+'='+env[key]]
+        for key in entries:command+=['--env',key]
         command+=['--env','ENV_FILE=/tmp/nonexistent-v6-empty.env',
             '--env','PYTHONPATH=/verification/source/apps/api:/verification/source/tests/audit',
-            IMAGE,'/verification/probe.py','--child']
+            IMAGE,'/verification/probe.py','--child','--suite',args.suite]
+        invocation=OUT/(args.label+'-invocation.json')
+        invocation.write_text(json.dumps({'execution_status':'STARTING','source_before':before,
+            'suite':args.suite,'cached_dependency_image_id':IMAGE,'container_name':name,
+            'run_id':run_id,'workspace_label':LABEL,'temporary_source_path':str(workspace),
+            'allowlisted_source_manifest_sha256':digest,'allowlisted_source_file_count':count,
+            'harness_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+            'scope':'Owned synthetic verification only; no environment/credential values recorded'},indent=2),encoding='utf-8')
         try:
-            docker(*command);created=True
+            subprocess.run(['docker',*command],capture_output=True,text=True,encoding='utf-8',
+                env=env,timeout=30,check=True);created=True
+            state=json.loads(invocation.read_text(encoding='utf-8'));state['execution_status']='RUNNING'
+            invocation.write_text(json.dumps(state,indent=2),encoding='utf-8')
             process=subprocess.run(['docker','start','--attach',name],capture_output=True,text=True,
-                encoding='utf-8',errors='replace',env=env,timeout=300,check=False)
+                encoding='utf-8',errors='replace',env=env,timeout=7200 if args.suite=='backend' else 600,check=False)
             log=process.stdout+process.stderr
             (OUT/(args.label+'.log')).write_text(log,encoding='utf-8')
             markers=[line for line in process.stdout.splitlines() if line.startswith('V6_RUNTIME_RESULT=')]
             if markers:result=json.loads(markers[-1].split('=',1)[1])
             else:failure='Child did not produce a result; inspect the retained local log'
             if process.returncode:failure=failure or 'Offline child checks failed'
+            if (results/'checks.xml').is_file():
+                shutil.copyfile(results/'checks.xml',OUT/(args.label+'.xml'))
+            elif result and result.get('pytest'):
+                failure='Child test XML was not retained'
         except (subprocess.CalledProcessError,subprocess.TimeoutExpired):
             failure='Owned offline container command failed or reached its deadline'
         finally:
@@ -179,12 +244,17 @@ def main():
         evidence={'run_at_utc':datetime.now(timezone.utc).isoformat(),'source_before':before,'source_after':after,
             'allowlisted_source_manifest_sha256':digest,'allowlisted_source_file_count':count,
             'cached_dependency_image_id':IMAGE,'harness_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-            'result':result,'error':failure,'owned_container_removed':created,
-            'scope':'Current allowlisted API source in cached exact dependency image; no pull/build, accounts, requests or database',
+            'result':result,'error':failure,'owned_container_removed':created,'suite':args.suite,
+            'scope':('Current allowlisted API source with actual synthetic owned PostgreSQL; no pull/build or provider/account action'
+                if pg_url else 'Current allowlisted API source in cached exact dependency image; no pull/build, accounts, requests or database'),
             'limits':['Not a rebuilt release image or full backend/worker acceptance.',
                 'Constructor/interface checks and transport/normalization doubles do not prove live provider/model/account availability.'],
             'successful':bool(result and result['successful'] and not failure)}
         target.write_text(json.dumps(evidence,indent=2),encoding='utf-8')
+        state=json.loads(invocation.read_text(encoding='utf-8'))
+        state.update(execution_status='COMPLETED' if evidence['successful'] else 'COMPLETED_WITH_FAILURE_OR_LIMIT',
+            result_file=target.name,owned_container_removed=evidence['owned_container_removed'])
+        invocation.write_text(json.dumps(state,indent=2),encoding='utf-8')
         print(json.dumps({'successful':evidence['successful'],'result':str(target),'error':failure,
             'pytest':result.get('pytest') if result else None},indent=2))
         return 0 if evidence['successful'] else 1

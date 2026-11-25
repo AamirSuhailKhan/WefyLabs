@@ -2,6 +2,8 @@
 
 23 November2026. **NOT EXECUTED.** This protocol and its synthetic inputs establish no competitor, customer or production result. Source snapshot and local proofs: [feature research](../FEATURE_TRUTH_AND_MARKET_RESEARCH.md). The applicable launch gate remains RED/BLOCKED.
 
+24November supplement: one [B01 automated API engineering rehearsal](B01_SYNTHETIC_ENGINEERING_REHEARSAL.md) now reconciles the corpus with explicit failed-batch repair/quarantine and replay checks. It does not execute the counterbalanced human/operator/competitor comparison specified here. B02–B05 and the comparative observation instrument remain unexecuted; no winner, operator time or commercial result is inferred.
+
 ## Comparison design
 
 Compare the buyer's actual current setup first, WefyLabs second, and a relevant incumbent only with a legitimately accessible account, permitted data and explicit task authorization. A public vendor page is not an account or proof the feature works. Include an owner/agent and an observer; assign pseudonymous operator IDs and keep identity/contact details outside the shared result log. Use the same record rights, task definitions, locale, field meaning and outcome evidence across systems. Record edition, enabled add-ons, configuration, machine/browser, network and exact source/input hashes. Synthetic corpus performance is not customer performance.

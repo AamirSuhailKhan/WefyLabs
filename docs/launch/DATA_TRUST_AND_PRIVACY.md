@@ -1,5 +1,7 @@
 # Data trust and privacy implementation record
 
+25 November2026 scoped update: the [B01 synthetic API rehearsal](pilot/B01_SYNTHETIC_ENGINEERING_REHEARSAL.md) independently reconciles1000source rows into900distinct contacts,50duplicates and50explicitly quarantined missing-phone rows. Imported name/email/currency/budget/type/location facts are checked against the corpus, with first-seen location order preserved.53untrusted consent cells produce0recorded grants in both stores; no communication/outbound queue rows appear. Permission remains an operator attestation, not source/legal verification. Reversal, linked erasure/retention and every caller remain open. [India primary requirements](pilot/INDIA_PRIMARY_SOURCE_REQUIREMENTS.md) preserve12unresolved reviews, including actual roles, rights, retention, applicable duties and provider/merchant evidence; no country or legal readiness is inferred. The older dated assessments below retain their original scope.
+
 Assessment:10November2026. L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED. This describes inspected code and named local evidence. Jurisdictional lawful basis, contracts, retention rules and provider deletion are not verified.
 
 ## Ownership and source boundaries

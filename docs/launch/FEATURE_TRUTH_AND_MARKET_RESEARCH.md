@@ -1,5 +1,7 @@
 # V6 feature truth and market research snapshot
 
+25 November supplement: the23November workbook/registers retain their frozen scope. A separately dated [India primary-source requirements review](pilot/INDIA_PRIMARY_SOURCE_REQUIREMENTS.md) adds11observations and12OPEN evidence requirements without market activation, eligible-firm counts or WTP. One [B01 automated engineering rehearsal](pilot/B01_SYNTHETIC_ENGINEERING_REHEARSAL.md) now executes the synthetic import corpus, preserving actual failures and source-order repair; the neutral human/operator/competitor comparison and B02–B05 remain unexecuted. These additions do not relabel historical workbook rows or promote a launch gate.
+
 23 November2026. L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED. This is a reviewable evidence inventory, not completion of the V6 launch programme.
 
 The [workbook](../../outputs/wefylabs-v6-20261123-51cb9a8/feature_truth.xlsx) contains122feature decisions,33publisher product/substitute observations,25selected partial country reviews and248UN M49 country/area directory entries. Its code snapshot is27533335d3795b4dbabd05fb9e77898c5b1639fc, source digest14be1e12c242d63a19b42351652f7a13547829431c43a03fdf98382ee8a95638. Named415combined PG and40related backend proofs retain their exact scope/date; they overlap and are not live-provider or customer evidence. A new full backend is running independently.

@@ -4,9 +4,6 @@ import uuid
 
 from v6_fixtures import TenantFixture
 from app.models.lead import Lead
-from app.modules.onboarding.csv_import_service import OnboardingCsvImportService
-from app.modules.onboarding.dto import CsvImportCommitDTO
-from app.models.broker import Broker
 
 
 class ImportTruthTests(unittest.IsolatedAsyncioTestCase):
@@ -75,3 +72,17 @@ class ImportTruthTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(response.status_code,422,response.text)
         self.assertEqual(await self.f.db.scalar(select(func.count()).select_from(Lead).where(
             Lead.organization_id == self.f.org_a)),0)
+
+    async def test_permissioned_import_keeps_first_seen_location_order_without_inventing_rank(self):
+        locations=['Synthetic Harbour','Synthetic North','Synthetic East','Synthetic West',
+            'Synthetic South','Synthetic Central','Synthetic Lakes','Synthetic Hills']
+        for index,ordered in enumerate([locations,list(reversed(locations))]):
+            with self.subTest(source_order=index):
+                raw='name,phone,currency,locations\nSynthetic source order,+1202555018'+str(index)+',USD,'+';'.join(ordered+[ordered[0]])+'\n'
+                response=await self.f.client.post('/api/v1/recovery/imports',json={
+                    'raw_csv':raw,'authorized_source':True,
+                    'permission_note':'Synthetic operator source-order regression; no real contact or outreach rights',
+                    'idempotency_key':str(uuid.uuid4())})
+                self.assertEqual(response.status_code,200,response.text)
+                lead=await self.f.db.get(Lead,uuid.UUID(response.json()['imported_ids'][0]))
+                self.assertEqual(lead.preferred_locations,ordered)

@@ -2,27 +2,28 @@
   "base_sha": "1179b24e2ea2613fcfe72837b809bbd1c41879a6",
   "branch": "launch/v6-hardening",
   "release": "L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED",
-  "current_task": "Unit amounts:445combined PG;44related backend;26production browser;134frontend specs. Exact pinned SDK offline proof39tests/18subtests. Full backend running.",
-  "next_command": "Observe backend-after-unit-recorded-amounts frozen full run; retain failures/skips and verify owned cleanup. Continue independent local B01 import engineering rehearsal and unresolved V6 readiness work; no external activation.",
+  "current_task": "446combinedPG pass; B01N1 import32checks and source-order repair; pinned35PG/38subtests and44inventory pass.108dependency pins close metadata graph. Complete pinned backend running.",
+  "next_command": "Collect pinned-backend-20261125-complete full result and skip/failure index; preserve exact source/metadata and cleanup. Continue unresolved local import reversal, authorization/privacy/budget caller coverage and recovery proof. No external activation.",
   "authorization": "V6 local implementation adopted by user; external actions excluded",
   "local_database": "Owned pinned PostgreSQL/Redis;0062;413models/414tables.24Novemberread-only audit retains490differences and6105column-default metadata entries; all semantic/migration decisions OPEN, vector reflection unrecognized. No replacement/reset/DDL or demo processes.",
-  "last_verified": "24November:445PG pass281.647seconds;44related pass223.96seconds. Exact amount/currency and unavailable financial evidence;26production browser checks;134frontend specs with typecheck/lint/build at named snapshots. Python3.11.18 cached image matches104pins;39selected SDK tests plus18subtests pass; zero provider requests. Prior full3888pass/44skip is older source14be1e12.",
+  "last_verified": "25November review:446combinedPG pass311.472seconds; B01API32checks reconcile900distinct/50duplicate/50quarantined;0recorded grants or transport rows. Pinned3.11actualPG35tests+38subtests and44inventory pass;108pins/108required metadata distributions with0conflicts. Full host3888pass/44skip at2a644c25 predates location-order merge. India11dated observations/12OPENrequirements;0eligible firms or country approval.",
   "running_checks": [
     {
-      "label": "backend-after-unit-recorded-amounts",
+      "label": "pinned-backend-20261125-complete",
       "status": "RUNNING; no final result yet",
-      "source_sha256": "2a644c25654b073ffe158d588d55b4903ecbb70c6747b728b41059043a558e7b"
+      "source_sha256": "2d3f7477a5fe81714fdea35be9fd85c7320927f423ca69b9dcd273ef5f6d8b5f",
+      "scope": "Frozen allowlisted current API/test/config source in cached pinned3.11dependency environment; network none; no real DB/provider/worker"
     }
   ],
   "latest_complete_backend": {
-    "label": "backend-after-workforce-booking-truth",
-    "source_commit": "51cb9a82414b35ca95a2db14479ada14b40c7ddc",
-    "source_sha256": "14be1e12c242d63a19b42351652f7a13547829431c43a03fdf98382ee8a95638",
+    "label": "backend-after-unit-recorded-amounts",
+    "source_commit": "f2740d635c3227c1a9e10e5dbf2381977053d338",
+    "source_sha256": "2a644c25654b073ffe158d588d55b4903ecbb70c6747b728b41059043a558e7b",
     "passed": 3888,
     "failed": 0,
     "errors": 0,
     "skipped": 44,
-    "test_seconds": 5433.387,
-    "status": "Historical complete pass at14be1e12; predates current unit creation/amount changes;44skips remain unverified"
+    "test_seconds": 5733.772,
+    "status": "Complete host snapshot; predates location-order merge.44skips and full shipping integration remain unverified."
   }
 }

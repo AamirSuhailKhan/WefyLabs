@@ -1,0 +1,298 @@
+{
+  "version": "india-pilot-source-review/v1",
+  "as_of": "2026-11-24",
+  "country": "IN",
+  "state_focus": "Maharashtra; proposed research focus, not an approved first market",
+  "scope": "Dated primary-source observations and unresolved evidence requirements for a possible supervised recovery pilot",
+  "decision_grade": false,
+  "activation_authorized": false,
+  "launch_status": "BLOCKED",
+  "eligible_firms_verified": 0,
+  "validated_wtp": null,
+  "sources": [
+    {
+      "id": "IN-DPDP-COMMENCEMENT",
+      "publisher": "MeitY / Gazette of India",
+      "url": "https://www.meity.gov.in/static/uploads/2025/11/c56ceae6c383460ca69577428d36828b.pdf",
+      "access_date": "2026-11-24",
+      "access": "PRIMARY_PDF_VISUALLY_REVIEWED",
+      "reviewed_pdf_pages": [
+        1,
+        2
+      ],
+      "cache_file": "dpdp-commencement-843-2025.pdf",
+      "sha256": "6df25cd8c76ac8eb18cae81835d51d51128ffbf2ed13262843395efddf0998e5",
+      "observation": "G.S.R.843(E), notification/Gazette heading dated13November2025, separates Act provisions into publication-date, one-year and eighteen-month cohorts. The cover identifier and digital signature also carry14November. It does not specify one universal start for every obligation.",
+      "limit": "Notification date and publication date require separate treatment; later amendment/consolidation and entity-specific applicability remain unverified."
+    },
+    {
+      "id": "IN-DPDP-RULES",
+      "publisher": "MeitY / Gazette of India",
+      "url": "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf",
+      "access_date": "2026-11-24",
+      "access": "PRIMARY_PDF_SCOPED_VISUAL_REVIEW",
+      "reviewed_pdf_pages": [
+        24
+      ],
+      "cache_file": "dpdp-rules-846-2025.pdf",
+      "sha256": "eabc7d05e013144615d78ddc0e8b9c9aac1920e814f4fad38ce6560951f5aa08",
+      "observation": "G.S.R.846(E) Rule1: Rules1,2,17to21 start at publication; Rule4 after one year; Rules3,5to16,22,23 after eighteen months. The English commencement page is24 of41 physical PDF pages.",
+      "limit": "Scoped commencement-page review; no complete rules/schedules, amendment, sectoral or applicability opinion."
+    },
+    {
+      "id": "IN-PIB-PUBLICATION",
+      "publisher": "Press Information Bureau, Government of India",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2190655&lang=2&reg=48",
+      "access_date": "2026-11-24",
+      "access": "PRIMARY_TEXT_READ",
+      "source_publication_date": "2025-11-17",
+      "observation": "The government backgrounder says the Rules were notified14November2025 and describes phased compliance. Its general operationalisation wording does not replace the separate commencement clauses.",
+      "limit": "Explanatory release, not a consolidated instrument or proof of WefyLabs/client legal compliance."
+    },
+    {
+      "id": "IN-TRAI-SENDERS",
+      "publisher": "Telecom Regulatory Authority of India",
+      "url": "https://www.trai.gov.in/advice-to-senders",
+      "access_date": "2026-11-24",
+      "access": "PRIMARY_TEXT_READ",
+      "observation": "Sender guidance lists principal-entity, header and content-template registration, transmission of sender/template identifiers and consent-related requirements for bulk telecom communication.",
+      "limit": "Guidance must be reconciled with regulations, later directions, message category and access-provider practices; its promotional-definition wording is not treated as consolidated law."
+    },
+    {
+      "id": "IN-TRAI-2025-AMENDMENT",
+      "publisher": "Telecom Regulatory Authority of India",
+      "url": "https://www.trai.gov.in/sites/default/files/2025-02/Regulation_12022025_0.pdf",
+      "access_date": "2026-11-24",
+      "access": "PRIMARY_WEB_TEXT_READ",
+      "reviewed_pdf_pages": [
+        1,
+        2
+      ],
+      "observation": "The12February2025 second amendment changes promotional/service/transactional definitions, mixed-content handling and preference/consent conditions. It specifies30/60day commencement groups rather than one undifferentiated effective date.",
+      "limit": "Local verified-TLS download failed due to issuer-chain validation; TLS was not bypassed. Web primary text was accessible. Current consolidated rules, subsequent directions and actual sender/DLT acceptance remain open."
+    },
+    {
+      "id": "IN-MH-AGENT-GUIDANCE",
+      "publisher": "MahaRERA",
+      "url": "https://www.maharera.maharashtra.gov.in/guidance-for-agents",
+      "access_date": "2026-11-24",
+      "access": "PRIMARY_TEXT_READ",
+      "observation": "Official guidance identifies prior agent registration for dealing in transactions, advertising or brokerage of projects covered by the cited RERA provisions.",
+      "limit": "Applicability to the actual client, transaction type, rental/resale/offering and WefyLabs role requires review; no universal all-CRM registration conclusion is inferred."
+    },
+    {
+      "id": "IN-MH-COMPETENCY",
+      "publisher": "MahaRERA",
+      "url": "https://www.maharera.maharashtra.gov.in/sites/default/files/Orders_and_circulars/OrderNo52_0.pdf",
+      "access_date": "2026-11-24",
+      "access": "PRIMARY_PDF_VISUALLY_REVIEWED",
+      "reviewed_pdf_pages": [
+        1,
+        2,
+        3
+      ],
+      "cache_file": "maharera-order52-2024.pdf",
+      "sha256": "3bc35cf3f460b63010e71593e70a565bf9c1c693c34d10cce69d068ddf81feb4",
+      "source_publication_date": "2024-04-29",
+      "observation": "Order52/2024 recounts the competency-certificate requirements and directs abeyance/conditional revocation treatment where the certificate is not obtained/submitted. Historical registration alone cannot establish current eligibility.",
+      "limit": "All three original scanned pages reviewed. Current firm/individual registration, competency submission, expiry/abeyance/revocation and later orders remain unverified for every prospective pilot firm."
+    },
+    {
+      "id": "IN-MH-ADVERTISING",
+      "publisher": "MahaRERA",
+      "url": "https://www.maharera.maharashtra.gov.in/sites/default/files/Orders_and_circulars/Order46Cof2025_DisplayofQRCodeForntSize.pdf",
+      "access_date": "2026-11-24",
+      "access": "PRIMARY_PDF_VISUALLY_REVIEWED",
+      "reviewed_pdf_pages": [
+        1,
+        2
+      ],
+      "cache_file": "maharera-order46C-2025.pdf",
+      "sha256": "edc6ce26287bb2fc58004e4ef7f605208cd2d89d6500fbc7c8b38adc55c82e39",
+      "source_publication_date": "2025-04-08",
+      "observation": "The original order is46C/2025. It addresses relative font size/visibility and top-right placement of registration/website details and readable QR codes with maintained aspect ratio across covered project advertising media.",
+      "limit": "Both original scanned pages reviewed. A later case text had labelled the reference46C/2023; the original identifies2025. Exact covered output, current rules and client-specific approval need review; no advertising or QR-compliance capability is certified."
+    },
+    {
+      "id": "IN-MH-COPYRIGHT",
+      "publisher": "MahaRERA",
+      "url": "https://www.maharera.maharashtra.gov.in/copyright-policy",
+      "access_date": "2026-11-24",
+      "access": "PRIMARY_TEXT_READ",
+      "observation": "Portal material reproduction is described as conditional on accuracy, nonmisleading context and source acknowledgment; identified third-party material is excluded from that permission.",
+      "limit": "This does not establish rights to third-party listing photos, portal feeds, customer records, outreach or unrestricted bulk reuse."
+    },
+    {
+      "id": "IN-MH-LAPSED-LIST",
+      "publisher": "MahaRERA",
+      "url": "https://www.maharera.maharashtra.gov.in/real-estate-agents-whose-registration-validity-has-lapsed",
+      "access_date": "2026-11-24",
+      "access": "PRIMARY_TEXT_READ_SCOPED",
+      "data_as_of": "2023-12-31",
+      "observation": "The official lapsed-registration table labels its list as of31December2023. A recently updated website footer does not make that table a current active-firm register.",
+      "limit": "No names/contact list, count of currently eligible firms, buyer-role proof, WTP or addressable-market size is derived."
+    },
+    {
+      "id": "IN-MEITY-CONSOLIDATION",
+      "publisher": "MeitY",
+      "url": "https://www.meity.gov.in/data-protection-framework",
+      "access_date": "2026-11-24",
+      "access": "ACCESS_LIMITED",
+      "observation": "The framework page returned no readable lines in the web tool. Specific Gazette PDFs were separately retrievable.",
+      "limit": "Exhaustive amendment/corrigendum and current consolidated-law verification remains OPEN; an accessible historical PDF does not close it."
+    }
+  ],
+  "dpdp_date_analysis": {
+    "notification_date": "2025-11-13",
+    "government_backgrounder_notified_date": "2025-11-14",
+    "planning_publication_date_candidates": [
+      "2025-11-13",
+      "2025-11-14"
+    ],
+    "controlling_publication_date_review": "OPEN; scenario arithmetic is not a legal effective-date opinion",
+    "cohorts": [
+      {
+        "id": "DPDP-PUBLICATION",
+        "months_after_publication": 0,
+        "act_reference": "G.S.R.843(E) clause(a)",
+        "rules_reference": "Rule1(2):1,2,17to21"
+      },
+      {
+        "id": "DPDP-ONE-YEAR",
+        "months_after_publication": 12,
+        "act_reference": "G.S.R.843(E) clause(b):6(9),27(1)(d)",
+        "rules_reference": "Rule1(3):4"
+      },
+      {
+        "id": "DPDP-EIGHTEEN-MONTHS",
+        "months_after_publication": 18,
+        "act_reference": "G.S.R.843(E) clause(c)",
+        "rules_reference": "Rule1(4):3,5to16,22,23"
+      }
+    ]
+  },
+  "requirements": [
+    {
+      "id": "IN-R01",
+      "review": "Current consolidated instruments, amendments/corrigenda, operative publication date and existing transitional/sectoral duties",
+      "source_ids": [
+        "IN-DPDP-COMMENCEMENT",
+        "IN-DPDP-RULES",
+        "IN-PIB-PUBLICATION",
+        "IN-MEITY-CONSOLIDATION"
+      ],
+      "status": "OPEN",
+      "owner_role_needed": "Selected-market counsel",
+      "acceptance_evidence": null
+    },
+    {
+      "id": "IN-R02",
+      "review": "Actual fiduciary/processor roles, client instructions and vendor/subprocessor contract; internal consent software does not establish regulated Consent Manager registration",
+      "source_ids": [
+        "IN-DPDP-RULES"
+      ],
+      "status": "OPEN",
+      "owner_role_needed": "Founder and selected-market counsel",
+      "acceptance_evidence": null
+    },
+    {
+      "id": "IN-R03",
+      "review": "Rights/purpose/source evidence per imported contact, notices, withdrawal/STOP, retention/DSR/backup treatment and child/guardian handling where applicable",
+      "source_ids": [
+        "IN-DPDP-RULES"
+      ],
+      "status": "OPEN",
+      "owner_role_needed": "Client data owner and privacy reviewer",
+      "acceptance_evidence": null
+    },
+    {
+      "id": "IN-R04",
+      "review": "Data-flow/hosting/subprocessor regions and applicable transfer/localisation/sectoral conditions without assuming a universal India-only hosting rule",
+      "source_ids": [
+        "IN-DPDP-RULES"
+      ],
+      "status": "OPEN",
+      "owner_role_needed": "Engineering and selected-market counsel",
+      "acceptance_evidence": null
+    },
+    {
+      "id": "IN-R05",
+      "review": "Telecom message category, registered sender/header/templates, recipient preferences/consent, opt-out and current TSP/DLT requirements",
+      "source_ids": [
+        "IN-TRAI-SENDERS",
+        "IN-TRAI-2025-AMENDMENT"
+      ],
+      "status": "OPEN",
+      "owner_role_needed": "Authorised sender, access provider and compliance reviewer",
+      "acceptance_evidence": null
+    },
+    {
+      "id": "IN-R06",
+      "review": "Separate WhatsApp/email/calendar/provider account, policy, consent and actual acceptance evidence; SMS guidance alone grants no other-channel permission",
+      "source_ids": [
+        "IN-TRAI-SENDERS"
+      ],
+      "status": "OPEN",
+      "owner_role_needed": "Authorised account owner and provider reviewer",
+      "acceptance_evidence": null
+    },
+    {
+      "id": "IN-R07",
+      "review": "Applicable client agent/project registration, competency evidence and current expiry/abeyance/revocation status",
+      "source_ids": [
+        "IN-MH-AGENT-GUIDANCE",
+        "IN-MH-COMPETENCY",
+        "IN-MH-LAPSED-LIST"
+      ],
+      "status": "OPEN",
+      "owner_role_needed": "Client principal and real-estate compliance reviewer",
+      "acceptance_evidence": null
+    },
+    {
+      "id": "IN-R08",
+      "review": "Covered promotional output and actual registration/site/QR/font/placement approvals before publishing or sending property advertisements",
+      "source_ids": [
+        "IN-MH-ADVERTISING"
+      ],
+      "status": "OPEN",
+      "owner_role_needed": "Client principal and advertising reviewer",
+      "acceptance_evidence": null
+    },
+    {
+      "id": "IN-R09",
+      "review": "Listing/feed/photo/document/customer-source licences, attribution and third-party restrictions for each actual source",
+      "source_ids": [
+        "IN-MH-COPYRIGHT"
+      ],
+      "status": "OPEN",
+      "owner_role_needed": "Source rights owner and counsel",
+      "acceptance_evidence": null
+    },
+    {
+      "id": "IN-R10",
+      "review": "Current distinct eligible firms, actual workflow pain, authorised buyer, verified currency/cost basis and willingness to pay",
+      "source_ids": [
+        "IN-MH-LAPSED-LIST"
+      ],
+      "status": "OPEN",
+      "owner_role_needed": "Founder research and actual buyer",
+      "acceptance_evidence": null
+    },
+    {
+      "id": "IN-R11",
+      "review": "Actual entity/merchant/payment/tax/invoicing/refund/support eligibility and approved pilot agreement",
+      "source_ids": [],
+      "status": "OPEN",
+      "owner_role_needed": "Founder, accountant and payment/contract reviewer",
+      "acceptance_evidence": null
+    },
+    {
+      "id": "IN-R12",
+      "review": "All applicable engineering/operations gates and separate explicit authorisation for real accounts, contact, paid actions or hosted deployment",
+      "source_ids": [],
+      "status": "OPEN",
+      "owner_role_needed": "Engineering and authorised founder",
+      "acceptance_evidence": null
+    }
+  ]
+}

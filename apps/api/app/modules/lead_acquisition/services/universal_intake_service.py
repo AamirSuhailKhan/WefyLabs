@@ -170,7 +170,9 @@ class UniversalIntakeService:
             if req_dict.get("preferred_locations"):
                 locs = req_dict["preferred_locations"]
                 if isinstance(locs, list):
-                    dto.preferred_locations = list(set((dto.preferred_locations or []) + locs))
+                    # Retain first-seen source order while removing duplicates;
+                    # hash-set traversal must not reorder persisted facts.
+                    dto.preferred_locations = list(dict.fromkeys((dto.preferred_locations or []) + locs))
 
         parsed_budget = _parse_flexible_budget(dto.budget)
         parsed_b_min = _parse_flexible_budget(dto.budget_min)

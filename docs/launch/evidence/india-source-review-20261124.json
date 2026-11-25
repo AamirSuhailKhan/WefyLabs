@@ -1,0 +1,91 @@
+{
+  "successful": true,
+  "verification_scope": "Source-register structure, cached PDF hashes and calendar arithmetic only",
+  "as_of": "2026-11-24",
+  "checked_at_utc": "2026-11-24T12:11:25.375192+00:00",
+  "register_sha256": "2967de410d59472624f1731a69301c1e9cefabcf01a1ac457ee58c492c974c2b",
+  "harness_sha256": "44477c554c86ac836993629b6d23960c9c59fcf0593dc4c7d1894650bb3d678f",
+  "primary_sources": 11,
+  "cached_pdf_hashes_verified": [
+    {
+      "source_id": "IN-DPDP-COMMENCEMENT",
+      "sha256": "6df25cd8c76ac8eb18cae81835d51d51128ffbf2ed13262843395efddf0998e5",
+      "bytes": 1869005,
+      "visually_reviewed_pdf_pages": [
+        1,
+        2
+      ]
+    },
+    {
+      "source_id": "IN-DPDP-RULES",
+      "sha256": "eabc7d05e013144615d78ddc0e8b9c9aac1920e814f4fad38ce6560951f5aa08",
+      "bytes": 2492944,
+      "visually_reviewed_pdf_pages": [
+        24
+      ]
+    },
+    {
+      "source_id": "IN-MH-COMPETENCY",
+      "sha256": "3bc35cf3f460b63010e71593e70a565bf9c1c693c34d10cce69d068ddf81feb4",
+      "bytes": 2272201,
+      "visually_reviewed_pdf_pages": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "source_id": "IN-MH-ADVERTISING",
+      "sha256": "edc6ce26287bb2fc58004e4ef7f605208cd2d89d6500fbc7c8b38adc55c82e39",
+      "bytes": 1500731,
+      "visually_reviewed_pdf_pages": [
+        1,
+        2
+      ]
+    }
+  ],
+  "open_requirements": 12,
+  "calendar_scenarios": [
+    {
+      "id": "DPDP-PUBLICATION",
+      "months_after_publication": 0,
+      "act_reference": "G.S.R.843(E) clause(a)",
+      "rules_reference": "Rule1(2):1,2,17to21",
+      "planning_dates": [
+        "2025-11-13",
+        "2025-11-14"
+      ],
+      "calendar_relation": "ELAPSED_UNDER_ALL_STORED_DATE_BASES"
+    },
+    {
+      "id": "DPDP-ONE-YEAR",
+      "months_after_publication": 12,
+      "act_reference": "G.S.R.843(E) clause(b):6(9),27(1)(d)",
+      "rules_reference": "Rule1(3):4",
+      "planning_dates": [
+        "2026-11-13",
+        "2026-11-14"
+      ],
+      "calendar_relation": "ELAPSED_UNDER_ALL_STORED_DATE_BASES"
+    },
+    {
+      "id": "DPDP-EIGHTEEN-MONTHS",
+      "months_after_publication": 18,
+      "act_reference": "G.S.R.843(E) clause(c)",
+      "rules_reference": "Rule1(4):3,5to16,22,23",
+      "planning_dates": [
+        "2027-05-13",
+        "2027-05-14"
+      ],
+      "calendar_relation": "FUTURE_UNDER_ALL_STORED_DATE_BASES"
+    }
+  ],
+  "decision_grade": false,
+  "activation_authorized": false,
+  "launch_status": "BLOCKED",
+  "evidence_limits": [
+    "Calendar arithmetic does not determine legal commencement, current amendments or entity-specific applicability.",
+    "Source observations do not establish eligible firms, source/contact/provider/merchant rights, WTP or engineering acceptance.",
+    "No production policy, country activation, account, contact, payment, legal certification or deployment is changed."
+  ]
+}

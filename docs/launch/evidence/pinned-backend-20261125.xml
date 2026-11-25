@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="2" failures="0" skipped="0" tests="2" time="71.038" timestamp="2026-11-25T08:16:04.890606+00:00" hostname="6d3cf65c5ee7"><testcase classname="" name="tests.test_connection_pool_budget" time="0.000"><error message="collection failure">ImportError while importing test module '/verification/source/apps/api/tests/test_connection_pool_budget.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_connection_pool_budget.py:6: in &lt;module&gt;
+    from scripts.connection_budget import calculate
+E   ModuleNotFoundError: No module named 'scripts'</error></testcase><testcase classname="" name="tests.test_database_bootstrap_and_migrations" time="0.000"><error message="collection failure">ImportError while importing test module '/verification/source/apps/api/tests/test_database_bootstrap_and_migrations.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_database_bootstrap_and_migrations.py:17: in &lt;module&gt;
+    from scripts.init_db import initialize_database, AUTHORITATIVE_HEAD
+E   ModuleNotFoundError: No module named 'scripts'</error></testcase></testsuite></testsuites>

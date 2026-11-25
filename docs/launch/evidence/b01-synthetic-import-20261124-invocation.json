@@ -1,0 +1,24 @@
+{
+  "started_at_utc": "2026-11-24T11:58:22.139400+00:00",
+  "source": {
+    "commit_sha": "d9046accfddf5ce0b050a8f6941d3694015928e1",
+    "source_sha256": "2a644c25654b073ffe158d588d55b4903ecbb70c6747b728b41059043a558e7b",
+    "run_at_utc": "2026-11-24T11:58:23.577520+00:00"
+  },
+  "status": "INCOMPLETE_OR_FAILED",
+  "harness_sha256": "67d1a5e0e85393cc59c9fecbaa22b786e8e33bd98eff0c7357690e3454536ae0",
+  "exit_code": 1,
+  "parent_timed_out": false,
+  "interrupted": false,
+  "duration_seconds": 12.79,
+  "observed_process_count": 2,
+  "owned_process_cleanup_verified": true,
+  "surviving_owned_pids": [],
+  "resource_observations": {
+    "total_memory_mb": 7975,
+    "minimum_available_memory_mb": 293,
+    "peak_observed_tree_rss_mb": 230,
+    "basis": "Periodic process/system samples; correlation only, not a crash cause or benchmark"
+  },
+  "finished_at_utc": "2026-11-24T11:58:36.379102+00:00"
+}

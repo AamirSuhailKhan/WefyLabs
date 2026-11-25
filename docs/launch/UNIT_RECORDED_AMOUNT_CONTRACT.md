@@ -1,5 +1,7 @@
 # Unit recorded amounts and evidence labels
 
+25 November verification update: the complete host backend at source2a644c25 finishes3888pass/0fail/0error/44skip; [review](evidence/backend-after-unit-recorded-amounts-review.json) retains all18skip-reason groups and confirms owned-process/source cleanup. That source predates the later first-seen location merge. Current446combined PG checks pass separately. The pinned Python3.11 actual-PG selection passes35tests plus38subtests across unit creation/amount/import boundaries, with final metadata/cleanup verified: [result](evidence/pinned-unit-postgres-20261125-final.json). Full pinned backend is running; default/provenance/other endpoint, worker/provider and launch limits below remain open.
+
 24 November 2026. L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED. Scope: canonical UnitService creation and inventory create/list/detail HTTP projections, the inventory dashboard's financial unknowns and its unit form/table/detail view.
 
 The old create endpoint could commit a PostgreSQL NaN amount and creation effects before JSON serialization failed, returning500 after a write. It also accepted guessed/unsupported currency, rounded storage inputs or lost large amounts through HTTP floats; zero values disappeared through truthiness. The retained11-test baseline reports29failure entries and1error, not29 distinct defects: [baseline](evidence/unit-recorded-amounts-before.json).
