@@ -8,13 +8,13 @@ PredictionInferenceRecord, and cache TTL management.
 import logging
 import uuid
 from datetime import datetime, timezone, timedelta
-from typing import Dict, Any, Optional
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, and_
 
 from app.models.predictive_models import PredictionInferenceRecord
 from app.modules.predictive.features.predictive_feature_store import PredictiveFeatureStore
 from app.modules.predictive.models.calibrated_conversion_model import CalibratedConversionModel
+from app.modules.predictive.access import require_lead,identifier
 
 logger = logging.getLogger(__name__)
 
@@ -32,11 +32,14 @@ class ConversionPredictionService:
         self,
         lead_id: str,
         organization_id: str,
-        force_refresh: bool = False
+        force_refresh: bool = False,
+        *, actor_id=None,
     ) -> PredictionInferenceRecord:
         """
         Generates or retrieves a valid cached conversion probability for a lead.
         """
+        await require_lead(self.db,lead_id,organization_id,actor_id)
+        organization_id=str(identifier(organization_id))
         now = datetime.now(timezone.utc)
 
         # 1. Check for valid cached prediction if not force_refresh
@@ -44,6 +47,8 @@ class ConversionPredictionService:
             stmt = select(PredictionInferenceRecord).where(
                 and_(
                     PredictionInferenceRecord.entity_id == lead_id,
+                    PredictionInferenceRecord.organization_id == organization_id,
+                    PredictionInferenceRecord.entity_type == 'LEAD',
                     PredictionInferenceRecord.prediction_type == "CONVERSION",
                     PredictionInferenceRecord.valid_until > now
                 )
@@ -54,7 +59,8 @@ class ConversionPredictionService:
                 return cached
 
         # 2. Extract real-time point-in-time features
-        feats = await self.feature_store.get_lead_features(lead_id, as_of_timestamp=now)
+        feats = await self.feature_store.get_lead_features(lead_id, as_of_timestamp=now,
+            organization_id=organization_id,actor_id=actor_id)
 
         # 3. Model Inference
         pred_result = self.model.predict(feats, lead_id)

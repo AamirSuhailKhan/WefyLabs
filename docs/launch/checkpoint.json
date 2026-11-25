@@ -2,20 +2,30 @@
   "base_sha": "1179b24e2ea2613fcfe72837b809bbd1c41879a6",
   "branch": "launch/v6-hardening",
   "release": "L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED",
-  "current_task": "446combinedPG pass; B01N1 import32checks and source-order repair; pinned35PG/38subtests and44inventory pass.108dependency pins close metadata graph. Complete pinned backend running.",
-  "next_command": "Collect pinned-backend-20261125-complete full result and skip/failure index; preserve exact source/metadata and cleanup. Continue unresolved local import reversal, authorization/privacy/budget caller coverage and recovery proof. No external activation.",
+  "current_task": "466combined actualPG pass; predictive boundary20host and20pinned3.11PG+14subtests pass;78related pass. Fresh full pinned backend running; prior full3887pass/1allowlist failure/44skip retained.",
+  "next_command": "Collect pinned-backend-current-20261125 with exact source/failure/skip/cleanup evidence. Continue predictive outcomes/registry authorization and unvalidated claims, remaining privacy/budget/worker/recovery proof; no external activation.",
   "authorization": "V6 local implementation adopted by user; external actions excluded",
   "local_database": "Owned pinned PostgreSQL/Redis;0062;413models/414tables.24Novemberread-only audit retains490differences and6105column-default metadata entries; all semantic/migration decisions OPEN, vector reflection unrecognized. No replacement/reset/DDL or demo processes.",
-  "last_verified": "25November review:446combinedPG pass311.472seconds; B01API32checks reconcile900distinct/50duplicate/50quarantined;0recorded grants or transport rows. Pinned3.11actualPG35tests+38subtests and44inventory pass;108pins/108required metadata distributions with0conflicts. Full host3888pass/44skip at2a644c25 predates location-order merge. India11dated observations/12OPENrequirements;0eligible firms or country approval.",
+  "last_verified": "25November scoped predictive access repair:20actual JWT/PG host tests;20pinnedPython3.11PG tests+14subtests;78related algorithm/workflow tests pass. Prior full pinned2d3f7477 completed3887pass/1missing requirements.txt harness failure/44skip; existing file now included. Predictive algorithm/calibration claims remain OPEN. Combined current466V6 PostgreSQL tests pass in231.898seconds,0failures/errors/skips at af66c0d2; no provider calls.",
   "running_checks": [
     {
-      "label": "pinned-backend-20261125-complete",
-      "status": "RUNNING; no final result yet",
-      "source_sha256": "2d3f7477a5fe81714fdea35be9fd85c7320927f423ca69b9dcd273ef5f6d8b5f",
-      "scope": "Frozen allowlisted current API/test/config source in cached pinned3.11dependency environment; network none; no real DB/provider/worker"
+      "label": "pinned-backend-current-20261125",
+      "status": "RUNNING",
+      "source_sha256": "af66c0d26df7f43134565d8fc6fc100167ae8bb214e28c79fca031432e5b4ace",
+      "scope": "Frozen current API/test source; pinned cached Python3.11 dependency environment; network none; no real DB/provider/worker"
     }
   ],
   "latest_complete_backend": {
+    "label": "pinned-backend-20261125-complete",
+    "source_commit": "d9046accfddf5ce0b050a8f6941d3694015928e1",
+    "source_sha256": "2d3f7477a5fe81714fdea35be9fd85c7320927f423ca69b9dcd273ef5f6d8b5f",
+    "passed": 3887,
+    "failed": 1,
+    "errors": 0,
+    "skipped": 44,
+    "status": "COMPLETED_WITH_FAILURE; missing requirements.txt in harness allowlist, original file now included. Predates predictive repair.44skips remain unverified."
+  },
+  "previous_host_complete_backend": {
     "label": "backend-after-unit-recorded-amounts",
     "source_commit": "f2740d635c3227c1a9e10e5dbf2381977053d338",
     "source_sha256": "2a644c25654b073ffe158d588d55b4903ecbb70c6747b728b41059043a558e7b",

@@ -6,14 +6,14 @@ Enforces strict temporal consistency to prevent future target data leakage.
 """
 
 import logging
-from datetime import datetime, timezone, timedelta
-from typing import Dict, Any, Optional, List
+from datetime import datetime, timezone
+from typing import Dict, Any, Optional
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, func, and_
 
-from app.models.lead import Lead
-from app.models.crm_models import Task, Meeting, Activity
+from app.models.crm_models import Meeting, Activity
 from app.models.conversation import Conversation
+from app.modules.predictive.access import require_lead,organization_filter
 
 logger = logging.getLogger(__name__)
 
@@ -30,28 +30,19 @@ class PredictiveFeatureStore:
     async def get_lead_features(
         self,
         lead_id: str,
-        as_of_timestamp: Optional[datetime] = None
+        as_of_timestamp: Optional[datetime] = None,
+        *, organization_id=None,actor_id=None,
     ) -> Dict[str, Any]:
         """
         Extracts features for a lead strictly as of `as_of_timestamp` (defaults to current UTC time).
         Events occurring after `as_of_timestamp` are strictly excluded to prevent data leakage.
         """
-        import uuid as _uuid
-        try:
-            l_pk = _uuid.UUID(str(lead_id))
-        except Exception:
-            l_pk = lead_id
-
         cutoff = as_of_timestamp or datetime.now(timezone.utc)
         if cutoff.tzinfo is None:
             cutoff = cutoff.replace(tzinfo=timezone.utc)
 
         # 1. Query Lead
-        stmt = select(Lead).where(Lead.id == l_pk)
-        res = await self.db.execute(stmt)
-        lead = res.scalar_one_or_none()
-        if not lead:
-            raise ValueError(f"Lead '{lead_id}' not found.")
+        lead=await require_lead(self.db,lead_id,organization_id,actor_id)
 
         lead_created = lead.created_at if lead.created_at.tzinfo else lead.created_at.replace(tzinfo=timezone.utc)
         if lead_created > cutoff:
@@ -63,6 +54,7 @@ class PredictiveFeatureStore:
         stmt_act = select(func.count(Activity.id)).where(
             and_(
                 Activity.lead_id == str(lead.id),
+                organization_filter(Activity,organization_id),
                 Activity.created_at <= cutoff
             )
         )
@@ -73,6 +65,7 @@ class PredictiveFeatureStore:
         stmt_last_act = select(Activity).where(
             and_(
                 Activity.lead_id == str(lead.id),
+                organization_filter(Activity,organization_id),
                 Activity.created_at <= cutoff
             )
         ).order_by(Activity.created_at.desc()).limit(1)
@@ -87,6 +80,7 @@ class PredictiveFeatureStore:
         stmt_msgs = select(Conversation).where(
             and_(
                 Conversation.lead_id == str(lead.id),
+                organization_filter(Conversation,organization_id),
                 Conversation.created_at <= cutoff
             )
         ).order_by(Conversation.created_at.asc())
@@ -101,6 +95,7 @@ class PredictiveFeatureStore:
         stmt_mtg = select(Meeting).where(
             and_(
                 Meeting.lead_id == str(lead.id),
+                organization_filter(Meeting,organization_id),
                 Meeting.created_at <= cutoff
             )
         )

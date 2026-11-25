@@ -13,7 +13,7 @@ Coordinates all predictive subsystems:
 """
 
 import logging
-from typing import Dict, Any, List, Optional
+from typing import List, Optional
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.predictive_models import (
@@ -56,16 +56,18 @@ class PredictiveEngineService:
         self,
         lead_id: str,
         organization_id: str,
-        force_refresh: bool = False
+        force_refresh: bool = False,
+        *, actor_id=None,
     ) -> PredictionInferenceRecord:
-        return await self.conversion_service.predict_lead_conversion(lead_id, organization_id, force_refresh)
+        return await self.conversion_service.predict_lead_conversion(lead_id, organization_id, force_refresh, actor_id=actor_id)
 
     async def predict_sales_cycle(
         self,
         lead_id: str,
-        organization_id: str
+        organization_id: str,
+        *, actor_id=None,
     ) -> SalesCyclePredictionSnapshot:
-        return await self.close_date_service.predict_close_date(lead_id, organization_id)
+        return await self.close_date_service.predict_close_date(lead_id, organization_id, actor_id=actor_id)
 
     # ─── Revenue & Demand Forecasting ──────────────────────────────────────────
 

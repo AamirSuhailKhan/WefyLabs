@@ -19,12 +19,13 @@ REST API endpoints for:
 """
 
 import logging
-from typing import List, Optional, Dict, Any
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from typing import List
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_db
-from app.dependencies import get_current_broker
+from app.dependencies import TenantContext, get_current_broker, get_current_tenant
+from app.modules.predictive.access import route_lead_access
 from app.models.broker import Broker
 from app.modules.predictive.service import PredictiveEngineService
 from app.modules.predictive.dto.predictive_schemas import (
@@ -44,7 +45,16 @@ from app.modules.predictive.crm_intelligence.crm_prediction_service import CRMPr
 from app.modules.predictive.features.predictive_feature_store import PredictiveFeatureStore
 
 logger = logging.getLogger(__name__)
-router = APIRouter(prefix="/api/v1/predictions", tags=["Predictive Analytics & MLOps Engine"])
+
+
+async def predictive_access(request: Request, response: Response,
+        db: AsyncSession = Depends(get_db), tenant=Depends(get_current_tenant)):
+    response.headers['Cache-Control'] = 'no-store'
+    await route_lead_access(request, db, tenant)
+
+
+router = APIRouter(prefix="/api/v1/predictions", tags=["Predictive Analytics & MLOps Engine"],
+    dependencies=[Depends(predictive_access)])
 
 # ─── Inference Endpoints ───────────────────────────────────────────────────────
 
@@ -56,17 +66,20 @@ router = APIRouter(prefix="/api/v1/predictions", tags=["Predictive Analytics & M
 async def get_lead_conversion_prediction(
     lead_id: str,
     force_refresh: bool = Query(False),
+    tenant: TenantContext = Depends(get_current_tenant),
     current_broker: Broker = Depends(get_current_broker),
     db: AsyncSession = Depends(get_db)
 ):
     """Returns calibrated conversion probability %, confidence level, and positive/negative feature attributions."""
     service = PredictiveEngineService(db)
-    org_id = str(current_broker.organization_id or "org_default")
+    org_id = tenant.organization_id
     try:
-        pred = await service.predict_lead_conversion(lead_id, org_id, force_refresh)
+        pred = await service.predict_lead_conversion(lead_id, org_id, force_refresh, actor_id=current_broker.id)
         return pred
     except ValueError as ve:
         raise HTTPException(status_code=404, detail=str(ve))
+    except HTTPException:
+        raise
     except Exception as e:
         logger.error(f"[PREDICTIVE_ROUTER] get_lead_conversion_prediction failed for {lead_id}: {e}")
         raise HTTPException(status_code=500, detail=str(e))
@@ -79,14 +92,15 @@ async def get_lead_conversion_prediction(
 )
 async def get_sales_cycle_prediction(
     lead_id: str,
+    tenant: TenantContext = Depends(get_current_tenant),
     current_broker: Broker = Depends(get_current_broker),
     db: AsyncSession = Depends(get_db)
 ):
     """Predicts expected close date, earliest/latest time window, and expected sales cycle days."""
     service = PredictiveEngineService(db)
-    org_id = str(current_broker.organization_id or "org_default")
+    org_id = tenant.organization_id
     try:
-        return await service.predict_sales_cycle(lead_id, org_id)
+        return await service.predict_sales_cycle(lead_id, org_id, actor_id=current_broker.id)
     except ValueError as ve:
         raise HTTPException(status_code=404, detail=str(ve))
 
@@ -295,6 +309,7 @@ async def get_data_sufficiency_audit(
 async def get_lead_intelligence_surface(
     lead_id: str,
     force_refresh: bool = Query(False),
+    tenant: TenantContext = Depends(get_current_tenant),
     current_broker: Broker = Depends(get_current_broker),
     db: AsyncSession = Depends(get_db)
 ):
@@ -308,11 +323,13 @@ async def get_lead_intelligence_surface(
     This is the primary endpoint consumed by the Native CRM Lead 360 panel.
     Fails gracefully — always returns a result even if components degrade.
     """
-    org_id = str(current_broker.organization_id or "org_default")
+    org_id = tenant.organization_id
     service = CRMPredictionIntelligenceService(db)
     try:
-        surface = await service.get_lead_intelligence(lead_id, org_id, force_refresh)
+        surface = await service.get_lead_intelligence(lead_id, org_id, force_refresh, actor_id=current_broker.id)
         return surface.to_dict()
+    except HTTPException:
+        raise
     except Exception as e:
         logger.error(f"[PREDICTIVE_ROUTER] Lead intelligence surface failed for {lead_id}: {e}")
         raise HTTPException(status_code=500, detail=str(e))
@@ -347,6 +364,7 @@ async def get_prediction_target_catalog(
 async def get_lead_propensity(
     lead_id: str,
     target_id: str,
+    tenant: TenantContext = Depends(get_current_tenant),
     current_broker: Broker = Depends(get_current_broker),
     db: AsyncSession = Depends(get_db)
 ):
@@ -358,7 +376,7 @@ async def get_lead_propensity(
     OPPORTUNITY_STALL_RISK_V1 | BOOKING_PROPENSITY_V1 | LEAD_COLD_RISK_V1
     """
     from datetime import datetime, timezone
-    org_id = str(current_broker.organization_id or "org_default")
+    org_id = tenant.organization_id
     now = datetime.now(timezone.utc)
 
     valid_targets = {
@@ -374,7 +392,8 @@ async def get_lead_propensity(
 
     feature_store = PredictiveFeatureStore(db)
     try:
-        features = await feature_store.get_lead_features(lead_id, as_of_timestamp=now)
+        features = await feature_store.get_lead_features(lead_id, as_of_timestamp=now,
+            organization_id=org_id, actor_id=current_broker.id)
     except ValueError as ve:
         raise HTTPException(status_code=404, detail=str(ve))
 
@@ -393,6 +412,7 @@ async def get_lead_propensity(
 )
 async def get_lead_next_best_actions(
     lead_id: str,
+    tenant: TenantContext = Depends(get_current_tenant),
     current_broker: Broker = Depends(get_current_broker),
     db: AsyncSession = Depends(get_db)
 ):
@@ -405,12 +425,13 @@ async def get_lead_next_best_actions(
     This is NOT an LLM recommendation. It is a deterministic business-rule ranker.
     """
     from datetime import datetime, timezone
-    org_id = str(current_broker.organization_id or "org_default")
+    org_id = tenant.organization_id
     now = datetime.now(timezone.utc)
 
     feature_store = PredictiveFeatureStore(db)
     try:
-        features = await feature_store.get_lead_features(lead_id, as_of_timestamp=now)
+        features = await feature_store.get_lead_features(lead_id, as_of_timestamp=now,
+            organization_id=org_id, actor_id=current_broker.id)
     except ValueError as ve:
         raise HTTPException(status_code=404, detail=str(ve))
 

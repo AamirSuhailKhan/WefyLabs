@@ -1,0 +1,20 @@
+{
+  "execution_status": "COMPLETED",
+  "source_before": {
+    "commit_sha": "9e2034ef08af7ce6a43a186e675c536850b6674f",
+    "source_sha256": "af66c0d26df7f43134565d8fc6fc100167ae8bb214e28c79fca031432e5b4ace",
+    "run_at_utc": "2026-11-25T16:52:40.723853+00:00"
+  },
+  "suite": "predictive-postgres",
+  "cached_dependency_image_id": "sha256:e79d0547913361538e3bbc9269f1bbcd855f9f7a93161cfb627b7dd8a998fb46",
+  "container_name": "wefylabs-v6-sdk-96783d37a4d5",
+  "run_id": "96783d37a4d5431f9b4b6965aca3e797",
+  "workspace_label": "d970f47a235fb258",
+  "temporary_source_path": "C:\\Users\\aamir\\AppData\\Local\\Temp\\wefylabs-v6-sdk-l5l7iii3",
+  "allowlisted_source_manifest_sha256": "b1134f9e627d311d55acf85c189d5ffa68f5c7ebeec30efe7a4e0013f551b991",
+  "allowlisted_source_file_count": 1360,
+  "harness_sha256": "97866ef2bdb3afa7a03f1209c5d721e2b10613a1d21cd54c6cdc53db7667259d",
+  "scope": "Owned synthetic verification only; no environment/credential values recorded",
+  "result_file": "pinned-predictive-postgres-20261125.json",
+  "owned_container_removed": true
+}

@@ -8,12 +8,11 @@ and historical stage velocities by market segment.
 import logging
 import uuid
 from datetime import datetime, timezone, timedelta
-from typing import Dict, Any, Optional
+from typing import Dict
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select
 
-from app.models.lead import Lead
 from app.models.predictive_models import SalesCyclePredictionSnapshot
+from app.modules.predictive.access import require_lead,identifier
 
 logger = logging.getLogger(__name__)
 
@@ -41,22 +40,14 @@ class CloseDatePredictionService:
     async def predict_close_date(
         self,
         lead_id: str,
-        organization_id: str
+        organization_id: str,
+        *, actor_id=None,
     ) -> SalesCyclePredictionSnapshot:
         """
         Calculates expected close date, earliest/latest bounds, and market segment velocity.
         """
-        import uuid as _uuid
-        try:
-            l_pk = _uuid.UUID(str(lead_id))
-        except Exception:
-            l_pk = lead_id
-
-        stmt = select(Lead).where(Lead.id == l_pk)
-        res = await self.db.execute(stmt)
-        lead = res.scalar_one_or_none()
-        if not lead:
-            raise ValueError(f"Lead '{lead_id}' not found.")
+        lead=await require_lead(self.db,lead_id,organization_id,actor_id)
+        organization_id=str(identifier(organization_id))
 
         now = datetime.now(timezone.utc)
         stage = (lead.pipeline_stage or "new").lower()

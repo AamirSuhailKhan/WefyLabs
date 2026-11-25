@@ -429,7 +429,7 @@ class TestCRMPredictionIntelligenceService:
         """Full pipeline: feature extraction → conversion → propensity → NBA → surface."""
         service = CRMPredictionIntelligenceService(mock_db)
         lead_id = str(uuid.uuid4())
-        org_id = "org-test"
+        org_id, actor_id = str(uuid.uuid4()), uuid.uuid4()
 
         fake_lead = Lead(
             id=uuid.UUID(lead_id),
@@ -455,8 +455,13 @@ class TestCRMPredictionIntelligenceService:
         mock_db.execute.return_value = MagicMock(scalar_one_or_none=MagicMock(return_value=None))
 
         # Patch feature store to return deterministic features
-        with patch.object(service.feature_store, "get_lead_features", return_value=dict(BASE_FEATURES)):
-            surface = await service.get_lead_intelligence(lead_id, org_id, force_refresh=True)
+        # Offline algorithm composition only; real authorization is exercised by
+        # test_v6_predictive_boundary.py with PostgreSQL and signed JWTs.
+        with patch('app.modules.predictive.crm_intelligence.crm_prediction_service.require_lead',
+                   new=AsyncMock(return_value=fake_lead)) as access, patch.object(
+                       service.feature_store, "get_lead_features", return_value=dict(BASE_FEATURES)):
+            surface = await service.get_lead_intelligence(lead_id, org_id, force_refresh=True, actor_id=actor_id)
+        access.assert_awaited_once_with(mock_db, lead_id, org_id, actor_id)
 
         assert surface.lead_id == lead_id
         assert surface.organization_id == org_id
@@ -473,11 +478,15 @@ class TestCRMPredictionIntelligenceService:
         service = CRMPredictionIntelligenceService(mock_db)
         mock_db.execute.return_value = MagicMock(scalar_one_or_none=MagicMock(return_value=None))
 
-        with patch.object(service.feature_store, "get_lead_features",
-                          side_effect=ValueError("Lead not found")):
+        lead_id, org_id, actor_id = str(uuid.uuid4()), str(uuid.uuid4()), uuid.uuid4()
+        # Simulate a post-authorization extraction failure, not denied access.
+        with patch('app.modules.predictive.crm_intelligence.crm_prediction_service.require_lead',
+                   new=AsyncMock()) as access, patch.object(service.feature_store, "get_lead_features",
+                          side_effect=ValueError("Feature history unavailable")):
             surface = await service.get_lead_intelligence(
-                "nonexistent-lead-id", "org-test", force_refresh=True
+                lead_id, org_id, force_refresh=True, actor_id=actor_id
             )
+        access.assert_awaited_once_with(mock_db, lead_id, org_id, actor_id)
 
         assert surface.confidence_level == "LOW"
         assert "degraded" in surface.explanation_text.lower() or "unavailable" in surface.explanation_text.lower()

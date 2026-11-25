@@ -8,9 +8,7 @@ Executes periodic asynchronous jobs:
 - Reconciling ground truth outcomes
 """
 
-import asyncio
 import logging
-from typing import List, Dict, Any
 
 from app.celery_app import celery_app
 from app.database import async_session_factory
@@ -23,31 +21,9 @@ logger = logging.getLogger(__name__)
 
 @celery_app.task(name="app.modules.predictive.workers.predictive_tasks.refresh_active_lead_predictions", queue="prediction")
 def refresh_active_lead_predictions():
-    """Refreshes conversion predictions for active pipeline leads (runs every 15 mins)."""
-    async def _runner():
-        async with async_session_factory() as session:
-            logger.info("[PREDICTIVE_TASK] Refreshing active lead conversion predictions...")
-            from sqlalchemy import select
-            from app.models.lead import Lead
-            from app.dependencies import TenantContext
-            stmt = select(Lead.id, Lead.organization_id, Lead.broker_id).where(Lead.deleted_at == None).limit(50)
-            res = await session.execute(stmt)
-            leads = res.all()
-
-            service = PredictiveEngineService(session)
-            count = 0
-            for lid, org_id, broker_id in leads:
-                effective_org = str(org_id or broker_id or "system")
-                TenantContext.for_background_task(organization_id=effective_org)
-                try:
-                    await service.predict_lead_conversion(str(lid), effective_org, force_refresh=True)
-                    count += 1
-                except Exception as e:
-                    logger.error(f"[PREDICTIVE_TASK] Failed to predict lead {lid}: {e}")
-            logger.info(f"[PREDICTIVE_TASK] Refreshed {count} lead predictions.")
-            return {"status": "SUCCESS", "refreshed_count": count}
-
-    return _run_async(_runner())
+    """Unavailable until refresh jobs carry durable, revalidated actor authority."""
+    return {"status": "UNAVAILABLE", "refreshed_count": 0,
+            "reason": "PREDICTIVE_REFRESH_ACTOR_CONTEXT_REQUIRED"}
 
 
 @celery_app.task(name="app.modules.predictive.workers.predictive_tasks.recalculate_pipeline_revenue_forecasts", queue="forecast")

@@ -23,12 +23,14 @@ from typing import Dict, Any, Optional, List
 
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, and_
+from fastapi import HTTPException
 
 from app.models.predictive_models import PredictionInferenceRecord
+from app.modules.predictive.access import require_lead, identifier
 from app.modules.predictive.features.predictive_feature_store import PredictiveFeatureStore
 from app.modules.predictive.models.calibrated_conversion_model import CalibratedConversionModel
-from app.modules.predictive.propensity.propensity_engine import PropensityEngine, PropensityScore
-from app.modules.predictive.nba.next_best_action import NextBestActionRanker, NextBestActionResult
+from app.modules.predictive.propensity.propensity_engine import PropensityEngine
+from app.modules.predictive.nba.next_best_action import NextBestActionRanker
 
 logger = logging.getLogger(__name__)
 
@@ -108,11 +110,14 @@ class CRMPredictionIntelligenceService:
         lead_id: str,
         organization_id: str,
         force_refresh: bool = False,
+        *, actor_id=None,
     ) -> LeadPredictionSurface:
         """
         Returns the complete predictive intelligence surface for a lead.
         Checks cache first (valid until expiry), computes fresh if needed.
         """
+        await require_lead(self.db, lead_id, organization_id, actor_id)
+        organization_id = str(identifier(organization_id))
         now = datetime.now(timezone.utc)
 
         # ── 1. Cache Check ─────────────────────────────────────────────────
@@ -123,7 +128,10 @@ class CRMPredictionIntelligenceService:
 
         # ── 2. Feature Extraction ──────────────────────────────────────────
         try:
-            features = await self.feature_store.get_lead_features(lead_id, as_of_timestamp=now)
+            features = await self.feature_store.get_lead_features(lead_id, as_of_timestamp=now,
+                organization_id=organization_id, actor_id=actor_id)
+        except HTTPException:
+            raise
         except ValueError as ve:
             logger.warning(f"[CRM_PREDICT] Feature extraction failed for {lead_id}: {ve}")
             return self._degraded_surface(lead_id, organization_id, reason=str(ve))
@@ -232,6 +240,7 @@ class CRMPredictionIntelligenceService:
                 and_(
                     PredictionInferenceRecord.entity_id == lead_id,
                     PredictionInferenceRecord.organization_id == organization_id,
+                    PredictionInferenceRecord.entity_type == 'LEAD',
                     PredictionInferenceRecord.prediction_type == "CONVERSION",
                     PredictionInferenceRecord.valid_until > now,
                 )

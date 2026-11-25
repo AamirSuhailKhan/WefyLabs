@@ -153,7 +153,13 @@ class TestCloseDatePrediction:
         mock_res.scalar_one_or_none.return_value = fake_lead
         mock_db.execute.return_value = mock_res
 
-        pred = await service.predict_close_date(lead_id, "org_test")
+        # Algorithm-only MockDB fixture. Real JWT/PG access is tested separately
+        # in tests/audit/test_v6_predictive_boundary.py.
+        org_id, actor_id = str(uuid.uuid4()), uuid.uuid4()
+        with patch('app.modules.predictive.close_date.close_date_service.require_lead',
+                   new=AsyncMock(return_value=fake_lead)) as access:
+            pred = await service.predict_close_date(lead_id, org_id, actor_id=actor_id)
+        access.assert_awaited_once_with(mock_db, lead_id, org_id, actor_id)
         assert pred.expected_sales_cycle_days <= 10
         assert pred.expected_close_date_utc > datetime.now(timezone.utc)
         assert pred.range_earliest_date_utc <= pred.expected_close_date_utc <= pred.range_latest_date_utc

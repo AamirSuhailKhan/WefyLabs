@@ -439,7 +439,7 @@ class ActionRegistry:
         from app.modules.predictive.service import PredictiveEngineService
 
         service = PredictiveEngineService(self.db)
-        pred = await service.predict_lead_conversion(str(lead_id), org_id)
+        pred = await service.predict_lead_conversion(str(lead_id), org_id, actor_id=context.get('broker_id'))
         return ActionResult(
             "SUCCESS",
             {

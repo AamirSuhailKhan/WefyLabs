@@ -32,6 +32,8 @@ INVENTORY_TESTS=['tests/'+name for name in ['test_part19_inventory.py','test_par
     'test_master_build_03_property_intelligence.py','test_master_build_04_property_intelligence.py']]
 UNIT_POSTGRES_TESTS=['/verification/source/tests/audit/'+name for name in [
     'test_v6_unit_creation_boundary.py','test_v6_unit_recorded_amounts.py','test_v6_import.py']]
+PREDICTIVE_POSTGRES_TESTS=['/verification/source/tests/audit/test_v6_predictive_boundary.py']
+POSTGRES_SUITES={'unit-postgres','predictive-postgres'}
 OUT=ROOT/'docs/launch/evidence'
 
 
@@ -44,7 +46,7 @@ def freeze(destination,suite='sdk'):
     names=subprocess.check_output(['git','ls-files','-z','apps/api/app'],cwd=ROOT).decode().rstrip('\0').split('\0')
     names=[name for name in names if name.endswith('.py')]
     names+=['apps/api/app/core/domain/currency_reference_2026_09_17.json',
-        'apps/api/requirements.lock.txt','apps/api/requirements-test.txt',
+        'apps/api/requirements.txt','apps/api/requirements.lock.txt','apps/api/requirements-test.txt',
         'apps/api/tests/conftest.py','apps/api/tests/__init__.py',
         'apps/api/tests/test_master_sdk_lifecycle.py','apps/api/tests/test_google_adapter_contract.py',
         'tests/audit/test_v6_model_transport.py','tests/audit/test_v6_model_attempts.py',
@@ -58,9 +60,10 @@ def freeze(destination,suite='sdk'):
             'apps/api/scripts/init_db.py','apps/api/scripts/connection_budget.py',
             '.env.example','apps/api/.env.production.example','apps/web/.env.production.example',
             'render.yaml','.github/workflows/ci.yml']
-    if suite=='unit-postgres':
+    if suite in POSTGRES_SUITES:
         names+=['tests/audit/'+name for name in ['v6_fixtures.py','test_v6_unit_reservations.py',
             'test_v6_unit_creation_boundary.py','test_v6_unit_recorded_amounts.py','test_v6_import.py']]
+    if suite=='predictive-postgres':names.append('tests/audit/test_v6_predictive_boundary.py')
     manifest={}
     for name in sorted(set(names)):
         original=ROOT/name
@@ -95,7 +98,7 @@ def child(suite_name):
     result={'python':platform.python_version(),'locked_distributions':len(expected),
         'versions':installed,'pin_mismatches':mismatch,'native_sdk_checks':[],
         'network':('Verified owned PostgreSQL network namespace; Python external socket/DNS denial'
-            if suite_name=='unit-postgres' else 'Docker network none plus Python external socket/DNS denial'),
+            if suite_name in POSTGRES_SUITES else 'Docker network none plus Python external socket/DNS denial'),
         'provider_requests':0,'provider_acceptance':'NOT VERIFIED'}
     if mismatch or sys.version_info[:2]!=(3,11):
         result['successful']=False
@@ -132,7 +135,8 @@ def child(suite_name):
                 self.outcomes={key:len(value) for key,value in terminalreporter.stats.items()}
         collection=Collection()
         selection=(TESTS if suite_name=='sdk' else INVENTORY_TESTS if suite_name=='inventory'
-            else UNIT_POSTGRES_TESTS if suite_name=='unit-postgres' else [])
+            else UNIT_POSTGRES_TESTS if suite_name=='unit-postgres'
+            else PREDICTIVE_POSTGRES_TESTS if suite_name=='predictive-postgres' else [])
         xml_path='/verification-results/checks.xml'
         arguments=['-q','-p','no:cacheprovider','--tb=short','--timeout=45','--junitxml='+xml_path]
         if suite_name=='sdk':arguments+=['-k','not test_complete_safe_live_inference_path_when_authorized']
@@ -155,7 +159,7 @@ def child(suite_name):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--child',action='store_true');parser.add_argument('--label',default='pinned-sdk-offline')
-    parser.add_argument('--suite',choices=['sdk','inventory','backend','unit-postgres'],default='sdk')
+    parser.add_argument('--suite',choices=['sdk','inventory','backend','unit-postgres','predictive-postgres'],default='sdk')
     args=parser.parse_args()
     if args.child:return child(args.suite)
     if not args.label.replace('-','').replace('_','').isalnum():parser.error('Invalid label')
@@ -173,7 +177,7 @@ def main():
     run_id=uuid.uuid4().hex;name='wefylabs-v6-sdk-'+run_id[:12]
     before=source_identity();result=None;created=False;failure=None
     network='none';pg_url=None
-    if args.suite=='unit-postgres':
+    if args.suite in POSTGRES_SUITES:
         from urllib.parse import urlsplit,urlunsplit
         runtime=json.loads((ROOT/'docs/launch/runtime.local.json').read_text(encoding='utf-8'))
         database_target=urlsplit(runtime['database_url'])
