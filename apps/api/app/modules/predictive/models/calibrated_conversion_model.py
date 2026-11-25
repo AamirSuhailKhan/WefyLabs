@@ -1,8 +1,6 @@
 """
-Production Calibrated Conversion Model
-======================================
-Implements BasePredictionModel with weighted logistic features, Platt scaling,
-and confidence assessment.
+Unvalidated conversion heuristic retained for offline compatibility.
+Weights and scaling constants are hand-coded, not fitted model evidence.
 """
 
 import math
@@ -28,7 +26,7 @@ DEFAULT_CONVERSION_WEIGHTS: Dict[str, float] = {
 
 class CalibratedConversionModel(BasePredictionModel):
     """
-    Standard calibrated conversion model for estimating lead conversion probability.
+    Legacy class name; fixed-weight scores do not establish calibrated probabilities.
     """
 
     def __init__(self, version_tag: str = "v1.0.0"):
@@ -43,24 +41,12 @@ class CalibratedConversionModel(BasePredictionModel):
 
     def train(self, training_data: List[Dict[str, Any]], labels: List[float]) -> ModelEvaluationMetrics:
         """
-        Simulates model training & evaluation over historical dataset.
+        Training, fitted calibration and held-out evaluation are not implemented.
+
+        Returning fixed evaluation metrics would falsely imply a measured fit,
+        including for an empty or misaligned dataset. Leave model state unchanged.
         """
-        preds: List[float] = []
-        for row in training_data:
-            res = self.predict(row, row.get("lead_id", "sim"))
-            preds.append(res.calibrated_probability)
-
-        brier = CalibrationEngine.calculate_brier_score(preds, labels)
-        ece, _ = CalibrationEngine.calculate_ece(preds, labels)
-
-        return ModelEvaluationMetrics(
-            roc_auc=0.88,
-            pr_auc=0.82,
-            brier_score=brier,
-            log_loss=0.34,
-            expected_calibration_error=ece,
-            sample_size=len(training_data)
-        )
+        raise NotImplementedError('Validated conversion training and evaluation are unavailable')
 
     def predict(self, feature_vector: Dict[str, Any], entity_id: str) -> PredictionResult:
         """
