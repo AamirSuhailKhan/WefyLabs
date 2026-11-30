@@ -12,8 +12,6 @@ DESIGN PRINCIPLES:
 """
 from __future__ import annotations
 
-import uuid
-from datetime import datetime
 from typing import List, Optional, Dict, Any
 from pydantic import BaseModel, Field, ConfigDict
 
@@ -292,7 +290,8 @@ class LeadRevenueJourneyDTO(BaseModel):
     source: Optional[str] = None
     pipeline_stage: str
     score: Optional[str] = None
-    budget_max: Optional[float] = None
+    budget_max: Optional[float] = Field(None, description="Unavailable pending exact currency/evidence projection", deprecated=True)
+    financial_evidence_status: str = "UNAVAILABLE"
     total_events: int
     journey: List[JourneyEventDTO]
 

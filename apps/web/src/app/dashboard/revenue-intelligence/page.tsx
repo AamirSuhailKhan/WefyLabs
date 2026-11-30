@@ -942,11 +942,14 @@ export default function RevenueIntelligencePage() {
                       <div className="flex gap-3">
                         <span>Source: <strong className="text-[#1A1A1A]">{leadJourney.source || 'UNKNOWN'}</strong></span>
                         <span>Stage: <strong className="text-[#1A1A1A]">{leadJourney.pipeline_stage}</strong></span>
-                        <span>Budget: <strong className="text-[#1A1A1A]">{formatCurrency(leadJourney.budget_max)}</strong></span>
+                        <span>Budget: <strong className="text-[#1A1A1A]">Unavailable</strong></span>
                       </div>
                     </div>
 
                     {/* Timeline */}
+                    <p className="text-xs text-[#6B6B6B]">
+                      Financial amounts need validated currency and supporting records.
+                    </p>
                     <div className="space-y-3 relative pl-6 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-[#D4D0C8]">
                       {leadJourney.journey.map((ev, i) => (
                         <div key={ev.event_id || i} className="relative group">

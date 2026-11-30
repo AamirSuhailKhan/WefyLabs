@@ -38,7 +38,9 @@ PREDICTIVE_TEST_NAMES=['test_v6_predictive_boundary.py','test_v6_predictive_gove
     'test_v6_predictive_training_truth.py','test_v6_predictive_availability.py',
     'test_v6_predictive_worker_availability.py','test_v6_predictive_audit_truth.py']
 PREDICTIVE_POSTGRES_TESTS=['/verification/source/tests/audit/'+name for name in PREDICTIVE_TEST_NAMES]
-POSTGRES_SUITES={'unit-postgres','predictive-postgres'}
+CONTACT_TEST_NAMES=[*PREDICTIVE_TEST_NAMES,'test_v6_revenue_record_access.py']
+CONTACT_POSTGRES_TESTS=['/verification/source/tests/audit/'+name for name in CONTACT_TEST_NAMES]
+POSTGRES_SUITES={'unit-postgres','predictive-postgres','contact-postgres'}
 OUT=ROOT/'docs/launch/evidence'
 
 
@@ -111,6 +113,7 @@ def freeze(destination,suite='sdk'):
         names+=['tests/audit/'+name for name in ['v6_fixtures.py','test_v6_unit_reservations.py',
             'test_v6_unit_creation_boundary.py','test_v6_unit_recorded_amounts.py','test_v6_import.py']]
     if suite=='predictive-postgres':names+=['tests/audit/'+name for name in PREDICTIVE_TEST_NAMES]
+    if suite=='contact-postgres':names+=['tests/audit/'+name for name in CONTACT_TEST_NAMES]
     manifest={}
     for name in sorted(set(names)):
         original=ROOT/name
@@ -183,7 +186,8 @@ def child(suite_name):
         collection=Collection()
         selection=(TESTS if suite_name=='sdk' else INVENTORY_TESTS if suite_name=='inventory'
             else UNIT_POSTGRES_TESTS if suite_name=='unit-postgres'
-            else PREDICTIVE_POSTGRES_TESTS if suite_name=='predictive-postgres' else [])
+            else PREDICTIVE_POSTGRES_TESTS if suite_name=='predictive-postgres'
+            else CONTACT_POSTGRES_TESTS if suite_name=='contact-postgres' else [])
         xml_path='/verification-results/checks.xml'
         arguments=['-q','-p','no:cacheprovider','--tb=short','--timeout=45','--junitxml='+xml_path]
         if suite_name=='sdk':arguments+=['-k','not test_complete_safe_live_inference_path_when_authorized']
@@ -206,7 +210,7 @@ def child(suite_name):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--child',action='store_true');parser.add_argument('--label',default='pinned-sdk-offline')
-    parser.add_argument('--suite',choices=['sdk','inventory','backend','unit-postgres','predictive-postgres'],default='sdk')
+    parser.add_argument('--suite',choices=['sdk','inventory','backend','unit-postgres','predictive-postgres','contact-postgres'],default='sdk')
     args=parser.parse_args()
     if args.child:return child(args.suite)
     if not args.label.replace('-','').replace('_','').isalnum():parser.error('Invalid label')

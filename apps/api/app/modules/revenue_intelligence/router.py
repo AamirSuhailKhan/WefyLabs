@@ -14,15 +14,14 @@ from __future__ import annotations
 import uuid
 import logging
 from datetime import datetime, timezone
-import uuid
 from typing import Optional
 
-from fastapi import APIRouter, Depends, Query, Header, HTTPException, status
+from fastapi import APIRouter, Depends, Query, HTTPException, Response, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_db
-from app.dependencies import get_current_broker
-from app.infrastructure.tenancy.scope import resolve_organization_id_for_broker
+from app.dependencies import TenantContext, get_current_broker, get_current_tenant
+from app.infrastructure.security.lead_read_access import require_workspace
 from app.models.broker import Broker
 from app.modules.revenue_intelligence.service import RevenueIntelligenceService
 from app.modules.revenue_intelligence.dto import (
@@ -52,18 +51,14 @@ router = APIRouter(
 
 
 async def get_revenue_org_id(
+    response: Response,
     db: AsyncSession = Depends(get_db),
-    current_broker: Broker = Depends(get_current_broker),
-    x_organization_id: Optional[str] = Header(None, alias="X-WefyLabs-Organization-Id"),
+    tenant: TenantContext = Depends(get_current_tenant),
 ) -> uuid.UUID:
-    """Authoritative tenant scope resolver for Revenue Intelligence.
-    Ensures multi-tenant membership checks and prevents cross-tenant spoofing."""
-    org_id = await resolve_organization_id_for_broker(
-        db, current_broker.id, requested_organization_id=x_organization_id, allow_fallback=True
-    )
-    if isinstance(org_id, str):
-        return uuid.UUID(org_id)
-    return org_id
+    """Resolve a current member's selected, nondeleted workspace without fallback."""
+    response.headers['Cache-Control'] = 'no-store'
+    organization_id, _, _ = await require_workspace(db, tenant.organization_id, tenant.broker_id)
+    return organization_id
 
 
 def _parse_date(raw: Optional[str], field_name: str) -> Optional[datetime]:
@@ -549,7 +544,7 @@ async def get_lead_journey(
 
     svc = RevenueIntelligenceService(db)
     try:
-        journey = await svc.journeys.get_lead_journey(org_id, lid)
+        journey = await svc.journeys.get_lead_journey(org_id, lid, actor_id=current_broker.id)
         if not journey:
             raise HTTPException(status_code=404, detail="Lead not found.")
         return journey
@@ -670,7 +665,7 @@ async def get_lead_propensity(
 
     svc = RevenueIntelligenceService(db)
     try:
-        prop = await svc.propensity.calculate_lead_propensity(org_id, lid)
+        prop = await svc.propensity.calculate_lead_propensity(org_id, lid, actor_id=current_broker.id)
         if not prop:
             raise HTTPException(status_code=404, detail="Lead not found.")
         return prop

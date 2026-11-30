@@ -492,7 +492,7 @@ async def _handle_get_lead_revenue_journey(args: Dict[str, Any], ctx: Dict[str, 
     lead_id = _to_uuid(args.get("lead_id") or ctx.get("lead_id"))
     from app.modules.revenue_intelligence.service import RevenueIntelligenceService
     svc = RevenueIntelligenceService(ctx["db"])
-    data = await svc.journeys.get_lead_journey(org_id, lead_id)
+    data = await svc.journeys.get_lead_journey(org_id, lead_id, actor_id=ctx.get("broker_id"))
     return ToolResult(tool="get_lead_revenue_journey", success=data is not None, result=data, data_source="revenue_intelligence")
 
 

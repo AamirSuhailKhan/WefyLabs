@@ -1,0 +1,40 @@
+{
+  "label": "revenue-journey-ui-20261130",
+  "observed": {
+    "10948": {
+      "created": 1796051087.9230936,
+      "name": "python.exe"
+    },
+    "22048": {
+      "created": 1796051088.030314,
+      "name": "python.exe"
+    },
+    "15820": {
+      "created": 1796051139.445011,
+      "name": "cmd.exe"
+    },
+    "8700": {
+      "created": 1796051139.7568305,
+      "name": "node.exe"
+    },
+    "23028": {
+      "created": 1796051140.1011324,
+      "name": "cmd.exe"
+    },
+    "9884": {
+      "created": 1796051140.1443715,
+      "name": "node.exe"
+    },
+    "17200": {
+      "created": 1796051141.849841,
+      "name": "node.exe"
+    }
+  },
+  "temporary_roots": [
+    "C:\\Users\\aamir\\AppData\\Local\\Temp\\wefylabs-v6-web-dn77onx2"
+  ],
+  "scope": "Read-only PID/birth observations of the exact active frontend launcher and actual descendants; does not prove all future descendants or timeout recovery.",
+  "observed_surviving_pids": [],
+  "observed_cleanup_verified": true,
+  "temporary_roots_absent": true
+}

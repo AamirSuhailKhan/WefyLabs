@@ -2,29 +2,22 @@
   "base_sha": "1179b24e2ea2613fcfe72837b809bbd1c41879a6",
   "branch": "launch/v6-hardening",
   "release": "L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED",
-  "current_task": "Committed prediction/audit availability as f949f21. Full pinned backend at f949f21/API0e5237dc running. Independent unittest evidence runner now retains startup/deadline/source/cleanup outcomes;8focused protocol cases and2real process lifecycle tests pass; real empty/deadline negatives correctly incomplete; positive3offline/4PG checks pass.",
-  "next_command": "Collect pinned-backend-20261130, preserving exact results/skips/cleanup; compare retained1424file allowlist to current API/test bytes because independent launcher/root test changes alter broad source identity. Finalize verification-runner scans/commit and continue unresolved V6 local gates; no external activation.",
+  "current_task": "Revenue record-access repair locally verified with current shared read boundary and explicit unavailable financial projection; scoped evidence/scans finalized. Continue aggregate/snapshot and other revenue AI caller authority audit.",
+  "next_command": "Reproduce aggregate/snapshot and other revenue AI caller authority on real JWT/PG; preserve positive controls and exact baseline. Continue remaining V6 gates, no external activation.",
   "authorization": "V6 local implementation adopted by user; external actions excluded",
   "local_database": "Owned pinned PostgreSQL/Redis;0062;413models/414tables.24Novemberread-only audit retains490differences and6105column-default metadata entries; all semantic/migration decisions OPEN, vector reflection unrecognized. No replacement/reset/DDL or demo processes.",
-  "last_verified": "26November:normal Desktop restart; original owned containers/volumes; exact0062_unknown_cost_evidence source revision; SELECT1 and900retainedB01 contacts. Original interrupted full container verified absent after labelled immutable-ID cleanup.4PG audit cases and78related pass.48pinned/current complete proof pending; no all-current full or browser proof. Combined500cases pass232.534seconds,0failures/errors/skips at0e5237dc3d9e1dd474650db101da3590f7f4d89a9458f056c75a540cb6ea7488. Includes pure helper cases; no all500-native-DB claim. Expanded pinned48cases+46subtests(94XMLrecords) pass at0e5237dc3d9e1dd474650db101da3590f7f4d89a9458f056c75a540cb6ea7488;108pins match and owned container/source cleanup verified. Earlier full/combined failures remain retained, not promoted. 30Novembercurrent source matched500case0e5237dc before commitf949f21. New evidence-runner8protocol cases,2real process lifecycle checks,3offline and4PG positive cases pass; real empty/deadline negatives explicitly incomplete. These do not change application coverage totals.",
-  "running_checks": [
-    {
-      "label": "pinned-backend-20261130",
-      "status": "RUNNING; no final result yet",
-      "source_commit": "f949f21e030d7f8a4fec2f4412d62df000fd9022",
-      "source_sha256": "0e5237dc3d9e1dd474650db101da3590f7f4d89a9458f056c75a540cb6ea7488",
-      "scope": "Frozen1424file backend allowlist in cached pinned3.11environment; network none, SQLite/unit selection; excludes later working-source launcher and root evidence tests. No full worker/provider acceptance."
-    }
-  ],
+  "last_verified": "26November:normal Desktop restart; original owned containers/volumes; exact0062_unknown_cost_evidence source revision; SELECT1 and900retainedB01 contacts. Original interrupted full container verified absent after labelled immutable-ID cleanup.4PG audit cases and78related pass.48pinned/current complete proof pending; no all-current full or browser proof. Combined500cases pass232.534seconds,0failures/errors/skips at0e5237dc3d9e1dd474650db101da3590f7f4d89a9458f056c75a540cb6ea7488. Includes pure helper cases; no all500-native-DB claim. Expanded pinned48cases+46subtests(94XMLrecords) pass at0e5237dc3d9e1dd474650db101da3590f7f4d89a9458f056c75a540cb6ea7488;108pins match and owned container/source cleanup verified. Earlier full/combined failures remain retained, not promoted. 30Novembercurrent source matched500case0e5237dc before commitf949f21. New evidence-runner8protocol cases,2real process lifecycle checks,3offline and4PG positive cases pass; real empty/deadline negatives explicitly incomplete. These do not change application coverage totals. Full pinned-backend-20261130 completed3888passed/0failed/0errors/44skipped at frozen f949f21/API0e5237dc; container/source removed. Revenue repair not included.13expanded actual JWT/PG cases pass at2dd77c38, before import-only cleanup. Previous8case baseline6failure entries; additional13case child-graph baseline2failures. Combined521cases pass at e0a03979070ec2d37a4cc839a4e7a4421905c3a9c5dbf55873314d4b8439b0b3,0failures/errors/skips. Related136case frozen snapshot116pass/20fixturefailures; every failure in TestAPIContract with403 replacing expected authorized/validation responses. Actual application code unchanged by fixture repair. Final shared contact snapshot8d2be7e8matches current source;61methods+59subtests pass on pinned3.11/actual PG,108pins match, cleanup verified. Corrected20case legacy API fixture passes. Frontend77f1d9b8typecheck/138specs/lint/build pass; observed7processes gone and Temp root removed; no new browser QA. User marketing/package/editor changes remain unstaged.",
+  "running_checks": [],
   "latest_complete_backend": {
-    "label": "pinned-backend-20261125-complete",
-    "source_commit": "d9046accfddf5ce0b050a8f6941d3694015928e1",
-    "source_sha256": "2d3f7477a5fe81714fdea35be9fd85c7320927f423ca69b9dcd273ef5f6d8b5f",
-    "passed": 3887,
-    "failed": 1,
+    "label": "pinned-backend-20261130",
+    "source_commit": "f949f21e030d7f8a4fec2f4412d62df000fd9022",
+    "source_sha256": "0e5237dc3d9e1dd474650db101da3590f7f4d89a9458f056c75a540cb6ea7488",
+    "passed": 3888,
+    "failed": 0,
     "errors": 0,
     "skipped": 44,
-    "status": "COMPLETED_WITH_FAILURE; missing requirements.txt in harness allowlist, original file now included. Predates predictive repair.44skips remain unverified."
+    "test_seconds": 3475.484,
+    "status": "COMPLETED frozen baseline; current revenue repair excluded. Native DB/worker/provider skips remain OPEN; not shipping acceptance."
   },
   "previous_host_complete_backend": {
     "label": "backend-after-unit-recorded-amounts",
@@ -41,5 +34,15 @@
     "label": "pinned-backend-current-20261125",
     "source_sha256": "af66c0d26df7f43134565d8fc6fc100167ae8bb214e28c79fca031432e5b4ace",
     "status": "INCOMPLETE; Docker unresponsive; no final XML/counts. Predates later repairs. Original container absence verified after26November recovery."
+  },
+  "previous_pinned_complete_backend": {
+    "label": "pinned-backend-20261125-complete",
+    "source_commit": "d9046accfddf5ce0b050a8f6941d3694015928e1",
+    "source_sha256": "2d3f7477a5fe81714fdea35be9fd85c7320927f423ca69b9dcd273ef5f6d8b5f",
+    "passed": 3887,
+    "failed": 1,
+    "errors": 0,
+    "skipped": 44,
+    "status": "COMPLETED_WITH_FAILURE; missing requirements.txt in harness allowlist, original file now included. Predates predictive repair.44skips remain unverified."
   }
 }

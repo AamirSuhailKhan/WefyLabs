@@ -23,6 +23,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, func, and_, or_, case, distinct
 
 from app.models.lead import Lead
+from app.infrastructure.security.lead_read_access import organization_filter, require_lead
+from app.infrastructure.security.tenant_scope import tenant_owned
 from app.models.revenue_autopilot_models import RevenueOpportunity, RevenueFeedbackLog
 from app.models.calendar_models import SchedulingMeeting
 from app.models.transaction_models import DealTransaction
@@ -1255,19 +1257,9 @@ class JourneyReconstructor:
     def __init__(self, db: AsyncSession):
         self.db = db
 
-    async def get_lead_journey(self, organization_id: uuid.UUID, lead_id: uuid.UUID) -> Optional[Dict[str, Any]]:
-        lead_q = await self.db.execute(
-            select(Lead).where(
-                and_(
-                    Lead.id == lead_id,
-                    _lead_scope_filter(organization_id),
-                    Lead.deleted_at.is_(None)
-                )
-            )
-        )
-        lead = lead_q.scalar_one_or_none()
-        if not lead:
-            return None
+    async def get_lead_journey(self, organization_id: uuid.UUID, lead_id: uuid.UUID, *, actor_id=None) -> Optional[Dict[str, Any]]:
+        lead = await require_lead(self.db, lead_id, organization_id, actor_id)
+        organization_id, lead_id = _as_uuid(organization_id), lead.id
 
         events: List[Dict[str, Any]] = []
 
@@ -1276,8 +1268,8 @@ class JourneyReconstructor:
             "event_id": str(uuid.uuid4()),
             "occurred_at": _iso(lead.created_at),
             "stage": "new",
-            "title": "Lead Acquired",
-            "description": f"Lead created from source: {lead.source or 'unknown'}",
+            "title": "Contact Record Created",
+            "description": f"Recorded source: {lead.source or 'unknown'}",
             "actor_type": "SYSTEM",
             "channel": lead.source,
             "metadata": {"score": lead.score, "phone": lead.phone},
@@ -1289,6 +1281,7 @@ class JourneyReconstructor:
                 and_(
                     TimelineEvent.organization_id == str(organization_id),
                     TimelineEvent.resource_id == str(lead_id),
+                    func.lower(TimelineEvent.resource_type) == "lead",
                 )
             ).order_by(TimelineEvent.created_at.asc())
         )
@@ -1308,7 +1301,7 @@ class JourneyReconstructor:
         m_q = await self.db.execute(
             select(SchedulingMeeting).where(
                 and_(
-                    _meeting_scope_filter(organization_id),
+                    organization_filter(SchedulingMeeting, organization_id),
                     SchedulingMeeting.lead_id == lead_id,
                 )
             ).order_by(SchedulingMeeting.start_utc.asc())
@@ -1319,17 +1312,17 @@ class JourneyReconstructor:
                 "occurred_at": _iso(m.start_utc),
                 "stage": m.meeting_type or "appointment",
                 "title": f"Meeting: {m.title}",
-                "description": f"Status: {m.status}",
+                "description": f"Recorded status: {m.status} (unverified)",
                 "actor_type": "USER",
                 "channel": "calendar",
-                "metadata": {"status": m.status, "meeting_type": m.meeting_type},
+                "metadata": {"status": m.status, "meeting_type": m.meeting_type, "evidence_status": "RECORDED_UNVERIFIED"},
             })
 
         # 4. Revenue Opportunities
         opp_q = await self.db.execute(
             select(RevenueOpportunity).where(
                 and_(
-                    _opportunity_scope_filter(organization_id),
+                    organization_filter(RevenueOpportunity, organization_id),
                     RevenueOpportunity.lead_id == lead_id,
                 )
             ).order_by(RevenueOpportunity.created_at.asc())
@@ -1347,13 +1340,28 @@ class JourneyReconstructor:
             })
 
         # 5. Deals
+        # Transactions lack organization_id. A contact link alone cannot grant
+        # access to a foreign property or another workspace's transaction.
+        current_brokers = select(OrganizationMember.broker_id).join(
+            Broker, Broker.id == OrganizationMember.broker_id
+        ).where(
+            OrganizationMember.organization_id == organization_id,
+            OrganizationMember.role.in_(["owner", "admin", "manager", "agent"]),
+            Broker.onboarding_status != "SUSPENDED",
+        )
         deal_q = await self.db.execute(
-            select(DealTransaction).where(
+            select(DealTransaction).join(
+                PropertyListing, PropertyListing.id == DealTransaction.property_id
+            ).where(
                 and_(
-                    _deal_scope_filter(organization_id),
                     DealTransaction.lead_id == lead_id,
+                    DealTransaction.broker_id.in_(current_brokers),
+                    tenant_owned(PropertyListing, organization_id, _as_uuid(actor_id)),
+                    PropertyListing.deleted_at.is_(None),
                 )
-            ).order_by(DealTransaction.created_at.asc())
+            ).order_by(DealTransaction.created_at.asc()).with_for_update(
+                read=True, of=[DealTransaction, PropertyListing]
+            )
         )
         for d in deal_q.scalars().all():
             events.append({
@@ -1361,10 +1369,10 @@ class JourneyReconstructor:
                 "occurred_at": _iso(d.created_at),
                 "stage": d.current_stage or "deal",
                 "title": f"Deal: {getattr(d, 'deal_name', None) or getattr(d, 'property_title', None) or 'Property Deal'}",
-                "description": f"Agreed price: ₹{d.agreed_price:,.0f}" if d.agreed_price else "Deal in progress",
+                "description": "Recorded transaction; financial amounts are unavailable pending evidence validation.",
                 "actor_type": "USER",
                 "channel": "crm",
-                "metadata": {"stage": d.current_stage, "commission": d.estimated_commission_amount},
+                "metadata": {"stage": d.current_stage, "commission": None, "financial_evidence_status": "UNAVAILABLE"},
             })
 
         events.sort(key=lambda e: e["occurred_at"] or "")
@@ -1376,7 +1384,8 @@ class JourneyReconstructor:
             "source": lead.source,
             "pipeline_stage": lead.pipeline_stage,
             "score": lead.score,
-            "budget_max": float(lead.budget_max) if lead.budget_max else None,
+            "budget_max": None,
+            "financial_evidence_status": "UNAVAILABLE",
             "total_events": len(events),
             "journey": events,
         }
@@ -1537,20 +1546,10 @@ class PropensityEngine:
     def __init__(self, db: AsyncSession):
         self.db = db
 
-    async def calculate_lead_propensity(self, organization_id: uuid.UUID, lead_id: uuid.UUID) -> Optional[Dict[str, Any]]:
+    async def calculate_lead_propensity(self, organization_id: uuid.UUID, lead_id: uuid.UUID, *, actor_id=None) -> Optional[Dict[str, Any]]:
+        lead = await require_lead(self.db, lead_id, organization_id, actor_id)
+        organization_id, lead_id = _as_uuid(organization_id), lead.id
         now = datetime.now(timezone.utc)
-        lead_q = await self.db.execute(
-            select(Lead).where(
-                and_(
-                    Lead.id == lead_id,
-                    _lead_scope_filter(organization_id),
-                    Lead.deleted_at.is_(None)
-                )
-            )
-        )
-        lead = lead_q.scalar_one_or_none()
-        if not lead:
-            return None
 
         features: Dict[str, Any] = {
             "pipeline_stage": lead.pipeline_stage,

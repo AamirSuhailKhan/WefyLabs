@@ -33,7 +33,7 @@ from app.models import Base, Broker, Lead
 from app.models.organization import Organization, OrganizationMember
 from app.models.revenue_autopilot_models import RevenueOpportunity, RevenueFeedbackLog
 from app.models.transaction_models import DealTransaction
-from app.models.revenue_intelligence_models import RevenueFunnelSnapshot, RevenueLeakageEvent
+from app.models.revenue_intelligence_models import RevenueLeakageEvent
 from app.modules.revenue_intelligence.service import (
     FunnelAnalyzer,
     LeakageDetector,
@@ -592,6 +592,10 @@ class TestAPIContract:
             session.add(b)
             await session.commit()
             await session.refresh(b)
+            session.add(Organization(id=b.id, name="Synthetic API workspace", slug=f"api-{b.id}"))
+            await session.flush()
+            session.add(OrganizationMember(organization_id=b.id, broker_id=b.id, role="owner"))
+            await session.commit()
             return b
 
     @pytest_asyncio.fixture
@@ -609,7 +613,8 @@ class TestAPIContract:
         app.dependency_overrides[get_db] = override_db
         app.dependency_overrides[real_auth] = override_auth
 
-        async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as c:
+        async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test",
+                headers={"X-WefyLabs-Organization-Id": str(test_broker_for_api.id)}) as c:
             yield c
 
         app.dependency_overrides.clear()
@@ -1009,16 +1014,19 @@ class TestAdversarialTenantIsolation:
         fx = multi_tenant_fixture
         service = RevenueIntelligenceService(db_session)
 
-        # Querying Org B's lead using Org A's ID must return None
-        journey_b1_via_a = await service.journeys.get_lead_journey(fx["org_a"].id, fx["lead_b1"].id)
-        assert journey_b1_via_a is None
+        # Both foreign and cross-assigned records are rejected with current actor context.
+        from fastapi import HTTPException
+        for key in ["lead_b1", "lead_b_cross"]:
+            with pytest.raises(HTTPException) as error:
+                await service.journeys.get_lead_journey(
+                    fx["org_a"].id, fx[key].id, actor_id=fx["broker_a1"].id
+                )
+            assert error.value.status_code == 404
 
-        # Querying cross-assigned lead (owned by Org B, assigned to broker_a1) via Org A must return None
-        journey_cross_via_a = await service.journeys.get_lead_journey(fx["org_a"].id, fx["lead_b_cross"].id)
-        assert journey_cross_via_a is None
-
-        # Querying Org A's lead via Org A must succeed
-        journey_a1 = await service.journeys.get_lead_journey(fx["org_a"].id, fx["lead_a1"].id)
+        # Querying Org A's lead via its current owner succeeds.
+        journey_a1 = await service.journeys.get_lead_journey(
+            fx["org_a"].id, fx["lead_a1"].id, actor_id=fx["broker_a1"].id
+        )
         assert journey_a1 is not None
         assert journey_a1["lead_id"] == str(fx["lead_a1"].id)
 

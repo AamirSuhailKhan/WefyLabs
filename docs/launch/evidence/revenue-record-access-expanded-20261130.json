@@ -1,0 +1,17 @@
+{
+  "commit_sha": "d9bfa610deef6b4a6a156d7c82ca5cb53583abbd",
+  "source_sha256": "2dd77c381792ef39c6aef6cf1e85044f0423afb8185d0d12a324bf68814fddcd",
+  "run_at_utc": "2026-11-30T14:47:32.299949+00:00",
+  "tests_run": 13,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "successful": true,
+  "child_successful": true,
+  "execution_status": "COMPLETED",
+  "database_backend": "postgresql",
+  "scope": "Current source at child start; real local synthetic rows/HTTP where named and pure helpers; no production/provider calls",
+  "parent_metadata_file": "revenue-record-access-expanded-20261130-invocation.json",
+  "child_result_received": true,
+  "launcher_exit_code": 0
+}

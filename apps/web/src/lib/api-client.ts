@@ -3633,7 +3633,9 @@ export interface LeadRevenueJourneyDTO {
   source?: string | null;
   pipeline_stage: string;
   score?: string | null;
-  budget_max?: number | null;
+  /** Withheld until currency and financial evidence can be validated. */
+  budget_max?: null;
+  financial_evidence_status: 'UNAVAILABLE';
   total_events: number;
   journey: JourneyEventDTO[];
 }

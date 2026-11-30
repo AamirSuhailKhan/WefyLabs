@@ -1,0 +1,20 @@
+{
+  "execution_status": "COMPLETED",
+  "source_before": {
+    "commit_sha": "d9bfa610deef6b4a6a156d7c82ca5cb53583abbd",
+    "source_sha256": "8d2be7e851cdc5d328578238171f70002d36e0134ed8e312abf092011afb29ed",
+    "run_at_utc": "2026-11-30T15:02:25.638786+00:00"
+  },
+  "suite": "contact-postgres",
+  "cached_dependency_image_id": "sha256:e79d0547913361538e3bbc9269f1bbcd855f9f7a93161cfb627b7dd8a998fb46",
+  "container_name": "wefylabs-v6-sdk-de95cf570948",
+  "run_id": "de95cf57094844dc8934781455eb2270",
+  "workspace_label": "d970f47a235fb258",
+  "temporary_source_path": "C:\\Users\\aamir\\AppData\\Local\\Temp\\wefylabs-v6-sdk-4b24o8o8",
+  "allowlisted_source_manifest_sha256": "97fc7be86625593175c59ab7eeba033f5fe78cd381f8f8fa7ba49863d8545a7d",
+  "allowlisted_source_file_count": 1368,
+  "harness_sha256": "d39653773b731bd38b1b63e2d8d1dcfc4c4e34747887a14557afa85df44359d7",
+  "scope": "Owned synthetic verification only; no environment/credential values recorded",
+  "result_file": "pinned-contact-postgres-20261130.json",
+  "owned_container_removed": true
+}

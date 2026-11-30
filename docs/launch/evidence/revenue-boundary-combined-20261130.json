@@ -1,0 +1,17 @@
+{
+  "commit_sha": "d9bfa610deef6b4a6a156d7c82ca5cb53583abbd",
+  "source_sha256": "e0a03979070ec2d37a4cc839a4e7a4421905c3a9c5dbf55873314d4b8439b0b3",
+  "run_at_utc": "2026-11-30T14:49:24.180086+00:00",
+  "tests_run": 521,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "successful": true,
+  "child_successful": true,
+  "execution_status": "COMPLETED",
+  "database_backend": "postgresql",
+  "scope": "Current source at child start; real local synthetic rows/HTTP where named and pure helpers; no production/provider calls",
+  "parent_metadata_file": "revenue-boundary-combined-20261130-invocation.json",
+  "child_result_received": true,
+  "launcher_exit_code": 0
+}

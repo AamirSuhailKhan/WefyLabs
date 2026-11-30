@@ -1,0 +1,66 @@
+{
+  "review_date": "2026-11-30",
+  "label": "pinned-backend-20261130",
+  "source_before": {
+    "commit_sha": "f949f21e030d7f8a4fec2f4412d62df000fd9022",
+    "source_sha256": "0e5237dc3d9e1dd474650db101da3590f7f4d89a9458f056c75a540cb6ea7488",
+    "run_at_utc": "2026-11-30T09:44:36.198498+00:00"
+  },
+  "source_after": {
+    "commit_sha": "d9bfa610deef6b4a6a156d7c82ca5cb53583abbd",
+    "source_sha256": "374a4f59b84909887fcf928d816a5a44e3bc99d9690d6c485a1a73ba64277cb0",
+    "run_at_utc": "2026-11-30T10:43:50.823531+00:00"
+  },
+  "allowlisted_file_count": 1424,
+  "allowlist_sha256": "c144c0a33f0c4a8a170f3dcca01cc8649a264039331189b59f77b2c7e01b6d0a",
+  "xml_sha256": "90a29f31b0ab6ac3cecb6d621f8a0dc85213b548b8bf7e307a1c47de671daf23",
+  "xml_records": 3932,
+  "passed": 3888,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 44,
+  "skip_reason_groups": {
+    "Test requires PostgreSQL engine-level row locking semantics": 1,
+    "Test requires PostgreSQL engine-level semantics": 4,
+    "Native PostgreSQL bootstrap; run with isolated local PostgreSQL ENV_FILE": 4,
+    "Test requires PostgreSQL engine-level multi-tenant semantics": 1,
+    "Manual direct integration test with live Gemini API": 1,
+    "Skipping live inference test (ALLOW_LIVE_AI_CALLS_IN_TESTS!=1)": 1,
+    "Requires explicitly isolated local PostgreSQL fixture": 12,
+    "Requires exact isolated local PostgreSQL fixture": 7,
+    "Requires exact local PostgreSQL and isolated local ClamAV engine": 1,
+    "Requires explicitly enabled exact local PostgreSQL/Redis parser worker": 1,
+    "Requires dedicated local PostgreSQL/Redis worker verification": 1,
+    "Requires explicitly isolated local PostgreSQL and dedicated worker queue": 1,
+    "Requires explicitly enabled exact local PostgreSQL/Redis worker fixture": 1,
+    "PostgreSQL row-lock certification requires an explicit local test database": 4,
+    "Requires dedicated local PostgreSQL vector acceptance": 1,
+    "Live Redis not reachable in current environment": 1,
+    "Test requires PostgreSQL engine-level concurrency semantics": 1,
+    "Requires explicitly enabled isolated local ClamAV engine": 1
+  },
+  "changed_allowlisted_paths_at_review": [
+    "apps/api/app/modules/ai_agent/tool_executor/executor.py",
+    "apps/api/app/modules/predictive/access.py",
+    "apps/api/app/modules/revenue_intelligence/dto.py",
+    "apps/api/app/modules/revenue_intelligence/router.py",
+    "apps/api/app/modules/revenue_intelligence/service.py",
+    "apps/api/tests/test_part11_revenue_intelligence.py"
+  ],
+  "owned_container_removed": true,
+  "temporary_source_cleanup": "REMOVED",
+  "successful_frozen_run": true,
+  "current_revenue_repair_certified": false,
+  "limits": [
+    "Frozen f949f21 baseline, before current revenue repair; broad source changed during run.",
+    "SQLite/unit backend with explicit 44 skips. No actual worker/provider/database/pilot acceptance.",
+    "No new rebuilt release image; no external provider requests."
+  ],
+  "added_current_application_paths_not_in_frozen_manifest": [
+    "apps/api/app/infrastructure/security/lead_read_access.py"
+  ],
+  "manifest_canonical_sha256_matches": true,
+  "xml_counts_match_child_result": true,
+  "container_absence_rechecked": true,
+  "source_absence_rechecked": true
+}
