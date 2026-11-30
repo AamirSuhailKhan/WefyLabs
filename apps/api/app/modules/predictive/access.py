@@ -72,3 +72,5 @@ async def route_lead_access(request, db, tenant):
     lead_id = request.path_params.get("lead_id")
     if lead_id is not None:
         await require_lead(db, lead_id, tenant.organization_id, tenant.broker_id)
+    else:
+        await require_workspace(db, tenant.organization_id, tenant.broker_id)

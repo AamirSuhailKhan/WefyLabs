@@ -48,11 +48,11 @@ class PredictiveBoundaryTests(unittest.IsolatedAsyncioTestCase):
     async def read(self,lead_id):
         return await self.f.client.get(self.route.replace('{lead_id}',str(lead_id)),headers=self.headers)
 
-    async def test_owned_cached_record_remains_accessible(self):
+    async def test_owned_cached_record_is_withheld_until_validated(self):
         response=await self.read(self.own)
-        self.assertEqual(response.status_code,200,response.text)
-        self.assertEqual(response.json()['organization_id'],str(self.f.org_a))
-        self.assertEqual(response.json()['explanation_text'],'OWN_SYNTHETIC_PREDICTION')
+        self.assertEqual(response.status_code,503,response.text)
+        self.assertEqual(response.json()['detail']['code'],'PREDICTIVE_VALIDATION_EVIDENCE_REQUIRED')
+        self.assertNotIn('OWN_SYNTHETIC_PREDICTION',response.text)
 
     async def test_foreign_cached_record_is_not_returned_to_another_workspace(self):
         response=await self.read(self.foreign)
@@ -88,16 +88,17 @@ class PredictiveBoundaryTests(unittest.IsolatedAsyncioTestCase):
             await ConversionPredictionService(self.f.db).predict_lead_conversion(str(self.own),str(self.f.org_a))
         self.assertEqual(error.exception.status_code,403)
 
-    async def test_authorized_direct_cache_read_remains_accessible(self):
-        record=await ConversionPredictionService(self.f.db).predict_lead_conversion(
-            str(self.own),str(self.f.org_a),actor_id=self.f.a)
-        self.assertEqual(record.explanation_text,'OWN_SYNTHETIC_PREDICTION')
+    async def test_authorized_direct_estimate_remains_unavailable(self):
+        with self.assertRaises(HTTPException) as error:
+            await ConversionPredictionService(self.f.db).predict_lead_conversion(
+                str(self.own),str(self.f.org_a),actor_id=self.f.a)
+        self.assertEqual(error.exception.status_code,503)
 
-    async def test_agent_can_read_their_own_assigned_lead(self):
+    async def test_assigned_agent_reaches_unavailable_estimate_gate(self):
         member=await self.f.db.get(OrganizationMember,(self.f.org_a,self.f.a));member.role='agent'
         await self.f.db.commit()
         response=await self.read(self.own)
-        self.assertEqual(response.status_code,200,response.text)
+        self.assertEqual(response.status_code,503,response.text)
         self.assertEqual(response.headers.get('cache-control'),'no-store')
 
     async def test_foreign_workspace_header_does_not_grant_access(self):
@@ -124,7 +125,7 @@ class PredictiveBoundaryTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(response.headers.get('cache-control'),'no-store')
         self.assertEqual(seen,operations)
 
-    async def test_all_five_lead_routes_allow_owned_contacts(self):
+    async def test_all_five_owned_routes_report_unavailable_estimates(self):
         count=0
         for path,item in app.openapi()['paths'].items():
             if not path.startswith(self.route.split('/leads/')[0]+'/') or '{lead_id}' not in path:continue
@@ -134,7 +135,7 @@ class PredictiveBoundaryTests(unittest.IsolatedAsyncioTestCase):
             url=path.replace('{lead_id}',str(self.own)).replace('{target_id}','LEAD_RESPONSE_PROPENSITY_V1')
             response=await self.f.client.get(url,headers=self.headers)
             with self.subTest(operation=operation):
-                self.assertEqual(response.status_code,200,response.text)
+                self.assertEqual(response.status_code,503,response.text)
                 self.assertEqual(response.headers.get('cache-control'),'no-store')
         self.assertEqual(count,5)
 
@@ -143,8 +144,8 @@ class PredictiveBoundaryTests(unittest.IsolatedAsyncioTestCase):
         await self.f.db.commit()
         self.headers['X-WefyLabs-Organization-Id']=str(self.f.org_b)
         response=await self.read(self.foreign)
-        self.assertEqual(response.status_code,200,response.text)
-        self.assertEqual(response.json()['organization_id'],str(self.f.org_b))
+        self.assertEqual(response.status_code,503,response.text)
+        self.assertEqual(response.json()['detail']['code'],'PREDICTIVE_VALIDATION_EVIDENCE_REQUIRED')
 
     async def test_actorless_scheduled_refresh_is_unavailable(self):
         from app.modules.predictive.workers.predictive_tasks import refresh_active_lead_predictions
@@ -152,15 +153,15 @@ class PredictiveBoundaryTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result,{'status':'UNAVAILABLE','refreshed_count':0,
             'reason':'PREDICTIVE_REFRESH_ACTOR_CONTEXT_REQUIRED'})
 
-    async def test_workflow_prediction_uses_explicit_actor_context(self):
+    async def test_workflow_context_never_turns_unvalidated_prediction_into_success(self):
         from app.modules.workflow.actions.action_registry import ActionRegistry
         registry=ActionRegistry(self.f.db)
-        result=await registry._handle_predictive_predict_conversion(
-            {'lead_id':str(self.own)},{'broker_id':str(self.f.a)},str(self.f.org_a))
-        self.assertEqual(result.status,'SUCCESS')
         with self.assertRaises(HTTPException) as error:
             await registry._handle_predictive_predict_conversion(
-                {'lead_id':str(self.own)},{},str(self.f.org_a))
+                {'lead_id':str(self.own)},{'broker_id':str(self.f.a)},str(self.f.org_a))
+        self.assertEqual(error.exception.status_code,503)
+        with self.assertRaises(HTTPException) as error:
+            await registry._handle_predictive_predict_conversion({'lead_id':str(self.own)},{},str(self.f.org_a))
         self.assertEqual(error.exception.status_code,403)
 
     async def test_current_suspension_blocks_direct_cached_read(self):
@@ -204,5 +205,6 @@ class PredictiveBoundaryTests(unittest.IsolatedAsyncioTestCase):
             generated_at=datetime.now(UTC),valid_until=datetime.now(UTC)+timedelta(hours=1)))
         await self.f.db.commit()
         response=await self.read(self.own)
-        self.assertEqual(response.status_code,200,response.text)
-        self.assertEqual(response.json()['explanation_text'],'OWN_SYNTHETIC_PREDICTION')
+        self.assertEqual(response.status_code,503,response.text)
+        self.assertNotIn('WRONG_WORKSPACE_CACHE_SENTINEL',response.text)
+        self.assertNotIn('OWN_SYNTHETIC_PREDICTION',response.text)

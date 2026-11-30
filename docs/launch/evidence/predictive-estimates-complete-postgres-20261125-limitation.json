@@ -1,0 +1,24 @@
+{
+  "review_date": "2026-11-26",
+  "label": "predictive-estimates-complete-postgres-20261125",
+  "execution_status": "INCOMPLETE",
+  "successful": false,
+  "failure": "Parent TimeoutExpired after600seconds; no final child result JSON retained.",
+  "requested_pattern": "test_v6_*.py",
+  "tests_run": null,
+  "failures": null,
+  "errors": null,
+  "skipped": null,
+  "source_identity_at_launch": "NOT RETAINED by this older runner; later audit changes are outside this attempt",
+  "matching_parent_or_child_command_lines_present": 0,
+  "complete_descendant_cleanup": "NOT INDEPENDENTLY VERIFIED",
+  "coincident_environment_observations": [
+    "Docker info/ps timed out",
+    "Owned PostgreSQL SELECT1 timed out despite reachable TCP listener"
+  ],
+  "limits": [
+    "No pass/failure counts or all-current proof inferred.",
+    "No global reset, data replacement or volume deletion; normal Docker Desktop restart requested26November.",
+    "A600second deadline is not a performance result or an established crash cause."
+  ]
+}

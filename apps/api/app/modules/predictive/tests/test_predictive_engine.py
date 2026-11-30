@@ -16,7 +16,6 @@ Tests:
 
 import pytest
 import uuid
-from datetime import datetime, timezone, timedelta
 from unittest.mock import AsyncMock, MagicMock, patch
 
 from app.models.lead import Lead
@@ -123,35 +122,18 @@ class TestCloseDatePrediction:
     """Test expected close date and sales cycle duration forecasting."""
 
     @pytest.mark.asyncio
-    async def test_predict_close_date_hot_lead(self, mock_db):
+    async def test_close_date_estimate_is_unavailable_after_access(self, mock_db):
+        from fastapi import HTTPException
         service = CloseDatePredictionService(mock_db)
-        lead_id = str(uuid.uuid4())
-
-        fake_lead = Lead(
-            id=uuid.UUID(lead_id),
-            name="Investor Test",
-            pipeline_stage="negotiation",
-            score="hot",
-            budget_max=5_000_000.0,
-            created_at=datetime.now(timezone.utc) - timedelta(days=10)
-        )
-
-        mock_res = MagicMock()
-        mock_res.scalar_one_or_none.return_value = fake_lead
-        mock_db.execute.return_value = mock_res
-
-        # Algorithm-only MockDB fixture. Real JWT/PG access is tested separately
-        # in tests/audit/test_v6_predictive_boundary.py.
-        org_id, actor_id = str(uuid.uuid4()), uuid.uuid4()
+        lead_id, org_id, actor_id = str(uuid.uuid4()), str(uuid.uuid4()), uuid.uuid4()
+        # Isolated service ordering only; actual access has independent JWT/PG proof.
         with patch('app.modules.predictive.close_date.close_date_service.require_lead',
-                   new=AsyncMock(return_value=fake_lead)) as access:
-            pred = await service.predict_close_date(lead_id, org_id, actor_id=actor_id)
+                   new=AsyncMock()) as access:
+            with pytest.raises(HTTPException) as error:
+                await service.predict_close_date(lead_id, org_id, actor_id=actor_id)
         access.assert_awaited_once_with(mock_db, lead_id, org_id, actor_id)
-        assert pred.expected_sales_cycle_days <= 10
-        assert pred.expected_close_date_utc > datetime.now(timezone.utc)
-        assert pred.range_earliest_date_utc <= pred.expected_close_date_utc <= pred.range_latest_date_utc
-        assert pred.market_segment == "luxury"
-        assert pred.confidence >= 0.85
+        assert error.value.status_code == 503
+        mock_db.commit.assert_not_awaited()
 
 
 class TestRevenueForecasting:

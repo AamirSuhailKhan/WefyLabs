@@ -1,3 +1,5 @@
+26 November supplement: the new frozen AST snapshot `external-caller-candidates-20261126.json` parses1048production files and records111candidates (27background,9factories,6model/message,13communication/proxies,56HTTP/proxies). The count changed after removing unsupported predictive calls; it is not a measured risk reduction.0newruntime boundary reviews and complete caller coverage=false remain. Earlier114candidate snapshots retain their original source/date.
+
 # External caller candidate review
 
 25 November 2026. L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED.

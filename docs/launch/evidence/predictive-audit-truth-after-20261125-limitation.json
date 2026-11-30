@@ -1,0 +1,11 @@
+{
+  "review_date": "2026-11-26",
+  "label": "predictive-audit-truth-after-20261125",
+  "execution_status": "NOT_STARTED",
+  "successful": false,
+  "tests_run": null,
+  "reason": "Owned Docker port inspection failed before child startup; no test result exists. The partial edit also required an explicit UTF-8 read before final routing changes.",
+  "limits": [
+    "No pass/failure counts inferred when the older runner did not retain a final result."
+  ]
+}

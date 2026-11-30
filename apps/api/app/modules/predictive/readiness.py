@@ -12,6 +12,12 @@ def unavailable(code: str, message: str) -> HTTPException:
     return HTTPException(503, {'code': code, 'message': message}, headers={'Cache-Control': 'no-store'})
 
 
+def require_estimate_evidence():
+    """No flag or historical numeric row substitutes for validated estimates."""
+    raise unavailable('PREDICTIVE_VALIDATION_EVIDENCE_REQUIRED',
+        'Prediction estimates are unavailable because validated model and evaluation evidence is not established.')
+
+
 async def require_platform_actor(db, actor_id):
     """Global registry authority cannot come from a tenant role or body label."""
     actor = identifier(actor_id)

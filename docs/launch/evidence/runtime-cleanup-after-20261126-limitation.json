@@ -1,0 +1,11 @@
+{
+  "review_date": "2026-11-26",
+  "label": "runtime-cleanup-after-20261126",
+  "execution_status": "INCOMPLETE_FIXTURE_ERROR",
+  "successful": false,
+  "tests_run": null,
+  "reason": "Test fixture assigned a string to unittest.TestCase.run; corrected to run_id before the six final cleanup tests passed.",
+  "limits": [
+    "No pass/failure counts inferred when the older runner did not retain a final result."
+  ]
+}

@@ -1,30 +1,27 @@
 """
-Part 16 — Comprehensive Test Suite: Advanced Conversion Intelligence
+Part 16 â€” Comprehensive Test Suite: Advanced Conversion Intelligence
 =====================================================================
 Tests:
-1. Target definition contracts — all fields, enum values, registry
-2. Data sufficiency gate logic — boundary conditions, class balance
-3. PropensityEngine — all 6 targets, hot/warm/cold/stall/booking/visit
-4. NextBestActionRanker — stage-specific actions, priority ordering
-5. CRMPredictionIntelligenceService — graceful degradation, cache behavior
+1. Target definition contracts â€” all fields, enum values, registry
+2. Data sufficiency gate logic â€” boundary conditions, class balance
+3. PropensityEngine â€” all 6 targets, hot/warm/cold/stall/booking/visit
+4. NextBestActionRanker â€” stage-specific actions, priority ordering
+5. CRMPredictionIntelligenceService â€” graceful degradation, cache behavior
 6. Temporal leakage prevention (inherited from feature store)
-7. Integration — feature store → propensity → NBA pipeline
-8. Router imports — all Part 16 endpoints importable without error
+7. Integration â€” feature store â†’ propensity â†’ NBA pipeline
+8. Router imports â€” all Part 16 endpoints importable without error
 """
 
 import pytest
 import uuid
 import math
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timezone
 from unittest.mock import AsyncMock, MagicMock, patch
-from typing import Dict, Any
 
-# ─── Target Definition Tests ──────────────────────────────────────────────────
+# â”€â”€â”€ Target Definition Tests â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 from app.modules.predictive.targets.target_definitions import (
     ALL_TARGET_DEFINITIONS, get_target, PredictionMethod, ModelStatus,
-    LEAD_RESPONSE_PROPENSITY_V1, OPPORTUNITY_STALL_RISK_V1,
-    BOOKING_PROPENSITY_V1, NEXT_BEST_ACTION_V1, REVENUE_FORECAST_V1,
 )
 
 
@@ -87,16 +84,16 @@ class TestTargetDefinitions:
         assert t.lookahead_window_days == 2
 
     def test_no_zero_min_eligibility(self):
-        """No target can have min_eligible_rows = 0 — prevents trivially passing the gate."""
+        """No target can have min_eligible_rows = 0 â€” prevents trivially passing the gate."""
         for tid, t in ALL_TARGET_DEFINITIONS.items():
             assert t.min_eligible_rows > 0, f"{tid} has min_eligible_rows=0"
             assert t.min_positive_labels > 0, f"{tid} has min_positive_labels=0"
 
 
-# ─── Data Sufficiency Gate Tests ──────────────────────────────────────────────
+# â”€â”€â”€ Data Sufficiency Gate Tests â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 from app.modules.predictive.targets.data_sufficiency_auditor import (
-    DataSufficiencyAuditor, DataSufficiencyGateResult
+    DataSufficiencyAuditor
 )
 
 
@@ -124,11 +121,11 @@ class TestDataSufficiencyGate:
             reason="Test target",
         )
 
-    def test_gate_passes_with_sufficient_data(self):
+    def test_sufficient_counts_do_not_validate_a_model(self):
         target = self._make_target(100, 20)
         now = datetime.now(timezone.utc)
         result = DataSufficiencyAuditor._apply_gate(target, 200, 40, 160, now)
-        assert result.gate_passed is True
+        assert result.gate_passed is False
 
     def test_gate_fails_insufficient_eligible(self):
         target = self._make_target(100, 20)
@@ -145,28 +142,28 @@ class TestDataSufficiencyGate:
         assert "positives=5" in result.reason
 
     def test_gate_fails_extreme_class_imbalance(self):
-        """Less than 3% minority class → gate FAILS regardless of absolute counts."""
+        """Less than 3% minority class â†’ gate FAILS regardless of absolute counts."""
         target = self._make_target(100, 20)
         now = datetime.now(timezone.utc)
-        # 2 positives in 1000 → 0.2% balance
+        # 2 positives in 1000 â†’ 0.2% balance
         result = DataSufficiencyAuditor._apply_gate(target, 1000, 2, 998, now)
         assert result.gate_passed is False
 
-    def test_gate_passes_yields_validated_ml_above_10pct_balance(self):
+    def test_balanced_counts_do_not_establish_validated_ml(self):
         target = self._make_target(100, 20)
         now = datetime.now(timezone.utc)
-        # 200 eligible, 30 positive = 15% balance → VALIDATED_ML
+        # 200 eligible, 30 positive = 15% balance â†’ VALIDATED_ML
         result = DataSufficiencyAuditor._apply_gate(target, 200, 30, 170, now)
-        assert result.gate_passed is True
-        assert result.resolved_method == PredictionMethod.VALIDATED_ML
+        assert result.gate_passed is False
+        assert result.resolved_method == PredictionMethod.UNAVAILABLE
 
-    def test_gate_passes_low_balance_yields_statistical_baseline(self):
+    def test_low_balance_counts_do_not_establish_a_supported_baseline(self):
         target = self._make_target(100, 5)
         now = datetime.now(timezone.utc)
-        # 200 eligible, 8 positive = 4% balance → STATISTICAL_BASELINE only
+        # 200 eligible, 8 positive = 4% balance â†’ STATISTICAL_BASELINE only
         result = DataSufficiencyAuditor._apply_gate(target, 200, 8, 192, now)
-        assert result.gate_passed is True
-        assert result.resolved_method == PredictionMethod.STATISTICAL_BASELINE
+        assert result.gate_passed is False
+        assert result.resolved_method == PredictionMethod.UNAVAILABLE
 
     def test_gate_result_to_dict_complete(self):
         target = self._make_target(100, 20)
@@ -189,7 +186,7 @@ class TestDataSufficiencyGate:
         assert result.eligible_rows == 0
 
 
-# ─── PropensityEngine Tests ───────────────────────────────────────────────────
+# â”€â”€â”€ PropensityEngine Tests â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 from app.modules.predictive.propensity.propensity_engine import PropensityEngine
 
@@ -270,7 +267,7 @@ class TestPropensityEngine:
 
     def test_stall_risk_inactive_lead_high_risk(self):
         score = PropensityEngine.score_stall_risk(COLD_FEATURES, self.ORG_ID)
-        assert score.probability > 0.50  # Inactive + cancelled → high stall risk
+        assert score.probability > 0.50  # Inactive + cancelled â†’ high stall risk
 
     def test_booking_propensity_qualified_with_viewings(self):
         score = PropensityEngine.score_booking_propensity(BASE_FEATURES, self.ORG_ID)
@@ -316,7 +313,7 @@ class TestPropensityEngine:
         assert 0.0 <= d["probability_pct"] <= 100.0
 
 
-# ─── NextBestActionRanker Tests ───────────────────────────────────────────────
+# â”€â”€â”€ NextBestActionRanker Tests â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 from app.modules.predictive.nba.next_best_action import (
     NextBestActionRanker, ActionType
@@ -402,14 +399,11 @@ class TestNextBestActionRanker:
         assert result.action_count > 0
 
 
-# ─── CRM Prediction Intelligence Service Tests ────────────────────────────────
+# â”€â”€â”€ CRM Prediction Intelligence Service Tests â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 from app.modules.predictive.crm_intelligence.crm_prediction_service import (
     CRMPredictionIntelligenceService
 )
-from app.models.lead import Lead
-from app.models.crm_models import Activity, Meeting
-from app.models.conversation import Conversation
 
 
 class TestCRMPredictionIntelligenceService:
@@ -425,102 +419,55 @@ class TestCRMPredictionIntelligenceService:
         return db
 
     @pytest.mark.asyncio
-    async def test_get_lead_intelligence_success(self, mock_db):
-        """Full pipeline: feature extraction → conversion → propensity → NBA → surface."""
+    async def test_authorized_service_returns_unavailable_without_inference(self, mock_db):
+        from fastapi import HTTPException
         service = CRMPredictionIntelligenceService(mock_db)
-        lead_id = str(uuid.uuid4())
-        org_id, actor_id = str(uuid.uuid4()), uuid.uuid4()
-
-        fake_lead = Lead(
-            id=uuid.UUID(lead_id),
-            name="Test Buyer",
-            pipeline_stage="qualified",
-            score="warm",
-            budget_max=3_000_000.0,
-            preferred_locations=["Dubai Marina"],
-            score_confidence=0.85,
-            created_at=datetime.now(timezone.utc) - timedelta(days=5),
-        )
-
-        # Mock feature store queries: lead, activity, messages, meetings
-        results = [
-            MagicMock(scalar_one_or_none=MagicMock(return_value=fake_lead)),    # Lead query
-            MagicMock(scalar=MagicMock(return_value=0)),                         # Cache check
-            MagicMock(scalar=MagicMock(return_value=3)),                         # Activity count
-            MagicMock(scalar_one_or_none=MagicMock(return_value=None)),          # Last activity
-            MagicMock(scalars=MagicMock(return_value=MagicMock(all=MagicMock(return_value=[])))),  # Conversations
-            MagicMock(scalars=MagicMock(return_value=MagicMock(all=MagicMock(return_value=[])))),  # Meetings
-        ]
-        # For the cache check (first execute in get_lead_intelligence)
-        mock_db.execute.return_value = MagicMock(scalar_one_or_none=MagicMock(return_value=None))
-
-        # Patch feature store to return deterministic features
-        # Offline algorithm composition only; real authorization is exercised by
-        # test_v6_predictive_boundary.py with PostgreSQL and signed JWTs.
-        with patch('app.modules.predictive.crm_intelligence.crm_prediction_service.require_lead',
-                   new=AsyncMock(return_value=fake_lead)) as access, patch.object(
-                       service.feature_store, "get_lead_features", return_value=dict(BASE_FEATURES)):
-            surface = await service.get_lead_intelligence(lead_id, org_id, force_refresh=True, actor_id=actor_id)
-        access.assert_awaited_once_with(mock_db, lead_id, org_id, actor_id)
-
-        assert surface.lead_id == lead_id
-        assert surface.organization_id == org_id
-        assert 0.0 <= surface.conversion_probability <= 1.0
-        assert surface.confidence_level in ("LOW", "MEDIUM", "HIGH")
-        assert len(surface.propensity_scores) >= 4
-        assert "ranked_actions" in surface.next_best_actions
-        assert surface.prediction_id  # Has a UUID
-        assert surface.generated_at <= datetime.now(timezone.utc)
-
-    @pytest.mark.asyncio
-    async def test_get_lead_intelligence_feature_error_returns_degraded(self, mock_db):
-        """When feature extraction fails, returns degraded surface without crashing."""
-        service = CRMPredictionIntelligenceService(mock_db)
-        mock_db.execute.return_value = MagicMock(scalar_one_or_none=MagicMock(return_value=None))
-
         lead_id, org_id, actor_id = str(uuid.uuid4()), str(uuid.uuid4()), uuid.uuid4()
-        # Simulate a post-authorization extraction failure, not denied access.
+        # Service ordering only. Actual authorization is exercised with signed JWT/PG.
         with patch('app.modules.predictive.crm_intelligence.crm_prediction_service.require_lead',
-                   new=AsyncMock()) as access, patch.object(service.feature_store, "get_lead_features",
-                          side_effect=ValueError("Feature history unavailable")):
-            surface = await service.get_lead_intelligence(
-                lead_id, org_id, force_refresh=True, actor_id=actor_id
-            )
+                   new=AsyncMock()) as access:
+            with pytest.raises(HTTPException) as error:
+                await service.get_lead_intelligence(lead_id, org_id, actor_id=actor_id)
         access.assert_awaited_once_with(mock_db, lead_id, org_id, actor_id)
-
-        assert surface.confidence_level == "LOW"
-        assert "degraded" in surface.explanation_text.lower() or "unavailable" in surface.explanation_text.lower()
-        assert surface.conversion_probability == 0.25  # Degraded baseline
-
-    @pytest.mark.asyncio
-    async def test_degraded_surface_always_returns_valid_structure(self, mock_db):
-        """Degraded surface must always include required keys."""
-        surface = CRMPredictionIntelligenceService._degraded_surface(
-            "lead-123", "org-123", reason="Test failure"
-        )
-        d = surface.to_dict()
-        required_keys = {
-            "lead_id", "organization_id", "conversion_probability",
-            "confidence_level", "propensity_scores", "next_best_actions",
-            "prediction_id", "generated_at", "valid_until"
-        }
-        assert required_keys.issubset(d.keys())
-        assert d["conversion_probability"] == 0.25
-        assert d["confidence_level"] == "LOW"
+        assert error.value.status_code == 503
+        mock_db.execute.assert_not_awaited()
+        mock_db.commit.assert_not_awaited()
 
     @pytest.mark.asyncio
-    async def test_surface_to_dict_contains_pct_value(self, mock_db):
-        """Surface to_dict must include probability_pct (convenience field for frontend)."""
-        surface = CRMPredictionIntelligenceService._degraded_surface("lead-x", "org-x")
-        d = surface.to_dict()
-        assert "conversion_probability_pct" in d
-        assert d["conversion_probability_pct"] == 25.0  # 0.25 * 100
+    async def test_authorization_denial_is_never_degraded_to_a_numeric_fallback(self, mock_db):
+        from fastapi import HTTPException
+        service = CRMPredictionIntelligenceService(mock_db)
+        with patch('app.modules.predictive.crm_intelligence.crm_prediction_service.require_lead',
+                   new=AsyncMock(side_effect=HTTPException(404, 'Unavailable'))):
+            with pytest.raises(HTTPException) as error:
+                await service.get_lead_intelligence(str(uuid.uuid4()), str(uuid.uuid4()), actor_id=uuid.uuid4())
+        assert error.value.status_code == 404
+        mock_db.commit.assert_not_awaited()
 
+    @pytest.mark.asyncio
+    async def test_force_refresh_cannot_bypass_unavailable_estimate_evidence(self, mock_db):
+        from fastapi import HTTPException
+        service = CRMPredictionIntelligenceService(mock_db)
+        with patch('app.modules.predictive.crm_intelligence.crm_prediction_service.require_lead',new=AsyncMock()):
+            for refresh in (False, True):
+                with pytest.raises(HTTPException) as error:
+                    await service.get_lead_intelligence(str(uuid.uuid4()), str(uuid.uuid4()), refresh, actor_id=uuid.uuid4())
+                assert error.value.status_code == 503
+        mock_db.add.assert_not_called()
+        mock_db.commit.assert_not_awaited()
 
-# ─── Integration Pipeline Test ────────────────────────────────────────────────
+    @pytest.mark.asyncio
+    async def test_actorless_context_fails_before_prediction_access(self, mock_db):
+        from fastapi import HTTPException
+        with pytest.raises(HTTPException) as error:
+            await CRMPredictionIntelligenceService(mock_db).get_lead_intelligence(str(uuid.uuid4()), str(uuid.uuid4()))
+        assert error.value.status_code == 403
+        mock_db.execute.assert_not_awaited()
+        mock_db.commit.assert_not_awaited()
+
 
 class TestIntegrationPipeline:
-    """End-to-end pipeline: features → propensity → NBA → surface (mocked DB)."""
+    """End-to-end pipeline: features â†’ propensity â†’ NBA â†’ surface (mocked DB)."""
 
     ORG_ID = "org-integration-" + str(uuid.uuid4())[:8]
 
@@ -569,7 +516,7 @@ class TestIntegrationPipeline:
             assert 0.0 <= action.utility_score <= 1.0
 
 
-# ─── Import Smoke Test ────────────────────────────────────────────────────────
+# â”€â”€â”€ Import Smoke Test â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 class TestImportSmokeTest:
     """Validates all Part 16 modules can be imported without errors."""

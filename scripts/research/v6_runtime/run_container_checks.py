@@ -13,11 +13,13 @@ import subprocess
 import sys
 import tempfile
 import uuid
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
-ROOT=Path('/verification/source') if '--child' in sys.argv else Path(__file__).resolve().parents[3]
-if '--child' not in sys.argv:
+CHILD_CONTEXT=__name__=='__main__' and '--child' in sys.argv
+ROOT=Path('/verification/source') if CHILD_CONTEXT else Path(__file__).resolve().parents[3]
+if not CHILD_CONTEXT:
     sys.path.insert(0,str(ROOT/'scripts/launch'))
     from evidence_source import source_identity
     from safe_runtime import clean_environment
@@ -32,7 +34,10 @@ INVENTORY_TESTS=['tests/'+name for name in ['test_part19_inventory.py','test_par
     'test_master_build_03_property_intelligence.py','test_master_build_04_property_intelligence.py']]
 UNIT_POSTGRES_TESTS=['/verification/source/tests/audit/'+name for name in [
     'test_v6_unit_creation_boundary.py','test_v6_unit_recorded_amounts.py','test_v6_import.py']]
-PREDICTIVE_POSTGRES_TESTS=['/verification/source/tests/audit/test_v6_predictive_boundary.py']
+PREDICTIVE_TEST_NAMES=['test_v6_predictive_boundary.py','test_v6_predictive_governance.py',
+    'test_v6_predictive_training_truth.py','test_v6_predictive_availability.py',
+    'test_v6_predictive_worker_availability.py','test_v6_predictive_audit_truth.py']
+PREDICTIVE_POSTGRES_TESTS=['/verification/source/tests/audit/'+name for name in PREDICTIVE_TEST_NAMES]
 POSTGRES_SUITES={'unit-postgres','predictive-postgres'}
 OUT=ROOT/'docs/launch/evidence'
 
@@ -40,6 +45,48 @@ OUT=ROOT/'docs/launch/evidence'
 def docker(*args,timeout=30):
     return subprocess.run(['docker',*args],capture_output=True,text=True,encoding='utf-8',
         errors='replace',env=clean_environment(),timeout=timeout,check=True).stdout
+
+
+def cleanup_owned_container(name,run_id):
+    """Verify immutable ownership and successful absence; never infer removal."""
+    try:
+        names=docker('ps','-a','--filter','name=^/'+name+'$','--format','{{.Names}}').splitlines()
+        if not names:return True,None
+        if names!=[name]:return False,'Unexpected container inventory; cleanup refused'
+        observed=json.loads(docker('inspect',name))[0]
+        labels=observed['Config']['Labels'];identity=observed['Id']
+        if labels.get('wefylabs.v6.workspace')!=LABEL or labels.get('wefylabs.v6.run')!=run_id:
+            return False,'Container ownership changed; cleanup refused'
+        if len(identity)!=64 or any(c not in '0123456789abcdef' for c in identity):
+            return False,'Invalid immutable container identity; cleanup refused'
+        docker('rm','--force',identity)
+        if docker('ps','-a','--filter','id='+identity,'--format','{{.ID}}').strip():
+            return False,'Owned container remains after removal request'
+        return True,None
+    except (subprocess.CalledProcessError,subprocess.TimeoutExpired,OSError,ValueError,KeyError,IndexError,TypeError,AttributeError) as error:
+        return False,'Container cleanup unverified: '+type(error).__name__
+
+
+@contextmanager
+def retained_workspace(run_id):
+    """Retain a mounted source if the daemon cannot confirm container absence."""
+    folder=Path(tempfile.mkdtemp(prefix='wefylabs-v6-sdk-')).resolve()
+    (folder/'ownership.json').write_text(json.dumps({'workspace':str(ROOT.resolve()),'run_id':run_id}),encoding='utf-8')
+    yield str(folder)
+
+
+def cleanup_source_workspace(folder,run_id,absence_verified):
+    if not absence_verified:return 'RETAINED_CONTAINER_ABSENCE_UNVERIFIED'
+    try:
+        target=Path(folder).resolve()
+        expected={'workspace':str(ROOT.resolve()),'run_id':run_id}
+        if (target.parent!=Path(tempfile.gettempdir()).resolve() or not target.name.startswith('wefylabs-v6-sdk-')
+                or json.loads((target/'ownership.json').read_text(encoding='utf-8'))!=expected):
+            return 'RETAINED_OWNERSHIP_MISMATCH'
+        shutil.rmtree(target)
+        return 'REMOVED' if not target.exists() else 'RETAINED_REMOVAL_UNVERIFIED'
+    except (OSError,ValueError) as error:
+        return 'RETAINED_CLEANUP_ERROR_'+type(error).__name__
 
 
 def freeze(destination,suite='sdk'):
@@ -63,7 +110,7 @@ def freeze(destination,suite='sdk'):
     if suite in POSTGRES_SUITES:
         names+=['tests/audit/'+name for name in ['v6_fixtures.py','test_v6_unit_reservations.py',
             'test_v6_unit_creation_boundary.py','test_v6_unit_recorded_amounts.py','test_v6_import.py']]
-    if suite=='predictive-postgres':names.append('tests/audit/test_v6_predictive_boundary.py')
+    if suite=='predictive-postgres':names+=['tests/audit/'+name for name in PREDICTIVE_TEST_NAMES]
     manifest={}
     for name in sorted(set(names)):
         original=ROOT/name
@@ -191,7 +238,7 @@ def main():
             raise RuntimeError('PostgreSQL ownership/running check failed')
         network='container:'+pg['Id']
         pg_url=urlunsplit(database_target._replace(netloc=database_target.netloc.rsplit('@',1)[0]+'@127.0.0.1:5432'))
-    with tempfile.TemporaryDirectory(prefix='wefylabs-v6-sdk-') as temp:
+    with retained_workspace(run_id) as temp:
         workspace=Path(temp);source=workspace/'source';results=workspace/'results';results.mkdir()
         digest,count=freeze(source,args.suite)
         shutil.copyfile(source/'source-manifest.json',OUT/(args.label+'-source-manifest.json'))
@@ -239,16 +286,19 @@ def main():
         except (subprocess.CalledProcessError,subprocess.TimeoutExpired):
             failure='Owned offline container command failed or reached its deadline'
         finally:
+            removed=False;cleanup_error=None
             if created:
-                actual=json.loads(docker('inspect',name))[0]['Config']['Labels']
-                if actual.get('wefylabs.v6.workspace')!=LABEL or actual.get('wefylabs.v6.run')!=run_id:
-                    raise RuntimeError('Container ownership changed; refuse cleanup')
-                docker('rm','--force',name)
+                removed,cleanup_error=cleanup_owned_container(name,run_id)
+                if cleanup_error:failure=(failure+'; ' if failure else '')+cleanup_error
+        source_cleanup=cleanup_source_workspace(workspace,run_id,removed)
+        if source_cleanup!='REMOVED':failure=(failure+'; ' if failure else '')+'Temporary source '+source_cleanup
         after=source_identity()
         evidence={'run_at_utc':datetime.now(timezone.utc).isoformat(),'source_before':before,'source_after':after,
             'allowlisted_source_manifest_sha256':digest,'allowlisted_source_file_count':count,
             'cached_dependency_image_id':IMAGE,'harness_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-            'result':result,'error':failure,'owned_container_removed':created,'suite':args.suite,
+            'result':result,'error':failure,'container_creation_acknowledged':created,
+            'owned_container_removed':removed,'container_cleanup_error':cleanup_error,
+            'temporary_source_cleanup':source_cleanup,'suite':args.suite,
             'scope':('Current allowlisted API source with actual synthetic owned PostgreSQL; no pull/build or provider/account action'
                 if pg_url else 'Current allowlisted API source in cached exact dependency image; no pull/build, accounts, requests or database'),
             'limits':['Not a rebuilt release image or full backend/worker acceptance.',
@@ -256,7 +306,8 @@ def main():
             'successful':bool(result and result['successful'] and not failure)}
         target.write_text(json.dumps(evidence,indent=2),encoding='utf-8')
         state=json.loads(invocation.read_text(encoding='utf-8'))
-        state.update(execution_status='COMPLETED' if evidence['successful'] else 'COMPLETED_WITH_FAILURE_OR_LIMIT',
+        state.update(execution_status=('COMPLETED' if evidence['successful'] else 'INCOMPLETE'
+            if not result or cleanup_error else 'COMPLETED_WITH_FAILURE_OR_LIMIT'),
             result_file=target.name,owned_container_removed=evidence['owned_container_removed'])
         invocation.write_text(json.dumps(state,indent=2),encoding='utf-8')
         print(json.dumps({'successful':evidence['successful'],'result':str(target),'error':failure,

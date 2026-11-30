@@ -1,0 +1,35 @@
+{
+  "review_date": "2026-11-25",
+  "recorded_at_utc": "2026-11-25T17:33:15.773389+00:00",
+  "label": "pinned-backend-current-20261125",
+  "execution_status": "INCOMPLETE",
+  "source_before": {
+    "commit_sha": "9e2034ef08af7ce6a43a186e675c536850b6674f",
+    "source_sha256": "af66c0d26df7f43134565d8fc6fc100167ae8bb214e28c79fca031432e5b4ace",
+    "run_at_utc": "2026-11-25T16:54:14.514450+00:00"
+  },
+  "final_pytest_result_received": false,
+  "xml_received": false,
+  "successful": false,
+  "parent_failure": "Docker inspect timed out in finally cleanup after the engine stopped responding; parent exited1 before writing final metadata.",
+  "owned_container_cleanup": "NOT_VERIFIED",
+  "container_name": "wefylabs-v6-sdk-b1c53760f476",
+  "workspace_label": "d970f47a235fb258",
+  "run_id": "b1c53760f47640059e7bf62c3ebf43c7",
+  "temporary_source_exists_after_parent_exit": false,
+  "observations": {
+    "docker_info_timeout_seconds": 20,
+    "docker_ps_timeout_seconds": 20,
+    "docker_desktop_processes_present": true,
+    "postgresql_tcp_listener": true,
+    "redis_tcp_listener": true,
+    "owned_postgresql_select_one_succeeded": false,
+    "select_one_error_type": "TimeoutError"
+  },
+  "limits": [
+    "No current full pass or test failure count can be inferred without final XML.",
+    "This frozen source predates governance/training/estimate/audit repairs.",
+    "Owned container absence must be checked when the engine responds; no global reset/deletion/replacement/restart was performed.",
+    "Host memory pressure was observed in other runs; no crash cause has been established."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "review_date": "2026-11-26",
+  "recorded_at_utc": "2026-11-26T09:21:48.771881+00:00",
+  "original_container": "wefylabs-v6-sdk-b1c53760f476",
+  "original_state_before_cleanup": {
+    "Status": "exited",
+    "Running": false,
+    "ExitCode": 255,
+    "OOMKilled": false
+  },
+  "owned_container_absence_verified": true,
+  "cleanup_error": null,
+  "scope": "Normal Desktop restart; immutable workspace/run-verified cleanup only. No final XML/full-suite pass inferred."
+}
