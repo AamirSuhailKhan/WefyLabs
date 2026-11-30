@@ -1,0 +1,16 @@
+{
+  "commit_sha": "f949f21e030d7f8a4fec2f4412d62df000fd9022",
+  "source_sha256": "3d1f249a6f2b26eb3cc7d0627ab5f25a0a203cc0a6f8c9d7e233271676ac373b",
+  "run_at_utc": "2026-11-30T09:52:16.447475+00:00",
+  "tests_run": 0,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "successful": false,
+  "child_successful": true,
+  "execution_status": "INCOMPLETE_EMPTY_SELECTION",
+  "database_backend": "sqlite",
+  "scope": "Current source at child start; real local synthetic rows/HTTP where named and pure helpers; no production/provider calls",
+  "parent_metadata_file": "verification-empty-selection-negative-20261130-invocation.json",
+  "child_result_received": true
+}

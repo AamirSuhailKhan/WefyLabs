@@ -1,0 +1,15 @@
+{
+  "commit_sha": "f949f21e030d7f8a4fec2f4412d62df000fd9022",
+  "source_sha256": "3d1f249a6f2b26eb3cc7d0627ab5f25a0a203cc0a6f8c9d7e233271676ac373b",
+  "run_at_utc": "2026-11-30T09:52:25.334149+00:00",
+  "tests_run": null,
+  "failures": null,
+  "errors": null,
+  "skipped": null,
+  "scope": "Incomplete verification attempt; no final child test result or test totals inferred",
+  "child_successful": null,
+  "successful": false,
+  "execution_status": "INCOMPLETE_TIMEOUT",
+  "parent_metadata_file": "verification-deadline-negative-20261130-invocation.json",
+  "child_result_received": false
+}

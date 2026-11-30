@@ -1,0 +1,11 @@
+{
+  "commit_sha": "f949f21e030d7f8a4fec2f4412d62df000fd9022",
+  "source_sha256": "3d1f249a6f2b26eb3cc7d0627ab5f25a0a203cc0a6f8c9d7e233271676ac373b",
+  "run_at_utc": "2026-11-30T09:53:44.437918+00:00",
+  "tests_run": 2,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "successful": true,
+  "scope": "Real disposable child/grandchild and independent sibling lifecycle; no app, DB, provider or network requests"
+}
