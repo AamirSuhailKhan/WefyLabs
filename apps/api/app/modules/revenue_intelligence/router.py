@@ -40,7 +40,7 @@ from app.modules.revenue_intelligence.dto import (
     LeadRevenueJourneyDTO,
     PropertyRevenueJourneyDTO,
     TeamIntelligenceDTO,
-    PropensityScoreDTO,
+    UnavailableEvidenceDTO,
 )
 
 logger = logging.getLogger("wefylabs.revenue_intelligence.router")
@@ -196,10 +196,10 @@ async def get_leakage_report(
 @router.get(
     "/outcomes",
     response_model=OutcomeSummaryDTO,
-    summary="Revenue Outcome Summary",
+    summary="Recorded Feedback Labels and Commission Stages",
     description=(
-        "Win rate, outcome distribution, and deal counts from revenue_feedback_logs "
-        "and deal_transactions. All rates are null when no feedback data exists."
+        "Counts recorded feedback labels and eligible commission-stage rows. "
+        "Win rates, verified positive/negative outcomes, completed deals and score-at-win are unavailable."
     ),
 )
 async def get_outcome_summary(
@@ -286,11 +286,10 @@ async def get_sources_report(
 @router.get(
     "/learning-loop",
     response_model=LearningLoopSummaryDTO,
-    summary="Revenue Learning Loop Summary",
+    summary="Recorded Opportunity Label Counts",
     description=(
-        "Heuristic summary of top-performing opportunity types and channels. "
-        "computation_method='heuristic_aggregation_v1' — deterministic rule-based "
-        "aggregation. No machine-learning model is used."
+        "Current scoped opportunity type/status counts, without evaluation, performance or learning evidence. "
+        "No winning source, improvement, positive signal or evaluated cohort is inferred."
     ),
 )
 async def get_learning_loop_summary(
@@ -320,8 +319,8 @@ async def get_learning_loop_summary(
 @router.get(
     "/actions",
     response_model=LearningLoopSummaryDTO,
-    summary="Action Effectiveness (Alias)",
-    description="Alias to /learning-loop summary, fulfilling Part 11 endpoint spec.",
+    summary="Recorded Opportunity Labels (Alias)",
+    description="Alias to recorded opportunity type/status counts; action effectiveness and learning are unavailable.",
 )
 async def get_actions_summary(
     date_from: Optional[str] = Query(None),
@@ -335,8 +334,8 @@ async def get_actions_summary(
 
 @router.get(
     "/opportunities",
-    summary="Revenue Opportunities Intelligence",
-    description="Surfaces summary of active and evaluated revenue opportunities.",
+    summary="Recorded Opportunity Rows",
+    description="Counts recorded opportunity rows/type/status labels; evaluation, performance and learning evidence are unavailable.",
 )
 async def get_opportunities_summary(
     date_from: Optional[str] = Query(None),
@@ -352,9 +351,13 @@ async def get_opportunities_summary(
         learning = await svc.learning.get_learning_summary(org_id, df, dt)
         return {
             "organization_id": str(org_id),
-            "total_opportunities": learning.get("total_opportunities_evaluated", 0),
+            "total_opportunities": learning["recorded_opportunities"],
+            "recorded_opportunities": learning["recorded_opportunities"],
+            "recorded_opportunity_types": learning["recorded_opportunity_types"],
+            "evidence_status": "RECORDED_UNVERIFIED",
+            "learning_evidence_status": "UNAVAILABLE",
             "top_opportunity_types": learning.get("top_opportunity_types", []),
-            "computation_method": "deterministic_heuristic_v1",
+            "computation_method": "RECORDED_LABEL_COUNTS",
         }
     except HTTPException:
         raise
@@ -657,8 +660,8 @@ async def get_property_journey_alias(
 @router.get(
     "/team",
     response_model=TeamIntelligenceDTO,
-    summary="Team Operational Intelligence",
-    description="Surfaces objective operational metrics per sales representative without subjective rankings.",
+    summary="Recorded Member and Assignment Observations",
+    description="Current eligible members, assignments and raw row/status counts. Qualification, bookings, completed visits, closure and active-opportunity conclusions are unavailable.",
 )
 async def get_team_metrics(
     db: AsyncSession = Depends(get_db),
@@ -681,9 +684,11 @@ async def get_team_metrics(
 
 @router.get(
     "/propensity/{lead_id}",
-    response_model=PropensityScoreDTO,
-    summary="Deterministic Lead Propensity Heuristic",
-    description="Computes a transparent conversion propensity score based on the explicit 'heuristic_v1' formula with full provenance.",
+    response_model=UnavailableEvidenceDTO,
+    status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+    response_description="Propensity evidence is unavailable until validation.",
+    summary="Propensity Estimates Unavailable",
+    description="Unavailable after current contact access checks: purpose, outcome labels, calibration and evaluation are not validated.",
 )
 async def get_lead_propensity(
     lead_id: str,

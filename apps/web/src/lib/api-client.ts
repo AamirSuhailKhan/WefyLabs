@@ -2329,7 +2329,7 @@ export const api = {
       return fetcher<TeamIntelligenceDTO>(`/revenue-intelligence/team${qStr}`);
     },
     getPropensity: (leadId: string) =>
-      fetcher<PropensityScoreDTO>(`/revenue-intelligence/propensity/${leadId}`),
+      fetcher<never>(`/revenue-intelligence/propensity/${leadId}`),
     recompute: (data?: { period_start?: string; period_end?: string }) =>
       fetcher<{ status: string; recomputed_at: string; message: string }>('/revenue-intelligence/recompute', {
         method: 'POST',
@@ -3512,7 +3512,8 @@ export interface ExtendedLeakageItemDTO {
 export interface OutcomeDistributionItemDTO {
   outcome: string;
   count: number;
-  pct?: number | null;
+  pct?: null;
+  recorded_label_share_pct?: number | null;
 }
 
 export interface OutcomeSummaryDTO {
@@ -3520,12 +3521,15 @@ export interface OutcomeSummaryDTO {
   date_from?: string | null;
   date_to?: string | null;
   total_feedback_records: number;
-  win_rate_pct: number | null;
-  positive_feedback_count: number;
-  negative_feedback_count: number;
-  completed_deals: number;
-  avg_opportunity_score_at_win?: number | null;
+  recorded_commission_stage_deals: number;
+  win_rate_pct: null;
+  positive_feedback_count: null;
+  negative_feedback_count: null;
+  completed_deals: null;
+  avg_opportunity_score_at_win?: null;
   outcome_distribution: OutcomeDistributionItemDTO[];
+  evidence_status: "RECORDED_UNVERIFIED";
+  outcome_evidence_status: "UNAVAILABLE";
 }
 
 export interface SourceAttributionItemDTO {
@@ -3550,24 +3554,28 @@ export interface AttributionReportDTO {
   conversion_evidence_status: "UNAVAILABLE";
 }
 
-export interface TopOpportunityTypeDTO {
+export interface RecordedOpportunityTypeDTO {
   opportunity_type: string;
   total_count: number;
-  actioned_count: number;
-  positive_feedback_count: number;
-  action_rate_pct: number | null;
-  positive_feedback_rate_pct: number | null;
+  recorded_status_counts: Record<string, number>;
 }
+
+/** @deprecated Use recorded opportunity labels; performance is unavailable. */
+export type TopOpportunityTypeDTO = RecordedOpportunityTypeDTO;
 
 export interface LearningLoopSummaryDTO {
   organization_id: string;
   date_from?: string | null;
   date_to?: string | null;
-  computation_method: string;
-  top_opportunity_types: TopOpportunityTypeDTO[];
-  top_source_by_conversion?: string | null;
-  total_opportunities_evaluated: number;
-  total_positive_signals: number;
+  computation_method: "RECORDED_LABEL_COUNTS";
+  recorded_opportunities: number;
+  recorded_opportunity_types: RecordedOpportunityTypeDTO[];
+  top_opportunity_types: null;
+  top_source_by_conversion?: null;
+  total_opportunities_evaluated: null;
+  total_positive_signals: null;
+  evidence_status: "RECORDED_UNVERIFIED";
+  learning_evidence_status: "UNAVAILABLE";
 }
 
 export interface FunnelSnapshotDTO {
@@ -3683,20 +3691,28 @@ export interface AgentOperationalMetricsDTO {
   name: string;
   email?: string | null;
   assigned_leads: number;
-  contacted_leads: number;
-  qualified_leads: number;
-  scheduled_appointments: number;
-  completed_site_visits: number;
-  active_opportunities: number;
-  closed_deals: number;
+  recorded_stage_counts: Record<string, number>;
+  recorded_meetings: number;
+  recorded_site_visit_meetings: number;
+  recorded_opportunities: number;
+  recorded_commission_stage_deals: number;
+  contacted_leads: null;
+  qualified_leads: null;
+  scheduled_appointments: null;
+  completed_site_visits: null;
+  active_opportunities: null;
+  closed_deals: null;
 }
 
 export interface TeamIntelligenceDTO {
   organization_id: string;
   total_agents: number;
   agents: AgentOperationalMetricsDTO[];
+  evidence_status: "RECORDED_UNVERIFIED";
+  physical_outcome_evidence_status: "UNAVAILABLE";
 }
 
+/** @deprecated The propensity endpoint is unavailable and returns no score. */
 export interface PropensityScoreDTO {
   lead_id: string;
   organization_id: string;

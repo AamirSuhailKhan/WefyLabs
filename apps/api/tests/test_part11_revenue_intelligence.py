@@ -392,14 +392,14 @@ class TestOutcomeTracker:
 
         assert result["total_feedback_records"] == 0
         assert result["win_rate_pct"] is None
-        assert result["positive_feedback_count"] == 0
+        assert result["positive_feedback_count"] is None
 
     @pytest.mark.asyncio
-    async def test_win_rate_computed_correctly(self, db_session, broker_a):
+    async def test_recorded_feedback_labels_do_not_certify_wins(self, db_session, broker_a):
         lead = await _make_lead(db_session, broker_a)
         opp = await _make_opportunity(db_session, broker_a, lead)
 
-        # 2 positive, 1 negative = 66.67%
+        # Three recorded labels are not independently verified outcomes.
         await _make_feedback_log(db_session, broker_a, lead, opp, rating="YES", actual_outcome="DEAL_CLOSED")
         await _make_feedback_log(db_session, broker_a, lead, opp, rating="YES", actual_outcome="CONVERTED")
         await _make_feedback_log(db_session, broker_a, lead, opp, rating="NO", actual_outcome="LOST")
@@ -408,9 +408,11 @@ class TestOutcomeTracker:
         result = await tracker.get_outcome_summary(broker_a.id)
 
         assert result["total_feedback_records"] == 3
-        assert result["positive_feedback_count"] == 2
-        assert result["negative_feedback_count"] == 1
-        assert result["win_rate_pct"] == pytest.approx(66.67, abs=0.1)
+        assert result["positive_feedback_count"] is None
+        assert result["negative_feedback_count"] is None
+        assert result["win_rate_pct"] is None
+        assert {row["outcome"]: row["count"] for row in result["outcome_distribution"]} == {
+            "DEAL_CLOSED": 1, "CONVERTED": 1, "LOST": 1}
 
     @pytest.mark.asyncio
     async def test_outcome_distribution_sums_correctly(self, db_session, broker_a):
@@ -489,13 +491,15 @@ class TestLearningLoopSummary:
         summary = LearningLoopSummary(db_session, actor_id=broker_a.id)
         result = await summary.get_learning_summary(broker_a.id)
 
-        assert result["total_opportunities_evaluated"] == 0
-        assert result["total_positive_signals"] == 0
-        assert result["top_opportunity_types"] == []
-        assert result["computation_method"] == "heuristic_aggregation_v1"
+        assert result["total_opportunities_evaluated"] is None
+        assert result["recorded_opportunities"] == 0
+        assert result["total_positive_signals"] is None
+        assert result["top_opportunity_types"] is None
+        assert result["recorded_opportunity_types"] == []
+        assert result["computation_method"] == "RECORDED_LABEL_COUNTS"
 
     @pytest.mark.asyncio
-    async def test_top_opportunity_types_ranked_by_count(self, db_session, broker_a):
+    async def test_recorded_opportunity_types_preserve_row_counts(self, db_session, broker_a):
         lead = await _make_lead(db_session, broker_a)
         # 3 HOT_LEAD opps, 1 STALE
         for _ in range(3):
@@ -505,15 +509,18 @@ class TestLearningLoopSummary:
         summary = LearningLoopSummary(db_session, actor_id=broker_a.id)
         result = await summary.get_learning_summary(broker_a.id)
 
-        assert result["top_opportunity_types"][0]["opportunity_type"] == "HOT_LEAD_NEEDS_CONTACT"
-        assert result["top_opportunity_types"][0]["total_count"] == 3
+        assert result["top_opportunity_types"] is None
+        types = {row["opportunity_type"]: row for row in result["recorded_opportunity_types"]}
+        assert types["HOT_LEAD_NEEDS_CONTACT"]["total_count"] == 3
+        assert types["STALE_HOT_LEAD"]["total_count"] == 1
+        assert result["recorded_opportunities"] == 4
 
     @pytest.mark.asyncio
-    async def test_computation_method_is_heuristic(self, db_session, broker_a):
+    async def test_computation_method_is_recorded_labels(self, db_session, broker_a):
         """Ensures we never claim ML."""
         summary = LearningLoopSummary(db_session, actor_id=broker_a.id)
         result = await summary.get_learning_summary(broker_a.id)
-        assert result["computation_method"] == "heuristic_aggregation_v1"
+        assert result["computation_method"] == "RECORDED_LABEL_COUNTS"
         assert "ml" not in result["computation_method"].lower()
 
 
@@ -658,7 +665,7 @@ class TestAPIContract:
         resp = await client.get("/api/v1/revenue-intelligence/learning-loop")
         assert resp.status_code == 200
         data = resp.json()
-        assert data["computation_method"] == "heuristic_aggregation_v1"
+        assert data["computation_method"] == "RECORDED_LABEL_COUNTS"
 
     @pytest.mark.asyncio
     async def test_snapshot_capture_returns_unavailable(self, client):
@@ -1145,8 +1152,10 @@ class TestAdversarialTenantIsolation:
 
         # Broker A1 metrics under Org A must strictly count Org A deals and meetings
         a1_metrics = agents_a[str(fx["broker_a1"].id)]
-        assert a1_metrics["closed_deals"] == 1, "Org A must only count deal_a, NOT deal_b_cross"
-        assert a1_metrics["completed_site_visits"] == 0, "Org A must only count Org A meetings, NOT meeting_b_cross"
+        assert a1_metrics["closed_deals"] is None
+        assert a1_metrics["recorded_commission_stage_deals"] == 1, "Org A must only count deal_a, NOT deal_b_cross"
+        assert a1_metrics["completed_site_visits"] is None
+        assert a1_metrics["recorded_site_visit_meetings"] == 0, "Org A must only count Org A meeting labels, NOT meeting_b_cross"
 
         # 2. Inspect Org B team metrics
         team_b = await TeamIntelligenceAnalyzer(db_session, actor_id=fx["broker_b1"].id).get_team_metrics(fx["org_b"].id)
@@ -1186,7 +1195,8 @@ class TestEmptyStateSafety:
 
         learning = await svc.learning.get_learning_summary(fresh_org_id)
         assert isinstance(learning, dict)
-        assert learning["total_opportunities_evaluated"] == 0
+        assert learning["total_opportunities_evaluated"] is None
+        assert learning["recorded_opportunities"] == 0
 
 
 # ──────────────────────────────────────────────────────────────────────────────

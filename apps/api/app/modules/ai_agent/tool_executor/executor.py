@@ -460,7 +460,7 @@ async def _handle_get_opportunity_flow(args: Dict[str, Any], ctx: Dict[str, Any]
     from app.modules.revenue_intelligence.service import RevenueIntelligenceService
     svc = RevenueIntelligenceService(ctx["db"], actor_id=ctx.get("broker_id"))
     data = await svc.learning.get_learning_summary(org_id)
-    return ToolResult(tool="get_opportunity_flow", success=True, result=data, data_source="revenue_intelligence")
+    return ToolResult(tool="get_opportunity_flow", success=True, result=data, source_verified=False, data_source="revenue_intelligence")
 
 
 async def _handle_get_action_effectiveness(args: Dict[str, Any], ctx: Dict[str, Any]) -> ToolResult:
@@ -468,7 +468,7 @@ async def _handle_get_action_effectiveness(args: Dict[str, Any], ctx: Dict[str, 
     from app.modules.revenue_intelligence.service import RevenueIntelligenceService
     svc = RevenueIntelligenceService(ctx["db"], actor_id=ctx.get("broker_id"))
     data = await svc.outcomes.get_outcome_summary(org_id)
-    return ToolResult(tool="get_action_effectiveness", success=True, result=data, data_source="revenue_intelligence")
+    return ToolResult(tool="get_action_effectiveness", success=True, result=data, source_verified=False, data_source="revenue_intelligence")
 
 
 async def _handle_get_outcome_history(args: Dict[str, Any], ctx: Dict[str, Any]) -> ToolResult:
@@ -476,7 +476,7 @@ async def _handle_get_outcome_history(args: Dict[str, Any], ctx: Dict[str, Any])
     from app.modules.revenue_intelligence.service import RevenueIntelligenceService
     svc = RevenueIntelligenceService(ctx["db"], actor_id=ctx.get("broker_id"))
     data = await svc.outcomes.get_outcome_summary(org_id)
-    return ToolResult(tool="get_outcome_history", success=True, result=data, data_source="revenue_intelligence")
+    return ToolResult(tool="get_outcome_history", success=True, result=data, source_verified=False, data_source="revenue_intelligence")
 
 
 async def _handle_get_data_quality(args: Dict[str, Any], ctx: Dict[str, Any]) -> ToolResult:
@@ -493,7 +493,7 @@ async def _handle_get_lead_revenue_journey(args: Dict[str, Any], ctx: Dict[str, 
     from app.modules.revenue_intelligence.service import RevenueIntelligenceService
     svc = RevenueIntelligenceService(ctx["db"], actor_id=ctx.get("broker_id"))
     data = await svc.journeys.get_lead_journey(org_id, lead_id, actor_id=ctx.get("broker_id"))
-    return ToolResult(tool="get_lead_revenue_journey", success=data is not None, result=data, data_source="revenue_intelligence")
+    return ToolResult(tool="get_lead_revenue_journey", success=data is not None, result=data, source_verified=False, data_source="revenue_intelligence")
 
 
 async def _handle_get_property_conversion_history(args: Dict[str, Any], ctx: Dict[str, Any]) -> ToolResult:
@@ -511,7 +511,7 @@ async def _handle_get_agent_action_history(args: Dict[str, Any], ctx: Dict[str, 
     from app.modules.revenue_intelligence.service import RevenueIntelligenceService
     svc = RevenueIntelligenceService(ctx["db"], actor_id=ctx.get("broker_id"))
     data = await svc.team.get_team_metrics(org_id)
-    return ToolResult(tool="get_agent_action_history", success=True, result=data, data_source="revenue_intelligence")
+    return ToolResult(tool="get_agent_action_history", success=True, result=data, source_verified=False, data_source="revenue_intelligence")
 
 
 async def _handle_get_revenue_at_risk(args: Dict[str, Any], ctx: Dict[str, Any]) -> ToolResult:

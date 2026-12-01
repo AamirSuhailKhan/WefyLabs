@@ -1,0 +1,17 @@
+{
+  "commit_sha": "861ab6da3c46aba72f7d0408f4adc3fc5b74aad1",
+  "source_sha256": "c210c385b2a40a58b9dadbfb849ed0b81eee515b78b55cf365dfb6af9fcc09d9",
+  "run_at_utc": "2026-12-01T18:04:02.136389+00:00",
+  "tests_run": 585,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "successful": true,
+  "child_successful": true,
+  "execution_status": "COMPLETED",
+  "database_backend": "postgresql",
+  "scope": "Current source at child start; real local synthetic rows/HTTP where named and pure helpers; no production/provider calls",
+  "parent_metadata_file": "revenue-outcome-evidence-combined-20261201-invocation.json",
+  "child_result_received": true,
+  "launcher_exit_code": 0
+}

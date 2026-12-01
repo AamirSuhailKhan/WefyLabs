@@ -3,8 +3,8 @@
 Selected reports retain current owned row/status/field counts while withholding
 unsupported finance, cohort, quality and historical evidence. Canonical records
 and legacy historical events/snapshots are not written by these read methods.
-Other legacy heuristic outcome/team/propensity and B09 paths require their own
-review; no trained model, reconciled receipt or physical outcome is certified.
+Extended leakage, B09 and other caller paths require their own review. Propensity
+is unavailable; no trained model, reconciled receipt or physical outcome is certified.
 """
 from __future__ import annotations
 
@@ -545,101 +545,36 @@ class LeakageDetector(WorkspaceReport):
 # ──────────────────────────────────────────────────────────────────────────────
 
 class OutcomeTracker(WorkspaceReport):
-    """
-    Aggregates actual_outcome from revenue_feedback_logs and deal_transactions
-    to produce a truthful outcome summary.
-    """
+    """Recorded feedback labels and commission stages, without verified outcomes."""
 
-    def __init__(self, db: AsyncSession, *, actor_id=None):
-        super().__init__(db, actor_id=actor_id)
-
-    async def get_outcome_summary(
-        self,
-        organization_id: uuid.UUID,
-        date_from: Optional[datetime] = None,
-        date_to: Optional[datetime] = None,
-    ) -> Dict[str, Any]:
+    async def get_outcome_summary(self, organization_id: uuid.UUID,
+            date_from: Optional[datetime] = None, date_to: Optional[datetime] = None) -> Dict[str, Any]:
         organization_id, actor_id = await self._require_report(organization_id)
-        filters = [
-            _feedback_log_scope_filter(organization_id, actor_id),
-        ]
+        filters = [_feedback_log_scope_filter(organization_id, actor_id)]
         if date_from:
             filters.append(RevenueFeedbackLog.created_at >= date_from)
         if date_to:
             filters.append(RevenueFeedbackLog.created_at <= date_to)
-
-        # Outcome distribution from feedback logs
-        dist_q = await self.db.execute(
-            select(
-                RevenueFeedbackLog.actual_outcome,
-                func.count(RevenueFeedbackLog.id).label("cnt"),
-            )
-            .where(and_(*filters))
-            .group_by(RevenueFeedbackLog.actual_outcome)
-        )
-        dist_rows = dist_q.all()
-        total_feedback = sum(r.cnt for r in dist_rows)
-
-        outcome_dist = []
-        positive_count = 0
-        negative_count = 0
-        for row in dist_rows:
-            outcome = row.actual_outcome or "UNKNOWN"
-            pct = _safe_rate(row.cnt, total_feedback)
-            outcome_dist.append({"outcome": outcome, "count": row.cnt, "pct": pct})
-            if outcome in ("DEAL_CLOSED", "BOOKED", "SITE_VISIT_DONE", "CONVERTED"):
-                positive_count += row.cnt
-            elif outcome in ("LOST", "NO_SHOW", "REJECTED", "UNQUALIFIED"):
-                negative_count += row.cnt
-
-        win_rate = _safe_rate(positive_count, total_feedback)
-
-        # Completed deals
-        deal_filters = [_deal_scope_filter(organization_id, actor_id)]
+        label = func.coalesce(RevenueFeedbackLog.actual_outcome, "UNKNOWN")
+        result = await self.db.execute(select(label.label("outcome"), func.count(RevenueFeedbackLog.id).label("record_count"))
+            .where(and_(*filters)).group_by(label).order_by(label))
+        rows = result.all()
+        total = sum(row.record_count for row in rows)
+        distribution = [{"outcome": row.outcome, "count": row.record_count, "pct": None,
+            "recorded_label_share_pct": _safe_rate(row.record_count, total)} for row in rows]
+        deals = [_deal_scope_filter(organization_id, actor_id), DealTransaction.current_stage == "commission_received"]
         if date_from:
-            deal_filters.append(DealTransaction.created_at >= date_from)
+            deals.append(DealTransaction.created_at >= date_from)
         if date_to:
-            deal_filters.append(DealTransaction.created_at <= date_to)
+            deals.append(DealTransaction.created_at <= date_to)
+        count = await self.db.scalar(select(func.count(DealTransaction.id)).where(and_(*deals)))
+        return {"organization_id": str(organization_id), "date_from": _iso(date_from), "date_to": _iso(date_to),
+            "total_feedback_records": total, "outcome_distribution": distribution,
+            "recorded_commission_stage_deals": count or 0, "win_rate_pct": None,
+            "positive_feedback_count": None, "negative_feedback_count": None,
+            "completed_deals": None, "avg_opportunity_score_at_win": None,
+            "evidence_status": "RECORDED_UNVERIFIED", "outcome_evidence_status": "UNAVAILABLE"}
 
-        deals_q = await self.db.execute(
-            select(func.count(DealTransaction.id))
-            .where(and_(*deal_filters, DealTransaction.current_stage == "commission_received"))
-        )
-        completed_deals = deals_q.scalar() or 0
-
-        # Avg opportunity_score at win
-        avg_score_q = await self.db.execute(
-            select(func.avg(RevenueOpportunity.opportunity_score))
-            .join(
-                RevenueFeedbackLog,
-                RevenueFeedbackLog.opportunity_id == RevenueOpportunity.id,
-            )
-            .where(
-                and_(
-                    _feedback_log_scope_filter(organization_id, actor_id),
-                    RevenueFeedbackLog.rating == "YES",
-                )
-            )
-        )
-        avg_score_at_win = avg_score_q.scalar()
-
-        return {
-            "organization_id": str(organization_id),
-            "date_from": _iso(date_from),
-            "date_to": _iso(date_to),
-            "total_feedback_records": total_feedback,
-            "win_rate_pct": win_rate,
-            "positive_feedback_count": positive_count,
-            "negative_feedback_count": negative_count,
-            "completed_deals": completed_deals,
-            "avg_opportunity_score_at_win": round(float(avg_score_at_win), 2) if avg_score_at_win else None,
-            "outcome_distribution": outcome_dist,
-        }
-
-
-# ──────────────────────────────────────────────────────────────────────────────
-# 4. SourceAttributionReport
-# ──────────────────────────────────────────────────────────────────────────────
 
 class SourceAttributionReport(WorkspaceReport):
     """Count recorded source/status labels without certifying acquisition or sales."""
@@ -671,109 +606,34 @@ class SourceAttributionReport(WorkspaceReport):
 
 
 class LearningLoopSummary(WorkspaceReport):
-    """
-    Deterministic heuristic summary of what revenue actions are working.
+    """Count recorded opportunity labels without claiming evaluation or learning."""
 
-    CRITICAL: This uses only SQLAlchemy aggregation queries.
-    There is NO statistical model, no training pipeline, no ML inference.
-    The `computation_method` field in the response is hardcoded to
-    'heuristic_aggregation_v1' to be transparent about this.
-    """
-
-    def __init__(self, db: AsyncSession, *, actor_id=None):
-        super().__init__(db, actor_id=actor_id)
-
-    async def get_learning_summary(
-        self,
-        organization_id: uuid.UUID,
-        date_from: Optional[datetime] = None,
-        date_to: Optional[datetime] = None,
-    ) -> Dict[str, Any]:
+    async def get_learning_summary(self, organization_id: uuid.UUID,
+            date_from: Optional[datetime] = None, date_to: Optional[datetime] = None) -> Dict[str, Any]:
         organization_id, actor_id = await self._require_report(organization_id)
         filters = [_opportunity_scope_filter(organization_id, actor_id)]
         if date_from:
             filters.append(RevenueOpportunity.created_at >= date_from)
         if date_to:
             filters.append(RevenueOpportunity.created_at <= date_to)
+        kind = func.coalesce(RevenueOpportunity.opportunity_type, "unknown")
+        status = func.coalesce(RevenueOpportunity.status, "unknown")
+        result = await self.db.execute(select(kind.label("kind"), status.label("status"),
+            func.count(RevenueOpportunity.id).label("record_count")).where(and_(*filters))
+            .group_by(kind, status).order_by(kind, status))
+        types = {}
+        for row in result.all():
+            group = types.setdefault(row.kind, {"opportunity_type": row.kind,
+                "total_count": 0, "recorded_status_counts": {}})
+            group["total_count"] += row.record_count
+            group["recorded_status_counts"][row.status] = row.record_count
+        return {"organization_id": str(organization_id), "date_from": _iso(date_from), "date_to": _iso(date_to),
+            "computation_method": "RECORDED_LABEL_COUNTS", "recorded_opportunity_types": list(types.values()),
+            "recorded_opportunities": sum(row["total_count"] for row in types.values()),
+            "top_opportunity_types": None, "top_source_by_conversion": None,
+            "total_opportunities_evaluated": None, "total_positive_signals": None,
+            "evidence_status": "RECORDED_UNVERIFIED", "learning_evidence_status": "UNAVAILABLE"}
 
-        # Opportunity type breakdown: total, actioned, positive feedback
-        opp_q = await self.db.execute(
-            select(
-                RevenueOpportunity.opportunity_type,
-                func.count(RevenueOpportunity.id).label("total"),
-                func.sum(
-                    case(
-                        (RevenueOpportunity.status.in_(["ACTIONED", "IN_PROGRESS", "COMPLETED"]), 1),
-                        else_=0
-                    )
-                ).label("actioned"),
-                func.sum(
-                    case(
-                        (RevenueOpportunity.feedback_rating == "YES", 1),
-                        else_=0
-                    )
-                ).label("positive"),
-            )
-            .where(and_(*filters))
-            .group_by(RevenueOpportunity.opportunity_type)
-            .order_by(func.count(RevenueOpportunity.id).desc())
-            .limit(10)
-        )
-        opp_rows = opp_q.all()
-
-        top_opp_types = []
-        total_evaluated = 0
-        total_positive = 0
-        for row in opp_rows:
-            total = row.total or 0
-            actioned = int(row.actioned or 0)
-            positive = int(row.positive or 0)
-            total_evaluated += total
-            total_positive += positive
-            top_opp_types.append({
-                "opportunity_type": row.opportunity_type,
-                "total_count": total,
-                "actioned_count": actioned,
-                "positive_feedback_count": positive,
-                "action_rate_pct": _safe_rate(actioned, total),
-                "positive_feedback_rate_pct": _safe_rate(positive, total),
-            })
-
-        # Best source by conversion rate (re-using Lead query)
-        lead_src_q = await self.db.execute(
-            select(
-                Lead.source,
-                func.count(Lead.id).label("total"),
-                func.sum(case((Lead.status == "converted", 1), else_=0)).label("conv"),
-            )
-            .where(and_(_lead_scope_filter(organization_id, actor_id), Lead.deleted_at.is_(None)))
-            .group_by(Lead.source)
-            .having(func.count(Lead.id) >= 3)  # at least 3 leads to be meaningful
-        )
-        src_rows = lead_src_q.all()
-        top_source = None
-        best_rate = -1.0
-        for r in src_rows:
-            rate = _safe_rate(int(r.conv or 0), r.total or 0)
-            if rate is not None and rate > best_rate:
-                best_rate = rate
-                top_source = r.source
-
-        return {
-            "organization_id": str(organization_id),
-            "date_from": _iso(date_from),
-            "date_to": _iso(date_to),
-            "computation_method": "heuristic_aggregation_v1",
-            "top_opportunity_types": top_opp_types,
-            "top_source_by_conversion": top_source,
-            "total_opportunities_evaluated": total_evaluated,
-            "total_positive_signals": total_positive,
-        }
-
-
-# ──────────────────────────────────────────────────────────────────────────────
-# 6. SnapshotService
-# ──────────────────────────────────────────────────────────────────────────────
 
 class SnapshotService(WorkspaceReport):
     """Withhold legacy snapshots until record provenance and retention are defined."""
@@ -1085,164 +945,47 @@ class JourneyReconstructor:
 # ──────────────────────────────────────────────────────────────────────────────
 
 class TeamIntelligenceAnalyzer(WorkspaceReport):
-    """Computes factual operational metrics per salesperson / broker."""
-
-    def __init__(self, db: AsyncSession, *, actor_id=None):
-        super().__init__(db, actor_id=actor_id)
+    """Current eligible member/assignment and row labels, without physical outcomes."""
 
     async def get_team_metrics(self, organization_id: uuid.UUID) -> Dict[str, Any]:
         organization_id, actor_id = await self._require_report(organization_id)
-        b_q = await self.db.execute(
-            select(Broker).where(Broker.id.in_(_report_broker_ids(organization_id)))
-        )
-        brokers = b_q.scalars().all()
+        result = await self.db.execute(select(Broker).where(Broker.id.in_(_report_broker_ids(organization_id))))
+        agents = []
+        for broker in result.scalars().all():
+            stage = func.coalesce(Lead.pipeline_stage, "unknown")
+            stages = await self.db.execute(select(stage.label("stage"), func.count(Lead.id).label("record_count"))
+                .where(and_(Lead.broker_id == broker.id, _lead_scope_filter(organization_id, actor_id),
+                    Lead.deleted_at.is_(None))).group_by(stage))
+            stage_counts = {row.stage: row.record_count for row in stages.all()}
+            meetings = await self.db.execute(select(func.count(SchedulingMeeting.id).label("total"),
+                func.sum(case((func.lower(SchedulingMeeting.meeting_type) == "site_visit", 1), else_=0)).label("visits"))
+                .where(and_(SchedulingMeeting.broker_id == broker.id, _meeting_scope_filter(organization_id, actor_id))))
+            calendar = meetings.one()
+            opportunities = await self.db.scalar(select(func.count(RevenueOpportunity.id)).where(and_(
+                RevenueOpportunity.broker_id == broker.id, _opportunity_scope_filter(organization_id, actor_id))))
+            deals = await self.db.scalar(select(func.count(DealTransaction.id)).where(and_(
+                DealTransaction.broker_id == broker.id, _deal_scope_filter(organization_id, actor_id),
+                DealTransaction.current_stage == "commission_received")))
+            agents.append({"broker_id": str(broker.id), "name": broker.name, "email": broker.email,
+                "assigned_leads": sum(stage_counts.values()), "recorded_stage_counts": stage_counts,
+                "recorded_meetings": calendar.total or 0, "recorded_site_visit_meetings": int(calendar.visits or 0),
+                "recorded_opportunities": opportunities or 0, "recorded_commission_stage_deals": deals or 0,
+                "contacted_leads": None, "qualified_leads": None, "scheduled_appointments": None,
+                "completed_site_visits": None, "active_opportunities": None, "closed_deals": None})
+        return {"organization_id": str(organization_id), "total_agents": len(agents), "agents": agents,
+            "evidence_status": "RECORDED_UNVERIFIED", "physical_outcome_evidence_status": "UNAVAILABLE"}
 
-        agents_metrics = []
-        for b in brokers:
-            leads_q = await self.db.execute(
-                select(
-                    func.count(Lead.id).label("total"),
-                    func.sum(case((Lead.pipeline_stage == "contacted", 1), else_=0)).label("contacted"),
-                    func.sum(case((Lead.pipeline_stage.in_(["qualified", "site_visit", "negotiation", "converted"]), 1), else_=0)).label("qualified"),
-                ).where(and_(Lead.broker_id == b.id, _lead_scope_filter(organization_id, actor_id), Lead.deleted_at.is_(None)))
-            )
-            l_row = leads_q.one()
-
-            appts_q = await self.db.execute(
-                select(
-                    func.count(SchedulingMeeting.id).label("total"),
-                    func.sum(case((SchedulingMeeting.meeting_type == "site_visit", 1), else_=0)).label("visits"),
-                ).where(and_(SchedulingMeeting.broker_id == b.id, _meeting_scope_filter(organization_id, actor_id)))
-            )
-            m_row = appts_q.one()
-
-            opps_q = await self.db.execute(
-                select(func.count(RevenueOpportunity.id)).where(
-                    and_(RevenueOpportunity.broker_id == b.id, _opportunity_scope_filter(organization_id, actor_id))
-                )
-            )
-            opps = opps_q.scalar() or 0
-
-            deals_q = await self.db.execute(
-                select(func.count(DealTransaction.id)).where(
-                    and_(
-                        DealTransaction.broker_id == b.id,
-                        _deal_scope_filter(organization_id, actor_id),
-                        DealTransaction.current_stage == "commission_received"
-                    )
-                )
-            )
-            deals = deals_q.scalar() or 0
-
-            agents_metrics.append({
-                "broker_id": str(b.id),
-                "name": b.name,
-                "email": b.email,
-                "assigned_leads": l_row.total or 0,
-                "contacted_leads": int(l_row.contacted or 0),
-                "qualified_leads": int(l_row.qualified or 0),
-                "scheduled_appointments": m_row.total or 0,
-                "completed_site_visits": int(m_row.visits or 0),
-                "active_opportunities": opps,
-                "closed_deals": deals,
-            })
-
-        return {
-            "organization_id": str(organization_id),
-            "total_agents": len(agents_metrics),
-            "agents": agents_metrics,
-        }
-
-
-# ──────────────────────────────────────────────────────────────────────────────
-# 10. PropensityEngine
-# ──────────────────────────────────────────────────────────────────────────────
 
 class PropensityEngine:
-    """
-    Computes deterministic conversion propensity scores.
-    Uses explicit heuristic formula 'heuristic_v1'. No untracked ML claims.
-    """
+    """Legacy hand-picked rules have no validated propensity/evaluation contract."""
 
     def __init__(self, db: AsyncSession):
         self.db = db
 
-    async def calculate_lead_propensity(self, organization_id: uuid.UUID, lead_id: uuid.UUID, *, actor_id=None) -> Optional[Dict[str, Any]]:
-        lead = await require_lead(self.db, lead_id, organization_id, actor_id)
-        organization_id, lead_id = _as_uuid(organization_id), lead.id
-        now = datetime.now(timezone.utc)
+    async def calculate_lead_propensity(self, organization_id: uuid.UUID, lead_id: uuid.UUID, *, actor_id=None):
+        await require_lead(self.db, lead_id, organization_id, actor_id)
+        raise denied(503, "Propensity estimates unavailable: purpose, labels, calibration and evaluation are not validated.")
 
-        features: Dict[str, Any] = {
-            "pipeline_stage": lead.pipeline_stage,
-            "lead_score": lead.score,
-            "has_budget": lead.budget_max is not None,
-            "days_since_update": None,
-        }
-        breakdown: List[str] = ["Base score: +10.0"]
-        score = 10.0
-
-        if lead.updated_at:
-            days = (now - lead.updated_at.replace(tzinfo=timezone.utc) if lead.updated_at.tzinfo is None else now - lead.updated_at).days
-            features["days_since_update"] = days
-            if days < 3:
-                score += 25.0
-                breakdown.append("Recency (< 3 days): +25.0")
-            elif days < 7:
-                score += 15.0
-                breakdown.append("Recency (< 7 days): +15.0")
-            elif days < 14:
-                score += 5.0
-                breakdown.append("Recency (< 14 days): +5.0")
-            else:
-                breakdown.append("Recency (>= 14 days): +0.0")
-
-        stage = lead.pipeline_stage or "new"
-        if stage in ("site_visit", "negotiation"):
-            score += 40.0
-            breakdown.append(f"Stage progression ({stage}): +40.0")
-        elif stage == "qualified":
-            score += 25.0
-            breakdown.append("Stage progression (qualified): +25.0")
-        elif stage == "contacted":
-            score += 15.0
-            breakdown.append("Stage progression (contacted): +15.0")
-        else:
-            breakdown.append(f"Stage progression ({stage}): +5.0")
-            score += 5.0
-
-        lead_score = (lead.score or "cold").lower()
-        if lead_score == "hot":
-            score += 15.0
-            breakdown.append("Lead score (hot): +15.0")
-        elif lead_score == "warm":
-            score += 10.0
-            breakdown.append("Lead score (warm): +10.0")
-        else:
-            score += 5.0
-            breakdown.append("Lead score (cold): +5.0")
-
-        if lead.budget_max and lead.budget_max > 0:
-            score += 10.0
-            breakdown.append("Financial completeness (budget stated): +10.0")
-
-        final_score = min(100.0, round(score, 1))
-
-        return {
-            "lead_id": str(lead_id),
-            "organization_id": str(organization_id),
-            "score": final_score,
-            "method": "DETERMINISTIC_HEURISTIC",
-            "version": "heuristic_v1",
-            "features_used": features,
-            "calculation_breakdown": breakdown,
-            "generated_at": now.isoformat(),
-            "data_window_days": 30,
-        }
-
-
-# ──────────────────────────────────────────────────────────────────────────────
-# 11. OverviewAnalyzer
-# ──────────────────────────────────────────────────────────────────────────────
 
 class OverviewAnalyzer(WorkspaceReport):
     """Scoped record counts and source-field presence; no financial certification."""

@@ -50,13 +50,14 @@ class RevenueRecordAccessTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_current_owner_propensity_control(self):
         response=await self.call('get_lead_propensity')
-        self.assertEqual(response.status_code,200,response.text)
-        self.assertEqual(response.json()['lead_id'],str(self.own))
-        self.assertEqual(response.json()['method'],'DETERMINISTIC_HEURISTIC')
+        self.assertEqual(response.status_code,503,response.text)
+        self.assertEqual(response.headers.get('cache-control'),'no-store')
+        self.assertNotIn('features_used',response.json())
 
     async def test_assigned_agent_propensity_control(self):
         await self.agent();response=await self.call('get_lead_propensity')
-        self.assertEqual(response.status_code,200,response.text)
+        self.assertEqual(response.status_code,503,response.text)
+        self.assertEqual(response.headers.get('cache-control'),'no-store')
 
     async def test_agent_cannot_read_unassigned_lead_features(self):
         await self.agent();response=await self.call('get_lead_propensity',self.unassigned)

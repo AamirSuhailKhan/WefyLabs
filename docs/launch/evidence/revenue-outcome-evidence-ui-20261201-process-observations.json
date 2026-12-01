@@ -1,0 +1,9 @@
+{
+  "observed": [],
+  "temporary_roots": [],
+  "limits": "Periodic observed PID births only; not universal timeout/hard-parent cleanup proof.",
+  "observation_status": "NOT_CAPTURED_BEFORE_COMPLETION",
+  "observed_cleanup_verified": null,
+  "temporary_roots_absent": null,
+  "note": "The normal harness returned exit0, but no process births/temporary root were sampled before completion. Do not infer universal descendant or hard-parent cleanup proof."
+}

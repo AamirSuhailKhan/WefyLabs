@@ -1,0 +1,20 @@
+{
+  "execution_status": "COMPLETED",
+  "source_before": {
+    "commit_sha": "861ab6da3c46aba72f7d0408f4adc3fc5b74aad1",
+    "source_sha256": "c210c385b2a40a58b9dadbfb849ed0b81eee515b78b55cf365dfb6af9fcc09d9",
+    "run_at_utc": "2026-12-01T18:19:20.156839+00:00"
+  },
+  "suite": "contact-postgres",
+  "cached_dependency_image_id": "sha256:e79d0547913361538e3bbc9269f1bbcd855f9f7a93161cfb627b7dd8a998fb46",
+  "container_name": "wefylabs-v6-sdk-f9245a6cf6a4",
+  "run_id": "f9245a6cf6a4434ca193e8aa3bc11fde",
+  "workspace_label": "d970f47a235fb258",
+  "temporary_source_path": "C:\\Users\\aamir\\AppData\\Local\\Temp\\wefylabs-v6-sdk-ouxe1r6i",
+  "allowlisted_source_manifest_sha256": "c288d4dfc85a8bfd3c6b409916a5e84ed59fac55f5d613f4ceedc9899935248b",
+  "allowlisted_source_file_count": 1374,
+  "harness_sha256": "f739bc99c47c5d6a350961af14880b8c379ceb574b0e091df6496e52e97440f8",
+  "scope": "Owned synthetic verification only; no environment/credential values recorded",
+  "result_file": "pinned-revenue-outcome-evidence-20261201.json",
+  "owned_container_removed": true
+}

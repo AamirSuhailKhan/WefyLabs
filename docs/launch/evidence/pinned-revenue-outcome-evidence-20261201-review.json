@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-01",
+  "label": "pinned-revenue-outcome-evidence-20261201",
+  "source_sha256": "c210c385b2a40a58b9dadbfb849ed0b81eee515b78b55cf365dfb6af9fcc09d9",
+  "source_unchanged": true,
+  "current_source_matches": true,
+  "manifest_files": 1374,
+  "current_manifest_files_match": true,
+  "mismatched_paths": [],
+  "selected_methods": 125,
+  "terminal_subtests_passed": 230,
+  "independent_xml_counts": {
+    "suite_reported_tests": 355,
+    "physical_testcase_elements": 125,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metadata_physical_count_matches_xml": true,
+  "locked_distributions": 108,
+  "pin_mismatches": {},
+  "owned_container_removed": true,
+  "temporary_source_cleanup": "REMOVED",
+  "xml_sha256": "43a4a1976581ffbaf78bd4a5792ce7ae8f29382bd7df941c34f152d9258b3f90",
+  "limits": [
+    "125methods/230terminal subtests,125physical XML elements; suite355is not355standalone testcases.",
+    "Cached dependency environment and current focused PG only; not shipping/full backend/provider/physical acceptance."
+  ]
+}

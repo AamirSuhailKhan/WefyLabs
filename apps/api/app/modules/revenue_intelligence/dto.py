@@ -75,7 +75,8 @@ class LeakageReportDTO(BaseModel):
 class OutcomeDistributionItemDTO(BaseModel):
     outcome: str
     count: int
-    pct: Optional[float] = None
+    pct: None = Field(None, deprecated=True)
+    recorded_label_share_pct: Optional[float] = Field(None, description="Share of scoped feedback row labels, not verified outcomes.")
 
 
 class OutcomeSummaryDTO(BaseModel):
@@ -83,20 +84,16 @@ class OutcomeSummaryDTO(BaseModel):
     date_from: Optional[str] = None
     date_to: Optional[str] = None
     total_feedback_records: int
-    win_rate_pct: Optional[float] = Field(
-        None,
-        description="Percentage of feedback records with positive outcome. Null when no data."
-    )
-    positive_feedback_count: int
-    negative_feedback_count: int
-    completed_deals: int
-    avg_opportunity_score_at_win: Optional[float] = None
+    recorded_commission_stage_deals: int
+    win_rate_pct: None = Field(None, deprecated=True)
+    positive_feedback_count: None = Field(None, deprecated=True)
+    negative_feedback_count: None = Field(None, deprecated=True)
+    completed_deals: None = Field(None, deprecated=True)
+    avg_opportunity_score_at_win: None = Field(None, deprecated=True)
     outcome_distribution: List[OutcomeDistributionItemDTO]
+    evidence_status: Literal["RECORDED_UNVERIFIED"] = "RECORDED_UNVERIFIED"
+    outcome_evidence_status: Literal["UNAVAILABLE"] = "UNAVAILABLE"
 
-
-# ──────────────────────────────────────────────────────────────────────────────
-# Source Attribution
-# ──────────────────────────────────────────────────────────────────────────────
 
 class SourceAttributionItemDTO(BaseModel):
     source: str
@@ -120,37 +117,26 @@ class AttributionReportDTO(BaseModel):
     conversion_evidence_status: Literal["UNAVAILABLE"] = "UNAVAILABLE"
 
 
-class TopOpportunityTypeDTO(BaseModel):
+class RecordedOpportunityTypeDTO(BaseModel):
     opportunity_type: str
     total_count: int
-    actioned_count: int
-    positive_feedback_count: int
-    action_rate_pct: Optional[float] = None
-    positive_feedback_rate_pct: Optional[float] = None
+    recorded_status_counts: Dict[str, int]
 
 
 class LearningLoopSummaryDTO(BaseModel):
-    """
-    Heuristic summary of what is working in the revenue system.
-
-    IMPORTANT: These are deterministic aggregations of historical data.
-    There is NO machine-learning model behind these figures. All percentages
-    are computed from actual rows in revenue_feedback_logs and
-    revenue_opportunities. Do not represent these as ML predictions.
-    """
     organization_id: str
     date_from: Optional[str] = None
     date_to: Optional[str] = None
-    computation_method: str = "heuristic_aggregation_v1"
-    top_opportunity_types: List[TopOpportunityTypeDTO]
-    top_source_by_conversion: Optional[str] = None
-    total_opportunities_evaluated: int
-    total_positive_signals: int
+    computation_method: Literal["RECORDED_LABEL_COUNTS"] = "RECORDED_LABEL_COUNTS"
+    recorded_opportunities: int
+    recorded_opportunity_types: List[RecordedOpportunityTypeDTO]
+    top_opportunity_types: None = Field(None, deprecated=True)
+    top_source_by_conversion: None = Field(None, deprecated=True)
+    total_opportunities_evaluated: None = Field(None, deprecated=True)
+    total_positive_signals: None = Field(None, deprecated=True)
+    evidence_status: Literal["RECORDED_UNVERIFIED"] = "RECORDED_UNVERIFIED"
+    learning_evidence_status: Literal["UNAVAILABLE"] = "UNAVAILABLE"
 
-
-# ──────────────────────────────────────────────────────────────────────────────
-# Snapshot
-# ──────────────────────────────────────────────────────────────────────────────
 
 class SnapshotCaptureRequestDTO(BaseModel):
     period_type: str = Field("DAILY", description="DAILY | WEEKLY | MONTHLY")
@@ -300,23 +286,30 @@ class AgentOperationalMetricsDTO(BaseModel):
     name: str
     email: Optional[str] = None
     assigned_leads: int
-    contacted_leads: int
-    qualified_leads: int
-    scheduled_appointments: int
-    completed_site_visits: int
-    active_opportunities: int
-    closed_deals: int
+    recorded_stage_counts: Dict[str, int]
+    recorded_meetings: int
+    recorded_site_visit_meetings: int
+    recorded_opportunities: int
+    recorded_commission_stage_deals: int
+    contacted_leads: None = Field(None, deprecated=True)
+    qualified_leads: None = Field(None, deprecated=True)
+    scheduled_appointments: None = Field(None, deprecated=True)
+    completed_site_visits: None = Field(None, deprecated=True)
+    active_opportunities: None = Field(None, deprecated=True)
+    closed_deals: None = Field(None, deprecated=True)
 
 
 class TeamIntelligenceDTO(BaseModel):
     organization_id: str
     total_agents: int
     agents: List[AgentOperationalMetricsDTO]
+    evidence_status: Literal["RECORDED_UNVERIFIED"] = "RECORDED_UNVERIFIED"
+    physical_outcome_evidence_status: Literal["UNAVAILABLE"] = "UNAVAILABLE"
 
 
-# ──────────────────────────────────────────────────────────────────────────────
-# Heuristic Propensity
-# ──────────────────────────────────────────────────────────────────────────────
+class UnavailableEvidenceDTO(BaseModel):
+    detail: str
+
 
 class PropensityScoreDTO(BaseModel):
     lead_id: str

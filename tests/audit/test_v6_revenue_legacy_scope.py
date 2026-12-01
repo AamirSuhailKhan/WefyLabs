@@ -113,7 +113,7 @@ class RevenueLegacyScopeTests(unittest.IsolatedAsyncioTestCase):
         await self.f.db.commit()
         response=await self.get('team');self.assertEqual(response.status_code,200,response.text)
         actor=next(row for row in response.json()['agents'] if row['broker_id']==str(self.f.a))
-        self.assertEqual(actor['scheduled_appointments'],1)
+        self.assertIsNone(actor['scheduled_appointments']);self.assertEqual(actor['recorded_meetings'],1)
 
     async def test_viewing_links_require_owned_property(self):
         prop=await self.make_property()
@@ -124,7 +124,7 @@ class RevenueLegacyScopeTests(unittest.IsolatedAsyncioTestCase):
         await self.f.db.commit()
         response=await self.get('team');self.assertEqual(response.status_code,200,response.text)
         actor=next(row for row in response.json()['agents'] if row['broker_id']==str(self.f.a))
-        self.assertEqual(actor['scheduled_appointments'],2)
+        self.assertIsNone(actor['scheduled_appointments']);self.assertEqual(actor['recorded_meetings'],2)
 
     async def test_property_activity_does_not_invent_matches_qualifications_or_finance(self):
         prop=await self.make_property()
@@ -165,7 +165,7 @@ class RevenueLegacyScopeTests(unittest.IsolatedAsyncioTestCase):
         await self.f.db.commit()
         response=await self.get('team');self.assertEqual(response.status_code,200,response.text)
         actor=next(row for row in response.json()['agents'] if row['broker_id']==str(self.f.a))
-        self.assertEqual(actor['closed_deals'],1)
+        self.assertIsNone(actor['closed_deals']);self.assertEqual(actor['recorded_commission_stage_deals'],1)
 
     async def test_opportunity_and_feedback_parent_graph_cannot_cross_workspaces(self):
         prop=await self.make_property();opportunities=[]

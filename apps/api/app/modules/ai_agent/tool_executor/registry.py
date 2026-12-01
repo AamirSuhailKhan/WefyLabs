@@ -363,19 +363,19 @@ TOOLS: List[ToolDefinition] = [
     ),
     ToolDefinition(
         name="get_opportunity_flow",
-        description="Get learning loop summary showing highest-performing opportunity types and conversion rates.",
+        description="Get recorded opportunity type/status counts. Evaluated cohorts, learning, performance, positive signals and conversion winners are unavailable.",
         parameters={"type": "object", "properties": {}, "required": []},
         handler_key="get_opportunity_flow",
     ),
     ToolDefinition(
         name="get_action_effectiveness",
-        description="Get action effectiveness metrics showing positive vs negative outcomes of revenue actions.",
+        description="Get recorded feedback labels and commission-stage row counts. Action effectiveness, wins, physical outcomes and closure are unavailable.",
         parameters={"type": "object", "properties": {}, "required": []},
         handler_key="get_action_effectiveness",
     ),
     ToolDefinition(
         name="get_outcome_history",
-        description="Get historical outcome distribution and true win rates from feedback logs and deals.",
+        description="Get scoped recorded feedback label counts; labels are unverified. Win rates, physical outcomes, closed deals and score-at-win are unavailable.",
         parameters={"type": "object", "properties": {}, "required": []},
         handler_key="get_outcome_history",
     ),
@@ -387,7 +387,7 @@ TOOLS: List[ToolDefinition] = [
     ),
     ToolDefinition(
         name="get_lead_revenue_journey",
-        description="Get unified chronological revenue journey for an individual lead.",
+        description="Get an authorized contact recorded timeline. Source/status labels remain unverified; financial and physical outcomes are not certified.",
         parameters={"type": "object", "properties": {"lead_id": {"type": "string", "description": "Lead UUID"}}, "required": ["lead_id"]},
         handler_key="get_lead_revenue_journey",
     ),
@@ -399,7 +399,7 @@ TOOLS: List[ToolDefinition] = [
     ),
     ToolDefinition(
         name="get_agent_action_history",
-        description="Get operational activity metrics and closed deals per sales representative.",
+        description="Get current eligible member/assignment and recorded calendar/opportunity/stage counts. Action execution, qualification, bookings, completed visits and closure are unavailable.",
         parameters={"type": "object", "properties": {}, "required": []},
         handler_key="get_agent_action_history",
     ),
