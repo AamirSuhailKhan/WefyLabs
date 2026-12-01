@@ -1,0 +1,68 @@
+{
+  "source_identity": {
+    "commit_sha": "5b3552e5bf1c915bc803bc8ef54481817c5156c3",
+    "source_sha256": "92238c198f1d9dc5c5dec8a4ca975999fa8d0ee1af192ea9acad19e5506eb648",
+    "run_at_utc": "2026-12-01T12:16:41.358461+00:00"
+  },
+  "production_build": true,
+  "checks": [
+    "Production page responds 200",
+    "Actual synthetic session verifies",
+    "Availability explanation is visible",
+    "Revenue cannot fall back to zero or healthy",
+    "Recovery link targets recorded results",
+    "No recompute control exists",
+    "Page fits 320px",
+    "Page fits 375px",
+    "Page fits 768px",
+    "Page fits 1440px",
+    "Changed availability section has no automated accessibility violations",
+    "Page does not request legacy revenue reports",
+    "Keyboard activation opens recorded Recovery results",
+    "Main dashboard withholds unsupported amounts",
+    "Main dashboard never labels estimates verified income",
+    "Status cards contain no invented transition rates",
+    "No uncaught browser exceptions"
+  ],
+  "request_paths": [
+    "/api/v1/auth/me",
+    "/api/v1/copilot/suggested-actions",
+    "/api/v1/brokers/me",
+    "/api/v1/billing/status",
+    "/api/v1/recovery/results",
+    "/api/v1/command-center",
+    "/api/v1/revenue-intelligence/overview",
+    "/api/v1/revenue-intelligence/funnel",
+    "/api/v1/leads"
+  ],
+  "errors": [],
+  "scans": [
+    {
+      "scope": "Changed availability section only",
+      "violations": [],
+      "incomplete": []
+    }
+  ],
+  "widths": [
+    {
+      "width": 320,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 375,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 768,
+      "no_horizontal_overflow": true
+    },
+    {
+      "width": 1440,
+      "no_horizontal_overflow": true
+    }
+  ],
+  "failure": null,
+  "successful": true,
+  "duration_seconds": 22.48,
+  "scope": "Owned frozen local production UI; real synthetic auth/session, no API/auth response mocks. Loopback-only browser routing. Availability section automated accessibility and responsive checks; no physical outcome/payment/manual accessibility/shipping acceptance."
+}

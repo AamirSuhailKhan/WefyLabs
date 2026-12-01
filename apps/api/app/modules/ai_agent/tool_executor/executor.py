@@ -436,7 +436,7 @@ async def _handle_get_funnel_metrics(args: Dict[str, Any], ctx: Dict[str, Any]) 
     from app.modules.revenue_intelligence.service import RevenueIntelligenceService
     svc = RevenueIntelligenceService(ctx["db"], actor_id=ctx.get("broker_id"))
     data = await svc.funnel.get_funnel_summary(org_id)
-    return ToolResult(tool="get_funnel_metrics", success=True, result=data, data_source="revenue_intelligence")
+    return ToolResult(tool="get_funnel_metrics", success=True, result=data, source_verified=False, data_source="revenue_intelligence")
 
 
 async def _handle_get_leakage_summary(args: Dict[str, Any], ctx: Dict[str, Any]) -> ToolResult:
@@ -484,7 +484,7 @@ async def _handle_get_data_quality(args: Dict[str, Any], ctx: Dict[str, Any]) ->
     from app.modules.revenue_intelligence.service import RevenueIntelligenceService
     svc = RevenueIntelligenceService(ctx["db"], actor_id=ctx.get("broker_id"))
     data = await svc.data_quality.get_data_quality_report(org_id)
-    return ToolResult(tool="get_data_quality", success=True, result=data, data_source="revenue_intelligence")
+    return ToolResult(tool="get_data_quality", success=True, result=data, source_verified=False, data_source="revenue_intelligence")
 
 
 async def _handle_get_lead_revenue_journey(args: Dict[str, Any], ctx: Dict[str, Any]) -> ToolResult:

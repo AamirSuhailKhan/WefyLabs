@@ -134,7 +134,7 @@ async def fixture_action(state,mode,lead_id):
     await engine.dispose()
 
 
-def launch(production=False):
+def launch(production=False, web_api_only=False):
     from local_services import start
     from run_web_checks import snapshot_web
     from run_pytest import excluded
@@ -161,7 +161,8 @@ def launch(production=False):
     (temp/'empty.env').write_text('',encoding='utf-8')
     state={'organization_id':str(uuid.uuid4()),'queue':'v6-recovery-'+uuid.uuid4().hex,'production_build':production,
         'api_port':available_port(),'web_port':available_port(),'temp_root':str(temp),'source_root':str(source),
-        'node_modules_target':str(installed),'processes':[],'source_identity':source_identity(source)}
+        'node_modules_target':str(installed),'processes':[],'source_identity':source_identity(source),
+        'web_api_only':web_api_only}
     save(state);env=child_environment(state);launcher=source/'scripts/launch/local_demo.py'
     if production:
         with (OUT/'demo-build.log').open('wb') as log:
@@ -179,13 +180,16 @@ def launch(production=False):
         'worker':[sys.executable,str(launcher),'--mode','worker'],
         'pump':[sys.executable,str(launcher),'--mode','pump'],
         'web':[shutil.which('node'),str(installed/'next/dist/bin/next'),'start' if production else 'dev','--hostname','127.0.0.1','--port',str(state['web_port'])]}
+    if web_api_only:
+        commands={name:command for name,command in commands.items() if name in {'api','web'}}
     for name,command in commands.items():
         log=(OUT/f'demo-{name}.log').open('wb')
         process=subprocess.Popen(command,cwd=web if name=='web' else source/'apps/api',env=env,stdin=subprocess.DEVNULL,
             stdout=log,stderr=subprocess.STDOUT,creationflags=subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0)
         log.close();state['processes'].append({'name':name,'pid':process.pid,'created':psutil.Process(process.pid).create_time()})
         save(state)
-    print(json.dumps({'scope':'Synthetic loopback only; frozen API/web; real PostgreSQL/Redis/Celery; simulated ACCEPTED transport',
+    print(json.dumps({'scope':('Synthetic loopback only; frozen API/web; real PostgreSQL/Redis; no worker or pump started' if web_api_only else
+            'Synthetic loopback only; frozen API/web; real PostgreSQL/Redis/Celery; simulated ACCEPTED transport'),
         'api_port':state['api_port'],'web_port':state['web_port'],'organization_id':state['organization_id'],
         'processes':[{'name':p['name'],'pid':p['pid']} for p in state['processes']]},indent=2))
 
@@ -219,8 +223,9 @@ def main():
     parser.add_argument('--mode',choices=['launch','stop','seed','api','worker','pump','permit','reply'],required=True)
     parser.add_argument('--lead-id')
     parser.add_argument('--production',action='store_true',help='Build and exercise the frozen production frontend.')
+    parser.add_argument('--web-api-only',action='store_true',help='Preview API/frontend without starting worker or pump.')
     args=parser.parse_args()
-    if args.mode=='launch':launch(args.production);return
+    if args.mode=='launch':launch(args.production,args.web_api_only);return
     if args.mode=='stop':stop();return
     state=json.loads(STATE.read_text(encoding='utf-8'))
     if os.environ.get('V6_DEMO_CHILD') != state['queue']:

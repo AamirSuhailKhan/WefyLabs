@@ -26,6 +26,7 @@ from datetime import datetime, timezone, timedelta
 from typing import AsyncGenerator
 
 from httpx import AsyncClient, ASGITransport
+from sqlalchemy import select, func
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine, async_sessionmaker
 
 from app.main import app
@@ -34,7 +35,8 @@ from app.models.organization import Organization, OrganizationMember
 from app.models.revenue_autopilot_models import RevenueOpportunity, RevenueFeedbackLog
 from app.models.transaction_models import DealTransaction
 from app.models.property_models import PropertyListing
-from app.models.revenue_intelligence_models import RevenueLeakageEvent
+from app.models.revenue_intelligence_models import RevenueLeakageEvent, RevenueFunnelSnapshot
+from fastapi import HTTPException
 from app.modules.revenue_intelligence.service import (
     FunnelAnalyzer,
     LeakageDetector,
@@ -234,7 +236,7 @@ class TestFunnelAnalyzer:
         assert stage_map["qualified"] == 1
 
     @pytest.mark.asyncio
-    async def test_conversion_rate_calculated_correctly(self, db_session, broker_a):
+    async def test_current_stage_counts_do_not_certify_transitions(self, db_session, broker_a):
         # 4 new → 2 contacted = 50% conversion from new to contacted
         for _ in range(4):
             await _make_lead(db_session, broker_a, pipeline_stage="new")
@@ -245,7 +247,7 @@ class TestFunnelAnalyzer:
         result = await analyzer.get_funnel_summary(broker_a.id)
 
         stage_map = {s["stage"]: s for s in result["stages"]}
-        assert stage_map["new"]["conversion_rate_pct"] == 50.0
+        assert stage_map["new"]["conversion_rate_pct"] is None
 
     @pytest.mark.asyncio
     async def test_conversion_rate_none_when_zero_leads_at_stage(self, db_session, broker_a):
@@ -262,7 +264,7 @@ class TestFunnelAnalyzer:
         assert stage_map["new"]["conversion_rate_pct"] is None
 
     @pytest.mark.asyncio
-    async def test_pipeline_value_sums_budget_max_for_qualified_plus(self, db_session, broker_a):
+    async def test_budget_fields_do_not_establish_pipeline_value(self, db_session, broker_a):
         await _make_lead(db_session, broker_a, pipeline_stage="qualified", budget_max=3_000_000)
         await _make_lead(db_session, broker_a, pipeline_stage="site_visit", budget_max=5_000_000)
         await _make_lead(db_session, broker_a, pipeline_stage="new", budget_max=2_000_000)
@@ -271,7 +273,7 @@ class TestFunnelAnalyzer:
         result = await analyzer.get_funnel_summary(broker_a.id)
 
         # Only qualified + site_visit count (not new)
-        assert result["estimated_pipeline_value_estimate"] == 8_000_000.0
+        assert result["estimated_pipeline_value_estimate"] is None
 
     @pytest.mark.asyncio
     async def test_overall_conversion_rate_is_none_with_zero_leads(self, db_session, broker_a):
@@ -514,56 +516,40 @@ class TestLearningLoopSummary:
 class TestSnapshotService:
 
     @pytest.mark.asyncio
-    async def test_capture_creates_snapshot(self, db_session, broker_a):
-        analyzer = FunnelAnalyzer(db_session, actor_id=broker_a.id)
-        svc = SnapshotService(db_session, analyzer, actor_id=broker_a.id)
-
-        snap = await svc.capture(broker_a.id, period_type="DAILY")
-        await db_session.flush()
-
-        assert snap.id is not None
-        assert snap.organization_id == broker_a.id
-        assert snap.period_type == "DAILY"
+    async def test_capture_unavailable_without_provenance(self, db_session, broker_a):
+        svc = SnapshotService(db_session, FunnelAnalyzer(db_session, actor_id=broker_a.id), actor_id=broker_a.id)
+        with pytest.raises(HTTPException) as error:
+            await svc.capture(broker_a.id)
+        assert error.value.status_code == 503
+        assert await db_session.scalar(select(func.count(RevenueFunnelSnapshot.id))) == 0
 
     @pytest.mark.asyncio
-    async def test_capture_is_idempotent(self, db_session, broker_a):
-        """Capturing twice for the same org+date should upsert, not duplicate."""
-        analyzer = FunnelAnalyzer(db_session, actor_id=broker_a.id)
-        svc = SnapshotService(db_session, analyzer, actor_id=broker_a.id)
-
-        snap1 = await svc.capture(broker_a.id, period_type="DAILY")
-        await db_session.flush()
-        snap2 = await svc.capture(broker_a.id, period_type="DAILY")
-        await db_session.flush()
-
-        # Same primary key — idempotent upsert
-        assert snap1.id == snap2.id
+    async def test_repeated_capture_does_not_create_unproven_history(self, db_session, broker_a):
+        svc = SnapshotService(db_session, FunnelAnalyzer(db_session, actor_id=broker_a.id), actor_id=broker_a.id)
+        for _ in range(2):
+            with pytest.raises(HTTPException) as error:
+                await svc.capture(broker_a.id)
+            assert error.value.status_code == 503
+        assert await db_session.scalar(select(func.count(RevenueFunnelSnapshot.id))) == 0
 
     @pytest.mark.asyncio
-    async def test_list_snapshots_returns_correct_count(self, db_session, broker_a):
-        analyzer = FunnelAnalyzer(db_session, actor_id=broker_a.id)
-        svc = SnapshotService(db_session, analyzer, actor_id=broker_a.id)
-
-        await svc.capture(broker_a.id, period_type="DAILY")
-        await db_session.flush()
-
-        snaps, total = await svc.list_snapshots(broker_a.id)
-        assert total == 1
-        assert len(snaps) == 1
+    async def test_list_unavailable_without_snapshot_provenance(self, db_session, broker_a):
+        svc = SnapshotService(db_session, FunnelAnalyzer(db_session, actor_id=broker_a.id), actor_id=broker_a.id)
+        with pytest.raises(HTTPException) as error:
+            await svc.list_snapshots(broker_a.id)
+        assert error.value.status_code == 503
+        assert error.value.headers['Cache-Control'] == 'no-store'
 
     @pytest.mark.asyncio
-    async def test_snapshot_reflects_current_lead_counts(self, db_session, broker_a):
-        await _make_lead(db_session, broker_a, pipeline_stage="new")
-        await _make_lead(db_session, broker_a, pipeline_stage="qualified")
-
-        analyzer = FunnelAnalyzer(db_session, actor_id=broker_a.id)
-        svc = SnapshotService(db_session, analyzer, actor_id=broker_a.id)
-        snap = await svc.capture(broker_a.id)
-        await db_session.flush()
-
-        assert snap.total_leads == 2
-        assert snap.leads_new == 1
-        assert snap.leads_qualified == 1
+    async def test_capture_does_not_change_canonical_contacts(self, db_session, broker_a):
+        rows = [await _make_lead(db_session, broker_a, pipeline_stage=stage) for stage in ['new', 'qualified']]
+        svc = SnapshotService(db_session, FunnelAnalyzer(db_session, actor_id=broker_a.id), actor_id=broker_a.id)
+        with pytest.raises(HTTPException) as error:
+            await svc.capture(broker_a.id)
+        assert error.value.status_code == 503
+        for row in rows:
+            await db_session.refresh(row)
+        assert [row.pipeline_stage for row in rows] == ['new', 'qualified']
 
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -667,23 +653,19 @@ class TestAPIContract:
         assert data["computation_method"] == "heuristic_aggregation_v1"
 
     @pytest.mark.asyncio
-    async def test_snapshot_capture_returns_201(self, client):
+    async def test_snapshot_capture_returns_unavailable(self, client):
         resp = await client.post(
             "/api/v1/revenue-intelligence/snapshots/capture",
             json={"period_type": "DAILY"},
         )
-        assert resp.status_code == 201
-        data = resp.json()
-        assert "id" in data
-        assert data["period_type"] == "DAILY"
+        assert resp.status_code == 503
+        assert resp.headers["cache-control"] == "no-store"
 
     @pytest.mark.asyncio
-    async def test_snapshot_list_returns_200(self, client):
+    async def test_snapshot_list_returns_unavailable(self, client):
         resp = await client.get("/api/v1/revenue-intelligence/snapshots")
-        assert resp.status_code == 200
-        data = resp.json()
-        assert "snapshots" in data
-        assert "total" in data
+        assert resp.status_code == 503
+        assert resp.headers["cache-control"] == "no-store"
 
     @pytest.mark.asyncio
     async def test_snapshot_invalid_period_type_returns_422(self, client):
@@ -751,11 +733,11 @@ class TestAPIContract:
         assert "total_agents" in data
 
     @pytest.mark.asyncio
-    async def test_recompute_endpoint_returns_200(self, client):
+    async def test_recompute_endpoint_unavailable_without_snapshot_provenance(self, client):
         resp = await client.post("/api/v1/revenue-intelligence/recompute", json={})
-        assert resp.status_code == 200
-        data = resp.json()
-        assert data["status"] == "success"
+        assert resp.status_code == 503
+        assert resp.headers["cache-control"] == "no-store"
+        assert "provenance" in resp.json()["detail"]
 
     @pytest.mark.asyncio
     async def test_lead_journey_not_found_returns_404(self, client):
@@ -880,7 +862,7 @@ class TestMultiMemberOrganizationScoping:
         funnel = await analyzer.get_funnel_summary(org_id)
 
         assert funnel["total_leads"] == 2
-        assert funnel["estimated_pipeline_value_estimate"] == 25_000_000
+        assert funnel["estimated_pipeline_value_estimate"] is None
         stage_map = {s["stage"]: s for s in funnel["stages"]}
         assert stage_map["qualified"]["count"] == 1
         assert stage_map["site_visit"]["count"] == 1
@@ -997,14 +979,14 @@ class TestAdversarialTenantIsolation:
         funnel_a = await analyzer.get_funnel_summary(fx["org_a"].id)
         assert funnel_a["total_leads"] == 2
         # This arithmetic fixture includes only the explicit qualified lead; not its NULL personal neighbour.
-        assert funnel_a["estimated_pipeline_value_estimate"] == 10_000_000
+        assert funnel_a["estimated_pipeline_value_estimate"] is None
         # Confirmed revenue must be 1M from deal_a, NOT including deal_b's 10M
-        assert funnel_a["confirmed_revenue"] == 1_000_000
+        assert funnel_a["confirmed_revenue"] is None
 
         # Org B includes its two explicitly tagged contacts, including cross-assigned; personal NULL is excluded.
         funnel_b = await FunnelAnalyzer(db_session, actor_id=fx["broker_b1"].id).get_funnel_summary(fx["org_b"].id)
         assert funnel_b["total_leads"] == 2
-        assert funnel_b["confirmed_revenue"] == 10_000_000
+        assert funnel_b["confirmed_revenue"] is None
 
     @pytest.mark.asyncio
     async def test_attribution_scoping_never_leaks_competitor_sources(self, db_session, multi_tenant_fixture):

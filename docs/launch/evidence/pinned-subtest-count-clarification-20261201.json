@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-01",
+  "observations": [
+    {
+      "label": "pinned-revenue-availability-20261201",
+      "suite_reported_tests": 258,
+      "physical_testcase_elements": 104,
+      "failure_elements": 0,
+      "error_elements": 0,
+      "skipped_elements": 0
+    },
+    {
+      "label": "pinned-canonical-report-scope-20261201",
+      "suite_reported_tests": 220,
+      "physical_testcase_elements": 93,
+      "failure_elements": 0,
+      "error_elements": 0,
+      "skipped_elements": 0
+    },
+    {
+      "label": "pinned-contact-postgres-20261130",
+      "suite_reported_tests": 120,
+      "physical_testcase_elements": 61,
+      "failure_elements": 0,
+      "error_elements": 0,
+      "skipped_elements": 0
+    }
+  ],
+  "clarification": "Suite-level JUnit counts can include reported subtests while passed subtests lack standalone testcase nodes. Method, subtest outcome and physical XML element counts are separate. Prior prose calling aggregate suite counts XML records was imprecise; raw artifacts retained. No application pass promoted."
+}

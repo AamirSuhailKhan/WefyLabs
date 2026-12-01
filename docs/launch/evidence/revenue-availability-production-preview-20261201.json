@@ -1,0 +1,41 @@
+{
+  "status": "COMPLETED_PRE_CONTRAST_REVIEW",
+  "web_api_only": true,
+  "production_build_requested": true,
+  "source_identity": {
+    "commit_sha": "5b3552e5bf1c915bc803bc8ef54481817c5156c3",
+    "source_sha256": "92238c198f1d9dc5c5dec8a4ca975999fa8d0ee1af192ea9acad19e5506eb648",
+    "run_at_utc": "2026-12-01T12:16:41.358461+00:00"
+  },
+  "scope": "Owned frozen local API/frontend preview; synthetic seed only; no worker/pump, provider or shipping acceptance.",
+  "frozen_web_files_compared": 273,
+  "frozen_web_files_match_current": true,
+  "mismatched_web_paths": [],
+  "checks_frontend_source_sha256": "2dc262fc8d9f6b614136b2c6b0b5fec9345cad5c035932ce8b57ae9a563fb572",
+  "launcher_exit_code": 0,
+  "observed_processes": [
+    {
+      "name": "api",
+      "pid": 24184,
+      "created": 1796127498.7375813
+    },
+    {
+      "name": "web",
+      "pid": 28608,
+      "created": 1796127498.766044
+    }
+  ],
+  "process_names": [
+    "api",
+    "web"
+  ],
+  "worker_or_pump_started": false,
+  "build_log_sha256": "771d5ee0dedfb36e3d2b9abc237b220d18f917597217d8b92614a8f3cd73c72a",
+  "frozen_frontend_identity_sha256": "2dc262fc8d9f6b614136b2c6b0b5fec9345cad5c035932ce8b57ae9a563fb572",
+  "frontend_matches_check_snapshot": true,
+  "browser_successful": true,
+  "owned_processes_gone": true,
+  "temporary_source_removed": true,
+  "visual_review": "Four screenshots inspected. Availability screen fits desktop/mobile. Main monetary and recorded-status widgets remain truthful; secondary text needs contrast improvement.",
+  "local_ignored_build_log_file": "revenue-availability-build-initial-20261201.log"
+}

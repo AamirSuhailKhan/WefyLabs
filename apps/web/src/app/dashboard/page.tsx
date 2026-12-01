@@ -20,7 +20,6 @@ export default function DashboardPage() {
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   const [viewMode, setViewMode] = useState<'command_center' | 'autopilot' | 'followup_queue' | 'kanban' | 'table'>('command_center');
   const [ccSummary, setCcSummary] = useState<any>(null);
-  const [revenueOverview, setRevenueOverview] = useState<any>(null);
 
   const [selectedLeadId, setSelectedLeadId] = useState<string | null>(null);
   const [isDrawerOpen, setIsDrawerOpen] = useState<boolean>(false);
@@ -34,10 +33,9 @@ export default function DashboardPage() {
   const fetchLeads = async () => {
     setLoading(true);
     try {
-      const [leadsRes, ccRes, revRes] = await Promise.allSettled([
+      const [leadsRes, ccRes] = await Promise.allSettled([
         api.getLeads(),
-        api.commandCenter.getData().catch(() => null),
-        api.revenueIntelligence.getOverview().catch(() => null)
+        api.commandCenter.getData().catch(() => null)
       ]);
 
       if (leadsRes.status === 'fulfilled' && leadsRes.value) {
@@ -46,9 +44,6 @@ export default function DashboardPage() {
       if (ccRes.status === 'fulfilled' && ccRes.value) {
         const payload = (ccRes.value as any)?.data ?? ccRes.value;
         setCcSummary(payload?.summary || null);
-      }
-      if (revRes.status === 'fulfilled' && revRes.value) {
-        setRevenueOverview(revRes.value);
       }
     } catch (e) {
       console.error('Error fetching dashboard data:', e);
@@ -105,7 +100,6 @@ export default function DashboardPage() {
   const overdueFollowups = ccSummary?.followup_overdue ?? 0;
   const todayScheduled = ccSummary?.today_scheduled_events ?? 0;
   const hotLeadsCount = ccSummary?.active_hot_leads ?? leads.filter(l => l.score === 'hot').length;
-  const revenueAtRisk = revenueOverview?.revenue_at_risk_estimate;
 
   return (
     <PageContainer>
@@ -156,11 +150,7 @@ export default function DashboardPage() {
                   <span>🔥 {hotLeadsCount} Hot Inquiries</span>
                 </div>
 
-                {revenueAtRisk !== undefined && revenueAtRisk !== null && revenueAtRisk > 0 && (
-                  <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-bold font-mono">
-                    <span>Risk: AED {Number(revenueAtRisk).toLocaleString()}</span>
-                  </div>
-                )}
+
               </div>
             </div>
           </div>

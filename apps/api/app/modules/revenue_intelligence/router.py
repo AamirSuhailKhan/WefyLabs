@@ -117,7 +117,7 @@ def _snap_to_dto(snap) -> dict:
 @router.get(
     "/funnel",
     response_model=FunnelSummaryDTO,
-    summary="Revenue Funnel Summary",
+    summary="Recorded Contact Status Counts",
     description=(
         "Stage-by-stage lead counts and conversion rates for the authenticated organisation. "
         "All conversion rates are computed from real data — if a stage has zero leads, "
@@ -368,7 +368,7 @@ async def get_opportunities_summary(
 @router.post(
     "/recompute",
     summary="Recompute Derived Revenue Intelligence",
-    description="Triggers deterministic recomputation of funnel metrics, snapshots, and leakage events.",
+    description="Unavailable until historical record provenance and retention are established.",
 )
 async def recompute_intelligence(
     db: AsyncSession = Depends(get_db),
@@ -404,9 +404,8 @@ async def recompute_intelligence(
     status_code=status.HTTP_201_CREATED,
     summary="Capture Funnel Snapshot",
     description=(
-        "Captures the current funnel state as a RevenueFunnelSnapshot. "
-        "Idempotent: if a snapshot for today already exists, it is refreshed. "
-        "Returns 201 for both create and update."
+        "Unavailable until historical record provenance and retention are established. "
+        "Existing snapshot rows are neither exposed nor rewritten."
     ),
 )
 @router.post(
@@ -451,7 +450,7 @@ async def capture_snapshot(
     "/snapshots",
     response_model=SnapshotListDTO,
     summary="List Funnel Snapshots",
-    description="Returns historical funnel snapshots for trend analysis. Ordered newest first.",
+    description="Unavailable until historical record provenance and retention are established.",
 )
 async def list_snapshots(
     period_type: Optional[str] = Query(None, description="Filter by DAILY | WEEKLY | MONTHLY"),
@@ -537,8 +536,8 @@ async def get_leakage_items(
 @router.get(
     "/data-quality",
     response_model=DataQualityReportDTO,
-    summary="Data Quality & Completeness Audit",
-    description="Audits data completeness across leads, deals, meetings, and opportunities to score data health.",
+    summary="Recorded Field Presence",
+    description="Counts selected recorded lead/deal fields. Presence does not certify accuracy, receipt evidence or data quality; health and severity are unavailable.",
 )
 async def get_data_quality(
     db: AsyncSession = Depends(get_db),

@@ -3451,7 +3451,7 @@ export const customerIntelligenceApi = {
 export interface FunnelStageDTO {
   stage: string;
   count: number;
-  conversion_rate_pct: number | null;
+  conversion_rate_pct: null;
 }
 
 export interface FunnelSummaryDTO {
@@ -3460,10 +3460,13 @@ export interface FunnelSummaryDTO {
   date_to?: string | null;
   total_leads: number;
   stages: FunnelStageDTO[];
-  overall_conversion_rate_pct: number | null;
+  overall_conversion_rate_pct: null;
   active_opportunities: number;
-  estimated_pipeline_value_estimate: number | null;
-  confirmed_revenue: number | null;
+  evidence_status: "RECORDED_UNVERIFIED";
+  financial_evidence_status: "UNAVAILABLE";
+  conversion_evidence_status: "UNAVAILABLE";
+  estimated_pipeline_value_estimate: null;
+  confirmed_revenue: null;
 }
 
 export interface LeakageByStageDTO {
@@ -3603,13 +3606,15 @@ export interface DataQualityItemDTO {
   missing_count: number;
   total_count: number;
   coverage_pct: number | null;
-  severity: string;
+  severity: null;
   description: string;
 }
 
 export interface DataQualityReportDTO {
   organization_id: string;
-  data_health_score_pct: number;
+  data_health_score_pct: null;
+  evidence_status: "RECORDED_UNVERIFIED";
+  quality_evidence_status: "UNAVAILABLE";
   total_records_audited: number;
   issues: DataQualityItemDTO[];
   audited_at: string;

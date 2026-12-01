@@ -24,7 +24,7 @@ from sqlalchemy import select, func, and_, or_, case, distinct, String, cast
 
 from app.modules.revenue_intelligence.access import WorkspaceReport, require_report
 from app.models.lead import Lead
-from app.infrastructure.security.lead_read_access import organization_filter, require_lead
+from app.infrastructure.security.lead_read_access import organization_filter, require_lead, denied
 from app.infrastructure.security.tenant_scope import tenant_owned
 from app.models.revenue_autopilot_models import RevenueOpportunity, RevenueFeedbackLog
 from app.models.calendar_models import SchedulingMeeting, Viewing
@@ -190,28 +190,18 @@ class FunnelAnalyzer(WorkspaceReport):
 
         # Build ordered stage list
         stages_out = []
-        for i, stage_name in enumerate(FUNNEL_STAGE_ORDER):
-            count = stage_map.get(stage_name, 0)
-            # Conversion rate = leads in next stage / leads in this stage
-            if i + 1 < len(FUNNEL_STAGE_ORDER):
-                next_count = stage_map.get(FUNNEL_STAGE_ORDER[i + 1], 0)
-                rate = _safe_rate(next_count, count)
-            else:
-                rate = None  # last stage has no "next"
+        for stage_name in FUNNEL_STAGE_ORDER:
             stages_out.append({
                 "stage": stage_name,
-                "count": count,
-                "conversion_rate_pct": rate,
+                "count": stage_map.get(stage_name, 0),
+                # Current status counts are not transitions in a defined cohort.
+                "conversion_rate_pct": None,
             })
 
         # Also include any non-standard stages present in data (e.g. "lost")
         for stage_name, cnt in stage_map.items():
             if stage_name not in FUNNEL_STAGE_ORDER:
                 stages_out.append({"stage": stage_name, "count": cnt, "conversion_rate_pct": None})
-
-        # Overall conversion rate: new → converted
-        converted = stage_map.get("converted", 0)
-        overall_rate = _safe_rate(converted, total_leads)
 
         # Active opportunities
         opp_q = await self.db.execute(
@@ -225,43 +215,21 @@ class FunnelAnalyzer(WorkspaceReport):
         )
         active_opps = opp_q.scalar() or 0
 
-        # Estimated pipeline value: sum of budget_max for leads in qualified+
-        pipeline_stages = ["qualified", "site_visit", "negotiation"]
-        pv_q = await self.db.execute(
-            select(func.sum(Lead.budget_max))
-            .where(
-                and_(
-                    _lead_scope_filter(organization_id, actor_id),
-                    Lead.deleted_at.is_(None),
-                    Lead.pipeline_stage.in_(pipeline_stages),
-                    Lead.budget_max.isnot(None),
-                )
-            )
-        )
-        estimated_pipeline = pv_q.scalar()  # None if no rows
-
-        # Confirmed revenue: sum of estimated_commission_amount from completed deals
-        rev_q = await self.db.execute(
-            select(func.sum(DealTransaction.estimated_commission_amount))
-            .where(
-                and_(
-                    _deal_scope_filter(organization_id, actor_id),
-                    DealTransaction.current_stage == "commission_received",
-                )
-            )
-        )
-        confirmed_revenue = rev_q.scalar()  # None if no deals
-
+        # Budgets have no valuation/FX contract; estimated commissions and stage
+        # labels do not establish reconciled receipts. Do not aggregate them.
         return {
             "organization_id": str(organization_id),
             "date_from": _iso(date_from),
             "date_to": _iso(date_to),
             "total_leads": total_leads,
             "stages": stages_out,
-            "overall_conversion_rate_pct": overall_rate,
+            "overall_conversion_rate_pct": None,
             "active_opportunities": active_opps,
-            "estimated_pipeline_value_estimate": float(estimated_pipeline) if estimated_pipeline else None,
-            "confirmed_revenue": float(confirmed_revenue) if confirmed_revenue else None,
+            "estimated_pipeline_value_estimate": None,
+            "confirmed_revenue": None,
+            "evidence_status": "RECORDED_UNVERIFIED",
+            "financial_evidence_status": "UNAVAILABLE",
+            "conversion_evidence_status": "UNAVAILABLE",
         }
 
 
@@ -988,115 +956,24 @@ class LearningLoopSummary(WorkspaceReport):
 # ──────────────────────────────────────────────────────────────────────────────
 
 class SnapshotService(WorkspaceReport):
-    """
-    Captures the current funnel state as a RevenueFunnelSnapshot row.
-    Idempotent: upserts by (organization_id, snapshot_date, period_type).
-    """
+    """Withhold legacy snapshots until record provenance and retention are defined."""
 
     def __init__(self, db: AsyncSession, funnel_analyzer: FunnelAnalyzer, *, actor_id=None):
         super().__init__(db, actor_id=actor_id)
         self.analyzer = funnel_analyzer
 
-    async def capture(
-        self,
-        organization_id: uuid.UUID,
-        period_type: str = "DAILY",
-    ) -> RevenueFunnelSnapshot:
-        organization_id, _ = await self._require_report(organization_id)
-        now = datetime.now(timezone.utc)
-        snapshot_date = now.replace(hour=0, minute=0, second=0, microsecond=0)
+    async def capture(self, organization_id: uuid.UUID, period_type: str = "DAILY") -> RevenueFunnelSnapshot:
+        await self._require_report(organization_id)
+        raise denied(503, "Revenue snapshots unavailable: record provenance and retention are not established.")
 
-        existing_q = await self.db.execute(
-            select(RevenueFunnelSnapshot).where(
-                and_(
-                    RevenueFunnelSnapshot.organization_id == _as_uuid(organization_id),
-                    RevenueFunnelSnapshot.snapshot_date == snapshot_date,
-                    RevenueFunnelSnapshot.period_type == period_type,
-                )
-            )
-        )
-        existing = existing_q.scalar_one_or_none()
+    async def list_snapshots(self, organization_id: uuid.UUID, period_type: Optional[str] = None,
+                             limit: int = 30) -> Tuple[List[RevenueFunnelSnapshot], int]:
+        await self._require_report(organization_id)
+        raise denied(503, "Revenue snapshots unavailable: record provenance and retention are not established.")
 
-        summary = await self.analyzer.get_funnel_summary(organization_id)
-
-        stage_map = {s["stage"]: s["count"] for s in summary["stages"]}
-        metrics = {
-            "stages": summary["stages"],
-            "overall_conversion_rate_pct": summary["overall_conversion_rate_pct"],
-            "computed_at": now.isoformat(),
-        }
-
-        if existing:
-            existing.total_leads = summary["total_leads"]
-            existing.leads_new = stage_map.get("new", 0)
-            existing.leads_contacted = stage_map.get("contacted", 0)
-            existing.leads_qualified = stage_map.get("qualified", 0)
-            existing.leads_site_visit = stage_map.get("site_visit", 0)
-            existing.leads_negotiation = stage_map.get("negotiation", 0)
-            existing.leads_converted = stage_map.get("converted", 0)
-            existing.leads_lost = stage_map.get("lost", 0)
-            existing.active_opportunities = summary["active_opportunities"]
-            existing.estimated_pipeline_value = summary["estimated_pipeline_value_estimate"]
-            existing.confirmed_revenue = summary["confirmed_revenue"]
-            existing.metrics = metrics
-            existing.updated_at = now
-            await self.db.flush()
-            return existing
-
-        snap = RevenueFunnelSnapshot(
-            id=uuid.uuid4(),
-            organization_id=organization_id,
-            period_type=period_type,
-            snapshot_date=snapshot_date,
-            total_leads=summary["total_leads"],
-            leads_new=stage_map.get("new", 0),
-            leads_contacted=stage_map.get("contacted", 0),
-            leads_qualified=stage_map.get("qualified", 0),
-            leads_site_visit=stage_map.get("site_visit", 0),
-            leads_negotiation=stage_map.get("negotiation", 0),
-            leads_converted=stage_map.get("converted", 0),
-            leads_lost=stage_map.get("lost", 0),
-            active_opportunities=summary["active_opportunities"],
-            estimated_pipeline_value=summary["estimated_pipeline_value_estimate"],
-            confirmed_revenue=summary["confirmed_revenue"],
-            metrics=metrics,
-        )
-        self.db.add(snap)
-        await self.db.flush()
-        return snap
-
-    async def list_snapshots(
-        self,
-        organization_id: uuid.UUID,
-        period_type: Optional[str] = None,
-        limit: int = 30,
-    ) -> Tuple[List[RevenueFunnelSnapshot], int]:
-        organization_id, _ = await self._require_report(organization_id)
-        filters = [RevenueFunnelSnapshot.organization_id == _as_uuid(organization_id)]
-        if period_type:
-            filters.append(RevenueFunnelSnapshot.period_type == period_type)
-
-        count_q = await self.db.execute(
-            select(func.count(RevenueFunnelSnapshot.id)).where(and_(*filters))
-        )
-        total = count_q.scalar() or 0
-
-        rows_q = await self.db.execute(
-            select(RevenueFunnelSnapshot)
-            .where(and_(*filters))
-            .order_by(RevenueFunnelSnapshot.snapshot_date.desc())
-            .limit(limit)
-        )
-        rows = rows_q.scalars().all()
-        return list(rows), total
-
-
-# ──────────────────────────────────────────────────────────────────────────────
-# 7. DataQualityAnalyzer
-# ──────────────────────────────────────────────────────────────────────────────
 
 class DataQualityAnalyzer(WorkspaceReport):
-    """Audits data completeness across leads, opportunities, meetings, and deals."""
+    """Observe selected lead/deal field presence, without a quality certification."""
 
     def __init__(self, db: AsyncSession, *, actor_id=None):
         super().__init__(db, actor_id=actor_id)
@@ -1128,17 +1005,8 @@ class DataQualityAnalyzer(WorkspaceReport):
         total_deals = d_row.total or 0
         missing_comm = int(d_row.missing_comm or 0)
 
-        visits_q = await self.db.execute(
-            select(
-                func.count(SchedulingMeeting.id).label("total"),
-                func.sum(case((and_(SchedulingMeeting.start_utc <= now, SchedulingMeeting.status == "scheduled"), 1), else_=0)).label("missing_outcome"),
-            ).where(and_(_meeting_scope_filter(organization_id, actor_id), SchedulingMeeting.meeting_type == "site_visit"))
-        )
-        v_row = visits_q.one()
-        total_visits = v_row.total or 0
-        missing_outcome = int(v_row.missing_outcome or 0)
-
-        total_audited = total_leads + total_deals + total_visits
+        # Field presence does not establish physical attendance or verified outcomes.
+        total_audited = total_leads + total_deals
         issues = []
 
         if total_leads > 0:
@@ -1148,8 +1016,8 @@ class DataQualityAnalyzer(WorkspaceReport):
                 "missing_count": missing_source,
                 "total_count": total_leads,
                 "coverage_pct": cov_src,
-                "severity": "MEDIUM" if (cov_src or 100) < 80 else "LOW",
-                "description": "Leads acquired without identifiable source attribution channel.",
+                "severity": None,
+                "description": "Recorded source field is absent or marked unknown; source accuracy is unverified.",
             })
             cov_bud = _safe_rate(total_leads - missing_budget, total_leads)
             issues.append({
@@ -1157,8 +1025,8 @@ class DataQualityAnalyzer(WorkspaceReport):
                 "missing_count": missing_budget,
                 "total_count": total_leads,
                 "coverage_pct": cov_bud,
-                "severity": "HIGH" if (cov_bud or 100) < 70 else "MEDIUM",
-                "description": "Leads with undefined budget maximum inhibiting pipeline valuation.",
+                "severity": None,
+                "description": "Recorded budget maximum field is absent; budget validity and currency are unverified.",
             })
             cov_time = _safe_rate(total_leads - missing_timeline, total_leads)
             issues.append({
@@ -1166,7 +1034,7 @@ class DataQualityAnalyzer(WorkspaceReport):
                 "missing_count": missing_timeline,
                 "total_count": total_leads,
                 "coverage_pct": cov_time,
-                "severity": "LOW",
+                "severity": None,
                 "description": "Leads without recorded purchasing horizon.",
             })
 
@@ -1177,30 +1045,15 @@ class DataQualityAnalyzer(WorkspaceReport):
                 "missing_count": missing_comm,
                 "total_count": total_deals,
                 "coverage_pct": cov_comm,
-                "severity": "CRITICAL" if (cov_comm or 100) < 90 else "LOW",
-                "description": "Transactions lacking confirmed commission amount.",
+                "severity": None,
+                "description": "Recorded estimated commission field is absent; present values do not verify receipts.",
             })
-
-        if total_visits > 0:
-            cov_out = _safe_rate(total_visits - missing_outcome, total_visits)
-            issues.append({
-                "metric": "site_visits_missing_outcomes",
-                "missing_count": missing_outcome,
-                "total_count": total_visits,
-                "coverage_pct": cov_out,
-                "severity": "HIGH" if (cov_out or 100) < 80 else "LOW",
-                "description": "Past site visits still marked as scheduled without outcome recording.",
-            })
-
-        if issues:
-            coverages = [iss["coverage_pct"] for iss in issues if iss["coverage_pct"] is not None]
-            health = round(sum(coverages) / len(coverages), 1) if coverages else 100.0
-        else:
-            health = 100.0
 
         return {
             "organization_id": str(organization_id),
-            "data_health_score_pct": health,
+            "data_health_score_pct": None,
+            "evidence_status": "RECORDED_UNVERIFIED",
+            "quality_evidence_status": "UNAVAILABLE",
             "total_records_audited": total_audited,
             "issues": issues,
             "audited_at": now.isoformat(),

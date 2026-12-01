@@ -35,10 +35,10 @@ class RevenueAggregateAccessTests(unittest.IsolatedAsyncioTestCase):
         member=await self.f.db.get(OrganizationMember,(self.f.org_a,self.f.a));member.role='agent'
         await self.f.db.commit()
 
-    async def test_owner_snapshot_control_excludes_foreign_workspace(self):
+    async def test_owner_snapshot_availability_withholds_unproven_workspace_history(self):
         response=await self.f.client.get('/api/v1/revenue-intelligence/snapshots',headers=self.headers)
-        self.assertEqual(response.status_code,200,response.text)
-        self.assertIn('OWN_SNAPSHOT_CONTROL',response.text)
+        self.assertEqual(response.status_code,503,response.text)
+        self.assertNotIn('OWN_SNAPSHOT_CONTROL',response.text)
         self.assertNotIn('FOREIGN_SNAPSHOT_PRIVATE_SENTINEL',response.text)
 
     async def test_assigned_agent_cannot_read_workspace_snapshots(self):
@@ -83,7 +83,7 @@ class RevenueAggregateAccessTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_current_report_roles_are_checked_per_request(self):
         member=await self.f.db.get(OrganizationMember,(self.f.org_a,self.f.a))
-        for role,expected in [('admin',200),('manager',200),('agent',403),('read_only',403),('unknown_role',403)]:
+        for role,expected in [('admin',503),('manager',503),('agent',403),('read_only',403),('unknown_role',403)]:
             member.role=role;await self.f.db.commit()
             with self.subTest(role=role):
                 response=await self.f.client.get('/api/v1/revenue-intelligence/snapshots',headers=self.headers)
@@ -91,14 +91,17 @@ class RevenueAggregateAccessTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_bound_service_rechecks_role_and_membership(self):
         svc=RevenueIntelligenceService(self.f.db,actor_id=self.f.a)
-        rows,total=await svc.snapshots.list_snapshots(self.f.org_a)
-        self.assertEqual(total,1);self.assertEqual(rows[0].id,self.snapshot_id)
+        with self.assertRaises(HTTPException) as unavailable:
+            await svc.snapshots.list_snapshots(self.f.org_a)
+        self.assertEqual(unavailable.exception.status_code,503)
         member=await self.f.db.get(OrganizationMember,(self.f.org_a,self.f.a));member.role='agent'
         await self.f.db.commit()
         with self.assertRaises(HTTPException) as error:await svc.snapshots.list_snapshots(self.f.org_a)
         self.assertEqual(error.exception.status_code,403)
         member.role='owner';await self.f.db.commit()
-        self.assertEqual((await svc.snapshots.list_snapshots(self.f.org_a))[1],1)
+        with self.assertRaises(HTTPException) as unavailable:
+            await svc.snapshots.list_snapshots(self.f.org_a)
+        self.assertEqual(unavailable.exception.status_code,503)
         await self.f.db.delete(member);await self.f.db.commit()
         with self.assertRaises(HTTPException) as error:await svc.snapshots.list_snapshots(self.f.org_a)
         self.assertEqual(error.exception.status_code,403)
@@ -144,8 +147,11 @@ class RevenueAggregateAccessTests(unittest.IsolatedAsyncioTestCase):
         svc=RevenueIntelligenceService(self.f.db,actor_id=self.f.b)
         with self.assertRaises(HTTPException) as error:await svc.snapshots.list_snapshots(self.f.org_a)
         self.assertEqual(error.exception.status_code,403)
-        rows,total=await svc.snapshots.list_snapshots(self.f.org_b)
-        self.assertEqual(total,1);self.assertEqual(rows[0].metrics['recorded_note'],'FOREIGN_SNAPSHOT_PRIVATE_SENTINEL')
+        own=await svc.funnel.get_funnel_summary(self.f.org_b)
+        self.assertEqual(own['organization_id'],str(self.f.org_b))
+        with self.assertRaises(HTTPException) as unavailable:
+            await svc.snapshots.list_snapshots(self.f.org_b)
+        self.assertEqual(unavailable.exception.status_code,503)
 
     async def test_property_report_does_not_read_foreign_or_deleted_property(self):
         deleted=uuid.uuid4()

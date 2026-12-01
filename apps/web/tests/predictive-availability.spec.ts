@@ -70,3 +70,33 @@ describe('Unvalidated prediction availability', () => {
     assert.doesNotMatch(html, /Projected Revenue|Pipeline Health|Revenue Forecast/);
   });
 });
+
+
+describe('Recorded revenue availability in actual components', () => {
+  it('renders unavailable advanced reports with recorded results reachable', () => {
+    const Page = load('app/dashboard/revenue-intelligence/page.tsx', 'default');
+    const html = renderToStaticMarkup(React.createElement(Page));
+    assert.match(html, /Revenue reports unavailable/);
+    assert.match(html, /href="\/dashboard\/recovery\/results"/);
+    assert.doesNotMatch(html, /100%|Verified Realized Income|Overall Win Rate|Recompute/);
+  });
+  it('does not aggregate mixed-currency contact budgets into a pipeline amount or AI rate', () => {
+    const Cards = load('components/dashboard/StatsCards.tsx', 'default');
+    const leads = [
+      {id:'synthetic-usd',score:'hot',status:'converted',budget_max:100000,budget_currency:'USD'},
+      {id:'synthetic-inr',score:'warm',status:'qualified',budget_max:100000,budget_currency:'INR'},
+    ];
+    const html = renderToStaticMarkup(React.createElement(Cards, {leads}));
+    assert.match(html, /PIPELINE AMOUNT/);
+    assert.match(html, /Unavailable/);
+    assert.match(html, /Recorded statuses; outcomes unverified/);
+    assert.doesNotMatch(html, /200,000|200000|\u20b9|AI QUALIFICATION|auto-qualified|READY NOW/);
+  });
+  it('does not turn an empty contact set into zero currency or a qualification rate', () => {
+    const Cards = load('components/dashboard/StatsCards.tsx', 'default');
+    const html = renderToStaticMarkup(React.createElement(Cards, {leads:[]}));
+    assert.match(html, /LOADED CONTACTS/);
+    assert.match(html, /Unavailable/);
+    assert.doesNotMatch(html, /\u20b9|AED|INR|AI QUALIFICATION|auto-qualified|100%/);
+  });
+});

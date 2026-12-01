@@ -345,7 +345,7 @@ TOOLS: List[ToolDefinition] = [
     ),
     ToolDefinition(
         name="get_funnel_metrics",
-        description="Get stage-by-stage counts, conversion rates, and pipeline values for the revenue funnel.",
+        description="Get scoped current recorded contact status counts. Conversion and financial metrics are unavailable; source verification is not established.",
         parameters={"type": "object", "properties": {}, "required": []},
         handler_key="get_funnel_metrics",
     ),
@@ -381,7 +381,7 @@ TOOLS: List[ToolDefinition] = [
     ),
     ToolDefinition(
         name="get_data_quality",
-        description="Get data health score and audit of missing sources, budgets, or outcomes.",
+        description="Get selected recorded lead/deal field-presence counts. Data health, severity and source verification are unavailable.",
         parameters={"type": "object", "properties": {}, "required": []},
         handler_key="get_data_quality",
     ),

@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-01",
+  "status": "BROWSER_COLOR_CONTRAST_FAILURE",
+  "launcher_exit_code": 0,
+  "web_api_only": true,
+  "process_names": [
+    "api",
+    "web"
+  ],
+  "observed_processes": [
+    {
+      "name": "api",
+      "pid": 18044,
+      "created": 1796127777.0780296
+    },
+    {
+      "name": "web",
+      "pid": 26664,
+      "created": 1796127777.0944715
+    }
+  ],
+  "source_identity": {
+    "commit_sha": "5b3552e5bf1c915bc803bc8ef54481817c5156c3",
+    "source_sha256": "2ff2204e15f6c9097dc681c0590ff2284c822ed6c5dd8efb46c512c705643708",
+    "run_at_utc": "2026-12-01T12:21:28.960675+00:00"
+  },
+  "frozen_frontend_identity_sha256": "f7df8d8ed06d1719e9f406ae83d57ac672eb708c466a681d2caf981f8fdfa0bb",
+  "frozen_web_files_compared": 273,
+  "frozen_web_files_match_current": true,
+  "mismatched_paths": [],
+  "production_build_log_sha256": "a3f07d59e7a66a45380a019d93467ed669556763c8db00d55df871013e3812b1",
+  "final_specs": {
+    "exit_code": 0,
+    "duration_seconds": 1.93,
+    "log_file": "revenue-availability-final-specs-20261201.log"
+  },
+  "scope": "Owned frozen production API/frontend; actual synthetic auth, no worker/pump or live provider. Final Next build also completes lint/type validation. Full manual accessibility/shipping acceptance OPEN.",
+  "browser_successful": false,
+  "local_ignored_build_log_file": "revenue-availability-build-contrast-20261201.log",
+  "failure": "Main widget SLA secondary text opacity yields4.04contrast against4.5required; raw failed browser and diagnostic artifacts retained.",
+  "owned_processes_gone": true,
+  "temporary_source_removed": true
+}

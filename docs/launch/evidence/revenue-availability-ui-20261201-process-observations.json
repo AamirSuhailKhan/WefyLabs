@@ -1,0 +1,35 @@
+{
+  "observed": [
+    {
+      "pid": 836,
+      "created": 1796127322.9079976
+    },
+    {
+      "pid": 6460,
+      "created": 1796127355.5034611
+    },
+    {
+      "pid": 14980,
+      "created": 1796127355.7330313
+    },
+    {
+      "pid": 27508,
+      "created": 1796127355.9583547
+    },
+    {
+      "pid": 6688,
+      "created": 1796127356.0042267
+    },
+    {
+      "pid": 18564,
+      "created": 1796127322.7600791
+    }
+  ],
+  "limits": "Periodic observed PID-birth pairs only; not universal timeout or hard-parent cleanup proof.",
+  "temporary_roots": [
+    "C:\\Users\\aamir\\AppData\\Local\\Temp\\wefylabs-v6-web-nyr169dq"
+  ],
+  "surviving_observed": [],
+  "observed_cleanup_verified": true,
+  "temporary_roots_absent": true
+}

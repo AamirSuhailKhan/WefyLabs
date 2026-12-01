@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-01",
+  "status": "COMPLETED",
+  "launcher_exit_code": 0,
+  "web_api_only": true,
+  "process_names": [
+    "api",
+    "web"
+  ],
+  "observed_processes": [
+    {
+      "name": "api",
+      "pid": 28600,
+      "created": 1796128068.65151
+    },
+    {
+      "name": "web",
+      "pid": 24148,
+      "created": 1796128068.6690953
+    }
+  ],
+  "source_identity": {
+    "commit_sha": "5b3552e5bf1c915bc803bc8ef54481817c5156c3",
+    "source_sha256": "350490e456d3d1570c13882c658b36d06889b22e3eb15e0f5eb5444760a9cd8d",
+    "run_at_utc": "2026-12-01T12:26:25.498124+00:00"
+  },
+  "frozen_frontend_identity_sha256": "1389871c942f39b6421ac90b2c1da792f023bdf474aa8accbca1f93356ef1d50",
+  "frozen_web_files_compared": 273,
+  "frozen_web_files_match_current": true,
+  "mismatched_paths": [],
+  "production_build_log_sha256": "ffc601ffad04cb3670354314e6fe77798e4af57ce64adf63395a45e1711683f4",
+  "specs": {
+    "exit_code": 0,
+    "duration_seconds": 2.05,
+    "log_file": "revenue-availability-verified-specs-20261201.log",
+    "total_specs": 141,
+    "passed": 141,
+    "failed": 0
+  },
+  "scope": "Final owned frozen production API/frontend; real synthetic session, no worker/pump/provider. Next build includes lint/type validation; full manual accessibility/shipping acceptance OPEN.",
+  "browser_successful": true,
+  "browser_checks": 23,
+  "accessibility_scopes": [
+    {
+      "scope": "Changed availability section only",
+      "violations": 0,
+      "incomplete": 0
+    },
+    {
+      "scope": "Revenue evidence widgets",
+      "violations": 0,
+      "incomplete": 0
+    },
+    {
+      "scope": "Recorded status widgets",
+      "violations": 0,
+      "incomplete": 0
+    }
+  ],
+  "local_ignored_build_log_file": "revenue-availability-build-verified-20261201.log",
+  "owned_processes_gone": true,
+  "temporary_source_removed": true,
+  "visual_review": "All four final screenshots inspected: readable unavailable desktop/mobile state and neutral monetary/recorded status widgets; no clipped or fabricated values observed. Not full manual accessibility.",
+  "successful": true
+}

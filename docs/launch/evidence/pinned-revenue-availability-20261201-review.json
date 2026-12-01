@@ -1,0 +1,49 @@
+{
+  "review_date": "2026-12-01",
+  "label": "pinned-revenue-availability-20261201",
+  "source_sha256": "49f4968038189f9f066de00350bc50b1e43a6baf3305976e8ba48bb3da8cef60",
+  "source_unchanged": true,
+  "current_source_matches": true,
+  "allowlisted_source_file_count": 1372,
+  "current_manifest_files_match": true,
+  "mismatched_paths": [],
+  "pytest": {
+    "tests": 258,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit_code": 0,
+    "selected_collected_tests": 104,
+    "terminal_outcome_counts": {
+      "warnings": 3,
+      "": 208,
+      "passed": 104,
+      "subtests passed": 154
+    },
+    "xml_test_count_includes_subtests": true
+  },
+  "locked_distributions": 108,
+  "pin_mismatches": {},
+  "owned_container_removed": true,
+  "temporary_source_cleanup": "REMOVED",
+  "xml_sha256": "35e94c189595bf84fc4b3b99841e8b0e63570175d88e61f6c6d0cbcf994e2368",
+  "limits": [
+    "Current focused native PG methods/subtests only; not full backend acceptance.",
+    "Cached dependency environment, not rebuilt shipping image; no live provider/payment/physical outcome.",
+    "Later CommandCenter contrast/text-size classes change frontend source only; final backend/fixture byte comparison recorded separately."
+  ],
+  "independent_xml_counts": {
+    "testcase_records": 104,
+    "failure_elements": 0,
+    "error_elements": 0,
+    "skipped_elements": 0
+  },
+  "review_phase": "Before later frontend-only contrast/text-size adjustments",
+  "count_interpretation": "104 selected methods;154 additional terminal subtest outcomes; JUnit suite tests=258 but104 physical testcase elements. Do not call258 standalone XML testcase records.",
+  "post_style_changed_paths": [],
+  "final_backend_fixture_manifest_files_match": true,
+  "backend_fixture_files_compared": 1371,
+  "global_source_after_frontend_styles": "e69f39709dc80cd75f517b0500200b2f405f8ffb6e050c47f51f81a9d6bc5eac",
+  "global_source_after_frontend_styles_matches_native": false,
+  "final_all_1372_allowlisted_files_match": true
+}

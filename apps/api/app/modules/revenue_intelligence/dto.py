@@ -21,38 +21,26 @@ from pydantic import BaseModel, Field, ConfigDict
 # ──────────────────────────────────────────────────────────────────────────────
 
 class FunnelStageDTO(BaseModel):
-    """Count and conversion rate for a single funnel stage."""
+    """Current recorded status count, without a validated transition cohort."""
     stage: str
     count: int
-    conversion_rate_pct: Optional[float] = Field(
-        None,
-        description=(
-            "Percentage of leads that advanced from this stage to the next. "
-            "Null when denominator is 0 (prevents division-by-zero fabrication)."
-        )
-    )
+    conversion_rate_pct: None = Field(None, deprecated=True)
 
 
 class FunnelSummaryDTO(BaseModel):
-    """Full funnel state — stage-by-stage counts and rates."""
+    """Scoped current record observations; financial and conversion evidence unavailable."""
     organization_id: str
     date_from: Optional[str] = None
     date_to: Optional[str] = None
     total_leads: int
     stages: List[FunnelStageDTO]
-    overall_conversion_rate_pct: Optional[float] = Field(
-        None,
-        description="Percentage of all leads that reached 'converted'. Null when total_leads=0."
-    )
     active_opportunities: int
-    estimated_pipeline_value_estimate: Optional[float] = Field(
-        None,
-        description="Sum of budget_max for active qualified+ leads. ESTIMATE — not a confirmed transaction value."
-    )
-    confirmed_revenue: Optional[float] = Field(
-        None,
-        description="Sum of estimated_commission_amount from completed deal_transactions."
-    )
+    evidence_status: Literal["RECORDED_UNVERIFIED"] = "RECORDED_UNVERIFIED"
+    financial_evidence_status: Literal["UNAVAILABLE"] = "UNAVAILABLE"
+    conversion_evidence_status: Literal["UNAVAILABLE"] = "UNAVAILABLE"
+    overall_conversion_rate_pct: None = Field(None, deprecated=True)
+    estimated_pipeline_value_estimate: None = Field(None, deprecated=True)
+    confirmed_revenue: None = Field(None, deprecated=True)
 
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -256,13 +244,15 @@ class DataQualityItemDTO(BaseModel):
     missing_count: int
     total_count: int
     coverage_pct: Optional[float]
-    severity: str  # CRITICAL | HIGH | MEDIUM | LOW
+    severity: None = Field(None, deprecated=True)
     description: str
 
 
 class DataQualityReportDTO(BaseModel):
     organization_id: str
-    data_health_score_pct: float
+    data_health_score_pct: None = Field(None, deprecated=True)
+    evidence_status: Literal["RECORDED_UNVERIFIED"] = "RECORDED_UNVERIFIED"
+    quality_evidence_status: Literal["UNAVAILABLE"] = "UNAVAILABLE"
     total_records_audited: int
     issues: List[DataQualityItemDTO]
     audited_at: str

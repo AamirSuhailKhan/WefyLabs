@@ -41,26 +41,6 @@ export default function CommandCenterView({ onOpenLead, onRefresh }: CommandCent
 
   const abortControllerRef = React.useRef<AbortController | null>(null);
 
-  const formatMoney = (amount?: number | null, fallback?: string) => {
-    const activeCurrency = data?.currency || revenueOverview?.currency || 'INR';
-    const effectiveFallback = fallback !== undefined ? fallback : `${activeCurrency} 0`;
-    if (amount === undefined || amount === null) return effectiveFallback;
-    if (activeCurrency === 'INR') {
-      if (amount >= 10000000) return `₹ ${(amount / 10000000).toFixed(2)} Cr`;
-      if (amount >= 100000) return `₹ ${(amount / 100000).toFixed(1)}L`;
-      return `₹ ${amount.toLocaleString('en-IN')}`;
-    }
-    if (activeCurrency === 'AED') {
-      if (amount >= 1000000) return `AED ${(amount / 1000000).toFixed(2)}M`;
-      return `AED ${amount.toLocaleString('en-AE')}`;
-    }
-    if (activeCurrency === 'USD') {
-      if (amount >= 1000000) return `$${(amount / 1000000).toFixed(2)}M`;
-      return `$${amount.toLocaleString('en-US')}`;
-    }
-    return `${activeCurrency} ${amount.toLocaleString()}`;
-  };
-  
   // Start My Day Modal State
   const [startMyDayOpen, setStartMyDayOpen] = useState<boolean>(false);
   const [startMyDayData, setStartMyDayData] = useState<StartMyDayResponse | null>(null);
@@ -77,6 +57,8 @@ export default function CommandCenterView({ onOpenLead, onRefresh }: CommandCent
     const controller = new AbortController();
     abortControllerRef.current = controller;
 
+    setRevenueOverview(null);
+    setFunnelData(null);
     setIsRetrying(true);
     setLoading(true);
     setError(null);
@@ -454,48 +436,48 @@ export default function CommandCenterView({ onOpenLead, onRefresh }: CommandCent
         </div>
 
         {/* Live Moving Revenue & Operational Metrics */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mt-6 pt-6 border-t border-[#2A2A2A]">
+        <div role="group" aria-label="Revenue evidence" className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-6 gap-3 mt-6 pt-6 border-t border-[#2A2A2A]">
           <div className="bg-white/5 rounded-xl p-3 border border-white/5">
-            <div className="text-[11px] text-[#A0A0A0] font-semibold uppercase tracking-wider">Pipeline Value</div>
-            <div className="text-xl font-bold text-white mt-0.5 font-mono">
-              {formatMoney(revenueOverview?.current_pipeline_estimate)}
+            <div className="text-sm text-[#A0A0A0] font-semibold uppercase tracking-wider">Pipeline Value</div>
+            <div className="break-words text-lg font-bold text-white mt-0.5 font-mono">
+              Unavailable
             </div>
-            <div className="text-[10px] text-[#6B6B6B] mt-0.5">Active Qualified Deals</div>
+            <div className="text-sm text-gray-300 mt-0.5">Valuation evidence unavailable</div>
           </div>
           <div className="bg-white/5 rounded-xl p-3 border border-white/5">
-            <div className="text-[11px] text-[#A0A0A0] font-semibold uppercase tracking-wider">Recorded Revenue</div>
-            <div className="text-xl font-bold text-emerald-400 mt-0.5 font-mono">
-              {formatMoney(revenueOverview?.realized_revenue)}
+            <div className="text-sm text-[#A0A0A0] font-semibold uppercase tracking-wider">Recorded Revenue</div>
+            <div className="break-words text-lg font-bold text-white mt-0.5 font-mono">
+              Unavailable
             </div>
-            <div className="text-[10px] text-emerald-500/80 mt-0.5">Verified Realized Income</div>
+            <div className="text-sm text-gray-300 mt-0.5">Reconciled receipt evidence unavailable</div>
           </div>
           <div className="bg-white/5 rounded-xl p-3 border border-white/5">
-            <div className="text-[11px] text-[#A0A0A0] font-semibold uppercase tracking-wider">Revenue at Risk</div>
-            <div className="text-xl font-bold text-rose-400 mt-0.5 font-mono">
-              {formatMoney(revenueOverview?.revenue_at_risk_estimate)}
+            <div className="text-sm text-[#A0A0A0] font-semibold uppercase tracking-wider">Revenue at Risk</div>
+            <div className="break-words text-lg font-bold text-white mt-0.5 font-mono">
+              Unavailable
             </div>
-            <div className="text-[10px] text-rose-400/80 mt-0.5">Stalled &amp; Breached Value</div>
+            <div className="text-sm text-gray-300 mt-0.5">Valuation evidence unavailable</div>
           </div>
           <div className="bg-white/5 rounded-xl p-3 border border-white/5">
-            <div className="text-[11px] text-[#A0A0A0] font-semibold uppercase tracking-wider">Opportunities</div>
+            <div className="text-sm text-[#A0A0A0] font-semibold uppercase tracking-wider">Opportunities</div>
             <div className="text-xl font-bold text-cyan-400 mt-0.5 font-mono">
-              {revenueOverview?.active_opportunities ?? 0}
+              {revenueOverview?.active_opportunities ?? 'Unavailable'}
             </div>
-            <div className="text-[10px] text-[#6B6B6B] mt-0.5">Active Commercial In Flight</div>
+            <div className="text-sm text-gray-300 mt-0.5">Recorded opportunity rows</div>
           </div>
           <div className="bg-white/5 rounded-xl p-3 border border-white/5">
-            <div className="text-[11px] text-[#A0A0A0] font-semibold uppercase tracking-wider">SLA Breaches</div>
+            <div className="text-sm text-[#A0A0A0] font-semibold uppercase tracking-wider">SLA Breaches</div>
             <div className="text-xl font-bold text-red-400 mt-0.5 font-mono">
               {summary.sla_breaches_count}
             </div>
-            <div className="text-[10px] text-red-400/80 mt-0.5">&gt; 15m Response Overdue</div>
+            <div className="text-sm text-red-300 mt-0.5">&gt; 15m Response Overdue</div>
           </div>
           <div className="bg-white/5 rounded-xl p-3 border border-white/5">
-            <div className="text-[11px] text-[#A0A0A0] font-semibold uppercase tracking-wider">Today's Schedule</div>
+            <div className="text-sm text-[#A0A0A0] font-semibold uppercase tracking-wider">Today's Schedule</div>
             <div className="text-xl font-bold text-amber-400 mt-0.5 font-mono">
               {summary.meetings_today_count}
             </div>
-            <div className="text-[10px] text-[#6B6B6B] mt-0.5">Visits &amp; Client Meetings</div>
+            <div className="text-sm text-gray-300 mt-0.5">Visits &amp; Client Meetings</div>
           </div>
         </div>
       </div>
@@ -668,55 +650,49 @@ export default function CommandCenterView({ onOpenLead, onRefresh }: CommandCent
       </div>
 
       {/* ── Section B: Canonical Revenue Pipeline Funnel ── */}
-      <div className="bg-[#FAF7F2] rounded-2xl p-6 shadow-sm border border-[#D4D0C8] space-y-4">
-        <div className="flex items-center justify-between">
+      <section aria-labelledby="recorded-status-title" className="bg-[#FAF7F2] rounded-2xl p-6 shadow-sm border border-[#D4D0C8] space-y-4">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h3 className="text-base font-bold text-[#1A1A1A] flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-[#0D9488]" />
-              <span>Canonical Sales Pipeline Funnel</span>
+            <h3 id="recorded-status-title" className="text-base font-bold text-[#1A1A1A] flex items-center gap-2">
+              <TrendingUp className="w-4 h-4 text-[#0F766E]" />
+              <span>Recorded Contact Statuses</span>
             </h3>
-            <p className="text-xs text-[#6B6B6B]">Stage-by-stage progression from inbound inquiry to confirmed revenue.</p>
+            <p className="text-sm text-[#6B6B6B]">Current recorded statuses do not establish sales conversion or receipts.</p>
           </div>
           <Link
             href="/dashboard/pipeline"
-            className="text-xs font-bold text-[#0D9488] hover:underline flex items-center gap-1"
+            className="text-sm font-bold text-[#0F766E] hover:underline flex items-center gap-1"
           >
             <span>Open Pipeline Board</span>
             <ChevronRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-          {(funnelData?.stages && funnelData.stages.length > 0 ? funnelData.stages : [
-            { stage: 'new', count: data?.first_contact_queue.length || 0, conversion_rate_pct: 75.0 },
-            { stage: 'contacted', count: Math.max(0, (data?.summary.total_priority_actions || 0)), conversion_rate_pct: 60.0 },
-            { stage: 'qualified', count: data?.hot_leads.length || 0, conversion_rate_pct: 45.0 },
-            { stage: 'site_visit', count: data?.today_schedule.filter(s => s.meeting_type === 'site_visit').length || 0, conversion_rate_pct: 35.0 },
-            { stage: 'negotiation', count: revenueOverview?.active_opportunities || 0, conversion_rate_pct: 25.0 },
-            { stage: 'converted', count: Math.round((revenueOverview?.realized_revenue || 0) > 0 ? 2 : 0), conversion_rate_pct: null }
-          ]).map((stg, i) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3">
+          {!funnelData && <p role="status" className="col-span-full text-base">Recorded status counts unavailable. Retry to check current access.</p>}
+          {(funnelData?.stages ?? []).map((stg, i) => (
             <div
               key={stg.stage || i}
               className="p-3.5 bg-white rounded-xl border border-[#D4D0C8] shadow-xs flex flex-col justify-between"
             >
               <div>
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#6B6B6B] block">
+                <span className="text-sm font-extrabold uppercase tracking-wider text-[#6B6B6B] block">
                   {stg.stage.replace('_', ' ')}
                 </span>
                 <span className="text-2xl font-bold text-[#1A1A1A] font-mono mt-1 block">
                   {stg.count}
                 </span>
               </div>
-              <div className="pt-2 mt-2 border-t border-[#F0EDE8] flex items-center justify-between text-[10px]">
-                <span className="text-[#8A8A8A]">Advancement:</span>
-                <span className="font-bold text-[#0D9488]">
-                  {stg.conversion_rate_pct !== null && stg.conversion_rate_pct !== undefined ? `${stg.conversion_rate_pct}%` : 'Goal'}
+              <div className="pt-2 mt-2 border-t border-[#F0EDE8] flex flex-col items-start gap-1 text-sm">
+                <span className="text-[#555555]">Evidence:</span>
+                <span className="font-bold text-[#0F766E]">
+                  Recorded, unverified
                 </span>
               </div>
             </div>
           ))}
         </div>
-      </div>
+      </section>
 
       {/* â”€â”€ Two-Column Operational Layout â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
