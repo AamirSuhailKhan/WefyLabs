@@ -1,16 +1,10 @@
-"""
-Part 11 — Revenue Intelligence Service
-=======================================
-Five analytical analyzers that form the Revenue Intelligence Layer.
+"""Legacy recorded revenue observations.
 
-ARCHITECTURAL CONSTRAINTS (enforced in code):
-1. This service is READ-ONLY with respect to canonical models.
-   It MAY write to revenue_funnel_snapshots and revenue_leakage_events
-   (its own domain tables) but NEVER alters leads, opportunities, or deals.
-2. All numbers are derived from actual database rows.
-   If a denominator is zero, rates are returned as None — never fabricated.
-3. No ML model is claimed or used. All scoring is deterministic aggregation.
-4. All queries are tenant-scoped by organization_id.
+Selected reports retain current owned row/status/field counts while withholding
+unsupported finance, cohort, quality and historical evidence. Canonical records
+and legacy historical events/snapshots are not written by these read methods.
+Other legacy heuristic outcome/team/propensity and B09 paths require their own
+review; no trained model, reconciled receipt or physical outcome is certified.
 """
 from __future__ import annotations
 
@@ -20,7 +14,7 @@ from datetime import datetime, timezone, timedelta
 from typing import Dict, Any, List, Optional, Tuple
 
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select, func, and_, or_, case, distinct, String, cast
+from sqlalchemy import select, func, and_, or_, case, String, cast
 
 from app.modules.revenue_intelligence.access import WorkspaceReport, require_report
 from app.models.lead import Lead
@@ -29,9 +23,9 @@ from app.infrastructure.security.tenant_scope import tenant_owned
 from app.models.revenue_autopilot_models import RevenueOpportunity, RevenueFeedbackLog
 from app.models.calendar_models import SchedulingMeeting, Viewing
 from app.models.transaction_models import DealTransaction
-from app.models.revenue_intelligence_models import RevenueFunnelSnapshot, RevenueLeakageEvent
+from app.models.revenue_intelligence_models import RevenueFunnelSnapshot
 from app.models.broker import Broker
-from app.models.organization import Organization, OrganizationMember
+from app.models.organization import OrganizationMember
 from app.models.property_models import PropertyListing
 from app.models.infrastructure_models import TimelineEvent
 
@@ -147,6 +141,11 @@ def _feedback_log_scope_filter(organization_id: uuid.UUID, actor_id):
 # 1. FunnelAnalyzer
 # ──────────────────────────────────────────────────────────────────────────────
 
+def _recorded_source_present():
+    """Nonblank/non-unknown recorded text, without attribution verification."""
+    return func.lower(func.trim(func.coalesce(Lead.source, ""))).notin_(["", "unknown"])
+
+
 class FunnelAnalyzer(WorkspaceReport):
     """
     Queries lead, opportunity, and deal tables to compute a stage-by-stage
@@ -238,165 +237,43 @@ class FunnelAnalyzer(WorkspaceReport):
 # ──────────────────────────────────────────────────────────────────────────────
 
 class LeakageDetector(WorkspaceReport):
-    """
-    Detects and records funnel exits — leads that left the pipeline without
-    converting. Also records them as RevenueLeakageEvent rows (append-only).
-    """
+    """Read current recorded candidates without certifying loss or writing history."""
 
     DEFAULT_STALENESS_DAYS = 14
 
-    def __init__(self, db: AsyncSession, *, actor_id=None):
-        super().__init__(db, actor_id=actor_id)
-
-    async def get_leakage_report(
-        self,
-        organization_id: uuid.UUID,
-        staleness_days: int = DEFAULT_STALENESS_DAYS,
-        date_from: Optional[datetime] = None,
-        date_to: Optional[datetime] = None,
-    ) -> Dict[str, Any]:
-        """
-        Returns leakage counts grouped by pipeline stage.
-        Leakage = explicitly lost OR stale (not updated in `staleness_days`).
-        """
+    async def get_leakage_report(self, organization_id: uuid.UUID,
+            staleness_days: int = DEFAULT_STALENESS_DAYS,
+            date_from: Optional[datetime] = None, date_to: Optional[datetime] = None) -> Dict[str, Any]:
         organization_id, actor_id = await self._require_report(organization_id)
-        now = datetime.now(timezone.utc)
-        stale_cutoff = now - timedelta(days=staleness_days)
-
-        filters = [
-            _lead_scope_filter(organization_id, actor_id),
-            Lead.deleted_at.is_(None),
-            # Lost explicitly OR stale and not yet converted
-            or_(
-                Lead.status == "lost",
-                and_(
-                    Lead.updated_at <= stale_cutoff,
-                    Lead.status != "converted",
-                )
-            )
-        ]
+        cutoff = datetime.now(timezone.utc) - timedelta(days=staleness_days)
+        filters = [_lead_scope_filter(organization_id, actor_id), Lead.deleted_at.is_(None),
+            or_(Lead.status == "lost", and_(Lead.updated_at <= cutoff, Lead.status != "converted"))]
         if date_from:
             filters.append(Lead.created_at >= date_from)
         if date_to:
             filters.append(Lead.created_at <= date_to)
-
-        rows_q = await self.db.execute(
-            select(
-                Lead.pipeline_stage,
-                Lead.status,
-                Lead.score,
-                Lead.source,
-                Lead.budget_max,
-                Lead.updated_at,
-                Lead.id,
-            )
-            .where(and_(*filters))
-        )
-        rows = rows_q.all()
-
-        # Group by stage
-        by_stage: Dict[str, Dict[str, Any]] = {}
+        result = await self.db.execute(select(Lead.pipeline_stage, Lead.status,
+            case((Lead.updated_at <= cutoff, 1), else_=0).label("old_update"))
+            .where(and_(*filters)))
+        rows = result.all()
+        grouped = {}
         for row in rows:
             stage = row.pipeline_stage or "unknown"
-            if stage not in by_stage:
-                by_stage[stage] = {
-                    "stage": stage,
-                    "lost_count": 0,
-                    "total_budget_max": 0.0,
-                    "days_in_stage_list": [],
-                    "reasons": [],
-                }
-            g = by_stage[stage]
-            g["lost_count"] += 1
-            if row.budget_max:
-                g["total_budget_max"] += float(row.budget_max)
-            # Days stale
-            if row.updated_at:
-                days = (now - row.updated_at.replace(tzinfo=timezone.utc) if row.updated_at.tzinfo is None else now - row.updated_at).days
-                g["days_in_stage_list"].append(days)
-            # Reason
-            reason = "EXPLICIT_LOSS" if row.status == "lost" else "STALE"
-            g["reasons"].append(reason)
-
-        # Also write RevenueLeakageEvent for newly detected leads (deduplicated)
-        existing_lead_ids_q = await self.db.execute(
-            select(distinct(RevenueLeakageEvent.lead_id))
-            .where(RevenueLeakageEvent.organization_id == organization_id)
-        )
-        already_recorded = {r[0] for r in existing_lead_ids_q.all()}
-
-        new_events_written = 0
-        for row in rows:
-            if row.id not in already_recorded:
-                stage = row.pipeline_stage or "unknown"
-                reason = "EXPLICIT_LOSS" if row.status == "lost" else "STALE"
-                days = None
-                if row.updated_at:
-                    days = (now - row.updated_at.replace(tzinfo=timezone.utc) if row.updated_at.tzinfo is None else now - row.updated_at).days
-
-                # Check if any open opportunity existed for this lead
-                opp_q = await self.db.execute(
-                    select(func.count(RevenueOpportunity.id))
-                    .where(
-                        and_(
-                            RevenueOpportunity.lead_id == row.id,
-                            RevenueOpportunity.status.notin_(["EXPIRED", "INVALIDATED", "DISMISSED"]),
-                        )
-                    )
-                )
-                had_opp = (opp_q.scalar() or 0) > 0
-
-                event = RevenueLeakageEvent(
-                    id=uuid.uuid4(),
-                    organization_id=organization_id,
-                    lead_id=row.id,
-                    lost_at_stage=stage,
-                    days_in_stage=days,
-                    leakage_reason=reason,
-                    source_channel=row.source,
-                    estimated_value_lost=float(row.budget_max) if row.budget_max else None,
-                    lead_score_at_loss=row.score,
-                    had_open_opportunity=had_opp,
-                    detected_at=now,
-                )
-                self.db.add(event)
-                new_events_written += 1
-
-        if new_events_written > 0:
-            await self.db.flush()
-
-        # Compile output
-        result_by_stage = []
-        total_value_at_risk = 0.0
-        has_any_value = False
-
-        for stage, g in by_stage.items():
-            days_list = g["days_in_stage_list"]
-            avg_days = round(sum(days_list) / len(days_list), 1) if days_list else None
-            top_reason = max(set(g["reasons"]), key=g["reasons"].count) if g["reasons"] else None
-            val = g["total_budget_max"] if g["total_budget_max"] > 0 else None
-            if val:
-                total_value_at_risk += val
-                has_any_value = True
-            result_by_stage.append({
-                "stage": stage,
-                "lost_count": g["lost_count"],
-                "total_estimated_value_lost_estimate": val,
-                "avg_days_in_stage": avg_days,
-                "top_reason": top_reason,
-            })
-
-        total_leakage = len(rows)
-
-        return {
-            "organization_id": str(organization_id),
-            "date_from": _iso(date_from),
-            "date_to": _iso(date_to),
-            "staleness_threshold_days": staleness_days,
-            "total_leakage_events": total_leakage,
-            "total_estimated_value_at_risk_estimate": total_value_at_risk if has_any_value else None,
-            "by_stage": result_by_stage,
-        }
+            group = grouped.setdefault(stage, {"stage": stage, "recorded_candidate_contacts": 0,
+                "recorded_lost_status_count": 0, "recorded_old_update_count": 0,
+                "lost_count": None, "total_estimated_value_lost_estimate": None,
+                "avg_days_in_stage": None, "top_reason": None})
+            group["recorded_candidate_contacts"] += 1
+            group["recorded_lost_status_count"] += int(row.status == "lost")
+            group["recorded_old_update_count"] += int(row.old_update)
+        # Last update is not stage entry, a loss event, missed contact or cash.
+        # Do not create/rewrite historical events as a side effect of a read.
+        return {"organization_id": str(organization_id), "date_from": _iso(date_from),
+            "date_to": _iso(date_to), "staleness_threshold_days": staleness_days,
+            "recorded_candidate_contacts": len(rows), "total_leakage_events": None,
+            "total_estimated_value_at_risk_estimate": None,
+            "evidence_status": "RECORDED_UNVERIFIED", "financial_evidence_status": "UNAVAILABLE",
+            "loss_evidence_status": "UNAVAILABLE", "by_stage": [grouped[k] for k in sorted(grouped)]}
 
     async def get_extended_leakage_items(
         self,
@@ -765,90 +642,33 @@ class OutcomeTracker(WorkspaceReport):
 # ──────────────────────────────────────────────────────────────────────────────
 
 class SourceAttributionReport(WorkspaceReport):
-    """
-    Groups leads and revenue by source/channel using the normalized
-    lead.source field. Does NOT create a new attribution engine — it
-    reads the data that already exists.
-    """
+    """Count recorded source/status labels without certifying acquisition or sales."""
 
-    def __init__(self, db: AsyncSession, *, actor_id=None):
-        super().__init__(db, actor_id=actor_id)
-
-    async def get_attribution_report(
-        self,
-        organization_id: uuid.UUID,
-        date_from: Optional[datetime] = None,
-        date_to: Optional[datetime] = None,
-    ) -> Dict[str, Any]:
+    async def get_attribution_report(self, organization_id: uuid.UUID,
+            date_from: Optional[datetime] = None, date_to: Optional[datetime] = None) -> Dict[str, Any]:
         organization_id, actor_id = await self._require_report(organization_id)
-        filters = [
-            _lead_scope_filter(organization_id, actor_id),
-            Lead.deleted_at.is_(None)
-        ]
+        filters = [_lead_scope_filter(organization_id, actor_id), Lead.deleted_at.is_(None)]
         if date_from:
             filters.append(Lead.created_at >= date_from)
         if date_to:
             filters.append(Lead.created_at <= date_to)
+        source_name = case((_recorded_source_present(), Lead.source), else_="unknown")
+        result = await self.db.execute(select(source_name.label("source"),
+            func.count(Lead.id).label("lead_count"),
+            func.sum(case((Lead.status == "converted", 1), else_=0)).label("marked_converted"))
+            .where(and_(*filters)).group_by(source_name).order_by(source_name))
+        by_source = [{"source": row.source, "lead_count": row.lead_count,
+            "recorded_converted_status_count": int(row.marked_converted or 0),
+            "converted_count": None, "conversion_rate_pct": None, "estimated_revenue_estimate": None}
+            for row in result.all()]
+        max_count = max((row["lead_count"] for row in by_source), default=0)
+        leaders = [row["source"] for row in by_source if row["lead_count"] == max_count]
+        return {"organization_id": str(organization_id), "date_from": _iso(date_from),
+            "date_to": _iso(date_to), "total_sources": len(by_source), "by_source": by_source,
+            "top_source_by_leads": leaders[0] if len(leaders) == 1 else None,
+            "top_source_by_conversion": None, "evidence_status": "RECORDED_UNVERIFIED",
+            "financial_evidence_status": "UNAVAILABLE", "conversion_evidence_status": "UNAVAILABLE"}
 
-        # Lead count + converted count by source
-        source_q = await self.db.execute(
-            select(
-                Lead.source,
-                func.count(Lead.id).label("lead_count"),
-                func.sum(
-                    case((Lead.status == "converted", 1), else_=0)
-                ).label("converted_count"),
-                func.sum(
-                    case((Lead.status == "converted", Lead.budget_max), else_=None)
-                ).label("converted_budget_max_sum"),
-            )
-            .where(and_(*filters))
-            .group_by(Lead.source)
-        )
-        rows = source_q.all()
-
-        by_source = []
-        top_source_leads: Optional[str] = None
-        top_source_conv: Optional[str] = None
-        max_leads = 0
-        max_conv_rate = -1.0
-
-        for row in rows:
-            source = row.source or "unknown"
-            lead_count = row.lead_count or 0
-            converted_count = int(row.converted_count or 0)
-            conv_rate = _safe_rate(converted_count, lead_count)
-            est_rev = float(row.converted_budget_max_sum) if row.converted_budget_max_sum else None
-
-            by_source.append({
-                "source": source,
-                "lead_count": lead_count,
-                "converted_count": converted_count,
-                "conversion_rate_pct": conv_rate,
-                "estimated_revenue_estimate": est_rev,
-            })
-
-            if lead_count > max_leads:
-                max_leads = lead_count
-                top_source_leads = source
-            if conv_rate is not None and conv_rate > max_conv_rate:
-                max_conv_rate = conv_rate
-                top_source_conv = source
-
-        return {
-            "organization_id": str(organization_id),
-            "date_from": _iso(date_from),
-            "date_to": _iso(date_to),
-            "total_sources": len(by_source),
-            "by_source": by_source,
-            "top_source_by_leads": top_source_leads,
-            "top_source_by_conversion": top_source_conv,
-        }
-
-
-# ──────────────────────────────────────────────────────────────────────────────
-# 5. LearningLoopSummary
-# ──────────────────────────────────────────────────────────────────────────────
 
 class LearningLoopSummary(WorkspaceReport):
     """
@@ -984,7 +804,7 @@ class DataQualityAnalyzer(WorkspaceReport):
         leads_q = await self.db.execute(
             select(
                 func.count(Lead.id).label("total"),
-                func.sum(case((or_(Lead.source.is_(None), Lead.source == "unknown"), 1), else_=0)).label("missing_source"),
+                func.sum(case((_recorded_source_present(), 0), else_=1)).label("missing_source"),
                 func.sum(case((Lead.budget_max.is_(None), 1), else_=0)).label("missing_budget"),
                 func.sum(case((Lead.timeline.is_(None), 1), else_=0)).label("missing_timeline"),
             ).where(and_(_lead_scope_filter(organization_id, actor_id), Lead.deleted_at.is_(None)))
@@ -1425,7 +1245,7 @@ class PropensityEngine:
 # ──────────────────────────────────────────────────────────────────────────────
 
 class OverviewAnalyzer(WorkspaceReport):
-    """Assembles high-level revenue overview and forecast baseline."""
+    """Scoped record counts and source-field presence; no financial certification."""
 
     def __init__(self, db: AsyncSession, funnel: FunnelAnalyzer, leakage: LeakageDetector, *, actor_id=None):
         super().__init__(db, actor_id=actor_id)
@@ -1434,63 +1254,21 @@ class OverviewAnalyzer(WorkspaceReport):
 
     async def get_overview(self, organization_id: uuid.UUID) -> Dict[str, Any]:
         organization_id, actor_id = await self._require_report(organization_id)
-        funnel_summary = await self.funnel.get_funnel_summary(organization_id)
-        leakage_summary = await self.leakage.get_leakage_report(organization_id)
-
-        src_q = await self.db.execute(
-            select(
-                func.count(Lead.id).label("total"),
-                func.sum(case((or_(Lead.source.is_(None), Lead.source == "unknown"), 0), else_=1)).label("attributed"),
-            ).where(and_(_lead_scope_filter(organization_id, actor_id), Lead.deleted_at.is_(None)))
-        )
-        s_row = src_q.one()
-        total_leads = s_row.total or 0
-        attributed_leads = int(s_row.attributed or 0)
-        cov_pct = _safe_rate(attributed_leads, total_leads)
-
-        rev_q = await self.db.execute(
-            select(
-                func.sum(case((or_(Lead.source.is_(None), Lead.source == "unknown"), 0), else_=DealTransaction.estimated_commission_amount)).label("attr_rev"),
-                func.sum(case((or_(Lead.source.is_(None), Lead.source == "unknown"), DealTransaction.estimated_commission_amount), else_=0)).label("unattr_rev"),
-            )
-            .join(Lead, Lead.id == DealTransaction.lead_id)
-            .where(and_(_deal_scope_filter(organization_id, actor_id), _lead_scope_filter(organization_id, actor_id), DealTransaction.current_stage == "commission_received"))
-        )
-        rev_row = rev_q.one()
-        attr_rev = float(rev_row.attr_rev) if rev_row.attr_rev else None
-        unattr_rev = float(rev_row.unattr_rev) if rev_row.unattr_rev else None
-
-        # Resolve organization currency
-        org_currency = "INR"
-        if organization_id:
-            org_obj = await self.db.get(Organization, organization_id)
-            if not org_obj:
-                stmt_m = select(OrganizationMember.organization_id).where(OrganizationMember.broker_id == organization_id)
-                m_org_id = (await self.db.execute(stmt_m)).scalars().first()
-                if m_org_id:
-                    org_obj = await self.db.get(Organization, m_org_id)
-            if org_obj:
-                org_currency = org_obj.currency_code or org_obj.reporting_currency_code or ("AED" if org_obj.country_code == "AE" else "INR")
-
-        return {
-            "organization_id": str(organization_id),
-            "currency": org_currency,
-            "realized_revenue": funnel_summary["confirmed_revenue"],
-            "current_pipeline_estimate": funnel_summary["estimated_pipeline_value_estimate"],
-            "revenue_at_risk_estimate": leakage_summary["total_estimated_value_at_risk_estimate"],
-            "active_opportunities": funnel_summary["active_opportunities"],
-            "total_leads": total_leads,
-            "attributed_revenue": attr_rev,
-            "unattributed_revenue": unattr_rev,
-            "attribution_coverage_pct": cov_pct,
+        funnel = await self.funnel.get_funnel_summary(organization_id)
+        result = await self.db.execute(select(func.count(Lead.id).label("total"),
+            func.sum(case((_recorded_source_present(), 1), else_=0)).label("present"))
+            .where(and_(_lead_scope_filter(organization_id, actor_id), Lead.deleted_at.is_(None))))
+        row = result.one()
+        return {"organization_id": str(organization_id), "currency": None,
+            "realized_revenue": None, "current_pipeline_estimate": None,
+            "revenue_at_risk_estimate": None, "active_opportunities": funnel["active_opportunities"],
+            "total_leads": row.total or 0, "attributed_revenue": None, "unattributed_revenue": None,
+            "attribution_coverage_pct": None,
+            "recorded_source_field_coverage_pct": _safe_rate(int(row.present or 0), row.total or 0),
+            "evidence_status": "RECORDED_UNVERIFIED", "financial_evidence_status": "UNAVAILABLE",
             "forecast_status": "FORECAST_NOT_AVAILABLE",
-            "forecast_disclaimer": "Forecast is not available because validated ML forecasting models are not enabled. Projections rely strictly on deterministic pipeline values.",
-        }
+            "forecast_disclaimer": "Revenue valuation, attribution and forecasts are unavailable until currency, provenance and outcome evidence are validated."}
 
-
-# ──────────────────────────────────────────────────────────────────────────────
-# Master Service facade
-# ──────────────────────────────────────────────────────────────────────────────
 
 class RevenueIntelligenceService:
     """

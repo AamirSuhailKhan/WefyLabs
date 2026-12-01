@@ -293,7 +293,8 @@ class TestLeakageDetector:
         detector = LeakageDetector(db_session, actor_id=broker_a.id)
         result = await detector.get_leakage_report(broker_a.id)
 
-        assert result["total_leakage_events"] == 0
+        assert result["total_leakage_events"] is None
+        assert result["recorded_candidate_contacts"] == 0
         assert result["total_estimated_value_at_risk_estimate"] is None
         assert result["by_stage"] == []
 
@@ -304,10 +305,12 @@ class TestLeakageDetector:
         detector = LeakageDetector(db_session, actor_id=broker_a.id)
         result = await detector.get_leakage_report(broker_a.id)
 
-        assert result["total_leakage_events"] == 1
+        assert result["total_leakage_events"] is None
+        assert result["recorded_candidate_contacts"] == 1
         by_stage = {item["stage"]: item for item in result["by_stage"]}
         assert "contacted" in by_stage
-        assert by_stage["contacted"]["top_reason"] == "EXPLICIT_LOSS"
+        assert by_stage["contacted"]["top_reason"] is None
+        assert by_stage["contacted"]["recorded_lost_status_count"] == 1
 
     @pytest.mark.asyncio
     async def test_detects_stale_leads(self, db_session, broker_a):
@@ -317,10 +320,12 @@ class TestLeakageDetector:
         detector = LeakageDetector(db_session, actor_id=broker_a.id)
         result = await detector.get_leakage_report(broker_a.id, staleness_days=14)
 
-        assert result["total_leakage_events"] == 1
+        assert result["total_leakage_events"] is None
+        assert result["recorded_candidate_contacts"] == 1
         by_stage = {item["stage"]: item for item in result["by_stage"]}
         assert "new" in by_stage
-        assert by_stage["new"]["top_reason"] == "STALE"
+        assert by_stage["new"]["top_reason"] is None
+        assert by_stage["new"]["recorded_old_update_count"] == 1
 
     @pytest.mark.asyncio
     async def test_converted_leads_not_counted_as_leakage(self, db_session, broker_a):
@@ -330,10 +335,11 @@ class TestLeakageDetector:
         result = await detector.get_leakage_report(broker_a.id)
 
         # Converted lead should NOT be in leakage
-        assert result["total_leakage_events"] == 0
+        assert result["total_leakage_events"] is None
+        assert result["recorded_candidate_contacts"] == 0
 
     @pytest.mark.asyncio
-    async def test_writes_leakage_events_to_db(self, db_session, broker_a):
+    async def test_read_does_not_write_historical_leakage_events(self, db_session, broker_a):
         await _make_lead(db_session, broker_a, status="lost", pipeline_stage="qualified")
 
         detector = LeakageDetector(db_session, actor_id=broker_a.id)
@@ -345,8 +351,7 @@ class TestLeakageDetector:
             select(RevenueLeakageEvent).where(RevenueLeakageEvent.organization_id == broker_a.id)
         )
         events = events_q.scalars().all()
-        assert len(events) >= 1
-        assert events[0].leakage_reason == "EXPLICIT_LOSS"
+        assert events == []
 
     @pytest.mark.asyncio
     async def test_value_at_risk_is_none_when_no_budget_set(self, db_session, broker_a):
@@ -367,7 +372,8 @@ class TestLeakageDetector:
         result = await detector.get_leakage_report(broker_a.id)
 
         # Should still detect the leakage but value is None
-        assert result["total_leakage_events"] >= 1
+        assert result["total_leakage_events"] is None
+        assert result["recorded_candidate_contacts"] >= 1
         for s in result["by_stage"]:
             if s["stage"] == "new":
                 assert s["total_estimated_value_lost_estimate"] is None
@@ -458,7 +464,7 @@ class TestSourceAttributionReport:
         assert _safe_rate(0, 10) == 0.0
 
     @pytest.mark.asyncio
-    async def test_top_source_by_conversion_identified(self, db_session, broker_a):
+    async def test_recorded_status_counts_do_not_certify_source_conversion(self, db_session, broker_a):
         await _make_lead(db_session, broker_a, source="google_ads", status="converted")
         await _make_lead(db_session, broker_a, source="google_ads", status="active")
         await _make_lead(db_session, broker_a, source="manual", status="pending")
@@ -466,8 +472,10 @@ class TestSourceAttributionReport:
         reporter = SourceAttributionReport(db_session, actor_id=broker_a.id)
         result = await reporter.get_attribution_report(broker_a.id)
 
-        # google_ads: 1/2 = 50%, manual: 0/1 = 0%
-        assert result["top_source_by_conversion"] == "google_ads"
+        assert result["top_source_by_conversion"] is None
+        rows = {row["source"]: row for row in result["by_source"]}
+        assert rows["google_ads"]["recorded_converted_status_count"] == 1
+        assert rows["google_ads"]["conversion_rate_pct"] is None
 
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -788,8 +796,10 @@ class TestTenantIsolation:
         result_a = await detector.get_leakage_report(broker_a.id)
         result_b = await LeakageDetector(db_session, actor_id=broker_b.id).get_leakage_report(broker_b.id)
 
-        assert result_a["total_leakage_events"] == 0
-        assert result_b["total_leakage_events"] == 1
+        assert result_a["total_leakage_events"] is None
+        assert result_a["recorded_candidate_contacts"] == 0
+        assert result_b["total_leakage_events"] is None
+        assert result_b["recorded_candidate_contacts"] == 1
 
     @pytest.mark.asyncio
     async def test_attribution_does_not_cross_tenant_boundary(self, db_session, broker_a, broker_b):
@@ -1010,11 +1020,13 @@ class TestAdversarialTenantIsolation:
 
         # Org A has no lost leads
         leakage_a = await detector.get_leakage_report(fx["org_a"].id)
-        assert leakage_a["total_leakage_events"] == 0
+        assert leakage_a["total_leakage_events"] is None
+        assert leakage_a["recorded_candidate_contacts"] == 0
 
         # Org B has 1 lost lead (lead_b1)
         leakage_b = await LeakageDetector(db_session, actor_id=fx["broker_b1"].id).get_leakage_report(fx["org_b"].id)
-        assert leakage_b["total_leakage_events"] == 1
+        assert leakage_b["total_leakage_events"] is None
+        assert leakage_b["recorded_candidate_contacts"] == 1
 
     @pytest.mark.asyncio
     async def test_journey_reconstruction_rejects_cross_tenant_access(self, db_session, multi_tenant_fixture):
@@ -1161,7 +1173,8 @@ class TestEmptyStateSafety:
 
         leakage = await svc.leakage.get_leakage_report(fresh_org_id)
         assert isinstance(leakage, dict)
-        assert leakage["total_leakage_events"] == 0
+        assert leakage["total_leakage_events"] is None
+        assert leakage["recorded_candidate_contacts"] == 0
 
         outcomes = await svc.outcomes.get_outcome_summary(fresh_org_id)
         assert isinstance(outcomes, dict)

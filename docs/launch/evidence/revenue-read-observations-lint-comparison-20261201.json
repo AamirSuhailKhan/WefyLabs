@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-01",
+  "scope": "apps/api/tests/test_part13_universal_lead_acquisition.py",
+  "baseline_commit": "e42eca2792c1cfdf009c553635d4d9027c741641",
+  "baseline_findings": 17,
+  "current_findings": 17,
+  "same_finding_signatures": true,
+  "status": "PREEXISTING_FINDINGS_UNCHANGED",
+  "limits": "No broad Part13 lint pass claimed; only the selected legacy source-report expectation is changed."
+}

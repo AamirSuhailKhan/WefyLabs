@@ -1,0 +1,39 @@
+{
+  "observed": [
+    {
+      "pid": 13104,
+      "created": 1796146494.9243543
+    },
+    {
+      "pid": 26332,
+      "created": 1796146521.6605136
+    },
+    {
+      "pid": 8996,
+      "created": 1796146521.826032
+    },
+    {
+      "pid": 11724,
+      "created": 1796146522.0112264
+    },
+    {
+      "pid": 8292,
+      "created": 1796146522.0530488
+    },
+    {
+      "pid": 1376,
+      "created": 1796146556.4522803
+    },
+    {
+      "pid": 25164,
+      "created": 1796146494.7756028
+    }
+  ],
+  "temporary_roots": [
+    "C:\\Users\\aamir\\AppData\\Local\\Temp\\wefylabs-v6-web-llie9cxf"
+  ],
+  "limits": "Periodic observed PID-birth/root samples only; no universal timeout or hard-parent cleanup proof.",
+  "surviving_observed": [],
+  "observed_cleanup_verified": true,
+  "temporary_roots_absent": true
+}

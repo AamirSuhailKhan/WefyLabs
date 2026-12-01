@@ -339,7 +339,7 @@ TOOLS: List[ToolDefinition] = [
     # ── Part 11 Revenue Intelligence & Copilot Tools ─────────────────────────
     ToolDefinition(
         name="get_revenue_overview",
-        description="Get high-level revenue figures including confirmed revenue, active pipeline, and revenue at risk.",
+        description="Get scoped contact/opportunity counts and recorded source-field presence. Currency, financial valuation and verified attribution are unavailable; records are unverified.",
         parameters={"type": "object", "properties": {}, "required": []},
         handler_key="get_revenue_overview",
     ),
@@ -351,13 +351,13 @@ TOOLS: List[ToolDefinition] = [
     ),
     ToolDefinition(
         name="get_leakage_summary",
-        description="Get operational revenue leakage items, dropped leads, and value-at-risk analysis.",
+        description="Get current recorded lost-status or old-update candidate counts. Loss events, stage durations and financial value are unavailable; this read does not write history.",
         parameters={"type": "object", "properties": {}, "required": []},
         handler_key="get_leakage_summary",
     ),
     ToolDefinition(
         name="get_source_attribution",
-        description="Get lead source and channel attribution report showing conversion yield per source.",
+        description="Get recorded source/status label counts, without verified acquisition provenance. Financial valuation and conversion yield are unavailable.",
         parameters={"type": "object", "properties": {}, "required": []},
         handler_key="get_source_attribution",
     ),
@@ -405,7 +405,7 @@ TOOLS: List[ToolDefinition] = [
     ),
     ToolDefinition(
         name="get_revenue_at_risk",
-        description="Get total estimated revenue at risk from stalled and lost opportunities.",
+        description="Financial value at risk is unavailable. Returns unverified current candidate counts and explicit unavailable evidence markers.",
         parameters={"type": "object", "properties": {}, "required": []},
         handler_key="get_revenue_at_risk",
     ),

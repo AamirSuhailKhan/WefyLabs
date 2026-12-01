@@ -3471,10 +3471,13 @@ export interface FunnelSummaryDTO {
 
 export interface LeakageByStageDTO {
   stage: string;
-  lost_count: number;
-  total_estimated_value_lost_estimate: number | null;
-  avg_days_in_stage: number | null;
-  top_reason?: string | null;
+  recorded_candidate_contacts: number;
+  recorded_lost_status_count: number;
+  recorded_old_update_count: number;
+  lost_count: null;
+  total_estimated_value_lost_estimate: null;
+  avg_days_in_stage: null;
+  top_reason?: null;
 }
 
 export interface LeakageReportDTO {
@@ -3482,8 +3485,12 @@ export interface LeakageReportDTO {
   date_from?: string | null;
   date_to?: string | null;
   staleness_threshold_days: number;
-  total_leakage_events: number;
-  total_estimated_value_at_risk_estimate: number | null;
+  recorded_candidate_contacts: number;
+  total_leakage_events: null;
+  total_estimated_value_at_risk_estimate: null;
+  evidence_status: "RECORDED_UNVERIFIED";
+  financial_evidence_status: "UNAVAILABLE";
+  loss_evidence_status: "UNAVAILABLE";
   by_stage: LeakageByStageDTO[];
 }
 
@@ -3524,9 +3531,10 @@ export interface OutcomeSummaryDTO {
 export interface SourceAttributionItemDTO {
   source: string;
   lead_count: number;
-  converted_count: number;
-  conversion_rate_pct: number | null;
-  estimated_revenue_estimate: number | null;
+  recorded_converted_status_count: number;
+  converted_count: null;
+  conversion_rate_pct: null;
+  estimated_revenue_estimate: null;
 }
 
 export interface AttributionReportDTO {
@@ -3536,7 +3544,10 @@ export interface AttributionReportDTO {
   total_sources: number;
   by_source: SourceAttributionItemDTO[];
   top_source_by_leads?: string | null;
-  top_source_by_conversion?: string | null;
+  top_source_by_conversion?: null;
+  evidence_status: "RECORDED_UNVERIFIED";
+  financial_evidence_status: "UNAVAILABLE";
+  conversion_evidence_status: "UNAVAILABLE";
 }
 
 export interface TopOpportunityTypeDTO {
@@ -3588,16 +3599,19 @@ export interface SnapshotListDTO {
 
 export interface RevenueOverviewDTO {
   organization_id: string;
-  currency?: string;
-  realized_revenue: number | null;
-  current_pipeline_estimate: number | null;
-  revenue_at_risk_estimate: number | null;
+  currency?: null;
+  realized_revenue: null;
+  current_pipeline_estimate: null;
+  revenue_at_risk_estimate: null;
   active_opportunities: number;
   total_leads: number;
-  attributed_revenue: number | null;
-  unattributed_revenue: number | null;
-  attribution_coverage_pct: number | null;
-  forecast_status: string;
+  attributed_revenue: null;
+  unattributed_revenue: null;
+  attribution_coverage_pct: null;
+  recorded_source_field_coverage_pct?: number | null;
+  evidence_status: "RECORDED_UNVERIFIED";
+  financial_evidence_status: "UNAVAILABLE";
+  forecast_status: "FORECAST_NOT_AVAILABLE";
   forecast_disclaimer: string;
 }
 

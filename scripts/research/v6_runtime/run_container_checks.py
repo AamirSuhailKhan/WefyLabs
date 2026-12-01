@@ -39,7 +39,7 @@ PREDICTIVE_TEST_NAMES=['test_v6_predictive_boundary.py','test_v6_predictive_gove
     'test_v6_predictive_worker_availability.py','test_v6_predictive_audit_truth.py']
 PREDICTIVE_POSTGRES_TESTS=['/verification/source/tests/audit/'+name for name in PREDICTIVE_TEST_NAMES]
 CONTACT_TEST_NAMES=[*PREDICTIVE_TEST_NAMES,'test_v6_revenue_record_access.py','test_v6_revenue_aggregate_access.py',
-    'test_v6_revenue_legacy_scope.py','test_v6_revenue_evidence_availability.py']
+    'test_v6_revenue_legacy_scope.py','test_v6_revenue_evidence_availability.py','test_v6_revenue_read_observations.py']
 CONTACT_POSTGRES_TESTS=['/verification/source/tests/audit/'+name for name in CONTACT_TEST_NAMES]
 POSTGRES_SUITES={'unit-postgres','predictive-postgres','contact-postgres'}
 OUT=ROOT/'docs/launch/evidence'
@@ -199,7 +199,10 @@ def child(suite_name):
         result['pytest']['exit_code']=int(code)
         result['pytest']['selected_collected_tests']=collection.collected
         result['pytest']['terminal_outcome_counts']=collection.outcomes
-        result['pytest']['xml_test_count_includes_subtests']=True
+        result['pytest']['xml_test_count_includes_subtests']=True  # Legacy suite-count marker.
+        result['pytest']['xml_suite_reported_tests']=result['pytest']['tests']
+        result['pytest']['xml_testcase_elements']=len(list(suite.iter('testcase')))
+        result['pytest']['tests_count_basis']='JUnit suite attributes, which can include subtests; not physical testcase elements.'
         result['skipped_test_reasons']=[{'name':case.get('name'),'class':case.get('classname'),
             'reason':skip.get('message')} for case in suite.iter('testcase') for skip in case.findall('skipped')]
         result['excluded_live_test']='test_complete_safe_live_inference_path_when_authorized' if suite_name=='sdk' else None

@@ -727,8 +727,9 @@ async def test_revenue_intelligence_source_attribution_report(db_session, broker
 
     assert by_source["meta"]["lead_count"] >= 1
     assert by_source["google"]["lead_count"] >= 1
-    assert by_source["google"]["converted_count"] >= 1
-    assert by_source["google"]["estimated_revenue_estimate"] >= 20000000
+    assert by_source["google"]["recorded_converted_status_count"] >= 1
+    assert by_source["google"]["converted_count"] is None
+    assert by_source["google"]["estimated_revenue_estimate"] is None
 
 
 # ─── 11. Provider Reconciliation & Safe Disconnect ────────────────────────────

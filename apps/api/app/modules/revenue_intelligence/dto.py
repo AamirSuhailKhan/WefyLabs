@@ -49,13 +49,13 @@ class FunnelSummaryDTO(BaseModel):
 
 class LeakageByStageDTO(BaseModel):
     stage: str
-    lost_count: int
-    total_estimated_value_lost_estimate: Optional[float] = Field(
-        None,
-        description="Sum of budget_max for lost leads at this stage. ESTIMATE."
-    )
-    avg_days_in_stage: Optional[float] = None
-    top_reason: Optional[str] = None
+    recorded_candidate_contacts: int
+    recorded_lost_status_count: int
+    recorded_old_update_count: int
+    lost_count: None = Field(None, deprecated=True)
+    total_estimated_value_lost_estimate: None = Field(None, deprecated=True)
+    avg_days_in_stage: None = Field(None, deprecated=True)
+    top_reason: None = Field(None, deprecated=True)
 
 
 class LeakageReportDTO(BaseModel):
@@ -63,20 +63,14 @@ class LeakageReportDTO(BaseModel):
     date_from: Optional[str] = None
     date_to: Optional[str] = None
     staleness_threshold_days: int = 14
-    total_leakage_events: int
-    total_estimated_value_at_risk_estimate: Optional[float] = Field(
-        None,
-        description=(
-            "Sum of budget_max across all detected leakage leads. "
-            "ESTIMATE — not a confirmed loss figure."
-        )
-    )
+    recorded_candidate_contacts: int
+    total_leakage_events: None = Field(None, deprecated=True)
+    total_estimated_value_at_risk_estimate: None = Field(None, deprecated=True)
+    evidence_status: Literal["RECORDED_UNVERIFIED"] = "RECORDED_UNVERIFIED"
+    financial_evidence_status: Literal["UNAVAILABLE"] = "UNAVAILABLE"
+    loss_evidence_status: Literal["UNAVAILABLE"] = "UNAVAILABLE"
     by_stage: List[LeakageByStageDTO]
 
-
-# ──────────────────────────────────────────────────────────────────────────────
-# Outcomes
-# ──────────────────────────────────────────────────────────────────────────────
 
 class OutcomeDistributionItemDTO(BaseModel):
     outcome: str
@@ -107,12 +101,10 @@ class OutcomeSummaryDTO(BaseModel):
 class SourceAttributionItemDTO(BaseModel):
     source: str
     lead_count: int
-    converted_count: int
-    conversion_rate_pct: Optional[float] = None
-    estimated_revenue_estimate: Optional[float] = Field(
-        None,
-        description="Sum of budget_max for converted leads from this source. ESTIMATE."
-    )
+    recorded_converted_status_count: int
+    converted_count: None = Field(None, deprecated=True)
+    conversion_rate_pct: None = Field(None, deprecated=True)
+    estimated_revenue_estimate: None = Field(None, deprecated=True)
 
 
 class AttributionReportDTO(BaseModel):
@@ -122,12 +114,11 @@ class AttributionReportDTO(BaseModel):
     total_sources: int
     by_source: List[SourceAttributionItemDTO]
     top_source_by_leads: Optional[str] = None
-    top_source_by_conversion: Optional[str] = None
+    top_source_by_conversion: None = Field(None, deprecated=True)
+    evidence_status: Literal["RECORDED_UNVERIFIED"] = "RECORDED_UNVERIFIED"
+    financial_evidence_status: Literal["UNAVAILABLE"] = "UNAVAILABLE"
+    conversion_evidence_status: Literal["UNAVAILABLE"] = "UNAVAILABLE"
 
-
-# ──────────────────────────────────────────────────────────────────────────────
-# Learning Loop
-# ──────────────────────────────────────────────────────────────────────────────
 
 class TopOpportunityTypeDTO(BaseModel):
     opportunity_type: str
@@ -200,25 +191,21 @@ class SnapshotListDTO(BaseModel):
 
 class RevenueOverviewDTO(BaseModel):
     organization_id: str
-    currency: Optional[str] = Field("INR", description="Organization currency code (e.g. INR, AED, USD)")
-    realized_revenue: Optional[float] = Field(None, description="Confirmed revenue from closed transactions.")
-    current_pipeline_estimate: Optional[float] = Field(None, description="Sum of budget_max for active qualified+ leads.")
-    revenue_at_risk_estimate: Optional[float] = Field(None, description="Value of stalled or explicitly lost opportunities.")
+    currency: None = Field(None, deprecated=True)
+    realized_revenue: None = Field(None, deprecated=True)
+    current_pipeline_estimate: None = Field(None, deprecated=True)
+    revenue_at_risk_estimate: None = Field(None, deprecated=True)
     active_opportunities: int
     total_leads: int
-    attributed_revenue: Optional[float] = Field(None, description="Revenue linked to known source.")
-    unattributed_revenue: Optional[float] = Field(None, description="Revenue missing source attribution.")
-    attribution_coverage_pct: Optional[float] = Field(None, description="Percentage of leads with known source.")
-    forecast_status: str = Field("FORECAST_NOT_AVAILABLE", description="Forecast status or model label.")
-    forecast_disclaimer: str = Field(
-        "Forecast is not available because validated ML forecasting models are not enabled. Projections rely strictly on deterministic pipeline values.",
-        description="Explains forecast basis."
-    )
+    attributed_revenue: None = Field(None, deprecated=True)
+    unattributed_revenue: None = Field(None, deprecated=True)
+    attribution_coverage_pct: None = Field(None, deprecated=True)
+    recorded_source_field_coverage_pct: Optional[float] = None
+    evidence_status: Literal["RECORDED_UNVERIFIED"] = "RECORDED_UNVERIFIED"
+    financial_evidence_status: Literal["UNAVAILABLE"] = "UNAVAILABLE"
+    forecast_status: Literal["FORECAST_NOT_AVAILABLE"] = "FORECAST_NOT_AVAILABLE"
+    forecast_disclaimer: str = "Revenue valuation, attribution and forecasts are unavailable until currency, provenance and outcome evidence are validated."
 
-
-# ──────────────────────────────────────────────────────────────────────────────
-# Extended 15-Category Leakage DTOs
-# ──────────────────────────────────────────────────────────────────────────────
 
 class ExtendedLeakageItemDTO(BaseModel):
     leakage_type: str = Field(..., description="One of 15 canonical leakage categories.")

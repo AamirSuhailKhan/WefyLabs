@@ -155,12 +155,11 @@ async def get_funnel_summary(
 @router.get(
     "/leakage",
     response_model=LeakageReportDTO,
-    summary="Revenue Leakage Report",
+    summary="Recorded Lost-Status / Old-Update Candidates",
     description=(
-        "Identifies leads that left the funnel without converting (explicitly lost or stale). "
-        "Writes immutable RevenueLeakageEvent rows for new detections. "
-        "'estimated_value_at_risk' is derived from lead.budget_max — it is an estimate, "
-        "not a confirmed transaction value."
+        "Counts current recorded lost labels or old update timestamps. "
+        "These are not verified loss events, stage durations or missed contact. "
+        "No historical writes; financial and loss evidence are unavailable."
     ),
 )
 async def get_leakage_report(
@@ -234,11 +233,10 @@ async def get_outcome_summary(
 @router.get(
     "/attribution",
     response_model=AttributionReportDTO,
-    summary="Lead Source Attribution Report",
+    summary="Recorded Source and Status Labels",
     description=(
-        "Leads and estimated revenue grouped by acquisition source/channel. "
-        "Reads lead.source (already normalized in canonical Lead model). "
-        "Does not create a new attribution engine — pure aggregation."
+        "Counts stored source/status labels, with missing, blank and unknown text in the unknown bucket. "
+        "Field presence does not verify acquisition provenance; conversion and financial evidence are unavailable."
     ),
 )
 async def get_attribution_report(
@@ -268,8 +266,8 @@ async def get_attribution_report(
 @router.get(
     "/sources",
     response_model=AttributionReportDTO,
-    summary="Lead Sources Performance (Alias)",
-    description="Alias to /attribution report, fulfilling Part 11 endpoint spec.",
+    summary="Recorded Source Labels (Alias)",
+    description="Alias to recorded source/status counts; conversion and financial evidence are unavailable.",
 )
 async def get_sources_report(
     date_from: Optional[str] = Query(None),
@@ -485,8 +483,8 @@ async def list_snapshots(
 @router.get(
     "/overview",
     response_model=RevenueOverviewDTO,
-    summary="Revenue Overview & Forecast Baseline",
-    description="Returns high-level realized revenue, pipeline estimates, revenue at risk, attribution breakdown, and forecast disclaimer.",
+    summary="Recorded Workspace Overview",
+    description="Scoped contact/opportunity counts and recorded source-field presence. No historical writes; currency, revenue, verified attribution and forecasts are unavailable.",
 )
 async def get_overview(
     db: AsyncSession = Depends(get_db),

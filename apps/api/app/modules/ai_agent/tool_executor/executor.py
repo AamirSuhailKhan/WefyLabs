@@ -428,7 +428,7 @@ async def _handle_get_revenue_overview(args: Dict[str, Any], ctx: Dict[str, Any]
     from app.modules.revenue_intelligence.service import RevenueIntelligenceService
     svc = RevenueIntelligenceService(ctx["db"], actor_id=ctx.get("broker_id"))
     data = await svc.overview.get_overview(org_id)
-    return ToolResult(tool="get_revenue_overview", success=True, result=data, data_source="revenue_intelligence")
+    return ToolResult(tool="get_revenue_overview", success=True, result=data, source_verified=False, data_source="revenue_intelligence")
 
 
 async def _handle_get_funnel_metrics(args: Dict[str, Any], ctx: Dict[str, Any]) -> ToolResult:
@@ -444,7 +444,7 @@ async def _handle_get_leakage_summary(args: Dict[str, Any], ctx: Dict[str, Any])
     from app.modules.revenue_intelligence.service import RevenueIntelligenceService
     svc = RevenueIntelligenceService(ctx["db"], actor_id=ctx.get("broker_id"))
     data = await svc.leakage.get_leakage_report(org_id)
-    return ToolResult(tool="get_leakage_summary", success=True, result=data, data_source="revenue_intelligence")
+    return ToolResult(tool="get_leakage_summary", success=True, result=data, source_verified=False, data_source="revenue_intelligence")
 
 
 async def _handle_get_source_attribution(args: Dict[str, Any], ctx: Dict[str, Any]) -> ToolResult:
@@ -452,7 +452,7 @@ async def _handle_get_source_attribution(args: Dict[str, Any], ctx: Dict[str, An
     from app.modules.revenue_intelligence.service import RevenueIntelligenceService
     svc = RevenueIntelligenceService(ctx["db"], actor_id=ctx.get("broker_id"))
     data = await svc.attribution.get_attribution_report(org_id)
-    return ToolResult(tool="get_source_attribution", success=True, result=data, data_source="revenue_intelligence")
+    return ToolResult(tool="get_source_attribution", success=True, result=data, source_verified=False, data_source="revenue_intelligence")
 
 
 async def _handle_get_opportunity_flow(args: Dict[str, Any], ctx: Dict[str, Any]) -> ToolResult:
@@ -526,8 +526,11 @@ async def _handle_get_revenue_at_risk(args: Dict[str, Any], ctx: Dict[str, Any])
             "total_estimated_value_at_risk_estimate": rep.get("total_estimated_value_at_risk_estimate"),
             "revenue_at_risk_estimate": rep.get("total_estimated_value_at_risk_estimate"),
             "total_leakage_events": rep.get("total_leakage_events"),
+            "recorded_candidate_contacts": rep["recorded_candidate_contacts"],
+            "evidence_status": "RECORDED_UNVERIFIED",
+            "financial_evidence_status": "UNAVAILABLE",
         },
-        data_source="revenue_intelligence",
+        source_verified=False, data_source="revenue_intelligence",
     )
 
 
