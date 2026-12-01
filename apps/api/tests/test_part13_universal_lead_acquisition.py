@@ -718,7 +718,7 @@ async def test_revenue_intelligence_source_attribution_report(db_session, broker
     await db_session.commit()
 
     # 3. Generate SourceAttributionReport
-    report_svc = SourceAttributionReport(db_session)
+    report_svc = SourceAttributionReport(db_session, actor_id=broker_a.id)
     report = await report_svc.get_attribution_report(organization_id=broker_a.id)
 
     by_source = {row["source"]: row for row in report["by_source"]}

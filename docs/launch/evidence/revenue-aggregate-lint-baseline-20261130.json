@@ -1,0 +1,8 @@
+{
+  "file": "apps/api/tests/test_part13_universal_lead_acquisition.py",
+  "baseline_commit": "d6763a0f4dc02426fdba145b81d93c6de2a34be3",
+  "baseline_findings": 17,
+  "current_findings": 17,
+  "unchanged_findings": true,
+  "scope": "Existing lint debt comparison for one actor-context compatibility edit; no auto-fix or all-file lint pass claimed."
+}

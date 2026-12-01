@@ -426,7 +426,7 @@ def _to_uuid(val: Any) -> Optional[uuid.UUID]:
 async def _handle_get_revenue_overview(args: Dict[str, Any], ctx: Dict[str, Any]) -> ToolResult:
     org_id = _to_uuid(ctx.get("organization_id") or ctx.get("broker_id"))
     from app.modules.revenue_intelligence.service import RevenueIntelligenceService
-    svc = RevenueIntelligenceService(ctx["db"])
+    svc = RevenueIntelligenceService(ctx["db"], actor_id=ctx.get("broker_id"))
     data = await svc.overview.get_overview(org_id)
     return ToolResult(tool="get_revenue_overview", success=True, result=data, data_source="revenue_intelligence")
 
@@ -434,7 +434,7 @@ async def _handle_get_revenue_overview(args: Dict[str, Any], ctx: Dict[str, Any]
 async def _handle_get_funnel_metrics(args: Dict[str, Any], ctx: Dict[str, Any]) -> ToolResult:
     org_id = _to_uuid(ctx.get("organization_id") or ctx.get("broker_id"))
     from app.modules.revenue_intelligence.service import RevenueIntelligenceService
-    svc = RevenueIntelligenceService(ctx["db"])
+    svc = RevenueIntelligenceService(ctx["db"], actor_id=ctx.get("broker_id"))
     data = await svc.funnel.get_funnel_summary(org_id)
     return ToolResult(tool="get_funnel_metrics", success=True, result=data, data_source="revenue_intelligence")
 
@@ -442,7 +442,7 @@ async def _handle_get_funnel_metrics(args: Dict[str, Any], ctx: Dict[str, Any]) 
 async def _handle_get_leakage_summary(args: Dict[str, Any], ctx: Dict[str, Any]) -> ToolResult:
     org_id = _to_uuid(ctx.get("organization_id") or ctx.get("broker_id"))
     from app.modules.revenue_intelligence.service import RevenueIntelligenceService
-    svc = RevenueIntelligenceService(ctx["db"])
+    svc = RevenueIntelligenceService(ctx["db"], actor_id=ctx.get("broker_id"))
     data = await svc.leakage.get_leakage_report(org_id)
     return ToolResult(tool="get_leakage_summary", success=True, result=data, data_source="revenue_intelligence")
 
@@ -450,7 +450,7 @@ async def _handle_get_leakage_summary(args: Dict[str, Any], ctx: Dict[str, Any])
 async def _handle_get_source_attribution(args: Dict[str, Any], ctx: Dict[str, Any]) -> ToolResult:
     org_id = _to_uuid(ctx.get("organization_id") or ctx.get("broker_id"))
     from app.modules.revenue_intelligence.service import RevenueIntelligenceService
-    svc = RevenueIntelligenceService(ctx["db"])
+    svc = RevenueIntelligenceService(ctx["db"], actor_id=ctx.get("broker_id"))
     data = await svc.attribution.get_attribution_report(org_id)
     return ToolResult(tool="get_source_attribution", success=True, result=data, data_source="revenue_intelligence")
 
@@ -458,7 +458,7 @@ async def _handle_get_source_attribution(args: Dict[str, Any], ctx: Dict[str, An
 async def _handle_get_opportunity_flow(args: Dict[str, Any], ctx: Dict[str, Any]) -> ToolResult:
     org_id = _to_uuid(ctx.get("organization_id") or ctx.get("broker_id"))
     from app.modules.revenue_intelligence.service import RevenueIntelligenceService
-    svc = RevenueIntelligenceService(ctx["db"])
+    svc = RevenueIntelligenceService(ctx["db"], actor_id=ctx.get("broker_id"))
     data = await svc.learning.get_learning_summary(org_id)
     return ToolResult(tool="get_opportunity_flow", success=True, result=data, data_source="revenue_intelligence")
 
@@ -466,7 +466,7 @@ async def _handle_get_opportunity_flow(args: Dict[str, Any], ctx: Dict[str, Any]
 async def _handle_get_action_effectiveness(args: Dict[str, Any], ctx: Dict[str, Any]) -> ToolResult:
     org_id = _to_uuid(ctx.get("organization_id") or ctx.get("broker_id"))
     from app.modules.revenue_intelligence.service import RevenueIntelligenceService
-    svc = RevenueIntelligenceService(ctx["db"])
+    svc = RevenueIntelligenceService(ctx["db"], actor_id=ctx.get("broker_id"))
     data = await svc.outcomes.get_outcome_summary(org_id)
     return ToolResult(tool="get_action_effectiveness", success=True, result=data, data_source="revenue_intelligence")
 
@@ -474,7 +474,7 @@ async def _handle_get_action_effectiveness(args: Dict[str, Any], ctx: Dict[str, 
 async def _handle_get_outcome_history(args: Dict[str, Any], ctx: Dict[str, Any]) -> ToolResult:
     org_id = _to_uuid(ctx.get("organization_id") or ctx.get("broker_id"))
     from app.modules.revenue_intelligence.service import RevenueIntelligenceService
-    svc = RevenueIntelligenceService(ctx["db"])
+    svc = RevenueIntelligenceService(ctx["db"], actor_id=ctx.get("broker_id"))
     data = await svc.outcomes.get_outcome_summary(org_id)
     return ToolResult(tool="get_outcome_history", success=True, result=data, data_source="revenue_intelligence")
 
@@ -482,7 +482,7 @@ async def _handle_get_outcome_history(args: Dict[str, Any], ctx: Dict[str, Any])
 async def _handle_get_data_quality(args: Dict[str, Any], ctx: Dict[str, Any]) -> ToolResult:
     org_id = _to_uuid(ctx.get("organization_id") or ctx.get("broker_id"))
     from app.modules.revenue_intelligence.service import RevenueIntelligenceService
-    svc = RevenueIntelligenceService(ctx["db"])
+    svc = RevenueIntelligenceService(ctx["db"], actor_id=ctx.get("broker_id"))
     data = await svc.data_quality.get_data_quality_report(org_id)
     return ToolResult(tool="get_data_quality", success=True, result=data, data_source="revenue_intelligence")
 
@@ -491,7 +491,7 @@ async def _handle_get_lead_revenue_journey(args: Dict[str, Any], ctx: Dict[str, 
     org_id = _to_uuid(ctx.get("organization_id") or ctx.get("broker_id"))
     lead_id = _to_uuid(args.get("lead_id") or ctx.get("lead_id"))
     from app.modules.revenue_intelligence.service import RevenueIntelligenceService
-    svc = RevenueIntelligenceService(ctx["db"])
+    svc = RevenueIntelligenceService(ctx["db"], actor_id=ctx.get("broker_id"))
     data = await svc.journeys.get_lead_journey(org_id, lead_id, actor_id=ctx.get("broker_id"))
     return ToolResult(tool="get_lead_revenue_journey", success=data is not None, result=data, data_source="revenue_intelligence")
 
@@ -500,15 +500,15 @@ async def _handle_get_property_conversion_history(args: Dict[str, Any], ctx: Dic
     org_id = _to_uuid(ctx.get("organization_id") or ctx.get("broker_id"))
     prop_id = _to_uuid(args.get("property_id"))
     from app.modules.revenue_intelligence.service import RevenueIntelligenceService
-    svc = RevenueIntelligenceService(ctx["db"])
-    data = await svc.journeys.get_property_journey(org_id, prop_id)
+    svc = RevenueIntelligenceService(ctx["db"], actor_id=ctx.get("broker_id"))
+    data = await svc.journeys.get_property_journey(org_id, prop_id, actor_id=ctx.get("broker_id"))
     return ToolResult(tool="get_property_conversion_history", success=data is not None, result=data, data_source="revenue_intelligence")
 
 
 async def _handle_get_agent_action_history(args: Dict[str, Any], ctx: Dict[str, Any]) -> ToolResult:
     org_id = _to_uuid(ctx.get("organization_id") or ctx.get("broker_id"))
     from app.modules.revenue_intelligence.service import RevenueIntelligenceService
-    svc = RevenueIntelligenceService(ctx["db"])
+    svc = RevenueIntelligenceService(ctx["db"], actor_id=ctx.get("broker_id"))
     data = await svc.team.get_team_metrics(org_id)
     return ToolResult(tool="get_agent_action_history", success=True, result=data, data_source="revenue_intelligence")
 
@@ -516,7 +516,7 @@ async def _handle_get_agent_action_history(args: Dict[str, Any], ctx: Dict[str, 
 async def _handle_get_revenue_at_risk(args: Dict[str, Any], ctx: Dict[str, Any]) -> ToolResult:
     org_id = _to_uuid(ctx.get("organization_id") or ctx.get("broker_id"))
     from app.modules.revenue_intelligence.service import RevenueIntelligenceService
-    svc = RevenueIntelligenceService(ctx["db"])
+    svc = RevenueIntelligenceService(ctx["db"], actor_id=ctx.get("broker_id"))
     rep = await svc.leakage.get_leakage_report(org_id)
     return ToolResult(
         tool="get_revenue_at_risk",

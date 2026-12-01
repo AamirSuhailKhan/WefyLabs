@@ -22,6 +22,7 @@ from typing import Dict, Any, List, Optional, Tuple
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, func, and_, or_, case, distinct
 
+from app.modules.revenue_intelligence.access import WorkspaceReport, require_report
 from app.models.lead import Lead
 from app.infrastructure.security.lead_read_access import organization_filter, require_lead
 from app.infrastructure.security.tenant_scope import tenant_owned
@@ -196,14 +197,14 @@ def _feedback_log_scope_filter(organization_id: uuid.UUID):
 # 1. FunnelAnalyzer
 # ──────────────────────────────────────────────────────────────────────────────
 
-class FunnelAnalyzer:
+class FunnelAnalyzer(WorkspaceReport):
     """
     Queries lead, opportunity, and deal tables to compute a stage-by-stage
     funnel summary for an organisation.
     """
 
-    def __init__(self, db: AsyncSession):
-        self.db = db
+    def __init__(self, db: AsyncSession, *, actor_id=None):
+        super().__init__(db, actor_id=actor_id)
 
     async def get_funnel_summary(
         self,
@@ -217,6 +218,7 @@ class FunnelAnalyzer:
         when denominator is 0.
         """
         # Build base lead filter (support canonical organization_id or legacy broker_id)
+        await self._require_report(organization_id)
         filters = [
             _lead_scope_filter(organization_id),
             Lead.deleted_at.is_(None)
@@ -317,7 +319,7 @@ class FunnelAnalyzer:
 # 2. LeakageDetector
 # ──────────────────────────────────────────────────────────────────────────────
 
-class LeakageDetector:
+class LeakageDetector(WorkspaceReport):
     """
     Detects and records funnel exits — leads that left the pipeline without
     converting. Also records them as RevenueLeakageEvent rows (append-only).
@@ -325,8 +327,8 @@ class LeakageDetector:
 
     DEFAULT_STALENESS_DAYS = 14
 
-    def __init__(self, db: AsyncSession):
-        self.db = db
+    def __init__(self, db: AsyncSession, *, actor_id=None):
+        super().__init__(db, actor_id=actor_id)
 
     async def get_leakage_report(
         self,
@@ -339,6 +341,7 @@ class LeakageDetector:
         Returns leakage counts grouped by pipeline stage.
         Leakage = explicitly lost OR stale (not updated in `staleness_days`).
         """
+        await self._require_report(organization_id)
         now = datetime.now(timezone.utc)
         stale_cutoff = now - timedelta(days=staleness_days)
 
@@ -486,6 +489,7 @@ class LeakageDetector:
         Surfaces operational leakage items across the 15 canonical categories with
         deterministic severity classification, evidence, and actionable next steps.
         """
+        await self._require_report(organization_id)
         now = datetime.now(timezone.utc)
         items: List[Dict[str, Any]] = []
 
@@ -745,14 +749,14 @@ class LeakageDetector:
 # 3. OutcomeTracker
 # ──────────────────────────────────────────────────────────────────────────────
 
-class OutcomeTracker:
+class OutcomeTracker(WorkspaceReport):
     """
     Aggregates actual_outcome from revenue_feedback_logs and deal_transactions
     to produce a truthful outcome summary.
     """
 
-    def __init__(self, db: AsyncSession):
-        self.db = db
+    def __init__(self, db: AsyncSession, *, actor_id=None):
+        super().__init__(db, actor_id=actor_id)
 
     async def get_outcome_summary(
         self,
@@ -760,6 +764,7 @@ class OutcomeTracker:
         date_from: Optional[datetime] = None,
         date_to: Optional[datetime] = None,
     ) -> Dict[str, Any]:
+        await self._require_report(organization_id)
         filters = [
             _feedback_log_scope_filter(organization_id),
         ]
@@ -841,15 +846,15 @@ class OutcomeTracker:
 # 4. SourceAttributionReport
 # ──────────────────────────────────────────────────────────────────────────────
 
-class SourceAttributionReport:
+class SourceAttributionReport(WorkspaceReport):
     """
     Groups leads and revenue by source/channel using the normalized
     lead.source field. Does NOT create a new attribution engine — it
     reads the data that already exists.
     """
 
-    def __init__(self, db: AsyncSession):
-        self.db = db
+    def __init__(self, db: AsyncSession, *, actor_id=None):
+        super().__init__(db, actor_id=actor_id)
 
     async def get_attribution_report(
         self,
@@ -857,6 +862,7 @@ class SourceAttributionReport:
         date_from: Optional[datetime] = None,
         date_to: Optional[datetime] = None,
     ) -> Dict[str, Any]:
+        await self._require_report(organization_id)
         filters = [
             _lead_scope_filter(organization_id),
             Lead.deleted_at.is_(None)
@@ -926,7 +932,7 @@ class SourceAttributionReport:
 # 5. LearningLoopSummary
 # ──────────────────────────────────────────────────────────────────────────────
 
-class LearningLoopSummary:
+class LearningLoopSummary(WorkspaceReport):
     """
     Deterministic heuristic summary of what revenue actions are working.
 
@@ -936,8 +942,8 @@ class LearningLoopSummary:
     'heuristic_aggregation_v1' to be transparent about this.
     """
 
-    def __init__(self, db: AsyncSession):
-        self.db = db
+    def __init__(self, db: AsyncSession, *, actor_id=None):
+        super().__init__(db, actor_id=actor_id)
 
     async def get_learning_summary(
         self,
@@ -945,6 +951,7 @@ class LearningLoopSummary:
         date_from: Optional[datetime] = None,
         date_to: Optional[datetime] = None,
     ) -> Dict[str, Any]:
+        await self._require_report(organization_id)
         filters = [_opportunity_scope_filter(organization_id)]
         if date_from:
             filters.append(RevenueOpportunity.created_at >= date_from)
@@ -1030,14 +1037,14 @@ class LearningLoopSummary:
 # 6. SnapshotService
 # ──────────────────────────────────────────────────────────────────────────────
 
-class SnapshotService:
+class SnapshotService(WorkspaceReport):
     """
     Captures the current funnel state as a RevenueFunnelSnapshot row.
     Idempotent: upserts by (organization_id, snapshot_date, period_type).
     """
 
-    def __init__(self, db: AsyncSession, funnel_analyzer: FunnelAnalyzer):
-        self.db = db
+    def __init__(self, db: AsyncSession, funnel_analyzer: FunnelAnalyzer, *, actor_id=None):
+        super().__init__(db, actor_id=actor_id)
         self.analyzer = funnel_analyzer
 
     async def capture(
@@ -1045,6 +1052,7 @@ class SnapshotService:
         organization_id: uuid.UUID,
         period_type: str = "DAILY",
     ) -> RevenueFunnelSnapshot:
+        await self._require_report(organization_id)
         now = datetime.now(timezone.utc)
         snapshot_date = now.replace(hour=0, minute=0, second=0, microsecond=0)
 
@@ -1113,6 +1121,7 @@ class SnapshotService:
         period_type: Optional[str] = None,
         limit: int = 30,
     ) -> Tuple[List[RevenueFunnelSnapshot], int]:
+        await self._require_report(organization_id)
         filters = [RevenueFunnelSnapshot.organization_id == _as_uuid(organization_id)]
         if period_type:
             filters.append(RevenueFunnelSnapshot.period_type == period_type)
@@ -1136,13 +1145,14 @@ class SnapshotService:
 # 7. DataQualityAnalyzer
 # ──────────────────────────────────────────────────────────────────────────────
 
-class DataQualityAnalyzer:
+class DataQualityAnalyzer(WorkspaceReport):
     """Audits data completeness across leads, opportunities, meetings, and deals."""
 
-    def __init__(self, db: AsyncSession):
-        self.db = db
+    def __init__(self, db: AsyncSession, *, actor_id=None):
+        super().__init__(db, actor_id=actor_id)
 
     async def get_data_quality_report(self, organization_id: uuid.UUID) -> Dict[str, Any]:
+        await self._require_report(organization_id)
         now = datetime.now(timezone.utc)
         leads_q = await self.db.execute(
             select(
@@ -1390,10 +1400,11 @@ class JourneyReconstructor:
             "journey": events,
         }
 
-    async def get_property_journey(self, organization_id: uuid.UUID, property_id: uuid.UUID) -> Optional[Dict[str, Any]]:
+    async def get_property_journey(self, organization_id: uuid.UUID, property_id: uuid.UUID, *, actor_id=None) -> Optional[Dict[str, Any]]:
+        organization_id, actor_id = await require_report(self.db, organization_id, actor_id)
         prop_q = await self.db.execute(
             select(PropertyListing).where(
-                and_(PropertyListing.id == property_id, _property_scope_filter(organization_id))
+                and_(PropertyListing.id == property_id, PropertyListing.deleted_at.is_(None), tenant_owned(PropertyListing, organization_id, actor_id))
             )
         )
         prop = prop_q.scalar_one_or_none()
@@ -1455,13 +1466,14 @@ class JourneyReconstructor:
 # 9. TeamIntelligenceAnalyzer
 # ──────────────────────────────────────────────────────────────────────────────
 
-class TeamIntelligenceAnalyzer:
+class TeamIntelligenceAnalyzer(WorkspaceReport):
     """Computes factual operational metrics per salesperson / broker."""
 
-    def __init__(self, db: AsyncSession):
-        self.db = db
+    def __init__(self, db: AsyncSession, *, actor_id=None):
+        super().__init__(db, actor_id=actor_id)
 
     async def get_team_metrics(self, organization_id: uuid.UUID) -> Dict[str, Any]:
+        await self._require_report(organization_id)
         b_q = await self.db.execute(
             select(Broker).where(
                 or_(
@@ -1623,15 +1635,16 @@ class PropensityEngine:
 # 11. OverviewAnalyzer
 # ──────────────────────────────────────────────────────────────────────────────
 
-class OverviewAnalyzer:
+class OverviewAnalyzer(WorkspaceReport):
     """Assembles high-level revenue overview and forecast baseline."""
 
-    def __init__(self, db: AsyncSession, funnel: FunnelAnalyzer, leakage: LeakageDetector):
-        self.db = db
+    def __init__(self, db: AsyncSession, funnel: FunnelAnalyzer, leakage: LeakageDetector, *, actor_id=None):
+        super().__init__(db, actor_id=actor_id)
         self.funnel = funnel
         self.leakage = leakage
 
     async def get_overview(self, organization_id: uuid.UUID) -> Dict[str, Any]:
+        await self._require_report(organization_id)
         funnel_summary = await self.funnel.get_funnel_summary(organization_id)
         leakage_summary = await self.leakage.get_leakage_report(organization_id)
 
@@ -1696,19 +1709,19 @@ class RevenueIntelligenceService:
     Instantiated once per request via FastAPI dependency injection.
     """
 
-    def __init__(self, db: AsyncSession):
+    def __init__(self, db: AsyncSession, *, actor_id=None):
         self.db = db
-        self.funnel = FunnelAnalyzer(db)
-        self.leakage = LeakageDetector(db)
-        self.outcomes = OutcomeTracker(db)
-        self.attribution = SourceAttributionReport(db)
-        self.learning = LearningLoopSummary(db)
-        self.snapshots = SnapshotService(db, self.funnel)
-        self.data_quality = DataQualityAnalyzer(db)
+        self.funnel = FunnelAnalyzer(db, actor_id=actor_id)
+        self.leakage = LeakageDetector(db, actor_id=actor_id)
+        self.outcomes = OutcomeTracker(db, actor_id=actor_id)
+        self.attribution = SourceAttributionReport(db, actor_id=actor_id)
+        self.learning = LearningLoopSummary(db, actor_id=actor_id)
+        self.snapshots = SnapshotService(db, self.funnel, actor_id=actor_id)
+        self.data_quality = DataQualityAnalyzer(db, actor_id=actor_id)
         self.journeys = JourneyReconstructor(db)
-        self.team = TeamIntelligenceAnalyzer(db)
+        self.team = TeamIntelligenceAnalyzer(db, actor_id=actor_id)
         self.propensity = PropensityEngine(db)
-        self.overview = OverviewAnalyzer(db, self.funnel, self.leakage)
+        self.overview = OverviewAnalyzer(db, self.funnel, self.leakage, actor_id=actor_id)
 
 
 # ── Canonical Domain Consolidation: Re-export Build 09 Analytics Engines ──────

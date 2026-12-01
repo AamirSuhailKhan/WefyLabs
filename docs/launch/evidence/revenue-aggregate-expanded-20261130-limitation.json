@@ -1,0 +1,7 @@
+{
+  "label": "revenue-aggregate-expanded-20261130",
+  "recorded_methods": 14,
+  "recorded_successful": true,
+  "limitation": "Suspension assertion was accidentally nested in the deleted-workspace test during expansion. It does not independently certify suspension. Corrected source restores owner role in an active workspace before suspending the actor in its own case.",
+  "next_proof": "Corrected combined V6 selection and pinned contact selection; retain original result."
+}

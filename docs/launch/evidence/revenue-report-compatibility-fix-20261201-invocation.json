@@ -1,0 +1,54 @@
+{
+  "commit_sha": "d6763a0f4dc02426fdba145b81d93c6de2a34be3",
+  "source_sha256": "ac00b4e754fda2d9c0a1fc779fd481d49e8185e9308938d7956f786845d0b144",
+  "run_at_utc": "2026-12-01T05:44:56.591912+00:00",
+  "command": [
+    "C:\\Users\\aamir\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+    "-m",
+    "pytest",
+    "-q",
+    "--continue-on-collection-errors",
+    "--tb=short",
+    "--junitxml",
+    "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state\\docs\\launch\\evidence\\revenue-report-compatibility-fix-20261201.xml",
+    "--timeout",
+    "45",
+    "tests/test_part11_revenue_intelligence.py::TestAdversarialTenantIsolation::test_funnel_scoping_never_leaks_cross_assigned_or_competitor_records",
+    "tests/test_part11_revenue_intelligence.py::TestAdversarialTenantIsolation::test_team_intelligence_scoping_never_leaks_cross_tenant_broker_deals_or_meetings",
+    "tests/test_part11_revenue_intelligence.py::TestRevenueCopilotTools"
+  ],
+  "base_sha": "d6763a0f4dc02426fdba145b81d93c6de2a34be3",
+  "scope": "Disposable current tracked/staged source copy; synthetic test env; Python external network denied",
+  "local_docx_dependency_reused": true,
+  "providers": "NOT LIVE VERIFIED",
+  "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "execution_status": "COMPLETED",
+  "started_at_utc": "2026-12-01T05:44:56.627427+00:00",
+  "parent_deadline_seconds": 600,
+  "per_test_deadline_seconds": 45,
+  "exit_code": 0,
+  "parent_timed_out": false,
+  "interrupted": false,
+  "duration_seconds": 28.62,
+  "observed_process_count": 2,
+  "owned_process_cleanup_verified": true,
+  "surviving_owned_pids": [],
+  "resource_observations": {
+    "total_memory_mb": 7975,
+    "minimum_available_memory_mb": 713,
+    "peak_observed_tree_rss_mb": 300,
+    "basis": "Periodic process/system samples; correlation only, not a crash cause or benchmark"
+  },
+  "finished_at_utc": "2026-12-01T05:45:25.258001+00:00",
+  "worker_crash_observed": false,
+  "last_worker_checkpoints": {
+    "revenue-report-compatibility-fix-20261201-2bf1e03151f24ec496ef86c1b834dfc3-progress-controller": {
+      "event": "finish",
+      "nodeid": "tests/test_part11_revenue_intelligence.py::TestRevenueCopilotTools::test_execute_report_without_actor_is_unavailable",
+      "worker": "controller",
+      "at_utc": "2026-12-01T05:45:23.033083+00:00"
+    }
+  },
+  "source_cleanup": "REMOVED",
+  "source_cleanup_processes": []
+}

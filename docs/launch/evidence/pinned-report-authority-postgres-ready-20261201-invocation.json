@@ -1,0 +1,20 @@
+{
+  "execution_status": "COMPLETED",
+  "source_before": {
+    "commit_sha": "d6763a0f4dc02426fdba145b81d93c6de2a34be3",
+    "source_sha256": "ac00b4e754fda2d9c0a1fc779fd481d49e8185e9308938d7956f786845d0b144",
+    "run_at_utc": "2026-12-01T05:47:50.933188+00:00"
+  },
+  "suite": "contact-postgres",
+  "cached_dependency_image_id": "sha256:e79d0547913361538e3bbc9269f1bbcd855f9f7a93161cfb627b7dd8a998fb46",
+  "container_name": "wefylabs-v6-sdk-0914555578ea",
+  "run_id": "0914555578ea49c583785ec86ceb4425",
+  "workspace_label": "d970f47a235fb258",
+  "temporary_source_path": "C:\\Users\\aamir\\AppData\\Local\\Temp\\wefylabs-v6-sdk-7otjzo2o",
+  "allowlisted_source_manifest_sha256": "321b0b1b324b3ed6071a379f6f48c451450abbb29cb616a56ac792fa62707975",
+  "allowlisted_source_file_count": 1370,
+  "harness_sha256": "31c98f7267d218873bdb8140920358f79fe5f8f88c3ba4aaffab82b022beef29",
+  "scope": "Owned synthetic verification only; no environment/credential values recorded",
+  "result_file": "pinned-report-authority-postgres-ready-20261201.json",
+  "owned_container_removed": true
+}

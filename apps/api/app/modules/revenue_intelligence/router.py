@@ -23,6 +23,7 @@ from app.database import get_db
 from app.dependencies import TenantContext, get_current_broker, get_current_tenant
 from app.infrastructure.security.lead_read_access import require_workspace
 from app.models.broker import Broker
+from app.modules.revenue_intelligence.access import require_report
 from app.modules.revenue_intelligence.service import RevenueIntelligenceService
 from app.modules.revenue_intelligence.dto import (
     FunnelSummaryDTO,
@@ -59,6 +60,15 @@ async def get_revenue_org_id(
     response.headers['Cache-Control'] = 'no-store'
     organization_id, _, _ = await require_workspace(db, tenant.organization_id, tenant.broker_id)
     return organization_id
+
+
+async def get_revenue_report_org_id(
+    org_id: uuid.UUID = Depends(get_revenue_org_id),
+    db: AsyncSession = Depends(get_db),
+    tenant: TenantContext = Depends(get_current_tenant),
+) -> uuid.UUID:
+    await require_report(db, org_id, tenant.broker_id)
+    return org_id
 
 
 def _parse_date(raw: Optional[str], field_name: str) -> Optional[datetime]:
@@ -119,11 +129,11 @@ async def get_funnel_summary(
     date_to: Optional[str] = Query(None, description="ISO 8601 end date filter"),
     db: AsyncSession = Depends(get_db),
     current_broker: Broker = Depends(get_current_broker),
-    org_id: uuid.UUID = Depends(get_revenue_org_id),
+    org_id: uuid.UUID = Depends(get_revenue_report_org_id),
 ):
     df = _parse_date(date_from, "date_from")
     dt = _parse_date(date_to, "date_to")
-    svc = RevenueIntelligenceService(db)
+    svc = RevenueIntelligenceService(db, actor_id=current_broker.id)
     try:
         result = await svc.funnel.get_funnel_summary(
             organization_id=org_id,
@@ -131,6 +141,8 @@ async def get_funnel_summary(
             date_to=dt,
         )
         return result
+    except HTTPException:
+        raise
     except Exception as exc:
         logger.error(f"[RI:funnel] org={org_id} error={exc}", exc_info=True)
         raise HTTPException(status_code=500, detail="Revenue funnel computation failed.")
@@ -157,11 +169,11 @@ async def get_leakage_report(
     date_to: Optional[str] = Query(None),
     db: AsyncSession = Depends(get_db),
     current_broker: Broker = Depends(get_current_broker),
-    org_id: uuid.UUID = Depends(get_revenue_org_id),
+    org_id: uuid.UUID = Depends(get_revenue_report_org_id),
 ):
     df = _parse_date(date_from, "date_from")
     dt = _parse_date(date_to, "date_to")
-    svc = RevenueIntelligenceService(db)
+    svc = RevenueIntelligenceService(db, actor_id=current_broker.id)
     try:
         result = await svc.leakage.get_leakage_report(
             organization_id=org_id,
@@ -171,6 +183,8 @@ async def get_leakage_report(
         )
         await db.commit()
         return result
+    except HTTPException:
+        raise
     except Exception as exc:
         logger.error(f"[RI:leakage] org={org_id} error={exc}", exc_info=True)
         raise HTTPException(status_code=500, detail="Leakage detection failed.")
@@ -194,11 +208,11 @@ async def get_outcome_summary(
     date_to: Optional[str] = Query(None),
     db: AsyncSession = Depends(get_db),
     current_broker: Broker = Depends(get_current_broker),
-    org_id: uuid.UUID = Depends(get_revenue_org_id),
+    org_id: uuid.UUID = Depends(get_revenue_report_org_id),
 ):
     df = _parse_date(date_from, "date_from")
     dt = _parse_date(date_to, "date_to")
-    svc = RevenueIntelligenceService(db)
+    svc = RevenueIntelligenceService(db, actor_id=current_broker.id)
     try:
         result = await svc.outcomes.get_outcome_summary(
             organization_id=org_id,
@@ -206,6 +220,8 @@ async def get_outcome_summary(
             date_to=dt,
         )
         return result
+    except HTTPException:
+        raise
     except Exception as exc:
         logger.error(f"[RI:outcomes] org={org_id} error={exc}", exc_info=True)
         raise HTTPException(status_code=500, detail="Outcome summary computation failed.")
@@ -230,11 +246,11 @@ async def get_attribution_report(
     date_to: Optional[str] = Query(None),
     db: AsyncSession = Depends(get_db),
     current_broker: Broker = Depends(get_current_broker),
-    org_id: uuid.UUID = Depends(get_revenue_org_id),
+    org_id: uuid.UUID = Depends(get_revenue_report_org_id),
 ):
     df = _parse_date(date_from, "date_from")
     dt = _parse_date(date_to, "date_to")
-    svc = RevenueIntelligenceService(db)
+    svc = RevenueIntelligenceService(db, actor_id=current_broker.id)
     try:
         result = await svc.attribution.get_attribution_report(
             organization_id=org_id,
@@ -242,6 +258,8 @@ async def get_attribution_report(
             date_to=dt,
         )
         return result
+    except HTTPException:
+        raise
     except Exception as exc:
         logger.error(f"[RI:attribution] org={org_id} error={exc}", exc_info=True)
         raise HTTPException(status_code=500, detail="Attribution report computation failed.")
@@ -258,7 +276,7 @@ async def get_sources_report(
     date_to: Optional[str] = Query(None),
     db: AsyncSession = Depends(get_db),
     current_broker: Broker = Depends(get_current_broker),
-    org_id: uuid.UUID = Depends(get_revenue_org_id),
+    org_id: uuid.UUID = Depends(get_revenue_report_org_id),
 ):
     return await get_attribution_report(date_from, date_to, db, current_broker, org_id)
 
@@ -282,11 +300,11 @@ async def get_learning_loop_summary(
     date_to: Optional[str] = Query(None),
     db: AsyncSession = Depends(get_db),
     current_broker: Broker = Depends(get_current_broker),
-    org_id: uuid.UUID = Depends(get_revenue_org_id),
+    org_id: uuid.UUID = Depends(get_revenue_report_org_id),
 ):
     df = _parse_date(date_from, "date_from")
     dt = _parse_date(date_to, "date_to")
-    svc = RevenueIntelligenceService(db)
+    svc = RevenueIntelligenceService(db, actor_id=current_broker.id)
     try:
         result = await svc.learning.get_learning_summary(
             organization_id=org_id,
@@ -294,6 +312,8 @@ async def get_learning_loop_summary(
             date_to=dt,
         )
         return result
+    except HTTPException:
+        raise
     except Exception as exc:
         logger.error(f"[RI:learning] org={org_id} error={exc}", exc_info=True)
         raise HTTPException(status_code=500, detail="Learning loop summary failed.")
@@ -310,7 +330,7 @@ async def get_actions_summary(
     date_to: Optional[str] = Query(None),
     db: AsyncSession = Depends(get_db),
     current_broker: Broker = Depends(get_current_broker),
-    org_id: uuid.UUID = Depends(get_revenue_org_id),
+    org_id: uuid.UUID = Depends(get_revenue_report_org_id),
 ):
     return await get_learning_loop_summary(date_from, date_to, db, current_broker, org_id)
 
@@ -325,11 +345,11 @@ async def get_opportunities_summary(
     date_to: Optional[str] = Query(None),
     db: AsyncSession = Depends(get_db),
     current_broker: Broker = Depends(get_current_broker),
-    org_id: uuid.UUID = Depends(get_revenue_org_id),
+    org_id: uuid.UUID = Depends(get_revenue_report_org_id),
 ):
     df = _parse_date(date_from, "date_from")
     dt = _parse_date(date_to, "date_to")
-    svc = RevenueIntelligenceService(db)
+    svc = RevenueIntelligenceService(db, actor_id=current_broker.id)
     try:
         learning = await svc.learning.get_learning_summary(org_id, df, dt)
         return {
@@ -338,6 +358,8 @@ async def get_opportunities_summary(
             "top_opportunity_types": learning.get("top_opportunity_types", []),
             "computation_method": "deterministic_heuristic_v1",
         }
+    except HTTPException:
+        raise
     except Exception as exc:
         logger.error(f"[RI:opportunities] org={org_id} error={exc}", exc_info=True)
         raise HTTPException(status_code=500, detail="Revenue opportunities retrieval failed.")
@@ -351,9 +373,9 @@ async def get_opportunities_summary(
 async def recompute_intelligence(
     db: AsyncSession = Depends(get_db),
     current_broker: Broker = Depends(get_current_broker),
-    org_id: uuid.UUID = Depends(get_revenue_org_id),
+    org_id: uuid.UUID = Depends(get_revenue_report_org_id),
 ):
-    svc = RevenueIntelligenceService(db)
+    svc = RevenueIntelligenceService(db, actor_id=current_broker.id)
     try:
         await svc.snapshots.capture(org_id, period_type="DAILY")
         await svc.leakage.get_leakage_report(org_id)
@@ -364,6 +386,8 @@ async def recompute_intelligence(
             "recomputed_at": datetime.now(timezone.utc).isoformat(),
             "message": "Revenue intelligence derived state recomputed successfully."
         }
+    except HTTPException:
+        raise
     except Exception as exc:
         logger.error(f"[RI:recompute] org={org_id} error={exc}", exc_info=True)
         raise HTTPException(status_code=500, detail="Recomputation failed.")
@@ -395,7 +419,7 @@ async def capture_snapshot(
     body: SnapshotCaptureRequestDTO,
     db: AsyncSession = Depends(get_db),
     current_broker: Broker = Depends(get_current_broker),
-    org_id: uuid.UUID = Depends(get_revenue_org_id),
+    org_id: uuid.UUID = Depends(get_revenue_report_org_id),
 ):
     valid_period_types = {"DAILY", "WEEKLY", "MONTHLY"}
     if body.period_type not in valid_period_types:
@@ -403,7 +427,7 @@ async def capture_snapshot(
             status_code=422,
             detail=f"period_type must be one of {valid_period_types}",
         )
-    svc = RevenueIntelligenceService(db)
+    svc = RevenueIntelligenceService(db, actor_id=current_broker.id)
     try:
         snap = await svc.snapshots.capture(
             organization_id=org_id,
@@ -412,6 +436,8 @@ async def capture_snapshot(
         await db.commit()
         await db.refresh(snap)
         return _snap_to_dto(snap)
+    except HTTPException:
+        raise
     except Exception as exc:
         logger.error(f"[RI:snapshot:capture] org={org_id} error={exc}", exc_info=True)
         raise HTTPException(status_code=500, detail="Snapshot capture failed.")
@@ -432,9 +458,9 @@ async def list_snapshots(
     limit: int = Query(30, ge=1, le=90, description="Max snapshots to return"),
     db: AsyncSession = Depends(get_db),
     current_broker: Broker = Depends(get_current_broker),
-    org_id: uuid.UUID = Depends(get_revenue_org_id),
+    org_id: uuid.UUID = Depends(get_revenue_report_org_id),
 ):
-    svc = RevenueIntelligenceService(db)
+    svc = RevenueIntelligenceService(db, actor_id=current_broker.id)
     try:
         snaps, total = await svc.snapshots.list_snapshots(
             organization_id=org_id,
@@ -446,6 +472,8 @@ async def list_snapshots(
             "total": total,
             "snapshots": [_snap_to_dto(s) for s in snaps],
         }
+    except HTTPException:
+        raise
     except Exception as exc:
         logger.error(f"[RI:snapshot:list] org={org_id} error={exc}", exc_info=True)
         raise HTTPException(status_code=500, detail="Snapshot listing failed.")
@@ -464,11 +492,13 @@ async def list_snapshots(
 async def get_overview(
     db: AsyncSession = Depends(get_db),
     current_broker: Broker = Depends(get_current_broker),
-    org_id: uuid.UUID = Depends(get_revenue_org_id),
+    org_id: uuid.UUID = Depends(get_revenue_report_org_id),
 ):
-    svc = RevenueIntelligenceService(db)
+    svc = RevenueIntelligenceService(db, actor_id=current_broker.id)
     try:
         return await svc.overview.get_overview(org_id)
+    except HTTPException:
+        raise
     except Exception as exc:
         logger.error(f"[RI:overview] org={org_id} error={exc}", exc_info=True)
         raise HTTPException(status_code=500, detail="Revenue overview failed.")
@@ -488,11 +518,13 @@ async def get_leakage_items(
     limit: int = Query(50, ge=1, le=100),
     db: AsyncSession = Depends(get_db),
     current_broker: Broker = Depends(get_current_broker),
-    org_id: uuid.UUID = Depends(get_revenue_org_id),
+    org_id: uuid.UUID = Depends(get_revenue_report_org_id),
 ):
-    svc = RevenueIntelligenceService(db)
+    svc = RevenueIntelligenceService(db, actor_id=current_broker.id)
     try:
         return await svc.leakage.get_extended_leakage_items(org_id, limit=limit)
+    except HTTPException:
+        raise
     except Exception as exc:
         logger.error(f"[RI:leakage:items] org={org_id} error={exc}", exc_info=True)
         raise HTTPException(status_code=500, detail="Extended leakage retrieval failed.")
@@ -511,11 +543,13 @@ async def get_leakage_items(
 async def get_data_quality(
     db: AsyncSession = Depends(get_db),
     current_broker: Broker = Depends(get_current_broker),
-    org_id: uuid.UUID = Depends(get_revenue_org_id),
+    org_id: uuid.UUID = Depends(get_revenue_report_org_id),
 ):
-    svc = RevenueIntelligenceService(db)
+    svc = RevenueIntelligenceService(db, actor_id=current_broker.id)
     try:
         return await svc.data_quality.get_data_quality_report(org_id)
+    except HTTPException:
+        raise
     except Exception as exc:
         logger.error(f"[RI:data-quality] org={org_id} error={exc}", exc_info=True)
         raise HTTPException(status_code=500, detail="Data quality audit failed.")
@@ -542,7 +576,7 @@ async def get_lead_journey(
     except ValueError:
         raise HTTPException(status_code=getattr(status, "HTTP_422_UNPROCESSABLE_CONTENT", status.HTTP_422_UNPROCESSABLE_ENTITY), detail="Invalid lead UUID format.")
 
-    svc = RevenueIntelligenceService(db)
+    svc = RevenueIntelligenceService(db, actor_id=current_broker.id)
     try:
         journey = await svc.journeys.get_lead_journey(org_id, lid, actor_id=current_broker.id)
         if not journey:
@@ -584,16 +618,16 @@ async def get_property_journey(
     property_id: str,
     db: AsyncSession = Depends(get_db),
     current_broker: Broker = Depends(get_current_broker),
-    org_id: uuid.UUID = Depends(get_revenue_org_id),
+    org_id: uuid.UUID = Depends(get_revenue_report_org_id),
 ):
     try:
         pid = uuid.UUID(property_id)
     except ValueError:
         raise HTTPException(status_code=getattr(status, "HTTP_422_UNPROCESSABLE_CONTENT", status.HTTP_422_UNPROCESSABLE_ENTITY), detail="Invalid property UUID format.")
 
-    svc = RevenueIntelligenceService(db)
+    svc = RevenueIntelligenceService(db, actor_id=current_broker.id)
     try:
-        journey = await svc.journeys.get_property_journey(org_id, pid)
+        journey = await svc.journeys.get_property_journey(org_id, pid, actor_id=current_broker.id)
         if not journey:
             raise HTTPException(status_code=404, detail="Property listing not found.")
         return journey
@@ -613,7 +647,7 @@ async def get_property_journey_alias(
     property_id: str,
     db: AsyncSession = Depends(get_db),
     current_broker: Broker = Depends(get_current_broker),
-    org_id: uuid.UUID = Depends(get_revenue_org_id),
+    org_id: uuid.UUID = Depends(get_revenue_report_org_id),
 ):
     return await get_property_journey(property_id, db, current_broker, org_id)
 
@@ -632,11 +666,13 @@ async def get_property_journey_alias(
 async def get_team_metrics(
     db: AsyncSession = Depends(get_db),
     current_broker: Broker = Depends(get_current_broker),
-    org_id: uuid.UUID = Depends(get_revenue_org_id),
+    org_id: uuid.UUID = Depends(get_revenue_report_org_id),
 ):
-    svc = RevenueIntelligenceService(db)
+    svc = RevenueIntelligenceService(db, actor_id=current_broker.id)
     try:
         return await svc.team.get_team_metrics(org_id)
+    except HTTPException:
+        raise
     except Exception as exc:
         logger.error(f"[RI:team] org={org_id} error={exc}", exc_info=True)
         raise HTTPException(status_code=500, detail="Team intelligence retrieval failed.")
@@ -663,7 +699,7 @@ async def get_lead_propensity(
     except ValueError:
         raise HTTPException(status_code=getattr(status, "HTTP_422_UNPROCESSABLE_CONTENT", status.HTTP_422_UNPROCESSABLE_ENTITY), detail="Invalid lead UUID format.")
 
-    svc = RevenueIntelligenceService(db)
+    svc = RevenueIntelligenceService(db, actor_id=current_broker.id)
     try:
         prop = await svc.propensity.calculate_lead_propensity(org_id, lid, actor_id=current_broker.id)
         if not prop:

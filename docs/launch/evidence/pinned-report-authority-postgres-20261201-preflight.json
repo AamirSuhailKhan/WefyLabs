@@ -1,0 +1,36 @@
+{
+  "label": "pinned-report-authority-postgres-20261201",
+  "execution_status": "INCOMPLETE_PREFLIGHT",
+  "successful": false,
+  "tests_run": null,
+  "failures": null,
+  "errors": null,
+  "skipped": null,
+  "reason": "Owned PostgreSQL running check failed before container creation/invocation; both existing owned services were stopped.",
+  "owned_services": [
+    {
+      "name": "wefylabs-v6-pg-79917495",
+      "id": "14ac60fad1fdbb0ce559af887306a3d7bab04cb5982f02d9f2b139c565b224b1",
+      "volumes": [
+        "wefylabs-v6-pg-79917495-data"
+      ],
+      "running": false,
+      "status": "exited",
+      "exit_code": 255,
+      "oom_killed": false
+    },
+    {
+      "name": "wefylabs-v6-redis-79917495",
+      "id": "b99e029dcb3f502aa9b2e711a7892af25160d9ad8e6bc74892546f9037f99d5c",
+      "volumes": [
+        "wefylabs-v6-redis-79917495-data"
+      ],
+      "running": false,
+      "status": "exited",
+      "exit_code": 255,
+      "oom_killed": false
+    }
+  ],
+  "test_container_created": false,
+  "scope": "Local synthetic verification only; no cleanup or database replacement was attempted. No crash cause inferred."
+}

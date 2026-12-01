@@ -88,6 +88,10 @@ async def broker_a(db_session: AsyncSession) -> Broker:
     db_session.add(b)
     await db_session.commit()
     await db_session.refresh(b)
+    db_session.add(Organization(id=b.id, name="Synthetic report workspace", slug=f"report-{b.id}"))
+    await db_session.flush()
+    db_session.add(OrganizationMember(organization_id=b.id, broker_id=b.id, role="owner"))
+    await db_session.commit()
     return b
 
 
@@ -103,6 +107,10 @@ async def broker_b(db_session: AsyncSession) -> Broker:
     db_session.add(b)
     await db_session.commit()
     await db_session.refresh(b)
+    db_session.add(Organization(id=b.id, name="Synthetic report workspace", slug=f"report-{b.id}"))
+    await db_session.flush()
+    db_session.add(OrganizationMember(organization_id=b.id, broker_id=b.id, role="owner"))
+    await db_session.commit()
     return b
 
 
@@ -198,7 +206,7 @@ class TestFunnelAnalyzer:
 
     @pytest.mark.asyncio
     async def test_empty_org_returns_zeros(self, db_session, broker_a):
-        analyzer = FunnelAnalyzer(db_session)
+        analyzer = FunnelAnalyzer(db_session, actor_id=broker_a.id)
         result = await analyzer.get_funnel_summary(broker_a.id)
 
         assert result["total_leads"] == 0
@@ -215,7 +223,7 @@ class TestFunnelAnalyzer:
             await _make_lead(db_session, broker_a, pipeline_stage="contacted")
         await _make_lead(db_session, broker_a, pipeline_stage="qualified")
 
-        analyzer = FunnelAnalyzer(db_session)
+        analyzer = FunnelAnalyzer(db_session, actor_id=broker_a.id)
         result = await analyzer.get_funnel_summary(broker_a.id)
 
         assert result["total_leads"] == 6
@@ -232,7 +240,7 @@ class TestFunnelAnalyzer:
         for _ in range(2):
             await _make_lead(db_session, broker_a, pipeline_stage="contacted")
 
-        analyzer = FunnelAnalyzer(db_session)
+        analyzer = FunnelAnalyzer(db_session, actor_id=broker_a.id)
         result = await analyzer.get_funnel_summary(broker_a.id)
 
         stage_map = {s["stage"]: s for s in result["stages"]}
@@ -246,7 +254,7 @@ class TestFunnelAnalyzer:
         for _ in range(2):
             await _make_lead(db_session, broker_a, pipeline_stage="contacted")
 
-        analyzer = FunnelAnalyzer(db_session)
+        analyzer = FunnelAnalyzer(db_session, actor_id=broker_a.id)
         result = await analyzer.get_funnel_summary(broker_a.id)
 
         stage_map = {s["stage"]: s for s in result["stages"]}
@@ -258,7 +266,7 @@ class TestFunnelAnalyzer:
         await _make_lead(db_session, broker_a, pipeline_stage="site_visit", budget_max=5_000_000)
         await _make_lead(db_session, broker_a, pipeline_stage="new", budget_max=2_000_000)
 
-        analyzer = FunnelAnalyzer(db_session)
+        analyzer = FunnelAnalyzer(db_session, actor_id=broker_a.id)
         result = await analyzer.get_funnel_summary(broker_a.id)
 
         # Only qualified + site_visit count (not new)
@@ -266,7 +274,7 @@ class TestFunnelAnalyzer:
 
     @pytest.mark.asyncio
     async def test_overall_conversion_rate_is_none_with_zero_leads(self, db_session, broker_a):
-        analyzer = FunnelAnalyzer(db_session)
+        analyzer = FunnelAnalyzer(db_session, actor_id=broker_a.id)
         result = await analyzer.get_funnel_summary(broker_a.id)
         assert result["overall_conversion_rate_pct"] is None
 
@@ -279,7 +287,7 @@ class TestLeakageDetector:
 
     @pytest.mark.asyncio
     async def test_empty_org_returns_zero_leakage(self, db_session, broker_a):
-        detector = LeakageDetector(db_session)
+        detector = LeakageDetector(db_session, actor_id=broker_a.id)
         result = await detector.get_leakage_report(broker_a.id)
 
         assert result["total_leakage_events"] == 0
@@ -290,7 +298,7 @@ class TestLeakageDetector:
     async def test_detects_explicitly_lost_leads(self, db_session, broker_a):
         await _make_lead(db_session, broker_a, status="lost", pipeline_stage="contacted")
 
-        detector = LeakageDetector(db_session)
+        detector = LeakageDetector(db_session, actor_id=broker_a.id)
         result = await detector.get_leakage_report(broker_a.id)
 
         assert result["total_leakage_events"] == 1
@@ -303,7 +311,7 @@ class TestLeakageDetector:
         # Lead not updated for 20 days (> 14 day default threshold)
         await _make_lead(db_session, broker_a, status="pending", pipeline_stage="new", updated_at_offset_days=20)
 
-        detector = LeakageDetector(db_session)
+        detector = LeakageDetector(db_session, actor_id=broker_a.id)
         result = await detector.get_leakage_report(broker_a.id, staleness_days=14)
 
         assert result["total_leakage_events"] == 1
@@ -315,7 +323,7 @@ class TestLeakageDetector:
     async def test_converted_leads_not_counted_as_leakage(self, db_session, broker_a):
         await _make_lead(db_session, broker_a, status="converted", pipeline_stage="converted")
 
-        detector = LeakageDetector(db_session)
+        detector = LeakageDetector(db_session, actor_id=broker_a.id)
         result = await detector.get_leakage_report(broker_a.id)
 
         # Converted lead should NOT be in leakage
@@ -325,7 +333,7 @@ class TestLeakageDetector:
     async def test_writes_leakage_events_to_db(self, db_session, broker_a):
         await _make_lead(db_session, broker_a, status="lost", pipeline_stage="qualified")
 
-        detector = LeakageDetector(db_session)
+        detector = LeakageDetector(db_session, actor_id=broker_a.id)
         await detector.get_leakage_report(broker_a.id)
         await db_session.flush()
 
@@ -352,7 +360,7 @@ class TestLeakageDetector:
         db_session.add(lead)
         await db_session.commit()
 
-        detector = LeakageDetector(db_session)
+        detector = LeakageDetector(db_session, actor_id=broker_a.id)
         result = await detector.get_leakage_report(broker_a.id)
 
         # Should still detect the leakage but value is None
@@ -370,7 +378,7 @@ class TestOutcomeTracker:
 
     @pytest.mark.asyncio
     async def test_empty_returns_zero_win_rate_null(self, db_session, broker_a):
-        tracker = OutcomeTracker(db_session)
+        tracker = OutcomeTracker(db_session, actor_id=broker_a.id)
         result = await tracker.get_outcome_summary(broker_a.id)
 
         assert result["total_feedback_records"] == 0
@@ -387,7 +395,7 @@ class TestOutcomeTracker:
         await _make_feedback_log(db_session, broker_a, lead, opp, rating="YES", actual_outcome="CONVERTED")
         await _make_feedback_log(db_session, broker_a, lead, opp, rating="NO", actual_outcome="LOST")
 
-        tracker = OutcomeTracker(db_session)
+        tracker = OutcomeTracker(db_session, actor_id=broker_a.id)
         result = await tracker.get_outcome_summary(broker_a.id)
 
         assert result["total_feedback_records"] == 3
@@ -402,7 +410,7 @@ class TestOutcomeTracker:
         await _make_feedback_log(db_session, broker_a, lead, opp, actual_outcome="DEAL_CLOSED")
         await _make_feedback_log(db_session, broker_a, lead, opp, actual_outcome="LOST")
 
-        tracker = OutcomeTracker(db_session)
+        tracker = OutcomeTracker(db_session, actor_id=broker_a.id)
         result = await tracker.get_outcome_summary(broker_a.id)
 
         outcomes_sum = sum(item["count"] for item in result["outcome_distribution"])
@@ -417,7 +425,7 @@ class TestSourceAttributionReport:
 
     @pytest.mark.asyncio
     async def test_empty_returns_empty_list(self, db_session, broker_a):
-        reporter = SourceAttributionReport(db_session)
+        reporter = SourceAttributionReport(db_session, actor_id=broker_a.id)
         result = await reporter.get_attribution_report(broker_a.id)
 
         assert result["total_sources"] == 0
@@ -430,7 +438,7 @@ class TestSourceAttributionReport:
         await _make_lead(db_session, broker_a, source="whatsapp_forward")
         await _make_lead(db_session, broker_a, source="meta_ads")
 
-        reporter = SourceAttributionReport(db_session)
+        reporter = SourceAttributionReport(db_session, actor_id=broker_a.id)
         result = await reporter.get_attribution_report(broker_a.id)
 
         source_map = {item["source"]: item for item in result["by_source"]}
@@ -452,7 +460,7 @@ class TestSourceAttributionReport:
         await _make_lead(db_session, broker_a, source="google_ads", status="active")
         await _make_lead(db_session, broker_a, source="manual", status="pending")
 
-        reporter = SourceAttributionReport(db_session)
+        reporter = SourceAttributionReport(db_session, actor_id=broker_a.id)
         result = await reporter.get_attribution_report(broker_a.id)
 
         # google_ads: 1/2 = 50%, manual: 0/1 = 0%
@@ -467,7 +475,7 @@ class TestLearningLoopSummary:
 
     @pytest.mark.asyncio
     async def test_empty_returns_safe_empty(self, db_session, broker_a):
-        summary = LearningLoopSummary(db_session)
+        summary = LearningLoopSummary(db_session, actor_id=broker_a.id)
         result = await summary.get_learning_summary(broker_a.id)
 
         assert result["total_opportunities_evaluated"] == 0
@@ -483,7 +491,7 @@ class TestLearningLoopSummary:
             await _make_opportunity(db_session, broker_a, lead, opp_type="HOT_LEAD_NEEDS_CONTACT")
         await _make_opportunity(db_session, broker_a, lead, opp_type="STALE_HOT_LEAD")
 
-        summary = LearningLoopSummary(db_session)
+        summary = LearningLoopSummary(db_session, actor_id=broker_a.id)
         result = await summary.get_learning_summary(broker_a.id)
 
         assert result["top_opportunity_types"][0]["opportunity_type"] == "HOT_LEAD_NEEDS_CONTACT"
@@ -492,7 +500,7 @@ class TestLearningLoopSummary:
     @pytest.mark.asyncio
     async def test_computation_method_is_heuristic(self, db_session, broker_a):
         """Ensures we never claim ML."""
-        summary = LearningLoopSummary(db_session)
+        summary = LearningLoopSummary(db_session, actor_id=broker_a.id)
         result = await summary.get_learning_summary(broker_a.id)
         assert result["computation_method"] == "heuristic_aggregation_v1"
         assert "ml" not in result["computation_method"].lower()
@@ -506,8 +514,8 @@ class TestSnapshotService:
 
     @pytest.mark.asyncio
     async def test_capture_creates_snapshot(self, db_session, broker_a):
-        analyzer = FunnelAnalyzer(db_session)
-        svc = SnapshotService(db_session, analyzer)
+        analyzer = FunnelAnalyzer(db_session, actor_id=broker_a.id)
+        svc = SnapshotService(db_session, analyzer, actor_id=broker_a.id)
 
         snap = await svc.capture(broker_a.id, period_type="DAILY")
         await db_session.flush()
@@ -519,8 +527,8 @@ class TestSnapshotService:
     @pytest.mark.asyncio
     async def test_capture_is_idempotent(self, db_session, broker_a):
         """Capturing twice for the same org+date should upsert, not duplicate."""
-        analyzer = FunnelAnalyzer(db_session)
-        svc = SnapshotService(db_session, analyzer)
+        analyzer = FunnelAnalyzer(db_session, actor_id=broker_a.id)
+        svc = SnapshotService(db_session, analyzer, actor_id=broker_a.id)
 
         snap1 = await svc.capture(broker_a.id, period_type="DAILY")
         await db_session.flush()
@@ -532,8 +540,8 @@ class TestSnapshotService:
 
     @pytest.mark.asyncio
     async def test_list_snapshots_returns_correct_count(self, db_session, broker_a):
-        analyzer = FunnelAnalyzer(db_session)
-        svc = SnapshotService(db_session, analyzer)
+        analyzer = FunnelAnalyzer(db_session, actor_id=broker_a.id)
+        svc = SnapshotService(db_session, analyzer, actor_id=broker_a.id)
 
         await svc.capture(broker_a.id, period_type="DAILY")
         await db_session.flush()
@@ -547,8 +555,8 @@ class TestSnapshotService:
         await _make_lead(db_session, broker_a, pipeline_stage="new")
         await _make_lead(db_session, broker_a, pipeline_stage="qualified")
 
-        analyzer = FunnelAnalyzer(db_session)
-        svc = SnapshotService(db_session, analyzer)
+        analyzer = FunnelAnalyzer(db_session, actor_id=broker_a.id)
+        svc = SnapshotService(db_session, analyzer, actor_id=broker_a.id)
         snap = await svc.capture(broker_a.id)
         await db_session.flush()
 
@@ -781,9 +789,9 @@ class TestTenantIsolation:
             await _make_lead(db_session, broker_b, pipeline_stage="new")
         await _make_lead(db_session, broker_a, pipeline_stage="qualified")
 
-        analyzer = FunnelAnalyzer(db_session)
+        analyzer = FunnelAnalyzer(db_session, actor_id=broker_a.id)
         result_a = await analyzer.get_funnel_summary(broker_a.id)
-        result_b = await analyzer.get_funnel_summary(broker_b.id)
+        result_b = await FunnelAnalyzer(db_session, actor_id=broker_b.id).get_funnel_summary(broker_b.id)
 
         assert result_a["total_leads"] == 1
         assert result_b["total_leads"] == 5
@@ -793,9 +801,9 @@ class TestTenantIsolation:
         await _make_lead(db_session, broker_b, status="lost", pipeline_stage="contacted")
         # broker_a has no lost leads
 
-        detector = LeakageDetector(db_session)
+        detector = LeakageDetector(db_session, actor_id=broker_a.id)
         result_a = await detector.get_leakage_report(broker_a.id)
-        result_b = await detector.get_leakage_report(broker_b.id)
+        result_b = await LeakageDetector(db_session, actor_id=broker_b.id).get_leakage_report(broker_b.id)
 
         assert result_a["total_leakage_events"] == 0
         assert result_b["total_leakage_events"] == 1
@@ -805,7 +813,7 @@ class TestTenantIsolation:
         await _make_lead(db_session, broker_b, source="google_ads")
         await _make_lead(db_session, broker_b, source="google_ads")
 
-        reporter = SourceAttributionReport(db_session)
+        reporter = SourceAttributionReport(db_session, actor_id=broker_a.id)
         result_a = await reporter.get_attribution_report(broker_a.id)
 
         # broker_a should see 0 sources
@@ -817,7 +825,7 @@ class TestTenantIsolation:
         opp_b = await _make_opportunity(db_session, broker_b, lead_b)
         await _make_feedback_log(db_session, broker_b, lead_b, opp_b, actual_outcome="DEAL_CLOSED")
 
-        tracker = OutcomeTracker(db_session)
+        tracker = OutcomeTracker(db_session, actor_id=broker_a.id)
         result_a = await tracker.get_outcome_summary(broker_a.id)
 
         assert result_a["total_feedback_records"] == 0
@@ -831,6 +839,13 @@ class TestMultiMemberOrganizationScoping:
     @pytest.mark.asyncio
     async def test_funnel_aggregates_across_organization_agents(self, db_session, broker_a, broker_b):
         org_id = uuid.uuid4()
+        db_session.add(Organization(id=org_id, name="Synthetic team", slug=f"team-{org_id}"))
+        await db_session.flush()
+        db_session.add_all([
+            OrganizationMember(organization_id=org_id, broker_id=broker_a.id, role="owner"),
+            OrganizationMember(organization_id=org_id, broker_id=broker_b.id, role="agent"),
+        ])
+        await db_session.flush()
         now = datetime.now(timezone.utc)
 
         # Lead 1 assigned to broker_a
@@ -860,7 +875,7 @@ class TestMultiMemberOrganizationScoping:
         db_session.add_all([lead_1, lead_2])
         await db_session.commit()
 
-        analyzer = FunnelAnalyzer(db_session)
+        analyzer = FunnelAnalyzer(db_session, actor_id=broker_a.id)
         funnel = await analyzer.get_funnel_summary(org_id)
 
         assert funnel["total_leads"] == 2
@@ -869,7 +884,7 @@ class TestMultiMemberOrganizationScoping:
         assert stage_map["qualified"]["count"] == 1
         assert stage_map["site_visit"]["count"] == 1
 
-        reporter = SourceAttributionReport(db_session)
+        reporter = SourceAttributionReport(db_session, actor_id=broker_a.id)
         attribution = await reporter.get_attribution_report(org_id)
         assert attribution["total_sources"] == 2
         sources = {item["source"] for item in attribution["by_source"]}
@@ -965,7 +980,7 @@ class TestAdversarialTenantIsolation:
     @pytest.mark.asyncio
     async def test_funnel_scoping_never_leaks_cross_assigned_or_competitor_records(self, db_session, multi_tenant_fixture):
         fx = multi_tenant_fixture
-        analyzer = FunnelAnalyzer(db_session)
+        analyzer = FunnelAnalyzer(db_session, actor_id=fx["broker_a1"].id)
 
         # Org A Funnel: must include lead_a1, lead_a2, lead_a_legacy (Total 3)
         # Must NOT include lead_b_cross (even though assigned to broker_a1, owned by Org B!)
@@ -978,14 +993,14 @@ class TestAdversarialTenantIsolation:
         assert funnel_a["confirmed_revenue"] == 1_000_000
 
         # Org B Funnel: must include lead_b1, lead_b_cross, lead_b_legacy (Total 3)
-        funnel_b = await analyzer.get_funnel_summary(fx["org_b"].id)
+        funnel_b = await FunnelAnalyzer(db_session, actor_id=fx["broker_b1"].id).get_funnel_summary(fx["org_b"].id)
         assert funnel_b["total_leads"] == 3
         assert funnel_b["confirmed_revenue"] == 10_000_000
 
     @pytest.mark.asyncio
     async def test_attribution_scoping_never_leaks_competitor_sources(self, db_session, multi_tenant_fixture):
         fx = multi_tenant_fixture
-        reporter = SourceAttributionReport(db_session)
+        reporter = SourceAttributionReport(db_session, actor_id=fx["broker_a1"].id)
 
         report_a = await reporter.get_attribution_report(fx["org_a"].id)
         sources_a = {item["source"] for item in report_a["by_source"]}
@@ -999,20 +1014,20 @@ class TestAdversarialTenantIsolation:
     @pytest.mark.asyncio
     async def test_leakage_scoping_never_leaks_competitor_losses(self, db_session, multi_tenant_fixture):
         fx = multi_tenant_fixture
-        detector = LeakageDetector(db_session)
+        detector = LeakageDetector(db_session, actor_id=fx["broker_a1"].id)
 
         # Org A has no lost leads
         leakage_a = await detector.get_leakage_report(fx["org_a"].id)
         assert leakage_a["total_leakage_events"] == 0
 
         # Org B has 1 lost lead (lead_b1)
-        leakage_b = await detector.get_leakage_report(fx["org_b"].id)
+        leakage_b = await LeakageDetector(db_session, actor_id=fx["broker_b1"].id).get_leakage_report(fx["org_b"].id)
         assert leakage_b["total_leakage_events"] == 1
 
     @pytest.mark.asyncio
     async def test_journey_reconstruction_rejects_cross_tenant_access(self, db_session, multi_tenant_fixture):
         fx = multi_tenant_fixture
-        service = RevenueIntelligenceService(db_session)
+        service = RevenueIntelligenceService(db_session, actor_id=fx["broker_a1"].id)
 
         # Both foreign and cross-assigned records are rejected with current actor context.
         from fastapi import HTTPException
@@ -1115,7 +1130,7 @@ class TestAdversarialTenantIsolation:
         db_session.add_all([deal_b_cross, meeting_b_cross])
         await db_session.commit()
 
-        team_analyzer = TeamIntelligenceAnalyzer(db_session)
+        team_analyzer = TeamIntelligenceAnalyzer(db_session, actor_id=fx["broker_a1"].id)
 
         # 1. Inspect Org A team metrics
         team_a = await team_analyzer.get_team_metrics(fx["org_a"].id)
@@ -1130,7 +1145,7 @@ class TestAdversarialTenantIsolation:
         assert a1_metrics["completed_site_visits"] == 0, "Org A must only count Org A meetings, NOT meeting_b_cross"
 
         # 2. Inspect Org B team metrics
-        team_b = await team_analyzer.get_team_metrics(fx["org_b"].id)
+        team_b = await TeamIntelligenceAnalyzer(db_session, actor_id=fx["broker_b1"].id).get_team_metrics(fx["org_b"].id)
         agents_b = {a["broker_id"]: a for a in team_b["agents"]}
         assert str(fx["broker_b1"].id) in agents_b
         assert str(fx["broker_a2"].id) not in agents_b
@@ -1145,7 +1160,7 @@ class TestEmptyStateSafety:
     @pytest.mark.asyncio
     async def test_all_analyzers_handle_fresh_org(self, db_session, broker_a):
         """All analyzers must return valid structure (not crash) on empty org."""
-        svc = RevenueIntelligenceService(db_session)
+        svc = RevenueIntelligenceService(db_session, actor_id=broker_a.id)
         fresh_org_id = broker_a.id
 
         funnel = await svc.funnel.get_funnel_summary(fresh_org_id)
@@ -1186,20 +1201,20 @@ class TestNoFabrication:
 
     @pytest.mark.asyncio
     async def test_funnel_overall_rate_none_when_no_leads(self, db_session, broker_a):
-        analyzer = FunnelAnalyzer(db_session)
+        analyzer = FunnelAnalyzer(db_session, actor_id=broker_a.id)
         result = await analyzer.get_funnel_summary(broker_a.id)
         assert result["overall_conversion_rate_pct"] is None
 
     @pytest.mark.asyncio
     async def test_win_rate_none_when_no_feedback(self, db_session, broker_a):
-        tracker = OutcomeTracker(db_session)
+        tracker = OutcomeTracker(db_session, actor_id=broker_a.id)
         result = await tracker.get_outcome_summary(broker_a.id)
         assert result["win_rate_pct"] is None
 
     @pytest.mark.asyncio
     async def test_estimated_value_explicitly_labelled(self, db_session, broker_a):
         """Estimate fields must use _estimate suffix in key names (API contract)."""
-        analyzer = FunnelAnalyzer(db_session)
+        analyzer = FunnelAnalyzer(db_session, actor_id=broker_a.id)
         result = await analyzer.get_funnel_summary(broker_a.id)
         # Key must include _estimate to signal it is not a transactional fact
         assert "estimated_pipeline_value_estimate" in result
@@ -1313,7 +1328,7 @@ class TestRevenueCopilotTools:
             turn_index=1,
             tool_name="get_revenue_overview",
             arguments={},
-            context={"organization_id": broker_a.id}
+            context={"organization_id": broker_a.id, "broker_id": broker_a.id}
         )
         assert res.success is True
         assert res.result is not None
@@ -1329,7 +1344,7 @@ class TestRevenueCopilotTools:
             turn_index=1,
             tool_name="get_funnel_metrics",
             arguments={},
-            context={"organization_id": broker_a.id}
+            context={"organization_id": broker_a.id, "broker_id": broker_a.id}
         )
         assert res.success is True
         assert "stages" in res.result
@@ -1344,7 +1359,7 @@ class TestRevenueCopilotTools:
             turn_index=1,
             tool_name="get_leakage_summary",
             arguments={},
-            context={"organization_id": broker_a.id}
+            context={"organization_id": broker_a.id, "broker_id": broker_a.id}
         )
         assert res.success is True
         assert "total_leakage_events" in res.result
@@ -1359,7 +1374,7 @@ class TestRevenueCopilotTools:
             turn_index=1,
             tool_name="get_source_attribution",
             arguments={},
-            context={"organization_id": broker_a.id}
+            context={"organization_id": broker_a.id, "broker_id": broker_a.id}
         )
         assert res.success is True
         assert "total_sources" in res.result
@@ -1374,7 +1389,7 @@ class TestRevenueCopilotTools:
             turn_index=1,
             tool_name="get_data_quality",
             arguments={},
-            context={"organization_id": broker_a.id}
+            context={"organization_id": broker_a.id, "broker_id": broker_a.id}
         )
         assert res.success is True
         assert "data_health_score_pct" in res.result
@@ -1389,8 +1404,21 @@ class TestRevenueCopilotTools:
             turn_index=1,
             tool_name="get_revenue_at_risk",
             arguments={},
-            context={"organization_id": broker_a.id}
+            context={"organization_id": broker_a.id, "broker_id": broker_a.id}
         )
         assert res.success is True
         assert "revenue_at_risk_estimate" in res.result
 
+    @pytest.mark.asyncio
+    async def test_execute_report_without_actor_is_unavailable(self, db_session, broker_a):
+        from app.modules.ai_agent.tool_executor.executor import ToolExecutor
+        result = await ToolExecutor().run(
+            db=db_session, session_id="sess-part11", turn_index=1,
+            tool_name="get_outcome_history", arguments={},
+            context={"organization_id": broker_a.id},
+        )
+        assert result.success is False
+        assert result.source_verified is False
+        assert result.status == "unavailable"
+        assert result.result is None
+        assert "403" in result.error
