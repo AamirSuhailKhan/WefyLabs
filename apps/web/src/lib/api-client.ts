@@ -3644,14 +3644,19 @@ export interface PropertyRevenueJourneyDTO {
   property_id: string;
   organization_id: string;
   property_title?: string | null;
-  price?: number | null;
-  total_matches: number;
-  qualified_leads_count: number;
-  appointments_count: number;
-  site_visits_count: number;
-  deals_closed: number;
-  confirmed_revenue?: number | null;
-  conversion_rate_pct?: number | null;
+  evidence_status: 'RECORDED_UNVERIFIED';
+  financial_evidence_status: 'UNAVAILABLE';
+  recorded_meetings: number;
+  recorded_site_visit_meetings: number;
+  recorded_commission_stage_deals: number;
+  price?: null;
+  total_matches: null;
+  qualified_leads_count: null;
+  appointments_count: null;
+  site_visits_count: null;
+  deals_closed: null;
+  confirmed_revenue?: null;
+  conversion_rate_pct?: null;
 }
 
 export interface AgentOperationalMetricsDTO {

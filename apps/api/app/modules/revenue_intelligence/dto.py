@@ -12,7 +12,7 @@ DESIGN PRINCIPLES:
 """
 from __future__ import annotations
 
-from typing import List, Optional, Dict, Any
+from typing import List, Optional, Dict, Any, Literal
 from pydantic import BaseModel, Field, ConfigDict
 
 
@@ -300,15 +300,19 @@ class PropertyRevenueJourneyDTO(BaseModel):
     property_id: str
     organization_id: str
     property_title: Optional[str] = None
-    price: Optional[float] = None
-    total_matches: int
-    qualified_leads_count: int
-    appointments_count: int
-    site_visits_count: int
-    deals_closed: int
-    confirmed_revenue: Optional[float] = None
-    conversion_rate_pct: Optional[float] = None
-
+    evidence_status: Literal["RECORDED_UNVERIFIED"] = "RECORDED_UNVERIFIED"
+    financial_evidence_status: Literal["UNAVAILABLE"] = "UNAVAILABLE"
+    recorded_meetings: int = Field(description="Scoped meeting records with an explicit viewing link; not booking/attendance certification.")
+    recorded_site_visit_meetings: int = Field(description="Scoped meeting records tagged SITE_VISIT; not independent physical attendance.")
+    recorded_commission_stage_deals: int = Field(description="Eligible transaction records marked commission_received; not reconciled payment evidence.")
+    price: None = Field(None, deprecated=True, description="Unavailable pending exact price/currency evidence.")
+    total_matches: None = Field(None, deprecated=True, description="Meetings do not establish validated property matches.")
+    qualified_leads_count: None = Field(None, deprecated=True, description="Meetings do not establish qualification.")
+    appointments_count: None = Field(None, deprecated=True, description="Use recorded_meetings; booking evidence unavailable.")
+    site_visits_count: None = Field(None, deprecated=True, description="Use recorded_site_visit_meetings; attendance evidence unavailable.")
+    deals_closed: None = Field(None, deprecated=True, description="Recorded stages do not establish verified closure.")
+    confirmed_revenue: None = Field(None, deprecated=True, description="No reconciled financial evidence contract.")
+    conversion_rate_pct: None = Field(None, deprecated=True, description="No validated cohort/denominator contract.")
 
 # ──────────────────────────────────────────────────────────────────────────────
 # Team / Agent Operational Intelligence

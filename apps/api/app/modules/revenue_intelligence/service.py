@@ -20,14 +20,14 @@ from datetime import datetime, timezone, timedelta
 from typing import Dict, Any, List, Optional, Tuple
 
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select, func, and_, or_, case, distinct
+from sqlalchemy import select, func, and_, or_, case, distinct, String, cast
 
 from app.modules.revenue_intelligence.access import WorkspaceReport, require_report
 from app.models.lead import Lead
 from app.infrastructure.security.lead_read_access import organization_filter, require_lead
 from app.infrastructure.security.tenant_scope import tenant_owned
 from app.models.revenue_autopilot_models import RevenueOpportunity, RevenueFeedbackLog
-from app.models.calendar_models import SchedulingMeeting
+from app.models.calendar_models import SchedulingMeeting, Viewing
 from app.models.transaction_models import DealTransaction
 from app.models.revenue_intelligence_models import RevenueFunnelSnapshot, RevenueLeakageEvent
 from app.models.broker import Broker
@@ -78,118 +78,68 @@ def _as_uuid(val: Any) -> uuid.UUID:
     return uuid.UUID(str(val))
 
 
-def _lead_scope_filter(organization_id: uuid.UUID):
-    """
-    Authoritative lead tenant scoping filter:
-    1. Modern canonical leads: Lead.organization_id == organization_id
-    2. Legacy unmigrated leads (where Lead.organization_id IS NULL):
-       Included ONLY IF Lead.broker_id belongs to an authorized member of the organization
-       (or matches organization_id in standalone single-broker fallback mode).
-    CRITICAL: NEVER matches a lead if Lead.organization_id belongs to another organization!
-    """
-    oid = _as_uuid(organization_id)
-    org_brokers = select(OrganizationMember.broker_id).where(
-        OrganizationMember.organization_id == oid
+def _lead_scope_filter(organization_id: uuid.UUID, actor_id):
+    """Explicit workspace ownership; legacy NULL is personal to this actor only."""
+    return and_(tenant_owned(Lead, _as_uuid(organization_id), _as_uuid(actor_id)), Lead.deleted_at.is_(None))
+
+
+def _property_scope_filter(organization_id: uuid.UUID, actor_id):
+    return and_(tenant_owned(PropertyListing, _as_uuid(organization_id), _as_uuid(actor_id)), PropertyListing.deleted_at.is_(None))
+
+
+def _report_broker_ids(organization_id: uuid.UUID):
+    return select(OrganizationMember.broker_id).join(
+        Broker, Broker.id == OrganizationMember.broker_id
+    ).where(
+        OrganizationMember.organization_id == _as_uuid(organization_id),
+        func.lower(OrganizationMember.role).in_(["owner", "admin", "manager", "agent"]),
+        Broker.onboarding_status != "SUSPENDED",
+    ).correlate(None)
+
+
+def _deal_scope_filter(organization_id: uuid.UUID, actor_id):
+    # No organization column: all ownership links must be unambiguous.
+    leads = select(Lead.id).where(_lead_scope_filter(organization_id, actor_id)).correlate(None)
+    properties = select(PropertyListing.id).where(_property_scope_filter(organization_id, actor_id)).correlate(None)
+    return and_(DealTransaction.lead_id.in_(leads), DealTransaction.property_id.in_(properties),
+                DealTransaction.broker_id.in_(_report_broker_ids(organization_id)))
+
+
+def _meeting_scope_filter(organization_id: uuid.UUID, actor_id):
+    leads = select(Lead.id).where(_lead_scope_filter(organization_id, actor_id)).correlate(None)
+    # Viewing carries the property reference; SchedulingMeeting has no property_id.
+    property_keys = select(func.lower(func.replace(cast(PropertyListing.id, String), "-", ""))).where(
+        _property_scope_filter(organization_id, actor_id)
+    ).correlate(None)
+    linked = select(Viewing.id).where(Viewing.meeting_id == SchedulingMeeting.id).correlate(SchedulingMeeting).exists()
+    valid_link = select(Viewing.id).where(
+        Viewing.meeting_id == SchedulingMeeting.id,
+        func.lower(func.replace(Viewing.property_id, "-", "")).in_(property_keys),
+    ).correlate(SchedulingMeeting).exists()
+    return and_(
+        organization_filter(SchedulingMeeting, organization_id),
+        or_(SchedulingMeeting.lead_id.is_(None), SchedulingMeeting.lead_id.in_(leads)),
+        or_(~linked, valid_link),
     )
-    return or_(
-        Lead.organization_id == oid,
-        and_(
-            Lead.organization_id.is_(None),
-            or_(
-                Lead.broker_id == oid,
-                Lead.broker_id.in_(org_brokers)
-            )
-        )
+
+def _opportunity_scope_filter(organization_id: uuid.UUID, actor_id):
+    leads = select(Lead.id).where(_lead_scope_filter(organization_id, actor_id)).correlate(None)
+    properties = select(PropertyListing.id).where(_property_scope_filter(organization_id, actor_id)).correlate(None)
+    return and_(
+        tenant_owned(RevenueOpportunity, _as_uuid(organization_id), _as_uuid(actor_id)),
+        RevenueOpportunity.lead_id.in_(leads),
+        or_(RevenueOpportunity.property_id.is_(None), RevenueOpportunity.property_id.in_(properties)),
     )
 
 
-def _deal_scope_filter(organization_id: uuid.UUID):
-    oid = _as_uuid(organization_id)
-    org_brokers = select(OrganizationMember.broker_id).where(
-        OrganizationMember.organization_id == oid
-    )
-    org_leads = select(Lead.id).where(_lead_scope_filter(oid))
-    return or_(
-        DealTransaction.lead_id.in_(org_leads),
-        and_(
-            DealTransaction.lead_id.is_(None),
-            or_(
-                DealTransaction.broker_id == oid,
-                DealTransaction.broker_id.in_(org_brokers)
-            )
-        )
-    )
-
-
-def _meeting_scope_filter(organization_id: uuid.UUID):
-    oid = _as_uuid(organization_id)
-    org_brokers = select(OrganizationMember.broker_id).where(
-        OrganizationMember.organization_id == oid
-    )
-    org_leads = select(Lead.id).where(_lead_scope_filter(oid))
-    return or_(
-        SchedulingMeeting.organization_id == str(oid),
-        SchedulingMeeting.organization_id == oid,
-        SchedulingMeeting.lead_id.in_(org_leads),
-        and_(
-            SchedulingMeeting.organization_id.is_(None),
-            SchedulingMeeting.lead_id.is_(None),
-            or_(
-                SchedulingMeeting.broker_id == oid,
-                SchedulingMeeting.broker_id.in_(org_brokers)
-            )
-        )
-    )
-
-
-def _property_scope_filter(organization_id: uuid.UUID):
-    oid = _as_uuid(organization_id)
-    org_brokers = select(OrganizationMember.broker_id).where(
-        OrganizationMember.organization_id == oid
-    )
-    return or_(
-        PropertyListing.organization_id == oid,
-        and_(
-            PropertyListing.organization_id.is_(None),
-            or_(
-                PropertyListing.broker_id == oid,
-                PropertyListing.broker_id.in_(org_brokers)
-            )
-        )
-    )
-
-
-def _opportunity_scope_filter(organization_id: uuid.UUID):
-    oid = _as_uuid(organization_id)
-    org_brokers = select(OrganizationMember.broker_id).where(
-        OrganizationMember.organization_id == oid
-    )
-    return or_(
-        RevenueOpportunity.organization_id == oid,
-        and_(
-            RevenueOpportunity.organization_id.is_(None),
-            or_(
-                RevenueOpportunity.broker_id == oid,
-                RevenueOpportunity.broker_id.in_(org_brokers)
-            )
-        )
-    )
-
-
-def _feedback_log_scope_filter(organization_id: uuid.UUID):
-    oid = _as_uuid(organization_id)
-    org_brokers = select(OrganizationMember.broker_id).where(
-        OrganizationMember.organization_id == oid
-    )
-    return or_(
-        RevenueFeedbackLog.organization_id == oid,
-        and_(
-            RevenueFeedbackLog.organization_id.is_(None),
-            or_(
-                RevenueFeedbackLog.broker_id == oid,
-                RevenueFeedbackLog.broker_id.in_(org_brokers)
-            )
-        )
+def _feedback_log_scope_filter(organization_id: uuid.UUID, actor_id):
+    leads = select(Lead.id).where(_lead_scope_filter(organization_id, actor_id)).correlate(None)
+    opportunities = select(RevenueOpportunity.id).where(_opportunity_scope_filter(organization_id, actor_id)).correlate(None)
+    properties = select(PropertyListing.id).where(_property_scope_filter(organization_id, actor_id)).correlate(None)
+    return and_(
+        tenant_owned(RevenueFeedbackLog, _as_uuid(organization_id), _as_uuid(actor_id)),
+        RevenueFeedbackLog.lead_id.in_(leads), RevenueFeedbackLog.opportunity_id.in_(opportunities),
+        or_(RevenueFeedbackLog.property_id.is_(None), RevenueFeedbackLog.property_id.in_(properties)),
     )
 
 
@@ -218,9 +168,9 @@ class FunnelAnalyzer(WorkspaceReport):
         when denominator is 0.
         """
         # Build base lead filter (support canonical organization_id or legacy broker_id)
-        await self._require_report(organization_id)
+        organization_id, actor_id = await self._require_report(organization_id)
         filters = [
-            _lead_scope_filter(organization_id),
+            _lead_scope_filter(organization_id, actor_id),
             Lead.deleted_at.is_(None)
         ]
         if date_from:
@@ -268,7 +218,7 @@ class FunnelAnalyzer(WorkspaceReport):
             select(func.count(RevenueOpportunity.id))
             .where(
                 and_(
-                    RevenueOpportunity.organization_id == organization_id,
+                    _opportunity_scope_filter(organization_id, actor_id),
                     RevenueOpportunity.status.in_(["NEW", "RECOMMENDED", "ACTIONED", "IN_PROGRESS"]),
                 )
             )
@@ -281,7 +231,7 @@ class FunnelAnalyzer(WorkspaceReport):
             select(func.sum(Lead.budget_max))
             .where(
                 and_(
-                    _lead_scope_filter(organization_id),
+                    _lead_scope_filter(organization_id, actor_id),
                     Lead.deleted_at.is_(None),
                     Lead.pipeline_stage.in_(pipeline_stages),
                     Lead.budget_max.isnot(None),
@@ -295,7 +245,7 @@ class FunnelAnalyzer(WorkspaceReport):
             select(func.sum(DealTransaction.estimated_commission_amount))
             .where(
                 and_(
-                    _deal_scope_filter(organization_id),
+                    _deal_scope_filter(organization_id, actor_id),
                     DealTransaction.current_stage == "commission_received",
                 )
             )
@@ -341,12 +291,12 @@ class LeakageDetector(WorkspaceReport):
         Returns leakage counts grouped by pipeline stage.
         Leakage = explicitly lost OR stale (not updated in `staleness_days`).
         """
-        await self._require_report(organization_id)
+        organization_id, actor_id = await self._require_report(organization_id)
         now = datetime.now(timezone.utc)
         stale_cutoff = now - timedelta(days=staleness_days)
 
         filters = [
-            _lead_scope_filter(organization_id),
+            _lead_scope_filter(organization_id, actor_id),
             Lead.deleted_at.is_(None),
             # Lost explicitly OR stale and not yet converted
             or_(
@@ -489,7 +439,7 @@ class LeakageDetector(WorkspaceReport):
         Surfaces operational leakage items across the 15 canonical categories with
         deterministic severity classification, evidence, and actionable next steps.
         """
-        await self._require_report(organization_id)
+        organization_id, actor_id = await self._require_report(organization_id)
         now = datetime.now(timezone.utc)
         items: List[Dict[str, Any]] = []
 
@@ -498,7 +448,7 @@ class LeakageDetector(WorkspaceReport):
         new_q = await self.db.execute(
             select(Lead).where(
                 and_(
-                    _lead_scope_filter(organization_id),
+                    _lead_scope_filter(organization_id, actor_id),
                     Lead.deleted_at.is_(None),
                     Lead.pipeline_stage == "new",
                     Lead.status == "pending",
@@ -528,7 +478,7 @@ class LeakageDetector(WorkspaceReport):
         qual_q = await self.db.execute(
             select(Lead).where(
                 and_(
-                    _lead_scope_filter(organization_id),
+                    _lead_scope_filter(organization_id, actor_id),
                     Lead.deleted_at.is_(None),
                     Lead.pipeline_stage == "qualified",
                     Lead.status != "converted",
@@ -558,7 +508,7 @@ class LeakageDetector(WorkspaceReport):
         appt_q = await self.db.execute(
             select(SchedulingMeeting).where(
                 and_(
-                    _meeting_scope_filter(organization_id),
+                    _meeting_scope_filter(organization_id, actor_id),
                     SchedulingMeeting.status.in_(["pending", "scheduled"]),
                     SchedulingMeeting.start_utc >= now,
                     SchedulingMeeting.start_utc <= next_24h,
@@ -585,7 +535,7 @@ class LeakageDetector(WorkspaceReport):
         noshow_q = await self.db.execute(
             select(SchedulingMeeting).where(
                 and_(
-                    _meeting_scope_filter(organization_id),
+                    _meeting_scope_filter(organization_id, actor_id),
                     SchedulingMeeting.status == "no_show",
                 )
             ).limit(10)
@@ -610,7 +560,7 @@ class LeakageDetector(WorkspaceReport):
         visit_q = await self.db.execute(
             select(SchedulingMeeting).where(
                 and_(
-                    _meeting_scope_filter(organization_id),
+                    _meeting_scope_filter(organization_id, actor_id),
                     SchedulingMeeting.meeting_type == "site_visit",
                     SchedulingMeeting.status == "completed",
                     SchedulingMeeting.start_utc <= cutoff_24h,
@@ -638,7 +588,7 @@ class LeakageDetector(WorkspaceReport):
         hot_q = await self.db.execute(
             select(Lead).where(
                 and_(
-                    _lead_scope_filter(organization_id),
+                    _lead_scope_filter(organization_id, actor_id),
                     Lead.deleted_at.is_(None),
                     Lead.score == "hot",
                     Lead.status != "converted",
@@ -668,7 +618,7 @@ class LeakageDetector(WorkspaceReport):
         opp_q = await self.db.execute(
             select(RevenueOpportunity).where(
                 and_(
-                    _opportunity_scope_filter(organization_id),
+                    _opportunity_scope_filter(organization_id, actor_id),
                     RevenueOpportunity.status.in_(["ACTIONED", "RECOMMENDED", "IN_PROGRESS"]),
                     RevenueOpportunity.updated_at <= cutoff_10d,
                 )
@@ -694,7 +644,7 @@ class LeakageDetector(WorkspaceReport):
         lost_q = await self.db.execute(
             select(Lead).where(
                 and_(
-                    _lead_scope_filter(organization_id),
+                    _lead_scope_filter(organization_id, actor_id),
                     Lead.deleted_at.is_(None),
                     Lead.status == "lost",
                     Lead.pipeline_stage.in_(["qualified", "site_visit", "negotiation"]),
@@ -721,7 +671,7 @@ class LeakageDetector(WorkspaceReport):
         rej_q = await self.db.execute(
             select(RevenueOpportunity).where(
                 and_(
-                    RevenueOpportunity.organization_id == organization_id,
+                    _opportunity_scope_filter(organization_id, actor_id),
                     RevenueOpportunity.feedback_rating == "NO",
                 )
             ).limit(5)
@@ -764,9 +714,9 @@ class OutcomeTracker(WorkspaceReport):
         date_from: Optional[datetime] = None,
         date_to: Optional[datetime] = None,
     ) -> Dict[str, Any]:
-        await self._require_report(organization_id)
+        organization_id, actor_id = await self._require_report(organization_id)
         filters = [
-            _feedback_log_scope_filter(organization_id),
+            _feedback_log_scope_filter(organization_id, actor_id),
         ]
         if date_from:
             filters.append(RevenueFeedbackLog.created_at >= date_from)
@@ -800,7 +750,7 @@ class OutcomeTracker(WorkspaceReport):
         win_rate = _safe_rate(positive_count, total_feedback)
 
         # Completed deals
-        deal_filters = [_deal_scope_filter(organization_id)]
+        deal_filters = [_deal_scope_filter(organization_id, actor_id)]
         if date_from:
             deal_filters.append(DealTransaction.created_at >= date_from)
         if date_to:
@@ -821,7 +771,7 @@ class OutcomeTracker(WorkspaceReport):
             )
             .where(
                 and_(
-                    _feedback_log_scope_filter(organization_id),
+                    _feedback_log_scope_filter(organization_id, actor_id),
                     RevenueFeedbackLog.rating == "YES",
                 )
             )
@@ -862,9 +812,9 @@ class SourceAttributionReport(WorkspaceReport):
         date_from: Optional[datetime] = None,
         date_to: Optional[datetime] = None,
     ) -> Dict[str, Any]:
-        await self._require_report(organization_id)
+        organization_id, actor_id = await self._require_report(organization_id)
         filters = [
-            _lead_scope_filter(organization_id),
+            _lead_scope_filter(organization_id, actor_id),
             Lead.deleted_at.is_(None)
         ]
         if date_from:
@@ -951,8 +901,8 @@ class LearningLoopSummary(WorkspaceReport):
         date_from: Optional[datetime] = None,
         date_to: Optional[datetime] = None,
     ) -> Dict[str, Any]:
-        await self._require_report(organization_id)
-        filters = [_opportunity_scope_filter(organization_id)]
+        organization_id, actor_id = await self._require_report(organization_id)
+        filters = [_opportunity_scope_filter(organization_id, actor_id)]
         if date_from:
             filters.append(RevenueOpportunity.created_at >= date_from)
         if date_to:
@@ -1008,7 +958,7 @@ class LearningLoopSummary(WorkspaceReport):
                 func.count(Lead.id).label("total"),
                 func.sum(case((Lead.status == "converted", 1), else_=0)).label("conv"),
             )
-            .where(and_(_lead_scope_filter(organization_id), Lead.deleted_at.is_(None)))
+            .where(and_(_lead_scope_filter(organization_id, actor_id), Lead.deleted_at.is_(None)))
             .group_by(Lead.source)
             .having(func.count(Lead.id) >= 3)  # at least 3 leads to be meaningful
         )
@@ -1052,7 +1002,7 @@ class SnapshotService(WorkspaceReport):
         organization_id: uuid.UUID,
         period_type: str = "DAILY",
     ) -> RevenueFunnelSnapshot:
-        await self._require_report(organization_id)
+        organization_id, _ = await self._require_report(organization_id)
         now = datetime.now(timezone.utc)
         snapshot_date = now.replace(hour=0, minute=0, second=0, microsecond=0)
 
@@ -1121,7 +1071,7 @@ class SnapshotService(WorkspaceReport):
         period_type: Optional[str] = None,
         limit: int = 30,
     ) -> Tuple[List[RevenueFunnelSnapshot], int]:
-        await self._require_report(organization_id)
+        organization_id, _ = await self._require_report(organization_id)
         filters = [RevenueFunnelSnapshot.organization_id == _as_uuid(organization_id)]
         if period_type:
             filters.append(RevenueFunnelSnapshot.period_type == period_type)
@@ -1152,7 +1102,7 @@ class DataQualityAnalyzer(WorkspaceReport):
         super().__init__(db, actor_id=actor_id)
 
     async def get_data_quality_report(self, organization_id: uuid.UUID) -> Dict[str, Any]:
-        await self._require_report(organization_id)
+        organization_id, actor_id = await self._require_report(organization_id)
         now = datetime.now(timezone.utc)
         leads_q = await self.db.execute(
             select(
@@ -1160,7 +1110,7 @@ class DataQualityAnalyzer(WorkspaceReport):
                 func.sum(case((or_(Lead.source.is_(None), Lead.source == "unknown"), 1), else_=0)).label("missing_source"),
                 func.sum(case((Lead.budget_max.is_(None), 1), else_=0)).label("missing_budget"),
                 func.sum(case((Lead.timeline.is_(None), 1), else_=0)).label("missing_timeline"),
-            ).where(and_(_lead_scope_filter(organization_id), Lead.deleted_at.is_(None)))
+            ).where(and_(_lead_scope_filter(organization_id, actor_id), Lead.deleted_at.is_(None)))
         )
         l_row = leads_q.one()
         total_leads = l_row.total or 0
@@ -1172,7 +1122,7 @@ class DataQualityAnalyzer(WorkspaceReport):
             select(
                 func.count(DealTransaction.id).label("total"),
                 func.sum(case((DealTransaction.estimated_commission_amount.is_(None), 1), else_=0)).label("missing_comm"),
-            ).where(_deal_scope_filter(organization_id))
+            ).where(_deal_scope_filter(organization_id, actor_id))
         )
         d_row = deals_q.one()
         total_deals = d_row.total or 0
@@ -1182,7 +1132,7 @@ class DataQualityAnalyzer(WorkspaceReport):
             select(
                 func.count(SchedulingMeeting.id).label("total"),
                 func.sum(case((and_(SchedulingMeeting.start_utc <= now, SchedulingMeeting.status == "scheduled"), 1), else_=0)).label("missing_outcome"),
-            ).where(and_(_meeting_scope_filter(organization_id), SchedulingMeeting.meeting_type == "site_visit"))
+            ).where(and_(_meeting_scope_filter(organization_id, actor_id), SchedulingMeeting.meeting_type == "site_visit"))
         )
         v_row = visits_q.one()
         total_visits = v_row.total or 0
@@ -1311,7 +1261,7 @@ class JourneyReconstructor:
         m_q = await self.db.execute(
             select(SchedulingMeeting).where(
                 and_(
-                    organization_filter(SchedulingMeeting, organization_id),
+                    _meeting_scope_filter(organization_id, actor_id),
                     SchedulingMeeting.lead_id == lead_id,
                 )
             ).order_by(SchedulingMeeting.start_utc.asc())
@@ -1332,7 +1282,7 @@ class JourneyReconstructor:
         opp_q = await self.db.execute(
             select(RevenueOpportunity).where(
                 and_(
-                    organization_filter(RevenueOpportunity, organization_id),
+                    _opportunity_scope_filter(organization_id, actor_id),
                     RevenueOpportunity.lead_id == lead_id,
                 )
             ).order_by(RevenueOpportunity.created_at.asc())
@@ -1352,13 +1302,7 @@ class JourneyReconstructor:
         # 5. Deals
         # Transactions lack organization_id. A contact link alone cannot grant
         # access to a foreign property or another workspace's transaction.
-        current_brokers = select(OrganizationMember.broker_id).join(
-            Broker, Broker.id == OrganizationMember.broker_id
-        ).where(
-            OrganizationMember.organization_id == organization_id,
-            OrganizationMember.role.in_(["owner", "admin", "manager", "agent"]),
-            Broker.onboarding_status != "SUSPENDED",
-        )
+        current_brokers = _report_broker_ids(organization_id)
         deal_q = await self.db.execute(
             select(DealTransaction).join(
                 PropertyListing, PropertyListing.id == DealTransaction.property_id
@@ -1402,18 +1346,23 @@ class JourneyReconstructor:
 
     async def get_property_journey(self, organization_id: uuid.UUID, property_id: uuid.UUID, *, actor_id=None) -> Optional[Dict[str, Any]]:
         organization_id, actor_id = await require_report(self.db, organization_id, actor_id)
+        property_id = _as_uuid(property_id)
         prop_q = await self.db.execute(
             select(PropertyListing).where(
                 and_(PropertyListing.id == property_id, PropertyListing.deleted_at.is_(None), tenant_owned(PropertyListing, organization_id, actor_id))
-            )
+            ).with_for_update(read=True).execution_options(populate_existing=True)
         )
         prop = prop_q.scalar_one_or_none()
         if not prop:
             return None
 
+        property_meetings = select(Viewing.meeting_id).where(
+            func.lower(func.replace(Viewing.property_id, "-", "")) == _as_uuid(property_id).hex
+        ).correlate(None)
+
         m_q = await self.db.execute(
             select(func.count(SchedulingMeeting.id)).where(
-                and_(_meeting_scope_filter(organization_id), SchedulingMeeting.property_id == property_id)
+                and_(_meeting_scope_filter(organization_id, actor_id), SchedulingMeeting.id.in_(property_meetings))
             )
         )
         appts = m_q.scalar() or 0
@@ -1421,44 +1370,40 @@ class JourneyReconstructor:
         v_q = await self.db.execute(
             select(func.count(SchedulingMeeting.id)).where(
                 and_(
-                    _meeting_scope_filter(organization_id),
-                    SchedulingMeeting.property_id == property_id,
-                    SchedulingMeeting.meeting_type == "site_visit",
+                    _meeting_scope_filter(organization_id, actor_id),
+                    SchedulingMeeting.id.in_(property_meetings),
+                    func.upper(SchedulingMeeting.meeting_type) == "SITE_VISIT",
                 )
             )
         )
         visits = v_q.scalar() or 0
 
-        deals_q = await self.db.execute(
-            select(
-                func.count(DealTransaction.id).label("deals"),
-                func.sum(DealTransaction.estimated_commission_amount).label("comm"),
-            ).where(
-                and_(
-                    _deal_scope_filter(organization_id),
-                    DealTransaction.property_id == property_id,
-                    DealTransaction.current_stage == "commission_received",
-                )
+        stage_q = await self.db.execute(
+            select(func.count(DealTransaction.id)).where(
+                _deal_scope_filter(organization_id, actor_id),
+                DealTransaction.property_id == property_id,
+                DealTransaction.current_stage == "commission_received",
             )
         )
-        d_row = deals_q.one()
-        deals_closed = d_row.deals or 0
-        confirmed_rev = float(d_row.comm) if d_row.comm else None
-
-        conv_rate = _safe_rate(deals_closed, appts) if appts > 0 else None
+        recorded_stage_rows = stage_q.scalar()
 
         return {
             "property_id": str(property_id),
             "organization_id": str(organization_id),
             "property_title": prop.title,
-            "price": float(prop.price) if prop.price else None,
-            "total_matches": appts + visits,
-            "qualified_leads_count": appts,
-            "appointments_count": appts,
-            "site_visits_count": visits,
-            "deals_closed": deals_closed,
-            "confirmed_revenue": confirmed_rev,
-            "conversion_rate_pct": conv_rate,
+            "evidence_status": "RECORDED_UNVERIFIED",
+            "financial_evidence_status": "UNAVAILABLE",
+            "recorded_meetings": appts,
+            "recorded_site_visit_meetings": visits,
+            "recorded_commission_stage_deals": recorded_stage_rows,
+            "price": None,
+            "total_matches": None,
+            "qualified_leads_count": None,
+            "appointments_count": None,
+            "site_visits_count": None,
+            "deals_closed": None,
+            "confirmed_revenue": None,
+            "conversion_rate_pct": None,
         }
 
 
@@ -1473,18 +1418,9 @@ class TeamIntelligenceAnalyzer(WorkspaceReport):
         super().__init__(db, actor_id=actor_id)
 
     async def get_team_metrics(self, organization_id: uuid.UUID) -> Dict[str, Any]:
-        await self._require_report(organization_id)
+        organization_id, actor_id = await self._require_report(organization_id)
         b_q = await self.db.execute(
-            select(Broker).where(
-                or_(
-                    Broker.id == organization_id,
-                    Broker.id.in_(
-                        select(OrganizationMember.broker_id).where(
-                            OrganizationMember.organization_id == organization_id
-                        )
-                    )
-                )
-            )
+            select(Broker).where(Broker.id.in_(_report_broker_ids(organization_id)))
         )
         brokers = b_q.scalars().all()
 
@@ -1495,7 +1431,7 @@ class TeamIntelligenceAnalyzer(WorkspaceReport):
                     func.count(Lead.id).label("total"),
                     func.sum(case((Lead.pipeline_stage == "contacted", 1), else_=0)).label("contacted"),
                     func.sum(case((Lead.pipeline_stage.in_(["qualified", "site_visit", "negotiation", "converted"]), 1), else_=0)).label("qualified"),
-                ).where(and_(Lead.broker_id == b.id, _lead_scope_filter(organization_id), Lead.deleted_at.is_(None)))
+                ).where(and_(Lead.broker_id == b.id, _lead_scope_filter(organization_id, actor_id), Lead.deleted_at.is_(None)))
             )
             l_row = leads_q.one()
 
@@ -1503,13 +1439,13 @@ class TeamIntelligenceAnalyzer(WorkspaceReport):
                 select(
                     func.count(SchedulingMeeting.id).label("total"),
                     func.sum(case((SchedulingMeeting.meeting_type == "site_visit", 1), else_=0)).label("visits"),
-                ).where(and_(SchedulingMeeting.broker_id == b.id, _meeting_scope_filter(organization_id)))
+                ).where(and_(SchedulingMeeting.broker_id == b.id, _meeting_scope_filter(organization_id, actor_id)))
             )
             m_row = appts_q.one()
 
             opps_q = await self.db.execute(
                 select(func.count(RevenueOpportunity.id)).where(
-                    and_(RevenueOpportunity.broker_id == b.id, _opportunity_scope_filter(organization_id))
+                    and_(RevenueOpportunity.broker_id == b.id, _opportunity_scope_filter(organization_id, actor_id))
                 )
             )
             opps = opps_q.scalar() or 0
@@ -1518,7 +1454,7 @@ class TeamIntelligenceAnalyzer(WorkspaceReport):
                 select(func.count(DealTransaction.id)).where(
                     and_(
                         DealTransaction.broker_id == b.id,
-                        _deal_scope_filter(organization_id),
+                        _deal_scope_filter(organization_id, actor_id),
                         DealTransaction.current_stage == "commission_received"
                     )
                 )
@@ -1644,7 +1580,7 @@ class OverviewAnalyzer(WorkspaceReport):
         self.leakage = leakage
 
     async def get_overview(self, organization_id: uuid.UUID) -> Dict[str, Any]:
-        await self._require_report(organization_id)
+        organization_id, actor_id = await self._require_report(organization_id)
         funnel_summary = await self.funnel.get_funnel_summary(organization_id)
         leakage_summary = await self.leakage.get_leakage_report(organization_id)
 
@@ -1652,7 +1588,7 @@ class OverviewAnalyzer(WorkspaceReport):
             select(
                 func.count(Lead.id).label("total"),
                 func.sum(case((or_(Lead.source.is_(None), Lead.source == "unknown"), 0), else_=1)).label("attributed"),
-            ).where(and_(_lead_scope_filter(organization_id), Lead.deleted_at.is_(None)))
+            ).where(and_(_lead_scope_filter(organization_id, actor_id), Lead.deleted_at.is_(None)))
         )
         s_row = src_q.one()
         total_leads = s_row.total or 0
@@ -1665,7 +1601,7 @@ class OverviewAnalyzer(WorkspaceReport):
                 func.sum(case((or_(Lead.source.is_(None), Lead.source == "unknown"), DealTransaction.estimated_commission_amount), else_=0)).label("unattr_rev"),
             )
             .join(Lead, Lead.id == DealTransaction.lead_id)
-            .where(and_(_deal_scope_filter(organization_id), _lead_scope_filter(organization_id), DealTransaction.current_stage == "commission_received"))
+            .where(and_(_deal_scope_filter(organization_id, actor_id), _lead_scope_filter(organization_id, actor_id), DealTransaction.current_stage == "commission_received"))
         )
         rev_row = rev_q.one()
         attr_rev = float(rev_row.attr_rev) if rev_row.attr_rev else None

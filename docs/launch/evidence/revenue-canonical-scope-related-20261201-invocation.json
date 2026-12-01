@@ -1,0 +1,55 @@
+{
+  "commit_sha": "72ba8c81791edb1a602656e6433dc7dbf28874ec",
+  "source_sha256": "0a96b527e2b20b7c7cd57cc5c23d4e26c3b9d8a8a0b26c86fe9d25d9bb9f8fa2",
+  "run_at_utc": "2026-12-01T06:31:08.503484+00:00",
+  "command": [
+    "C:\\Users\\aamir\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+    "-m",
+    "pytest",
+    "-q",
+    "--continue-on-collection-errors",
+    "--tb=short",
+    "--junitxml",
+    "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state\\docs\\launch\\evidence\\revenue-canonical-scope-related-20261201.xml",
+    "--timeout",
+    "45",
+    "tests/test_part11_revenue_intelligence.py",
+    "tests/test_part13_universal_lead_acquisition.py::test_revenue_intelligence_source_attribution_report",
+    "tests/test_part5_ai_agent.py",
+    "tests/test_stage_b_c_security_architecture_consolidation.py"
+  ],
+  "base_sha": "72ba8c81791edb1a602656e6433dc7dbf28874ec",
+  "scope": "Disposable current tracked/staged source copy; synthetic test env; Python external network denied",
+  "local_docx_dependency_reused": true,
+  "providers": "NOT LIVE VERIFIED",
+  "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "execution_status": "COMPLETED",
+  "started_at_utc": "2026-12-01T06:31:08.539818+00:00",
+  "parent_deadline_seconds": 1200,
+  "per_test_deadline_seconds": 45,
+  "exit_code": 0,
+  "parent_timed_out": false,
+  "interrupted": false,
+  "duration_seconds": 221.47,
+  "observed_process_count": 2,
+  "owned_process_cleanup_verified": true,
+  "surviving_owned_pids": [],
+  "resource_observations": {
+    "total_memory_mb": 7975,
+    "minimum_available_memory_mb": 400,
+    "peak_observed_tree_rss_mb": 365,
+    "basis": "Periodic process/system samples; correlation only, not a crash cause or benchmark"
+  },
+  "finished_at_utc": "2026-12-01T06:34:50.026211+00:00",
+  "worker_crash_observed": false,
+  "last_worker_checkpoints": {
+    "revenue-canonical-scope-related-20261201-48453c8178984ddbb850e4f52eb839b0-progress-controller": {
+      "event": "finish",
+      "nodeid": "tests/test_stage_b_c_security_architecture_consolidation.py::test_public_capture_security_controls",
+      "worker": "controller",
+      "at_utc": "2026-12-01T06:34:46.446438+00:00"
+    }
+  },
+  "source_cleanup": "REMOVED",
+  "source_cleanup_processes": []
+}

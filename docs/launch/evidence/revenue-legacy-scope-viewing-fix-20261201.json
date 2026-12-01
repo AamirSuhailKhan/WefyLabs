@@ -1,0 +1,17 @@
+{
+  "commit_sha": "72ba8c81791edb1a602656e6433dc7dbf28874ec",
+  "source_sha256": "06168abcc284b02ba1aebb529a8e016bc2a674e8566b74b591032cd53c4fa6b7",
+  "run_at_utc": "2026-12-01T06:07:52.314277+00:00",
+  "tests_run": 9,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "successful": true,
+  "child_successful": true,
+  "execution_status": "COMPLETED",
+  "database_backend": "postgresql",
+  "scope": "Current source at child start; real local synthetic rows/HTTP where named and pure helpers; no production/provider calls",
+  "parent_metadata_file": "revenue-legacy-scope-viewing-fix-20261201-invocation.json",
+  "child_result_received": true,
+  "launcher_exit_code": 0
+}

@@ -33,6 +33,7 @@ from app.models import Base, Broker, Lead
 from app.models.organization import Organization, OrganizationMember
 from app.models.revenue_autopilot_models import RevenueOpportunity, RevenueFeedbackLog
 from app.models.transaction_models import DealTransaction
+from app.models.property_models import PropertyListing
 from app.models.revenue_intelligence_models import RevenueLeakageEvent
 from app.modules.revenue_intelligence.service import (
     FunnelAnalyzer,
@@ -955,14 +956,22 @@ class TestAdversarialTenantIsolation:
         db_session.add_all([lead_a1, lead_a2, lead_a_legacy, lead_b1, lead_b_cross, lead_b_legacy])
         await db_session.flush()
 
+        # Both positive deal controls have real properties in their workspace.
+        property_a = PropertyListing(id=uuid.uuid4(), organization_id=org_a.id, broker_id=broker_a1.id,
+            title="Synthetic Org A property", description="Synthetic", price=50_000_000, area_value=800, currency_code="INR")
+        property_b = PropertyListing(id=uuid.uuid4(), organization_id=org_b.id, broker_id=broker_b1.id,
+            title="Synthetic Org B property", description="Synthetic", price=250_000_000, area_value=800, currency_code="INR")
+        db_session.add_all([property_a, property_b])
+        await db_session.flush()
+
         # 6. Create Deals for Org A and Org B
         deal_a = DealTransaction(
-            broker_id=broker_a1.id, lead_id=lead_a1.id, property_id=uuid.uuid4(), deal_name="Org A Villa Deal",
+            broker_id=broker_a1.id, lead_id=lead_a1.id, property_id=property_a.id, deal_name="Org A Villa Deal",
             agreed_price=50_000_000, currency="INR", current_stage="commission_received",
             estimated_commission_amount=1_000_000, created_at=now, updated_at=now
         )
         deal_b = DealTransaction(
-            broker_id=broker_b1.id, lead_id=lead_b1.id, property_id=uuid.uuid4(), deal_name="Org B Penthouse Deal",
+            broker_id=broker_b1.id, lead_id=lead_b1.id, property_id=property_b.id, deal_name="Org B Penthouse Deal",
             agreed_price=250_000_000, currency="INR", current_stage="commission_received",
             estimated_commission_amount=10_000_000, created_at=now, updated_at=now
         )
@@ -974,7 +983,7 @@ class TestAdversarialTenantIsolation:
             "broker_a1": broker_a1, "broker_a2": broker_a2, "broker_b1": broker_b1,
             "lead_a1": lead_a1, "lead_a2": lead_a2, "lead_a_legacy": lead_a_legacy,
             "lead_b1": lead_b1, "lead_b_cross": lead_b_cross, "lead_b_legacy": lead_b_legacy,
-            "deal_a": deal_a, "deal_b": deal_b
+            "deal_a": deal_a, "deal_b": deal_b, "property_a": property_a, "property_b": property_b
         }
 
     @pytest.mark.asyncio
@@ -982,19 +991,19 @@ class TestAdversarialTenantIsolation:
         fx = multi_tenant_fixture
         analyzer = FunnelAnalyzer(db_session, actor_id=fx["broker_a1"].id)
 
-        # Org A Funnel: must include lead_a1, lead_a2, lead_a_legacy (Total 3)
+        # Org A includes only explicit workspace contacts; NULL personal rows are not adopted.
         # Must NOT include lead_b_cross (even though assigned to broker_a1, owned by Org B!)
         # Must NOT include lead_b1 or lead_b_legacy
         funnel_a = await analyzer.get_funnel_summary(fx["org_a"].id)
-        assert funnel_a["total_leads"] == 3
-        # Pipeline value in qualified+ stages: lead_a2 (10M in qualified) + lead_a_legacy (15M in site_visit) = 25M
-        assert funnel_a["estimated_pipeline_value_estimate"] == 25_000_000
+        assert funnel_a["total_leads"] == 2
+        # This arithmetic fixture includes only the explicit qualified lead; not its NULL personal neighbour.
+        assert funnel_a["estimated_pipeline_value_estimate"] == 10_000_000
         # Confirmed revenue must be 1M from deal_a, NOT including deal_b's 10M
         assert funnel_a["confirmed_revenue"] == 1_000_000
 
-        # Org B Funnel: must include lead_b1, lead_b_cross, lead_b_legacy (Total 3)
+        # Org B includes its two explicitly tagged contacts, including cross-assigned; personal NULL is excluded.
         funnel_b = await FunnelAnalyzer(db_session, actor_id=fx["broker_b1"].id).get_funnel_summary(fx["org_b"].id)
-        assert funnel_b["total_leads"] == 3
+        assert funnel_b["total_leads"] == 2
         assert funnel_b["confirmed_revenue"] == 10_000_000
 
     @pytest.mark.asyncio
@@ -1004,8 +1013,9 @@ class TestAdversarialTenantIsolation:
 
         report_a = await reporter.get_attribution_report(fx["org_a"].id)
         sources_a = {item["source"] for item in report_a["by_source"]}
-        # Org A sources: facebook, google_ads, direct
-        assert sources_a == {"facebook", "google_ads", "direct"}
+        # Personal NULL contact attribution cannot be adopted by the team.
+        assert sources_a == {"facebook", "google_ads"}
+        assert "direct" not in sources_a
         # Competitor sources must NEVER appear
         assert "billboard" not in sources_a
         assert "referral" not in sources_a
@@ -1068,7 +1078,7 @@ class TestAdversarialTenantIsolation:
                 )
                 assert resp_normal.status_code == 200
                 data_normal = resp_normal.json()
-                assert data_normal["total_leads"] == 3
+                assert data_normal["total_leads"] == 2
 
                 # 2. ADVERSARIAL ATTACK: Broker A1 attempts to query Org B via spoofed header
                 resp_spoofed = await c.get(
@@ -1106,7 +1116,7 @@ class TestAdversarialTenantIsolation:
         deal_b_cross = DealTransaction(
             broker_id=fx["broker_a1"].id,
             lead_id=fx["lead_b_cross"].id,
-            property_id=uuid.uuid4(),
+            property_id=fx["property_b"].id,
             deal_name="Org B Cross Deal Handled by A1",
             agreed_price=100_000_000,
             currency="INR",

@@ -12,7 +12,7 @@ The AI NEVER invents information. Every factual claim must come from a tool call
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any, Callable, Dict, List, Optional
+from typing import Any, Dict, List
 
 
 @dataclass
@@ -393,7 +393,7 @@ TOOLS: List[ToolDefinition] = [
     ),
     ToolDefinition(
         name="get_property_conversion_history",
-        description="Get conversion history, appointments, and deals for a specific property listing.",
+        description="Read scoped property viewing and transaction-stage records as unverified observations. Match, qualification, booking, attendance, financial and conversion metrics are unavailable.",
         parameters={"type": "object", "properties": {"property_id": {"type": "string", "description": "Property UUID"}}, "required": ["property_id"]},
         handler_key="get_property_conversion_history",
     ),

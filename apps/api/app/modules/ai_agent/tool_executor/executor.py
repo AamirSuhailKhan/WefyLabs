@@ -502,7 +502,8 @@ async def _handle_get_property_conversion_history(args: Dict[str, Any], ctx: Dic
     from app.modules.revenue_intelligence.service import RevenueIntelligenceService
     svc = RevenueIntelligenceService(ctx["db"], actor_id=ctx.get("broker_id"))
     data = await svc.journeys.get_property_journey(org_id, prop_id, actor_id=ctx.get("broker_id"))
-    return ToolResult(tool="get_property_conversion_history", success=data is not None, result=data, data_source="revenue_intelligence")
+    return ToolResult(tool="get_property_conversion_history", success=data is not None, result=data,
+        source_verified=False, status="success" if data is not None else "not_found", data_source="revenue_intelligence")
 
 
 async def _handle_get_agent_action_history(args: Dict[str, Any], ctx: Dict[str, Any]) -> ToolResult:

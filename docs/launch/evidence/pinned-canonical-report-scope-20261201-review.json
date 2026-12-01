@@ -1,0 +1,33 @@
+{
+  "review_date": "2026-12-01",
+  "label": "pinned-canonical-report-scope-20261201",
+  "source_sha256": "b2044c0d74e45d0a80a0ddecfa83251652c974a6d92165943b2540a4a8876e53",
+  "source_unchanged": true,
+  "allowlisted_source_file_count": 1371,
+  "current_manifest_files_match": true,
+  "pytest": {
+    "tests": 220,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit_code": 0,
+    "selected_collected_tests": 93,
+    "terminal_outcome_counts": {
+      "warnings": 3,
+      "": 186,
+      "passed": 93,
+      "subtests passed": 127
+    },
+    "xml_test_count_includes_subtests": true
+  },
+  "locked_distributions": 108,
+  "pin_mismatches": {},
+  "owned_container_removed": true,
+  "temporary_source_cleanup": "REMOVED",
+  "xml_sha256": "e27ab7962e43ec1fb3c0b08499aa087fd29760b3b6606558d387578189d84e15",
+  "limits": [
+    "Source/manifest match checked against current files before this review.",
+    "Not full backend/shipping/worker/browser/provider or real-world financial/attendance validation.",
+    "553combined and93related proofs precede catalog description/unused typing-import edits."
+  ]
+}

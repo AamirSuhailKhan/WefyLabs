@@ -38,7 +38,8 @@ PREDICTIVE_TEST_NAMES=['test_v6_predictive_boundary.py','test_v6_predictive_gove
     'test_v6_predictive_training_truth.py','test_v6_predictive_availability.py',
     'test_v6_predictive_worker_availability.py','test_v6_predictive_audit_truth.py']
 PREDICTIVE_POSTGRES_TESTS=['/verification/source/tests/audit/'+name for name in PREDICTIVE_TEST_NAMES]
-CONTACT_TEST_NAMES=[*PREDICTIVE_TEST_NAMES,'test_v6_revenue_record_access.py','test_v6_revenue_aggregate_access.py']
+CONTACT_TEST_NAMES=[*PREDICTIVE_TEST_NAMES,'test_v6_revenue_record_access.py','test_v6_revenue_aggregate_access.py',
+    'test_v6_revenue_legacy_scope.py']
 CONTACT_POSTGRES_TESTS=['/verification/source/tests/audit/'+name for name in CONTACT_TEST_NAMES]
 POSTGRES_SUITES={'unit-postgres','predictive-postgres','contact-postgres'}
 OUT=ROOT/'docs/launch/evidence'

@@ -1,0 +1,17 @@
+{
+  "commit_sha": "72ba8c81791edb1a602656e6433dc7dbf28874ec",
+  "source_sha256": "48ab6a3b87fc173541d5b8fb00aed77fe1791cea98873f4f16b5e9724acfe045",
+  "run_at_utc": "2026-12-01T06:22:14.472696+00:00",
+  "tests_run": 18,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "successful": true,
+  "child_successful": true,
+  "execution_status": "COMPLETED",
+  "database_backend": "postgresql",
+  "scope": "Current source at child start; real local synthetic rows/HTTP where named and pure helpers; no production/provider calls",
+  "parent_metadata_file": "revenue-property-observation-after-20261201-invocation.json",
+  "child_result_received": true,
+  "launcher_exit_code": 0
+}

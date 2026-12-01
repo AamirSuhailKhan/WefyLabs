@@ -1,0 +1,44 @@
+{
+  "label": "revenue-property-contract-ui-20261201",
+  "observed": {
+    "3248": {
+      "created": 1796107094.799981,
+      "name": "python.exe"
+    },
+    "4900": {
+      "created": 1796107127.206867,
+      "name": "cmd.exe"
+    },
+    "20256": {
+      "created": 1796107127.3954053,
+      "name": "node.exe"
+    },
+    "14716": {
+      "created": 1796107127.5751562,
+      "name": "cmd.exe"
+    },
+    "26200": {
+      "created": 1796107127.6175368,
+      "name": "node.exe"
+    },
+    "24548": {
+      "created": 1796107165.7109704,
+      "name": "node.exe"
+    },
+    "10692": {
+      "created": 1796107165.7293127,
+      "name": "node.exe"
+    },
+    "22500": {
+      "created": 1796107094.5834756,
+      "name": "python.exe"
+    }
+  },
+  "temporary_roots": [
+    "C:\\Users\\aamir\\AppData\\Local\\Temp\\wefylabs-v6-web-16zd_vl4"
+  ],
+  "scope": "Read-only observations of exact active frontend launcher and actual descendants; not every future descendant or timeout/hard-parent recovery.",
+  "observed_surviving_pids": [],
+  "observed_cleanup_verified": true,
+  "temporary_roots_absent": true
+}

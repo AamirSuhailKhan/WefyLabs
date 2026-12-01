@@ -611,8 +611,8 @@ async def get_lead_journey_alias(
 @router.get(
     "/journey/property/{property_id}",
     response_model=PropertyRevenueJourneyDTO,
-    summary="Property Revenue Journey",
-    description="Reconstructs engagement, matches, visits, deals, and conversion rates for a specific property listing.",
+    summary="Recorded Property Activity",
+    description="Scoped viewing-linked meeting and recorded transaction-stage counts. Match, qualification, financial and conversion evidence is unavailable.",
 )
 async def get_property_journey(
     property_id: str,
