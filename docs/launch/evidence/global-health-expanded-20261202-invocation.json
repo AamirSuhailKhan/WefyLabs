@@ -1,0 +1,42 @@
+{
+  "execution_status": "COMPLETED",
+  "source_before": {
+    "commit_sha": "89b846b9be5e71709a300221b475b2e64fafcfeb",
+    "source_sha256": "55b6a2905f66824cc592280e0bc995a7c2910771d61473a16bb3fefc04d49a2f",
+    "run_at_utc": "2026-12-02T06:37:47.257545+00:00"
+  },
+  "run_id": "f53be462c1ff431b94a98328da05be18",
+  "requested_pattern": "test_v6_global_health_truth.py",
+  "database_requested": "postgresql",
+  "parent_deadline_seconds": 300,
+  "temporary_workdir": "C:\\Users\\aamir\\AppData\\Local\\Temp\\wefylabs-v6-tests-0qpdfl0k",
+  "log_file": "global-health-expanded-20261202.log",
+  "child_result_file": "global-health-expanded-20261202.json",
+  "scope": "Current working source; identity recorded before child discovery. Pure helpers and real synthetic cases only; no inherited keys or external sockets.",
+  "exit_code": 0,
+  "parent_timed_out": false,
+  "interrupted": false,
+  "duration_seconds": 20.24,
+  "observed_process_count": 2,
+  "owned_process_cleanup_verified": true,
+  "surviving_owned_pids": [],
+  "resource_observations": {
+    "total_memory_mb": 7975,
+    "minimum_available_memory_mb": 70,
+    "peak_observed_tree_rss_mb": 276,
+    "basis": "Periodic process/system samples; correlation only, not a crash cause or benchmark"
+  },
+  "source_after": {
+    "commit_sha": "89b846b9be5e71709a300221b475b2e64fafcfeb",
+    "source_sha256": "55b6a2905f66824cc592280e0bc995a7c2910771d61473a16bb3fefc04d49a2f",
+    "run_at_utc": "2026-12-02T06:38:11.477853+00:00"
+  },
+  "source_changed_during_attempt": false,
+  "exception_type": null,
+  "child_result_received": true,
+  "launcher_exit_code": 0,
+  "child_exit_code": 0,
+  "workdir_cleanup": "REMOVED",
+  "workdir_reference_pids": [],
+  "finished_at_utc": "2026-12-02T06:38:11.477966+00:00"
+}

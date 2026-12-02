@@ -16,7 +16,7 @@ from typing import Any, Dict, List, Optional
 from decimal import Decimal
 from datetime import date
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Body, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Body, Response, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_db
@@ -451,12 +451,14 @@ async def get_ai_context(
 # PLATFORM & MARKET HEALTH
 # ─────────────────────────────────────────────────────────────────────────────
 
-@router.get("/health", summary="Global platform health")
+@router.get("/health", summary="Scoped global diagnostic observations")
 async def platform_health(
+    response: Response,
     market_id: Optional[str] = Query(None),
     country_code: Optional[str] = Query(None),
     db: AsyncSession = Depends(get_db),
 ):
-    """Full diagnostic health check for global infrastructure."""
+    """Database SELECT 1 only; other systems and deployment readiness remain unknown."""
+    response.headers["Cache-Control"] = "no-store"
     service = MarketHealthService(db)
     return await service.get_platform_health(market_id=market_id, country_code=country_code)

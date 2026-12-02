@@ -1,0 +1,24 @@
+{
+  "baseline_commit": "89b846b9be5e71709a300221b475b2e64fafcfeb",
+  "comparisons": [
+    {
+      "path": "apps/api/app/modules/global_/router.py",
+      "baseline_findings": 4,
+      "current_findings": 4,
+      "new_signatures": []
+    },
+    {
+      "path": "apps/api/app/modules/global_/monitoring/market_health_service.py",
+      "baseline_findings": 2,
+      "current_findings": 0,
+      "new_signatures": []
+    },
+    {
+      "path": "apps/api/tests/test_e2e_platform_integration.py",
+      "baseline_findings": 9,
+      "current_findings": 9,
+      "new_signatures": []
+    }
+  ],
+  "limits": "Existing unrelated findings retained; scoped clean F checks reported separately."
+}

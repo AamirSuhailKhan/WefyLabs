@@ -1,0 +1,20 @@
+{
+  "execution_status": "COMPLETED",
+  "source_before": {
+    "commit_sha": "89b846b9be5e71709a300221b475b2e64fafcfeb",
+    "source_sha256": "55b6a2905f66824cc592280e0bc995a7c2910771d61473a16bb3fefc04d49a2f",
+    "run_at_utc": "2026-12-02T06:39:49.410954+00:00"
+  },
+  "suite": "global-postgres",
+  "cached_dependency_image_id": "sha256:e79d0547913361538e3bbc9269f1bbcd855f9f7a93161cfb627b7dd8a998fb46",
+  "container_name": "wefylabs-v6-sdk-28b3e7da2d03",
+  "run_id": "28b3e7da2d03462bb44293831e87d3d6",
+  "workspace_label": "d970f47a235fb258",
+  "temporary_source_path": "C:\\Users\\aamir\\AppData\\Local\\Temp\\wefylabs-v6-sdk-qflt0etq",
+  "allowlisted_source_manifest_sha256": "1f4f8a3fce93175e03384664ca78c4430089dc3155b711e3c6c23effebf8880e",
+  "allowlisted_source_file_count": 1365,
+  "harness_sha256": "f156365405c5ec60ce82e75d4706db4947ff1827e237cfec1b9952037beaa4fc",
+  "scope": "Owned synthetic verification only; no environment/credential values recorded",
+  "result_file": "pinned-global-health-20261202.json",
+  "owned_container_removed": true
+}

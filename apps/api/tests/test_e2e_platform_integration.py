@@ -243,7 +243,15 @@ class TestEndToEndPlatformIntegration:
         assert db_mock.execute.await_count == queries_before
 
         # ── Step 14: Platform Diagnostic Health Diagnostics ───────────────────
+        probe_result = MagicMock()
+        probe_result.scalar_one.return_value = 1
+        db_mock.execute.return_value = probe_result
         health_svc = MarketHealthService(db_mock)
         health_report = await health_svc.get_platform_health(market_id="dubai", country_code="AE")
-        assert health_report["overall_status"] in ("HEALTHY", "WARNING")
-        assert len(health_report["services"]) >= 6
+        assert health_report["overall_status"] == "UNKNOWN"
+        assert len(health_report["services"]) == 6
+        assert health_report["services"][0]["status"] == "REACHABLE"
+        for item in health_report["services"][1:]:
+            assert item["status"] == "UNKNOWN"
+            assert item["latency_ms"] is None
+            assert item["last_checked_utc"] is None

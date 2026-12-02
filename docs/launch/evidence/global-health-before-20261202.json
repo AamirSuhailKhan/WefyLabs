@@ -1,0 +1,17 @@
+{
+  "commit_sha": "89b846b9be5e71709a300221b475b2e64fafcfeb",
+  "source_sha256": "777c386b785a4ee2a416aa26c10767f3724547fdb38383f369a349f34e9c4da6",
+  "run_at_utc": "2026-12-02T06:35:20.294382+00:00",
+  "tests_run": 6,
+  "failures": 24,
+  "errors": 0,
+  "skipped": 0,
+  "successful": false,
+  "child_successful": false,
+  "execution_status": "COMPLETED_WITH_FAILURES",
+  "database_backend": "postgresql",
+  "scope": "Current source at child start; real local synthetic rows/HTTP where named and pure helpers; no production/provider calls",
+  "parent_metadata_file": "global-health-before-20261202-invocation.json",
+  "child_result_received": true,
+  "launcher_exit_code": 1
+}
