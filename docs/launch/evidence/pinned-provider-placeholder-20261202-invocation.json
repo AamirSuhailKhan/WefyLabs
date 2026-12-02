@@ -1,0 +1,20 @@
+{
+  "execution_status": "COMPLETED",
+  "source_before": {
+    "commit_sha": "412d9d95dbe1ee3d5c5970459e7f6ec40a6e5a1b",
+    "source_sha256": "fe3a6a448d5ea7d1e7de4a4c1fb8fbdc3ff1b637dad78fa5a37c1834f499e2b6",
+    "run_at_utc": "2026-12-02T06:47:05.400017+00:00"
+  },
+  "suite": "global-postgres",
+  "cached_dependency_image_id": "sha256:e79d0547913361538e3bbc9269f1bbcd855f9f7a93161cfb627b7dd8a998fb46",
+  "container_name": "wefylabs-v6-sdk-657ef446d734",
+  "run_id": "657ef446d73443c2a60308b99979d29d",
+  "workspace_label": "d970f47a235fb258",
+  "temporary_source_path": "C:\\Users\\aamir\\AppData\\Local\\Temp\\wefylabs-v6-sdk-my0fwytg",
+  "allowlisted_source_manifest_sha256": "65b8dac961129c0af35ce9d2abd14b4423b8522a142134ad712c3156f3cc1e43",
+  "allowlisted_source_file_count": 1366,
+  "harness_sha256": "6e84dc732e6ab49a95c99e42c7ec47b9c936717b9c1f6529d1cc3c02010660b3",
+  "scope": "Owned synthetic verification only; no environment/credential values recorded",
+  "result_file": "pinned-provider-placeholder-20261202.json",
+  "owned_container_removed": true
+}

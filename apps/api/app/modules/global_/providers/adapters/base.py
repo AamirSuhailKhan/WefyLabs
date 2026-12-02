@@ -27,7 +27,7 @@ logger = logging.getLogger(__name__)
 @dataclass
 class ProviderHealthStatus:
     is_healthy: bool
-    status: str                    # HEALTHY | WARNING | DEGRADED | FAILED
+    status: str                    # UNKNOWN | HEALTHY | WARNING | DEGRADED | FAILED
     latency_ms: Optional[int] = None
     error_message: Optional[str] = None
     provider_code: str = ""
@@ -90,7 +90,7 @@ class BaseProviderAdapter(ABC):
 
     @abstractmethod
     async def health_check(self) -> ProviderHealthStatus:
-        """Ping provider to verify connectivity and credentials."""
+        """Return observed probe status, or UNKNOWN when implementation/probe is unavailable."""
         ...
 
 

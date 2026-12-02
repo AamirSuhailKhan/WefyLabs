@@ -1,0 +1,13 @@
+# Global provider placeholder availability contract
+
+2 December 2026. L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED.
+
+The global Razorpay/Stripe/Tap/360dialog/Meta-direct classes are implementation placeholders. Their payment/message/webhook methods raise NotImplementedError; their previous health methods nevertheless returned HEALTHY/is_healthyTrue without probes. The registry could therefore return an unsupported adapter solely from an active configuration row.
+
+All five placeholder health methods now return UNKNOWN/is_healthyFalse, null latency and a generic implementation-unavailable message. They never resolve the supplied vault reference, expose configuration, call a provider or claim observed failure/health. Existing registry selection skips them and returns None, preserving configuration. Shared health type documentation permits UNKNOWN. There is no provider-activation flag or new transport implementation.
+
+Four-method baseline reproduces12assertion failure entries/0errors/skips. Corrected4methods pass:2offline placeholder-health/config-redaction methods and2actual synthetic PostgreSQL selection cases. Ten configuration rows across two workspaces remain active/intact with original payload/references; no provider-health history is written. This is not credential validation, payment acceptance, WhatsApp delivery or customer contact. Native40methods+91terminal subtests pass atfe3a6a448d5ea7d1e7de4a4c1fb8fbdc3ff1b637dad78fa5a37c1834f499e2b6,0failures/errors/skips;40physical XML elements versus suite131outcomes.108pins and1366current hashes match; owned container/source removed. Independent review verifies manifest digest/count, source equality and method/subtest/XML reconciliation.
+
+A static search finds only the registry method definitions for ProviderRegistry/get_payment_adapter/get_whatsapp_adapter in current production and legacy test source. That absence of named static callers is not a complete dynamic/runtime or all-provider security review. These internal configuration reads and future integrations still require authority/consent/budget/provider acceptance review before use. Existing six unrelated registry RuffF findings remain unchanged; shared base is clean and new audit/harness scoped Fchecks pass. No frontend source/UI/browser change, no redundant build or unrelated legacy-suite repeat is claimed.
+
+Broader provider, worker, all-path authorization/default/privacy/budget/retention, operational recovery and operator/business/rights gates remain OPEN. The current global health endpoint also keeps these unprobed categories UNKNOWN. Stored real source data, primary transport/account configuration and release gates are not promoted by these placeholder checks.

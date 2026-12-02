@@ -1,0 +1,34 @@
+{
+  "reviewed_at_utc": "2026-12-02T06:48:57.127167+00:00",
+  "label": "pinned-provider-placeholder-20261202",
+  "source_sha256": "fe3a6a448d5ea7d1e7de4a4c1fb8fbdc3ff1b637dad78fa5a37c1834f499e2b6",
+  "source_unchanged": true,
+  "current_source_matches": true,
+  "manifest_files": 1366,
+  "current_manifest_files_match": true,
+  "manifest_digest_matches": true,
+  "manifest_count_matches": true,
+  "mismatched_paths": [],
+  "selected_methods": 40,
+  "terminal_subtests_passed": 91,
+  "independent_xml_counts": {
+    "suite_reported_tests": 131,
+    "physical_testcase_elements": 40,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metadata_physical_count_matches_xml": true,
+  "reported_outcomes_match": true,
+  "selected_method_count_matches_xml": true,
+  "locked_distributions": 108,
+  "pin_mismatches": {},
+  "owned_container_removed": true,
+  "temporary_source_cleanup": "REMOVED",
+  "xml_sha256": "4725a1923568412dfd20fade97fefd6620793f8a565bf9536db5dbfdb16b70b3",
+  "limits": [
+    "Focused cached dependency environment only; no full backend/shipping image/worker/provider acceptance.",
+    "Suite attributes can include passing subtests; physical XML elements are counted separately."
+  ],
+  "successful_review": true
+}

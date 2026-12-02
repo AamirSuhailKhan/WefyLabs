@@ -1,0 +1,18 @@
+{
+  "baseline_commit": "412d9d95dbe1ee3d5c5970459e7f6ec40a6e5a1b",
+  "comparisons": [
+    {
+      "path": "apps/api/app/modules/global_/providers/provider_registry.py",
+      "baseline_findings": 6,
+      "current_findings": 6,
+      "new_signatures": []
+    },
+    {
+      "path": "apps/api/app/modules/global_/providers/adapters/base.py",
+      "baseline_findings": 0,
+      "current_findings": 0,
+      "new_signatures": []
+    }
+  ],
+  "limits": "Existing unrelated findings retained; no unsafe fix or full clean-lint claim."
+}

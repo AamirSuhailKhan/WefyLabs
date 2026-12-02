@@ -1,17 +1,11 @@
-"""
-ProviderRegistry — Runtime Provider Adapter Selection
-======================================================
-Routes each organization + market + provider_type to the correct adapter instance.
-Provider configuration is stored in the ProviderConfiguration table.
-Credentials are referenced via secret_ref (vault/secrets manager).
+"""Global provider selection with unavailable placeholder implementations.
 
-Resolution:
-1. Load ProviderConfiguration for org + market + type (priority ordered)
-2. Instantiate the appropriate adapter
-3. Return primary; if health check fails → secondary → fallback
-
-NEVER select provider based on: if country == "IN": use razorpay
-ALWAYS select based on: ProviderConfiguration database record.
+The five named payment/WhatsApp classes have no implemented provider transport
+or credential probe. They report UNKNOWN/not healthy and cannot be selected by
+the registry. Configuration/country labels do not prove account availability.
+No vault reference is resolved, external account contacted or live acceptance
+claimed. Future adapters need separate authority, consent, budget and provider
+acceptance review; this module is not an all-caller security boundary proof.
 """
 from __future__ import annotations
 
@@ -34,6 +28,12 @@ logger = logging.getLogger(__name__)
 # PAYMENT ADAPTERS
 # ─────────────────────────────────────────────────────────────────────────────
 
+def _placeholder_health(provider_code: str) -> ProviderHealthStatus:
+    """No observation is available; an implementation placeholder is not healthy."""
+    return ProviderHealthStatus(is_healthy=False, status="UNKNOWN", provider_code=provider_code,
+        error_message="Adapter implementation unavailable; no provider probe performed.")
+
+
 class RazorpayAdapter(BasePaymentAdapter):
     """
     Razorpay payment gateway adapter.
@@ -44,14 +44,10 @@ class RazorpayAdapter(BasePaymentAdapter):
 
     def __init__(self, config: dict, secret_ref: str):
         self._config = config
-        self._secret_ref = secret_ref   # Resolved at runtime from vault
+        self._secret_ref = secret_ref   # Unresolved reference; this placeholder never loads credentials
 
     async def health_check(self) -> ProviderHealthStatus:
-        try:
-            # In production: ping Razorpay /health or test GET /plans
-            return ProviderHealthStatus(is_healthy=True, status="HEALTHY", provider_code=self.provider_code)
-        except Exception as e:
-            return ProviderHealthStatus(is_healthy=False, status="FAILED", error_message=str(e), provider_code=self.provider_code)
+        return _placeholder_health(self.provider_code)
 
     async def create_customer(self, name, email, phone=None, metadata=None):
         from app.modules.global_.providers.adapters.base import CustomerCreateResult
@@ -82,10 +78,7 @@ class StripeAdapter(BasePaymentAdapter):
         self._secret_ref = secret_ref
 
     async def health_check(self) -> ProviderHealthStatus:
-        try:
-            return ProviderHealthStatus(is_healthy=True, status="HEALTHY", provider_code=self.provider_code)
-        except Exception as e:
-            return ProviderHealthStatus(is_healthy=False, status="FAILED", error_message=str(e), provider_code=self.provider_code)
+        return _placeholder_health(self.provider_code)
 
     async def create_customer(self, name, email, phone=None, metadata=None):
         raise NotImplementedError("Stripe create_customer — integrate with stripe-python SDK")
@@ -113,10 +106,7 @@ class TapAdapter(BasePaymentAdapter):
         self._secret_ref = secret_ref
 
     async def health_check(self) -> ProviderHealthStatus:
-        try:
-            return ProviderHealthStatus(is_healthy=True, status="HEALTHY", provider_code=self.provider_code)
-        except Exception as e:
-            return ProviderHealthStatus(is_healthy=False, status="FAILED", error_message=str(e), provider_code=self.provider_code)
+        return _placeholder_health(self.provider_code)
 
     async def create_customer(self, name, email, phone=None, metadata=None):
         raise NotImplementedError("Tap create_customer — integrate with tap payments API")
@@ -146,7 +136,7 @@ class Dialog360Adapter(BaseWhatsAppAdapter):
         self._api_base = config.get("api_base", "https://waba.360dialog.io/v1")
 
     async def health_check(self) -> ProviderHealthStatus:
-        return ProviderHealthStatus(is_healthy=True, status="HEALTHY", provider_code=self.provider_code)
+        return _placeholder_health(self.provider_code)
 
     async def send_message(self, to_e164, content):
         raise NotImplementedError("360dialog send_message — integrate with existing Dialog360 service")
@@ -172,7 +162,7 @@ class MetaDirectAdapter(BaseWhatsAppAdapter):
         self._phone_number_id = config.get("phone_number_id")
 
     async def health_check(self) -> ProviderHealthStatus:
-        return ProviderHealthStatus(is_healthy=True, status="HEALTHY", provider_code=self.provider_code)
+        return _placeholder_health(self.provider_code)
 
     async def send_message(self, to_e164, content):
         raise NotImplementedError("Meta direct send_message — integrate with existing Meta Cloud service")
@@ -241,7 +231,7 @@ class ProviderRegistry:
                 f"Trying next priority."
             )
 
-        logger.error(f"[ProviderRegistry] No healthy payment provider for org={organization_id} market={market_id}")
+        logger.error(f"[ProviderRegistry] No selectable payment implementation for org={organization_id} market={market_id}")
         return None
 
     async def get_whatsapp_adapter(
@@ -263,7 +253,7 @@ class ProviderRegistry:
             health = await adapter.health_check()
             if health.is_healthy:
                 return adapter
-            logger.warning(f"[ProviderRegistry] WhatsApp provider {config.provider_code} unhealthy. Trying next.")
+            logger.warning(f"[ProviderRegistry] WhatsApp provider {config.provider_code} unavailable. Trying next.")
 
         return None
 
