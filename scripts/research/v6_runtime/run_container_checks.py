@@ -41,7 +41,9 @@ PREDICTIVE_POSTGRES_TESTS=['/verification/source/tests/audit/'+name for name in 
 CONTACT_TEST_NAMES=[*PREDICTIVE_TEST_NAMES,'test_v6_revenue_record_access.py','test_v6_revenue_aggregate_access.py',
     'test_v6_revenue_legacy_scope.py','test_v6_revenue_evidence_availability.py','test_v6_revenue_read_observations.py','test_v6_revenue_outcome_evidence.py','test_v6_revenue_advanced_availability.py']
 CONTACT_POSTGRES_TESTS=['/verification/source/tests/audit/'+name for name in CONTACT_TEST_NAMES]
-POSTGRES_SUITES={'unit-postgres','predictive-postgres','contact-postgres'}
+GLOBAL_TEST_NAMES=['test_v6_global_revenue_availability.py','test_v6_fx_precision.py']
+GLOBAL_POSTGRES_TESTS=['/verification/source/tests/audit/'+name for name in GLOBAL_TEST_NAMES]
+POSTGRES_SUITES={'unit-postgres','predictive-postgres','contact-postgres','global-postgres'}
 OUT=ROOT/'docs/launch/evidence'
 
 
@@ -115,6 +117,7 @@ def freeze(destination,suite='sdk'):
             'test_v6_unit_creation_boundary.py','test_v6_unit_recorded_amounts.py','test_v6_import.py']]
     if suite=='predictive-postgres':names+=['tests/audit/'+name for name in PREDICTIVE_TEST_NAMES]
     if suite=='contact-postgres':names+=['tests/audit/'+name for name in CONTACT_TEST_NAMES]
+    if suite=='global-postgres':names+=['tests/audit/'+name for name in GLOBAL_TEST_NAMES]
     manifest={}
     for name in sorted(set(names)):
         original=ROOT/name
@@ -188,7 +191,8 @@ def child(suite_name):
         selection=(TESTS if suite_name=='sdk' else INVENTORY_TESTS if suite_name=='inventory'
             else UNIT_POSTGRES_TESTS if suite_name=='unit-postgres'
             else PREDICTIVE_POSTGRES_TESTS if suite_name=='predictive-postgres'
-            else CONTACT_POSTGRES_TESTS if suite_name=='contact-postgres' else [])
+            else CONTACT_POSTGRES_TESTS if suite_name=='contact-postgres'
+            else GLOBAL_POSTGRES_TESTS if suite_name=='global-postgres' else [])
         xml_path='/verification-results/checks.xml'
         arguments=['-q','-p','no:cacheprovider','--tb=short','--timeout=45','--junitxml='+xml_path]
         if suite_name=='sdk':arguments+=['-k','not test_complete_safe_live_inference_path_when_authorized']
@@ -214,7 +218,7 @@ def child(suite_name):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--child',action='store_true');parser.add_argument('--label',default='pinned-sdk-offline')
-    parser.add_argument('--suite',choices=['sdk','inventory','backend','unit-postgres','predictive-postgres','contact-postgres'],default='sdk')
+    parser.add_argument('--suite',choices=['sdk','inventory','backend','unit-postgres','predictive-postgres','contact-postgres','global-postgres'],default='sdk')
     args=parser.parse_args()
     if args.child:return child(args.suite)
     if not args.label.replace('-','').replace('_','').isalnum():parser.error('Invalid label')

@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-02",
+  "label": "pinned-global-revenue-20261202",
+  "source_sha256": "185fe95cc57df78e712bbb4f44cb09812897ff19f1dfeba0e3492f762eb8315e",
+  "source_unchanged": true,
+  "current_source_matches": true,
+  "manifest_files": 1364,
+  "current_manifest_files_match": true,
+  "mismatched_paths": [],
+  "selected_methods": 28,
+  "terminal_subtests_passed": 40,
+  "independent_xml_counts": {
+    "suite_reported_tests": 68,
+    "physical_testcase_elements": 28,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metadata_physical_count_matches_xml": true,
+  "locked_distributions": 108,
+  "pin_mismatches": {},
+  "owned_container_removed": true,
+  "temporary_source_cleanup": "REMOVED",
+  "xml_sha256": "f3d7ae7db46f750bcd0e1136cecb50b975f1761a6bb36393de7837d33f1b985f",
+  "limits": [
+    "28methods/40terminal subtests,28physical XML elements; suite68is not68standalone testcases.",
+    "Focused global/FX cases only; not full backend/shipping image/worker/provider or financial source acceptance."
+  ]
+}

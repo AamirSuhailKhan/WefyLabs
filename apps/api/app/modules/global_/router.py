@@ -6,7 +6,7 @@ Public API endpoints for country, market, currency, configuration, localization,
 tax/fees, pipelines, phone, addresses, and provider health.
 
 P0 Security Hardening (applied):
-- /analytics/revenue-consolidated: requires get_current_tenant; org_id derived from JWT (IDOR fix).
+- /analytics/revenue-consolidated: selected workspace/report permission, then unavailable503.
 - All read-only public config endpoints (countries, currencies, timezones, etc.) remain public.
 """
 from __future__ import annotations
@@ -36,6 +36,7 @@ from app.modules.global_.pipelines.regional_pipeline_service import RegionalPipe
 from app.modules.global_.feature_flags.market_flag_service import MarketFlagService
 from app.modules.global_.tax.tax_fee_service import TaxFeeService
 from app.modules.global_.analytics.cross_country_analytics import CrossCountryAnalyticsEngine
+from app.modules.revenue_intelligence.dto import UnavailableEvidenceDTO
 
 logger = logging.getLogger(__name__)
 
@@ -391,21 +392,21 @@ async def get_feature_flags(
 # CROSS-COUNTRY REVENUE ANALYTICS
 # ─────────────────────────────────────────────────────────────────────────────
 
-@router.get("/analytics/revenue-consolidated", summary="Consolidated Multi-Market Revenue")
+@router.get("/analytics/revenue-consolidated", summary="Global revenue unavailable",
+    status_code=503, response_model=UnavailableEvidenceDTO,
+    response_description="Unavailable financial evidence",
+    description="Requires current workspace report permission; revenue sources, currency and FX lineage are not validated.")
 async def get_consolidated_revenue(
     target_currency: str = Query("USD"),
     tenant: TenantContext = Depends(get_current_tenant),
     db: AsyncSession = Depends(get_db),
 ):
-    """Generate consolidated multi-market revenue report. Requires authentication.
-    organization_id derived from authenticated JWT principal — not caller-supplied.
-    """
-    engine = CrossCountryAnalyticsEngine(db)
-    report = await engine.generate_global_revenue_report(
-        organization_id=tenant.organization_id,  # Server-side only
+    """Withhold global financial claims after current selected workspace authority."""
+    engine = CrossCountryAnalyticsEngine(db, actor_id=tenant.broker_id)
+    return await engine.generate_global_revenue_report(
+        organization_id=tenant.organization_id,
         target_reporting_currency=target_currency,
     )
-    return report.to_dict()
 
 
 # ─────────────────────────────────────────────────────────────────────────────

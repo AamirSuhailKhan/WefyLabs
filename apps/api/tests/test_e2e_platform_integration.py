@@ -1,7 +1,8 @@
 """
 End-to-End Platform Lifecycle Integration Test Suite
 ====================================================
-Tests the complete 33-step customer lifecycle across all 15 BeetleLabs modules:
+Legacy mocked lifecycle compatibility checks across the platform modules.
+These doubles do not prove live delivery, financial authority or launch acceptance:
 
   Lead Ingestion -> Normalization -> Identity Resolution -> Deduplication ->
   Enrichment -> Qualification -> ML Scoring -> Intent -> Customer Memory ->
@@ -15,10 +16,11 @@ Tests the complete 33-step customer lifecycle across all 15 BeetleLabs modules:
 Run: python -m pytest tests/test_e2e_platform_integration.py -v
 """
 import pytest
+from fastapi import HTTPException
 import uuid
 from decimal import Decimal
 from datetime import datetime, timezone, timedelta
-from unittest.mock import AsyncMock, MagicMock, patch
+from unittest.mock import AsyncMock, MagicMock
 
 from app.models.lead import Lead
 from app.models.broker import Broker
@@ -228,21 +230,17 @@ class TestEndToEndPlatformIntegration:
 
         # ── Step 13: Consolidated Multi-Currency Revenue Analytics ─────────────
         analytics_engine = CrossCountryAnalyticsEngine(db_mock)
-        with patch.object(analytics_engine._fx_service, "convert", AsyncMock(return_value=MagicMock(
-            converted=MagicMock(amount=Decimal("952875"), currency_code="USD", to_dict=lambda: {"amount": "952875", "currency_code": "USD"}),
-            rate=Decimal("0.27225"),
-            status="OK"
-        ))):
-            revenue_report = await analytics_engine.generate_global_revenue_report(
+        queries_before = db_mock.execute.await_count
+        with pytest.raises(HTTPException) as unavailable:
+            await analytics_engine.generate_global_revenue_report(
                 organization_id=org_id,
                 target_reporting_currency="USD",
                 market_revenues=[
                     {"market_id": "dubai", "market_name": "Dubai Freehold", "country_code": "AE", "native_currency": "AED", "amount": Decimal("3500000"), "deals": 1}
                 ]
             )
-            assert revenue_report.reporting_currency == "USD"
-            assert revenue_report.total_consolidated_revenue.amount == Decimal("952875")
-            assert revenue_report.unconverted_markets_count == 0
+        assert unavailable.value.status_code == 403
+        assert db_mock.execute.await_count == queries_before
 
         # ── Step 14: Platform Diagnostic Health Diagnostics ───────────────────
         health_svc = MarketHealthService(db_mock)

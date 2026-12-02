@@ -1,0 +1,30 @@
+{
+  "baseline_commit": "f57db4b37a509e2d7ce51c11806a5427f612d563",
+  "comparisons": [
+    {
+      "path": "apps/api/app/modules/global_/router.py",
+      "baseline_findings": 4,
+      "current_findings": 4,
+      "new_signatures": []
+    },
+    {
+      "path": "apps/api/app/modules/global_/analytics/cross_country_analytics.py",
+      "baseline_findings": 3,
+      "current_findings": 0,
+      "new_signatures": []
+    },
+    {
+      "path": "apps/api/tests/test_global_infrastructure.py",
+      "baseline_findings": 1,
+      "current_findings": 1,
+      "new_signatures": []
+    },
+    {
+      "path": "apps/api/tests/test_e2e_platform_integration.py",
+      "baseline_findings": 9,
+      "current_findings": 9,
+      "new_signatures": []
+    }
+  ],
+  "limits": "No unsafe cleanup; existing unrelated findings remain. Clean F checks are scoped separately."
+}

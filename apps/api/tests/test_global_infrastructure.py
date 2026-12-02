@@ -13,9 +13,10 @@ Tests: Money, ExchangeRateService, TimezoneService,
 Run: pytest apps/api/tests/test_global_infrastructure.py -v
 """
 import pytest
+from uuid import uuid4
 from decimal import Decimal
 from datetime import datetime, timezone, date
-from unittest.mock import AsyncMock, MagicMock, patch
+from unittest.mock import AsyncMock, MagicMock
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -676,27 +677,18 @@ class TestMarketFlagService:
 class TestCrossCountryAnalytics:
 
     @pytest.mark.asyncio
-    async def test_consolidated_revenue_report(self):
+    async def test_unbound_consolidated_report_denied_before_query(self):
+        from fastapi import HTTPException
         from app.modules.global_.analytics.cross_country_analytics import CrossCountryAnalyticsEngine
         db = AsyncMock()
-        mock_rate = MagicMock()
-        mock_rate.rate = Decimal("0.272")
-        mock_rate.rate_type = "MARKET"
-        mock_rate.status = "OK"
-        mock_rate.provider = "test"
-        
         engine = CrossCountryAnalyticsEngine(db)
-        with patch.object(engine._fx_service, "convert", AsyncMock(return_value=MagicMock(
-            converted=MagicMock(amount=Decimal("4080000"), currency_code="USD", to_dict=lambda: {"amount": "4080000", "currency_code": "USD"}),
-            rate=Decimal("0.272"),
-            status="OK"
-        ))):
-            report = await engine.generate_global_revenue_report("org-1", "USD", [
+        with pytest.raises(HTTPException) as error:
+            await engine.generate_global_revenue_report(str(uuid4()), "USD", [
                 {"market_id": "dubai", "market_name": "Dubai", "country_code": "AE", "native_currency": "AED", "amount": Decimal("15000000"), "deals": 5}
             ])
-            assert report.reporting_currency == "USD"
-            assert len(report.markets) == 1
-            assert report.markets[0].country_code == "AE"
+        assert error.value.status_code == 403
+        db.execute.assert_not_awaited()
+
 
 
 # ─────────────────────────────────────────────────────────────────────────────

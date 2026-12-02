@@ -1,0 +1,20 @@
+{
+  "execution_status": "COMPLETED",
+  "source_before": {
+    "commit_sha": "f57db4b37a509e2d7ce51c11806a5427f612d563",
+    "source_sha256": "185fe95cc57df78e712bbb4f44cb09812897ff19f1dfeba0e3492f762eb8315e",
+    "run_at_utc": "2026-12-02T06:32:26.104296+00:00"
+  },
+  "suite": "global-postgres",
+  "cached_dependency_image_id": "sha256:e79d0547913361538e3bbc9269f1bbcd855f9f7a93161cfb627b7dd8a998fb46",
+  "container_name": "wefylabs-v6-sdk-ede0eabf044b",
+  "run_id": "ede0eabf044b42bf865c932d24319d13",
+  "workspace_label": "d970f47a235fb258",
+  "temporary_source_path": "C:\\Users\\aamir\\AppData\\Local\\Temp\\wefylabs-v6-sdk-z2i85cr_",
+  "allowlisted_source_manifest_sha256": "4d8f11f3c4f87041fa11e056d46200c812bd9657f016736bc93e99d0c8d1fac6",
+  "allowlisted_source_file_count": 1364,
+  "harness_sha256": "2a4b38dea11c6dc4835fd5d97d52dfdbba4c67451f968764f5e81748bf371b73",
+  "scope": "Owned synthetic verification only; no environment/credential values recorded",
+  "result_file": "pinned-global-revenue-20261202.json",
+  "owned_container_removed": true
+}
