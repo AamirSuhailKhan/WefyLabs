@@ -1,0 +1,19 @@
+# CSV observation-only intake policy
+
+2 December 2026. V6ISSUE-030 prerequisite. L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED.
+
+Permission to import records does not establish outreach, automatic qualification, recommendation or revenue-evaluation authority. Canonical CSV intake previously ran optional activations, inserted three scheduled legacy followups even without contact consent, and emitted actionable LeadCreated facts. Default subscribers could enqueue qualification and autonomous sales-loop tasks from those facts.
+
+CSV intake now records each optional activation as NOT_STARTED_CSV_IMPORT and omits that activation block. New accepted CSV facts use LeadImported with the server policy version and an explicit statement that import establishes no automation authority. New Recovery audit receipts store csv-observations-only-v1. There is no activation switch or CSV consent-cell override. Existing canonical data/requirements persistence and transactional observation envelopes remain.
+
+Default AI/workflow/lead-created loop subscribers also decline historical canonical CSV LeadCreated envelopes. They leave the original fact/history intact; the normal transactional dispatcher can record it without qualification/sales-loop queue calls. Other event topics retain their routing. The actual non-CSV creation topic control uses explicitly controlled optional hooks and is not live evaluation or delivery proof.
+
+Initial4actual PG/default-dispatch methods reproduce7assertion failure entries/0errors/skips; expanded5with a synthetic pending legacy envelope reproduce9failures. Corrected5pass. Expanded8initial2test-control errors attempt to patch a method referenced by legacy code but absent from RevenueAutopilotEngine. The control now observes the actual constructor rather than inventing a method; corrected8pass. Includes CSV consent-cell true, replay, direct CSV not-started metadata/no optional calls, non-CSV topic preservation with controlled hooks, and actual default-subscriber/PG dispatch with queue spies. Those spies prevent real broker tasks and do not prove shipping worker operation. No provider/model/account request or customer contact occurs.
+
+New policy/event bus/subscribers/router/audit scoped RuffF checks pass. Four preexisting unused imports removed from touched event modules; intake retains the same14preexisting Fsignatures with no new ones. All650current V6/35related cases pass on the same57766b78source. Pinned33methods+62terminal subtests pass on that source;33physical XML elements versus suite95outcomes.108pins and1367current hashes match; independent review and owned process/container/source cleanup verified. No frontend source or new browser/type/build/a11y claim.
+
+This policy changes future intake and guards known historical canonical CSV creation envelopes at consumption. Existing scheduled legacy followups and other queued work still require explicit principal/consent/compensation review; no retained rows are cancelled, deleted or reversed. Versioned row observations still report effect review NOT_EVALUATED/reversal UNAVAILABLE. Full transaction/event graph, all runtime callers, shipping workers, recovery/privacy/retention/default/budget/operator/business/rights and release acceptance remain OPEN.
+
+Current650V6methods pass0failures/errors/skips at57766b7881e482b724f6ddf47cb1281f842fb8fd37cddb926d4528e514e2d1e4, including pure/controlled cases. Source unchanged; owned process/workdir cleanup verified.393.41launcher seconds is not an operator/performance benchmark. Relevant legacy intake/atomicity/event selection running; pinned33follows sequentially. No full backend/worker/provider/browser acceptance.
+
+All35related canonical intake/atomicity/recorded-event compatibility cases pass on the same57766b78source as650current V6 cases. Owned process/source cleanup verified. Native33import/policy selection now running sequentially;76.97test seconds is not an operator/performance benchmark.

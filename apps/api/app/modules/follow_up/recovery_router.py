@@ -27,6 +27,7 @@ from app.modules.sales_action.guards.consent_guard import ConsentGuard
 from app.modules.communication.provider_adapters.local_simulation_provider import local_simulation_enabled
 from app.modules.follow_up.import_lineage import ImportLineageService
 from app.modules.revenue_intelligence.access import require_report
+from app.core.domain.import_policy import CSV_IMPORT_POLICY_VERSION
 
 router = APIRouter(prefix='/recovery', tags=['Supervised recovery'])
 MANAGERS = {'OWNER', 'ADMIN', 'MANAGER'}
@@ -94,7 +95,8 @@ async def permissioned_import(payload:PermissionedCsvRequest,db=Depends(get_db),
             processed_records=imported,duplicate_records=duplicates,failed_records=0,status='completed',completed_at=now))
         db.add(AuditLog(organization_id=org_id,actor_id=tenant.broker_id,action='recovery.permissioned_import',
             resource_type='lead_import_batch',resource_id=batch_id,new_values={'request_hash':binding,
-                'permission_note':payload.permission_note,'authorized_source':True,'result':receipt,'lineage':lineage}))
+                'permission_note':payload.permission_note,'authorized_source':True,'result':receipt,'lineage':lineage,
+                'import_policy_version':CSV_IMPORT_POLICY_VERSION}))
         await db.commit()
         return receipt
     except HTTPException:

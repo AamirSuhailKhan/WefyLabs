@@ -1,0 +1,24 @@
+{
+  "baseline_commit": "c2348d81c08f3dd0ba7e47ff6495c54a3206aba3",
+  "comparisons": [
+    {
+      "path": "apps/api/app/modules/lead_acquisition/services/universal_intake_service.py",
+      "baseline_findings": 14,
+      "current_findings": 14,
+      "new_signatures": []
+    },
+    {
+      "path": "apps/api/app/infrastructure/events/event_bus.py",
+      "baseline_findings": 3,
+      "current_findings": 0,
+      "new_signatures": []
+    },
+    {
+      "path": "apps/api/app/infrastructure/events/subscribers.py",
+      "baseline_findings": 1,
+      "current_findings": 0,
+      "new_signatures": []
+    }
+  ],
+  "limits": "Existing unrelated intake findings retained; no unsafe cleanup, new scoped files are checked separately."
+}

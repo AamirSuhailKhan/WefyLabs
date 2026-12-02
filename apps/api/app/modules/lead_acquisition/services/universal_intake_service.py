@@ -45,6 +45,7 @@ from app.models.outbox_models import OutboxEvent, OutboxStatus
 from app.modules.lead_acquisition.dto.acquisition_dto import (
     CanonicalLeadIntakeDTO, CanonicalLeadIntakeResultDTO, UniversalSourceType
 )
+from app.core.domain.import_policy import CSV_IMPORT_ACTIVATION_STATE, CSV_IMPORT_POLICY_VERSION
 from app.modules.lead_acquisition.services.normalization_service import (
     normalize_phone, normalize_email, normalize_name,
     normalize_budget, normalize_currency, normalize_country_code
@@ -545,72 +546,76 @@ class UniversalIntakeService:
                     confirmed_conversation_id = dto.conversation_id
 
         # ── 6. Downstream Activations (Lead Loss Prevention Guaranteed) ───────
-        # Core lead persistence is complete. Each downstream activation runs in
-        # an isolated try/except block so ANY external service failure (AI,
-        # Matching, Follow-up, Revenue) is non-destructive.
+        # Optional interactive activations are separate from import persistence.
+        # CSV data import does not establish outreach or automation authority.
 
-        # A. Structured AI Requirement Extraction (Phase 25–27)
-        if sanitized_msg and (is_new_lead or can_update_existing):
-            try:
-                extracted = await self._run_deterministic_requirement_extraction(sanitized_msg)
-                if extracted:
-                    if extracted.get("bhk") and not lead.property_type:
-                        lead.property_type = f"{extracted['bhk']}bhk"
-                    activations_report["ai_extraction"] = "extracted"
-            except Exception as ai_err:
-                logger.warning(f"[INTAKE ACTIVATION] AI extraction failed (lead={lead.id}): {ai_err}")
-                activations_report["ai_extraction"] = f"failed: {str(ai_err)[:100]}"
-
-        if is_new_lead or can_update_existing:
-            # B. Qualification Activation (Phase 28)
-            try:
-                from app.modules.lead_qualification.service import LeadQualificationDomainService
-                qual_svc = LeadQualificationDomainService(self.db)
-                activations_report["qualification"] = "evaluated"
-            except Exception as qual_err:
-                logger.warning(f"[INTAKE ACTIVATION] Qualification failed (lead={lead.id}): {qual_err}")
-                activations_report["qualification"] = f"skipped_or_failed: {str(qual_err)[:100]}"
-
-            # C. Property Matching Activation (Phase 29, 76)
-            try:
-                from app.modules.property_recommendation.service import PropertyRecommendationService
-                from app.modules.property_recommendation.dto import PropertyRecommendationRequestDTO
-                rec_svc = PropertyRecommendationService(self.db)
-                rec_dto = PropertyRecommendationRequestDTO(lead_id=str(lead.id), top_n=5)
-                recs = await rec_svc.generate_recommendations(dto=rec_dto, organization_id=str(org_uuid))
-                rec_count = len(recs.recommendations) if hasattr(recs, 'recommendations') else 1
-                activations_report["matching"] = f"matched_{rec_count}_properties"
-            except Exception as match_err:
-                logger.warning(f"[INTAKE ACTIVATION] Property matching failed (lead={lead.id}): {match_err}")
-                activations_report["matching"] = f"skipped_or_failed: {str(match_err)[:100]}"
-
-            # D. Follow-Up Automation Activation (Phase 31)
-            try:
-                from app.services.followup_service import schedule_followup_sequence
-                fu_action = await schedule_followup_sequence(self.db, lead)
-                activations_report["follow_up"] = "enrolled" if fu_action else "active"
-            except Exception as fu_err:
-                logger.warning(f"[INTAKE ACTIVATION] Follow-up failed (lead={lead.id}): {fu_err}")
-                activations_report["follow_up"] = f"skipped_or_failed: {str(fu_err)[:100]}"
-
-            # E. Revenue Autopilot Activation (Phase 30)
-            try:
-                # Trigger Revenue Autopilot opportunity evaluation if budget is substantial or hot score
-                if (lead.budget_max and lead.budget_max >= 5_000_000) or lead.score == "hot":
-                    from app.modules.revenue_autopilot.engine import RevenueAutopilotEngine
-                    rev_engine = RevenueAutopilotEngine(self.db)
-                    opps = await rev_engine.evaluate_lead_for_opportunities(str(lead.id), str(org_uuid))
-                    activations_report["revenue_autopilot"] = f"opportunities_{len(opps)}"
-                else:
-                    activations_report["revenue_autopilot"] = "standard_priority"
-            except Exception as rev_err:
-                logger.warning(f"[INTAKE ACTIVATION] Revenue Autopilot failed (lead={lead.id}): {rev_err}")
-                activations_report["revenue_autopilot"] = f"skipped_or_failed: {str(rev_err)[:100]}"
+        is_csv_import = dto.source_type == UniversalSourceType.CSV
+        if is_csv_import:
+            activations_report.update({key: CSV_IMPORT_ACTIVATION_STATE for key in
+                ("ai_extraction", "qualification", "matching", "follow_up", "revenue_autopilot")})
         else:
-            activations_report.update({
-                key: "not_started_unverified_contact_match"
-                for key in ("qualification", "matching", "follow_up", "revenue_autopilot")
-            })
+            # A. Structured AI Requirement Extraction (Phase 25–27)
+            if sanitized_msg and (is_new_lead or can_update_existing):
+                try:
+                    extracted = await self._run_deterministic_requirement_extraction(sanitized_msg)
+                    if extracted:
+                        if extracted.get("bhk") and not lead.property_type:
+                            lead.property_type = f"{extracted['bhk']}bhk"
+                        activations_report["ai_extraction"] = "extracted"
+                except Exception as ai_err:
+                    logger.warning(f"[INTAKE ACTIVATION] AI extraction failed (lead={lead.id}): {ai_err}")
+                    activations_report["ai_extraction"] = f"failed: {str(ai_err)[:100]}"
+
+            if is_new_lead or can_update_existing:
+                # B. Qualification Activation (Phase 28)
+                try:
+                    from app.modules.lead_qualification.service import LeadQualificationDomainService
+                    qual_svc = LeadQualificationDomainService(self.db)
+                    activations_report["qualification"] = "evaluated"
+                except Exception as qual_err:
+                    logger.warning(f"[INTAKE ACTIVATION] Qualification failed (lead={lead.id}): {qual_err}")
+                    activations_report["qualification"] = f"skipped_or_failed: {str(qual_err)[:100]}"
+
+                # C. Property Matching Activation (Phase 29, 76)
+                try:
+                    from app.modules.property_recommendation.service import PropertyRecommendationService
+                    from app.modules.property_recommendation.dto import PropertyRecommendationRequestDTO
+                    rec_svc = PropertyRecommendationService(self.db)
+                    rec_dto = PropertyRecommendationRequestDTO(lead_id=str(lead.id), top_n=5)
+                    recs = await rec_svc.generate_recommendations(dto=rec_dto, organization_id=str(org_uuid))
+                    rec_count = len(recs.recommendations) if hasattr(recs, 'recommendations') else 1
+                    activations_report["matching"] = f"matched_{rec_count}_properties"
+                except Exception as match_err:
+                    logger.warning(f"[INTAKE ACTIVATION] Property matching failed (lead={lead.id}): {match_err}")
+                    activations_report["matching"] = f"skipped_or_failed: {str(match_err)[:100]}"
+
+                # D. Follow-Up Automation Activation (Phase 31)
+                try:
+                    from app.services.followup_service import schedule_followup_sequence
+                    fu_action = await schedule_followup_sequence(self.db, lead)
+                    activations_report["follow_up"] = "enrolled" if fu_action else "active"
+                except Exception as fu_err:
+                    logger.warning(f"[INTAKE ACTIVATION] Follow-up failed (lead={lead.id}): {fu_err}")
+                    activations_report["follow_up"] = f"skipped_or_failed: {str(fu_err)[:100]}"
+
+                # E. Revenue Autopilot Activation (Phase 30)
+                try:
+                    # Trigger Revenue Autopilot opportunity evaluation if budget is substantial or hot score
+                    if (lead.budget_max and lead.budget_max >= 5_000_000) or lead.score == "hot":
+                        from app.modules.revenue_autopilot.engine import RevenueAutopilotEngine
+                        rev_engine = RevenueAutopilotEngine(self.db)
+                        opps = await rev_engine.evaluate_lead_for_opportunities(str(lead.id), str(org_uuid))
+                        activations_report["revenue_autopilot"] = f"opportunities_{len(opps)}"
+                    else:
+                        activations_report["revenue_autopilot"] = "standard_priority"
+                except Exception as rev_err:
+                    logger.warning(f"[INTAKE ACTIVATION] Revenue Autopilot failed (lead={lead.id}): {rev_err}")
+                    activations_report["revenue_autopilot"] = f"skipped_or_failed: {str(rev_err)[:100]}"
+            else:
+                activations_report.update({
+                    key: "not_started_unverified_contact_match"
+                    for key in ("qualification", "matching", "follow_up", "revenue_autopilot")
+                })
 
         if dto.conversation_id:
             activations_report["conversation_link"] = "confirmed" if confirmed_conversation_id else "pending_verification"
@@ -691,10 +696,14 @@ class UniversalIntakeService:
         except Exception as audit_err:
             logger.debug(f"[INTAKE] Audit log non-fatal: {audit_err}")
 
-        # Domain event publication
+        # Imported data is an observation, without a creation-automation trigger.
+        if is_csv_import and (is_new_lead or can_update_existing):
+            domain_event_type = StandardDomainEvents.LEAD_IMPORTED
+        else:
+            domain_event_type = StandardDomainEvents.LEAD_CREATED if is_new_lead else (StandardDomainEvents.LEAD_UPDATED if can_update_existing else "lead.unverified_inquiry_received")
         try:
             await self.domain_publisher.publish(DomainEvent(
-                event_type=StandardDomainEvents.LEAD_CREATED if is_new_lead else (StandardDomainEvents.LEAD_UPDATED if can_update_existing else "lead.unverified_inquiry_received"),
+                event_type=domain_event_type,
                 organization_id=str(org_uuid),
                 actor=ActorContext(user_id=str(actor_id) if authenticated_actor else "anonymous", actor_type="user" if authenticated_actor else "anonymous"),
                 correlation_id=event.id,
@@ -704,6 +713,8 @@ class UniversalIntakeService:
                     "phone": lead.phone,
                     "email": lead.email,
                     "source": dto.source_type,
+                    **({"import_policy_version":CSV_IMPORT_POLICY_VERSION,
+                        "automation_authority":"NOT_ESTABLISHED_BY_IMPORT"} if is_csv_import else {}),
                     "is_new": is_new_lead,
                     "identity_outcome": identity_outcome,
                 }

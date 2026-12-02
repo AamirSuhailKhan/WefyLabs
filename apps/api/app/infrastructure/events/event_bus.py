@@ -1,9 +1,8 @@
 import asyncio
 import logging
 import uuid
-import json
 from datetime import datetime, timezone
-from typing import Callable, Dict, List, Any, Awaitable, Optional
+from typing import Callable, Dict, Any, Awaitable
 from pydantic import BaseModel, Field
 
 logger = logging.getLogger(__name__)
@@ -32,6 +31,7 @@ class StandardDomainEvents:
     USER_CREATED = "UserCreated"
     CONTACT_CREATED = "ContactCreated"
     LEAD_CREATED = "LeadCreated"
+    LEAD_IMPORTED = "LeadImported"
     LEAD_UPDATED = "LeadUpdated"
     LEAD_ASSIGNED = "LeadAssigned"
     LEAD_QUALIFIED = "LeadQualified"

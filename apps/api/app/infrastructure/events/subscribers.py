@@ -1,5 +1,6 @@
 import logging
 from app.infrastructure.events.event_bus import DomainEvent, StandardDomainEvents, event_bus
+from app.core.domain.import_policy import is_csv_creation
 
 logger = logging.getLogger(__name__)
 
@@ -49,6 +50,8 @@ async def search_index_subscriber(event: DomainEvent) -> None:
 
 async def ai_subscriber(event: DomainEvent) -> None:
     """Triggers RAG vector indexing, sentiment scoring, and AI lead qualification."""
+    if is_csv_creation(event.event_type,event.payload):
+        return
     if event.event_type in (StandardDomainEvents.LEAD_CREATED, StandardDomainEvents.CONVERSATION_STARTED):
         lead_id = event.payload.get("lead_id") or event.payload.get("conversation_id")
         org_id = event.payload.get("organization_id") or event.organization_id
@@ -70,6 +73,8 @@ async def ai_subscriber(event: DomainEvent) -> None:
 
 async def workflow_subscriber(event: DomainEvent) -> None:
     """Executes automated workflow engines and multi-channel drip campaigns."""
+    if is_csv_creation(event.event_type,event.payload):
+        return
     if event.event_type in (StandardDomainEvents.STAGE_CHANGED, StandardDomainEvents.LEAD_CREATED):
         logger.info(f"[SUBSCRIBER: Workflow] Evaluating workflow rules for: {event.payload}")
 
@@ -162,13 +167,14 @@ def _register_autonomous_loop_subscribers() -> None:
     """
     async def lead_created_loop_subscriber(event: DomainEvent) -> None:
         """Bridge: LeadCreated → NEW_LEAD event in autonomous sales loop."""
+        if is_csv_creation(event.event_type,event.payload):
+            return
         lead_id = event.payload.get("lead_id") or event.payload.get("id")
         tenant_id = event.payload.get("organization_id") or event.organization_id
         if not lead_id or not tenant_id or tenant_id == "global":
             return
         try:
             from app.modules.autonomous_loop.workers.loop_tasks import process_sales_loop_event_task
-            import uuid as _uuid
             process_sales_loop_event_task.apply_async(
                 kwargs={
                     "event_payload": {
