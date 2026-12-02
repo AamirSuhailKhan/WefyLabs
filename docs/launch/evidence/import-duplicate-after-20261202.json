@@ -1,0 +1,17 @@
+{
+  "commit_sha": "b5b4261fea1ff6f9425f4264bb1e4236ebe3ae21",
+  "source_sha256": "777ad9e875269c1c0eaaaa34514a2ea45e611ca147b4530796423582be2f584b",
+  "run_at_utc": "2026-12-02T06:59:05.684877+00:00",
+  "tests_run": 5,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "successful": true,
+  "child_successful": true,
+  "execution_status": "COMPLETED",
+  "database_backend": "postgresql",
+  "scope": "Current source at child start; real local synthetic rows/HTTP where named and pure helpers; no production/provider calls",
+  "parent_metadata_file": "import-duplicate-after-20261202-invocation.json",
+  "child_result_received": true,
+  "launcher_exit_code": 0
+}

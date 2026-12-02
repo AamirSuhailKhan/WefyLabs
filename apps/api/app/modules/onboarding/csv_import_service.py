@@ -14,7 +14,7 @@ import re
 import uuid
 import logging
 import math
-from typing import Optional, List, Dict, Any, Tuple
+from typing import Optional, List, Dict, Any
 from sqlalchemy import select, and_, or_
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -29,6 +29,7 @@ from app.modules.onboarding.dto import (
 from app.services.audit_service import AuditLogService
 from app.infrastructure.tenancy.scope import resolve_organization_id_for_broker, tenant_lead_filter
 from app.models.organization import Organization
+from app.modules.lead_acquisition.services.normalization_service import normalize_email
 
 logger = logging.getLogger("beetlelabs.onboarding.csv_import")
 
@@ -59,6 +60,14 @@ class OnboardingCsvImportService:
 
     def __init__(self, db: AsyncSession):
         self.db = db
+
+    async def _existing_contact_keys(self, org_id, broker_id):
+        """Use the same canonical email normalization as intake, within its CSV scope."""
+        rows = (await self.db.execute(select(Lead.phone, Lead.email).where(
+            tenant_lead_filter(org_id, broker_id), Lead.deleted_at.is_(None)))).all()
+        phones = {re.sub(r"[^\d+]", "", row.phone or "") for row in rows}
+        emails = {email for row in rows if (email := normalize_email(row.email)[0])}
+        return phones, emails
 
     async def preview_csv(
         self,
@@ -107,14 +116,11 @@ class OnboardingCsvImportService:
 
         # Pre-fetch existing records for duplicate check
         existing_phones = set()
+        existing_emails = set()
         existing_titles = set()
 
         if entity_type == "leads":
-            stmt = select(Lead.phone).where(
-                and_(tenant_lead_filter(org_id, broker.id), Lead.deleted_at.is_(None))
-            )
-            res = await self.db.execute(stmt)
-            existing_phones = set(res.scalars().all())
+            existing_phones, existing_emails = await self._existing_contact_keys(org_id, broker.id)
         else:
             stmt = select(PropertyListing.title).where(
                 and_(or_(PropertyListing.organization_id == org_id, and_(PropertyListing.organization_id.is_(None), PropertyListing.broker_id == broker.id)), PropertyListing.deleted_at.is_(None))
@@ -142,7 +148,8 @@ class OnboardingCsvImportService:
                     invalid_count += 1
                     continue
 
-                if phone in existing_phones:
+                email = normalize_email((row.get('email') or '').strip())[0]
+                if phone in existing_phones or (email and email in existing_emails):
                     duplicate_count += 1
                     continue
 
@@ -167,6 +174,8 @@ class OnboardingCsvImportService:
                     "consent": str(row.get("consent", "")).strip().lower() == "true"
                 })
                 existing_phones.add(phone)  # prevent intra-file duplicates
+                if email:
+                    existing_emails.add(email)
 
             elif entity_type == "properties":
                 title = sanitized_row.get("title", "").strip()
@@ -299,6 +308,7 @@ class OnboardingCsvImportService:
             intake_service = UniversalIntakeService(
                 self.db, domain_publisher=TransactionalEventPublisher(self.db, str(org_id)),
             )
+            existing_phones, existing_emails = await self._existing_contact_keys(org_id, broker.id)
             for item in dto.items:
                 name = sanitize_csv_cell(item.get("name") or "") or None
                 phone = item.get("phone")
@@ -324,6 +334,11 @@ class OnboardingCsvImportService:
                     landing_page="csv_bulk_import",
                     consent=item.get("consent") is True,
                 )
+                phone_key = re.sub(r"[^\d+]", "", intake_dto.phone or "")
+                email_key = normalize_email(intake_dto.email)[0]
+                if phone_key in existing_phones or (email_key and email_key in existing_emails):
+                    skipped_count += 1
+                    continue
                 res = await intake_service.ingest_lead(
                     organization_id=str(org_id),
                     dto=intake_dto,
@@ -332,9 +347,17 @@ class OnboardingCsvImportService:
                 if not res.lead_id:
                     raise ValueError("Lead import did not produce an accepted record")
                 if res.is_duplicate:
-                    skipped_count += 1
-                else:
-                    imported_ids.append(str(res.lead_id))
+                    # A resolver/alias/concurrent match can stage changes before
+                    # returning duplicate. Never certify those as skipped writes.
+                    raise ValueError("Contact matching changed after duplicate review. No batch rows were imported; review the source records.")
+                accepted = await self.db.get(Lead, uuid.UUID(str(res.lead_id)))
+                if accepted is None or accepted.organization_id != org_id or accepted.deleted_at is not None:
+                    raise ValueError("Imported contact could not be reconciled to the selected workspace")
+                imported_ids.append(str(res.lead_id))
+                existing_phones.add(re.sub(r"[^\d+]", "", accepted.phone))
+                accepted_email = normalize_email(accepted.email)[0]
+                if accepted_email:
+                    existing_emails.add(accepted_email)
 
         elif dto.entity_type == "properties":
             for item in dto.items:
