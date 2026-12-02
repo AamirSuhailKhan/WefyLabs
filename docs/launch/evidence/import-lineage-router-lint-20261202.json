@@ -1,0 +1,8 @@
+{
+  "baseline_commit": "2c85fe9ad9565aa587d60a0e9bb7750cc87368ca",
+  "path": "apps/api/app/modules/follow_up/recovery_router.py",
+  "baseline_findings": 0,
+  "current_findings": 0,
+  "new_signatures": [],
+  "limits": "Existing unrelated findings retained; new lineage/audit/harness scoped Fchecks are clean."
+}

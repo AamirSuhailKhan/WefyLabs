@@ -9,7 +9,7 @@ import json
 import uuid
 from datetime import UTC, date, datetime, time, timedelta
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Header
+from fastapi import APIRouter, Depends, HTTPException, Query, Header, Response
 from pydantic import BaseModel, Field
 from typing import Literal
 from app.modules.sales_action.approval_store import POLICY_VERSION
@@ -25,6 +25,8 @@ from app.modules.autonomous_loop.phase2c_durable_models import PilotApprovalItem
 from app.modules.onboarding.csv_import_service import sanitize_csv_cell
 from app.modules.sales_action.guards.consent_guard import ConsentGuard
 from app.modules.communication.provider_adapters.local_simulation_provider import local_simulation_enabled
+from app.modules.follow_up.import_lineage import ImportLineageService
+from app.modules.revenue_intelligence.access import require_report
 
 router = APIRouter(prefix='/recovery', tags=['Supervised recovery'])
 MANAGERS = {'OWNER', 'ADMIN', 'MANAGER'}
@@ -51,6 +53,9 @@ async def permissioned_import(payload:PermissionedCsvRequest,db=Depends(get_db),
     from app.modules.sales_action.approval_store import fingerprint
     org_id=uuid.UUID(tenant.organization_id)
     await db.scalar(select(Organization).where(Organization.id == org_id).with_for_update())
+    # Acquire current actor/member locks after the workspace's exclusive import
+    # lock, so concurrent imports do not both upgrade a shared workspace lock.
+    await require_report(db,org_id,tenant.broker_id)
     batch_id=str(uuid.uuid5(uuid.NAMESPACE_URL,f'recovery-import:{org_id}:{payload.idempotency_key}'))
     binding=fingerprint(payload.model_dump(mode='json',exclude={'idempotency_key'}))
     previous=await db.scalar(select(LeadImportBatch).where(LeadImportBatch.id == batch_id,
@@ -83,18 +88,25 @@ async def permissioned_import(payload:PermissionedCsvRequest,db=Depends(get_db),
             'duplicate_count':duplicates,'invalid_count':0,'imported_ids':imported_ids,
             'status':'completed','replayed':False,'outreach_consent':'NOT_GRANTED_BY_IMPORT',
             'permission_basis':'OPERATOR_ATTESTATION; NOT_INDEPENDENT_LEGAL_VERIFICATION'}
+        lineage=await ImportLineageService(db,actor_id=tenant.broker_id).capture(org_id,imported_ids)
         db.add(LeadImportBatch(id=batch_id,organization_id=tenant.organization_id,user_id=str(tenant.broker_id),
             filename=payload.filename,file_size_bytes=len(payload.raw_csv.encode()),total_records=preview.total_rows,
             processed_records=imported,duplicate_records=duplicates,failed_records=0,status='completed',completed_at=now))
         db.add(AuditLog(organization_id=org_id,actor_id=tenant.broker_id,action='recovery.permissioned_import',
             resource_type='lead_import_batch',resource_id=batch_id,new_values={'request_hash':binding,
-                'permission_note':payload.permission_note,'authorized_source':True,'result':receipt}))
+                'permission_note':payload.permission_note,'authorized_source':True,'result':receipt,'lineage':lineage}))
         await db.commit()
         return receipt
     except HTTPException:
         await db.rollback();raise
     except ValueError as exc:
         await db.rollback();raise HTTPException(422,str(exc)) from exc
+
+
+@router.get('/imports/{batch_id}/reversal-preview',summary='Read-only import lineage assessment')
+async def import_reversal_preview(batch_id:uuid.UUID,response:Response,db=Depends(get_db),tenant=Depends(get_current_tenant)):
+    response.headers['Cache-Control']='no-store'
+    return await ImportLineageService(db,actor_id=tenant.broker_id).assess(tenant.organization_id,batch_id)
 
 
 def lead_scope(tenant):
