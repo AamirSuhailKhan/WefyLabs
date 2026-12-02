@@ -1,0 +1,8 @@
+{
+  "baseline_commit": "40b06962006d9c5e4f621ce6d963f1b1d665c431",
+  "path": "apps/api/app/tasks/followup_tasks.py",
+  "baseline_findings": 4,
+  "current_findings": 4,
+  "new_signatures": [],
+  "limits": "Existing unrelated task-module findings retained; new audit/harness scoped Fchecks are clean."
+}

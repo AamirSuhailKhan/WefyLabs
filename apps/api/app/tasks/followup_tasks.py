@@ -10,7 +10,7 @@ import logging
 import uuid
 from datetime import datetime, timezone, timedelta
 from typing import Optional, Dict, Any, List
-from sqlalchemy import select, update
+from sqlalchemy import String, cast, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -26,6 +26,45 @@ logger = logging.getLogger(__name__)
 
 
 from app.core.async_runner import run_async
+
+
+async def _reviewed_legacy_execution(sess, follow_up, lead):
+    """Validate an existing exact review without creating or consuming authority."""
+    if (lead is None or lead.deleted_at is not None or not lead.organization_id
+        or (lead.status or '').lower() in {'converted','lost'}):
+        return None
+    execution_id=str(uuid.uuid5(uuid.NAMESPACE_URL,f'wefylabs:legacy-followup:{follow_up.id}'))
+    execution=await sess.scalar(select(FollowUpExecution).where(FollowUpExecution.id==execution_id,
+        FollowUpExecution.organization_id==str(lead.organization_id),FollowUpExecution.lead_id==str(lead.id))
+        .with_for_update().execution_options(populate_existing=True))
+    if (execution is None or execution.status not in {'SCHEDULED','DISPATCHING'}
+        or execution.response_detected or execution.message_body != follow_up.message):
+        return None
+    scheduled=execution.scheduled_for_utc
+    if not isinstance(scheduled,datetime):return None
+    if scheduled.tzinfo is None:scheduled=scheduled.replace(tzinfo=timezone.utc)
+    if scheduled > datetime.now(timezone.utc):return None
+    proofs=[fact['approved_decision'] for fact in (execution.grounded_facts or [])
+        if isinstance(fact,dict) and isinstance(fact.get('approved_decision'),dict)]
+    if len(proofs)!=1:return None
+    from app.modules.communication.channels import Channel
+    from app.modules.sales_action.approval_store import ApprovalStore
+    from app.modules.sales_action.dto import SalesActionDecisionDTO
+    try:
+        decision=SalesActionDecisionDTO.model_validate(proofs[0])
+        if (decision.organization_id!=execution.organization_id or decision.lead_id!=execution.lead_id
+            or decision.draft_message_body!=execution.message_body
+            or decision.draft_message_subject!=execution.message_subject
+            or Channel.normalize(decision.recommended_channel)!=Channel.normalize(execution.channel)):
+            return None
+        reviewed=decision.scheduled_for_utc
+        if reviewed is not None:
+            if reviewed.tzinfo is None:reviewed=reviewed.replace(tzinfo=timezone.utc)
+            if reviewed > datetime.now(timezone.utc):return None
+        await ApprovalStore(sess).verify_dispatch(decision,execution.broker_id,f'followup:{execution.id}',consume=False)
+    except (TypeError,ValueError):
+        return None
+    return execution
 
 
 # ── Backward Compatible Legacy Helpers ─────────────────────────────────────────
@@ -56,18 +95,12 @@ async def async_send_follow_up(follow_up_id_str: str, session: Optional[AsyncSes
             await sess.commit()
             return False
 
-        execution_id = str(uuid.uuid5(uuid.NAMESPACE_URL, f"wefylabs:legacy-followup:{follow_up.id}"))
-        execution = await sess.get(FollowUpExecution, execution_id)
+        execution = await _reviewed_legacy_execution(sess,follow_up,lead)
         if execution is None:
-            execution = FollowUpExecution(
-                id=execution_id, lead_id=str(lead.id), organization_id=str(lead.organization_id),
-                broker_id=str(lead.broker_id), channel="WHATSAPP", status="SCHEDULED",
-                scheduled_for_utc=follow_up.scheduled_at,
-                recipient_identifier=lead.phone or "", message_body=follow_up.message,
-                reason_type="LEGACY_FOLLOWUP",
-            )
-            sess.add(execution)
-            await sess.flush()
+            follow_up.status = 'failed'
+            await sess.commit()
+            return False
+        execution_id = execution.id
 
         from app.modules.communication.channels import ChannelNotSendableError
         try:
@@ -76,7 +109,6 @@ async def async_send_follow_up(follow_up_id_str: str, session: Optional[AsyncSes
             execution.status = "SUPPRESSED"
             execution.suppression_reason = "LEGACY_DISPATCH_NOT_PERMITTED"
             follow_up.status = "failed"
-            follow_up.sent_at = None
             await sess.commit()
             return False
 
@@ -94,7 +126,6 @@ async def async_send_follow_up(follow_up_id_str: str, session: Optional[AsyncSes
         if message and (message.delivery_status or "").upper() in {"FAILED", "CANCELLED"}:
             follow_up.status = "failed"
         # A queued message remains pending in the legacy schedule until reconciled.
-        follow_up.sent_at = None
         await sess.commit()
         return False
 
@@ -106,16 +137,24 @@ async def async_send_follow_up(follow_up_id_str: str, session: Optional[AsyncSes
 
 
 async def async_check_and_schedule_followups(session: Optional[AsyncSession] = None) -> int:
-    """Legacy helper."""
+    """Queue due legacy records only after validating their current exact review."""
     now = datetime.now(timezone.utc)
 
     async def _execute(sess: AsyncSession) -> int:
-        stmt = select(FollowUp).where(FollowUp.scheduled_at <= now, FollowUp.status == "scheduled")
+        # This is only a candidate filter. Each exact review is reloaded and
+        # verified below; JSON presence alone never grants queue authority.
+        candidate=select(FollowUpExecution.id).where(
+            FollowUpExecution.lead_id==cast(FollowUp.lead_id,String),
+            FollowUpExecution.status.in_(['SCHEDULED','DISPATCHING']),
+            FollowUpExecution.grounded_facts!=[]).exists()
+        stmt = select(FollowUp).where(FollowUp.scheduled_at <= now, FollowUp.status == "scheduled",candidate).options(selectinload(FollowUp.lead))
         result = await sess.execute(stmt)
         due_followups = result.scalars().all()
 
         dispatched_count = 0
         for f in due_followups:
+            if await _reviewed_legacy_execution(sess,f,f.lead) is None:
+                continue
             send_follow_up.delay(str(f.id))
             dispatched_count += 1
 

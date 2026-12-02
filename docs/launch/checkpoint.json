@@ -2,11 +2,11 @@
   "base_sha": "1179b24e2ea2613fcfe72837b809bbd1c41879a6",
   "branch": "launch/v6-hardening",
   "release": "L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED",
-  "current_task": "Scan and commit verified CSV observation policy; review legacy followup queue/compensation before actual reversal.",
-  "next_command": "Final selected-private/credential scans and owned-path commit. Inspect legacy poller and direct bridge plus persisted approval verification; reproduce early unapproved enqueue/execution creation without claiming unauthorized send, then apply a scoped fail-closed contract and tests.",
+  "current_task": "Finalize verified legacy followup preflight; review import effect observations before reversal.",
+  "next_command": "Scan and commit owned legacy preflight paths, then inspect import lineage and transaction effect graph with scoped read-only observations; keep reversal unavailable.",
   "authorization": "V6 local implementation adopted by user; external actions excluded",
   "local_database": "Owned pinned PostgreSQL/Redis;0062;413models/414tables.24Novemberread-only audit retains490differences and6105column-default metadata entries; all semantic/migration decisions OPEN, vector reflection unrecognized. No replacement/reset/DDL or demo processes.",
-  "last_verified": "Latest sharedintake/event source57766b78: 650current V6/35related pass same57766b78; pinned33methods+62subtests pass/33physicalXML/108pins/1367current hashes match; independent review/owned process/container/source cleanup verified;8focused controls include queue spies/controlledhooks, not shippingworker/provider proof; frontend unchanged. Historicalfull backend below predates these changes. Actual reversal/all runtime paths/shippingworkers/provider/browser/operator/business/rights gates remain OPEN.",
+  "last_verified": "Latest sharedintake/event source57766b78: 650current V6/35related pass same57766b78; pinned33methods+62subtests pass/33physicalXML/108pins/1367current hashes match; independent review/owned process/container/source cleanup verified;8focused controls include queue spies/controlledhooks, not shippingworker/provider proof; frontend unchanged. Historicalfull backend below predates these changes. Actual reversal/all runtime paths/shippingworkers/provider/browser/operator/business/rights gates remain OPEN. CSVpolicy committed40b0696/39paths/4228credential scan0/39selected-private0. Latest legacy preflight corrected6baseline9failure entries, repaired6/expanded10/current43legacy pass98da30d7; initialbaseline1scopeassumptionretained. Related/native39pending; prior650fullV6proof stays on earlier57766b78source. Final current43legacy/52related pass98da30d7; pinned39methods+8subtests pass/39physicalXML/108pins/1367current hashes match; independent review and owned process/container/source cleanup verified. No current full-backend/frontend/worker/provider acceptance.",
   "running_checks": [],
   "latest_complete_backend": {
     "label": "pinned-backend-20261130",
@@ -45,6 +45,6 @@
     "skipped": 44,
     "status": "COMPLETED_WITH_FAILURE; missing requirements.txt in harness allowlist, original file now included. Predates predictive repair.44skips remain unverified."
   },
-  "next_independent_task": "Legacy followup poller currently enqueues scheduled rows without a persisted initiating approval and direct bridge creates FollowUpExecution before modern dispatcher rejects missing proof. Modern dispatch does enforce persisted human approval; review/contain early effects and compensation, preserve historical data/receipts and do not infer a real unauthorized send.",
+  "next_independent_task": "Review complete import effects and durable queue/dispatcher claim ordering before reversal. Modern final dispatcher already requires persisted approval; current preflight does not prove duplicate-poller or whole shipping-worker recovery. No retained batch rollback or reclassification of old receipts.",
   "historical_verification_reference": "WORKLOG.md; REVENUE_OUTCOME_EVIDENCE_CONTRACT.md; REVENUE_READ_OBSERVATIONS_CONTRACT.md; REVENUE_EVIDENCE_AVAILABILITY_CONTRACT.md; git history preserves earlier detailed checkpoint."
 }

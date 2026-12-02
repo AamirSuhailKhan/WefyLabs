@@ -1,0 +1,20 @@
+{
+  "execution_status": "COMPLETED",
+  "source_before": {
+    "commit_sha": "40b06962006d9c5e4f621ce6d963f1b1d665c431",
+    "source_sha256": "98da30d7a2cd1eb35b9eff2378c942dbe16f3b82f71d34279c9a8397957039bd",
+    "run_at_utc": "2026-12-02T18:05:37.587610+00:00"
+  },
+  "suite": "followup-postgres",
+  "cached_dependency_image_id": "sha256:e79d0547913361538e3bbc9269f1bbcd855f9f7a93161cfb627b7dd8a998fb46",
+  "container_name": "wefylabs-v6-sdk-1cc27d995c7c",
+  "run_id": "1cc27d995c7c4fcf87290538ae536722",
+  "workspace_label": "d970f47a235fb258",
+  "temporary_source_path": "C:\\Users\\aamir\\AppData\\Local\\Temp\\wefylabs-v6-sdk-8x77w40n",
+  "allowlisted_source_manifest_sha256": "5d87ab39831a6dde74a3b4c1090beec8fcd652eb4d4c75d04e142669b7f1d8dc",
+  "allowlisted_source_file_count": 1367,
+  "harness_sha256": "47bfe92c50cedab342954a83edb23425010edd9ab2ddd353bedc330b99cbea4d",
+  "scope": "Owned synthetic verification only; no environment/credential values recorded",
+  "result_file": "pinned-legacy-followup-20261202.json",
+  "owned_container_removed": true
+}

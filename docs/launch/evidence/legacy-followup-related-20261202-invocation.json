@@ -1,0 +1,57 @@
+{
+  "commit_sha": "40b06962006d9c5e4f621ce6d963f1b1d665c431",
+  "source_sha256": "98da30d7a2cd1eb35b9eff2378c942dbe16f3b82f71d34279c9a8397957039bd",
+  "run_at_utc": "2026-12-02T18:03:32.519084+00:00",
+  "command": [
+    "C:\\Users\\aamir\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+    "-m",
+    "pytest",
+    "-q",
+    "--continue-on-collection-errors",
+    "--tb=short",
+    "--junitxml",
+    "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state\\docs\\launch\\evidence\\legacy-followup-related-20261202.xml",
+    "--timeout",
+    "45",
+    "tests/test_followups.py",
+    "tests/test_part12_sales_action_consent_alignment.py",
+    "tests/test_part12_followup_hub_integration.py",
+    "tests/test_part12_followup_dispatch_worker.py",
+    "tests/test_part12_followup_channel_gating.py",
+    "tests/test_part12_communication_hub.py"
+  ],
+  "base_sha": "40b06962006d9c5e4f621ce6d963f1b1d665c431",
+  "scope": "Disposable current tracked/staged source copy; synthetic test env; Python external network denied",
+  "local_docx_dependency_reused": true,
+  "providers": "NOT LIVE VERIFIED",
+  "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "execution_status": "COMPLETED",
+  "started_at_utc": "2026-12-02T18:03:32.554671+00:00",
+  "parent_deadline_seconds": 900,
+  "per_test_deadline_seconds": 45,
+  "exit_code": 0,
+  "parent_timed_out": false,
+  "interrupted": false,
+  "duration_seconds": 113.65,
+  "observed_process_count": 2,
+  "owned_process_cleanup_verified": true,
+  "surviving_owned_pids": [],
+  "resource_observations": {
+    "total_memory_mb": 7975,
+    "minimum_available_memory_mb": 439,
+    "peak_observed_tree_rss_mb": 330,
+    "basis": "Periodic process/system samples; correlation only, not a crash cause or benchmark"
+  },
+  "finished_at_utc": "2026-12-02T18:05:26.222362+00:00",
+  "worker_crash_observed": false,
+  "last_worker_checkpoints": {
+    "legacy-followup-related-20261202-2ba2e2fc7cc642e7ad80820cff6db922-progress-controller": {
+      "event": "finish",
+      "nodeid": "tests/test_part12_communication_hub.py::test_hub_cross_channel_continuity",
+      "worker": "controller",
+      "at_utc": "2026-12-02T18:05:22.610876+00:00"
+    }
+  },
+  "source_cleanup": "REMOVED",
+  "source_cleanup_processes": []
+}
