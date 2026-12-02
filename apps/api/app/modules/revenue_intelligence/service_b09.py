@@ -1,31 +1,10 @@
-"""
-Build 09 — WefyLabs Revenue Intelligence Service
-=================================================
-Canonical service for Revenue Intelligence, Attribution, Forecasting,
-Leakage Detection, and Unit Economics.
+"""Unavailable legacy Build09 analytics.
 
-ARCHITECTURAL CONSTRAINTS (absolutely enforced):
-1. This service is READ-ONLY with respect to canonical transactional models
-   (RevenueEvent, DealBooking, PropertyPaymentTransaction, etc.).
-   It writes ONLY to Build 09 analytics tables.
-2. All monetary calculations use Decimal — never float arithmetic.
-3. If a denominator is zero, rates return None — never fabricated.
-4. All queries are tenant-scoped by organization_id.
-5. Forecast snapshots are immutable once created.
-6. Attribution results reference the model version used.
-7. No LLM is used as a financial calculation engine.
-8. Missing cost data is represented as INSUFFICIENT_DATA, not 0.
-
-Revenue Truth Hierarchy:
-  AUTHORITATIVE TRANSACTION EVENTS (RevenueEvent, PropertyPaymentTransaction)
-    ↓
-  CANONICAL REVENUE LEDGER (revenue_events table)
-    ↓
-  DERIVED ANALYTICS (this service)
-    ↓
-  FORECASTING / ATTRIBUTION / INSIGHTS
-    ↓
-  AI EXPLANATION (Build 06 agent — calls this service)
+All public asynchronous facade/specialist methods require a bound current
+workspace report principal, then return503 before data reads or writes.
+Unbound principals fail403 before SQL. Historical code/data is retained for
+review, not an active financial, attribution, forecast or reconciliation
+contract. Event actor_id metadata is not an authorization principal.
 """
 from __future__ import annotations
 
@@ -38,6 +17,7 @@ from typing import Dict, Any, List, Optional, Tuple
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, func, and_, or_, case, distinct, update, text
 
+from app.modules.revenue_intelligence.access import UnavailableWorkspaceReport
 from app.models.lead import Lead
 from app.models.sales_pipeline_models import (
     RevenueEvent, RevenueEventType, OpportunityStageHistory,
@@ -171,7 +151,7 @@ def _decay_weight(position: int, total: int, half_life_days: float = 7.0) -> Dec
 # 1. REVENUE LEDGER READER
 # ──────────────────────────────────────────────────────────────────────────────
 
-class RevenueLedgerReader:
+class RevenueLedgerReader(UnavailableWorkspaceReport):
     """
     Read-only access to the canonical revenue_events ledger.
 
@@ -179,8 +159,8 @@ class RevenueLedgerReader:
     Decimal arithmetic throughout.
     """
 
-    def __init__(self, db: AsyncSession):
-        self.db = db
+    def __init__(self, db: AsyncSession, *, actor_id=None):
+        super().__init__(db, actor_id=actor_id)
 
     async def get_revenue_summary(
         self,
@@ -193,6 +173,7 @@ class RevenueLedgerReader:
         Returns canonical revenue summary from the immutable revenue_events ledger.
         Returns None for any value that cannot be computed.
         """
+        await self._unavailable(organization_id)
         filters = [RevenueEvent.organization_id == organization_id]
         if date_from:
             filters.append(RevenueEvent.occurred_at >= date_from)
@@ -272,7 +253,7 @@ class RevenueLedgerReader:
 # 2. ATTRIBUTION ENGINE
 # ──────────────────────────────────────────────────────────────────────────────
 
-class AttributionEngine:
+class AttributionEngine(UnavailableWorkspaceReport):
     """
     Computes first-touch, last-touch, and multi-touch attribution for a lead / revenue event.
 
@@ -281,8 +262,8 @@ class AttributionEngine:
     Weight calculation is deterministic; model version is always recorded.
     """
 
-    def __init__(self, db: AsyncSession):
-        self.db = db
+    def __init__(self, db: AsyncSession, *, actor_id=None):
+        super().__init__(db, actor_id=actor_id)
 
     async def get_touchpoints(
         self,
@@ -291,6 +272,7 @@ class AttributionEngine:
         window_days: int = 30,
     ) -> List[AttributionTouchpoint]:
         """Retrieve all touchpoints for a lead within the attribution window."""
+        await self._unavailable(organization_id)
         cutoff = datetime.now(timezone.utc) - timedelta(days=window_days)
         q = await self.db.execute(
             select(AttributionTouchpoint)
@@ -323,6 +305,7 @@ class AttributionEngine:
         payload: Optional[Dict[str, Any]] = None,
     ) -> AttributionTouchpoint:
         """Record an immutable attribution touchpoint."""
+        await self._unavailable(organization_id)
         tp = AttributionTouchpoint(
             organization_id=organization_id,
             lead_id=lead_id,
@@ -408,6 +391,7 @@ class AttributionEngine:
         Idempotent: returns existing result if same (event, model, version) already computed.
         """
         # Check idempotency
+        await self._unavailable(organization_id)
         if revenue_event_id:
             existing_q = await self.db.execute(
                 select(AttributionResult).where(
@@ -487,6 +471,7 @@ class AttributionEngine:
         window_days: int = 30,
     ) -> Dict[str, Any]:
         """Aggregate attribution by channel/source for a period."""
+        await self._unavailable(organization_id)
         filters = [
             AttributionResult.organization_id == organization_id,
             AttributionResult.attribution_model == model,
@@ -530,7 +515,7 @@ class AttributionEngine:
 # 3. FUNNEL ANALYTICS V2
 # ──────────────────────────────────────────────────────────────────────────────
 
-class FunnelAnalyticsV2:
+class FunnelAnalyticsV2(UnavailableWorkspaceReport):
     """
     Stage-by-stage funnel analytics reading from OpportunityStageHistory (Build 08)
     and Lead tables.
@@ -545,8 +530,8 @@ class FunnelAnalyticsV2:
         "BOOKING_PENDING", "BOOKED", "WON",
     ]
 
-    def __init__(self, db: AsyncSession):
-        self.db = db
+    def __init__(self, db: AsyncSession, *, actor_id=None):
+        super().__init__(db, actor_id=actor_id)
 
     async def get_funnel_summary(
         self,
@@ -559,6 +544,7 @@ class FunnelAnalyticsV2:
         Conversion rates are returned as None when denominator is zero.
         """
         # Count distinct opportunities reaching each stage
+        await self._unavailable(organization_id)
         filters = [OpportunityStageHistory.organization_id == organization_id]
         if date_from:
             filters.append(OpportunityStageHistory.entered_at >= date_from)
@@ -625,6 +611,7 @@ class FunnelAnalyticsV2:
         Calculates median time between stage transitions using OpportunityStageHistory.
         Returns None for any stage pair with insufficient data.
         """
+        await self._unavailable(organization_id)
         filters = [OpportunityStageHistory.organization_id == organization_id]
         if date_from:
             filters.append(OpportunityStageHistory.entered_at >= date_from)
@@ -670,15 +657,15 @@ class FunnelAnalyticsV2:
 # 4. PIPELINE ANALYTICS
 # ──────────────────────────────────────────────────────────────────────────────
 
-class PipelineAnalytics:
+class PipelineAnalytics(UnavailableWorkspaceReport):
     """
     Pipeline value, weighted pipeline, and stale opportunity detection.
     Reads from Deal model (Build 08 canonical opportunity).
     All monetary values: Decimal.
     """
 
-    def __init__(self, db: AsyncSession):
-        self.db = db
+    def __init__(self, db: AsyncSession, *, actor_id=None):
+        super().__init__(db, actor_id=actor_id)
 
     async def get_pipeline_summary(
         self,
@@ -689,6 +676,7 @@ class PipelineAnalytics:
         Computes pipeline value and weighted pipeline from active opportunities.
         stage_probabilities: organization-configured overrides; defaults to DEFAULT_STAGE_PROBABILITIES.
         """
+        await self._unavailable(organization_id)
         probs = stage_probabilities or DEFAULT_STAGE_PROBABILITIES
 
         deals_q = await self.db.execute(
@@ -759,7 +747,7 @@ class PipelineAnalytics:
 # 5. FORECASTING ENGINE V2
 # ──────────────────────────────────────────────────────────────────────────────
 
-class ForecastingEngineV2:
+class ForecastingEngineV2(UnavailableWorkspaceReport):
     """
     Evidence-based revenue forecasting.
 
@@ -779,8 +767,8 @@ class ForecastingEngineV2:
     - float arithmetic
     """
 
-    def __init__(self, db: AsyncSession):
-        self.db = db
+    def __init__(self, db: AsyncSession, *, actor_id=None):
+        super().__init__(db, actor_id=actor_id)
 
     async def generate_forecast(
         self,
@@ -798,6 +786,7 @@ class ForecastingEngineV2:
         Generates and persists an immutable forecast snapshot.
         Returns existing snapshot if one already exists for the same parameters.
         """
+        await self._unavailable(organization_id)
         probs = stage_probabilities or DEFAULT_STAGE_PROBABILITIES
         quality_notes: List[str] = []
 
@@ -907,6 +896,7 @@ class ForecastingEngineV2:
         Only writes actual_revenue and forecast_error_pct.
         Never mutates other fields.
         """
+        await self._unavailable(organization_id)
         snap_q = await self.db.execute(
             select(ForecastSnapshotV2).where(
                 and_(
@@ -958,7 +948,7 @@ class ForecastingEngineV2:
 # 6. LEAKAGE DETECTION ENGINE V2
 # ──────────────────────────────────────────────────────────────────────────────
 
-class RevenueLeakageEngineV2:
+class RevenueLeakageEngineV2(UnavailableWorkspaceReport):
     """
     Canonical leakage detection engine covering all Build 08 leakage conditions.
 
@@ -971,8 +961,8 @@ class RevenueLeakageEngineV2:
     Leakage connects to Build 07 WorkItems via work_item_id FK.
     """
 
-    def __init__(self, db: AsyncSession):
-        self.db = db
+    def __init__(self, db: AsyncSession, *, actor_id=None):
+        super().__init__(db, actor_id=actor_id)
 
     async def scan_leakage(
         self,
@@ -984,6 +974,7 @@ class RevenueLeakageEngineV2:
         Conditions with existing open unresolved leakage events within cooldown are suppressed.
         Returns list of newly created leakage events.
         """
+        await self._unavailable(organization_id)
         new_events: List[RevenueLeakageEventV2] = []
         now = datetime.now(timezone.utc)
 
@@ -1218,6 +1209,7 @@ class RevenueLeakageEngineV2:
         resolved: bool = False,
     ) -> Dict[str, Any]:
         """Returns current open leakage events grouped by condition and severity."""
+        await self._unavailable(organization_id)
         filters = [
             RevenueLeakageEventV2.organization_id == organization_id,
             RevenueLeakageEventV2.is_resolved.is_(resolved),
@@ -1269,6 +1261,7 @@ class RevenueLeakageEngineV2:
         resolution_outcome: str,
     ) -> RevenueLeakageEventV2:
         """Resolves a leakage event. Only writes resolution fields."""
+        await self._unavailable(organization_id)
         q = await self.db.execute(
             select(RevenueLeakageEventV2).where(
                 and_(
@@ -1292,7 +1285,7 @@ class RevenueLeakageEngineV2:
 # 7. ANOMALY DETECTION ENGINE
 # ──────────────────────────────────────────────────────────────────────────────
 
-class AnomalyDetectionEngine:
+class AnomalyDetectionEngine(UnavailableWorkspaceReport):
     """
     Deterministic statistical anomaly detection for revenue metrics.
 
@@ -1303,8 +1296,8 @@ class AnomalyDetectionEngine:
     already exists from the current period.
     """
 
-    def __init__(self, db: AsyncSession):
-        self.db = db
+    def __init__(self, db: AsyncSession, *, actor_id=None):
+        super().__init__(db, actor_id=actor_id)
 
     async def run_anomaly_scan(
         self,
@@ -1316,6 +1309,7 @@ class AnomalyDetectionEngine:
         Runs anomaly scan comparing current period vs prior equivalent period.
         Returns newly created anomaly records.
         """
+        await self._unavailable(organization_id)
         new_anomalies: List[RevenueAnomaly] = []
         now = datetime.now(timezone.utc)
         period_start = now - timedelta(days=lookback_days)
@@ -1466,7 +1460,7 @@ class AnomalyDetectionEngine:
 # 8. UNIT ECONOMICS ENGINE
 # ──────────────────────────────────────────────────────────────────────────────
 
-class UnitEconomicsEngine:
+class UnitEconomicsEngine(UnavailableWorkspaceReport):
     """
     Computes unit economics metrics from authoritative data.
 
@@ -1477,8 +1471,8 @@ class UnitEconomicsEngine:
     - All monetary values: Decimal.
     """
 
-    def __init__(self, db: AsyncSession):
-        self.db = db
+    def __init__(self, db: AsyncSession, *, actor_id=None):
+        super().__init__(db, actor_id=actor_id)
 
     async def compute_unit_economics(
         self,
@@ -1497,6 +1491,7 @@ class UnitEconomicsEngine:
         from authoritative external data (campaign spend, AI billing, provider invoices).
         If None, dependent metrics are returned as None.
         """
+        await self._unavailable(organization_id)
         quality_notes: Dict[str, Any] = {}
         filters_time = [
             RevenueEvent.organization_id == organization_id,
@@ -1618,14 +1613,14 @@ class UnitEconomicsEngine:
 # 9. RECONCILIATION ENGINE
 # ──────────────────────────────────────────────────────────────────────────────
 
-class ReconciliationEngine:
+class ReconciliationEngine(UnavailableWorkspaceReport):
     """
     Compares booking, payment, and revenue event records for consistency.
     Discrepancies produce RevenueReconciliationRecord entries.
     """
 
-    def __init__(self, db: AsyncSession):
-        self.db = db
+    def __init__(self, db: AsyncSession, *, actor_id=None):
+        super().__init__(db, actor_id=actor_id)
 
     async def run_reconciliation(
         self,
@@ -1637,6 +1632,7 @@ class ReconciliationEngine:
         Runs a reconciliation pass and returns summary of findings.
         Creates RevenueReconciliationRecord for each discrepancy found.
         """
+        await self._unavailable(organization_id)
         run_id = str(uuid.uuid4())
         discrepancies: List[Dict[str, Any]] = []
 
@@ -1709,7 +1705,7 @@ class ReconciliationEngine:
 # 10. REVENUE INTELLIGENCE SERVICE (FACADE)
 # ──────────────────────────────────────────────────────────────────────────────
 
-class RevenueIntelligenceServiceV2:
+class RevenueIntelligenceServiceV2(UnavailableWorkspaceReport):
     """
     Unified facade for all Build 09 revenue intelligence capabilities.
 
@@ -1722,17 +1718,17 @@ class RevenueIntelligenceServiceV2:
     - Never fabricates revenue data
     """
 
-    def __init__(self, db: AsyncSession):
-        self.db = db
-        self.ledger          = RevenueLedgerReader(db)
-        self.attribution     = AttributionEngine(db)
-        self.funnel          = FunnelAnalyticsV2(db)
-        self.pipeline        = PipelineAnalytics(db)
-        self.forecasting     = ForecastingEngineV2(db)
-        self.leakage         = RevenueLeakageEngineV2(db)
-        self.anomaly         = AnomalyDetectionEngine(db)
-        self.unit_economics  = UnitEconomicsEngine(db)
-        self.reconciliation  = ReconciliationEngine(db)
+    def __init__(self, db: AsyncSession, *, actor_id=None):
+        super().__init__(db, actor_id=actor_id)
+        self.ledger          = RevenueLedgerReader(db, actor_id=actor_id)
+        self.attribution     = AttributionEngine(db, actor_id=actor_id)
+        self.funnel          = FunnelAnalyticsV2(db, actor_id=actor_id)
+        self.pipeline        = PipelineAnalytics(db, actor_id=actor_id)
+        self.forecasting     = ForecastingEngineV2(db, actor_id=actor_id)
+        self.leakage         = RevenueLeakageEngineV2(db, actor_id=actor_id)
+        self.anomaly         = AnomalyDetectionEngine(db, actor_id=actor_id)
+        self.unit_economics  = UnitEconomicsEngine(db, actor_id=actor_id)
+        self.reconciliation  = ReconciliationEngine(db, actor_id=actor_id)
 
     async def get_revenue_overview(
         self,
@@ -1745,6 +1741,7 @@ class RevenueIntelligenceServiceV2:
         Canonical revenue overview. Reads from authoritative ledger only.
         Completes with pipeline and leakage summaries.
         """
+        await self._unavailable(organization_id)
         ledger_summary = await self.ledger.get_revenue_summary(
             organization_id, date_from, date_to, currency
         )
@@ -1776,6 +1773,7 @@ class RevenueIntelligenceServiceV2:
         date_to: Optional[datetime],
     ) -> Dict[str, Any]:
         """Structured tool for AI Revenue Analyst — returns grounded ledger data."""
+        await self._unavailable(organization_id)
         return await self.ledger.get_revenue_summary(organization_id, date_from, date_to)
 
     async def ai_get_funnel(
@@ -1785,6 +1783,7 @@ class RevenueIntelligenceServiceV2:
         date_to: Optional[datetime],
     ) -> Dict[str, Any]:
         """Structured tool for AI Revenue Analyst — returns canonical funnel."""
+        await self._unavailable(organization_id)
         return await self.funnel.get_funnel_summary(organization_id, date_from, date_to)
 
     async def ai_get_leakage(
@@ -1792,6 +1791,7 @@ class RevenueIntelligenceServiceV2:
         organization_id: uuid.UUID,
     ) -> Dict[str, Any]:
         """Structured tool for AI Revenue Analyst — returns current open leakage."""
+        await self._unavailable(organization_id)
         return await self.leakage.get_leakage_report(organization_id)
 
     async def ai_get_pipeline(
@@ -1799,6 +1799,7 @@ class RevenueIntelligenceServiceV2:
         organization_id: uuid.UUID,
     ) -> Dict[str, Any]:
         """Structured tool for AI Revenue Analyst — returns pipeline analytics."""
+        await self._unavailable(organization_id)
         return await self.pipeline.get_pipeline_summary(organization_id)
 
     async def ai_get_attribution(
@@ -1809,6 +1810,7 @@ class RevenueIntelligenceServiceV2:
         date_to: Optional[datetime] = None,
     ) -> Dict[str, Any]:
         """Structured tool for AI Revenue Analyst — returns source attribution."""
+        await self._unavailable(organization_id)
         return await self.attribution.get_source_attribution_report(
             organization_id, date_from, date_to, model
         )

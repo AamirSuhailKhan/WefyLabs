@@ -1,33 +1,9 @@
-"""
-Build 09 — Revenue Intelligence Router
-=======================================
-Canonical analytics API endpoints for the Revenue Intelligence OS.
+"""Unavailable legacy Build09 HTTP surfaces.
 
-Endpoints:
-  GET  /analytics/revenue               — Revenue ledger summary
-  GET  /analytics/overview              — Full revenue overview
-  GET  /analytics/funnel                — Canonical funnel analytics
-  GET  /analytics/funnel/velocity       — Stage velocity metrics
-  GET  /analytics/pipeline              — Pipeline value and weighted pipeline
-  POST /analytics/attribution/touchpoint — Record attribution touchpoint
-  POST /analytics/attribution/compute    — Compute attribution result
-  GET  /analytics/attribution            — Source attribution report
-  POST /analytics/forecast               — Generate forecast snapshot
-  GET  /analytics/forecast               — List forecast snapshots
-  POST /analytics/forecast/{id}/reconcile — Backfill actuals
-  GET  /analytics/leakage               — Open leakage events
-  POST /analytics/leakage/scan          — Trigger leakage scan
-  POST /analytics/leakage/{id}/resolve  — Resolve leakage event
-  POST /analytics/anomalies/scan        — Trigger anomaly scan
-  GET  /analytics/anomalies             — List anomalies
-  POST /analytics/unit-economics        — Compute unit economics
-  POST /analytics/reconciliation        — Run reconciliation pass
-  GET  /analytics/data-quality          — Data quality report
-
-Security:
-  - All endpoints require authenticated broker (JWT)
-  - All data is scoped by organization_id from JWT context
-  - Financial data requires explicit permission check (revenue_read scope)
+Current selected workspace membership and AUDIT_READ permission are checked
+before503. These unreviewed endpoints are hidden from the API contract and
+perform no handler data reads/writes. Existing historical models are retained;
+no financial, lineage, evaluation or live provider acceptance is implied.
 """
 from __future__ import annotations
 
@@ -38,11 +14,12 @@ from decimal import Decimal
 from typing import Any, Dict, List, Optional
 
 from fastapi import APIRouter, Body, Depends, HTTPException, Query, status
+from fastapi.routing import APIRoute
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_db
-from app.dependencies import get_current_broker
-from app.models.broker import Broker
+from app.dependencies import TenantContext, get_current_tenant
+from app.modules.revenue_intelligence.access import require_advanced_unavailable
 from app.modules.revenue_intelligence.service_b09 import (
     RevenueIntelligenceServiceV2,
     AttributionModel,
@@ -66,8 +43,35 @@ from app.modules.revenue_intelligence.dto_b09 import (
 
 logger = logging.getLogger("wefylabs.revenue_intelligence.router_b09")
 
+
+class UnavailableAnalyticsRoute(APIRoute):
+    """Prevent caching of denials from authentication or workspace selection too."""
+
+    def get_route_handler(self):
+        original = super().get_route_handler()
+
+        async def handler(request):
+            try:
+                response = await original(request)
+            except HTTPException as exc:
+                exc.headers = {**(exc.headers or {}), "Cache-Control": "no-store"}
+                raise
+            response.headers["Cache-Control"] = "no-store"
+            return response
+
+        return handler
+
+
+async def _require_b09_unavailable(db: AsyncSession = Depends(get_db),
+        tenant: TenantContext = Depends(get_current_tenant)):
+    await require_advanced_unavailable(db, tenant.organization_id, tenant.broker_id)
+
+
 router_b09 = APIRouter(
     prefix="/analytics",
+    route_class=UnavailableAnalyticsRoute,
+    dependencies=[Depends(_require_b09_unavailable)],
+    include_in_schema=False,
     tags=["Revenue Intelligence (Build 09)"],
 )
 
@@ -87,11 +91,6 @@ def _parse_date(raw: Optional[str], field_name: str) -> Optional[datetime]:
         )
 
 
-def _get_org_id(broker: Broker) -> uuid.UUID:
-    """Extract organization_id from authenticated broker."""
-    if hasattr(broker, "organization_id") and broker.organization_id:
-        return uuid.UUID(str(broker.organization_id))
-    return broker.id
 
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -103,7 +102,7 @@ async def get_revenue_summary(
     date_from: Optional[str] = Query(None),
     date_to: Optional[str] = Query(None),
     currency: Optional[str] = Query(None),
-    broker: Broker = Depends(get_current_broker),
+    tenant: TenantContext = Depends(get_current_tenant),
     db: AsyncSession = Depends(get_db),
 ) -> Dict[str, Any]:
     """
@@ -114,8 +113,8 @@ async def get_revenue_summary(
 
     Definition sources: Revenue Semantics Registry (MetricDefinition table).
     """
-    org_id = _get_org_id(broker)
-    svc = RevenueIntelligenceServiceV2(db)
+    org_id = tenant.organization_id
+    svc = RevenueIntelligenceServiceV2(db, actor_id=tenant.broker_id)
     return await svc.ledger.get_revenue_summary(
         organization_id=org_id,
         date_from=_parse_date(date_from, "date_from"),
@@ -129,15 +128,15 @@ async def get_revenue_overview(
     date_from: Optional[str] = Query(None),
     date_to: Optional[str] = Query(None),
     currency: Optional[str] = Query(None),
-    broker: Broker = Depends(get_current_broker),
+    tenant: TenantContext = Depends(get_current_tenant),
     db: AsyncSession = Depends(get_db),
 ) -> Dict[str, Any]:
     """
     Aggregated revenue overview: ledger + pipeline + leakage.
     All monetary values are Decimal-accurate strings.
     """
-    org_id = _get_org_id(broker)
-    svc = RevenueIntelligenceServiceV2(db)
+    org_id = tenant.organization_id
+    svc = RevenueIntelligenceServiceV2(db, actor_id=tenant.broker_id)
     return await svc.get_revenue_overview(
         organization_id=org_id,
         date_from=_parse_date(date_from, "date_from"),
@@ -154,15 +153,15 @@ async def get_revenue_overview(
 async def get_funnel_summary(
     date_from: Optional[str] = Query(None),
     date_to: Optional[str] = Query(None),
-    broker: Broker = Depends(get_current_broker),
+    tenant: TenantContext = Depends(get_current_tenant),
     db: AsyncSession = Depends(get_db),
 ) -> Dict[str, Any]:
     """
     Stage-by-stage funnel from OpportunityStageHistory (Build 08 canonical).
     Returns conversion rates as None when denominator is zero.
     """
-    org_id = _get_org_id(broker)
-    svc = RevenueIntelligenceServiceV2(db)
+    org_id = tenant.organization_id
+    svc = RevenueIntelligenceServiceV2(db, actor_id=tenant.broker_id)
     return await svc.funnel.get_funnel_summary(
         organization_id=org_id,
         date_from=_parse_date(date_from, "date_from"),
@@ -174,12 +173,12 @@ async def get_funnel_summary(
 async def get_funnel_velocity(
     date_from: Optional[str] = Query(None),
     date_to: Optional[str] = Query(None),
-    broker: Broker = Depends(get_current_broker),
+    tenant: TenantContext = Depends(get_current_tenant),
     db: AsyncSession = Depends(get_db),
 ) -> Dict[str, Any]:
     """Average time (days) between funnel stage transitions."""
-    org_id = _get_org_id(broker)
-    svc = RevenueIntelligenceServiceV2(db)
+    org_id = tenant.organization_id
+    svc = RevenueIntelligenceServiceV2(db, actor_id=tenant.broker_id)
     return await svc.funnel.get_funnel_velocity(
         organization_id=org_id,
         date_from=_parse_date(date_from, "date_from"),
@@ -193,15 +192,15 @@ async def get_funnel_velocity(
 
 @router_b09.get("/pipeline", summary="Pipeline Analytics")
 async def get_pipeline_summary(
-    broker: Broker = Depends(get_current_broker),
+    tenant: TenantContext = Depends(get_current_tenant),
     db: AsyncSession = Depends(get_db),
 ) -> Dict[str, Any]:
     """
     Pipeline value and weighted pipeline from active opportunities.
     Probability source is documented in the response.
     """
-    org_id = _get_org_id(broker)
-    svc = RevenueIntelligenceServiceV2(db)
+    org_id = tenant.organization_id
+    svc = RevenueIntelligenceServiceV2(db, actor_id=tenant.broker_id)
     return await svc.pipeline.get_pipeline_summary(organization_id=org_id)
 
 
@@ -212,12 +211,12 @@ async def get_pipeline_summary(
 @router_b09.post("/attribution/touchpoint", summary="Record Attribution Touchpoint")
 async def record_touchpoint(
     payload: TouchpointCreate,
-    broker: Broker = Depends(get_current_broker),
+    tenant: TenantContext = Depends(get_current_tenant),
     db: AsyncSession = Depends(get_db),
 ) -> Dict[str, Any]:
     """Record an immutable attribution touchpoint for a lead."""
-    org_id = _get_org_id(broker)
-    svc = RevenueIntelligenceServiceV2(db)
+    org_id = tenant.organization_id
+    svc = RevenueIntelligenceServiceV2(db, actor_id=tenant.broker_id)
     tp = await svc.attribution.record_touchpoint(
         organization_id=org_id,
         lead_id=payload.lead_id,
@@ -241,15 +240,15 @@ async def record_touchpoint(
 @router_b09.post("/attribution/compute", summary="Compute Attribution Result")
 async def compute_attribution(
     payload: AttributionComputeRequest,
-    broker: Broker = Depends(get_current_broker),
+    tenant: TenantContext = Depends(get_current_tenant),
     db: AsyncSession = Depends(get_db),
 ) -> Dict[str, Any]:
     """
     Computes and persists attribution result for a lead / revenue event.
     Idempotent: returns existing result if same (event, model, version) already computed.
     """
-    org_id = _get_org_id(broker)
-    svc = RevenueIntelligenceServiceV2(db)
+    org_id = tenant.organization_id
+    svc = RevenueIntelligenceServiceV2(db, actor_id=tenant.broker_id)
     amount = Decimal(payload.attributed_amount) if payload.attributed_amount else None
     result = await svc.attribution.compute_attribution(
         organization_id=org_id,
@@ -279,7 +278,7 @@ async def get_attribution_report(
     window_days: int = Query(default=30, ge=1, le=365),
     date_from: Optional[str] = Query(None),
     date_to: Optional[str] = Query(None),
-    broker: Broker = Depends(get_current_broker),
+    tenant: TenantContext = Depends(get_current_tenant),
     db: AsyncSession = Depends(get_db),
 ) -> Dict[str, Any]:
     """
@@ -291,8 +290,8 @@ async def get_attribution_report(
             status_code=422,
             detail=f"Invalid attribution model. Valid: {AttributionModel.ALL}"
         )
-    org_id = _get_org_id(broker)
-    svc = RevenueIntelligenceServiceV2(db)
+    org_id = tenant.organization_id
+    svc = RevenueIntelligenceServiceV2(db, actor_id=tenant.broker_id)
     return await svc.attribution.get_source_attribution_report(
         organization_id=org_id,
         date_from=_parse_date(date_from, "date_from"),
@@ -309,15 +308,15 @@ async def get_attribution_report(
 @router_b09.post("/forecast", summary="Generate Forecast Snapshot")
 async def generate_forecast(
     payload: ForecastRequest,
-    broker: Broker = Depends(get_current_broker),
+    tenant: TenantContext = Depends(get_current_tenant),
     db: AsyncSession = Depends(get_db),
 ) -> Dict[str, Any]:
     """
     Generates an immutable forecast snapshot from canonical Deal pipeline.
     All monetary values are Decimal strings. Quality is explicitly stated.
     """
-    org_id = _get_org_id(broker)
-    svc = RevenueIntelligenceServiceV2(db)
+    org_id = tenant.organization_id
+    svc = RevenueIntelligenceServiceV2(db, actor_id=tenant.broker_id)
     snapshot = await svc.forecasting.generate_forecast(
         organization_id=org_id,
         period_type=payload.period_type,
@@ -350,15 +349,15 @@ async def generate_forecast(
 @router_b09.post("/forecast/{snapshot_id}/reconcile", summary="Backfill Forecast Actuals")
 async def reconcile_forecast(
     snapshot_id: uuid.UUID,
-    broker: Broker = Depends(get_current_broker),
+    tenant: TenantContext = Depends(get_current_tenant),
     db: AsyncSession = Depends(get_db),
 ) -> Dict[str, Any]:
     """
     Backfills actual revenue for a past forecast period.
     Only updates actual_revenue and forecast_error_pct fields.
     """
-    org_id = _get_org_id(broker)
-    svc = RevenueIntelligenceServiceV2(db)
+    org_id = tenant.organization_id
+    svc = RevenueIntelligenceServiceV2(db, actor_id=tenant.broker_id)
     try:
         snap = await svc.forecasting.backfill_actuals(snapshot_id, org_id)
         await db.commit()
@@ -381,30 +380,30 @@ async def reconcile_forecast(
 async def get_leakage_report(
     severity: Optional[str] = Query(None),
     resolved: bool = Query(default=False),
-    broker: Broker = Depends(get_current_broker),
+    tenant: TenantContext = Depends(get_current_tenant),
     db: AsyncSession = Depends(get_db),
 ) -> Dict[str, Any]:
     """
     Returns open (or resolved) leakage events with severity, age, value at risk,
     and recommended actions. estimated_value_at_risk is an ESTIMATE, not confirmed revenue.
     """
-    org_id = _get_org_id(broker)
-    svc = RevenueIntelligenceServiceV2(db)
+    org_id = tenant.organization_id
+    svc = RevenueIntelligenceServiceV2(db, actor_id=tenant.broker_id)
     return await svc.leakage.get_leakage_report(org_id, severity, resolved)
 
 
 @router_b09.post("/leakage/scan", summary="Trigger Leakage Scan")
 async def scan_leakage(
     cooldown_hours: int = Query(default=24, ge=1),
-    broker: Broker = Depends(get_current_broker),
+    tenant: TenantContext = Depends(get_current_tenant),
     db: AsyncSession = Depends(get_db),
 ) -> Dict[str, Any]:
     """
     Runs a leakage scan across all Build 08 leakage conditions.
     Suppresses duplicate alerts within cooldown_hours.
     """
-    org_id = _get_org_id(broker)
-    svc = RevenueIntelligenceServiceV2(db)
+    org_id = tenant.organization_id
+    svc = RevenueIntelligenceServiceV2(db, actor_id=tenant.broker_id)
     new_events = await svc.leakage.scan_leakage(org_id, cooldown_hours)
     await db.commit()
     return {
@@ -418,12 +417,12 @@ async def scan_leakage(
 async def resolve_leakage(
     leakage_id: uuid.UUID,
     payload: LeakageResolveRequest,
-    broker: Broker = Depends(get_current_broker),
+    tenant: TenantContext = Depends(get_current_tenant),
     db: AsyncSession = Depends(get_db),
 ) -> Dict[str, Any]:
     """Marks a leakage event as resolved. Only resolution fields are written."""
-    org_id = _get_org_id(broker)
-    svc = RevenueIntelligenceServiceV2(db)
+    org_id = tenant.organization_id
+    svc = RevenueIntelligenceServiceV2(db, actor_id=tenant.broker_id)
     try:
         ev = await svc.leakage.resolve_leakage(
             leakage_id, org_id, payload.resolution_action, payload.resolution_outcome
@@ -447,15 +446,15 @@ async def resolve_leakage(
 async def scan_anomalies(
     lookback_days: int = Query(default=30, ge=7),
     threshold_pct: float = Query(default=0.30, ge=0.05, le=1.0),
-    broker: Broker = Depends(get_current_broker),
+    tenant: TenantContext = Depends(get_current_tenant),
     db: AsyncSession = Depends(get_db),
 ) -> Dict[str, Any]:
     """
     Runs deterministic statistical anomaly scan comparing current vs prior period.
     threshold_pct: fractional deviation (e.g. 0.30 = 30%) to trigger an anomaly.
     """
-    org_id = _get_org_id(broker)
-    svc = RevenueIntelligenceServiceV2(db)
+    org_id = tenant.organization_id
+    svc = RevenueIntelligenceServiceV2(db, actor_id=tenant.broker_id)
     anomalies = await svc.anomaly.run_anomaly_scan(
         org_id, lookback_days, Decimal(str(threshold_pct))
     )
@@ -484,7 +483,7 @@ async def scan_anomalies(
 @router_b09.post("/unit-economics", summary="Compute Unit Economics")
 async def compute_unit_economics(
     payload: UnitEconomicsRequest,
-    broker: Broker = Depends(get_current_broker),
+    tenant: TenantContext = Depends(get_current_tenant),
     db: AsyncSession = Depends(get_db),
 ) -> Dict[str, Any]:
     """
@@ -492,8 +491,8 @@ async def compute_unit_economics(
     Supply acquisition_cost, ai_cost, communication_cost for full computation.
     Any absent cost field results in dependent metrics returning null (INSUFFICIENT_DATA).
     """
-    org_id = _get_org_id(broker)
-    svc = RevenueIntelligenceServiceV2(db)
+    org_id = tenant.organization_id
+    svc = RevenueIntelligenceServiceV2(db, actor_id=tenant.broker_id)
     acq_cost = Decimal(payload.acquisition_cost) if payload.acquisition_cost else None
     ai_cost  = Decimal(payload.ai_cost) if payload.ai_cost else None
     comm_cost = Decimal(payload.communication_cost) if payload.communication_cost else None
@@ -548,15 +547,15 @@ async def compute_unit_economics(
 async def run_reconciliation(
     date_from: Optional[str] = Query(None),
     date_to: Optional[str] = Query(None),
-    broker: Broker = Depends(get_current_broker),
+    tenant: TenantContext = Depends(get_current_tenant),
     db: AsyncSession = Depends(get_db),
 ) -> Dict[str, Any]:
     """
     Runs revenue reconciliation comparing booking/payment/revenue event records.
     Discrepancies are persisted and can be connected to WorkItems.
     """
-    org_id = _get_org_id(broker)
-    svc = RevenueIntelligenceServiceV2(db)
+    org_id = tenant.organization_id
+    svc = RevenueIntelligenceServiceV2(db, actor_id=tenant.broker_id)
     result = await svc.reconciliation.run_reconciliation(
         organization_id=org_id,
         date_from=_parse_date(date_from, "date_from"),
@@ -574,7 +573,7 @@ async def run_reconciliation(
 async def ai_revenue_summary(
     date_from: Optional[str] = Query(None),
     date_to: Optional[str] = Query(None),
-    broker: Broker = Depends(get_current_broker),
+    tenant: TenantContext = Depends(get_current_tenant),
     db: AsyncSession = Depends(get_db),
 ) -> Dict[str, Any]:
     """
@@ -582,8 +581,8 @@ async def ai_revenue_summary(
     AI calls this endpoint to get grounded revenue data.
     AI does NOT calculate revenue independently from raw text.
     """
-    org_id = _get_org_id(broker)
-    svc = RevenueIntelligenceServiceV2(db)
+    org_id = tenant.organization_id
+    svc = RevenueIntelligenceServiceV2(db, actor_id=tenant.broker_id)
     return await svc.ai_get_revenue_summary(
         org_id,
         _parse_date(date_from, "date_from"),
@@ -595,12 +594,12 @@ async def ai_revenue_summary(
 async def ai_funnel(
     date_from: Optional[str] = Query(None),
     date_to: Optional[str] = Query(None),
-    broker: Broker = Depends(get_current_broker),
+    tenant: TenantContext = Depends(get_current_tenant),
     db: AsyncSession = Depends(get_db),
 ) -> Dict[str, Any]:
     """Structured tool endpoint for the AI Revenue Analyst — canonical funnel data."""
-    org_id = _get_org_id(broker)
-    svc = RevenueIntelligenceServiceV2(db)
+    org_id = tenant.organization_id
+    svc = RevenueIntelligenceServiceV2(db, actor_id=tenant.broker_id)
     return await svc.ai_get_funnel(
         org_id,
         _parse_date(date_from, "date_from"),
@@ -610,21 +609,21 @@ async def ai_funnel(
 
 @router_b09.get("/ai/leakage", summary="AI Tool: Leakage Summary")
 async def ai_leakage(
-    broker: Broker = Depends(get_current_broker),
+    tenant: TenantContext = Depends(get_current_tenant),
     db: AsyncSession = Depends(get_db),
 ) -> Dict[str, Any]:
     """Structured tool endpoint for the AI Revenue Analyst — leakage data."""
-    org_id = _get_org_id(broker)
-    svc = RevenueIntelligenceServiceV2(db)
+    org_id = tenant.organization_id
+    svc = RevenueIntelligenceServiceV2(db, actor_id=tenant.broker_id)
     return await svc.ai_get_leakage(org_id)
 
 
 @router_b09.get("/ai/pipeline", summary="AI Tool: Pipeline Analytics")
 async def ai_pipeline(
-    broker: Broker = Depends(get_current_broker),
+    tenant: TenantContext = Depends(get_current_tenant),
     db: AsyncSession = Depends(get_db),
 ) -> Dict[str, Any]:
     """Structured tool endpoint for the AI Revenue Analyst — pipeline data."""
-    org_id = _get_org_id(broker)
-    svc = RevenueIntelligenceServiceV2(db)
+    org_id = tenant.organization_id
+    svc = RevenueIntelligenceServiceV2(db, actor_id=tenant.broker_id)
     return await svc.ai_get_pipeline(org_id)

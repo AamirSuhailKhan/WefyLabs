@@ -35,7 +35,6 @@ from app.modules.revenue_intelligence.dto import (
     FunnelSnapshotDTO,
     SnapshotListDTO,
     RevenueOverviewDTO,
-    ExtendedLeakageItemDTO,
     DataQualityReportDTO,
     LeadRevenueJourneyDTO,
     PropertyRevenueJourneyDTO,
@@ -510,9 +509,11 @@ async def get_overview(
 
 @router.get(
     "/leakage/items",
-    response_model=list[ExtendedLeakageItemDTO],
-    summary="15-Category Operational Leakage Items",
-    description="Surfaces specific leakage items classified across the 15 canonical operational failure modes.",
+    response_model=UnavailableEvidenceDTO,
+    status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+    response_description="Operational classification evidence is unavailable.",
+    summary="Legacy Operational Classification Unavailable",
+    description="Unavailable after current report permission: criteria, response/consent history and monetary impact are not validated.",
 )
 async def get_leakage_items(
     limit: int = Query(50, ge=1, le=100),

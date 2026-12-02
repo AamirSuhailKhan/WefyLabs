@@ -84,9 +84,10 @@ class RevenueLegacyScopeTests(unittest.IsolatedAsyncioTestCase):
         response=await self.get('team')
         self.assertEqual(response.status_code,200,response.text)
 
-    async def test_owner_leakage_items_native_query_control(self):
+    async def test_owner_leakage_items_unavailable_control(self):
         response=await self.get('leakage/items')
-        self.assertEqual(response.status_code,200,response.text)
+        self.assertEqual(response.status_code,503,response.text)
+        self.assertEqual(response.headers.get('cache-control'),'no-store')
 
     async def make_property(self):
         row=PropertyListing(id=uuid.uuid4(),organization_id=self.f.org_a,broker_id=self.f.a,

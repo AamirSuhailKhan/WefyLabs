@@ -2273,7 +2273,7 @@ export const api = {
       if (params?.severity) q.append('severity', params.severity);
       if (params?.limit) q.append('limit', params.limit.toString());
       const qStr = q.toString() ? `?${q.toString()}` : '';
-      return fetcher<ExtendedLeakageItemDTO[]>(`/revenue-intelligence/leakage/items${qStr}`);
+      return fetcher<never>(`/revenue-intelligence/leakage/items${qStr}`);
     },
     getAttribution: (params?: { start_date?: string; end_date?: string }) => {
       const q = new URLSearchParams();
@@ -2345,6 +2345,7 @@ export const api = {
   },
 
   // ─── Master Build 09 — Revenue Intelligence OS (Canonical) ───────────
+  // Unavailable: source authority, currency, lineage and outcomes await validation.
   analyticsOS: {
     getRevenueSummary: (params?: { date_from?: string; date_to?: string; currency?: string }) => {
       const q = new URLSearchParams();
@@ -2352,7 +2353,7 @@ export const api = {
       if (params?.date_to) q.append('date_to', params.date_to);
       if (params?.currency) q.append('currency', params.currency);
       const qStr = q.toString() ? `?${q.toString()}` : '';
-      return fetcher<any>(`/analytics/revenue${qStr}`);
+      return fetcher<never>(`/analytics/revenue${qStr}`);
     },
     getRevenueOverview: (params?: { date_from?: string; date_to?: string; currency?: string }) => {
       const q = new URLSearchParams();
@@ -2360,30 +2361,30 @@ export const api = {
       if (params?.date_to) q.append('date_to', params.date_to);
       if (params?.currency) q.append('currency', params.currency);
       const qStr = q.toString() ? `?${q.toString()}` : '';
-      return fetcher<any>(`/analytics/overview${qStr}`);
+      return fetcher<never>(`/analytics/overview${qStr}`);
     },
     getFunnelSummary: (params?: { date_from?: string; date_to?: string }) => {
       const q = new URLSearchParams();
       if (params?.date_from) q.append('date_from', params.date_from);
       if (params?.date_to) q.append('date_to', params.date_to);
       const qStr = q.toString() ? `?${q.toString()}` : '';
-      return fetcher<any>(`/analytics/funnel${qStr}`);
+      return fetcher<never>(`/analytics/funnel${qStr}`);
     },
     getFunnelVelocity: (params?: { date_from?: string; date_to?: string }) => {
       const q = new URLSearchParams();
       if (params?.date_from) q.append('date_from', params.date_from);
       if (params?.date_to) q.append('date_to', params.date_to);
       const qStr = q.toString() ? `?${q.toString()}` : '';
-      return fetcher<any>(`/analytics/funnel/velocity${qStr}`);
+      return fetcher<never>(`/analytics/funnel/velocity${qStr}`);
     },
-    getPipelineSummary: () => fetcher<any>('/analytics/pipeline'),
+    getPipelineSummary: () => fetcher<never>('/analytics/pipeline'),
     recordTouchpoint: (payload: any) =>
-      fetcher<any>('/analytics/attribution/touchpoint', {
+      fetcher<never>('/analytics/attribution/touchpoint', {
         method: 'POST',
         body: JSON.stringify(payload),
       }),
     computeAttribution: (payload: any) =>
-      fetcher<any>('/analytics/attribution/compute', {
+      fetcher<never>('/analytics/attribution/compute', {
         method: 'POST',
         body: JSON.stringify(payload),
       }),
@@ -2394,15 +2395,15 @@ export const api = {
       if (params?.date_from) q.append('date_from', params.date_from);
       if (params?.date_to) q.append('date_to', params.date_to);
       const qStr = q.toString() ? `?${q.toString()}` : '';
-      return fetcher<any>(`/analytics/attribution${qStr}`);
+      return fetcher<never>(`/analytics/attribution${qStr}`);
     },
     generateForecast: (payload: any) =>
-      fetcher<any>('/analytics/forecast', {
+      fetcher<never>('/analytics/forecast', {
         method: 'POST',
         body: JSON.stringify(payload),
       }),
     reconcileForecast: (snapshotId: string, payload: { actual_revenue?: string; actual_bookings?: number }) =>
-      fetcher<any>(`/analytics/forecast/${snapshotId}/reconcile`, {
+      fetcher<never>(`/analytics/forecast/${snapshotId}/reconcile`, {
         method: 'POST',
         body: JSON.stringify(payload),
       }),
@@ -2410,27 +2411,27 @@ export const api = {
       const q = new URLSearchParams();
       if (params?.min_severity) q.append('min_severity', params.min_severity);
       const qStr = q.toString() ? `?${q.toString()}` : '';
-      return fetcher<any>(`/analytics/leakage${qStr}`);
+      return fetcher<never>(`/analytics/leakage${qStr}`);
     },
     scanLeakage: () =>
-      fetcher<any>('/analytics/leakage/scan', { method: 'POST' }),
+      fetcher<never>('/analytics/leakage/scan', { method: 'POST' }),
     resolveLeakage: (leakageId: string, payload: { resolution_action: string; resolution_outcome: string }) =>
-      fetcher<any>(`/analytics/leakage/${leakageId}/resolve`, {
+      fetcher<never>(`/analytics/leakage/${leakageId}/resolve`, {
         method: 'POST',
         body: JSON.stringify(payload),
       }),
     scanAnomalies: (params?: any) =>
-      fetcher<any>('/analytics/anomalies/scan', {
+      fetcher<never>('/analytics/anomalies/scan', {
         method: 'POST',
         body: JSON.stringify(params || {}),
       }),
     computeUnitEconomics: (payload: any) =>
-      fetcher<any>('/analytics/unit-economics', {
+      fetcher<never>('/analytics/unit-economics', {
         method: 'POST',
         body: JSON.stringify(payload),
       }),
     runReconciliation: (payload?: any) =>
-      fetcher<any>('/analytics/reconciliation', {
+      fetcher<never>('/analytics/reconciliation', {
         method: 'POST',
         body: JSON.stringify(payload || {}),
       }),
@@ -3494,6 +3495,7 @@ export interface LeakageReportDTO {
   by_stage: LeakageByStageDTO[];
 }
 
+/** @deprecated Unserved legacy rules; classification and financial impact are unavailable. */
 export interface ExtendedLeakageItemDTO {
   leakage_type: string;
   severity: 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'LOW';

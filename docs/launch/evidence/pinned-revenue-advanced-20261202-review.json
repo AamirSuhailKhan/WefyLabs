@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-02",
+  "label": "pinned-revenue-advanced-20261202",
+  "source_sha256": "a1de2e01af5be2ec172a69d6e5000c066a0717ac5971422a10adecaa187b6bff",
+  "source_unchanged": true,
+  "current_source_matches": true,
+  "manifest_files": 1375,
+  "current_manifest_files_match": true,
+  "mismatched_paths": [],
+  "selected_methods": 138,
+  "terminal_subtests_passed": 390,
+  "independent_xml_counts": {
+    "suite_reported_tests": 528,
+    "physical_testcase_elements": 138,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metadata_physical_count_matches_xml": true,
+  "locked_distributions": 108,
+  "pin_mismatches": {},
+  "owned_container_removed": true,
+  "temporary_source_cleanup": "REMOVED",
+  "xml_sha256": "7172928b34a7e988d75b7f514e63f6da5e701aa3a9f7dddf902b0176a2ad89f9",
+  "limits": [
+    "138methods/390terminal subtests,138physical XML elements; suite528 is not528standalone testcases.",
+    "Cached dependency environment/current focused PostgreSQL only; not shipping/full backend/worker/provider acceptance."
+  ]
+}

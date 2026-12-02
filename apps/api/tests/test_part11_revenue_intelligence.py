@@ -705,11 +705,10 @@ class TestAPIContract:
         assert "forecast_status" in data
 
     @pytest.mark.asyncio
-    async def test_leakage_items_endpoint_returns_200(self, client):
+    async def test_leakage_items_endpoint_returns_unavailable(self, client):
         resp = await client.get("/api/v1/revenue-intelligence/leakage/items")
-        assert resp.status_code == 200
-        data = resp.json()
-        assert isinstance(data, list)
+        assert resp.status_code == 503
+        assert resp.headers["cache-control"] == "no-store"
 
     @pytest.mark.asyncio
     async def test_sources_endpoint_returns_200(self, client):

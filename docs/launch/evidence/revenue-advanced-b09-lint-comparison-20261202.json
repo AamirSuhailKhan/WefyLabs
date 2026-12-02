@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-02",
+  "baseline_commit": "9b7af1e84c637a165a21d25bf4baa5a73eb7d659",
+  "comparisons": [
+    {
+      "path": "apps/api/app/modules/revenue_intelligence/service_b09.py",
+      "baseline_findings": 15,
+      "current_findings": 15,
+      "same_signatures": true,
+      "new_signatures": []
+    },
+    {
+      "path": "apps/api/app/modules/revenue_intelligence/router_b09.py",
+      "baseline_findings": 12,
+      "current_findings": 12,
+      "same_signatures": true,
+      "new_signatures": []
+    }
+  ],
+  "limits": "Existing B09 unused imports/local remain; no new F signatures or unsafe fix. This is not a full clean-lint claim."
+}
