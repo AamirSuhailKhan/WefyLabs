@@ -123,6 +123,7 @@ class UniversalIntakeService:
             raw_payload: Optional raw input payload for archiving
         """
         start_time = time.perf_counter()
+        is_csv_import = dto.source_type == UniversalSourceType.CSV
 
         # ── 1. Tenant Security Guard ──────────────────────────────────────────
         # organization_id is ALWAYS verified server-side.
@@ -484,29 +485,32 @@ class UniversalIntakeService:
             )
             attribution_id = attr.id
 
-            # 5. First-Response SLA Task & Notification (Phase 31, 58)
-            try:
-                task = Task(
-                    broker_id=assigned_broker_uuid,
-                    lead_id=lead.id,
-                    organization_id=str(org_uuid),
-                    title=f"Contact new lead: {lead.name or lead.phone}",
-                    description=f"Captured via {dto.source_type}. Inquiry: {sanitized_msg or 'General Inquiry'}",
-                    due_at=datetime.now(timezone.utc) + timedelta(minutes=15),
-                    priority="high",
-                    status="pending",
-                )
-                self.db.add(task)
-            except Exception as e:
-                logger.debug(f"[INTAKE] Task creation non-fatal: {e}")
+            # Import persistence does not establish a first-response obligation.
+            if not is_csv_import:
+                try:
+                    task = Task(
+                        broker_id=assigned_broker_uuid,
+                        lead_id=lead.id,
+                        organization_id=str(org_uuid),
+                        title=f"Contact new lead: {lead.name or lead.phone}",
+                        description=f"Captured via {dto.source_type}. Inquiry: {sanitized_msg or 'General Inquiry'}",
+                        due_at=datetime.now(timezone.utc) + timedelta(minutes=15),
+                        priority="high",
+                        status="pending",
+                    )
+                    self.db.add(task)
+                except Exception as e:
+                    logger.debug(f"[INTAKE] Task creation non-fatal: {e}")
 
             try:
                 notif = Notification(
                     broker_id=assigned_broker_uuid,
                     organization_id=str(org_uuid),
                     category="lead",
-                    title="New Lead Captured",
-                    body=f"{lead.name or lead.phone} arrived via {dto.source_type}. SLA response: 15 minutes.",
+                    title="Contact imported" if is_csv_import else "New Lead Captured",
+                    body=("Contact data imported. Import permission does not authorize outreach."
+                          if is_csv_import else
+                          f"{lead.name or lead.phone} arrived via {dto.source_type}. SLA response: 15 minutes."),
                     action_url=f"/dashboard/leads",
                 )
                 self.db.add(notif)
@@ -549,10 +553,9 @@ class UniversalIntakeService:
         # Optional interactive activations are separate from import persistence.
         # CSV data import does not establish outreach or automation authority.
 
-        is_csv_import = dto.source_type == UniversalSourceType.CSV
         if is_csv_import:
             activations_report.update({key: CSV_IMPORT_ACTIVATION_STATE for key in
-                ("ai_extraction", "qualification", "matching", "follow_up", "revenue_autopilot")})
+                ("ai_extraction", "qualification", "matching", "follow_up", "revenue_autopilot", "first_response_sla")})
         else:
             # A. Structured AI Requirement Extraction (Phase 25–27)
             if sanitized_msg and (is_new_lead or can_update_existing):

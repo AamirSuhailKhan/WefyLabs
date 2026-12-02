@@ -13,6 +13,7 @@ from app.infrastructure.events.subscribers import register_default_subscribers
 from app.infrastructure.outbox.domain_events import TransactionalEventPublisher, dispatch_domain_events
 from app.infrastructure.security.lead_read_access import organization_filter
 from app.models.audit_log import AuditLog
+from app.models.crm_models import Activity, Notification, Task
 from app.models.follow_up import FollowUp
 from app.models.infrastructure_models import EventHistory
 from app.models.outbox_models import OutboxEvent
@@ -58,7 +59,7 @@ class CsvObservationPolicyTests(unittest.IsolatedAsyncioTestCase):
         with self.subTest('actionable creation'):self.assertNotIn('LeadCreated',types)
         audit=await self.f.db.scalar(select(AuditLog).where(AuditLog.organization_id==self.f.org_a,
             AuditLog.action=='recovery.permissioned_import',AuditLog.resource_id==receipt['batch_id']))
-        self.assertEqual(audit.new_values.get('import_policy_version'),'csv-observations-only-v1')
+        self.assertEqual(audit.new_values.get('import_policy_version'),'csv-observations-only-v2')
 
     async def test_real_default_dispatch_records_history_without_qualification_or_sales_loop_queue(self):
         await self.default_dispatch()
@@ -134,3 +135,62 @@ class CsvObservationPolicyTests(unittest.IsolatedAsyncioTestCase):
             if row.payload.get('payload',{}).get('lead_id')==result.lead_id]
         self.assertIn('LeadCreated',types)
         self.assertNotIn('LeadImported',types)
+
+
+    async def test_csv_import_does_not_create_contact_sla_work_even_with_consent_cell(self):
+        receipt=await self.imported('true')
+        ids=[uuid.UUID(value) for value in receipt['imported_ids']]
+        self.assertEqual(await self.f.db.scalar(select(func.count()).select_from(Task).where(
+            Task.organization_id==str(self.f.org_a),Task.lead_id.in_(ids))),0)
+        self.assertEqual(await self.f.db.scalar(select(func.count()).select_from(Activity).where(
+            Activity.organization_id==str(self.f.org_a),Activity.lead_id.in_(ids))),1)
+
+    async def test_csv_notice_describes_import_without_response_sla_and_replay_is_unchanged(self):
+        await self.imported()
+        rows=(await self.f.db.scalars(select(Notification).where(
+            Notification.organization_id==str(self.f.org_a)))).all()
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0].title,'Contact imported')
+        self.assertIn('does not authorize outreach',rows[0].body)
+        self.assertNotIn('15 minutes',rows[0].body)
+        original=(rows[0].id,rows[0].title,rows[0].body,rows[0].created_at)
+        response=await self.f.client.post('/api/v1/recovery/imports',headers=self.headers,json=self.last_payload)
+        self.assertEqual(response.status_code,200,response.text)
+        self.assertTrue(response.json()['replayed'])
+        rows=(await self.f.db.scalars(select(Notification).where(
+            Notification.organization_id==str(self.f.org_a)))).all()
+        self.assertEqual([(row.id,row.title,row.body,row.created_at) for row in rows],[original])
+
+    async def test_direct_csv_suppresses_sla_work_and_reports_policy_state(self):
+        result,_,_,_=await self.direct_intake(' csv ','+12025550304',300000)
+        self.assertEqual(await self.f.db.scalar(select(func.count()).select_from(Task).where(
+            Task.organization_id==str(self.f.org_a),Task.lead_id==uuid.UUID(result.lead_id))),0)
+        self.assertEqual(result.activations.get('first_response_sla'),'NOT_STARTED_CSV_IMPORT')
+
+    async def test_non_csv_sla_work_is_preserved_under_controlled_optional_hooks(self):
+        result,_,_,_=await self.direct_intake('WEBSITE','+12025550305',300000)
+        tasks=(await self.f.db.scalars(select(Task).where(Task.organization_id==str(self.f.org_a),
+            Task.lead_id==uuid.UUID(result.lead_id)))).all()
+        self.assertEqual(len(tasks),1)
+        self.assertEqual(tasks[0].status,'pending')
+        self.assertIsNotNone(tasks[0].due_at)
+        notices=(await self.f.db.scalars(select(Notification).where(
+            Notification.organization_id==str(self.f.org_a)))).all()
+        self.assertEqual(len(notices),1)
+        self.assertIn('SLA response: 15 minutes',notices[0].body)
+
+
+    async def test_replay_does_not_reclassify_old_policy_or_remove_recorded_work(self):
+        receipt=await self.imported()
+        audit=await self.f.db.scalar(select(AuditLog).where(AuditLog.organization_id==self.f.org_a,
+            AuditLog.action=='recovery.permissioned_import',AuditLog.resource_id==receipt['batch_id']))
+        audit.new_values={**audit.new_values,'import_policy_version':'csv-observations-only-v1'}
+        historical=Task(broker_id=self.f.a,organization_id=str(self.f.org_a),
+            lead_id=uuid.UUID(receipt['imported_ids'][0]),title='Synthetic historical recorded task',status='pending')
+        self.f.db.add(historical);await self.f.db.commit()
+        response=await self.f.client.post('/api/v1/recovery/imports',headers=self.headers,json=self.last_payload)
+        self.assertEqual(response.status_code,200,response.text)
+        self.assertTrue(response.json()['replayed'])
+        await self.f.db.refresh(audit);await self.f.db.refresh(historical)
+        self.assertEqual(audit.new_values['import_policy_version'],'csv-observations-only-v1')
+        self.assertEqual(historical.status,'pending')

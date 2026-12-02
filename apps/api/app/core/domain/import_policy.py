@@ -1,6 +1,6 @@
 """CSV import intent establishes data observation, not automation authority."""
 
-CSV_IMPORT_POLICY_VERSION = 'csv-observations-only-v1'
+CSV_IMPORT_POLICY_VERSION = 'csv-observations-only-v2'
 CSV_IMPORT_ACTIVATION_STATE = 'NOT_STARTED_CSV_IMPORT'
 
 
