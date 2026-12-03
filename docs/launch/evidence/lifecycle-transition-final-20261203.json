@@ -1,0 +1,17 @@
+{
+  "commit_sha": "a8a4edb224d9a0f20300b327ef9808c2c0ab1d46",
+  "source_sha256": "5e2eed2c2c62e887eacd741161167bed321288b977121c1a333aba5249cf3860",
+  "run_at_utc": "2026-12-03T10:23:39.587876+00:00",
+  "tests_run": 18,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "successful": true,
+  "child_successful": true,
+  "execution_status": "COMPLETED",
+  "database_backend": "postgresql",
+  "scope": "Current source at child start; real local synthetic rows/HTTP where named and pure helpers; no production/provider calls",
+  "parent_metadata_file": "lifecycle-transition-final-20261203-invocation.json",
+  "child_result_received": true,
+  "launcher_exit_code": 0
+}
