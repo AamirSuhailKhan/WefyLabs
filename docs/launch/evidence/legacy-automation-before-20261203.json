@@ -1,0 +1,17 @@
+{
+  "commit_sha": "421c0f997ffe520a7495c516521d0e6fc6e1f58c",
+  "source_sha256": "c5ba822c2444605b548e008e2e69ae72a68c8160dca8d7dc1a06c2a8cb7f36cb",
+  "run_at_utc": "2026-12-03T10:35:18.802415+00:00",
+  "tests_run": 9,
+  "failures": 0,
+  "errors": 9,
+  "skipped": 0,
+  "successful": false,
+  "child_successful": false,
+  "execution_status": "COMPLETED_WITH_FAILURES",
+  "database_backend": "postgresql",
+  "scope": "Current source at child start; real local synthetic rows/HTTP where named and pure helpers; no production/provider calls",
+  "parent_metadata_file": "legacy-automation-before-20261203-invocation.json",
+  "child_result_received": true,
+  "launcher_exit_code": 1
+}

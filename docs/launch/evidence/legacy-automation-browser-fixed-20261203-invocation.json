@@ -1,0 +1,40 @@
+{
+  "execution_status": "COMPLETED",
+  "marker": {
+    "workspace": "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state",
+    "run_id": "dc60118ccc0d44529510ef1215722535"
+  },
+  "temporary_workdir": "C:\\Users\\aamir\\AppData\\Local\\Temp\\wefylabs-v6-ui-880itt77",
+  "scope": "Controlled UI preview, synthetic storage/mocked browser replies; no real API/auth/provider acceptance.",
+  "web_source_before_instrumentation": {
+    "commit_sha": "421c0f997ffe520a7495c516521d0e6fc6e1f58c",
+    "source_sha256": "fd970d25a8c07c31239ffa8ad8e5669b0ce5199517bbc4ec41331b574acf7339",
+    "run_at_utc": "2026-12-03T10:56:50.451808+00:00"
+  },
+  "component_sha256": {
+    "apps/web/src/components/follow-up/LeadAutomationPanel.tsx": "f384bf062394a036da461515e52cb70e59d6e17432586d683748f07d0479b393",
+    "apps/web/src/components/dashboard/FollowUpWorkQueueView.tsx": "ee4f1da57704e70ce73a3949b141b417ea92f1df731af8fdb66a2571e1f27013",
+    "apps/web/src/lib/api-client.ts": "57814430aba5b228a08213f664219473c5065c9ec06c05e918260d21848cceff"
+  },
+  "preview_instrumentation": [
+    "Temporary bare root layout and dedicated component page; workspace files unchanged."
+  ],
+  "driver_sha256": "795b1f78d43b7b87460fd3a9f7f2efe237e0227ad8d6b4b16df7abf11b5f6e25",
+  "exit_code": 0,
+  "parent_timed_out": false,
+  "interrupted": false,
+  "duration_seconds": 20.39,
+  "observed_process_count": 14,
+  "owned_process_cleanup_verified": true,
+  "surviving_owned_pids": [],
+  "resource_observations": {
+    "total_memory_mb": 7975,
+    "minimum_available_memory_mb": 168,
+    "peak_observed_tree_rss_mb": 1255,
+    "basis": "Periodic process/system samples; correlation only, not a crash cause or benchmark"
+  },
+  "component_source_unchanged": true,
+  "source_users_after_checks": [],
+  "source_cleanup": "REMOVED",
+  "successful": true
+}

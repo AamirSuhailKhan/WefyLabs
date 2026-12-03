@@ -1240,24 +1240,24 @@ export const api = {
         body: JSON.stringify({ new_due_at: newDueAt, reason })
       }),
 
-    getLeadStatus: (leadId: string) => fetcher<any>(`/followups/${leadId}`),
+    getLeadStatus: (leadId: string) => fetcher<never>(`/followups/${leadId}`),
 
     reengageLead: (leadId: string) =>
-      fetcher<any>(`/followups/${leadId}/reengage`, {
+      fetcher<RecordedProfileDraft>(`/followups/${leadId}/reengage`, {
         method: 'POST'
       }).catch(() =>
-        fetcher<any>(`/v1/followups/${leadId}/reengage`, {
+        fetcher<RecordedProfileDraft>(`/v1/followups/${leadId}/reengage`, {
           method: 'POST'
         })
       ),
 
     pauseLead: (leadId: string, reason?: string) =>
-      fetcher<any>(`/followups/${leadId}/pause?reason=${encodeURIComponent(reason || 'Paused by Broker')}`, {
+      fetcher<never>(`/followups/${leadId}/pause?reason=${encodeURIComponent(reason || 'Paused by Broker')}`, {
         method: 'POST'
       }),
 
     resumeLead: (leadId: string) =>
-      fetcher<any>(`/followups/${leadId}/resume`, {
+      fetcher<never>(`/followups/${leadId}/resume`, {
         method: 'POST'
       }),
 
@@ -1268,7 +1268,7 @@ export const api = {
 
     getPerformance: () => fetcher<any>('/followups/analytics/performance'),
     getAnalytics: () => fetcher<Record<string, unknown>>('/followups/analytics'),
-    evaluateLead: (leadId: string) => fetcher<any>(`/followups/evaluate/${leadId}`, { method: 'POST' }),
+    evaluateLead: (leadId: string) => fetcher<never>(`/followups/evaluate/${leadId}`, { method: 'POST' }),
     approveExecution: (execId: string) => fetcher<never>(`/followups/${execId}/approve`, { method: 'POST' }),
     dispatchExecution: (execId: string) => fetcher<any>(`/followups/${execId}/dispatch`, { method: 'POST' }),
     cancelExecution: (execId: string) => fetcher<never>(`/followups/${execId}/cancel`, { method: 'POST' }),
@@ -3727,3 +3727,13 @@ export interface PropensityScoreDTO {
   data_window_days: number;
 }
 
+
+
+export interface RecordedProfileDraft {
+  lead_id: string;
+  message_body: string;
+  message_subject: string;
+  draft_basis: 'RECORDED_PROFILE_ONLY';
+  send_permission: 'NOT_ESTABLISHED_BY_DRAFT';
+  ai_generated: false;
+}

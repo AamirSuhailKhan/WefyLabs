@@ -1,0 +1,53 @@
+{
+  "commit_sha": "421c0f997ffe520a7495c516521d0e6fc6e1f58c",
+  "source_sha256": "6bb4201df354c6584220c1e86770c57c7a3f36862cf8e8b42e55fd57035b441b",
+  "run_at_utc": "2026-12-03T11:03:32.555455+00:00",
+  "command": [
+    "C:\\Users\\aamir\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+    "-m",
+    "pytest",
+    "-q",
+    "--continue-on-collection-errors",
+    "--tb=short",
+    "--junitxml",
+    "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state\\docs\\launch\\evidence\\legacy-automation-related-20261203.xml",
+    "--timeout",
+    "45",
+    "tests/test_part27_followup_automation.py",
+    "tests/test_part27_real_e2e.py"
+  ],
+  "base_sha": "421c0f997ffe520a7495c516521d0e6fc6e1f58c",
+  "scope": "Disposable current tracked/staged source copy; synthetic test env; Python external network denied",
+  "local_docx_dependency_reused": true,
+  "providers": "NOT LIVE VERIFIED",
+  "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "execution_status": "COMPLETED_WITH_FAILURES",
+  "started_at_utc": "2026-12-03T11:03:32.589869+00:00",
+  "parent_deadline_seconds": 900,
+  "per_test_deadline_seconds": 45,
+  "exit_code": 1,
+  "parent_timed_out": false,
+  "interrupted": false,
+  "duration_seconds": 70.51,
+  "observed_process_count": 2,
+  "owned_process_cleanup_verified": true,
+  "surviving_owned_pids": [],
+  "resource_observations": {
+    "total_memory_mb": 7975,
+    "minimum_available_memory_mb": 447,
+    "peak_observed_tree_rss_mb": 234,
+    "basis": "Periodic process/system samples; correlation only, not a crash cause or benchmark"
+  },
+  "finished_at_utc": "2026-12-03T11:04:43.110346+00:00",
+  "worker_crash_observed": false,
+  "last_worker_checkpoints": {
+    "legacy-automation-related-20261203-99fe4022fdf04f268c491f68afaf5d14-progress-controller": {
+      "event": "finish",
+      "nodeid": "tests/test_part27_real_e2e.py::test_full_lead_followup_lifecycle_e2e",
+      "worker": "controller",
+      "at_utc": "2026-12-03T11:04:40.906335+00:00"
+    }
+  },
+  "source_cleanup": "REMOVED",
+  "source_cleanup_processes": []
+}

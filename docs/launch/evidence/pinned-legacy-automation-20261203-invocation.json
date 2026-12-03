@@ -1,0 +1,20 @@
+{
+  "execution_status": "COMPLETED",
+  "source_before": {
+    "commit_sha": "421c0f997ffe520a7495c516521d0e6fc6e1f58c",
+    "source_sha256": "ed06947340b7f91059721f34ad48422d7dcf16234d3aae71693c3d09f4eed39b",
+    "run_at_utc": "2026-12-03T15:21:10.810855+00:00"
+  },
+  "suite": "followup-postgres",
+  "cached_dependency_image_id": "sha256:e79d0547913361538e3bbc9269f1bbcd855f9f7a93161cfb627b7dd8a998fb46",
+  "container_name": "wefylabs-v6-sdk-6bec15475764",
+  "run_id": "6bec15475764489d9eeabca32bd3898a",
+  "workspace_label": "d970f47a235fb258",
+  "temporary_source_path": "C:\\Users\\aamir\\AppData\\Local\\Temp\\wefylabs-v6-sdk-erspkb_o",
+  "allowlisted_source_manifest_sha256": "6794bed77a8bbdcdfc343289b831fe9916affeb1aab8b6662c86d61c8ad8808f",
+  "allowlisted_source_file_count": 1373,
+  "harness_sha256": "e84afa8c2f0bb3fc773ed8b2ddea705e254748f9c03266616171db15b6e15b13",
+  "scope": "Owned synthetic verification only; no environment/credential values recorded",
+  "result_file": "pinned-legacy-automation-20261203.json",
+  "owned_container_removed": true
+}

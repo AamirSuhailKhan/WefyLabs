@@ -1,0 +1,13 @@
+"""Current contact authority before withholding unvalidated legacy automation."""
+from typing import NoReturn
+from fastapi import HTTPException
+from app.infrastructure.security.lead_read_access import require_lead
+
+
+async def unavailable_legacy_automation(db,organization_id,actor_id,lead_id) -> NoReturn:
+    await require_lead(db,lead_id,organization_id,actor_id)
+    raise HTTPException(503,{
+        'code':'LEGACY_AUTOMATION_UNAVAILABLE',
+        'message':'Automation state and legacy controls are unavailable. Use supervised Recovery to review actions and recorded outcomes.',
+        'automation_status':'UNKNOWN','evaluation_status':'UNAVAILABLE','queued_work_status':'NOT_EVALUATED',
+    },headers={'Cache-Control':'no-store'})

@@ -1,0 +1,17 @@
+{
+  "successful": false,
+  "checks": [
+    "explicit_automation_unavailable",
+    "legacy_view_unavailable",
+    "no_legacy_mutation_controls",
+    "recovery_links",
+    "no_mount_api_calls",
+    "late_other_lead_response_ignored",
+    "organization_change_clears_and_rejects_late_draft",
+    "session_change_rejects_late_draft"
+  ],
+  "check_count": 8,
+  "error": "locator.isVisible: Error: strict mode violation: getByRole('alert') resolved to 2 elements:\n    1) <p role=\"alert\" class=\"text-base text-rose-800\">Synthetic UI denial</p> aka getByText('Synthetic UI denial')\n    2) <div role=\"alert\" aria-live=\"assertive\" id=\"__next-route-announcer__\"></div> aka locator('[id=\"__next-route-announcer__\"]')\n\nCall log:\n\u001b[2m    - checking visibility of getByRole('alert')\u001b[22m\n",
+  "page_error_count": 0,
+  "scope": "Incomplete controlled UI check; no backend/auth/provider acceptance."
+}

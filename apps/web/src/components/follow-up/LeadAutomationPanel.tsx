@@ -1,178 +1,83 @@
-'use client';
+"use client";
 
-import React, { useState, useEffect } from 'react';
-import { Play, Pause, Square, Sparkles, Clock, Check, X, RefreshCw } from 'lucide-react';
-import { api } from '@/lib/api-client';
+import Link from 'next/link';
+import { useEffect, useId, useRef, useState } from 'react';
+import { api, getOrganizationId, getToken, type RecordedProfileDraft } from '@/lib/api-client';
 
-interface LeadAutomationPanelProps {
-  leadId: string;
-  leadName?: string;
-  initialStatus?: string;
+interface LeadAutomationPanelProps { leadId: string; leadName?: string; initialStatus?: string; }
+
+function isProfileDraft(value: unknown): value is RecordedProfileDraft {
+  if (value === null || typeof value !== 'object') return false;
+  const row = value as Record<string, unknown>;
+  return typeof row.lead_id === 'string' && typeof row.message_body === 'string'
+    && typeof row.message_subject === 'string' && row.draft_basis === 'RECORDED_PROFILE_ONLY'
+    && row.send_permission === 'NOT_ESTABLISHED_BY_DRAFT' && row.ai_generated === false;
 }
 
-export function LeadAutomationPanel({ leadId, leadName = 'Lead', initialStatus }: LeadAutomationPanelProps) {
-  const [status, setStatus] = useState<string>(initialStatus || 'ACTIVE');
+export function LeadAutomationPanel({ leadId, leadName = 'Contact' }: LeadAutomationPanelProps) {
+  const titleId = useId();
+  const sequence = useRef(0);
   const [loading, setLoading] = useState(false);
-  const [leadStatusData, setLeadStatusData] = useState<any>(null);
-  const [reengageDraft, setReengageDraft] = useState<any>(null);
-  const [isReengaging, setIsReengaging] = useState(false);
-
-  const fetchStatus = async () => {
-    try {
-      const res = await api.followups.getLeadStatus(leadId);
-      setLeadStatusData(res);
-      if (res?.is_suppressed) {
-        setStatus('STOPPED');
-      } else if (res?.lifecycle_state === 'HUMAN_HANDOFF') {
-        setStatus('PAUSED');
-      } else {
-        setStatus('ACTIVE');
-      }
-    } catch {
-      // Fallback
-    }
-  };
+  const [error, setError] = useState<string | null>(null);
+  const [draft, setDraft] = useState<{ lead: string; organization: string; data: RecordedProfileDraft } | null>(null);
 
   useEffect(() => {
-    if (leadId) {
-      fetchStatus();
-    }
+    const clear = () => { sequence.current++; setDraft(null); setError(null); setLoading(false); };
+    const storage = (event: StorageEvent) => {
+      if (!event.key || ['wefylabs_org_id', 'beetlelabs_org_id', 'wefylabs_token', 'beetlelabs_token'].includes(event.key)) clear();
+    };
+    clear();
+    window.addEventListener('wefylabs:org_changed', clear);
+    window.addEventListener('storage', storage);
+    return () => {
+      sequence.current++;
+      window.removeEventListener('wefylabs:org_changed', clear);
+      window.removeEventListener('storage', storage);
+    };
   }, [leadId]);
 
-  const handlePause = async () => {
-    setLoading(true);
+  const generate = async () => {
+    const request = ++sequence.current;
+    const organization = getOrganizationId();
+    const principal = getToken();
+    const current = () => request === sequence.current && organization === getOrganizationId() && principal === getToken();
+    setLoading(true); setError(null); setDraft(null);
     try {
-      await api.followups.pauseLead(leadId, 'Agent requested pause via automation panel');
-      setStatus('PAUSED');
-    } catch (e: any) {
-      alert(e.message || 'Failed to pause automation');
+      const value: unknown = await api.followups.reengageLead(leadId);
+      if (!current()) return;
+      if (!isProfileDraft(value) || value.lead_id.toLowerCase() !== leadId.toLowerCase()) throw new Error('Recorded-profile draft unavailable.');
+      setDraft({ lead: leadId, organization, data: value });
+    } catch (failure) {
+      if (current()) setError(failure instanceof Error ? failure.message : 'Recorded-profile draft unavailable.');
     } finally {
-      setLoading(false);
+      if (request === sequence.current) {
+        setLoading(false);
+        if (!current()) { setDraft(null); setError(null); }
+      }
     }
   };
-
-  const handleResume = async () => {
-    setLoading(true);
-    try {
-      await api.followups.resumeLead(leadId);
-      setStatus('ACTIVE');
-    } catch (e: any) {
-      alert(e.message || 'Failed to resume automation');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleStop = async () => {
-    if (!confirm('Permanently stop all automation and record client opt-out for this lead?')) return;
-    setLoading(true);
-    try {
-      await api.followups.stopLead(leadId);
-      setStatus('STOPPED');
-    } catch (e: any) {
-      alert(e.message || 'Failed to stop automation');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleGenerateReengagement = async () => {
-    setIsReengaging(true);
-    try {
-      const res = await api.followups.reengageLead(leadId);
-      setReengageDraft(res);
-    } catch (e: any) {
-      alert(e.message || 'Failed to generate re-engagement draft');
-    } finally {
-      setIsReengaging(false);
-    }
-  };
+  const visible = draft?.lead === leadId && draft.organization === getOrganizationId() ? draft.data : null;
 
   return (
-    <div className="bg-white border border-[#E8E4DC] rounded-2xl p-5 shadow-xs space-y-4 font-mono text-xs text-[#1A1A1A]">
-      <div className="flex items-center justify-between border-b border-[#E8E4DC] pb-3">
-        <div>
-          <span className="text-[10px] text-gray-500 uppercase">Follow-Up Automation</span>
-          <div className="flex items-center gap-2 mt-0.5">
-            <span className={`w-2 h-2 rounded-full ${
-              status === 'ACTIVE' ? 'bg-emerald-500 animate-pulse' : (status === 'PAUSED' ? 'bg-amber-500' : 'bg-rose-500')
-            }`} />
-            <h4 className="font-bold">{status}</h4>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-1.5">
-          {status === 'ACTIVE' ? (
-            <button
-              onClick={handlePause}
-              disabled={loading}
-              className="px-2.5 py-1 rounded-lg border border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100 flex items-center gap-1 text-[11px]"
-            >
-              <Pause className="w-3 h-3" />
-              <span>Pause</span>
-            </button>
-          ) : status === 'PAUSED' ? (
-            <button
-              onClick={handleResume}
-              disabled={loading}
-              className="px-2.5 py-1 rounded-lg border border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 flex items-center gap-1 text-[11px]"
-            >
-              <Play className="w-3 h-3" />
-              <span>Resume</span>
-            </button>
-          ) : null}
-
-          {status !== 'STOPPED' && (
-            <button
-              onClick={handleStop}
-              disabled={loading}
-              className="px-2.5 py-1 rounded-lg border border-rose-300 bg-rose-50 text-rose-800 hover:bg-rose-100 flex items-center gap-1 text-[11px]"
-            >
-              <Square className="w-3 h-3" />
-              <span>Stop</span>
-            </button>
-          )}
-        </div>
-      </div>
-
-      {leadStatusData?.next_best_action && (
-        <div className="bg-[#FAF7F2] p-3 rounded-xl space-y-1">
-          <div className="flex items-center justify-between">
-            <span className="text-[10px] text-gray-400 uppercase">Recommended Next Action</span>
-            <span className="text-[10px] text-amber-700 font-bold">Confidence {Math.round((leadStatusData.next_best_action.confidence || 1) * 100)}%</span>
-          </div>
-          <p className="font-bold text-[#1A1A1A]">{leadStatusData.next_best_action.recommended_action}</p>
-          <p className="text-[11px] text-gray-600">{leadStatusData.next_best_action.action_reason}</p>
-        </div>
-      )}
-
-      <div className="pt-1 flex items-center justify-between">
-        <button
-          onClick={handleGenerateReengagement}
-          disabled={isReengaging}
-          className="btn-lime px-3 py-1.5 rounded-lg flex items-center gap-1.5 text-[11px] font-bold"
-        >
-          {isReengaging ? <RefreshCw className="w-3 h-3 animate-spin" /> : <Sparkles className="w-3 h-3" />}
-          <span>Generate profile draft</span>
+    <div className="space-y-4">
+      <section className="rounded-xl border border-amber-200 bg-amber-50 p-4 space-y-3" aria-label="Automation availability">
+        <h3 className="text-base font-semibold text-amber-950">Automation state unavailable</h3>
+        <p className="text-base text-amber-950">Review actions and recorded outcomes in supervised Recovery.</p>
+        <Link href="/dashboard/recovery" prefetch={false} className="inline-flex rounded-lg bg-amber-950 px-4 py-2 text-base font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-950">Open supervised Recovery</Link>
+      </section>
+      <section aria-labelledby={titleId} className="rounded-xl border border-slate-200 bg-white p-4 space-y-3">
+        <h3 id={titleId} className="text-base font-semibold text-slate-950">Recorded profile draft for {leadName}</h3>
+        <p className="text-base text-slate-700">Review this draft and confirm current contact permission before any outreach.</p>
+        <button type="button" onClick={generate} disabled={loading || !leadId} aria-busy={loading}
+          className="rounded-lg bg-slate-950 px-4 py-2 text-base font-semibold text-white disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-950">
+          {loading ? 'Creating profile draft...' : 'Generate profile draft'}
         </button>
-      </div>
-
-      {reengageDraft && (
-        <div className="bg-emerald-50/60 border border-emerald-200 p-3.5 rounded-xl space-y-2 mt-2">
-          <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold text-emerald-800 uppercase">Recorded profile draft</span>
-            <button onClick={() => setReengageDraft(null)} className="text-gray-400 hover:text-gray-600">
-              <X className="w-3.5 h-3.5" />
-            </button>
-          </div>
-          <p className="text-xs text-[#2B2B2B] bg-white p-2.5 rounded-lg border border-emerald-100">
-            {reengageDraft.message_body}
-          </p>
-          <span className="text-[10px] text-gray-500">
-            This draft uses recorded contact preferences. Review it and confirm current contact permission before any outreach.
-          </span>
-        </div>
-      )}
+        {error && <p role="alert" className="text-base text-rose-800">{error}</p>}
+        {visible && <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-4 space-y-3">
+          <p className="whitespace-pre-wrap break-words text-base text-slate-950">{visible.message_body}</p>
+          <button type="button" onClick={() => setDraft(null)} className="rounded-lg border border-slate-400 px-3 py-2 text-base text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-950">Dismiss profile draft</button>
+        </div>}
+      </section>
     </div>
   );
 }

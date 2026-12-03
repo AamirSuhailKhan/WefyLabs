@@ -1148,21 +1148,23 @@ async def _handle_create_followup(db: AsyncSession, broker: Broker, args: Dict[s
 
 
 async def _handle_pause_followup(db: AsyncSession, broker: Broker, args: Dict[str, Any]) -> Dict[str, Any]:
-    """LOW-RISK WRITE: Pauses follow-up automation for a lead."""
-    lead_id = str(args.get("lead_id") or "").strip()
+    """Withhold unvalidated automation controls after current contact authority."""
+    lead_id=str(args.get('lead_id') or '').strip()
     if not lead_id:
-        return {"error": "Missing lead_id"}
-    service = FollowUpOrchestratorService(db)
-    await service.sequence_engine.halt_active_enrollments(lead_id, reason="Broker paused via Copilot")
-    return {"lead_id": lead_id, "status": "paused", "_citation": "Follow-Up Automation Engine"}
+        return {'error':'Missing lead_id'}
+    from app.modules.follow_up.legacy_availability import unavailable_legacy_automation
+    org_id=await _resolve_broker_org_id(db,broker)
+    return await unavailable_legacy_automation(db,org_id,broker.id,lead_id)
 
 
 async def _handle_resume_followup(db: AsyncSession, broker: Broker, args: Dict[str, Any]) -> Dict[str, Any]:
-    """LOW-RISK WRITE: Resumes follow-up automation for a lead."""
-    lead_id = str(args.get("lead_id") or "").strip()
+    """Withhold unvalidated automation controls after current contact authority."""
+    lead_id=str(args.get('lead_id') or '').strip()
     if not lead_id:
-        return {"error": "Missing lead_id"}
-    return {"lead_id": lead_id, "status": "resumed", "_citation": "Follow-Up Automation Engine"}
+        return {'error':'Missing lead_id'}
+    from app.modules.follow_up.legacy_availability import unavailable_legacy_automation
+    org_id=await _resolve_broker_org_id(db,broker)
+    return await unavailable_legacy_automation(db,org_id,broker.id,lead_id)
 
 
 async def _handle_stop_followup(db: AsyncSession, broker: Broker, args: Dict[str, Any]) -> Dict[str, Any]:

@@ -1,0 +1,33 @@
+{
+  "successful": true,
+  "checks": [
+    "explicit_automation_unavailable",
+    "legacy_view_unavailable",
+    "no_legacy_mutation_controls",
+    "recovery_links",
+    "no_mount_api_calls",
+    "late_other_lead_response_ignored",
+    "organization_change_clears_and_rejects_late_draft",
+    "session_change_rejects_late_draft",
+    "denial_visible_without_active_fallback",
+    "mismatched_record_not_rendered",
+    "scoped_profile_draft_rendered",
+    "outreach_permission_caveat_visible",
+    "keyboard_link_focus",
+    "mobile_no_horizontal_overflow",
+    "task_text_at_least_16px",
+    "draft_dismissed",
+    "no_unexpected_api_calls",
+    "no_browser_runtime_errors"
+  ],
+  "check_count": 18,
+  "profile_request_count": 8,
+  "unexpected_api_calls": 0,
+  "blocked_external_requests": 0,
+  "page_error_count": 0,
+  "screenshots": [
+    "legacy-automation-browser-fixed-20261203-desktop.png",
+    "legacy-automation-browser-fixed-20261203-mobile.png"
+  ],
+  "scope": "Controlled component page with mocked API replies and synthetic browser storage. Not real authentication, API integration, provider, operator or manual accessibility acceptance."
+}

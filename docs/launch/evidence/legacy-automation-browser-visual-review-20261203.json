@@ -1,0 +1,12 @@
+{
+  "reviewed_artifacts": [
+    "legacy-automation-browser-receipts-20261203-desktop.png",
+    "legacy-automation-browser-receipts-20261203-mobile.png"
+  ],
+  "viewports": [
+    1440,
+    375
+  ],
+  "observed": "Unavailable notices, scoped synthetic draft, permission reminder and Recovery links readable; selected layouts have no clipping/horizontal overflow. Fixture control buttons and bare root layout are preview instrumentation.",
+  "limits": "Component preview only; not full application authentication/API integration or manual accessibility certification."
+}

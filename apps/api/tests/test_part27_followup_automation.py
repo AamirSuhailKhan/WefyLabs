@@ -18,6 +18,7 @@ Comprehensive test suite verifying:
 import asyncio
 import uuid
 import pytest
+from fastapi import HTTPException
 from datetime import datetime, timezone, timedelta
 from zoneinfo import ZoneInfo
 from sqlalchemy import select, func
@@ -526,10 +527,16 @@ async def test_copilot_followup_tools(db_session: AsyncSession, test_broker: Bro
     assert "task_id" in res_create
     assert res_create["title"] == "Call Rahul regarding floor plans"
 
-    # 4. pause_followup
-    pause_tool = COPILOT_TOOL_REGISTRY["pause_followup"]
-    res_pause = await pause_tool.handler(db_session, test_broker, {"lead_id": str(test_lead.id)})
-    assert res_pause["status"] == "paused"
+    # Legacy pause/resume cannot claim worker/queued-work state.
+    original_stage = test_lead.pipeline_stage
+    for name in ["pause_followup", "resume_followup"]:
+        with pytest.raises(HTTPException) as error:
+            await COPILOT_TOOL_REGISTRY[name].handler(db_session, test_broker, {"lead_id": str(test_lead.id)})
+        assert error.value.status_code == 503
+        assert error.value.detail["code"] == "LEGACY_AUTOMATION_UNAVAILABLE"
+        assert error.value.detail["automation_status"] == "UNKNOWN"
+        await db_session.refresh(test_lead)
+        assert test_lead.pipeline_stage == original_stage
 
     # 5. stop_followup (requires confirmation)
     assert COPILOT_TOOL_REGISTRY["stop_followup"].requires_confirmation is True
