@@ -1,0 +1,55 @@
+{
+  "commit_sha": "61ae45054e8a0c2308e844ada81040bb0733ffff",
+  "source_sha256": "6c1eed91c32fe719ffc199a0634234af724fb5654b1bf12f5e54bfd1ba0dd74c",
+  "run_at_utc": "2026-12-03T15:32:27.347546+00:00",
+  "command": [
+    "C:\\Users\\aamir\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+    "-m",
+    "pytest",
+    "-q",
+    "--continue-on-collection-errors",
+    "--tb=short",
+    "--junitxml",
+    "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state\\docs\\launch\\evidence\\legacy-contact-control-related-20261203.xml",
+    "--timeout",
+    "45",
+    "tests/test_part27_followup_automation.py",
+    "tests/test_part27_real_e2e.py",
+    "tests/test_part12_followup_hub_integration.py",
+    "tests/test_master_followup_dispatch.py"
+  ],
+  "base_sha": "61ae45054e8a0c2308e844ada81040bb0733ffff",
+  "scope": "Disposable current tracked/staged source copy; synthetic test env; Python external network denied",
+  "local_docx_dependency_reused": true,
+  "providers": "NOT LIVE VERIFIED",
+  "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "execution_status": "COMPLETED",
+  "started_at_utc": "2026-12-03T15:32:27.385773+00:00",
+  "parent_deadline_seconds": 900,
+  "per_test_deadline_seconds": 45,
+  "exit_code": 0,
+  "parent_timed_out": false,
+  "interrupted": false,
+  "duration_seconds": 116.32,
+  "observed_process_count": 2,
+  "owned_process_cleanup_verified": true,
+  "surviving_owned_pids": [],
+  "resource_observations": {
+    "total_memory_mb": 7975,
+    "minimum_available_memory_mb": 271,
+    "peak_observed_tree_rss_mb": 313,
+    "basis": "Periodic process/system samples; correlation only, not a crash cause or benchmark"
+  },
+  "finished_at_utc": "2026-12-03T15:34:23.720416+00:00",
+  "worker_crash_observed": false,
+  "last_worker_checkpoints": {
+    "legacy-contact-control-related-20261203-3f7077762010477d8986846ef2e8029e-progress-controller": {
+      "event": "finish",
+      "nodeid": "tests/test_master_followup_dispatch.py::test_custom_quiet_windows_and_nonworking_days_produce_a_future_allowed_time[now2-21:00-08:00-days2]",
+      "worker": "controller",
+      "at_utc": "2026-12-03T15:34:20.238187+00:00"
+    }
+  },
+  "source_cleanup": "REMOVED",
+  "source_cleanup_processes": []
+}

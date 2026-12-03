@@ -1262,7 +1262,7 @@ export const api = {
       }),
 
     stopLead: (leadId: string) =>
-      fetcher<any>(`/followups/${leadId}/stop`, {
+      fetcher<never>(`/followups/${leadId}/stop`, {
         method: 'POST'
       }),
 
@@ -1270,7 +1270,7 @@ export const api = {
     getAnalytics: () => fetcher<Record<string, unknown>>('/followups/analytics'),
     evaluateLead: (leadId: string) => fetcher<never>(`/followups/evaluate/${leadId}`, { method: 'POST' }),
     approveExecution: (execId: string) => fetcher<never>(`/followups/${execId}/approve`, { method: 'POST' }),
-    dispatchExecution: (execId: string) => fetcher<any>(`/followups/${execId}/dispatch`, { method: 'POST' }),
+    dispatchExecution: (execId: string) => fetcher<never>(`/followups/${execId}/dispatch`, { method: 'POST' }),
     cancelExecution: (execId: string) => fetcher<never>(`/followups/${execId}/cancel`, { method: 'POST' }),
 
     // Part 12 — truthful per-channel availability used by follow-up dispatch.

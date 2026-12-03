@@ -1,0 +1,136 @@
+{
+  "scope": "Copilot F diagnostics only; baseline HEAD61ae450 versus current bytes",
+  "baseline": [
+    [
+      "F401",
+      "`app.models.acquisition_models.LeadProspect` imported but unused"
+    ],
+    [
+      "F401",
+      "`app.models.acquisition_models.ProspectStatus` imported but unused"
+    ],
+    [
+      "F401",
+      "`app.models.calendar_models.CalendarAccount` imported but unused"
+    ],
+    [
+      "F401",
+      "`app.models.calendar_models.CalendarEvent` imported but unused"
+    ],
+    [
+      "F401",
+      "`app.models.crm_intelligence_models.SlaInstance` imported but unused"
+    ],
+    [
+      "F401",
+      "`app.models.crm_models.PipelineStage` imported but unused"
+    ],
+    [
+      "F401",
+      "`app.models.follow_up_models.FollowUpPolicy` imported but unused"
+    ],
+    [
+      "F401",
+      "`app.models.follow_up_models.FollowUpRule` imported but unused"
+    ],
+    [
+      "F401",
+      "`sqlalchemy.delete` imported but unused"
+    ],
+    [
+      "F401",
+      "`typing.Union` imported but unused"
+    ],
+    [
+      "F541",
+      "f-string without any placeholders"
+    ],
+    [
+      "F541",
+      "f-string without any placeholders"
+    ],
+    [
+      "F601",
+      "Dictionary key literal `\"get_daily_briefing\"` repeated"
+    ],
+    [
+      "F841",
+      "Local variable `body` is assigned to but never used"
+    ],
+    [
+      "F841",
+      "Local variable `interest` is assigned to but never used"
+    ],
+    [
+      "F841",
+      "Local variable `subject` is assigned to but never used"
+    ]
+  ],
+  "current": [
+    [
+      "F401",
+      "`app.models.acquisition_models.LeadProspect` imported but unused"
+    ],
+    [
+      "F401",
+      "`app.models.acquisition_models.ProspectStatus` imported but unused"
+    ],
+    [
+      "F401",
+      "`app.models.calendar_models.CalendarAccount` imported but unused"
+    ],
+    [
+      "F401",
+      "`app.models.calendar_models.CalendarEvent` imported but unused"
+    ],
+    [
+      "F401",
+      "`app.models.crm_intelligence_models.SlaInstance` imported but unused"
+    ],
+    [
+      "F401",
+      "`app.models.crm_models.PipelineStage` imported but unused"
+    ],
+    [
+      "F401",
+      "`app.models.follow_up_models.FollowUpPolicy` imported but unused"
+    ],
+    [
+      "F401",
+      "`app.models.follow_up_models.FollowUpRule` imported but unused"
+    ],
+    [
+      "F401",
+      "`sqlalchemy.delete` imported but unused"
+    ],
+    [
+      "F401",
+      "`typing.Union` imported but unused"
+    ],
+    [
+      "F541",
+      "f-string without any placeholders"
+    ],
+    [
+      "F541",
+      "f-string without any placeholders"
+    ],
+    [
+      "F601",
+      "Dictionary key literal `\"get_daily_briefing\"` repeated"
+    ],
+    [
+      "F841",
+      "Local variable `body` is assigned to but never used"
+    ],
+    [
+      "F841",
+      "Local variable `interest` is assigned to but never used"
+    ],
+    [
+      "F841",
+      "Local variable `subject` is assigned to but never used"
+    ]
+  ],
+  "new_signatures": []
+}

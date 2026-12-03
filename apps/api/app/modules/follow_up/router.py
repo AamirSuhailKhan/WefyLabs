@@ -18,8 +18,7 @@ from app.models.follow_up_models import (
     FollowUpExecution
 )
 from app.modules.follow_up.service import FollowUpOrchestratorService
-from app.modules.follow_up.legacy_availability import unavailable_legacy_automation
-from app.modules.communication.channels import ChannelNotSendableError
+from app.modules.follow_up.legacy_availability import unavailable_legacy_automation, unavailable_legacy_stop
 from app.modules.follow_up.dto.follow_up_schemas import (
     FollowUpPolicyDTO, UpdatePolicyDTO, FollowUpAnalyticsDTO, FollowUpRuleDTO, CreateFollowUpRuleDTO, UpdateFollowUpRuleDTO,
     SnoozeTaskDTO, RescheduleTaskDTO, DailyBriefingDTO
@@ -112,8 +111,9 @@ async def _unavailable_execution_control(execution_id, db, tenant):
     await require_lead(db,execution.lead_id,org_id,actor)
     raise HTTPException(503,{
         'code':'LEGACY_EXECUTION_CONTROL_UNAVAILABLE',
-        'message':'Use persisted action review. Legacy status changes do not establish approval or reconcile queued-work cancellation.',
+        'message':'Legacy execution controls are unavailable. Use persisted action review; this endpoint does not approve, dispatch or reconcile queued-work cancellation.',
         'review_status':'NOT_RECORDED_BY_THIS_ENDPOINT','cancellation_status':'NOT_ESTABLISHED',
+        'dispatch_status':'NOT_REQUESTED','queued_work_status':'NOT_EVALUATED',
     },headers={'Cache-Control':'no-store'})
 
 
@@ -127,26 +127,9 @@ async def cancel_followup_execution_endpoint(execution_id:str,db:AsyncSession=De
     return await _unavailable_execution_control(execution_id,db,tenant)
 
 
-@router.post("/{execution_id}/dispatch")
-async def dispatch_followup_execution_endpoint(
-    execution_id: str,
-    db: AsyncSession = Depends(get_db),
-    current_broker: Broker = Depends(get_current_broker)
-):
-    """
-    Dispatches a scheduled follow-up execution through the Communication Hub.
-
-    The Hub enforces channel availability and canonical channel vocabulary, so this
-    never contacts a provider directly and never sends on a disabled channel.
-    """
-    service = FollowUpOrchestratorService(db)
-    org_id = str(current_broker.organization_id or current_broker.id)
-    try:
-        return await service.dispatch_execution(execution_id, org_id)
-    except ChannelNotSendableError as exc:
-        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=exc.to_dict())
-    except ValueError as exc:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc))
+@router.post('/{execution_id}/dispatch',include_in_schema=False,responses={503:{'description':'Unavailable legacy control'}})
+async def dispatch_followup_execution_endpoint(execution_id:str,db:AsyncSession=Depends(get_db),tenant=Depends(get_current_tenant)):
+    return await _unavailable_execution_control(execution_id,db,tenant)
 
 
 @router.post('/{lead_id}/pause',include_in_schema=False,responses={503:{'description':'Legacy automation unavailable'}})
@@ -317,19 +300,9 @@ async def generate_lead_reengagement_endpoint(lead_id:str,db:AsyncSession=Depend
     return await ReengagementService.generate_reengagement_draft(lead=lead)
 
 
-@router.post("/{lead_id}/stop")
-async def stop_lead_followups_endpoint(
-    lead_id: str,
-    db: AsyncSession = Depends(get_db),
-    current_broker: Broker = Depends(get_current_broker)
-):
-    """
-    Permanently stops all follow-up automation for a lead and records customer opt-out.
-    """
-    service = FollowUpOrchestratorService(db)
-    org_id = str(current_broker.organization_id or current_broker.id)
-    await service.handle_opt_out(lead_id, org_id)
-    return {"status": "stopped", "lead_id": lead_id, "state": "DO_NOT_CONTACT"}
+@router.post('/{lead_id}/stop',include_in_schema=False,responses={503:{'description':'Unavailable legacy control'}})
+async def stop_lead_followups_endpoint(lead_id:str,db:AsyncSession=Depends(get_db),tenant=Depends(get_current_tenant)):
+    return await unavailable_legacy_stop(db,tenant.organization_id,tenant.broker_id,lead_id)
 
 
 # ── Extended Performance Analytics ────────────────────────────────────────────

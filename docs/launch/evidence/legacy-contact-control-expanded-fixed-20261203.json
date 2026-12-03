@@ -1,0 +1,17 @@
+{
+  "commit_sha": "61ae45054e8a0c2308e844ada81040bb0733ffff",
+  "source_sha256": "6c1eed91c32fe719ffc199a0634234af724fb5654b1bf12f5e54bfd1ba0dd74c",
+  "run_at_utc": "2026-12-03T15:31:43.812697+00:00",
+  "tests_run": 19,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "successful": true,
+  "child_successful": true,
+  "execution_status": "COMPLETED",
+  "database_backend": "postgresql",
+  "scope": "Current source at child start; real local synthetic rows/HTTP where named and pure helpers; no production/provider calls",
+  "parent_metadata_file": "legacy-contact-control-expanded-fixed-20261203-invocation.json",
+  "child_result_received": true,
+  "launcher_exit_code": 0
+}

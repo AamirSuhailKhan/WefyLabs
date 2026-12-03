@@ -1,0 +1,42 @@
+{
+  "execution_status": "COMPLETED",
+  "source_before": {
+    "commit_sha": "61ae45054e8a0c2308e844ada81040bb0733ffff",
+    "source_sha256": "79d949249450af9adc3a01d57a356d4a240c99797d0313218beafadf68b4a811",
+    "run_at_utc": "2026-12-03T15:29:41.643556+00:00"
+  },
+  "run_id": "b7d6a2b62c6f46bb9bf7a5823b3ea42d",
+  "requested_pattern": "test_v6_legacy_contact_control_authority.py",
+  "database_requested": "postgresql",
+  "parent_deadline_seconds": 360,
+  "temporary_workdir": "C:\\Users\\aamir\\AppData\\Local\\Temp\\wefylabs-v6-tests-p79v9zes",
+  "log_file": "legacy-contact-control-after-20261203.log",
+  "child_result_file": "legacy-contact-control-after-20261203.json",
+  "scope": "Current working source; identity recorded before child discovery. Pure helpers and real synthetic cases only; no inherited keys or external sockets.",
+  "exit_code": 0,
+  "parent_timed_out": false,
+  "interrupted": false,
+  "duration_seconds": 19.31,
+  "observed_process_count": 3,
+  "owned_process_cleanup_verified": true,
+  "surviving_owned_pids": [],
+  "resource_observations": {
+    "total_memory_mb": 7975,
+    "minimum_available_memory_mb": 442,
+    "peak_observed_tree_rss_mb": 332,
+    "basis": "Periodic process/system samples; correlation only, not a crash cause or benchmark"
+  },
+  "source_after": {
+    "commit_sha": "61ae45054e8a0c2308e844ada81040bb0733ffff",
+    "source_sha256": "79d949249450af9adc3a01d57a356d4a240c99797d0313218beafadf68b4a811",
+    "run_at_utc": "2026-12-03T15:30:02.410694+00:00"
+  },
+  "source_changed_during_attempt": false,
+  "exception_type": null,
+  "child_result_received": true,
+  "launcher_exit_code": 0,
+  "child_exit_code": 0,
+  "workdir_cleanup": "REMOVED",
+  "workdir_reference_pids": [],
+  "finished_at_utc": "2026-12-03T15:30:02.410822+00:00"
+}

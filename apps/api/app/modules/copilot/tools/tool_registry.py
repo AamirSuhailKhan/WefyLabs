@@ -1168,14 +1168,13 @@ async def _handle_resume_followup(db: AsyncSession, broker: Broker, args: Dict[s
 
 
 async def _handle_stop_followup(db: AsyncSession, broker: Broker, args: Dict[str, Any]) -> Dict[str, Any]:
-    """HIGH-RISK WRITE: Permanently halts automation and records opt-out for a lead."""
+    """Withhold legacy operator STOP after current contact authority."""
     lead_id = str(args.get("lead_id") or "").strip()
     if not lead_id:
         return {"error": "Missing lead_id"}
     org_id = await _resolve_broker_org_id(db, broker)
-    service = FollowUpOrchestratorService(db)
-    await service.handle_opt_out(lead_id, org_id)
-    return {"lead_id": lead_id, "status": "stopped", "state": "DO_NOT_CONTACT", "_citation": "Follow-Up Opt-Out Engine"}
+    from app.modules.follow_up.legacy_availability import unavailable_legacy_stop
+    return await unavailable_legacy_stop(db,org_id,broker.id,lead_id)
 
 
 async def _handle_trigger_reengagement(db: AsyncSession, broker: Broker, args: Dict[str, Any]) -> Dict[str, Any]:
@@ -2621,7 +2620,7 @@ COPILOT_TOOL_REGISTRY: Dict[str, CopilotTool] = {
     ),
     "pause_followup": CopilotTool(
         name="pause_followup",
-        description="Pauses automated follow-up sequences for a lead.",
+        description="Unavailable legacy automation control. It does not pause automation or establish queued-work state.",
         parameters={
             "type": "OBJECT",
             "properties": {
@@ -2635,7 +2634,7 @@ COPILOT_TOOL_REGISTRY: Dict[str, CopilotTool] = {
     ),
     "resume_followup": CopilotTool(
         name="resume_followup",
-        description="Resumes automated follow-up sequences for a lead.",
+        description="Unavailable legacy automation control. It does not resume automation or establish queued-work state.",
         parameters={
             "type": "OBJECT",
             "properties": {
@@ -2649,7 +2648,7 @@ COPILOT_TOOL_REGISTRY: Dict[str, CopilotTool] = {
     ),
     "stop_followup": CopilotTool(
         name="stop_followup",
-        description="HIGH-RISK WRITE: Permanently halts all follow-up automation and records client opt-out. Requires user confirmation preview before execution.",
+        description="Unavailable legacy operator control. It does not record customer withdrawal or establish queue cancellation.",
         parameters={
             "type": "OBJECT",
             "properties": {

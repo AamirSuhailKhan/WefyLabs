@@ -1,0 +1,17 @@
+{
+  "commit_sha": "61ae45054e8a0c2308e844ada81040bb0733ffff",
+  "source_sha256": "f0a7643658e9fd295ddcc2827ca31371997b5af292f509d364a1277c79b97987",
+  "run_at_utc": "2026-12-03T15:28:33.789474+00:00",
+  "tests_run": 10,
+  "failures": 35,
+  "errors": 0,
+  "skipped": 0,
+  "successful": false,
+  "child_successful": false,
+  "execution_status": "COMPLETED_WITH_FAILURES",
+  "database_backend": "postgresql",
+  "scope": "Current source at child start; real local synthetic rows/HTTP where named and pure helpers; no production/provider calls",
+  "parent_metadata_file": "legacy-contact-control-before-20261203-invocation.json",
+  "child_result_received": true,
+  "launcher_exit_code": 1
+}
