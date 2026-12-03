@@ -1,0 +1,17 @@
+{
+  "commit_sha": "468d37de84735c11d49870cc61c9f58ebbb55b50",
+  "source_sha256": "f3e29ea966bb740bd87872f7cb90097170f850ddd11229ab04f4c2599750117a",
+  "run_at_utc": "2026-12-03T15:41:11.406362+00:00",
+  "tests_run": 10,
+  "failures": 23,
+  "errors": 1,
+  "skipped": 0,
+  "successful": false,
+  "child_successful": false,
+  "execution_status": "COMPLETED_WITH_FAILURES",
+  "database_backend": "postgresql",
+  "scope": "Current source at child start; real local synthetic rows/HTTP where named and pure helpers; no production/provider calls",
+  "parent_metadata_file": "copilot-followup-task-before-20261203-invocation.json",
+  "child_result_received": true,
+  "launcher_exit_code": 1
+}

@@ -1,0 +1,42 @@
+{
+  "execution_status": "COMPLETED_WITH_FAILURES",
+  "source_before": {
+    "commit_sha": "468d37de84735c11d49870cc61c9f58ebbb55b50",
+    "source_sha256": "f3e29ea966bb740bd87872f7cb90097170f850ddd11229ab04f4c2599750117a",
+    "run_at_utc": "2026-12-03T15:41:09.368066+00:00"
+  },
+  "run_id": "8c934443c0584befae7d6bdb8b47274b",
+  "requested_pattern": "test_v6_copilot_followup_task_authority.py",
+  "database_requested": "postgresql",
+  "parent_deadline_seconds": 360,
+  "temporary_workdir": "C:\\Users\\aamir\\AppData\\Local\\Temp\\wefylabs-v6-tests-x8mh9ac7",
+  "log_file": "copilot-followup-task-before-20261203.log",
+  "child_result_file": "copilot-followup-task-before-20261203.json",
+  "scope": "Current working source; identity recorded before child discovery. Pure helpers and real synthetic cases only; no inherited keys or external sockets.",
+  "exit_code": 1,
+  "parent_timed_out": false,
+  "interrupted": false,
+  "duration_seconds": 14.17,
+  "observed_process_count": 4,
+  "owned_process_cleanup_verified": true,
+  "surviving_owned_pids": [],
+  "resource_observations": {
+    "total_memory_mb": 7975,
+    "minimum_available_memory_mb": 465,
+    "peak_observed_tree_rss_mb": 274,
+    "basis": "Periodic process/system samples; correlation only, not a crash cause or benchmark"
+  },
+  "source_after": {
+    "commit_sha": "468d37de84735c11d49870cc61c9f58ebbb55b50",
+    "source_sha256": "f3e29ea966bb740bd87872f7cb90097170f850ddd11229ab04f4c2599750117a",
+    "run_at_utc": "2026-12-03T15:41:25.537116+00:00"
+  },
+  "source_changed_during_attempt": false,
+  "exception_type": null,
+  "child_result_received": true,
+  "launcher_exit_code": 1,
+  "child_exit_code": 1,
+  "workdir_cleanup": "REMOVED",
+  "workdir_reference_pids": [],
+  "finished_at_utc": "2026-12-03T15:41:25.537253+00:00"
+}

@@ -1014,30 +1014,22 @@ async def _handle_list_overdue_followups(db: AsyncSession, broker: Broker, args:
 
 
 async def _handle_get_lead_followup_status(db: AsyncSession, broker: Broker, args: Dict[str, Any]) -> Dict[str, Any]:
-    """Retrieves real-time follow-up status, next best action, and active tasks for a specific lead."""
+    """Withhold unvalidated automation status after current contact authority."""
     lead_id = str(args.get("lead_id") or "").strip()
     if not lead_id:
         return {"error": "Missing lead_id"}
-    service = FollowUpOrchestratorService(db)
-    org_id = await _resolve_broker_org_id(db, broker)
+    from app.modules.follow_up.legacy_availability import unavailable_legacy_automation
+    org_id=await _resolve_current_followup_org(db,broker)
+    return await unavailable_legacy_automation(db,org_id,broker.id,lead_id)
+
+
+async def _resolve_current_followup_org(db,broker):
+    from app.infrastructure.security.lead_read_access import denied,identifier
+    identifier(getattr(broker,'id',None))
     try:
-        lead_pk = uuid.UUID(lead_id)
-    except Exception:
-        lead_pk = lead_id
-    lead = (await db.execute(select(Lead).where(and_(Lead.id == lead_pk, Lead.broker_id == broker.id)))).scalar_one_or_none()
-    if not lead:
-        return {"error": f"Lead {lead_id} not found in this workspace"}
-    status_dto = await service.evaluate_lead_followup(lead_id=str(lead.id), organization_id=org_id, broker_id=str(broker.id))
-    return {
-        "lead_id": str(lead.id),
-        "lead_name": lead.name,
-        "score": lead.score,
-        "pipeline_stage": lead.pipeline_stage,
-        "is_eligible": status_dto.is_eligible,
-        "is_suppressed": status_dto.is_suppressed,
-        "next_best_action": status_dto.next_best_action.model_dump() if status_dto.next_best_action else None,
-        "_citation": f"CRM Follow-Up Engine (Lead: {lead.name})"
-    }
+        return await _resolve_broker_org_id(db,broker)
+    except (TypeError,ValueError):
+        raise denied(403,'Current workspace membership required') from None
 
 
 async def _handle_get_automation_status(db: AsyncSession, broker: Broker, args: Dict[str, Any]) -> Dict[str, Any]:
@@ -1108,43 +1100,10 @@ async def _handle_get_daily_briefing(db: AsyncSession, broker: Broker, args: Dic
 
 
 async def _handle_create_followup(db: AsyncSession, broker: Broker, args: Dict[str, Any]) -> Dict[str, Any]:
-    """LOW-RISK WRITE: Creates a follow-up task for a lead."""
-    lead_id = str(args.get("lead_id") or "").strip()
-    title = str(args.get("title") or "").strip()
-    if not lead_id or not title:
-        return {"error": "lead_id and title are required"}
-    try:
-        lead_pk = uuid.UUID(lead_id)
-    except Exception:
-        lead_pk = lead_id
-    lead = (await db.execute(select(Lead).where(and_(Lead.id == lead_pk, Lead.broker_id == broker.id)))).scalar_one_or_none()
-    if not lead:
-        return {"error": f"Lead {lead_id} not found in this workspace"}
-    priority = str(args.get("priority") or "normal").lower()
-    days_delay = int(args.get("days_delay") or 1)
-    due_at = datetime.now(timezone.utc) + timedelta(days=days_delay)
-    task = Task(
-        id=str(uuid.uuid4()),
-        broker_id=broker.id,
-        lead_id=lead.id,
-        organization_id=str(lead.broker_id),
-        assigned_broker_id=broker.id,
-        title=title,
-        description=args.get("description") or f"Manual follow-up for {lead.name}",
-        due_at=due_at,
-        priority=priority,
-        status="pending"
-    )
-    db.add(task)
-    await db.commit()
-    await db.refresh(task)
-    return {
-        "task_id": task.id,
-        "title": task.title,
-        "due_at": task.due_at.isoformat() if task.due_at else None,
-        "lead_name": lead.name,
-        "_citation": f"Created Task #{task.id[:8]}"
-    }
+    """Record an internal task and history; no outreach is requested."""
+    from app.modules.follow_up.manual_task_service import record_manual_followup
+    org_id=await _resolve_current_followup_org(db,broker)
+    return await record_manual_followup(db,org_id,broker.id,args)
 
 
 async def _handle_pause_followup(db: AsyncSession, broker: Broker, args: Dict[str, Any]) -> Dict[str, Any]:
@@ -2548,7 +2507,7 @@ COPILOT_TOOL_REGISTRY: Dict[str, CopilotTool] = {
     ),
     "get_lead_followup_status": CopilotTool(
         name="get_lead_followup_status",
-        description="Retrieves the live follow-up lifecycle state, next best action, and automation status for a specific lead.",
+        description="Unavailable legacy automation status. It does not evaluate a lead or establish eligibility, next action or queued-work state.",
         parameters={
             "type": "OBJECT",
             "properties": {
@@ -2602,13 +2561,13 @@ COPILOT_TOOL_REGISTRY: Dict[str, CopilotTool] = {
     ),
     "create_followup": CopilotTool(
         name="create_followup",
-        description="Creates an intelligent follow-up task for a lead with scheduled due date and priority.",
+        description="Records an internal follow-up task and history for a currently accessible contact. It does not request outreach or establish contact permission.",
         parameters={
             "type": "OBJECT",
             "properties": {
                 "lead_id": {"type": "STRING", "description": "The unique UUID of the lead"},
                 "title": {"type": "STRING", "description": "Title of the follow-up task"},
-                "days_delay": {"type": "INTEGER", "description": "Number of days in the future for task due date (default: 1)"},
+                "days_delay": {"type": "INTEGER", "description": "Whole days until task due date: 0 through 365; default 1. Zero means today."},
                 "priority": {"type": "STRING", "description": "Task priority: 'low', 'normal', 'high', 'urgent'"},
                 "description": {"type": "STRING", "description": "Optional notes or details for the follow-up"}
             },
