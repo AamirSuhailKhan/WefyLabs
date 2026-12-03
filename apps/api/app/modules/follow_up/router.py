@@ -13,6 +13,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, func
 
 from app.dependencies import get_db, get_current_broker, get_current_tenant
+from app.infrastructure.security.lead_read_access import require_lead, require_workspace, denied
 from app.models.broker import Broker
 from app.models.lead import Lead
 from app.models.follow_up_models import (
@@ -26,6 +27,24 @@ from app.modules.follow_up.dto.follow_up_schemas import (
     FollowUpAnalyticsDTO, FollowUpRuleDTO, CreateFollowUpRuleDTO, UpdateFollowUpRuleDTO,
     SnoozeTaskDTO, RescheduleTaskDTO, DailyBriefingDTO
 )
+
+class PrivateFollowupRoute(APIRoute):
+    """Withhold caching for private control results and dependency denials."""
+    def get_route_handler(self):
+        handler=super().get_route_handler()
+        async def no_store(request):
+            try:
+                response=await handler(request)
+            except HTTPException as error:
+                error.headers={**(error.headers or {}),'Cache-Control':'no-store'}
+                raise
+            response.headers['Cache-Control']='no-store'
+            return response
+        return no_store
+
+
+execution_control_router=APIRouter(route_class=PrivateFollowupRoute)
+
 
 router = APIRouter(prefix="/v1/followups", tags=["AI Follow-Up & Autonomous Nurturing Engine"])
 
@@ -164,46 +183,29 @@ async def get_lead_followup_status_endpoint(
         raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=str(exc))
 
 
-@router.post("/{execution_id}/approve", response_model=FollowUpExecutionDTO)
-async def approve_followup_execution_endpoint(
-    execution_id: str,
-    db: AsyncSession = Depends(get_db),
-    current_broker: Broker = Depends(get_current_broker)
-):
-    """
-    Manually approves a pending follow-up message in the human broker approval queue.
-    """
-    stmt = select(FollowUpExecution).where(FollowUpExecution.id == execution_id)
-    res = await db.execute(stmt)
-    execution = res.scalar_one_or_none()
-    if not execution:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"Execution '{execution_id}' not found.")
-
-    execution.status = "SCHEDULED"
-    await db.commit()
-    await db.refresh(execution)
-    return FollowUpExecutionDTO.model_validate(execution)
+async def _unavailable_execution_control(execution_id, db, tenant):
+    org_id,actor,_=await require_workspace(db,tenant.organization_id,tenant.broker_id)
+    execution=await db.scalar(select(FollowUpExecution).where(FollowUpExecution.id==execution_id,
+        FollowUpExecution.organization_id==str(org_id)).with_for_update(read=True)
+        .execution_options(populate_existing=True))
+    if execution is None:
+        raise denied(404,'Execution unavailable')
+    await require_lead(db,execution.lead_id,org_id,actor)
+    raise HTTPException(503,{
+        'code':'LEGACY_EXECUTION_CONTROL_UNAVAILABLE',
+        'message':'Use persisted action review. Legacy status changes do not establish approval or reconcile queued-work cancellation.',
+        'review_status':'NOT_RECORDED_BY_THIS_ENDPOINT','cancellation_status':'NOT_ESTABLISHED',
+    },headers={'Cache-Control':'no-store'})
 
 
-@router.post("/{execution_id}/cancel")
-async def cancel_followup_execution_endpoint(
-    execution_id: str,
-    db: AsyncSession = Depends(get_db),
-    current_broker: Broker = Depends(get_current_broker)
-):
-    """
-    Cancels a scheduled or pending follow-up message.
-    """
-    stmt = select(FollowUpExecution).where(FollowUpExecution.id == execution_id)
-    res = await db.execute(stmt)
-    execution = res.scalar_one_or_none()
-    if not execution:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"Execution '{execution_id}' not found.")
+@execution_control_router.post('/{execution_id}/approve',include_in_schema=False,responses={503:{'description':'Unavailable legacy control'}})
+async def approve_followup_execution_endpoint(execution_id:str,db:AsyncSession=Depends(get_db),tenant=Depends(get_current_tenant)):
+    return await _unavailable_execution_control(execution_id,db,tenant)
 
-    execution.status = "CANCELLED"
-    execution.suppression_reason = "Cancelled by Broker"
-    await db.commit()
-    return {"status": "cancelled", "execution_id": execution_id}
+
+@execution_control_router.post('/{execution_id}/cancel',include_in_schema=False,responses={503:{'description':'Unavailable legacy control'}})
+async def cancel_followup_execution_endpoint(execution_id:str,db:AsyncSession=Depends(get_db),tenant=Depends(get_current_tenant)):
+    return await _unavailable_execution_control(execution_id,db,tenant)
 
 
 @router.post("/{execution_id}/dispatch")
@@ -392,22 +394,7 @@ async def delete_organization_rule_endpoint(
 
 
 # ── Human Override Controls: Snooze & Reschedule ──────────────────────────────
-class TaskOverrideRoute(APIRoute):
-    """Withhold caching for override results and dependency denials."""
-    def get_route_handler(self):
-        handler=super().get_route_handler()
-        async def no_store(request):
-            try:
-                response=await handler(request)
-            except HTTPException as error:
-                error.headers={**(error.headers or {}),'Cache-Control':'no-store'}
-                raise
-            response.headers['Cache-Control']='no-store'
-            return response
-        return no_store
-
-
-task_override_router=APIRouter(route_class=TaskOverrideRoute)
+task_override_router=APIRouter(route_class=PrivateFollowupRoute)
 
 
 @task_override_router.post("/tasks/{task_id}/snooze")
@@ -502,3 +489,5 @@ async def get_performance_analytics_endpoint(
 
 
 router.include_router(task_override_router)
+
+router.include_router(execution_control_router)

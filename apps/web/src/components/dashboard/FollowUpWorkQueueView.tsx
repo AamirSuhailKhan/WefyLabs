@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   CheckCircle2, Clock, AlertCircle, Zap, Phone, MessageSquare,
   RefreshCw, ChevronRight, Bell, BarChart2,
-  TrendingUp, X, Sparkles, ArrowRight
+  TrendingUp, Sparkles, ArrowRight
 } from 'lucide-react';
 import { api } from '@/lib/api-client';
 
@@ -33,17 +33,6 @@ interface PriorityLead {
   days_since_contact: number;
   fatigue_score: number;
   is_suppressed: boolean;
-}
-
-interface FollowUpExecution {
-  id: string;
-  lead_id: string;
-  lead_name?: string;
-  channel: string;
-  message_draft?: string;
-  status: string;
-  scheduled_at?: string;
-  created_at: string;
 }
 
 interface DailyBriefing {
@@ -208,81 +197,6 @@ function PriorityLeadCard({
 
 // ─── Approval Queue Card ──────────────────────────────────────────────────────
 
-function ApprovalQueueCard({
-  item, onApprove, onCancel
-}: {
-  item: FollowUpExecution;
-  onApprove: (id: string) => void;
-  onCancel: (id: string) => void;
-}) {
-  const [expanded, setExpanded] = useState(false);
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      className="bg-[#FFFBEB] border border-[#FDE68A] rounded-xl p-4 space-y-2"
-    >
-      <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <Bell className="w-4 h-4 text-[#D97706]" />
-          <span className="text-[12px] font-bold text-[#92400E]">Pending Approval</span>
-          <span className="text-[10px] text-[#B45309]">
-            {channelIcon(item.channel)} {(item.channel || 'WHATSAPP').toUpperCase()}
-          </span>
-        </div>
-        <span className="text-[10px] text-[#9B9B9B] font-mono">{timeAgo(item.created_at)}</span>
-      </div>
-
-      {item.lead_name && (
-        <div className="text-[12px] font-semibold text-[#1A1A1A]">→ {item.lead_name}</div>
-      )}
-
-      {item.message_draft && (
-        <div className="space-y-1">
-          <button
-            onClick={() => setExpanded(!expanded)}
-            className="text-[10px] text-[#D97706] font-bold hover:underline"
-          >
-            {expanded ? '▲ Hide message' : '▼ View draft'}
-          </button>
-          <AnimatePresence>
-            {expanded && (
-              <motion.div
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: 'auto', opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                className="overflow-hidden"
-              >
-                <div className="p-3 bg-white border border-[#FDE68A] rounded-lg text-[11px] text-[#1A1A1A] leading-relaxed whitespace-pre-wrap">
-                  {item.message_draft}
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-      )}
-
-      <div className="flex items-center gap-2 pt-1">
-        <button
-          onClick={() => onApprove(item.id)}
-          className="flex items-center gap-1.5 px-3 py-1.5 bg-[#0D9488] hover:bg-[#0F766E] text-white rounded-lg text-[11px] font-bold transition-all"
-        >
-          <CheckCircle2 className="w-3.5 h-3.5" /> Approve &amp; Send
-        </button>
-        <button
-          onClick={() => onCancel(item.id)}
-          className="flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-[#FEE2E2] text-[#B91C1C] border border-[#FECACA] rounded-lg text-[11px] font-bold transition-all"
-        >
-          <X className="w-3.5 h-3.5" /> Cancel
-        </button>
-      </div>
-    </motion.div>
-  );
-}
-
-// ─── Main Export ──────────────────────────────────────────────────────────────
-
 interface Props {
   onOpenLead?: (id: string) => void;
 }
@@ -290,11 +204,9 @@ interface Props {
 export default function FollowUpWorkQueueView({ onOpenLead }: Props) {
   const [summary, setSummary] = useState<FollowUpSummary | null>(null);
   const [briefing, setBriefing] = useState<DailyBriefing | null>(null);
-  const [approvalQueue, setApprovalQueue] = useState<FollowUpExecution[]>([]);
   const [analytics, setAnalytics] = useState<Record<string, unknown> | null>(null);
   const [loading, setLoading] = useState(true);
   const [evaluating, setEvaluating] = useState<string | null>(null);
-  const [approving, setApproving] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<'queue' | 'approvals' | 'analytics'>('queue');
   const [toast, setToast] = useState<{ msg: string; ok: boolean } | null>(null);
 
@@ -314,7 +226,6 @@ export default function FollowUpWorkQueueView({ onOpenLead }: Props) {
       if (sumRes.status === 'fulfilled') setSummary(sumRes.value as any);
       if (briefRes.status === 'fulfilled') setBriefing(briefRes.value as any);
       if (analyticsRes.status === 'fulfilled') setAnalytics(analyticsRes.value);
-      setApprovalQueue([]); // populated via per-lead status lookups in future
     } catch {
       // fail-silent — view degrades gracefully
     } finally {
@@ -337,35 +248,11 @@ export default function FollowUpWorkQueueView({ onOpenLead }: Props) {
     }
   };
 
-  const handleApprove = async (execId: string) => {
-    setApproving(execId);
-    try {
-      await api.followups.approveExecution(execId);
-      await api.followups.dispatchExecution(execId);
-      setApprovalQueue(q => q.filter(i => i.id !== execId));
-      showToast('Message approved and dispatched ✅');
-    } catch {
-      showToast('Approve failed — check channel configuration', false);
-    } finally {
-      setApproving(null);
-    }
-  };
-
-  const handleCancel = async (execId: string) => {
-    try {
-      await api.followups.cancelExecution(execId);
-      setApprovalQueue(q => q.filter(i => i.id !== execId));
-      showToast('Message cancelled');
-    } catch {
-      showToast('Cancel failed', false);
-    }
-  };
-
   const priorityLeads: PriorityLead[] = summary?.top_priority_leads || [];
 
   const TABS = [
     { id: 'queue' as const,     label: 'Priority Queue',    icon: <Zap className="w-3.5 h-3.5" />,         badge: priorityLeads.length },
-    { id: 'approvals' as const, label: 'Pending Approval',  icon: <Bell className="w-3.5 h-3.5" />,        badge: approvalQueue.length },
+    { id: 'approvals' as const, label: 'Execution controls', icon: <Bell className="w-3.5 h-3.5" />, badge: 0 },
     { id: 'analytics' as const, label: 'Analytics',         icon: <BarChart2 className="w-3.5 h-3.5" />,   badge: 0 },
   ];
 
@@ -449,7 +336,7 @@ export default function FollowUpWorkQueueView({ onOpenLead }: Props) {
         <StatTile label="Total Leads"     value={summary?.total_leads ?? briefing?.total_leads ?? 0}         accent="text-[#1A1A1A]" />
         <StatTile label="Today's Tasks"   value={summary?.today_tasks ?? briefing?.today_scheduled ?? 0}     accent="text-[#1D4ED8]" sub="scheduled" />
         <StatTile label="Overdue"         value={summary?.overdue_count ?? briefing?.overdue_followups ?? 0} accent="text-[#DC2626]" pulse={(summary?.overdue_count ?? 0) > 0} />
-        <StatTile label="Pending Approval" value={summary?.pending_approval ?? approvalQueue.length}         accent="text-[#D97706]" pulse={(summary?.pending_approval ?? 0) > 0} />
+        <StatTile label="Legacy controls" value="Unavailable" accent="text-[#D97706]" />
         <StatTile label="Sent Today"      value={summary?.dispatched_today ?? 0}                             accent="text-[#0D9488]" />
         <StatTile label="Response Rate"   value={`${Math.round(summary?.response_rate_pct ?? (analytics?.response_rate_pct as number) ?? 0)}%`} accent="text-[#7C3AED]" sub="of sent msgs" />
       </div>
@@ -547,37 +434,16 @@ export default function FollowUpWorkQueueView({ onOpenLead }: Props) {
             exit={{ opacity: 0 }}
             className="space-y-3"
           >
-            <h3 className="text-[12px] font-extrabold uppercase tracking-widest text-[#6B6B6B] flex items-center gap-2">
-              <Bell className="w-4 h-4 text-[#D97706]" />
-              Messages Pending Human Approval
-            </h3>
-
-            {approvalQueue.length === 0 ? (
-              <div className="text-center py-20 space-y-3">
-                <CheckCircle2 className="w-12 h-12 text-[#0D9488] mx-auto opacity-30" />
-                <p className="text-[15px] font-bold text-[#1A1A1A]">Approval queue is empty</p>
-                <p className="text-[12px] text-[#6B6B6B] max-w-sm mx-auto">
-                  The AI is operating autonomously. Messages will appear here when the autonomy policy requires human review before sending.
-                </p>
-              </div>
-            ) : (
-              <div className="space-y-2.5">
-                {approvalQueue.map(item => (
-                  <div key={item.id} className="relative">
-                    {approving === item.id && (
-                      <div className="absolute inset-0 bg-white/80 rounded-xl flex items-center justify-center z-10">
-                        <RefreshCw className="w-5 h-5 text-[#0D9488] animate-spin" />
-                      </div>
-                    )}
-                    <ApprovalQueueCard
-                      item={item}
-                      onApprove={handleApprove}
-                      onCancel={handleCancel}
-                    />
-                  </div>
-                ))}
-              </div>
-            )}
+            <section className="rounded-2xl border border-amber-200 bg-amber-50 p-6 space-y-3" aria-labelledby="legacy-controls-title">
+              <h3 id="legacy-controls-title" className="text-base font-bold text-amber-950">Legacy execution controls unavailable</h3>
+              <p className="text-base text-amber-950">
+                This view cannot record a reviewed action or confirm cancellation of queued work.
+                Review actions and recorded outcomes in supervised Recovery.
+              </p>
+              <a href="/dashboard/recovery" className="inline-flex rounded-lg bg-amber-950 px-4 py-2 text-base font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-950">
+                Open supervised Recovery
+              </a>
+            </section>
           </motion.div>
         )}
 

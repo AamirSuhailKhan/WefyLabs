@@ -1269,9 +1269,9 @@ export const api = {
     getPerformance: () => fetcher<any>('/followups/analytics/performance'),
     getAnalytics: () => fetcher<Record<string, unknown>>('/followups/analytics'),
     evaluateLead: (leadId: string) => fetcher<any>(`/followups/evaluate/${leadId}`, { method: 'POST' }),
-    approveExecution: (execId: string) => fetcher<any>(`/followups/${execId}/approve`, { method: 'POST' }),
+    approveExecution: (execId: string) => fetcher<never>(`/followups/${execId}/approve`, { method: 'POST' }),
     dispatchExecution: (execId: string) => fetcher<any>(`/followups/${execId}/dispatch`, { method: 'POST' }),
-    cancelExecution: (execId: string) => fetcher<any>(`/followups/${execId}/cancel`, { method: 'POST' }),
+    cancelExecution: (execId: string) => fetcher<never>(`/followups/${execId}/cancel`, { method: 'POST' }),
 
     // Part 12 — truthful per-channel availability used by follow-up dispatch.
     getChannelStatus: () => fetcher<{

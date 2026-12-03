@@ -1,0 +1,133 @@
+{
+  "parent_exit_code": 0,
+  "observed_births": [
+    {
+      "pid": 9468,
+      "birth": 1796280839.452646,
+      "name": "python.exe"
+    },
+    {
+      "pid": 11688,
+      "birth": 1796280840.4359407,
+      "name": "cmd.exe"
+    },
+    {
+      "pid": 15224,
+      "birth": 1796280840.480697,
+      "name": "cmd.exe"
+    },
+    {
+      "pid": 20732,
+      "birth": 1796280841.37988,
+      "name": "node.exe"
+    },
+    {
+      "pid": 13940,
+      "birth": 1796280842.044402,
+      "name": "cmd.exe"
+    },
+    {
+      "pid": 28272,
+      "birth": 1796280842.130264,
+      "name": "node.exe"
+    },
+    {
+      "pid": 30220,
+      "birth": 1796280865.1632776,
+      "name": "cmd.exe"
+    },
+    {
+      "pid": 5780,
+      "birth": 1796280865.3556142,
+      "name": "node.exe"
+    },
+    {
+      "pid": 20956,
+      "birth": 1796280865.5890775,
+      "name": "cmd.exe"
+    },
+    {
+      "pid": 21500,
+      "birth": 1796280865.6138313,
+      "name": "node.exe"
+    },
+    {
+      "pid": 20484,
+      "birth": 1796280866.842744,
+      "name": "cmd.exe"
+    },
+    {
+      "pid": 15356,
+      "birth": 1796280867.0315619,
+      "name": "node.exe"
+    },
+    {
+      "pid": 21316,
+      "birth": 1796280867.2475555,
+      "name": "cmd.exe"
+    },
+    {
+      "pid": 9276,
+      "birth": 1796280867.293477,
+      "name": "node.exe"
+    },
+    {
+      "pid": 21900,
+      "birth": 1796280868.8010995,
+      "name": "node.exe"
+    },
+    {
+      "pid": 15472,
+      "birth": 1796280888.2933185,
+      "name": "node.exe"
+    },
+    {
+      "pid": 30580,
+      "birth": 1796280890.620433,
+      "name": "node.exe"
+    },
+    {
+      "pid": 28376,
+      "birth": 1796280905.2785037,
+      "name": "node.exe"
+    },
+    {
+      "pid": 29968,
+      "birth": 1796280905.291803,
+      "name": "node.exe"
+    },
+    {
+      "pid": 29596,
+      "birth": 1796280933.4829142,
+      "name": "node.exe"
+    },
+    {
+      "pid": 22372,
+      "birth": 1796280933.4947731,
+      "name": "node.exe"
+    },
+    {
+      "pid": 15416,
+      "birth": 1796280937.858172,
+      "name": "node.exe"
+    },
+    {
+      "pid": 23320,
+      "birth": 1796280937.8793328,
+      "name": "node.exe"
+    }
+  ],
+  "surviving_observed_births": [],
+  "source_roots": {
+    "C:\\Users\\aamir\\AppData\\Local\\Temp\\wefylabs-v6-web-rw9utdmj": {
+      "association": "Observed launched descendant cwd",
+      "compared_files": 273,
+      "mismatched_paths": [],
+      "missing_paths": [],
+      "captured_at_unix": 1796280840.604861,
+      "absent_after_parent_exit": true
+    }
+  },
+  "observed_cleanup_verified": true,
+  "limits": "Normal completion and sampled descendants only; not all future descendants, hard-parent recovery or deadline proof."
+}
