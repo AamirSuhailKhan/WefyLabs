@@ -1,0 +1,17 @@
+{
+  "commit_sha": "87cceedd0246e768ac6a37c04ba42629c1238dd6",
+  "source_sha256": "f5cf59f326640a1190979b05c327eefc2080c15c6a1e07354b3444f7a2f26ae8",
+  "run_at_utc": "2026-12-03T07:02:59.583797+00:00",
+  "tests_run": 717,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "successful": true,
+  "child_successful": true,
+  "execution_status": "COMPLETED",
+  "database_backend": "postgresql",
+  "scope": "Current source at child start; real local synthetic rows/HTTP where named and pure helpers; no production/provider calls",
+  "parent_metadata_file": "reengagement-draft-full-v6-20261203-invocation.json",
+  "child_result_received": true,
+  "launcher_exit_code": 0
+}

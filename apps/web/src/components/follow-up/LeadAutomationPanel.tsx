@@ -153,14 +153,14 @@ export function LeadAutomationPanel({ leadId, leadName = 'Lead', initialStatus }
           className="btn-lime px-3 py-1.5 rounded-lg flex items-center gap-1.5 text-[11px] font-bold"
         >
           {isReengaging ? <RefreshCw className="w-3 h-3 animate-spin" /> : <Sparkles className="w-3 h-3" />}
-          <span>Generate AI Re-engagement</span>
+          <span>Generate profile draft</span>
         </button>
       </div>
 
       {reengageDraft && (
         <div className="bg-emerald-50/60 border border-emerald-200 p-3.5 rounded-xl space-y-2 mt-2">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold text-emerald-800 uppercase">Grounded Message Draft</span>
+            <span className="text-[10px] font-bold text-emerald-800 uppercase">Recorded profile draft</span>
             <button onClick={() => setReengageDraft(null)} className="text-gray-400 hover:text-gray-600">
               <X className="w-3.5 h-3.5" />
             </button>
@@ -169,7 +169,7 @@ export function LeadAutomationPanel({ leadId, leadName = 'Lead', initialStatus }
             {reengageDraft.message_body}
           </p>
           <span className="text-[10px] text-gray-500">
-            Draft generated from real CRM facts. Copy to send via WhatsApp or Email.
+            This draft uses recorded contact preferences. Review it and confirm current contact permission before any outreach.
           </span>
         </div>
       )}

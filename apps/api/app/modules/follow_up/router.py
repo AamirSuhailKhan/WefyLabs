@@ -43,7 +43,7 @@ class PrivateFollowupRoute(APIRoute):
         return no_store
 
 
-execution_control_router=APIRouter(route_class=PrivateFollowupRoute)
+private_control_router=APIRouter(route_class=PrivateFollowupRoute)
 
 
 router = APIRouter(prefix="/v1/followups", tags=["AI Follow-Up & Autonomous Nurturing Engine"])
@@ -198,12 +198,12 @@ async def _unavailable_execution_control(execution_id, db, tenant):
     },headers={'Cache-Control':'no-store'})
 
 
-@execution_control_router.post('/{execution_id}/approve',include_in_schema=False,responses={503:{'description':'Unavailable legacy control'}})
+@private_control_router.post('/{execution_id}/approve',include_in_schema=False,responses={503:{'description':'Unavailable legacy control'}})
 async def approve_followup_execution_endpoint(execution_id:str,db:AsyncSession=Depends(get_db),tenant=Depends(get_current_tenant)):
     return await _unavailable_execution_control(execution_id,db,tenant)
 
 
-@execution_control_router.post('/{execution_id}/cancel',include_in_schema=False,responses={503:{'description':'Unavailable legacy control'}})
+@private_control_router.post('/{execution_id}/cancel',include_in_schema=False,responses={503:{'description':'Unavailable legacy control'}})
 async def cancel_followup_execution_endpoint(execution_id:str,db:AsyncSession=Depends(get_db),tenant=Depends(get_current_tenant)):
     return await _unavailable_execution_control(execution_id,db,tenant)
 
@@ -431,36 +431,14 @@ async def reschedule_followup_task_endpoint(
 
 
 # ── AI Grounded Re-engagement Draft ───────────────────────────────────────────
-@router.post("/{lead_id}/reengage")
-async def generate_lead_reengagement_endpoint(
-    lead_id: str,
-    db: AsyncSession = Depends(get_db),
-    current_broker: Broker = Depends(get_current_broker)
-):
-    """
-    Generates a personalized, facts-grounded re-engagement draft for an inactive lead.
-    """
-    service = FollowUpOrchestratorService(db)
-    try:
-        lead_pk = uuid.UUID(str(lead_id))
-    except Exception:
-        lead_pk = lead_id
-
-    stmt = select(Lead).where(Lead.id == lead_pk)
-    res = await db.execute(stmt)
-    lead = res.scalar_one_or_none()
-    if not lead:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"Lead '{lead_id}' not found.")
-
-    draft = await service.reengagement_service.generate_reengagement_draft(
-        lead=lead,
-        days_inactive=14,
-        broker_name=current_broker.name or "your advisor"
-    )
-    return draft
+@private_control_router.post('/{lead_id}/reengage')
+async def generate_lead_reengagement_endpoint(lead_id:str,db:AsyncSession=Depends(get_db),tenant=Depends(get_current_tenant)):
+    """Format a draft from the currently accessible recorded profile only."""
+    lead=await require_lead(db,lead_id,tenant.organization_id,tenant.broker_id)
+    from app.modules.follow_up.ai_reengagement.reengagement_service import ReengagementService
+    return await ReengagementService.generate_reengagement_draft(lead=lead)
 
 
-# ── Permanent Stop Automation ─────────────────────────────────────────────────
 @router.post("/{lead_id}/stop")
 async def stop_lead_followups_endpoint(
     lead_id: str,
@@ -490,4 +468,4 @@ async def get_performance_analytics_endpoint(
 
 router.include_router(task_override_router)
 
-router.include_router(execution_control_router)
+router.include_router(private_control_router)

@@ -1181,16 +1181,12 @@ async def _handle_trigger_reengagement(db: AsyncSession, broker: Broker, args: D
     lead_id = str(args.get("lead_id") or "").strip()
     if not lead_id:
         return {"error": "Missing lead_id"}
-    try:
-        lead_pk = uuid.UUID(lead_id)
-    except Exception:
-        lead_pk = lead_id
-    lead = (await db.execute(select(Lead).where(and_(Lead.id == lead_pk, Lead.broker_id == broker.id)))).scalar_one_or_none()
-    if not lead:
-        return {"error": f"Lead {lead_id} not found in this workspace"}
+    from app.infrastructure.security.lead_read_access import require_lead
+    org_id=await _resolve_broker_org_id(db,broker)
+    lead=await require_lead(db,lead_id,org_id,broker.id)
     service = FollowUpOrchestratorService(db)
     draft = await service.reengagement_service.generate_reengagement_draft(lead=lead, broker_name=broker.name or "your advisor")
-    draft["_citation"] = f"AI Grounded Re-engagement for {lead.name}"
+    draft["_citation"] = "Draft from recorded contact profile; sending permission not established"
     return draft
 
 

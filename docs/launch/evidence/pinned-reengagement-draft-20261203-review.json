@@ -1,0 +1,34 @@
+{
+  "reviewed_at_utc": "2026-12-03T07:10:38.754583+00:00",
+  "label": "pinned-reengagement-draft-20261203",
+  "source_sha256": "f5cf59f326640a1190979b05c327eefc2080c15c6a1e07354b3444f7a2f26ae8",
+  "source_unchanged": true,
+  "current_source_matches": true,
+  "manifest_files": 1370,
+  "current_manifest_files_match": true,
+  "manifest_digest_matches": true,
+  "manifest_count_matches": true,
+  "mismatched_paths": [],
+  "selected_methods": 81,
+  "terminal_subtests_passed": 34,
+  "independent_xml_counts": {
+    "suite_reported_tests": 115,
+    "physical_testcase_elements": 81,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "metadata_physical_count_matches_xml": true,
+  "reported_outcomes_match": true,
+  "selected_method_count_matches_xml": true,
+  "locked_distributions": 108,
+  "pin_mismatches": {},
+  "owned_container_removed": true,
+  "temporary_source_cleanup": "REMOVED",
+  "xml_sha256": "a7a3e05fc35b35f702b34247a720126188d37d82e9768cc31859d3612410d54a",
+  "limits": [
+    "Focused cached dependency environment only; no full backend/shipping image/worker/provider acceptance.",
+    "Suite attributes can include passing subtests; physical XML elements are counted separately."
+  ],
+  "successful_review": true
+}

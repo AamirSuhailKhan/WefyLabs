@@ -1,0 +1,20 @@
+{
+  "execution_status": "COMPLETED",
+  "source_before": {
+    "commit_sha": "87cceedd0246e768ac6a37c04ba42629c1238dd6",
+    "source_sha256": "f5cf59f326640a1190979b05c327eefc2080c15c6a1e07354b3444f7a2f26ae8",
+    "run_at_utc": "2026-12-03T07:08:31.183534+00:00"
+  },
+  "suite": "followup-postgres",
+  "cached_dependency_image_id": "sha256:e79d0547913361538e3bbc9269f1bbcd855f9f7a93161cfb627b7dd8a998fb46",
+  "container_name": "wefylabs-v6-sdk-a86a8965b6f0",
+  "run_id": "a86a8965b6f04af392d83172818ee980",
+  "workspace_label": "d970f47a235fb258",
+  "temporary_source_path": "C:\\Users\\aamir\\AppData\\Local\\Temp\\wefylabs-v6-sdk-y63b99e7",
+  "allowlisted_source_manifest_sha256": "0a0761c2cdbcdd1fba8b9ca06c7e71f5437bb7e58224a845dbd4373faee3fcf2",
+  "allowlisted_source_file_count": 1370,
+  "harness_sha256": "102878bdfbb520fa5f6e03171c4a41ac41f83fcf36f67cda0f80a246d2537540",
+  "scope": "Owned synthetic verification only; no environment/credential values recorded",
+  "result_file": "pinned-reengagement-draft-20261203.json",
+  "owned_container_removed": true
+}

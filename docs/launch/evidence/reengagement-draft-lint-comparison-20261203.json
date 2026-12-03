@@ -1,0 +1,20 @@
+{
+  "apps/api/app/modules/follow_up/router.py": {
+    "baseline_findings": 8,
+    "current_findings": 8,
+    "same_signatures": true,
+    "new_signatures": []
+  },
+  "apps/api/app/modules/follow_up/ai_reengagement/reengagement_service.py": {
+    "baseline_findings": 0,
+    "current_findings": 0,
+    "same_signatures": true,
+    "new_signatures": []
+  },
+  "apps/api/app/modules/copilot/tools/tool_registry.py": {
+    "baseline_findings": 16,
+    "current_findings": 16,
+    "same_signatures": true,
+    "new_signatures": []
+  }
+}
