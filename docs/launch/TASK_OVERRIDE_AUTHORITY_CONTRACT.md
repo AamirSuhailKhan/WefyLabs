@@ -1,0 +1,17 @@
+# Current authority for human task overrides
+
+3 December2026. L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED.
+
+The followup snooze/reschedule APIs previously loaded raw task IDs and committed a due-time change before separately writing activity. Actual PostgreSQL/JWT baseline7methods reports9assertion failure entries/0errors/skips, including foreign mutation through both API mounts, ignored selected nonmember workspace, revoked membership, another agent assignment and a deleted linked contact. Two authorized positive controls pass. All rows are transactional synthetic fixtures; no retained task is changed.
+
+Both routes now use selected TenantContext. The service requires explicit organization plus current actor/member/workspace authority per operation, denies missing principals before SQL, and scopes task lookup to that workspace. Agent must be the effective current task assignee and, when linked, current lead assignee. Deleted/foreign contacts and NULL-workspace tasks are not adopted. Owners/managers can override another current member's scoped task. A preliminary association read permits contact-before-task locking; changed association at the task lock returns409 without a due-time/history mutation.
+
+Task change and activity, including standalone tasks, commit atomically. Controlled before_flush history failure leaves the original due time and no activity after rollback. This is a controlled transaction fault, not an abrupt worker/DB recovery drill. The association-change control also injects a real write inside a test hook; it is not actual concurrent-process evidence. Scoped route wrappers mark successes and HTTP dependency denials no-store, including invalid JWT. No send, enrollment, resume or outbound permission is established.
+
+Repaired7 and expanded17actualPG/HTTP/direct-service methods pass at512d9bfa9c75c8e24192b5b4bfd88add901bb4042c0402b111faf97fdb628a41. Existing positive compatibility fixture now supplies actual workspace membership and the explicit service organization argument. Service retains17and router8preexisting RuffF signatures/no new ones; new audit checks pass. Related and native followup checks pending. No frontend source or new browser/build/a11y proof.
+
+Other followup routes/services, all-path STOP/privacy/default/budget/worker/operator/business/rights, complete import compensation/reversal and current full shipping/backend gates remain OPEN. This bounded repair is not a full followup router or lock-order audit.
+
+All15related Part27followup compatibility cases pass at tracked-snapshotd66a23e2. Independent recomputation from current tracked source matches that digest; its only omitted V6audit file is the then-untracked new authority audit. Full current focused/native source remains512d9bfa; no identical full-snapshot digest is claimed. Owned process/source cleanup verified.69.55test seconds is not a benchmark. Pinned56followup/approval/taskauthority methods now running sequentially.
+
+Final pinned56methods+19terminal subtests pass at512d9bfa with17focused controls; independent XML56physical elements versus75suite outcomes,0failures/errors/skips.108pins/1368current allowlisted hashes match, owned container/source removed and independent review passes. Related15tracked-snapshot cases remain separately identified asd66a23e2 with documented current-byte reconciliation.101row/18column ledger updated; scans/explicit commit next. No frontend/currentfullbackend/worker/provider acceptance; remaining legacy resource endpoints need individual boundary review.

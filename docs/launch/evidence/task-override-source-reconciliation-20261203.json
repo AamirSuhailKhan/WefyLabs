@@ -1,0 +1,15 @@
+{
+  "related_snapshot_source_sha256": "d66a23e208ba712c9922156711b7d4c0d5465ebef5a8c0df46647e847a6e4bee",
+  "recomputed_current_tracked_snapshot_sha256": "d66a23e208ba712c9922156711b7d4c0d5465ebef5a8c0df46647e847a6e4bee",
+  "included_source_files": 1804,
+  "tracked_snapshot_current_match": true,
+  "current_full_working_source": {
+    "commit_sha": "db2fc63e99949d04680935ce33d1b46a506c6782",
+    "source_sha256": "512d9bfa9c75c8e24192b5b4bfd88add901bb4042c0402b111faf97fdb628a41",
+    "run_at_utc": "2026-12-03T06:45:17.409476+00:00"
+  },
+  "audit_files_not_in_related_tracked_snapshot": [
+    "tests/audit/test_v6_task_override_authority.py"
+  ],
+  "scope": "Current bytes reconcile to the related frozen tracked-source identity; new untracked authority audit was not part of that unrelated pytest selection. Separate focused/native checks include it; no shared full-source digest is claimed."
+}

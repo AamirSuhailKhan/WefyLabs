@@ -1,0 +1,42 @@
+{
+  "execution_status": "COMPLETED_WITH_FAILURES",
+  "source_before": {
+    "commit_sha": "db2fc63e99949d04680935ce33d1b46a506c6782",
+    "source_sha256": "d9923e98731ed6dab73bfff8931fc2e9de549bd883050bd5bd9ce9f9e26b9578",
+    "run_at_utc": "2026-12-03T06:39:45.068929+00:00"
+  },
+  "run_id": "a5e6dc7dae474a04a0176a4f140544e5",
+  "requested_pattern": "test_v6_task_override_authority.py",
+  "database_requested": "postgresql",
+  "parent_deadline_seconds": 600,
+  "temporary_workdir": "C:\\Users\\aamir\\AppData\\Local\\Temp\\wefylabs-v6-tests-txfnzpm9",
+  "log_file": "task-override-before-20261203.log",
+  "child_result_file": "task-override-before-20261203.json",
+  "scope": "Current working source; identity recorded before child discovery. Pure helpers and real synthetic cases only; no inherited keys or external sockets.",
+  "exit_code": 1,
+  "parent_timed_out": false,
+  "interrupted": false,
+  "duration_seconds": 22.93,
+  "observed_process_count": 2,
+  "owned_process_cleanup_verified": true,
+  "surviving_owned_pids": [],
+  "resource_observations": {
+    "total_memory_mb": 7975,
+    "minimum_available_memory_mb": 470,
+    "peak_observed_tree_rss_mb": 284,
+    "basis": "Periodic process/system samples; correlation only, not a crash cause or benchmark"
+  },
+  "source_after": {
+    "commit_sha": "db2fc63e99949d04680935ce33d1b46a506c6782",
+    "source_sha256": "d9923e98731ed6dab73bfff8931fc2e9de549bd883050bd5bd9ce9f9e26b9578",
+    "run_at_utc": "2026-12-03T06:40:12.839647+00:00"
+  },
+  "source_changed_during_attempt": false,
+  "exception_type": null,
+  "child_result_received": true,
+  "launcher_exit_code": 1,
+  "child_exit_code": 1,
+  "workdir_cleanup": "REMOVED",
+  "workdir_reference_pids": [],
+  "finished_at_utc": "2026-12-03T06:40:12.839757+00:00"
+}

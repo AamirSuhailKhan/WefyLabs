@@ -1,0 +1,14 @@
+{
+  "apps/api/app/modules/follow_up/service.py": {
+    "baseline_findings": 17,
+    "current_findings": 17,
+    "same_signatures": true,
+    "new_signatures": []
+  },
+  "apps/api/app/modules/follow_up/router.py": {
+    "baseline_findings": 8,
+    "current_findings": 8,
+    "same_signatures": true,
+    "new_signatures": []
+  }
+}

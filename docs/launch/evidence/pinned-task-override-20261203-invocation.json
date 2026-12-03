@@ -1,0 +1,20 @@
+{
+  "execution_status": "COMPLETED",
+  "source_before": {
+    "commit_sha": "db2fc63e99949d04680935ce33d1b46a506c6782",
+    "source_sha256": "512d9bfa9c75c8e24192b5b4bfd88add901bb4042c0402b111faf97fdb628a41",
+    "run_at_utc": "2026-12-03T06:45:18.372207+00:00"
+  },
+  "suite": "followup-postgres",
+  "cached_dependency_image_id": "sha256:e79d0547913361538e3bbc9269f1bbcd855f9f7a93161cfb627b7dd8a998fb46",
+  "container_name": "wefylabs-v6-sdk-35e18d810fde",
+  "run_id": "35e18d810fde496380dba28cf2e50c69",
+  "workspace_label": "d970f47a235fb258",
+  "temporary_source_path": "C:\\Users\\aamir\\AppData\\Local\\Temp\\wefylabs-v6-sdk-lyii6jmj",
+  "allowlisted_source_manifest_sha256": "dddc63f9485009ce4454cea15144b4690d5ac3ea97647bf503fc27449c87020c",
+  "allowlisted_source_file_count": 1368,
+  "harness_sha256": "f89b1414234a0dbb9ab0f0bd83e47a3868aa2ce29f64e438614a678e48f655d7",
+  "scope": "Owned synthetic verification only; no environment/credential values recorded",
+  "result_file": "pinned-task-override-20261203.json",
+  "owned_container_removed": true
+}

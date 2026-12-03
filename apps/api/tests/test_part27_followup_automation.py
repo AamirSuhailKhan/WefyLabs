@@ -299,7 +299,7 @@ async def test_sla_breach_detection(db_session: AsyncSession, test_broker: Broke
 # ─── 5. Human Override (Snooze, Reschedule, Pause, Resume, Stop) ──────────────
 
 @pytest.mark.asyncio
-async def test_human_override_snooze_and_reschedule(db_session: AsyncSession, test_broker: Broker, test_lead: Lead):
+async def test_human_override_snooze_and_reschedule(db_session: AsyncSession, test_broker: Broker, test_lead: Lead, briefing_tenant):
     service = FollowUpOrchestratorService(db_session)
     task = Task(
         id=str(uuid.uuid4()),
@@ -315,7 +315,7 @@ async def test_human_override_snooze_and_reschedule(db_session: AsyncSession, te
 
     # Snooze to 48 hours later
     snooze_target = datetime.now(timezone.utc) + timedelta(hours=48)
-    updated = await service.snooze_task(test_broker.id, task.id, snooze_target, reason="Client traveling")
+    updated = await service.snooze_task(test_broker.id, task.id, snooze_target, reason="Client traveling", organization_id=str(briefing_tenant.id))
     assert updated is not None
 
     # SQLite stores datetimes as naive strings; normalise both sides to

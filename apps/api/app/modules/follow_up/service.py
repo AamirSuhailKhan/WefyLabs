@@ -12,6 +12,7 @@ from typing import Dict, Any, Optional, List
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, update, desc, and_, func
 
+from app.infrastructure.security.lead_read_access import denied, require_lead, require_workspace
 from app.models.lead import Lead
 from app.models.broker import Broker
 from app.models.follow_up_models import (
@@ -512,38 +513,40 @@ class FollowUpOrchestratorService:
         broker_id: uuid.UUID,
         task_id: str,
         snooze_until: datetime,
-        reason: str = "Snoozed by Broker"
+        reason: str = "Snoozed by Broker",
+        *,
+        organization_id=None,
     ) -> Optional[Task]:
-        """
-        Snoozes a task to a later time. Preserves task history and records activity.
-        Ensures automation does not overwrite manual agent adjustments.
-        """
-        stmt = select(Task).where(Task.id == task_id)
-        res = await self.db.execute(stmt)
-        task = res.scalar_one_or_none()
-        if not task:
+        """Apply an authorized override and its history in one transaction."""
+        org_id,actor,role=await require_workspace(self.db,organization_id,broker_id)
+        # Read only the association first, then lock contact before task. Do not
+        # acquire a different contact lock if that association changes meanwhile.
+        reference=await self.db.scalar(select(Task.lead_id).where(Task.id==task_id,
+            Task.organization_id==str(org_id)))
+        if reference is not None:
+            await require_lead(self.db,reference,org_id,actor)
+        task=await self.db.scalar(select(Task).where(Task.id==task_id,Task.organization_id==str(org_id))
+            .with_for_update().execution_options(populate_existing=True))
+        if task is None:
             return None
-
-        old_due = task.due_at
-        task.due_at = snooze_until
-        await self.db.commit()
-        await self.db.refresh(task)
-
-        # Record activity
-        if task.lead_id:
-            act = Activity(
-                organization_id=task.organization_id,
-                actor_id=broker_id,
-                lead_id=task.lead_id,
-                activity_type="task_snoozed",
-                title="Task Snoozed",
-                description=f"Task '{task.title}' snoozed to {snooze_until.isoformat()}. Reason: {reason}",
-                activity_data={"task_id": task.id, "previous_due_at": old_due.isoformat() if old_due else None, "new_due_at": snooze_until.isoformat()}
-            )
-            self.db.add(act)
+        if task.lead_id != reference:
+            raise denied(409,'Task association changed; refresh before applying an override')
+        assigned=task.assigned_broker_id or task.broker_id
+        if role=='agent' and assigned!=actor:
+            raise denied(403,'Task unavailable for this assignment')
+        old_due=task.due_at
+        task.due_at=snooze_until
+        self.db.add(Activity(organization_id=str(org_id),actor_id=actor,lead_id=task.lead_id,
+            activity_type='task_snoozed',title='Task Snoozed',
+            description=f"Task '{task.title}' snoozed to {snooze_until.isoformat()}. Reason: {reason}",
+            activity_data={'task_id':task.id,'previous_due_at':old_due.isoformat() if old_due else None,
+                'new_due_at':snooze_until.isoformat()}))
+        try:
             await self.db.commit()
-
-        logger.info(f"[FollowUpService] Snoozed task {task_id} to {snooze_until.isoformat()}.")
+        except Exception:
+            await self.db.rollback()
+            raise
+        await self.db.refresh(task)
         return task
 
     async def reschedule_task(
@@ -551,10 +554,12 @@ class FollowUpOrchestratorService:
         broker_id: uuid.UUID,
         task_id: str,
         new_due_at: datetime,
-        reason: str = "Rescheduled by Broker"
+        reason: str = "Rescheduled by Broker",
+        *,
+        organization_id=None,
     ) -> Optional[Task]:
-        """Reschedules a task ensuring human override is respected."""
-        return await self.snooze_task(broker_id, task_id, new_due_at, reason=reason)
+        """Use the same current authority and atomic history as snoozing."""
+        return await self.snooze_task(broker_id,task_id,new_due_at,reason=reason,organization_id=organization_id)
 
     # ── Follow-Up Dashboard Summary ───────────────────────────────────────────
     async def get_dashboard_summary(self, broker_id: uuid.UUID, organization_id: str) -> Dict[str, Any]:

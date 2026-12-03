@@ -8,10 +8,11 @@ quiet hours policies, pause/resume controls, and analytics.
 import uuid
 from typing import Dict, Any, List, Optional
 from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi.routing import APIRoute
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, func
 
-from app.dependencies import get_db, get_current_broker
+from app.dependencies import get_db, get_current_broker, get_current_tenant
 from app.models.broker import Broker
 from app.models.lead import Lead
 from app.models.follow_up_models import (
@@ -391,36 +392,54 @@ async def delete_organization_rule_endpoint(
 
 
 # ── Human Override Controls: Snooze & Reschedule ──────────────────────────────
-@router.post("/tasks/{task_id}/snooze")
+class TaskOverrideRoute(APIRoute):
+    """Withhold caching for override results and dependency denials."""
+    def get_route_handler(self):
+        handler=super().get_route_handler()
+        async def no_store(request):
+            try:
+                response=await handler(request)
+            except HTTPException as error:
+                error.headers={**(error.headers or {}),'Cache-Control':'no-store'}
+                raise
+            response.headers['Cache-Control']='no-store'
+            return response
+        return no_store
+
+
+task_override_router=APIRouter(route_class=TaskOverrideRoute)
+
+
+@task_override_router.post("/tasks/{task_id}/snooze")
 async def snooze_followup_task_endpoint(
     task_id: str,
     dto: SnoozeTaskDTO,
     db: AsyncSession = Depends(get_db),
-    current_broker: Broker = Depends(get_current_broker)
+    tenant = Depends(get_current_tenant)
 ):
     """
     Snoozes a follow-up task to a later date/time.
     Guarantees human manual adjustment takes precedence over automated resets.
     """
     service = FollowUpOrchestratorService(db)
-    task = await service.snooze_task(current_broker.id, task_id, dto.snooze_until, dto.reason or "Snoozed by user")
+    task = await service.snooze_task(tenant.broker_id, task_id, dto.snooze_until, dto.reason or "Snoozed by user", organization_id=tenant.organization_id)
     if not task:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"Task '{task_id}' not found.")
+        raise HTTPException(404,'Task unavailable',headers={'Cache-Control':'no-store'})
     return {"status": "snoozed", "task_id": task.id, "due_at": task.due_at.isoformat()}
 
 
-@router.post("/tasks/{task_id}/reschedule")
+@task_override_router.post("/tasks/{task_id}/reschedule")
 async def reschedule_followup_task_endpoint(
     task_id: str,
     dto: RescheduleTaskDTO,
     db: AsyncSession = Depends(get_db),
-    current_broker: Broker = Depends(get_current_broker)
+    tenant = Depends(get_current_tenant)
 ):
     """Reschedules a follow-up task to a new date/time."""
     service = FollowUpOrchestratorService(db)
-    task = await service.reschedule_task(current_broker.id, task_id, dto.new_due_at, dto.reason or "Rescheduled by user")
+    task = await service.reschedule_task(tenant.broker_id, task_id, dto.new_due_at, dto.reason or "Rescheduled by user", organization_id=tenant.organization_id)
     if not task:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"Task '{task_id}' not found.")
+        raise HTTPException(404,'Task unavailable',headers={'Cache-Control':'no-store'})
     return {"status": "rescheduled", "task_id": task.id, "due_at": task.due_at.isoformat()}
 
 
@@ -480,3 +499,6 @@ async def get_performance_analytics_endpoint(
     service = FollowUpOrchestratorService(db)
     org_id = str(current_broker.organization_id or current_broker.id)
     return await service.get_performance_analytics(org_id)
+
+
+router.include_router(task_override_router)
