@@ -1,0 +1,20 @@
+{
+  "execution_status": "COMPLETED",
+  "source_before": {
+    "commit_sha": "7569b85ea1474638bd7472eb005feb83c8a4c4be",
+    "source_sha256": "25e2956018a6ef26468fa642a71fb544f50b34994ac0c6cced838c98ee5a36ee",
+    "run_at_utc": "2026-12-02T18:19:48.786594+00:00"
+  },
+  "suite": "import-postgres",
+  "cached_dependency_image_id": "sha256:e79d0547913361538e3bbc9269f1bbcd855f9f7a93161cfb627b7dd8a998fb46",
+  "container_name": "wefylabs-v6-sdk-2407b81b232e",
+  "run_id": "2407b81b232e42279671d3ec663200c5",
+  "workspace_label": "d970f47a235fb258",
+  "temporary_source_path": "C:\\Users\\aamir\\AppData\\Local\\Temp\\wefylabs-v6-sdk-ybjh0tjc",
+  "allowlisted_source_manifest_sha256": "ce03ad2c5195d37e80ef77582b390af705ff002a87fdb859c5e53a763517d50c",
+  "allowlisted_source_file_count": 1368,
+  "harness_sha256": "0547b5384086817d5907cd2ab05ffa26cae646540fed9f4f1adb8529885f1775",
+  "scope": "Owned synthetic verification only; no environment/credential values recorded",
+  "result_file": "pinned-import-effects-20261202.json",
+  "owned_container_removed": true
+}

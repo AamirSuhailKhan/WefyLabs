@@ -21,6 +21,8 @@ The four screens are Recovery queue, lead/action review, visits/evidence and res
 | Results/export | Select the actual inclusive UTC cohort dates; explain total/eligible/simulated/unknown denominators; request one permitted aggregate artifact with a stable export key | Agent export403; foreign resource404; missing/exhausted finite allowance429. Exact retry returns the recorded artifact; a new key may consume another export unit |
 | Close | Compare persisted rows/outbox/quota/receipts with expected effects; retain redacted proof and exact source/input hashes | Zero unresolved unauthorized effects. A failed UI action, accepted queue or blank dashboard cannot close reconciliation |
 
+For import reconciliation, use the authorized read-only reversal preview to compare recorded contact hashes and the explicitly scoped linked-record counts. A matching contact or zero related counts never authorizes reversal: deleted/missing rows, preexisting identity changes, unlinked notices, external/in-flight work and compensation remain unresolved. See [observation scope](../IMPORT_RELATED_RECORD_OBSERVATIONS_CONTRACT.md). New CSV policyv2 creates no contact-SLA task; preserve earlier receipts and work for review.
+
 Run the neutral five-task comparison only under its [protocol](NEUTRAL_TASK_BENCHMARK.md). Record actual time/click/error/support/cost observations; generator controls are not performance results. Keep every failed/unknown attempt. Separate practice, local simulation and any separately authorized real-provider exercise.
 
 ## Failure handling

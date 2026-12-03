@@ -1,0 +1,13 @@
+# Import related-record observations
+
+2 December 2026. L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED.
+
+A matching contact-column hash does not establish that an import can be reversed: later tasks, activity, messages, shared identities or queued envelopes can exist without changing that hash. The existing preview correctly keeps reversal UNAVAILABLE and full effect review NOT_EVALUATED. This addition is a missing observation capability, not a reproduced authorization bypass.
+
+Implemented bounded observation: fixed counts for named tables associated with currently active imported IDs in the selected workspace, obtained in one SQL statement snapshot after the existing current report authority and original-receipt validation. No raw messages/contact/identity content or related identifiers are returned. Cross-workspace and unrelated associations are excluded; deleted/missing active rows and empty duplicate-only receipts have an explicitly restricted scope. Counts describe current associations, not causal ownership or eligibility for compensation.
+
+Unlinked notifications, preexisting-row mutations/beforeimages, other tables, external/broker queues, in-flight provider work, retention and compensation remain unassessed. No worker fence or cross-statement transactional snapshot is claimed. No task/event/contact mutation, reversal endpoint, historical receipt reclassification or graph-deletion rule is introduced.
+
+Initial8method missing-capability baseline has6failures/1fixture error: an IdentityLink test omitted required link_method. Initial evidence retained; fixture corrected before implementation. Corrected8method baseline has7failures/0errors/skips. Repaired8 and expanded10 pass at25e2956018a6ef26468fa642a71fb544f50b34994ac0c6cced838c98ee5a36ee. Expanded controls include actual message/memory/execution rows, unknown/processed envelopes, exclusion of inconsistent foreign/inactive identity associations and exactly one named-count SQL statement with no INSERT/UPDATE/DELETE. Current import-family/native selection pending. Module/audit/harness scoped RuffF checks pass.
+
+Final current35import-family methods and pinned48methods+67terminal subtests pass same25e29560; independent XML48physical elements versus115suite outcomes,0failures/errors/skips.108pins/1368current allowlisted hashes match, owned container/source removed and independent review passes.100row/18column ledger updated; scans/explicit commit next. No frontend change/redundantbuild/browser or currentfullbackend/worker/provider proof. Next reproduced-risk candidate is followup task override lookup by rawtaskID without current workspace/actor check.
