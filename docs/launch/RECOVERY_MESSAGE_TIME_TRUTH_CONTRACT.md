@@ -1,0 +1,26 @@
+# Recovery recorded message time
+
+4 December 2026. L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED.
+
+recovery_router.lead_view previously copied Lead.last_message_at into last_buyer_reply_at and described priority as oldest buyer reply first. This field has generic writers: customer_intelligence.service records it after both inbound and outbound message creation. A timestamp alone cannot establish a buyer-authored reply, independent identity, inactivity, outreach consent or a next action's eligibility.
+
+The Core queue/detail projection now returns last_recorded_message_at unchanged. Its compatibility field last_buyer_reply_at is null and buyer_reply_evidence is NOT_EVALUATED. That describes this projection's limits; it does not assert that no buyer reply exists. priority_basis is RECORDED_MESSAGE_TIME_ASC_NULLS_FIRST. Existing null-first ascending message-time order, created_at/id tie breakers, pagination and stored rows are preserved. No historical backfill, deletion, scheduling or send is introduced.
+
+RecoveryWorkspace.Contact and QueueScreen render Recorded message time. The queue explains that absent recorded times sort first and that these timestamps do not establish buyer replies or contact permission. Missing time remains Not recorded and does not fall back to creation/update time. Other inbox/reengagement/candidate projections and actual buyer identity/provenance adjudication remain separately scoped.
+
+Three real synthetic PG/JWT queue/detail methods reproduced11assertion failures/0errors before repair. There are no ChannelMessage receipts in the uniquely scoped workspace. Tests verify timestamp/null preservation, unchanged queue order, explicit unevaluated buyer evidence, no-store, persisted data unchanged and0DML during reads. Corrected3methods pass at0092fc5d4eca20a612e8259e3c818eea3808e6ac99bf33c5a17f06b67f16d961. Fixtures roll back inside the populated owned database, not an empty database or real customer environment.
+
+First pinned attempt selected0tests/exit4 because the newly selected audit file was missing from the harness copy list. This is a harness failure, not test success. The copy list now derives from the explicit selected surface list; the original result and verified cleanup are retained. The fresh54-method selection, frontend checks and controlled QueueScreen browser scenario are pending.
+
+The browser scenario will use the actual component with synthetic storage and a mocked API response containing a contradictory legacy buyer-reply date. It must demonstrate that the generic recorded field drives the displayed time and the legacy date is ignored. This is not real auth/API integration, operator testing, manual accessibility, shipping or provider acceptance.
+
+Stage110835fullV6/21847c21 proof predates this projection/UI change. No current full backend, live delivery, buyer verification, shipping/schema/default/worker/callback/STOP/recovery/load/operator/business/rights gate is promoted. Client workspace bootstrap/context/profile work remains OPEN. No external actions are performed.
+
+
+Corrected pinned54selected methods plus87terminal subtests pass0092fc5d,0failures/errors/skips. JUnit54physical testcase elements versus141suite outcomes; independent review verifies Python3.11.18/108pins/1374current hashes/owned container+source removal. Current workspace and profile controls remain covered alongside the3new timestamp methods. Frontend typecheck and tests have exited0; production build still running, so no frontend completion claim yet.
+
+
+Frontend frozena95eeb8753aad4f51b502135d7e1fe99da3fed89ea5ac5385517cb9e727403ad passes typecheck/141specs/production build. The normal-completion observer verifies23sampled process births gone,273compared files matching and temporary source absent. This sampled observation is not universal descendant/deadline recovery proof. User working-copy frontend edits were read only and remain unstaged. Controlled QueueScreen browser now running sequentially; no browser/manual accessibility acceptance claimed yet.
+
+
+4 December 2026 stage111: Recovery preserves generic last_message_at as last_recorded_message_at, leaves buyer reply null/evidence NOT_EVALUATED, and names the unchanged null-first ordering honestly. UI displays Recorded message time and no-reply/no-contact-permission caveat. Baseline3methods11failure entries0errors; repaired3PG/JWT methods and pinned54methods+87subtests pass0092fc5d4eca20a612e8259e3c818eea3808e6ac99bf33c5a17f06b67f16d961. Pinned54physicalXML versus141suite outcomes/108pins/1374current hashes/owned cleanup independently reviewed. First pinned0tests/exit4copy-list failure retained and repaired. Frontenda95eeb87 typecheck/141specs/build pass;23sampled process births/273matching files/Tempabsence verified. Actual QueueScreen controlled browser12checks pass;1440/375screens inspected, contradictory legacy timestamp ignored;13ownedprocessbirths gone/source removed. Synthetic storage/mocked queue only, not real auth/API/manual accessibility/shipping acceptance. Prior835fullV6 is stage11021847c21, not current source. Client workspace selection/stale context/profile and worker/callback/STOP/live, schema/default/shipping/recovery/load/operator/business/rights gates stay OPEN. L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED.

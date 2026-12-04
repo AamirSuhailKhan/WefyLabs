@@ -133,11 +133,12 @@ async def workspaces(page:int=Query(1,ge=1,le=10000),page_size:int=Query(50,ge=1
 def lead_view(lead):
     return {'id':str(lead.id), 'name':lead.name, 'status':lead.status,
         'pipeline_stage':lead.pipeline_stage, 'owner_id':str(lead.broker_id),
-        'last_buyer_reply_at':lead.last_message_at, 'created_at':lead.created_at,
+        'last_recorded_message_at':lead.last_message_at,
+        'last_buyer_reply_at':None, 'buyer_reply_evidence':'NOT_EVALUATED', 'created_at':lead.created_at,
         'updated_at':lead.updated_at, 'source':lead.source,
         'budget_min':lead.budget_min, 'budget_max':lead.budget_max, 'currency':lead.budget_currency,
         'property_type':lead.property_type, 'locations':lead.preferred_locations or [],
-        'readiness':'REVIEW_REQUIRED', 'priority_basis':'OLDEST_RECORDED_BUYER_REPLY_FIRST',
+        'readiness':'REVIEW_REQUIRED', 'priority_basis':'RECORDED_MESSAGE_TIME_ASC_NULLS_FIRST',
         'consent_status':'CHECK_IN_ACTION_REVIEW'}
 
 

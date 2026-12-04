@@ -1,0 +1,41 @@
+{
+  "execution_status": "COMPLETED",
+  "marker": {
+    "workspace": "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state",
+    "run_id": "b1bb02512c94428eb52f17e5343cdfd6"
+  },
+  "temporary_workdir": "C:\\Users\\aamir\\AppData\\Local\\Temp\\wefylabs-v6-ui-e__h6d4v",
+  "scope": "Controlled UI preview, synthetic storage/mocked browser replies; no real API/auth/provider acceptance.",
+  "web_source_before_instrumentation": {
+    "commit_sha": "6438400ccd3e7894cf98d461a5e9293b16b5f609",
+    "source_sha256": "a95eeb8753aad4f51b502135d7e1fe99da3fed89ea5ac5385517cb9e727403ad",
+    "run_at_utc": "2026-12-04T13:09:43.718590+00:00"
+  },
+  "scenario": "recovery_message_time",
+  "component_sha256": {
+    "apps/web/src/components/recovery/RecoveryWorkspace.tsx": "ad239c4b8e6c5e4172a533bf5cca27b22ae1434e578124d7ca00f4042d004414",
+    "apps/web/src/lib/api-client.ts": "fa3f60c624b11fcab127f72d620a2d3f4f66340b9a256770534e46080ce5bec4",
+    "apps/web/src/app/dashboard/recovery/recovery.css": "79f6da3dd47793e7174ddb06ea740629000bdde695136683031c36f91aba9cc4"
+  },
+  "preview_instrumentation": [
+    "Temporary bare root layout and dedicated component page; workspace files unchanged."
+  ],
+  "driver_sha256": "c313ad822271c57c18486a3b35f98e8705fa7ef3f6dffab21be193e894a59b5c",
+  "exit_code": 0,
+  "parent_timed_out": false,
+  "interrupted": false,
+  "duration_seconds": 16.52,
+  "observed_process_count": 13,
+  "owned_process_cleanup_verified": true,
+  "surviving_owned_pids": [],
+  "resource_observations": {
+    "total_memory_mb": 7975,
+    "minimum_available_memory_mb": 338,
+    "peak_observed_tree_rss_mb": 1375,
+    "basis": "Periodic process/system samples; correlation only, not a crash cause or benchmark"
+  },
+  "component_source_unchanged": true,
+  "source_users_after_checks": [],
+  "source_cleanup": "REMOVED",
+  "successful": true
+}

@@ -1,0 +1,20 @@
+{
+  "execution_status": "COMPLETED",
+  "source_before": {
+    "commit_sha": "6438400ccd3e7894cf98d461a5e9293b16b5f609",
+    "source_sha256": "0092fc5d4eca20a612e8259e3c818eea3808e6ac99bf33c5a17f06b67f16d961",
+    "run_at_utc": "2026-12-04T13:06:31.154916+00:00"
+  },
+  "suite": "surface-postgres",
+  "cached_dependency_image_id": "sha256:e79d0547913361538e3bbc9269f1bbcd855f9f7a93161cfb627b7dd8a998fb46",
+  "container_name": "wefylabs-v6-sdk-405f23724245",
+  "run_id": "405f23724245454ca448121ce069c804",
+  "workspace_label": "d970f47a235fb258",
+  "temporary_source_path": "C:\\Users\\aamir\\AppData\\Local\\Temp\\wefylabs-v6-sdk-pk99604z",
+  "allowlisted_source_manifest_sha256": "cf0ba8e88f77b1a367adfc945314721eb0263ea3eb76b4b0de8a639c936c1a2b",
+  "allowlisted_source_file_count": 1374,
+  "harness_sha256": "21ebc88762b12fcd9da29a7e02d66a58faec9246982041cdcc51577ac18fcdd6",
+  "scope": "Owned synthetic verification only; no environment/credential values recorded",
+  "result_file": "pinned-recovery-message-time-fixed-20261204.json",
+  "owned_container_removed": true
+}

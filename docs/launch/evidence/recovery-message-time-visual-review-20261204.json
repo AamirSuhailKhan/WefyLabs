@@ -1,0 +1,12 @@
+{
+  "scope": "Two controlled QueueScreen screenshots visually inspected; synthetic mocked queue only. No full/manual accessibility, auth/API or shipping acceptance.",
+  "successful_visual_review": true,
+  "checks": [
+    "1440px queue recorded/missing time copy readable; contact links and visible keyboard focus",
+    "375px contacts stack; caveat/time labels readable; no clipping or horizontal overflow"
+  ],
+  "screenshots": {
+    "recovery-message-time-browser-20261204-desktop.png": "c12cca5a6a6b7a33465ae9fefb403cc367ad218a3396a66b39dbb41b6a73a6d4",
+    "recovery-message-time-browser-20261204-mobile.png": "b040b8254d0cc5bd533b2d55edc23c01267ce3d49d65a09e90992be7b0a6519d"
+  }
+}

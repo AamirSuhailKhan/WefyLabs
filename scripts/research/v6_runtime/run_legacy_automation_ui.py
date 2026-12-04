@@ -22,7 +22,9 @@ COMPONENTS=['apps/web/src/components/follow-up/LeadAutomationPanel.tsx',
 
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--label',required=True);args=parser.parse_args()
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--label',required=True)
+    parser.add_argument('--scenario',choices=['legacy_automation','recovery_message_time'],default='legacy_automation')
+    args=parser.parse_args()
     if not args.label.replace('-','').replace('_','').isalnum():parser.error('Invalid label')
     output=ROOT/'docs/launch/evidence'
     if list(output.glob(args.label+'*')):parser.error('Use a fresh label; retain prior artifacts')
@@ -38,7 +40,11 @@ def main():
     try:
         source=temp/'source';web,modules,installed=snapshot_web(source)
         metadata['web_source_before_instrumentation']=source_identity(source)
-        metadata['component_sha256']={name:hashlib.sha256((source/name).read_bytes()).hexdigest() for name in COMPONENTS}
+        components=COMPONENTS if args.scenario=='legacy_automation' else [
+            'apps/web/src/components/recovery/RecoveryWorkspace.tsx','apps/web/src/lib/api-client.ts',
+            'apps/web/src/app/dashboard/recovery/recovery.css']
+        metadata['scenario']=args.scenario
+        metadata['component_sha256']={name:hashlib.sha256((source/name).read_bytes()).hexdigest() for name in components}
         (web/'src/app/layout.tsx').write_text("import './globals.css';\nexport default function Layout({children}:{children:React.ReactNode}){return <html lang=\"en\"><body>{children}</body></html>;}\n",encoding='utf-8')
         preview=web/'src/app/v6-control-preview';preview.mkdir()
         preview.joinpath('page.tsx').write_text('''"use client";
@@ -52,10 +58,17 @@ export default function Preview(){const [lead,setLead]=useState('11111111-1111-4
 <button onClick={()=>setToken('other-synthetic-ui-preview-token')}>Change preview session</button></div>
 <LeadAutomationPanel leadId={lead} leadName="Synthetic preview contact"/><FollowUpWorkQueueView/></main>;}
 ''',encoding='utf-8')
+        if args.scenario=='recovery_message_time':
+            preview.joinpath('page.tsx').write_text('''"use client";
+import '@/app/dashboard/recovery/recovery.css';
+import {QueueScreen} from '@/components/recovery/RecoveryWorkspace';
+export default function Preview(){return <QueueScreen/>;}
+''',encoding='utf-8')
         metadata['preview_instrumentation']=['Temporary bare root layout and dedicated component page; workspace files unchanged.']
         with socket.socket() as bound:
             bound.bind(('127.0.0.1',0));port=bound.getsockname()[1]
-        driver=Path(__file__).with_name('check_legacy_automation_ui.mjs')
+        driver=Path(__file__).with_name('check_legacy_automation_ui.mjs' if args.scenario=='legacy_automation'
+            else 'check_recovery_message_time_ui.mjs')
         metadata['driver_sha256']=hashlib.sha256(driver.read_bytes()).hexdigest()
         metadata['execution_status']='RUNNING';destination.write_text(json.dumps(metadata,indent=2)+'\n',encoding='utf-8')
         env=dict(clean_environment(),NEXT_TELEMETRY_DISABLED='1',NEXT_PUBLIC_API_URL=f'http://127.0.0.1:{port}/api/v1',
