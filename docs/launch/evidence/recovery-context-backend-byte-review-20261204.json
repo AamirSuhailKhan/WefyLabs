@@ -1,0 +1,9 @@
+{
+  "successful_byte_review": true,
+  "reference": "pinned-recovery-message-time-fixed-20261204-review.json",
+  "reference_manifest_file": "pinned-recovery-message-time-fixed-20261204-source-manifest.json",
+  "reference_manifest_file_sha256": "69b82937178c80170803a34329c0251a6285bc5292c7c4d0d03630659dc031a4",
+  "manifest_files": 1374,
+  "mismatched_paths": [],
+  "scope": "Previously verified native API/test frozen manifest bytes remain current. The full mixed application source digest changed with frontend edits; no new backend/full-suite execution or shipping/worker acceptance is claimed."
+}

@@ -1,0 +1,118 @@
+{
+  "parent_exit_code": 0,
+  "observed_births": [
+    {
+      "pid": 21792,
+      "birth": 1796406150.1549985,
+      "name": "python.exe"
+    },
+    {
+      "pid": 10892,
+      "birth": 1796406150.9730651,
+      "name": "cmd.exe"
+    },
+    {
+      "pid": 12088,
+      "birth": 1796406151.1706014,
+      "name": "node.exe"
+    },
+    {
+      "pid": 27464,
+      "birth": 1796406151.4621975,
+      "name": "cmd.exe"
+    },
+    {
+      "pid": 23884,
+      "birth": 1796406151.5076084,
+      "name": "node.exe"
+    },
+    {
+      "pid": 30472,
+      "birth": 1796406163.1063697,
+      "name": "cmd.exe"
+    },
+    {
+      "pid": 20528,
+      "birth": 1796406163.2664995,
+      "name": "node.exe"
+    },
+    {
+      "pid": 15168,
+      "birth": 1796406164.4099476,
+      "name": "cmd.exe"
+    },
+    {
+      "pid": 11356,
+      "birth": 1796406164.6660347,
+      "name": "node.exe"
+    },
+    {
+      "pid": 26344,
+      "birth": 1796406164.896279,
+      "name": "cmd.exe"
+    },
+    {
+      "pid": 21816,
+      "birth": 1796406164.9373229,
+      "name": "node.exe"
+    },
+    {
+      "pid": 27812,
+      "birth": 1796406166.1541936,
+      "name": "node.exe"
+    },
+    {
+      "pid": 30392,
+      "birth": 1796406175.5549133,
+      "name": "node.exe"
+    },
+    {
+      "pid": 3776,
+      "birth": 1796406177.3313203,
+      "name": "node.exe"
+    },
+    {
+      "pid": 24204,
+      "birth": 1796406185.5337245,
+      "name": "node.exe"
+    },
+    {
+      "pid": 9476,
+      "birth": 1796406185.5431328,
+      "name": "node.exe"
+    },
+    {
+      "pid": 3748,
+      "birth": 1796406199.121313,
+      "name": "node.exe"
+    },
+    {
+      "pid": 23624,
+      "birth": 1796406199.130063,
+      "name": "node.exe"
+    },
+    {
+      "pid": 18292,
+      "birth": 1796406201.3531988,
+      "name": "node.exe"
+    },
+    {
+      "pid": 30124,
+      "birth": 1796406201.3594985,
+      "name": "node.exe"
+    }
+  ],
+  "surviving_observed_births": [],
+  "source_roots": {
+    "C:\\Users\\aamir\\AppData\\Local\\Temp\\wefylabs-v6-web-191wclvk": {
+      "association": "Observed launched descendant cwd",
+      "compared_files": 275,
+      "mismatched_paths": [],
+      "missing_paths": [],
+      "captured_at_unix": 1796406151.2593637,
+      "absent_after_parent_exit": true
+    }
+  },
+  "observed_cleanup_verified": true,
+  "limits": "Normal completion and sampled descendants only; not all future descendants, hard-parent recovery or deadline proof."
+}

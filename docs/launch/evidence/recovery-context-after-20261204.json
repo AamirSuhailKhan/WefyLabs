@@ -1,0 +1,11 @@
+{
+  "successful": false,
+  "checks": [
+    "same_tab_session_change_removes_old_private_queue",
+    "new_session_does_not_inherit_workspace"
+  ],
+  "check_count": 2,
+  "error": "explicit_choice_before_new_queue",
+  "page_error_count": 0,
+  "scope": "Incomplete controlled UI check."
+}

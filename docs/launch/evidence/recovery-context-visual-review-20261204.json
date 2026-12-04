@@ -1,0 +1,12 @@
+{
+  "successful_visual_review": true,
+  "scope": "Controlled QueueScreen and ResultsScreen browser with synthetic storage and mocked membership/queue/CSV/401 responses. Genuine browser download bytes are synthetic. No full auth/API, operator, manual accessibility or shipping acceptance.",
+  "checks": [
+    "1440px selector and queue show consistent chosen workspace and AGENT role; focus visible",
+    "375px selector, actions and contact rows fit; native option text may abbreviate within control, selected context below is readable"
+  ],
+  "screenshots": {
+    "recovery-context-export-final-20261204-desktop.png": "7e41565967c2834f271b3908c2bdaed434c4883c6203f400ffb86eaeef49b4e7",
+    "recovery-context-export-final-20261204-mobile.png": "4e76c7dda1e4dbd16c21496b245aaa789141a5846ce84e3b1e24df89633a5e34"
+  }
+}

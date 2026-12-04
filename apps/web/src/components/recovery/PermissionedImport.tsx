@@ -1,6 +1,6 @@
 'use client';
 import { useRef, useState } from 'react';
-import { fetcher } from '@/lib/api-client';
+import { recoveryRequest } from '@/lib/recovery-context';
 
 type Preview = { total_rows: number; valid_rows_count: number; duplicate_rows_count: number;
   invalid_rows_count: number; preview_items: { name: string | null; phone: string; email?: string | null; currency?: string | null }[]; validation_errors: string[] };
@@ -14,13 +14,13 @@ export default function PermissionedImport({ onComplete }: { onComplete: () => v
   const batch = useRef({ signature: '', key: '' });
   function change(value: string) { setRaw(value); setPreview(null); setReceipt(null); setError(''); }
   async function inspect(event: React.FormEvent) { event.preventDefault(); setBusy(true); setError(''); setReceipt(null);
-    try { setPreview(await fetcher('/onboarding/import/preview', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: raw })); }
+    try { setPreview(await recoveryRequest('/onboarding/import/preview', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: raw })); }
     catch (error) { setError(error instanceof Error ? error.message : 'CSV preview could not be confirmed.'); }
     finally { setBusy(false); } }
   async function commit() { setBusy(true); setError('');
     const signature = JSON.stringify([raw, filename, note]);
     if (batch.current.signature !== signature) batch.current = { signature, key: crypto.randomUUID() };
-    try { const result = await fetcher<Receipt>('/recovery/imports', { method: 'POST', body: JSON.stringify({ raw_csv: raw, filename, authorized_source: permission, permission_note: note, idempotency_key: batch.current.key }) }); setReceipt(result); onComplete(); }
+    try { const result = await recoveryRequest<Receipt>('/recovery/imports', { method: 'POST', body: JSON.stringify({ raw_csv: raw, filename, authorized_source: permission, permission_note: note, idempotency_key: batch.current.key }) }); setReceipt(result); onComplete(); }
     catch (error) { setError(error instanceof Error ? error.message : 'Import outcome could not be confirmed. Refresh before retrying the same batch.'); }
     finally { setBusy(false); } }
   return <section className="rescue-panel" aria-labelledby="permissioned-import-title"><h2 id="permissioned-import-title">Import a permissioned contact list</h2><p>Import up to 250 rows and 2 MB per batch. Your permission to import records is separate from permission to contact them. This import grants no outreach consent.</p>

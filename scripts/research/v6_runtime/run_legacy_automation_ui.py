@@ -23,7 +23,7 @@ COMPONENTS=['apps/web/src/components/follow-up/LeadAutomationPanel.tsx',
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--label',required=True)
-    parser.add_argument('--scenario',choices=['legacy_automation','recovery_message_time'],default='legacy_automation')
+    parser.add_argument('--scenario',choices=['legacy_automation','recovery_message_time','recovery_context'],default='legacy_automation')
     args=parser.parse_args()
     if not args.label.replace('-','').replace('_','').isalnum():parser.error('Invalid label')
     output=ROOT/'docs/launch/evidence'
@@ -43,6 +43,10 @@ def main():
         components=COMPONENTS if args.scenario=='legacy_automation' else [
             'apps/web/src/components/recovery/RecoveryWorkspace.tsx','apps/web/src/lib/api-client.ts',
             'apps/web/src/app/dashboard/recovery/recovery.css']
+        if args.scenario=='recovery_context':components += [
+            'apps/web/src/components/recovery/RecoveryWorkspaceAccess.tsx',
+            'apps/web/src/components/recovery/PermissionedImport.tsx','apps/web/src/lib/recovery-context.ts',
+            'apps/web/src/app/dashboard/recovery/layout.tsx']
         metadata['scenario']=args.scenario
         metadata['component_sha256']={name:hashlib.sha256((source/name).read_bytes()).hexdigest() for name in components}
         (web/'src/app/layout.tsx').write_text("import './globals.css';\nexport default function Layout({children}:{children:React.ReactNode}){return <html lang=\"en\"><body>{children}</body></html>;}\n",encoding='utf-8')
@@ -64,6 +68,24 @@ import '@/app/dashboard/recovery/recovery.css';
 import {QueueScreen} from '@/components/recovery/RecoveryWorkspace';
 export default function Preview(){return <QueueScreen/>;}
 ''',encoding='utf-8')
+        if args.scenario=='recovery_context':
+            preview.joinpath('page.tsx').write_text('''"use client";
+import '@/app/dashboard/recovery/recovery.css';
+import {QueueScreen,ResultsScreen} from '@/components/recovery/RecoveryWorkspace';
+import RecoveryWorkspaceAccess from '@/components/recovery/RecoveryWorkspaceAccess';
+import {setToken,setOrganizationId,removeToken,fetcher} from '@/lib/api-client';
+import {recoveryRequest} from '@/lib/recovery-context';
+import {useState} from 'react';
+export default function Preview(){const [probe,setProbe]=useState('');const [view,setView]=useState('queue');return <><div className="flex flex-wrap gap-2">
+<button onClick={()=>setToken('other-synthetic-ui-preview-token')}>Change preview session</button>
+<button onClick={()=>setToken('third-synthetic-ui-preview-token')}>Change preview session again</button>
+<button onClick={()=>setOrganizationId('55555555-5555-4555-8555-555555555555')}>Select missing workspace</button>
+<button onClick={()=>{void fetcher('/recovery/queue?q=stale401').catch(()=>{});}}>Start stale request</button>
+<button onClick={()=>{void recoveryRequest<{private:string}>('/recovery/queue?q=stale-success').then(value=>setProbe(value.private)).catch(()=>setProbe('Previous response rejected'));}}>Start stale success</button>
+<button onClick={()=>removeToken()}>Clear preview session</button>
+<button onClick={()=>setView('results')}>Preview results</button><button onClick={()=>setView('queue')}>Preview queue</button>
+<p role="status">{probe}</p></div><RecoveryWorkspaceAccess>{view==='results'?<ResultsScreen/>:<QueueScreen/>}</RecoveryWorkspaceAccess></>;}
+''',encoding='utf-8')
         metadata['preview_instrumentation']=['Temporary bare root layout and dedicated component page; workspace files unchanged.']
         with socket.socket() as bound:
             bound.bind(('127.0.0.1',0));port=bound.getsockname()[1]
@@ -76,7 +98,7 @@ export default function Preview(){return <QueueScreen/>;}
         with (output/(args.label+'.log')).open('w',encoding='utf-8') as log:
             launched=True
             owned=run_owned([shutil.which('node'),str(driver),'--web',str(web),'--port',str(port),
-                '--output',str(output),'--label',args.label],cwd=ROOT,env=env,stdout=log,timeout_seconds=240)
+                '--output',str(output),'--label',args.label,'--scenario',args.scenario],cwd=ROOT,env=env,stdout=log,timeout_seconds=240)
         metadata.update(owned)
         result=json.loads((output/(args.label+'.json')).read_text(encoding='utf-8')) if (output/(args.label+'.json')).exists() else {}
         metadata['component_source_unchanged']=all(hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==value

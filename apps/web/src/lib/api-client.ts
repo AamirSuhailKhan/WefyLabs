@@ -36,17 +36,23 @@ export const getToken = (): string => {
 
 export const setToken = (token: string): void => {
   if (typeof window !== 'undefined') {
+    const previous = getToken();
     localStorage.setItem('wefylabs_token', token);
     localStorage.setItem('beetlelabs_token', token);
+    if (previous !== token) {
+      removeOrganizationId();
+      window.dispatchEvent(new Event('wefylabs:auth_change'));
+    }
   }
 };
 
 export const removeToken = (): void => {
   if (typeof window !== 'undefined') {
+    const previous = getToken();
     localStorage.removeItem('wefylabs_token');
     localStorage.removeItem('beetlelabs_token');
-    localStorage.removeItem('wefylabs_org_id');
-    localStorage.removeItem('beetlelabs_org_id');
+    removeOrganizationId();
+    if (previous) window.dispatchEvent(new Event('wefylabs:auth_change'));
   }
 };
 
@@ -70,8 +76,10 @@ export const setOrganizationId = (orgId: string): void => {
 
 export const removeOrganizationId = (): void => {
   if (typeof window !== 'undefined') {
+    const previous = getOrganizationId();
     localStorage.removeItem('wefylabs_org_id');
     localStorage.removeItem('beetlelabs_org_id');
+    if (previous) window.dispatchEvent(new Event('wefylabs:org_changed'));
   }
 };
 
@@ -216,9 +224,8 @@ export async function fetcher<T>(endpoint: string, options?: RequestInit): Promi
       // Auto-clear stale/expired token on 401 so the user is redirected to login
       if (res.status === 401 && typeof window !== 'undefined') {
         const storedToken = localStorage.getItem('wefylabs_token') || localStorage.getItem('beetlelabs_token');
-        if (storedToken) {
-          localStorage.removeItem('wefylabs_token');
-          localStorage.removeItem('beetlelabs_token');
+        if (storedToken && storedToken === token) {
+          removeToken();
           // Only redirect if not already on auth pages
           const path = window.location.pathname;
           if (!path.startsWith('/login') && !path.startsWith('/register') && !path.startsWith('/auth')) {

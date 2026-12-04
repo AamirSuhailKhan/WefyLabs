@@ -1,9 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { usePathname } from 'next/navigation';
-import { fetcher, getApiBase, getOrganizationId, getToken } from '@/lib/api-client';
+import { getApiBase, getOrganizationId, getToken } from '@/lib/api-client';
+import { recoveryContext, recoveryRequest, requireCurrentRecoveryContext, serverRecoveryContext, subscribeRecoveryContext } from '@/lib/recovery-context';
 import PermissionedImport from './PermissionedImport';
 
 export type Contact = {
@@ -18,7 +19,8 @@ type Detail = { lead: Contact; consent: Record<string, { permitted: boolean; sta
   messages: { id: string; direction: string; body: string; channel: string; status: string; at: string; provider_id: string | null }[];
   proposals: Proposal[]; as_of: string; timeline_partial: boolean; live_external_actions_enabled: boolean; local_simulation_enabled: boolean };
 type Queue = { items: Contact[]; total: number; page: number; page_size: number; as_of: string;
-  workspace: { name: string; role: string }; live_external_actions_enabled: boolean; local_simulation_enabled: boolean; quota_status: string };
+  workspace: { id: string; name: string; role: string }; live_external_actions_enabled: boolean; local_simulation_enabled: boolean; quota_status: string };
+function queueMatchesWorkspace(value: Queue): boolean { return value.workspace?.id === getOrganizationId(); }
 type Visit = { id: string; lead_id: string; title: string; status: string; start_utc: string; end_utc: string;
   customer_timezone: string; buyer_confirmation_status: string; attendance_status: string; calendar_sync_status: string };
 type Results = { cohort_start: string; cohort_end: string; as_of: string; definitions: string;
@@ -31,7 +33,7 @@ type Match = { property_id: string; title: string; price: number; currency: stri
   inventory_verified: boolean; why_matches: string[]; locality: string | null; city: string | null };
 
 async function request<T>(path: string, body?: object, signal?: AbortSignal): Promise<T> {
-  return fetcher<T>(path, { method: body ? 'POST' : 'GET', body: body ? JSON.stringify(body) : undefined,
+  return recoveryRequest<T>(path, { method: body ? 'POST' : 'GET', body: body ? JSON.stringify(body) : undefined,
     cache: 'no-store', signal: signal ?? AbortSignal.timeout(20000) });
 }
 function message(error: unknown): string {
@@ -43,32 +45,34 @@ function message(error: unknown): string {
   if (value.status === 429) return 'The request or plan limit has been reached. Wait and review your workspace limits.';
   return value.message || 'The request could not be confirmed. Refresh the record before retrying an action.';
 }
-export function useRecovery<T>(path: string) {
-  const [data, setData] = useState<T | null>(null);
-  const [error, setError] = useState('');
-  const [loading, setLoading] = useState(true);
+export function useRecovery<T>(path: string, validate?: (value: T) => boolean) {
+  const context = useSyncExternalStore(subscribeRecoveryContext, recoveryContext, serverRecoveryContext);
   const [revision, setRevision] = useState(0);
   const reload = useCallback(() => setRevision(value => value + 1), []);
+  const key = JSON.stringify([context, path, revision]);
+  const [result, setResult] = useState<{ key: string; data: T | null; error: string; loading: boolean }>({ key: '', data: null, error: '', loading: true });
   useEffect(() => {
     const controller = new AbortController();
     let active = true;
-    setData(null); setLoading(true); setError('');
+    if (!context || !getToken() || !getOrganizationId()) {
+      setResult({ key, data: null, error: 'Choose a current workspace before requesting records.', loading: false });
+      return;
+    }
+    setResult({ key, data: null, error: '', loading: true });
     const timer = setTimeout(() => controller.abort(), 20000);
-    request<T>(path, undefined, controller.signal).then(value => { if (active) setData(value); }).catch(error => {
-      if (!active) return;
-      if (!controller.signal.aborted) setError(message(error));
-      else setError('The request timed out. Reconnect and refresh to get current records.');
-    }).finally(() => { clearTimeout(timer); if (active) setLoading(false); });
+    request<T>(path, undefined, controller.signal).then(value => {
+      if (validate && !validate(value)) throw new Error('The workspace response could not be verified. Refresh current memberships.');
+      if (active && context === recoveryContext()) setResult({ key, data: value, error: '', loading: false });
+    }).catch(error => {
+      if (active && context === recoveryContext()) setResult({ key, data: null, error: message(error), loading: false });
+    }).finally(() => clearTimeout(timer));
     return () => { active = false; clearTimeout(timer); controller.abort(); };
-  }, [path, revision]);
+  }, [path, key, context, validate]);
   useEffect(() => {
-    const changed = () => { setData(null); reload(); };
-    window.addEventListener('wefylabs:org_changed', changed);
-    window.addEventListener('storage', changed);
-    window.addEventListener('online', changed);
-    return () => { window.removeEventListener('wefylabs:org_changed', changed); window.removeEventListener('storage', changed); window.removeEventListener('online', changed); };
+    window.addEventListener('online', reload);
+    return () => window.removeEventListener('online', reload);
   }, [reload]);
-  return { data, error, loading, reload };
+  return { data: result.key === key ? result.data : null, error: result.key === key ? result.error : '', loading: result.key !== key || result.loading, reload };
 }
 export function formatTime(value: string | null, zone?: string): string {
   if (!value) return 'Not recorded';
@@ -100,7 +104,7 @@ export function Workspace({ title, eyebrow, children }: { title: string; eyebrow
 export function QueueScreen() {
   const [search, setSearch] = useState(''); const [query, setQuery] = useState(''); const [page, setPage] = useState(1);
   const [importOpen, setImportOpen] = useState(false);
-  const { data, loading, error, reload } = useRecovery<Queue>(`/recovery/queue?q=${encodeURIComponent(query)}&page=${page}`);
+  const { data, loading, error, reload } = useRecovery<Queue>(`/recovery/queue?q=${encodeURIComponent(query)}&page=${page}`, queueMatchesWorkspace);
   return <Workspace title="Every contact has a next step." eyebrow="01 / Owner recovery queue">
     <div className="rescue-toolbar"><form onSubmit={event => { event.preventDefault(); setPage(1); setQuery(search); }}><label htmlFor="recovery-search">Find a contact</label><div className="rescue-input-row"><input id="recovery-search" type="search" value={search} maxLength={100} onChange={event => setSearch(event.target.value)} placeholder="Name or phone" /><button type="submit">Search</button></div></form>
       <div className="rescue-actions"><button className="secondary" aria-expanded={importOpen} onClick={() => setImportOpen(value => !value)}>Import permissioned CSV</button><button className="secondary" onClick={reload}>Refresh</button></div></div>
@@ -201,12 +205,15 @@ export function ResultsScreen() {
   const exportRequest = useRef<{ signature: string; key: string } | null>(null);
   const query = `start=${encodeURIComponent(range.start)}&end=${encodeURIComponent(range.end)}`;
   const { data, loading, error, reload } = useRecovery<Results>(`/recovery/results?${query}`);
-  async function download() { setExporting(true); setExportError(''); try {
+  async function download() { const context = recoveryContext(); setExporting(true); setExportError(''); try {
       const signature = `${getOrganizationId()}:${query}`;
       if (exportRequest.current?.signature !== signature) exportRequest.current = { signature, key: crypto.randomUUID() };
-      const response = await fetch(`${getApiBase()}/recovery/results.csv?${query}`, { credentials: 'include', cache: 'no-store', headers: { Authorization: `Bearer ${getToken()}`, 'X-WefyLabs-Organization-Id': getOrganizationId(), 'Idempotency-Key': exportRequest.current.key } });
+      const response = await fetch(`${getApiBase()}/recovery/results.csv?${query}`, { credentials: 'include', cache: 'no-store', signal: AbortSignal.timeout(20000), headers: { Authorization: `Bearer ${getToken()}`, 'X-WefyLabs-Organization-Id': getOrganizationId(), 'Idempotency-Key': exportRequest.current.key } });
+      if (context !== recoveryContext()) await response.body?.cancel();
+      requireCurrentRecoveryContext(context);
       if (!response.ok) { const body = await response.json().catch(() => null); const error = new Error(typeof body?.detail === 'string' ? body.detail : 'Export unavailable. Refresh your membership and cohort selection.') as Error & { status: number }; error.status = response.status; throw error; }
-      const url = URL.createObjectURL(await response.blob()); const link = document.createElement('a'); link.href = url; link.download = 'recovery-cohort.csv'; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+      const blob = await response.blob(); requireCurrentRecoveryContext(context);
+      const url = URL.createObjectURL(blob); const link = document.createElement('a'); link.href = url; link.download = 'recovery-cohort.csv'; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
       exportRequest.current = null;
     } catch (error) { const value = error as { status?: number; message?: string }; setExportError(value.status === 429 ? value.message || 'Export allowance unavailable. Review your workspace allowance.' : message(error)); } finally { setExporting(false); } }
   const metrics: [string, number | null | undefined, string][] = data ? [

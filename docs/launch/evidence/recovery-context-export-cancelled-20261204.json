@@ -1,0 +1,93 @@
+{
+  "successful": false,
+  "checks": [
+    "same_tab_session_change_removes_old_private_queue",
+    "new_session_does_not_inherit_workspace",
+    "explicit_choice_before_new_queue",
+    "chosen_current_membership_used",
+    "old_private_contact_absent",
+    "membership_refresh_retains_verified_workspace",
+    "completed_previous_workspace_response_rejected",
+    "late_401_cannot_clear_new_session",
+    "late_401_does_not_redirect_new_session",
+    "unknown_cached_workspace_does_not_select_first_membership",
+    "unknown_workspace_hides_previous_records",
+    "empty_membership_cannot_show_private_queue",
+    "unavailable_membership_cannot_show_private_queue",
+    "revoked_membership_cannot_show_private_queue",
+    "membership_pagination_reaches_current_workspace",
+    "mismatched_response_workspace_hides_queue",
+    "matching_response_workspace_recovers",
+    "old_workspace_csv_body_cancelled_without_download"
+  ],
+  "check_count": 18,
+  "error": "locator.selectOption: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('combobox', { name: 'Workspace', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <select id=\"recovery-workspace-choice\">…</select>\u001b[22m\n\u001b[2m  - attempting select option action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m      - did not find some options\u001b[22m\n\u001b[2m    - retrying select option action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and ",
+  "page_error_count": 0,
+  "queue_calls": [
+    {
+      "method": "GET",
+      "org": "33333333-3333-4333-8333-333333333333"
+    },
+    {
+      "method": "GET",
+      "org": "33333333-3333-4333-8333-333333333333"
+    },
+    {
+      "method": "GET",
+      "org": "44444444-4444-4444-8444-444444444444"
+    },
+    {
+      "method": "GET",
+      "org": "44444444-4444-4444-8444-444444444444"
+    },
+    {
+      "method": "GET",
+      "org": "44444444-4444-4444-8444-444444444444"
+    },
+    {
+      "method": "GET",
+      "org": "44444444-4444-4444-8444-444444444444"
+    },
+    {
+      "method": "GET",
+      "org": "44444444-4444-4444-8444-444444444444"
+    },
+    {
+      "method": "GET",
+      "org": "44444444-4444-4444-8444-444444444444"
+    },
+    {
+      "method": "GET",
+      "org": "44444444-4444-4444-8444-444444444444"
+    },
+    {
+      "method": "GET",
+      "org": "44444444-4444-4444-8444-444444444444"
+    },
+    {
+      "method": "GET",
+      "org": "44444444-4444-4444-8444-444444444444"
+    },
+    {
+      "method": "GET",
+      "org": "44444444-4444-4444-8444-444444444444"
+    },
+    {
+      "method": "GET",
+      "org": "44444444-4444-4444-8444-444444444444"
+    },
+    {
+      "method": "GET",
+      "org": "44444444-4444-4444-8444-444444444444"
+    },
+    {
+      "method": "GET",
+      "org": "44444444-4444-4444-8444-444444444444"
+    },
+    {
+      "method": "GET",
+      "org": "44444444-4444-4444-8444-444444444444"
+    }
+  ],
+  "scope": "Incomplete controlled UI check."
+}

@@ -1,0 +1,24 @@
+{
+  "successful": true,
+  "checks": [
+    "same_tab_session_change_removes_old_private_queue",
+    "new_session_does_not_inherit_workspace",
+    "explicit_choice_before_new_queue",
+    "chosen_current_membership_used",
+    "old_private_contact_absent",
+    "membership_refresh_retains_verified_workspace",
+    "keyboard_workspace_selection",
+    "mobile_no_horizontal_overflow",
+    "no_unexpected_api_calls",
+    "no_browser_runtime_errors"
+  ],
+  "check_count": 10,
+  "unexpected_api_calls": 0,
+  "blocked_external_requests": 0,
+  "page_error_count": 0,
+  "screenshots": [
+    "recovery-context-fixed-20261204-desktop.png",
+    "recovery-context-fixed-20261204-mobile.png"
+  ],
+  "scope": "Actual QueueScreen with synthetic browser storage and mocked queue response, including a contradictory legacy reply timestamp. No real API/auth/provider, manual accessibility or shipping acceptance."
+}
