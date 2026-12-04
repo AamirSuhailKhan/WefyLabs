@@ -1,0 +1,23 @@
+{
+  "checks": {
+    "result_completed": true,
+    "source_unchanged": true,
+    "manifest_files_match": true,
+    "manifest_digest_matches": true,
+    "manifest_count_matches": true,
+    "harness_hash_matches": true,
+    "all_http_routes_unaccepted": true,
+    "method_path_count_matches": true,
+    "no_claimed_acceptance_evidence": true,
+    "process_and_source_cleanup": true
+  },
+  "successful_review": true,
+  "mismatched_paths": [],
+  "source_sha256": "5c5fd2fc14b211868b53f2a5e76a3f66b327ba6406840be607e8824611498d82",
+  "scope": "Independent current-byte/count/cleanup consistency review; not application-route authorization or feature acceptance",
+  "clarifications": [
+    "Early inventory scope wording about no database/provider operation describes intended collection work. Imported-module side effects were not traced universally. Lifespan/handlers were not run; clean synthetic environment and Python external socket/DNS denial were used.",
+    "Two non-HTTP contexts have unresolved empty path/endpoint metadata; they are not a complete websocket or mount inventory.",
+    "Module-based candidate categories are preliminary. No module-wide allowlist or runtime activation is approved."
+  ]
+}

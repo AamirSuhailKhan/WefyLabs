@@ -1,0 +1,35 @@
+{
+  "execution_status": "COMPLETED",
+  "source_before": {
+    "commit_sha": "dec94fbd1c5921dfedf0e81329264868d3f7f4b3",
+    "source_sha256": "5c5fd2fc14b211868b53f2a5e76a3f66b327ba6406840be607e8824611498d82",
+    "run_at_utc": "2026-12-04T07:04:43.988233+00:00"
+  },
+  "run_id": "e3820bc0e992455f801731512e57e0a0",
+  "harness_sha256": "b98e71e17ca529daa30e2f2fc5a72030019872f4cde0868a795e49460d61c327",
+  "manifest_sha256": "5d8a7d92b50b968dfb1ce3199e0cb3dbb061a2c7b0a877f4e269213f831d68fa",
+  "manifest_files": 1431,
+  "process": {
+    "exit_code": 0,
+    "parent_timed_out": false,
+    "interrupted": false,
+    "duration_seconds": 10.91,
+    "observed_process_count": 2,
+    "owned_process_cleanup_verified": true,
+    "surviving_owned_pids": [],
+    "resource_observations": {
+      "total_memory_mb": 7975,
+      "minimum_available_memory_mb": 726,
+      "peak_observed_tree_rss_mb": 258,
+      "basis": "Periodic process/system samples; correlation only, not a crash cause or benchmark"
+    }
+  },
+  "source_after": {
+    "commit_sha": "dec94fbd1c5921dfedf0e81329264868d3f7f4b3",
+    "source_sha256": "5c5fd2fc14b211868b53f2a5e76a3f66b327ba6406840be607e8824611498d82",
+    "run_at_utc": "2026-12-04T07:04:58.303988+00:00"
+  },
+  "temporary_source_cleanup": "REMOVED",
+  "source_cleanup_processes": [],
+  "successful": true
+}

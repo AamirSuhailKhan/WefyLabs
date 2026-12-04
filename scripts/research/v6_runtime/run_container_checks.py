@@ -50,6 +50,7 @@ FOLLOWUP_TEST_NAMES=['test_v6_legacy_followup_preflight.py','test_v6_legacy_disp
     'test_v6_lifecycle_transition_truth.py','test_v6_legacy_automation_availability.py','test_v6_legacy_contact_control_authority.py',
     'test_v6_consent.py','test_v6_send_fence.py','test_v6_copilot_followup_task_authority.py']
 FOLLOWUP_POSTGRES_TESTS=['/verification/source/tests/audit/'+name for name in FOLLOWUP_TEST_NAMES]
+SURFACE_TESTS=['/verification/source/tests/audit/test_v6_release_surface.py']
 POSTGRES_SUITES={'unit-postgres','predictive-postgres','contact-postgres','global-postgres','import-postgres','followup-postgres'}
 OUT=ROOT/'docs/launch/evidence'
 
@@ -127,6 +128,7 @@ def freeze(destination,suite='sdk'):
     if suite=='global-postgres':names+=['tests/audit/'+name for name in GLOBAL_TEST_NAMES]
     if suite=='import-postgres':names+=['tests/audit/'+name for name in IMPORT_TEST_NAMES]
     if suite=='followup-postgres':names+=['tests/audit/'+name for name in FOLLOWUP_TEST_NAMES]
+    if suite=='surface':names+=['tests/audit/test_v6_release_surface.py']
     manifest={}
     for name in sorted(set(names)):
         original=ROOT/name
@@ -203,7 +205,8 @@ def child(suite_name):
             else CONTACT_POSTGRES_TESTS if suite_name=='contact-postgres'
             else GLOBAL_POSTGRES_TESTS if suite_name=='global-postgres'
             else IMPORT_POSTGRES_TESTS if suite_name=='import-postgres'
-            else FOLLOWUP_POSTGRES_TESTS if suite_name=='followup-postgres' else [])
+            else FOLLOWUP_POSTGRES_TESTS if suite_name=='followup-postgres'
+            else SURFACE_TESTS if suite_name=='surface' else [])
         xml_path='/verification-results/checks.xml'
         arguments=['-q','-p','no:cacheprovider','--tb=short','--timeout=45','--junitxml='+xml_path]
         if suite_name=='sdk':arguments+=['-k','not test_complete_safe_live_inference_path_when_authorized']
@@ -229,7 +232,7 @@ def child(suite_name):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--child',action='store_true');parser.add_argument('--label',default='pinned-sdk-offline')
-    parser.add_argument('--suite',choices=['sdk','inventory','backend','unit-postgres','predictive-postgres','contact-postgres','global-postgres','import-postgres','followup-postgres'],default='sdk')
+    parser.add_argument('--suite',choices=['sdk','inventory','backend','unit-postgres','predictive-postgres','contact-postgres','global-postgres','import-postgres','followup-postgres','surface'],default='sdk')
     args=parser.parse_args()
     if args.child:return child(args.suite)
     if not args.label.replace('-','').replace('_','').isalnum():parser.error('Invalid label')

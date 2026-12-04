@@ -1,0 +1,20 @@
+{
+  "execution_status": "COMPLETED",
+  "source_before": {
+    "commit_sha": "dec94fbd1c5921dfedf0e81329264868d3f7f4b3",
+    "source_sha256": "5c5fd2fc14b211868b53f2a5e76a3f66b327ba6406840be607e8824611498d82",
+    "run_at_utc": "2026-12-03T16:07:16.693851+00:00"
+  },
+  "suite": "surface",
+  "cached_dependency_image_id": "sha256:e79d0547913361538e3bbc9269f1bbcd855f9f7a93161cfb627b7dd8a998fb46",
+  "container_name": "wefylabs-v6-sdk-8079f329139f",
+  "run_id": "8079f329139f416d9c4f7affcbfbf255",
+  "workspace_label": "d970f47a235fb258",
+  "temporary_source_path": "C:\\Users\\aamir\\AppData\\Local\\Temp\\wefylabs-v6-sdk-nwz6lakg",
+  "allowlisted_source_manifest_sha256": "20d7a1d441c2d80369626269d069691c41e62c65886eeaa7dee9223b7cdc7af5",
+  "allowlisted_source_file_count": 1363,
+  "harness_sha256": "14334c90995a319be2d3b1f0ca5258ee5e3b4d482c24e87c1b13ab33c6de88a6",
+  "scope": "Owned synthetic verification only; no environment/credential values recorded",
+  "result_file": "pinned-release-surface-20261203.json",
+  "owned_container_removed": true
+}

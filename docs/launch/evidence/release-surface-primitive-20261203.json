@@ -1,0 +1,17 @@
+{
+  "commit_sha": "dec94fbd1c5921dfedf0e81329264868d3f7f4b3",
+  "source_sha256": "6b2ecf980493645d711cecefd85414a760e1ab545e7f2989fb0d330a6248eb31",
+  "run_at_utc": "2026-12-03T16:05:54.295194+00:00",
+  "tests_run": 12,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "successful": true,
+  "child_successful": true,
+  "execution_status": "COMPLETED",
+  "database_backend": "sqlite",
+  "scope": "Current source at child start; real local synthetic rows/HTTP where named and pure helpers; no production/provider calls",
+  "parent_metadata_file": "release-surface-primitive-20261203-invocation.json",
+  "child_result_received": true,
+  "launcher_exit_code": 0
+}
