@@ -73,7 +73,7 @@ export default function Preview(){return <QueueScreen/>;}
 import '@/app/dashboard/recovery/recovery.css';
 import {QueueScreen,ResultsScreen} from '@/components/recovery/RecoveryWorkspace';
 import RecoveryWorkspaceAccess from '@/components/recovery/RecoveryWorkspaceAccess';
-import {setToken,setOrganizationId,removeToken,fetcher} from '@/lib/api-client';
+import {api,setToken,setOrganizationId,removeToken,fetcher} from '@/lib/api-client';
 import {recoveryRequest} from '@/lib/recovery-context';
 import {useState} from 'react';
 export default function Preview(){const [probe,setProbe]=useState('');const [view,setView]=useState('queue');return <><div className="flex flex-wrap gap-2">
@@ -83,6 +83,7 @@ export default function Preview(){const [probe,setProbe]=useState('');const [vie
 <button onClick={()=>{void fetcher('/recovery/queue?q=stale401').catch(()=>{});}}>Start stale request</button>
 <button onClick={()=>{void recoveryRequest<{private:string}>('/recovery/queue?q=stale-success').then(value=>setProbe(value.private)).catch(()=>setProbe('Previous response rejected'));}}>Start stale success</button>
 <button onClick={()=>removeToken()}>Clear preview session</button>
+<button onClick={()=>{void api.auth.logout();}}>Start logout request</button>
 <button onClick={()=>setView('results')}>Preview results</button><button onClick={()=>setView('queue')}>Preview queue</button>
 <p role="status">{probe}</p></div><RecoveryWorkspaceAccess>{view==='results'?<ResultsScreen/>:<QueueScreen/>}</RecoveryWorkspaceAccess></>;}
 ''',encoding='utf-8')

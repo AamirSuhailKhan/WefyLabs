@@ -434,17 +434,14 @@ export const api = {
     },
 
     logout: async () => {
+      const token = getToken();
       try {
         await fetcher<{ success: boolean }>('/auth/logout', { method: 'POST' });
       } catch {
         // Clear local credentials even when the API cannot be reached. The
         // server-side revocation result is then unavailable until token expiry.
       } finally {
-        removeToken();
-        removeOrganizationId();
-        if (typeof window !== 'undefined') {
-          window.dispatchEvent(new CustomEvent('wefylabs:org_changed', { detail: { organizationId: null } }));
-        }
+        if (getToken() === token) removeToken();
       }
     }
   },

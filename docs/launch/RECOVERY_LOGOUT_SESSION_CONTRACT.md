@@ -1,0 +1,14 @@
+# Logout completion belongs to its originating session
+
+4 December 2026. L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED.
+
+api.auth.logout previously cleared local credentials unconditionally after its request settled. A delayed response from an old session could remove a newer token and workspace selection. A controlled browser using the actual helper and mocked logout response reproduced this:21earlier checks passed, then late_logout_cannot_clear_new_session failed. No actual account or backend revocation is claimed.
+
+The helper now captures its originating token and clears local credentials only while that same token remains current. Shared removeToken already clears workspace storage and emits the canonical session event. A failed or unreachable current-session logout still clears local state; server-side revocation then remains unconfirmed until token expiry. This guard does not reverse a server operation or establish a universal session-revocation policy.
+
+Corrected26controlled browser conditions pass, including delayed previous-session logout preserving the newer token, current-session logout clearing both token aliases/private view, and existing current membership/context/CSV checks. All authentication/membership/queue/CSV responses are synthetic mocks. Genuine current-context browser download bytes and removal are verified; owned process/source cleanup and current component-byte comparison pass. Frontend typecheck/spec verification is pending. Previous production build evidence remains at the stage112 source; no redundant production build is claimed for this three-line identity guard.
+
+Production frontend profile/global providers/navigation, real local auth/API journey, backend revocation, worker/callback/STOP/live and shipping/schema/default/recovery/load/operator/business/rights gates remain OPEN. No external account, message, deployment or payment action occurs.
+
+
+4 December 2026 stage113: api.auth.logout clears local credentials only while its originating token remains current. Baseline controlled browser passed21conditions then reproduced late old-session logout removing a newer token; repaired26conditions pass, including current-session logout and prior membership/context/CSV checks. Actual helper/components with mocked auth/membership/queue/CSV replies; no real backend revocation claim. Browser download bytes/removal and owned process/source cleanup verified. Frozenfrontend73927e5f3dd16d152951ec51153f18ebfeab2c915a8b9338de69b55b8be4e155 typecheck/141specs pass; prior production build remains stage112daadd777. No redundant build/new visual claim for this identity guard. Production frontend profile/global providers/navigation/remote fonts, real auth/API journey and worker/callback/STOP/live/shipping/schema/default/recovery/load/operator/business/rights gates remain OPEN. L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED.

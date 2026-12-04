@@ -15,6 +15,7 @@ const otherOrg='44444444-4444-4444-8444-444444444444',contextScenario=args['--sc
 const checks=[],pageErrors=[],calls=[];
 let browser,result,unexpected=0,blockedExternal=0;
 let membershipMode='normal',queueMode='normal',releaseStale401,releaseStaleSuccess,releaseCsv,csvMode='defer',csvFulfilled=false;
+let releaseLogout,logoutMode='defer';
 const downloads=[],downloadPaths=[],csvBody='contacts,recorded_attempts\n2,0\n';
 const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const check=(name,condition)=>{assert.ok(condition,name);checks.push(name);console.log('PASS '+name);};
@@ -39,6 +40,10 @@ try{
     const url=new URL(route.request().url());
     if(!['127.0.0.1','localhost'].includes(url.hostname)){blockedExternal++;return route.abort();}
     if(url.pathname.startsWith('/api/v1/')){
+      if(contextScenario&&url.pathname==='/api/v1/auth/logout'){
+        if(logoutMode==='defer')await new Promise(resolve=>{releaseLogout=resolve;});
+        return route.fulfill({status:200,json:{success:true},headers:{'cache-control':'no-store'}});
+      }
       if(contextScenario&&url.pathname==='/api/v1/recovery/results.csv'){
         console.log('STEP CSV request intercepted');
         if(csvMode==='defer')await new Promise(resolve=>{releaseCsv=resolve;});
@@ -169,8 +174,19 @@ try{
     await page.screenshot({path:path.join(output,label+'-desktop.png'),fullPage:true,animations:'disabled'});
     await page.setViewportSize({width:375,height:1000});check('mobile_no_horizontal_overflow',await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     await page.screenshot({path:path.join(output,label+'-mobile.png'),fullPage:true,animations:'disabled'});
-    await page.getByRole('button',{name:'Clear preview session',exact:true}).click();
+    await page.getByRole('button',{name:'Start logout request',exact:true}).click();
+    await until(()=>Boolean(releaseLogout),15000);
+    await page.getByRole('button',{name:'Change preview session',exact:true}).click();
+    const oldLogout=page.waitForResponse(response=>new URL(response.url()).pathname==='/api/v1/auth/logout');
+    releaseLogout();await(await oldLogout).finished();
+    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+    check('late_logout_cannot_clear_new_session',await page.evaluate(()=>localStorage.getItem('wefylabs_token')==='other-synthetic-ui-preview-token'));
+    await page.getByRole('combobox',{name:'Workspace',exact:true}).selectOption(otherOrg);
+    await page.getByRole('button',{name:'Open workspace',exact:true}).click();
+    await page.getByRole('heading',{name:'Synthetic second workspace contact',exact:true}).waitFor();
+    logoutMode='immediate';await page.getByRole('button',{name:'Start logout request',exact:true}).click();
     await page.getByRole('heading',{name:'Sign in to Recovery',exact:true}).waitFor();
+    check('current_session_logout_still_clears_credentials',await page.evaluate(()=>!localStorage.getItem('wefylabs_token')&&!localStorage.getItem('beetlelabs_token')));
     check('logout_removes_private_records_and_workspace',await page.getByRole('heading',{name:'Synthetic second workspace contact',exact:true}).count()===0&&await page.evaluate(()=>!localStorage.getItem('wefylabs_org_id')));
   }else{
   const known=page.getByRole('article').filter({has:page.getByRole('heading',{name:'Synthetic recorded time',exact:true})});
@@ -192,6 +208,6 @@ try{
   result={successful:true,checks,check_count:checks.length,unexpected_api_calls:unexpected,blocked_external_requests:blockedExternal,page_error_count:pageErrors.length,
     screenshots:[label+'-desktop.png',label+'-mobile.png'],scope:'Actual QueueScreen with synthetic browser storage and mocked queue response, including a contradictory legacy reply timestamp. No real API/auth/provider, manual accessibility or shipping acceptance.'};
 }catch(error){result={successful:false,checks,check_count:checks.length,error:String(error.message).slice(0,500),page_error_count:pageErrors.length,queue_calls:calls,scope:'Incomplete controlled UI check.'};console.log('FAIL '+result.error);await fs.writeFile(path.join(output,label+'.json'),JSON.stringify(result,null,2)+'\n');}
-finally{if(releaseStale401)releaseStale401();if(releaseStaleSuccess)releaseStaleSuccess();if(releaseCsv)releaseCsv();try{if(browser)await deadline(browser.close(),'Browser close',10000);}catch(error){result={...result,successful:false,error:String(error.message)};}finally{server.kill();}}
+finally{if(releaseStale401)releaseStale401();if(releaseStaleSuccess)releaseStaleSuccess();if(releaseCsv)releaseCsv();if(releaseLogout)releaseLogout();try{if(browser)await deadline(browser.close(),'Browser close',10000);}catch(error){result={...result,successful:false,error:String(error.message)};}finally{server.kill();}}
 if(downloadPaths.length){let absent=true;for(const file of downloadPaths){try{await fs.access(file);absent=false;}catch(error){if(error.code!=='ENOENT')absent=false;}}result.browser_download_files_removed=absent;if(!absent){result.successful=false;result.error='Browser download cleanup unverified';}}
 await fs.writeFile(path.join(output,label+'.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify({successful:result.successful,check_count:result.check_count}));process.exitCode=result.successful?0:1;
