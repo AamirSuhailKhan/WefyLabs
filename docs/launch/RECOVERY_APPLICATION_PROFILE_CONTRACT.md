@@ -1,3 +1,5 @@
+Current stage110 update: preview has28bindings including authenticated workspace discovery. Core current actor/member/role guards are repaired; client context/profile and worker/callback/live acceptance remain OPEN. See [workspace authority contract](RECOVERY_WORKSPACE_AUTHORITY_CONTRACT.md). Earlier27-binding and pending entries below are historical stage109 records.
+
 # Restricted Recovery preview application profile
 
 4 December 2026. L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED.

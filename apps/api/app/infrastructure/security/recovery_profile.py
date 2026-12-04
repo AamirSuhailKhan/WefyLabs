@@ -39,6 +39,7 @@ def recovery_preview_operations(api_prefix='/api/v1'):
         ('POST','/auth/login','app.modules.auth.router.login'),
         ('GET','/auth/me','app.modules.auth.router.get_me'),
         ('POST','/auth/logout','app.modules.auth.router.logout'),
+        ('GET','/recovery/workspaces','app.modules.follow_up.recovery_router.workspaces'),
         ('POST','/recovery/imports','app.modules.follow_up.recovery_router.permissioned_import'),
         ('GET','/recovery/imports/{batch_id}/reversal-preview','app.modules.follow_up.recovery_router.import_reversal_preview'),
         ('GET','/recovery/queue','app.modules.follow_up.recovery_router.queue'),

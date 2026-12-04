@@ -79,7 +79,7 @@ def collect(source,output):
         'scope':'Frozen imported HTTP registry/dependencies; lifespan and handlers not run; Python external socket/DNS denial',
         'limits':['Candidate classification is not safety, authorization, functionality or shipping acceptance.',
             'All shipping_accepted values remain false; profile inclusion is not live release acceptance.',
-            'This inventory records the selected app profile; it does not install or certify the gate.',
+            'The selected profile is installed during isolated app import; registry extraction does not certify gate behavior.',
             'Imported-module side effects are not universally traced.',
             'Dependency names do not prove current membership/resource authority.',
             'Representative URL overlaps do not prove routing for every parameter value, method or middleware.',
@@ -141,7 +141,7 @@ def main():
             result=json.loads(target.read_text(encoding='utf-8'));result.update(state)
             target.write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
     print(json.dumps({'successful':state['successful'],'metadata':invocation.name,
-        'scope':'Candidate inventory only; no routes activated or shipping acceptance'}))
+        'scope':'Frozen app registry with selected profile installed; no server, deployment or shipping acceptance'}))
     return 0 if state['successful'] else 1
 
 

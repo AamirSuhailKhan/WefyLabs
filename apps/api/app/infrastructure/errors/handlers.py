@@ -13,6 +13,7 @@ def register_exception_handlers(app: FastAPI) -> None:
         request_id = getattr(request.state, "request_id", "unknown")
         return JSONResponse(
             status_code=exc.status_code,
+            headers={'Cache-Control':'no-store'},
             content={
                 "error": {
                     "code": exc.code,
@@ -28,16 +29,15 @@ def register_exception_handlers(app: FastAPI) -> None:
     @app.exception_handler(RequestValidationError)
     async def validation_exception_handler(request: Request, exc: RequestValidationError):
         request_id = getattr(request.state, "request_id", "unknown")
-        # Sanitize errors to ensure all context objects (e.g., ValueError) are stringified
+        # Retain actionable field/type messages without echoing private inputs or contexts.
         sanitized_errors = []
         for err in exc.errors():
-            clean_err = dict(err)
-            if "ctx" in clean_err and isinstance(clean_err["ctx"], dict):
-                clean_err["ctx"] = {k: str(v) for k, v in clean_err["ctx"].items()}
+            clean_err = {key:value for key,value in err.items() if key not in {'input','ctx'}}
             sanitized_errors.append(clean_err)
 
         return JSONResponse(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            headers={'Cache-Control':'no-store'},
             content={
                 "error": {
                     "code": "VALIDATION_ERROR",
@@ -69,7 +69,7 @@ def register_exception_handlers(app: FastAPI) -> None:
 
         return JSONResponse(
             status_code=exc.status_code,
-            headers=exc.headers,
+            headers={**(exc.headers or {}),'Cache-Control':'no-store'},
             content={
                 "error": {
                     "code": code,

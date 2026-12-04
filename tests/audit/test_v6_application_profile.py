@@ -137,7 +137,7 @@ class ApplicationProfilePolicyTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(result.returncode,0,result.stdout[-1500:]+result.stderr[-1500:])
                 markers=[x for x in result.stdout.splitlines() if x.startswith('PROFILE_RESULT=')]
                 self.assertEqual(len(markers),1)
-                self.assertEqual(json.loads(markers[0].split('=',1)[1]),{'profile':RECOVERY_PREVIEW,'operations':27})
+                self.assertEqual(json.loads(markers[0].split('=',1)[1]),{'profile':RECOVERY_PREVIEW,'operations':28})
 
     async def test_preview_does_not_require_unused_connector_accounts(self):
         settings=preview_settings()

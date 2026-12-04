@@ -1,0 +1,26 @@
+{
+  "checks": {
+    "completed": true,
+    "source_unchanged": true,
+    "current_source_matches": true,
+    "current_manifest_matches": true,
+    "manifest_count": true,
+    "manifest_digest": true,
+    "current_harness": true,
+    "active_preview": true,
+    "exact_bindings": true,
+    "no_included_representative_shadow": true,
+    "all_release_acceptance_open": true,
+    "http_count": true,
+    "owned_cleanup": true
+  },
+  "successful_review": true,
+  "manifest_files": 1434,
+  "mismatched_paths": [],
+  "source_sha256": "21847c21745017bbbf3467cb05526a69a9dae30be6814c5f22d864e34f4165af",
+  "scope": "Current bytes/count/profile-binding/cleanup consistency only; no handler, worker or shipping acceptance.",
+  "limits": [
+    "The selected profile is installed during isolated app import; no server, lifespan or handler runs.",
+    "Imported-module side effects are not universally traced; representative shadows are not exhaustive."
+  ]
+}

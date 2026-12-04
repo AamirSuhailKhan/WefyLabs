@@ -1,0 +1,17 @@
+{
+  "commit_sha": "aefd98c231c5d5139de415923e63d9848b10807a",
+  "source_sha256": "21847c21745017bbbf3467cb05526a69a9dae30be6814c5f22d864e34f4165af",
+  "run_at_utc": "2026-12-04T12:51:57.043903+00:00",
+  "tests_run": 35,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "successful": true,
+  "child_successful": true,
+  "execution_status": "COMPLETED",
+  "database_backend": "postgresql",
+  "scope": "Current source at child start; real local synthetic rows/HTTP where named and pure helpers; no production/provider calls",
+  "parent_metadata_file": "recovery-workspace-import-regression-20261204-invocation.json",
+  "child_result_received": true,
+  "launcher_exit_code": 0
+}

@@ -1,0 +1,17 @@
+{
+  "commit_sha": "aefd98c231c5d5139de415923e63d9848b10807a",
+  "source_sha256": "d69e0b99f4889a651fc152ee8de0cffb4e521e763449983d5bc992c64d13784a",
+  "run_at_utc": "2026-12-04T08:07:11.878903+00:00",
+  "tests_run": 10,
+  "failures": 2,
+  "errors": 0,
+  "skipped": 0,
+  "successful": false,
+  "child_successful": false,
+  "execution_status": "COMPLETED_WITH_FAILURES",
+  "database_backend": "postgresql",
+  "scope": "Current source at child start; real local synthetic rows/HTTP where named and pure helpers; no production/provider calls",
+  "parent_metadata_file": "recovery-workspace-after-20261204-invocation.json",
+  "child_result_received": true,
+  "launcher_exit_code": 1
+}

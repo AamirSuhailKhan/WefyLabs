@@ -16,11 +16,12 @@ from app.modules.sales_action.approval_store import POLICY_VERSION
 from sqlalchemy import String, cast, func, or_, select
 
 from app.config import settings
-from app.dependencies import get_current_tenant, get_db
+from app.dependencies import TenantContext, get_current_broker, get_current_tenant, get_db
+from app.infrastructure.security.private_route import PrivateRoute
+from app.modules.follow_up.workspace_access import current_workspace, list_current_workspaces
 from app.models.calendar_models import SchedulingMeeting, VisitEvidence
 from app.models.communication_models import ChannelMessage
 from app.models.lead import Lead
-from app.models.organization import Organization
 from app.modules.autonomous_loop.phase2c_durable_models import PilotApprovalItem
 from app.modules.onboarding.csv_import_service import sanitize_csv_cell
 from app.modules.sales_action.guards.consent_guard import ConsentGuard
@@ -29,7 +30,7 @@ from app.modules.follow_up.import_lineage import ImportLineageService
 from app.modules.revenue_intelligence.access import require_report
 from app.core.domain.import_policy import CSV_IMPORT_POLICY_VERSION
 
-router = APIRouter(prefix='/recovery', tags=['Supervised recovery'])
+router = APIRouter(prefix='/recovery', tags=['Supervised recovery'],route_class=PrivateRoute)
 MANAGERS = {'OWNER', 'ADMIN', 'MANAGER'}
 
 
@@ -43,7 +44,7 @@ class PermissionedCsvRequest(BaseModel):
 
 @router.post('/imports')
 async def permissioned_import(payload:PermissionedCsvRequest,db=Depends(get_db),tenant=Depends(get_current_tenant)):
-    await active_workspace(db,tenant)
+    _,tenant=await active_workspace(db,tenant,exclusive=True)
     if tenant.role.upper() not in MANAGERS:
         raise HTTPException(403,'An owner, admin or manager must attest import permissions.')
     from app.models.ingestion_models import LeadImportBatch
@@ -53,9 +54,7 @@ async def permissioned_import(payload:PermissionedCsvRequest,db=Depends(get_db),
     from app.modules.onboarding.dto import CsvImportCommitDTO
     from app.modules.sales_action.approval_store import fingerprint
     org_id=uuid.UUID(tenant.organization_id)
-    await db.scalar(select(Organization).where(Organization.id == org_id).with_for_update())
-    # Acquire current actor/member locks after the workspace's exclusive import
-    # lock, so concurrent imports do not both upgrade a shared workspace lock.
+    # active_workspace obtained the exclusive import lock before member locks.
     await require_report(db,org_id,tenant.broker_id)
     batch_id=str(uuid.uuid5(uuid.NAMESPACE_URL,f'recovery-import:{org_id}:{payload.idempotency_key}'))
     binding=fingerprint(payload.model_dump(mode='json',exclude={'idempotency_key'}))
@@ -118,12 +117,17 @@ def lead_scope(tenant):
     return scope
 
 
-async def active_workspace(db, tenant):
-    org = await db.scalar(select(Organization).where(Organization.id == uuid.UUID(tenant.organization_id),
-        Organization.deleted_at.is_(None)))
-    if org is None or tenant.role.upper() not in MANAGERS | {'AGENT'}:
-        raise HTTPException(403, 'Recovery workspace is unavailable for your current role.')
-    return org
+async def active_workspace(db, tenant, *,exclusive=False):
+    org,actor,role=await current_workspace(db,getattr(tenant,'organization_id',None),
+        getattr(tenant,'broker_id',None),exclusive=exclusive)
+    current=TenantContext(organization_id=str(org.id),broker_id=actor,user_id=str(actor),role=role.upper())
+    return org,current
+
+
+@router.get('/workspaces')
+async def workspaces(page:int=Query(1,ge=1,le=10000),page_size:int=Query(50,ge=1,le=50),
+    db=Depends(get_db),broker=Depends(get_current_broker)):
+    return await list_current_workspaces(db,broker.id,page=page,page_size=page_size)
 
 
 def lead_view(lead):
@@ -140,7 +144,7 @@ def lead_view(lead):
 @router.get('/queue')
 async def queue(q: str = Query('', max_length=100), page: int = Query(1, ge=1, le=10000),
                 page_size: int = Query(25, ge=1, le=50), db=Depends(get_db), tenant=Depends(get_current_tenant)):
-    org = await active_workspace(db, tenant)
+    org,tenant = await active_workspace(db, tenant)
     scope = lead_scope(tenant)
     if q.strip():
         literal = '%'+q.strip().replace('\\','\\\\').replace('%','\\%').replace('_','\\_')+'%'
@@ -167,7 +171,7 @@ async def queue(q: str = Query('', max_length=100), page: int = Query(1, ge=1, l
 
 @router.get('/leads/{lead_id}')
 async def detail(lead_id:uuid.UUID, db=Depends(get_db), tenant=Depends(get_current_tenant)):
-    org=await active_workspace(db, tenant)
+    org,tenant=await active_workspace(db, tenant)
     lead = await db.scalar(select(Lead).where(Lead.id == lead_id,*lead_scope(tenant)))
     if lead is None:
         raise HTTPException(404,'Contact is unavailable in your recovery queue.')
@@ -196,7 +200,7 @@ async def detail(lead_id:uuid.UUID, db=Depends(get_db), tenant=Depends(get_curre
 
 @router.get('/visits')
 async def visits(page:int=Query(1,ge=1,le=10000),db=Depends(get_db),tenant=Depends(get_current_tenant)):
-    await active_workspace(db,tenant)
+    _,tenant=await active_workspace(db,tenant)
     scope=[SchedulingMeeting.organization_id == tenant.organization_id,
         SchedulingMeeting.lead_id.in_(select(Lead.id).where(*lead_scope(tenant)))]
     total=await db.scalar(select(func.count()).select_from(SchedulingMeeting).where(*scope))
@@ -222,7 +226,7 @@ async def visits(page:int=Query(1,ge=1,le=10000),db=Depends(get_db),tenant=Depen
 
 
 async def cohort_results(db,tenant,start,end):
-    org=await active_workspace(db,tenant)
+    org,tenant=await active_workspace(db,tenant)
     if end < start or (end-start).days > 366:
         raise HTTPException(422,'Choose a cohort window of at most367days, with end on or after start.')
     scope=lead_scope(tenant)+[Lead.created_at >= datetime.combine(start,time.min,UTC),
