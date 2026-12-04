@@ -1,0 +1,37 @@
+{
+  "commit_sha": "09a67b537e9067d3a1ffca69e44a96b302a54813",
+  "source_sha256": "ae9a5327205f93b0817374fd7ed64fb6bb7aa1f0609181c436c34762f70a252d",
+  "run_at_utc": "2026-12-04T17:58:09.182336+00:00",
+  "checks": [
+    {
+      "command": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 12.26
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "test"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 1.4
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 42.6
+    }
+  ],
+  "scope": "Frozen staged/tracked frontend; local env files excluded; installed dependencies reused",
+  "browser_e2e": "NOT INCLUDED",
+  "successful": true
+}

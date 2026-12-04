@@ -1,0 +1,51 @@
+{
+  "execution_status": "COMPLETED",
+  "marker": {
+    "workspace": "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state",
+    "run_id": "422440922d1144dbb560cc400726910b"
+  },
+  "temporary_workdir": "C:\\Users\\aamir\\AppData\\Local\\Temp\\wefylabs-v6-ui-t_ezgc6w",
+  "scope": "Controlled UI preview, synthetic storage/mocked browser replies; no real API/auth/provider acceptance.",
+  "web_source_before_instrumentation": {
+    "commit_sha": "09a67b537e9067d3a1ffca69e44a96b302a54813",
+    "source_sha256": "ae9a5327205f93b0817374fd7ed64fb6bb7aa1f0609181c436c34762f70a252d",
+    "run_at_utc": "2026-12-04T17:56:44.141076+00:00"
+  },
+  "scenario": "recovery_profile",
+  "component_sha256": {
+    "apps/web/src/components/recovery/RecoveryWorkspace.tsx": "7e40405525f6a9cb5437fd1e69f2043fc15cfa5389d3c4ad57dfe32bf2240c35",
+    "apps/web/src/lib/api-client.ts": "09fea22b2cb1b7f0f4eb7ec7835ab46ff8cf5b7e30361341647dd4eb48b3a39a",
+    "apps/web/src/app/dashboard/recovery/recovery.css": "e5df8ad7937038d7bbd1eb844748b86a5dd32f018157c18705f9410b679fb13b",
+    "apps/web/next.config.js": "258dd0627698b6abbdaae07a892ccccea5c37244509e499e6f57f13398ba889e",
+    "apps/web/src/middleware.ts": "4609f3222f7952db507c7fbd242089b2761f10c2e0c778c06675129af09f4720",
+    "apps/web/src/app/layout.tsx": "1be35d183194f5fba05456636054ce5c3c4ddd3e011c8d780654362f80703d32",
+    "apps/web/src/app/providers.tsx": "40920d86757865180a6cb0a7a9306b83dd48d0dc2058d2df8932b808f34303f3",
+    "apps/web/src/app/login/page.tsx": "9f4eb3c8d1f7246d948972b90e9e0eea9443da41ee5c033ce8aa5be98b6d3d65",
+    "apps/web/src/components/dashboard/DashboardLayoutClient.tsx": "a0ab22a27ba5d31a7334ebe42aa170b3160407f004a01a9f62292ba7fcbe1db5",
+    "apps/web/src/app/api/contact/route.ts": "abd3d36dbbdccb1da9bafec4168257bd56b76d654f2fec5cf9fdc0c62bb31e35",
+    "apps/web/src/lib/frontend-profile.cjs": "dca8637f0896784d5727811d627c2cb34330a2bc578997b92474667c8bd72bc1",
+    "apps/web/src/lib/frontend-profile.d.cts": "6e7c268f3a6ae5e3f4d2afe894e437c3864afd19296a3841c69303d463aaa5b4",
+    "apps/web/src/lib/application-profile.ts": "32d2fb59fec43b710ae97e8c93331a2197f12e8aebe8b6fb186dde2294f1f7e2"
+  },
+  "preview_instrumentation": [
+    "Actual frozen root layout/providers/pages preserved; no page substitution."
+  ],
+  "driver_sha256": "a4192f7bf73fd24dacf2cb685ceb87c537fdd21f76bb45f4fa8a781c292f347d",
+  "exit_code": 0,
+  "parent_timed_out": false,
+  "interrupted": false,
+  "duration_seconds": 46.9,
+  "observed_process_count": 22,
+  "owned_process_cleanup_verified": true,
+  "surviving_owned_pids": [],
+  "resource_observations": {
+    "total_memory_mb": 7975,
+    "minimum_available_memory_mb": 402,
+    "peak_observed_tree_rss_mb": 1218,
+    "basis": "Periodic process/system samples; correlation only, not a crash cause or benchmark"
+  },
+  "component_source_unchanged": true,
+  "source_users_after_checks": [],
+  "source_cleanup": "REMOVED",
+  "successful": true
+}

@@ -2,8 +2,15 @@ import type { Metadata } from 'next';
 import { Providers } from '@/app/providers';
 import { ScrollProgress } from '@/components/animations/ScrollProgress';
 import './globals.css';
+import { isRecoveryPreview } from '@/lib/application-profile';
 
-export const metadata: Metadata = {
+const preview = isRecoveryPreview();
+export const metadata: Metadata = preview ? {
+  title: 'WefyLabs — Recovery preview',
+  description: 'Review recorded contacts, supervised next steps and visit evidence in your workspace.',
+  robots: { index: false, follow: false },
+  icons: { icon: '/icon.svg' },
+} : {
   metadataBase: new URL('https://wefylabs.com'),
   title: 'WefyLabs — Real Estate Revenue Workspace',
   description: 'Manage real estate leads, properties, follow-ups and deals in a connected workspace for agents, agencies and developers.',
@@ -57,17 +64,17 @@ export default function RootLayout({
   return (
     <html lang="en" data-scroll-behavior="smooth">
       <head>
-        <link
+        {!preview && <link
           href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap"
           rel="stylesheet"
-        />
-        <script
+        />}
+        {!preview && <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        />}
       </head>
       <body className="min-h-screen flex flex-col bg-[#F0EDE8] text-[#1A1A1A] font-sans antialiased">
-        <ScrollProgress />
+        {!preview && <ScrollProgress />}
         <Providers>{children}</Providers>
       </body>
     </html>

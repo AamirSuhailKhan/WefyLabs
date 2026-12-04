@@ -1,0 +1,10 @@
+{
+  "successful": false,
+  "checks": [
+    "production_build"
+  ],
+  "check_count": 1,
+  "error": "root_enters_recovery_preview",
+  "page_error_count": 0,
+  "scope": "Incomplete production frontend profile check; API replies mocked."
+}

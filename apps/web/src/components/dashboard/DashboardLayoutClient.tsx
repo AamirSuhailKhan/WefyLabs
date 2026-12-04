@@ -3,9 +3,11 @@
 import { usePathname, useRouter } from 'next/navigation';
 import { AnimatePresence } from 'framer-motion';
 import PageTransition from '@/components/shared/PageTransition';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { api, getToken } from '@/lib/api-client';
 import { WefyLabsIcon } from '@/components/shared/WefyLabsIcon';
+import { isRecoveryPreview } from '@/lib/application-profile';
+import { recoveryContext, serverRecoveryContext, subscribeRecoveryContext } from '@/lib/recovery-context';
 
 import DashboardNav from '@/components/shared/DashboardNav';
 import { RecoveryNav } from '@/components/recovery/RecoveryWorkspace';
@@ -13,27 +15,33 @@ import { RecoveryNav } from '@/components/recovery/RecoveryWorkspace';
 export default function DashboardLayoutClient({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
+  const context = useSyncExternalStore(subscribeRecoveryContext, recoveryContext, serverRecoveryContext);
+  const [authContext, setAuthContext] = useState('');
   const [loading, setLoading] = useState(true);
   const [suspended, setSuspended] = useState(false);
   const [authFailure, setAuthFailure] = useState('');
   const [authAttempt, setAuthAttempt] = useState(0);
-  const focusedRecovery = pathname.startsWith('/dashboard/recovery');
+  const preview = isRecoveryPreview();
+  const focusedRecovery = preview || pathname.startsWith('/dashboard/recovery');
 
   useEffect(() => {
     let active = true;
     let timeoutId: ReturnType<typeof setTimeout> | null = null;
+    const current = () => active && context === recoveryContext();
 
     async function checkAuth() {
+      if (!context) return;
+      setAuthContext(context); setLoading(true); setSuspended(false); setAuthFailure('');
       const token = getToken();
       if (!token) {
-        if (active) router.push('/login');
+        if (current()) router.push('/login');
         return;
       }
 
       // Hard timeout: if the session check never resolves (network hang,
       // backend unavailable), redirect to login after 12 seconds.
       timeoutId = setTimeout(() => {
-        if (active) {
+        if (current()) {
           if (focusedRecovery) {
             setAuthFailure('Session verification timed out. Reconnect and retry; your session has not been discarded.');
             setLoading(false);
@@ -46,7 +54,7 @@ export default function DashboardLayoutClient({ children }: { children: React.Re
 
       try {
         const broker = await api.auth.me();
-        if (!active) return;
+        if (!current()) return;
         if (timeoutId) { clearTimeout(timeoutId); timeoutId = null; }
 
         if (broker.onboarding_status === 'SUSPENDED') {
@@ -55,7 +63,7 @@ export default function DashboardLayoutClient({ children }: { children: React.Re
           return;
         }
 
-        if (broker.onboarding_status === 'AUTHENTICATED_NOT_ONBOARDED') {
+        if (!preview && broker.onboarding_status === 'AUTHENTICATED_NOT_ONBOARDED') {
           router.push('/onboarding');
           return;
         }
@@ -65,7 +73,7 @@ export default function DashboardLayoutClient({ children }: { children: React.Re
       } catch (err) {
         console.error('Auth verification failed', err);
         if (timeoutId) { clearTimeout(timeoutId); timeoutId = null; }
-        if (active) {
+        if (current()) {
           if (focusedRecovery && (err as { status?: number })?.status !== 401) {
             setAuthFailure((err as { status?: number })?.status === 403 ? 'Access denied. Your current workspace membership must be checked.' : 'Session service is unavailable. Reconnect and retry to verify current access.');
             setLoading(false);
@@ -82,13 +90,13 @@ export default function DashboardLayoutClient({ children }: { children: React.Re
       active = false;
       if (timeoutId) clearTimeout(timeoutId);
     };
-  }, [router, pathname, focusedRecovery, authAttempt]);
+  }, [router, pathname, focusedRecovery, authAttempt, context, preview]);
 
-  if (authFailure) {
+  if (authFailure && authContext === context) {
     return <div className="min-h-screen flex items-center justify-center p-6"><div role="alert" className="max-w-lg rounded-xl border border-amber-700 bg-amber-50 p-6"><h1 className="text-xl font-semibold mb-3">Workspace access needs verification</h1><p>{authFailure}</p><button className="mt-5 min-h-11 rounded-lg bg-teal-900 px-5 py-3 text-white focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4" onClick={() => { setAuthFailure(''); setLoading(true); setAuthAttempt(value => value + 1); }}>Retry session verification</button></div></div>;
   }
 
-  if (suspended) {
+  if (suspended && authContext === context) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center bg-[#F0EDE8] p-4 text-center">
         <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-xl border border-red-100">
@@ -115,7 +123,7 @@ export default function DashboardLayoutClient({ children }: { children: React.Re
     );
   }
 
-  if (loading) {
+  if (loading || authContext !== context) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#F0EDE8]">
         <div className="flex flex-col items-center space-y-4">

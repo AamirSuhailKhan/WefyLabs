@@ -2,8 +2,9 @@
 
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { usePathname } from 'next/navigation';
-import { getApiBase, getOrganizationId, getToken } from '@/lib/api-client';
+import { usePathname, useRouter } from 'next/navigation';
+import { api, getApiBase, getOrganizationId, getToken } from '@/lib/api-client';
+import { isRecoveryPreview } from '@/lib/application-profile';
 import { recoveryContext, recoveryRequest, requireCurrentRecoveryContext, serverRecoveryContext, subscribeRecoveryContext } from '@/lib/recovery-context';
 import PermissionedImport from './PermissionedImport';
 
@@ -89,10 +90,16 @@ export function State({ loading, error, reload }: { loading: boolean; error: str
 export function Tag({ children }: { children: React.ReactNode }) { return <span className="rescue-tag">{children}</span>; }
 export function RecoveryNav() {
   const pathname = usePathname();
+  const router = useRouter();
+  const [leaving, setLeaving] = useState(false);
   const routes = [['/dashboard/recovery', 'Recovery queue'], ['/dashboard/recovery/visits', 'Visits & evidence'], ['/dashboard/recovery/results', 'Results & trust']];
   return <header className="rescue-topbar"><Link href="/dashboard/recovery" className="rescue-brand">wefylabs<span>Supervised recovery</span></Link>
     <nav aria-label="Recovery workspace">{routes.map(([href, label]) => <Link key={href} href={href} aria-current={pathname === href ? 'page' : undefined}>{label}</Link>)}</nav>
-    <Link href="/dashboard/settings" className="rescue-settings">Workspace settings</Link></header>;
+    {isRecoveryPreview() ? <button className="rescue-settings" disabled={leaving} onClick={async () => {
+      const token = getToken(); setLeaving(true);
+      try { await api.auth.logout(); if (!getToken() || getToken() === token) router.replace('/login'); }
+      finally { setLeaving(false); }
+    }}>{leaving ? 'Signing out…' : 'Sign out'}</button> : <Link href="/dashboard/settings" className="rescue-settings">Workspace settings</Link>}</header>;
 }
 export function Workspace({ title, eyebrow, children }: { title: string; eyebrow: string; children: React.ReactNode }) {
   const [offline, setOffline] = useState(false);

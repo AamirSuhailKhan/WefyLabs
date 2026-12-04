@@ -1,0 +1,14 @@
+{
+  "successful_visual_review": true,
+  "scope": "Actual production Next root/providers/pages with synthetic mocked backend replies. No real auth/API/provider, shipping image, operator or manual accessibility acceptance.",
+  "checks": [
+    "1440px Recovery header/member selection/queue readable and consistent",
+    "375px navigation, selector, contacts and signout fit",
+    "375px provisioned login mark loads directly; form labels/fields/button readable"
+  ],
+  "screenshots": {
+    "recovery-web-profile-assets-20261204-desktop.png": "22aa97c9d1bae2c96cb34b744b42b5ebbe58bbea2d36c2cb922011e774275892",
+    "recovery-web-profile-assets-20261204-mobile.png": "ec05f9d39e901a4b30855d7cf7f5642c65715aa0577d9eee487f20f146992049",
+    "recovery-web-profile-assets-20261204-login-mobile.png": "65642e0205ecc5f7efc849729c3ca4448b67b2c38e221bbfd2b08f6b3655bcfe"
+  }
+}

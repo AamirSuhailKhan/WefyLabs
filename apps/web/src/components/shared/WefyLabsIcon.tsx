@@ -1,5 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
+import { isRecoveryPreview } from '@/lib/application-profile';
 
 export interface WefyLabsIconProps {
   className?: string;
@@ -42,6 +43,7 @@ export function WefyLabsIcon({
         width={width}
         height={height}
         priority
+        unoptimized={isRecoveryPreview()}
         className={`object-contain transition-opacity duration-200 ${filterClass}`}
         style={{ width: '100%', height: '100%' }}
       />

@@ -1,0 +1,59 @@
+{
+  "successful": true,
+  "cases": [
+    {
+      "case": "production_default",
+      "expected": "recovery_preview",
+      "exit_code": 0,
+      "successful": true
+    },
+    {
+      "case": "development_default",
+      "expected": "legacy_development",
+      "exit_code": 0,
+      "successful": true
+    },
+    {
+      "case": "development_preview",
+      "expected": "recovery_preview",
+      "exit_code": 0,
+      "successful": true
+    },
+    {
+      "case": "deployed_broad",
+      "expected": "REJECT",
+      "exit_code": 2,
+      "successful": true
+    },
+    {
+      "case": "staging_broad",
+      "expected": "REJECT",
+      "exit_code": 2,
+      "successful": true
+    },
+    {
+      "case": "unknown",
+      "expected": "REJECT",
+      "exit_code": 2,
+      "successful": true
+    },
+    {
+      "case": "empty",
+      "expected": "REJECT",
+      "exit_code": 2,
+      "successful": true
+    },
+    {
+      "case": "disagreement",
+      "expected": "REJECT",
+      "exit_code": 2,
+      "successful": true
+    }
+  ],
+  "source_hashes": {
+    "apps/web/next.config.js": "258dd0627698b6abbdaae07a892ccccea5c37244509e499e6f57f13398ba889e",
+    "apps/web/src/lib/frontend-profile.cjs": "dca8637f0896784d5727811d627c2cb34330a2bc578997b92474667c8bd72bc1"
+  },
+  "source_unchanged": true,
+  "scope": "Fresh Node Next configuration imports with clean synthetic environment. No server, handler, backend/provider or deployment acceptance."
+}

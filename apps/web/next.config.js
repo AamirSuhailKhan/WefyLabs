@@ -1,5 +1,14 @@
 /** @type {import('next').NextConfig} */
+const { resolveFrontendProfile } = require('./src/lib/frontend-profile.cjs');
+const publicProfile = process.env.NEXT_PUBLIC_APPLICATION_PROFILE;
+const serverProfile = process.env.APPLICATION_PROFILE;
+if (publicProfile !== undefined && serverProfile !== undefined && publicProfile !== serverProfile) {
+  throw new Error('Frontend/server application profile settings disagree');
+}
+const applicationProfile = resolveFrontendProfile(process.env.NODE_ENV === 'production'
+  || ['production', 'prod', 'staging'].includes((process.env.ENV || '').trim().toLowerCase()), publicProfile ?? serverProfile);
 const nextConfig = {
+  env: { NEXT_PUBLIC_APPLICATION_PROFILE: applicationProfile },
   distDir: process.env.NEXT_DIST_DIR || '.next',
   outputFileTracingRoot: require('path').join(__dirname, '../..'),
   output: 'standalone',

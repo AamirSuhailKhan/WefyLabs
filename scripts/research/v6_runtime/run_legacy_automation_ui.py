@@ -23,7 +23,7 @@ COMPONENTS=['apps/web/src/components/follow-up/LeadAutomationPanel.tsx',
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--label',required=True)
-    parser.add_argument('--scenario',choices=['legacy_automation','recovery_message_time','recovery_context'],default='legacy_automation')
+    parser.add_argument('--scenario',choices=['legacy_automation','recovery_message_time','recovery_context','recovery_profile'],default='legacy_automation')
     args=parser.parse_args()
     if not args.label.replace('-','').replace('_','').isalnum():parser.error('Invalid label')
     output=ROOT/'docs/launch/evidence'
@@ -47,9 +47,17 @@ def main():
             'apps/web/src/components/recovery/RecoveryWorkspaceAccess.tsx',
             'apps/web/src/components/recovery/PermissionedImport.tsx','apps/web/src/lib/recovery-context.ts',
             'apps/web/src/app/dashboard/recovery/layout.tsx']
+        if args.scenario=='recovery_profile':
+            components += ['apps/web/next.config.js','apps/web/src/middleware.ts','apps/web/src/app/layout.tsx',
+                'apps/web/src/app/providers.tsx','apps/web/src/app/login/page.tsx',
+                'apps/web/src/components/dashboard/DashboardLayoutClient.tsx','apps/web/src/app/api/contact/route.ts',
+                'apps/web/src/components/shared/WefyLabsIcon.tsx','apps/web/src/components/shared/WefyLabsLogo.tsx']
+            components += [name for name in ['apps/web/src/lib/frontend-profile.cjs',
+                'apps/web/src/lib/frontend-profile.d.cts','apps/web/src/lib/application-profile.ts'] if (source/name).is_file()]
         metadata['scenario']=args.scenario
         metadata['component_sha256']={name:hashlib.sha256((source/name).read_bytes()).hexdigest() for name in components}
-        (web/'src/app/layout.tsx').write_text("import './globals.css';\nexport default function Layout({children}:{children:React.ReactNode}){return <html lang=\"en\"><body>{children}</body></html>;}\n",encoding='utf-8')
+        if args.scenario!='recovery_profile':
+            (web/'src/app/layout.tsx').write_text("import './globals.css';\nexport default function Layout({children}:{children:React.ReactNode}){return <html lang=\"en\"><body>{children}</body></html>;}\n",encoding='utf-8')
         preview=web/'src/app/v6-control-preview';preview.mkdir()
         preview.joinpath('page.tsx').write_text('''"use client";
 import {useState} from 'react';
@@ -88,14 +96,19 @@ export default function Preview(){const [probe,setProbe]=useState('');const [vie
 <p role="status">{probe}</p></div><RecoveryWorkspaceAccess>{view==='results'?<ResultsScreen/>:<QueueScreen/>}</RecoveryWorkspaceAccess></>;}
 ''',encoding='utf-8')
         metadata['preview_instrumentation']=['Temporary bare root layout and dedicated component page; workspace files unchanged.']
+        if args.scenario=='recovery_profile':
+            preview.joinpath('page.tsx').unlink();preview.rmdir()
+            metadata['preview_instrumentation']=['Actual frozen root layout/providers/pages preserved; no page substitution.']
         with socket.socket() as bound:
             bound.bind(('127.0.0.1',0));port=bound.getsockname()[1]
         driver=Path(__file__).with_name('check_legacy_automation_ui.mjs' if args.scenario=='legacy_automation'
             else 'check_recovery_message_time_ui.mjs')
+        if args.scenario=='recovery_profile':driver=Path(__file__).with_name('check_recovery_profile_ui.mjs')
         metadata['driver_sha256']=hashlib.sha256(driver.read_bytes()).hexdigest()
         metadata['execution_status']='RUNNING';destination.write_text(json.dumps(metadata,indent=2)+'\n',encoding='utf-8')
         env=dict(clean_environment(),NEXT_TELEMETRY_DISABLED='1',NEXT_PUBLIC_API_URL=f'http://127.0.0.1:{port}/api/v1',
             BACKEND_INTERNAL_URL='http://127.0.0.1:9/api/v1')
+        if args.scenario=='recovery_profile':env.update(APPLICATION_PROFILE='recovery_preview',NEXT_PUBLIC_APPLICATION_PROFILE='recovery_preview')
         with (output/(args.label+'.log')).open('w',encoding='utf-8') as log:
             launched=True
             owned=run_owned([shutil.which('node'),str(driver),'--web',str(web),'--port',str(port),

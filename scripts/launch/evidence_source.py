@@ -19,7 +19,7 @@ def source_identity(source_root=ROOT):
     for name in sorted(set(names)):
         path = source_root/name
         # Only application/test/tool source, never env files, secrets or generated evidence.
-        if path.is_file() and (name.startswith('apps/') or name.startswith(('tests/audit/', 'scripts/launch/'))) and path.suffix in {'.py', '.ts', '.tsx', '.css', '.html', '.json', '.mjs', '.cjs', '.yml', '.yaml'}:
+        if path.is_file() and (name.startswith('apps/') or name.startswith(('tests/audit/', 'scripts/launch/'))) and path.suffix in {'.py', '.ts', '.tsx', '.cts', '.css', '.html', '.json', '.mjs', '.cjs', '.yml', '.yaml'}:
             digest.update(name.encode()+b'\0'+hashlib.sha256(path.read_bytes()).digest())
     return {'commit_sha':subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
             'source_sha256':digest.hexdigest(), 'run_at_utc':datetime.now(timezone.utc).isoformat()}

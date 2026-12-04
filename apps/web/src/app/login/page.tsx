@@ -7,11 +7,13 @@ import { motion } from 'framer-motion';
 import { Mail, Lock, ArrowRight } from 'lucide-react';
 import { api } from '@/lib/api-client';
 import { WefyLabsLogo } from '@/components/shared/WefyLabsLogo';
+import { isRecoveryPreview } from '@/lib/application-profile';
 
 const EXPO = [0.22, 1, 0.36, 1] as const;
 
 function LoginContent() {
   const router = useRouter();
+  const preview = isRecoveryPreview();
   const searchParams = useSearchParams();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -38,7 +40,9 @@ function LoginContent() {
 
     try {
       const res = await api.auth.login({ email, password });
-      if (res?.broker?.onboarding_status === 'AUTHENTICATED_NOT_ONBOARDED') {
+      if (preview) {
+        router.push('/dashboard/recovery');
+      } else if (res?.broker?.onboarding_status === 'AUTHENTICATED_NOT_ONBOARDED') {
         router.push('/onboarding');
       } else {
         router.push('/dashboard');
@@ -69,6 +73,22 @@ function LoginContent() {
     }
   };
 
+  if (preview) return <main className="min-h-screen flex items-center justify-center bg-[#F0EDE8] p-5 text-[#163237]">
+    <section className="w-full max-w-md rounded-2xl border border-[#d9ded5] bg-[#fffefa] p-7 shadow-sm">
+      <WefyLabsLogo dark={false} href="/" iconSize={32} textSize="text-2xl" />
+      <p className="mt-7 text-sm font-semibold uppercase tracking-widest">Supervised Recovery</p>
+      <h1 className="mt-2 text-3xl font-semibold">Sign in to your workspace</h1>
+      <p className="mt-3 text-base leading-relaxed">Use the account provided by your workspace owner. You will choose a current workspace after signing in.</p>
+      {error && <p role="alert" className="my-4 rounded-lg border border-amber-700 p-3">{error}</p>}
+      <form className="mt-6 space-y-5" onSubmit={handleSubmit}>
+        <label className="block font-semibold" htmlFor="recovery-login-email">Email<input id="recovery-login-email" type="email" required autoComplete="username" value={email}
+          onChange={event => setEmail(event.target.value)} disabled={isLoading} className="mt-2 block min-h-12 w-full rounded-lg border border-[#8caaa3] bg-white px-3 text-base font-normal" /></label>
+        <label className="block font-semibold" htmlFor="recovery-login-password">Password<input id="recovery-login-password" type="password" required autoComplete="current-password" value={password}
+          onChange={event => setPassword(event.target.value)} disabled={isLoading} className="mt-2 block min-h-12 w-full rounded-lg border border-[#8caaa3] bg-white px-3 text-base font-normal" /></label>
+        <button type="submit" disabled={isLoading} className="min-h-12 w-full rounded-lg bg-[#174e47] px-5 py-3 font-semibold text-white focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4">
+          {isLoading ? 'Signing in…' : 'Sign in'}</button>
+      </form>
+    </section></main>;
   return (
     <div className="min-h-screen bg-[#F0EDE8] text-[#1A1A1A] flex flex-col items-center justify-center p-4 relative py-12 overflow-hidden">
       <style>{`

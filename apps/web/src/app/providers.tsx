@@ -9,10 +9,12 @@ import { RegionProvider } from '@/lib/i18n/region-context';
 import { BrokerProvider } from '@/lib/auth-context';
 import { GlobalAICopilot } from '@/components/copilot/GlobalAICopilot';
 import { CommandMenu } from '@/components/ui/CommandMenu';
+import { isRecoveryPreview } from '@/lib/application-profile';
 
 export function Providers({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const focusedRecovery = pathname.startsWith('/dashboard/recovery') || pathname === '/visit-response';
+  const preview = isRecoveryPreview();
+  const focusedRecovery = preview || pathname.startsWith('/dashboard/recovery') || pathname === '/visit-response';
   useEffect(() => {
     if (focusedRecovery) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -29,6 +31,7 @@ export function Providers({ children }: { children: ReactNode }) {
     return () => { cancelAnimationFrame(frame); lenis.destroy(); };
   }, [focusedRecovery]);
 
+  if (preview) return <>{children}</>;
   return (
     <BrokerProvider>
       <RegionProvider>

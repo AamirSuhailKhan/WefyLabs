@@ -1,0 +1,12 @@
+{
+  "successful_visual_review": true,
+  "scope": "Actual-root production Next frontend; backend auth/membership/queue replies mocked. No real account/API, shipping image, operator or manual accessibility acceptance.",
+  "checks": [
+    "1440px real Recovery header, member selector and queue readable; selected workspace consistent",
+    "375px header/nav, selector and contacts fit; no horizontal clipping in captured view"
+  ],
+  "screenshots": {
+    "recovery-web-profile-after-20261204-desktop.png": "85a72afe49fb7c5d88ec463a4efd79f7a29ac87cadad60babe71a38d4ad52754",
+    "recovery-web-profile-after-20261204-mobile.png": "ec05f9d39e901a4b30855d7cf7f5642c65715aa0577d9eee487f20f146992049"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "successful": true,
+  "declaration_mutation_changes_source_digest": true,
+  "before_sha256": "90ab16df1b315e0201f30e0828e439f85ade9ac97acc5a4bf80251b9d3980ca3",
+  "after_sha256": "e6c4b119f9f4701299c59f166e81b92eae7e75ada91cc04133afa653e165ba79",
+  "scope": "Owned isolated source-root probe of new .cts hashing coverage, not an application/runtime test.",
+  "owned_probe_source_removed": true
+}

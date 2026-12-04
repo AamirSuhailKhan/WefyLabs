@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { isRecoveryPreview } from '@/lib/application-profile';
 
 /**
  * Server-Side Website Lead Ingestion Handler
@@ -14,6 +15,8 @@ import { NextRequest, NextResponse } from 'next/server';
  * 4. Error Handling: Normalizes backend responses for safe display to users.
  */
 export async function POST(req: NextRequest) {
+  if (isRecoveryPreview()) return NextResponse.json({ success: false, error: 'Contact requests are unavailable in this preview.' },
+    { status: 503, headers: { 'Cache-Control': 'no-store' } });
   try {
     const body = await req.json();
     if (!body || typeof body !== 'object' || Array.isArray(body)) {

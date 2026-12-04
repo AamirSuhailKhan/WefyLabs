@@ -1,0 +1,48 @@
+{
+  "execution_status": "FAILED",
+  "marker": {
+    "workspace": "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state",
+    "run_id": "e63fb02611e24abb96da0d74cda7b4fb"
+  },
+  "temporary_workdir": "C:\\Users\\aamir\\AppData\\Local\\Temp\\wefylabs-v6-ui-7eu8szf7",
+  "scope": "Controlled UI preview, synthetic storage/mocked browser replies; no real API/auth/provider acceptance.",
+  "web_source_before_instrumentation": {
+    "commit_sha": "09a67b537e9067d3a1ffca69e44a96b302a54813",
+    "source_sha256": "73927e5f3dd16d152951ec51153f18ebfeab2c915a8b9338de69b55b8be4e155",
+    "run_at_utc": "2026-12-04T17:53:21.820380+00:00"
+  },
+  "scenario": "recovery_profile",
+  "component_sha256": {
+    "apps/web/src/components/recovery/RecoveryWorkspace.tsx": "08df21db4e310e9ef5362a8f6618da1571b5f0fa7632c3b65cdcf6952ad58fa4",
+    "apps/web/src/lib/api-client.ts": "09fea22b2cb1b7f0f4eb7ec7835ab46ff8cf5b7e30361341647dd4eb48b3a39a",
+    "apps/web/src/app/dashboard/recovery/recovery.css": "e5df8ad7937038d7bbd1eb844748b86a5dd32f018157c18705f9410b679fb13b",
+    "apps/web/next.config.js": "58dd8f516baf0a07b4d5cb3e5b8ec3ebc5a27caeb7923c86f0967bf6548039fd",
+    "apps/web/src/middleware.ts": "40c3b684e6e4e19c52836c9c34df1163106f26e4b4501c1d6f91d8ad166ecf60",
+    "apps/web/src/app/layout.tsx": "a745c2d8eea1b772d4def393dd0a032bae1683171175d5266835d2dcf165051f",
+    "apps/web/src/app/providers.tsx": "c71342ad4750a76a886003ac8a3c25084bc2377a9f6bb6c930c15f4b3474e246",
+    "apps/web/src/app/login/page.tsx": "05d37db1ec78820ab4800818e5f47b12a20a642e4e67cb960e752d5773ff42df",
+    "apps/web/src/components/dashboard/DashboardLayoutClient.tsx": "81d2c01b45ed336489da125119a4d623c726eb0fade0d8e7afc83e20e187f6b1",
+    "apps/web/src/app/api/contact/route.ts": "e6e74fcfb543eb6773fd80f5d99108475b1f62630ee398e4ec16aad21976738b"
+  },
+  "preview_instrumentation": [
+    "Actual frozen root layout/providers/pages preserved; no page substitution."
+  ],
+  "driver_sha256": "a4192f7bf73fd24dacf2cb685ceb87c537fdd21f76bb45f4fa8a781c292f347d",
+  "exit_code": 1,
+  "parent_timed_out": false,
+  "interrupted": false,
+  "duration_seconds": 38.98,
+  "observed_process_count": 13,
+  "owned_process_cleanup_verified": true,
+  "surviving_owned_pids": [],
+  "resource_observations": {
+    "total_memory_mb": 7975,
+    "minimum_available_memory_mb": 602,
+    "peak_observed_tree_rss_mb": 1266,
+    "basis": "Periodic process/system samples; correlation only, not a crash cause or benchmark"
+  },
+  "component_source_unchanged": true,
+  "source_users_after_checks": [],
+  "source_cleanup": "REMOVED",
+  "successful": false
+}
