@@ -11,9 +11,9 @@ import logging
 import os
 import sys
 from pathlib import Path
-from typing import List, Union, Optional
+from typing import List, Union, Optional, Literal
 from dotenv import load_dotenv
-from pydantic import field_validator, model_validator
+from pydantic import ValidationError, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 logger = logging.getLogger("beetlelabs.config")
@@ -47,6 +47,7 @@ class EnterpriseSettings(BaseSettings):
     VERSION: str = "1.0.0"
     API_V1_STR: str = "/api/v1"
     ENV: str = "development"
+    APPLICATION_PROFILE: Optional[Literal['recovery_preview','legacy_development']] = None
     # Canonical browser origin used when generating authentication links.
     # Never derive password reset links from an incoming Host header.
     FRONTEND_URL: Optional[str] = None
@@ -329,15 +330,25 @@ class EnterpriseSettings(BaseSettings):
         Fail-fast check for production environments.
         Aborts execution if insecure secret keys, weak tokens, or fallback placeholders are used in prod/staging.
         """
-        is_prod = self.ENV.lower() in ("production", "prod", "staging")
+        from app.infrastructure.security.recovery_profile import RECOVERY_PREVIEW, resolve_application_profile
+        environment=self.ENV.strip().lower()
+        profile=resolve_application_profile(environment,self.APPLICATION_PROFILE,
+            live_external_actions=self.LIVE_EXTERNAL_ACTIONS_ENABLED)
+        self.ENV=environment
+        restricted_preview=profile==RECOVERY_PREVIEW
+        is_prod = environment in ("production", "prod", "staging")
+
+        def explicitly_configured(*names):
+            return any(name in self.model_fields_set and bool(getattr(self,name)) for name in names)
 
         if is_prod:
             errors = []
             # 1. JWT & Encryption Secrets
             if self.SECRET_KEY in (DEFAULT_SECRET_KEY, "leadscore_super_secret_jwt_key_2026_change_in_prod") or len(self.SECRET_KEY) < 32:
                 errors.append("SECRET_KEY must be a cryptographically random string with minimum 32 characters entropy!")
-            if self.SUPABASE_JWT_SECRET == DEFAULT_SUPABASE_SECRET or "placeholder" in (self.SUPABASE_JWT_SECRET or ""):
-                errors.append("SUPABASE_JWT_SECRET is using the default development placeholder!")
+            if (len(self.SUPABASE_JWT_SECRET or '')<32 or self.SUPABASE_JWT_SECRET == DEFAULT_SUPABASE_SECRET
+                or "placeholder" in (self.SUPABASE_JWT_SECRET or "").lower()):
+                errors.append("SUPABASE_JWT_SECRET must be non-placeholder and at least 32 characters!")
             
             # 2. Database
             if self.DATABASE_URL.startswith("sqlite"):
@@ -361,11 +372,13 @@ class EnterpriseSettings(BaseSettings):
 
             # 4. WhatsApp Webhook Token
             known_dummy_tokens = {"beetlelabs_webhook_secret_123", "leadscore_webhook_secret_123", "placeholder", "wa-placeholder"}
-            if not self.WHATSAPP_VERIFY_TOKEN or self.WHATSAPP_VERIFY_TOKEN in known_dummy_tokens or len(self.WHATSAPP_VERIFY_TOKEN) < 32:
+            if ((not restricted_preview or explicitly_configured('WHATSAPP_VERIFY_TOKEN'))
+                and (not self.WHATSAPP_VERIFY_TOKEN or self.WHATSAPP_VERIFY_TOKEN in known_dummy_tokens or len(self.WHATSAPP_VERIFY_TOKEN) < 32)):
                 errors.append("WHATSAPP_VERIFY_TOKEN must be a secure, random secret with minimum 32 characters entropy!")
             
             # 5. Razorpay Production Credentials (if production environment)
-            if self.ENV.lower() in ("production", "prod"):
+            if (environment in ("production", "prod") and (not restricted_preview or explicitly_configured(
+                'RAZORPAY_KEY_ID','RAZORPAY_KEY_SECRET','RAZORPAY_WEBHOOK_SECRET'))):
                 # In production: must use live keys
                 if self.RAZORPAY_KEY_ID.startswith("rzp_test_") or self.RAZORPAY_KEY_ID in ("rzp_test_placeholder", "rzp_test_dummy"):
                     errors.append("RAZORPAY_KEY_ID must use a production key (rzp_live_*) in production environment!")
@@ -376,25 +389,30 @@ class EnterpriseSettings(BaseSettings):
 
             # 5a. Razorpay — guard against live environment with test keys (any env)
             if self.RAZORPAY_ENVIRONMENT == "live":
+                if restricted_preview:
+                    errors.append("Live billing is unavailable in the Recovery preview profile!")
                 if not self.RAZORPAY_KEY_ID.startswith("rzp_live_"):
                     errors.append("RAZORPAY_ENVIRONMENT is 'live' but RAZORPAY_KEY_ID does not use an 'rzp_live_*' key!")
                 if self.ENV.lower() == "staging":
                     errors.append("RAZORPAY_ENVIRONMENT cannot be 'live' in a staging environment! Use 'test' mode for staging.")
 
             # 6. OCR Provider Safety
-            if self.ENV.lower() in ("production", "prod") and not self.EMERGENCY_ALLOW_MOCK_OCR:
+            if (environment in ("production", "prod") and not self.EMERGENCY_ALLOW_MOCK_OCR
+                and (not restricted_preview or explicitly_configured('KNOWLEDGE_OCR_PROVIDER'))):
                 if self.KNOWLEDGE_OCR_PROVIDER == "mock":
                     errors.append("KNOWLEDGE_OCR_PROVIDER cannot be 'mock' in production! Configure 'tesseract' or 'local'.")
 
             # 7. Google OAuth Client Configuration (Production)
-            if self.ENV.lower() in ("production", "prod"):
+            if (environment in ("production", "prod") and (not restricted_preview
+                or explicitly_configured('GOOGLE_CLIENT_ID','GOOGLE_CLIENT_SECRET'))):
                 if not self.GOOGLE_CLIENT_ID or "placeholder" in self.GOOGLE_CLIENT_ID.lower() or not self.GOOGLE_CLIENT_ID.endswith(".apps.googleusercontent.com"):
                     errors.append("GOOGLE_CLIENT_ID must be a valid Google OAuth Client ID ending with '.apps.googleusercontent.com' in production!")
                 if not self.GOOGLE_CLIENT_SECRET or "placeholder" in self.GOOGLE_CLIENT_SECRET.lower():
                     errors.append("GOOGLE_CLIENT_SECRET cannot be a placeholder in production!")
 
             # 8. Durable Object Storage Safety (Phase 0 P0.3)
-            if self.ENV.lower() in ("production", "prod") and not self.ALLOW_LOCAL_STORAGE_IN_PROD:
+            if (environment in ("production", "prod") and not self.ALLOW_LOCAL_STORAGE_IN_PROD
+                and (not restricted_preview or explicitly_configured('STORAGE_BACKEND'))):
                 if self.STORAGE_BACKEND.lower() == "local":
                     errors.append("STORAGE_BACKEND cannot be 'local' in production! Ephemeral container filesystem will lose customer documents on redeploy. Configure 's3' (AWS S3/R2/MinIO) or set ALLOW_LOCAL_STORAGE_IN_PROD=true if persistent volume is attached.")
 
@@ -428,5 +446,9 @@ def load_settings() -> EnterpriseSettings:
     try:
         return EnterpriseSettings()
     except Exception as e:
-        logger.error(f"Failed to load or validate settings: {e}")
-        raise
+        fields=[]
+        if isinstance(e,ValidationError):
+            fields=['.'.join(str(part) for part in issue['loc']) or '<model>'
+                for issue in e.errors(include_input=False,include_context=False)]
+        logger.error('Configuration validation failed (%s); fields=%s',type(e).__name__,','.join(fields) or '<model>')
+        raise RuntimeError('Application configuration validation failed; see sanitized field diagnostics') from None

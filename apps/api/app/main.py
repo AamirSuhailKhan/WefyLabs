@@ -4,6 +4,13 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.exceptions import RequestValidationError
 
 from app.config import settings
+from app.infrastructure.security.recovery_profile import (
+    RECOVERY_PREVIEW, install_recovery_preview, resolve_application_profile,
+)
+
+APPLICATION_PROFILE=resolve_application_profile(settings.ENV,settings.APPLICATION_PROFILE,
+    live_external_actions=settings.LIVE_EXTERNAL_ACTIONS_ENABLED)
+
 from app.database import engine
 
 # ─── Structured Logging — must be initialized before anything else ────────────
@@ -491,3 +498,9 @@ async def metrics():
 @app.get("/", tags=["Root"])
 async def root():
     return {"message": "Welcome to WefyLabs Enterprise API. Visit /api/v1/docs for documentation."}
+
+
+app.state.application_profile=APPLICATION_PROFILE
+app.state.recovery_preview_operations=()
+if APPLICATION_PROFILE==RECOVERY_PREVIEW:
+    install_recovery_preview(app,api_prefix=settings.API_V1_STR)

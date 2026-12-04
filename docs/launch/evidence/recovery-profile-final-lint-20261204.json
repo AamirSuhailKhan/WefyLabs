@@ -1,0 +1,53 @@
+{
+  "scope": "Final F diagnostics only; HEAD89fe977 versus current bytes",
+  "rows": [
+    {
+      "path": "apps/api/app/main.py",
+      "baseline": [
+        [
+          "F401",
+          "`app.common.errors.exceptions.BeetleLabsError` imported but unused"
+        ],
+        [
+          "F401",
+          "`app.common.errors.exceptions.WefyLabsError` imported but unused"
+        ],
+        [
+          "F401",
+          "`fastapi.exceptions.RequestValidationError` imported but unused"
+        ]
+      ],
+      "current": [
+        [
+          "F401",
+          "`app.common.errors.exceptions.BeetleLabsError` imported but unused"
+        ],
+        [
+          "F401",
+          "`app.common.errors.exceptions.WefyLabsError` imported but unused"
+        ],
+        [
+          "F401",
+          "`fastapi.exceptions.RequestValidationError` imported but unused"
+        ]
+      ],
+      "new_signatures": []
+    },
+    {
+      "path": "apps/api/app/common/config/validated_settings.py",
+      "baseline": [
+        [
+          "F401",
+          "`sys` imported but unused"
+        ]
+      ],
+      "current": [
+        [
+          "F401",
+          "`sys` imported but unused"
+        ]
+      ],
+      "new_signatures": []
+    }
+  ]
+}

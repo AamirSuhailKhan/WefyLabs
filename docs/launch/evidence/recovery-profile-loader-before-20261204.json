@@ -1,0 +1,17 @@
+{
+  "commit_sha": "89fe977c080ea7228a05ee84162af5eeb587eac2",
+  "source_sha256": "6b1757a4956a215affb52c5644eabc54eb1a147d70316a9c5e61e0f6175b018c",
+  "run_at_utc": "2026-12-04T07:31:53.358060+00:00",
+  "tests_run": 20,
+  "failures": 3,
+  "errors": 0,
+  "skipped": 0,
+  "successful": false,
+  "child_successful": false,
+  "execution_status": "COMPLETED_WITH_FAILURES",
+  "database_backend": "postgresql",
+  "scope": "Current source at child start; real local synthetic rows/HTTP where named and pure helpers; no production/provider calls",
+  "parent_metadata_file": "recovery-profile-loader-before-20261204-invocation.json",
+  "child_result_received": true,
+  "launcher_exit_code": 1
+}

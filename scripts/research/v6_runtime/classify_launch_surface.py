@@ -23,11 +23,14 @@ def collect(source,output):
     from fastapi.routing import iter_route_contexts
     from starlette.routing import compile_path
     from app.main import app
+    from dataclasses import asdict
+    profile=getattr(app.state,'application_profile','UNSPECIFIED')
+    operations=tuple(getattr(app.state,'recovery_preview_operations',()))
     support={
-        'app.modules.auth.router','app.modules.auth.invitations_router','app.modules.brokers.router',
+        'app.modules.auth.router','app.modules.auth.invitations_router','app.routers.brokers',
         'app.modules.sales_action.router','app.modules.calendar.router','app.modules.calendar.visit_evidence',
         'app.modules.property_recommendation.router','app.modules.lead_qualification.router',
-        'app.modules.onboarding.router','app.modules.communication.webhook_router',
+        'app.modules.onboarding.router',
     }
     def dependencies(value,seen=None):
         seen=set() if seen is None else seen
@@ -48,9 +51,11 @@ def collect(source,output):
             else 'OUTSIDE_SELECTED_RECOVERY_SCOPE')
         patterns.setdefault(route.path,compile_path(route.path)[0])
         for method in sorted(route.methods):
+            included=any(item.method==method and item.path==route.path and item.endpoint==name for item in operations)
             rows.append({'order':order,'method':method,'path':route.path,'endpoint':name,
                 'dependencies':dependencies(getattr(route,'dependant',None)),
                 'include_in_schema':getattr(route,'include_in_schema',None),'classification':category,
+                'preview_included':included,
                 'shipping_accepted':False,'acceptance_evidence':None})
     groups=collections.defaultdict(list)
     for index,row in enumerate(rows):
@@ -66,12 +71,16 @@ def collect(source,output):
     if not required<=groups.keys():raise RuntimeError('Required mounted core/support routes are missing')
     if not rows or any(row['shipping_accepted'] for row in rows):raise RuntimeError('Inventory cannot activate routes')
     result={'fastapi_version':fastapi.__version__,'route_method_count':len(rows),
+        'application_profile':profile,'preview_operations':[asdict(item) for item in operations],
+        'preview_included_method_count':sum(row['preview_included'] for row in rows),
         'distinct_method_paths':len(groups),'classification_counts':dict(collections.Counter(row['classification'] for row in rows)),
         'duplicate_method_paths':{key:value for key,value in groups.items() if len(value)>1},'routes':rows,
         'non_http_route_contexts':non_http,
-        'scope':'Actual frozen imported app order/dependencies; no lifespan, requests, database or provider operation',
+        'scope':'Frozen imported HTTP registry/dependencies; lifespan and handlers not run; Python external socket/DNS denial',
         'limits':['Candidate classification is not safety, authorization, functionality or shipping acceptance.',
-            'All shipping_accepted values are false; no runtime gate is implemented by this inventory.',
+            'All shipping_accepted values remain false; profile inclusion is not live release acceptance.',
+            'This inventory records the selected app profile; it does not install or certify the gate.',
+            'Imported-module side effects are not universally traced.',
             'Dependency names do not prove current membership/resource authority.',
             'Representative URL overlaps do not prove routing for every parameter value, method or middleware.',
             'Non-HTTP contexts are listed separately; websocket/mount handling, lifespan additions and workers require separate review.',
@@ -82,6 +91,7 @@ def collect(source,output):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--label');parser.add_argument('--child',nargs=2,metavar=('SOURCE','OUTPUT'))
+    parser.add_argument('--profile',choices=['legacy_development','recovery_preview'])
     args=parser.parse_args()
     if args.child:
         collect(Path(args.child[0]),Path(args.child[1]));return 0
@@ -108,6 +118,7 @@ def main():
         manifest.write_bytes((source/'source-manifest.json').read_bytes())
         empty=folder/'empty.env';empty.write_text('',encoding='utf-8')
         env=dict(clean_environment(),ENV_FILE=str(empty))
+        if args.profile:env['APPLICATION_PROFILE']=args.profile
         state.update(execution_status='RUNNING',manifest_sha256=digest,manifest_files=count)
         invocation.write_text(json.dumps(state,indent=2)+'\n',encoding='utf-8')
         with (evidence/(args.label+'.log')).open('w',encoding='utf-8') as log:

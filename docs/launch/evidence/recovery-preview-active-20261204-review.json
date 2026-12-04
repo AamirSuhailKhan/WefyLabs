@@ -1,0 +1,25 @@
+{
+  "checks": {
+    "completed": true,
+    "source_unchanged": true,
+    "current_manifest_matches": true,
+    "manifest_count": true,
+    "manifest_digest": true,
+    "current_harness": true,
+    "active_preview": true,
+    "exact_27_bindings": true,
+    "no_included_representative_shadow": true,
+    "all_release_acceptance_open": true,
+    "http_count": true,
+    "owned_cleanup": true
+  },
+  "successful_review": true,
+  "manifest_files": 1432,
+  "mismatched_paths": [],
+  "source_sha256": "f31529fd83f0351952e98b7461fcff4c1b0d96b154cc4f88630801e3859bcea7",
+  "scope": "Current source/count/profile-binding/cleanup consistency only; no universal authorization, handler, worker or shipping acceptance",
+  "clarifications": [
+    "The collector observes a profile installed in its isolated imported app. Its legacy console phrase no routes activated means no served/deployed routes; the JSON explicitly records27preview bindings.",
+    "No lifespan/handlers/server run; imported-module side effects are not universally traced. All shipping_accepted flags remain false."
+  ]
+}

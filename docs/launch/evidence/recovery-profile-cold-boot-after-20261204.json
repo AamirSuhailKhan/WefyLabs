@@ -1,0 +1,17 @@
+{
+  "commit_sha": "89fe977c080ea7228a05ee84162af5eeb587eac2",
+  "source_sha256": "0ad4e93d007e339778242ba111b4e5aec289e2ff9cf7c16486bdfd61a5320703",
+  "run_at_utc": "2026-12-04T07:19:59.566356+00:00",
+  "tests_run": 14,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "successful": true,
+  "child_successful": true,
+  "execution_status": "COMPLETED",
+  "database_backend": "postgresql",
+  "scope": "Current source at child start; real local synthetic rows/HTTP where named and pure helpers; no production/provider calls",
+  "parent_metadata_file": "recovery-profile-cold-boot-after-20261204-invocation.json",
+  "child_result_received": true,
+  "launcher_exit_code": 0
+}

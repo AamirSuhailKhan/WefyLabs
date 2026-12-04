@@ -1,0 +1,17 @@
+{
+  "commit_sha": "89fe977c080ea7228a05ee84162af5eeb587eac2",
+  "source_sha256": "cebb6cf19c6575e48f41a4cf1a019272b0df72560d46afee381b3ae98c6aed4a",
+  "run_at_utc": "2026-12-04T07:14:37.011719+00:00",
+  "tests_run": 14,
+  "failures": 1,
+  "errors": 5,
+  "skipped": 0,
+  "successful": false,
+  "child_successful": false,
+  "execution_status": "COMPLETED_WITH_FAILURES",
+  "database_backend": "postgresql",
+  "scope": "Current source at child start; real local synthetic rows/HTTP where named and pure helpers; no production/provider calls",
+  "parent_metadata_file": "recovery-profile-integration-20261204-invocation.json",
+  "child_result_received": true,
+  "launcher_exit_code": 1
+}

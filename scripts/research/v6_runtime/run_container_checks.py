@@ -51,7 +51,8 @@ FOLLOWUP_TEST_NAMES=['test_v6_legacy_followup_preflight.py','test_v6_legacy_disp
     'test_v6_consent.py','test_v6_send_fence.py','test_v6_copilot_followup_task_authority.py']
 FOLLOWUP_POSTGRES_TESTS=['/verification/source/tests/audit/'+name for name in FOLLOWUP_TEST_NAMES]
 SURFACE_TESTS=['/verification/source/tests/audit/test_v6_release_surface.py']
-POSTGRES_SUITES={'unit-postgres','predictive-postgres','contact-postgres','global-postgres','import-postgres','followup-postgres'}
+SURFACE_PROFILE_TESTS=[*SURFACE_TESTS,'/verification/source/tests/audit/test_v6_application_profile.py']
+POSTGRES_SUITES={'unit-postgres','predictive-postgres','contact-postgres','global-postgres','import-postgres','followup-postgres','surface-postgres'}
 OUT=ROOT/'docs/launch/evidence'
 
 
@@ -129,6 +130,7 @@ def freeze(destination,suite='sdk'):
     if suite=='import-postgres':names+=['tests/audit/'+name for name in IMPORT_TEST_NAMES]
     if suite=='followup-postgres':names+=['tests/audit/'+name for name in FOLLOWUP_TEST_NAMES]
     if suite=='surface':names+=['tests/audit/test_v6_release_surface.py']
+    if suite=='surface-postgres':names+=['tests/audit/test_v6_release_surface.py','tests/audit/test_v6_application_profile.py']
     manifest={}
     for name in sorted(set(names)):
         original=ROOT/name
@@ -206,7 +208,8 @@ def child(suite_name):
             else GLOBAL_POSTGRES_TESTS if suite_name=='global-postgres'
             else IMPORT_POSTGRES_TESTS if suite_name=='import-postgres'
             else FOLLOWUP_POSTGRES_TESTS if suite_name=='followup-postgres'
-            else SURFACE_TESTS if suite_name=='surface' else [])
+            else SURFACE_TESTS if suite_name=='surface'
+            else SURFACE_PROFILE_TESTS if suite_name=='surface-postgres' else [])
         xml_path='/verification-results/checks.xml'
         arguments=['-q','-p','no:cacheprovider','--tb=short','--timeout=45','--junitxml='+xml_path]
         if suite_name=='sdk':arguments+=['-k','not test_complete_safe_live_inference_path_when_authorized']
@@ -232,7 +235,7 @@ def child(suite_name):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--child',action='store_true');parser.add_argument('--label',default='pinned-sdk-offline')
-    parser.add_argument('--suite',choices=['sdk','inventory','backend','unit-postgres','predictive-postgres','contact-postgres','global-postgres','import-postgres','followup-postgres','surface'],default='sdk')
+    parser.add_argument('--suite',choices=['sdk','inventory','backend','unit-postgres','predictive-postgres','contact-postgres','global-postgres','import-postgres','followup-postgres','surface','surface-postgres'],default='sdk')
     args=parser.parse_args()
     if args.child:return child(args.suite)
     if not args.label.replace('-','').replace('_','').isalnum():parser.error('Invalid label')
@@ -276,7 +279,7 @@ def main():
             entries+=['V6_LOCAL_POSTGRES_ALLOWED','DATABASE_USE_NULLPOOL']
         command=['create','--name',name,'--label','wefylabs.v6.workspace='+LABEL,
             '--label','wefylabs.v6.run='+run_id,'--network',network,'--no-healthcheck','--read-only','--memory',
-            '1536m' if args.suite=='backend' else '768m',
+            '1536m' if args.suite in {'backend','surface-postgres'} else '768m',
             '--cpus','1','--pids-limit','128','--cap-drop','ALL','--security-opt','no-new-privileges',
             '--tmpfs','/tmp:rw,noexec,nosuid,size=128m','--mount',f'type=bind,source={workspace},target=/verification,readonly',
             '--mount',f'type=bind,source={results},target=/verification-results',
