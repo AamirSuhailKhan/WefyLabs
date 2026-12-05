@@ -129,6 +129,16 @@ _startup_logger = __import__("logging").getLogger("beetlelabs.startup")
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    if APPLICATION_PROFILE == RECOVERY_PREVIEW:
+        # Preview has no accepted subscriber/provider bootstrap. Schema setup
+        # remains an explicit migration step; deployed entrypoint checks the head.
+        _startup_logger.info('[Startup] Recovery preview; subscriber and channel bootstrap unavailable.')
+        try:
+            yield
+        finally:
+            await engine.dispose()
+            _startup_logger.info('[Shutdown] Recovery preview engine disposed.')
+        return
     # Perform startup domain subscriber registration & DB schema integrity check
     try:
         register_default_subscribers()

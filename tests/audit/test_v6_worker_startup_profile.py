@@ -101,7 +101,12 @@ class FreshWorkerCliProfileTests(unittest.TestCase):
             self.assertEqual(len(lines),1,'Fresh CLI must return a bounded synthetic result')
             result=json.loads(lines[0].split('=',1)[1])
             self.assertEqual(process.returncode,0,result)
-            self.assertTrue(result['guard_error'],result)
+            if mode=='http-lifespan':
+                self.assertEqual(result['profile'],'recovery_preview')
+                self.assertTrue(result['lifespan_entered'] and result['lifespan_exited'],result)
+                self.assertTrue(result['subscribers_unchanged'] and result['channel_manager_unchanged'],result)
+                self.assertEqual(result['initial_handler_count'],0,result)
+            else:self.assertTrue(result['guard_error'],result)
             self.assertEqual(result['python_network_entrypoint_calls'],0)
             self.assertEqual(sorted(path.name for path in target.iterdir()),['empty.env'])
 

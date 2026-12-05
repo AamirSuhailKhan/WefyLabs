@@ -54,7 +54,8 @@ SURFACE_TESTS=['/verification/source/tests/audit/test_v6_release_surface.py']
 SURFACE_PROFILE_TESTS=[*SURFACE_TESTS,'/verification/source/tests/audit/test_v6_application_profile.py',
     '/verification/source/tests/audit/test_v6_recovery_workspace_authority.py',
     '/verification/source/tests/audit/test_v6_recovery_message_time_truth.py',
-    '/verification/source/tests/audit/test_v6_worker_startup_profile.py']
+    '/verification/source/tests/audit/test_v6_worker_startup_profile.py',
+    '/verification/source/tests/audit/test_v6_recovery_lifespan.py']
 POSTGRES_SUITES={'unit-postgres','predictive-postgres','contact-postgres','global-postgres','import-postgres','followup-postgres','surface-postgres'}
 OUT=ROOT/'docs/launch/evidence'
 

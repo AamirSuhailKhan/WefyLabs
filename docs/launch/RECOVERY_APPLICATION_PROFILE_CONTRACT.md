@@ -1,3 +1,5 @@
+5 December2026 current update: stage116 preview lifespan now skips default subscriber/channel/schema bootstrap and closes the engine in finally; stage115 worker/Beat factories reject preview startup. Approved background lanes/direct services/callbacks remain OPEN. See [lifespan](RECOVERY_LIFESPAN_CONTRACT.md) and [worker startup](RECOVERY_WORKER_STARTUP_CONTRACT.md). Earlier unchanged-lifespan entries below are historical.
+
 Current stage110 update: preview has28bindings including authenticated workspace discovery. Core current actor/member/role guards are repaired; client context/profile and worker/callback/live acceptance remain OPEN. See [workspace authority contract](RECOVERY_WORKSPACE_AUTHORITY_CONTRACT.md). Earlier27-binding and pending entries below are historical stage109 records.
 
 # Restricted Recovery preview application profile
