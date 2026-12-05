@@ -53,7 +53,8 @@ FOLLOWUP_POSTGRES_TESTS=['/verification/source/tests/audit/'+name for name in FO
 SURFACE_TESTS=['/verification/source/tests/audit/test_v6_release_surface.py']
 SURFACE_PROFILE_TESTS=[*SURFACE_TESTS,'/verification/source/tests/audit/test_v6_application_profile.py',
     '/verification/source/tests/audit/test_v6_recovery_workspace_authority.py',
-    '/verification/source/tests/audit/test_v6_recovery_message_time_truth.py']
+    '/verification/source/tests/audit/test_v6_recovery_message_time_truth.py',
+    '/verification/source/tests/audit/test_v6_worker_startup_profile.py']
 POSTGRES_SUITES={'unit-postgres','predictive-postgres','contact-postgres','global-postgres','import-postgres','followup-postgres','surface-postgres'}
 OUT=ROOT/'docs/launch/evidence'
 
@@ -133,6 +134,7 @@ def freeze(destination,suite='sdk'):
     if suite=='followup-postgres':names+=['tests/audit/'+name for name in FOLLOWUP_TEST_NAMES]
     if suite=='surface':names+=['tests/audit/test_v6_release_surface.py']
     if suite=='surface-postgres':names+=[name.removeprefix('/verification/source/') for name in SURFACE_PROFILE_TESTS]
+    if suite=='surface-postgres':names+=['tests/audit/v6_worker_startup_probe.py']
     manifest={}
     for name in sorted(set(names)):
         original=ROOT/name

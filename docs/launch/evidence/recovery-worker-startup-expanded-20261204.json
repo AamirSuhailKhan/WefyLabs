@@ -1,0 +1,17 @@
+{
+  "commit_sha": "7e7ad2e93bfad01685c3403ba8367f31ff036980",
+  "source_sha256": "0ef53b746fd8a6cbe8c878554648c5c500349aa69f49fa039ba3ff0a33013e78",
+  "run_at_utc": "2026-12-04T18:14:27.692058+00:00",
+  "tests_run": 11,
+  "failures": 2,
+  "errors": 0,
+  "skipped": 0,
+  "successful": false,
+  "child_successful": false,
+  "execution_status": "COMPLETED_WITH_FAILURES",
+  "database_backend": "sqlite",
+  "scope": "Current source at child start; real local synthetic rows/HTTP where named and pure helpers; no production/provider calls",
+  "parent_metadata_file": "recovery-worker-startup-expanded-20261204-invocation.json",
+  "child_result_received": true,
+  "launcher_exit_code": 1
+}

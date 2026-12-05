@@ -1,11 +1,10 @@
-import os
 import ssl
-from celery import Celery
+from app.infrastructure.security.worker_profile import ProfiledCelery
 from celery.schedules import crontab
 from kombu import Queue, Exchange
 from app.config import settings
 
-celery_app = Celery(
+celery_app = ProfiledCelery(
     "wefylabs_enterprise_tasks",
     broker=settings.REDIS_URL,
     backend=settings.REDIS_URL,
