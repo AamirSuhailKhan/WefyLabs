@@ -1,0 +1,7 @@
+{
+  "successful": true,
+  "owner_marker_verified": true,
+  "schema_digest_verified": true,
+  "cache_removed": true,
+  "scope": "Only the owned public-schema temporary cache; normal package cache retained."
+}

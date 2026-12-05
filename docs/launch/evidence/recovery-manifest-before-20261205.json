@@ -1,0 +1,24 @@
+{
+  "successful": false,
+  "checks": {
+    "only_supported_api_service": false,
+    "no_background_or_scheduled_resources": false,
+    "explicit_deployed_preview": false,
+    "external_actions_disabled": false,
+    "startup_schema_creation_disabled": false,
+    "startup_migrations_disabled": false,
+    "reviewed_entrypoint": true,
+    "readiness_path": true,
+    "automatic_deploy_disabled": true,
+    "signing_keys_manually_supplied": false,
+    "unused_provider_configuration_absent": false
+  },
+  "source_file": "render.yaml",
+  "source_sha256": "8358602524468e25330b766970aeb975aa11eff5f4844b0193e3f8b10af2b93f",
+  "service_types": [
+    "web",
+    "worker",
+    "worker"
+  ],
+  "scope": "Local YAML/policy inspection only; not provider schema/API validation, deployment, resource deletion/suspension, account readiness or release acceptance."
+}

@@ -1,0 +1,108 @@
+{
+  "successful": true,
+  "checks": {
+    "only_supported_api_service": true,
+    "no_background_or_scheduled_resources": true,
+    "no_implicit_groups_or_nested_resources": true,
+    "no_extra_startup_commands": true,
+    "explicit_deployed_preview": true,
+    "external_actions_disabled": true,
+    "startup_schema_creation_disabled": true,
+    "startup_migrations_disabled": true,
+    "reviewed_runtime_and_build": true,
+    "reviewed_entrypoint": true,
+    "readiness_path": true,
+    "automatic_deploy_disabled": true,
+    "manual_inputs_no_implicit_key_generation": true,
+    "only_reviewed_unique_environment_keys": true,
+    "bounded_declared_process_and_pool_counts": true
+  },
+  "schema_errors": [],
+  "negative_cases": [
+    {
+      "case": "worker_added",
+      "rejected": true
+    },
+    {
+      "case": "live_actions",
+      "rejected": true
+    },
+    {
+      "case": "broad_profile",
+      "rejected": true
+    },
+    {
+      "case": "implicit_schema",
+      "rejected": true
+    },
+    {
+      "case": "actual_entrypoint_migration_flag",
+      "rejected": true
+    },
+    {
+      "case": "obsolete_flag_cannot_replace_actual_flag",
+      "rejected": true
+    },
+    {
+      "case": "generated_signing_key",
+      "rejected": true
+    },
+    {
+      "case": "duplicate_environment_key",
+      "rejected": true
+    },
+    {
+      "case": "vendor_key_added",
+      "rejected": true
+    },
+    {
+      "case": "inherited_environment_group",
+      "rejected": true
+    },
+    {
+      "case": "nested_resources",
+      "rejected": true
+    },
+    {
+      "case": "predeploy_ddl",
+      "rejected": true
+    },
+    {
+      "case": "automatic_deploy",
+      "rejected": true
+    },
+    {
+      "case": "entrypoint_bypass",
+      "rejected": true
+    },
+    {
+      "case": "schema_invalid_runtime",
+      "rejected": true
+    },
+    {
+      "case": "duplicate_yaml_mapping",
+      "rejected": true
+    }
+  ],
+  "source_file": "render.yaml",
+  "source_sha256": "c4c96e9b365167890a094d8e60b42c59cead6133df78b1fa15c38d35f04a68a2",
+  "source_unchanged": true,
+  "checker_sha256": "1a78a81f6dba8636bf5c9252345ec699ea63bb89afdc5ea84ec942fb9c294895",
+  "public_schema_url": "https://render.com/schema/render.yaml.json",
+  "schema_sha256": "cd87c5fb74d74772a590c0c540acf9d5d80f541c676d945b876bed61e92a25dc",
+  "schema_draft": "https://json-schema.org/draft/2020-12/schema",
+  "schema_meta_valid": true,
+  "schema_references_local_only": true,
+  "dependencies": {
+    "jsonschema": "4.26.0",
+    "PyYAML": "6.0.3",
+    "referencing": "0.37.0",
+    "jsonschema-specifications": "2025.9.1",
+    "attrs": "26.1.0",
+    "rpds-py": "2026.9.1"
+  },
+  "service_types": [
+    "web"
+  ],
+  "scope": "Local YAML, pinned public Draft2020-12 schema and policy/negative checks only. No Render authenticated API, plan, deployment, resource change, native runtime, database readiness, secrets validation or release acceptance."
+}
