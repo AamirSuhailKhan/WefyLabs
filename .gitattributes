@@ -1,0 +1,7 @@
+# Preserve exact byte identities recorded by local shipping evidence.
+/docs/launch/evidence/recovery-shipping-*.json -text whitespace=cr-at-eol
+# Raw public build output intentionally retains pip trailing whitespace.
+/docs/launch/evidence/recovery-shipping-*-build.log -text -whitespace
+/scripts/research/v6_runtime/build_shipping_image.py -text whitespace=cr-at-eol
+/scripts/research/v6_runtime/check_shipping_image.py -text whitespace=cr-at-eol
+/scripts/research/v6_runtime/review_shipping_image.py -text whitespace=cr-at-eol

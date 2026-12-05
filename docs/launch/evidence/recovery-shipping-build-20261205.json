@@ -1,0 +1,23 @@
+{
+  "successful": true,
+  "run_id": "c103df0a34ac4f01aab80f337eea9f16",
+  "source_commit": "f81a234d6a99f3ebe5f22e9dce2c7e208ff83858",
+  "run_at_utc": "2026-12-05T06:27:06.527647+00:00",
+  "checker_sha256": "a059095270445879ba2659589fa7dba99fda17d1107d2d27f25c9bdf9489dc44",
+  "image_tag": "wefylabs-v6-recovery-shipping:c103df0a34ac",
+  "build_exit_code": 0,
+  "build_completion_verified": true,
+  "context_cleanup": "REMOVED",
+  "scope": "Local production Dockerfile build from committed allowlisted API files. Public dependency downloads only; no push/deployment/provider/customer action. Build success does not prove runtime, readiness, worker or release acceptance.",
+  "source_file_count": 1146,
+  "context_bytes": 9883403,
+  "source_manifest": "recovery-shipping-build-20261205-source-manifest.json",
+  "source_manifest_sha256": "12470a3faa2336300082cdb65c264a681bda6a61eea7d56a7ec3a2d681c1566c",
+  "environment_files_excluded": true,
+  "build_status": "COMPLETED",
+  "build_log": "recovery-shipping-build-20261205-build.log",
+  "image_id": "sha256:63bfdb76ef9744b898665383d91b35c1e17c4015975e5947e8868873f2217e68",
+  "image_labels_verified": true,
+  "configured_user": "appuser",
+  "image_bytes": 210448869
+}

@@ -1,0 +1,369 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.prod
+#1 transferring dockerfile: 1.43kB 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim-bookworm@sha256:94a8fee35252d06ab75856f15f12c7bae67b10e8a6da93c7fded82b2610926cd
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 519B done
+#3 DONE 0.0s
+
+#4 [builder 1/5] FROM docker.io/library/python:3.11-slim-bookworm@sha256:94a8fee35252d06ab75856f15f12c7bae67b10e8a6da93c7fded82b2610926cd
+#4 resolve docker.io/library/python:3.11-slim-bookworm@sha256:94a8fee35252d06ab75856f15f12c7bae67b10e8a6da93c7fded82b2610926cd 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 9.77MB 1.3s done
+#5 DONE 1.4s
+
+#6 [builder 2/5] WORKDIR /app
+#6 CACHED
+
+#7 [builder 3/5] RUN apt-get update && apt-get install -y --no-install-recommends build-essential libffi-dev libpq-dev && rm -rf /var/lib/apt/lists/*
+#7 CACHED
+
+#8 [builder 4/5] COPY requirements.txt requirements.lock.txt ./
+#8 DONE 0.1s
+
+#9 [builder 5/5] RUN --mount=type=cache,target=/root/.cache/pip pip install --prefix=/install -r requirements.lock.txt
+#9 3.177 Collecting aiofiles==25.1.0 (from -r requirements.lock.txt (line 2))
+#9 3.180   Using cached aiofiles-25.1.0-py3-none-any.whl.metadata (6.3 kB)
+#9 3.282 Collecting alembic==1.20.1 (from -r requirements.lock.txt (line 3))
+#9 3.284   Using cached alembic-1.20.1-py3-none-any.whl.metadata (7.3 kB)
+#9 3.329 Collecting amqp==5.4.1 (from -r requirements.lock.txt (line 4))
+#9 3.332   Using cached amqp-5.4.1-py3-none-any.whl.metadata (9.4 kB)
+#9 3.367 Collecting annotated-doc==0.0.5 (from -r requirements.lock.txt (line 5))
+#9 3.370   Using cached annotated_doc-0.0.5-py3-none-any.whl.metadata (6.5 kB)
+#9 3.406 Collecting annotated-types==0.8.0 (from -r requirements.lock.txt (line 6))
+#9 3.408   Using cached annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#9 3.491 Collecting anthropic==2.3.0 (from -r requirements.lock.txt (line 7))
+#9 3.493   Using cached anthropic-2.3.0-py3-none-any.whl.metadata (6.0 kB)
+#9 3.539 Collecting anyio==4.15.1 (from -r requirements.lock.txt (line 8))
+#9 3.542   Using cached anyio-4.15.1-py3-none-any.whl.metadata (4.7 kB)
+#9 3.625 Collecting asyncpg==0.32.0 (from -r requirements.lock.txt (line 9))
+#9 3.628   Using cached asyncpg-0.32.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (4.4 kB)
+#9 3.682 Collecting billiard==4.3.1 (from -r requirements.lock.txt (line 10))
+#9 3.685   Using cached billiard-4.3.1-py3-none-any.whl.metadata (5.0 kB)
+#9 3.755 Collecting celery==5.6.3 (from -r requirements.lock.txt (line 11))
+#9 3.757   Using cached celery-5.6.3-py3-none-any.whl.metadata (23 kB)
+#9 3.802 Collecting certifi==2026.10.23 (from -r requirements.lock.txt (line 12))
+#9 3.805   Using cached certifi-2026.10.23-py3-none-any.whl.metadata (2.5 kB)
+#9 3.962 Collecting cffi==2.1.1 (from -r requirements.lock.txt (line 13))
+#9 3.965   Using cached cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+#9 4.119 Collecting charset-normalizer==3.5.2 (from -r requirements.lock.txt (line 14))
+#9 4.122   Using cached charset_normalizer-3.5.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (46 kB)
+#9 4.169 Collecting click==8.5.0 (from -r requirements.lock.txt (line 15))
+#9 4.172   Using cached click-8.5.0-py3-none-any.whl.metadata (2.6 kB)
+#9 4.207 Collecting click-didyoumean==0.3.1 (from -r requirements.lock.txt (line 16))
+#9 4.211   Using cached click_didyoumean-0.3.1-py3-none-any.whl.metadata (3.9 kB)
+#9 4.246 Collecting click-plugins==1.1.1.2 (from -r requirements.lock.txt (line 17))
+#9 4.249   Using cached click_plugins-1.1.1.2-py2.py3-none-any.whl.metadata (6.5 kB)
+#9 4.285 Collecting click-repl==0.4.1 (from -r requirements.lock.txt (line 18))
+#9 4.287   Using cached click_repl-0.4.1-py3-none-any.whl.metadata (3.7 kB)
+#9 4.566 Collecting cryptography==50.0.2 (from -r requirements.lock.txt (line 19))
+#9 4.569   Using cached cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.4 kB)
+#9 4.617 Collecting distro==1.9.0 (from -r requirements.lock.txt (line 20))
+#9 4.619   Using cached distro-1.9.0-py3-none-any.whl.metadata (6.8 kB)
+#9 4.663 Collecting dnspython==2.9.1 (from -r requirements.lock.txt (line 21))
+#9 4.665   Using cached dnspython-2.9.1-py3-none-any.whl.metadata (5.8 kB)
+#9 4.706 Collecting docstring_parser==0.18.0 (from -r requirements.lock.txt (line 22))
+#9 4.709   Using cached docstring_parser-0.18.0-py3-none-any.whl.metadata (3.5 kB)
+#9 4.748 Collecting email-validator==2.3.0 (from -r requirements.lock.txt (line 23))
+#9 4.750   Using cached email_validator-2.3.0-py3-none-any.whl.metadata (26 kB)
+#9 4.788 Collecting et_xmlfile==2.0.0 (from -r requirements.lock.txt (line 24))
+#9 4.791   Using cached et_xmlfile-2.0.0-py3-none-any.whl.metadata (2.7 kB)
+#9 4.925 Collecting fastapi==0.162.0 (from -r requirements.lock.txt (line 25))
+#9 4.928   Using cached fastapi-0.162.0-py3-none-any.whl.metadata (26 kB)
+#9 4.985 Collecting google-ai-generativelanguage==0.6.15 (from -r requirements.lock.txt (line 26))
+#9 4.989   Using cached google_ai_generativelanguage-0.6.15-py3-none-any.whl.metadata (5.7 kB)
+#9 5.075 Collecting google-api-core==2.33.0 (from -r requirements.lock.txt (line 27))
+#9 5.078   Using cached google_api_core-2.33.0-py3-none-any.whl.metadata (3.2 kB)
+#9 5.180 Collecting google-api-python-client==2.201.0 (from -r requirements.lock.txt (line 28))
+#9 5.183   Using cached google_api_python_client-2.201.0-py3-none-any.whl.metadata (6.8 kB)
+#9 5.282 Collecting google-auth==2.62.0 (from -r requirements.lock.txt (line 29))
+#9 5.286   Using cached google_auth-2.62.0-py3-none-any.whl.metadata (6.0 kB)
+#9 5.323 Collecting google-auth-httplib2==0.4.4 (from -r requirements.lock.txt (line 30))
+#9 5.326   Using cached google_auth_httplib2-0.4.4-py3-none-any.whl.metadata (3.0 kB)
+#9 5.395 Collecting google-genai==2.34.0 (from -r requirements.lock.txt (line 31))
+#9 5.398   Using cached google_genai-2.34.0-py3-none-any.whl.metadata (59 kB)
+#9 5.442 Collecting google-generativeai==0.8.6 (from -r requirements.lock.txt (line 32))
+#9 5.445   Using cached google_generativeai-0.8.6-py3-none-any.whl.metadata (3.9 kB)
+#9 5.498 Collecting googleapis-common-protos==1.75.0 (from -r requirements.lock.txt (line 33))
+#9 5.501   Using cached googleapis_common_protos-1.75.0-py3-none-any.whl.metadata (8.6 kB)
+#9 5.742 Collecting greenlet==3.5.6 (from -r requirements.lock.txt (line 34))
+#9 5.749   Using cached greenlet-3.5.6-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+#9 6.623 Collecting grpcio==1.85.1 (from -r requirements.lock.txt (line 35))
+#9 6.627   Using cached grpcio-1.85.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.8 kB)
+#9 6.707 Collecting grpcio-status==1.71.2 (from -r requirements.lock.txt (line 36))
+#9 6.710   Using cached grpcio_status-1.71.2-py3-none-any.whl.metadata (1.1 kB)
+#9 6.748 Collecting h11==0.16.0 (from -r requirements.lock.txt (line 37))
+#9 6.751   Using cached h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#9 6.800 Collecting httpcore==1.0.9 (from -r requirements.lock.txt (line 38))
+#9 6.803   Using cached httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+#9 6.843 Collecting httpcore2==2.16.0 (from -r requirements.lock.txt (line 39))
+#9 6.846   Using cached httpcore2-2.16.0-py3-none-any.whl.metadata (27 kB)
+#9 6.888 Collecting httplib2==0.32.1 (from -r requirements.lock.txt (line 40))
+#9 6.891   Using cached httplib2-0.32.1-py3-none-any.whl.metadata (2.2 kB)
+#9 6.948 Collecting httptools==0.9.0 (from -r requirements.lock.txt (line 41))
+#9 6.950   Using cached httptools-0.9.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (3.5 kB)
+#9 7.000 Collecting httpx==0.28.1 (from -r requirements.lock.txt (line 42))
+#9 7.002   Using cached httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+#9 7.042 Collecting httpx2==2.16.0 (from -r requirements.lock.txt (line 43))
+#9 7.045   Using cached httpx2-2.16.0-py3-none-any.whl.metadata (10 kB)
+#9 7.113 Collecting idna==3.20 (from -r requirements.lock.txt (line 44))
+#9 7.115   Using cached idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+#9 7.236 Collecting jiter==0.18.0 (from -r requirements.lock.txt (line 45))
+#9 7.239   Using cached jiter-0.18.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (5.2 kB)
+#9 7.302 Collecting kombu==5.6.2 (from -r requirements.lock.txt (line 46))
+#9 7.305   Using cached kombu-5.6.2-py3-none-any.whl.metadata (3.5 kB)
+#9 7.641 Collecting lxml==6.1.3 (from -r requirements.lock.txt (line 47))
+#9 7.643   Using cached lxml-6.1.3-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (3.3 kB)
+#9 7.699 Collecting Mako==1.4.3 (from -r requirements.lock.txt (line 48))
+#9 7.702   Using cached mako-1.4.3-py3-none-any.whl.metadata (2.9 kB)
+#9 7.790 Collecting MarkupSafe==3.0.4 (from -r requirements.lock.txt (line 49))
+#9 7.792   Using cached markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+#9 7.996 Collecting openai==3.42.0 (from -r requirements.lock.txt (line 50))
+#9 7.998   Using cached openai-3.42.0-py3-none-any.whl.metadata (44 kB)
+#9 8.047 Collecting openpyxl==3.1.5 (from -r requirements.lock.txt (line 51))
+#9 8.050   Using cached openpyxl-3.1.5-py2.py3-none-any.whl.metadata (2.5 kB)
+#9 8.130 Collecting opentelemetry-api==1.45.2 (from -r requirements.lock.txt (line 52))
+#9 8.133   Using cached opentelemetry_api-1.45.2-py3-none-any.whl.metadata (1.4 kB)
+#9 8.137 Requirement already satisfied: packaging==26.3 in /usr/local/lib/python3.11/site-packages (from -r requirements.lock.txt (line 53)) (26.3)
+#9 8.191 Collecting pdfminer.six==20260107 (from -r requirements.lock.txt (line 54))
+#9 8.193   Using cached pdfminer_six-20260107-py3-none-any.whl.metadata (4.3 kB)
+#9 8.255 Collecting pgvector==0.5.1 (from -r requirements.lock.txt (line 55))
+#9 8.258   Using cached pgvector-0.5.1-py3-none-any.whl.metadata (19 kB)
+#9 8.714 Collecting pillow==13.0.0 (from -r requirements.lock.txt (line 56))
+#9 8.716   Using cached pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+#9 8.785 Collecting prompt_toolkit==3.0.53 (from -r requirements.lock.txt (line 57))
+#9 8.788   Using cached prompt_toolkit-3.0.53-py3-none-any.whl.metadata (6.4 kB)
+#9 8.851 Collecting proto-plus==1.28.2 (from -r requirements.lock.txt (line 58))
+#9 8.854   Using cached proto_plus-1.28.2-py3-none-any.whl.metadata (2.2 kB)
+#9 9.106 Collecting protobuf==5.29.6 (from -r requirements.lock.txt (line 59))
+#9 9.108   Using cached protobuf-5.29.6-cp38-abi3-manylinux2014_x86_64.whl.metadata (592 bytes)
+#9 9.161 Collecting pyasn1==0.6.5 (from -r requirements.lock.txt (line 60))
+#9 9.163   Using cached pyasn1-0.6.5-py3-none-any.whl.metadata (8.4 kB)
+#9 9.227 Collecting pyasn1_modules==0.4.2 (from -r requirements.lock.txt (line 61))
+#9 9.230   Using cached pyasn1_modules-0.4.2-py3-none-any.whl.metadata (3.5 kB)
+#9 9.275 Collecting pycparser==3.12 (from -r requirements.lock.txt (line 62))
+#9 9.278   Using cached pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+#9 9.474 Collecting pydantic==2.14.2 (from -r requirements.lock.txt (line 63))
+#9 9.476   Using cached pydantic-2.14.2-py3-none-any.whl.metadata (137 kB)
+#9 9.533 Collecting pydantic-settings==2.16.2 (from -r requirements.lock.txt (line 64))
+#9 9.536   Using cached pydantic_settings-2.16.2-py3-none-any.whl.metadata (4.0 kB)
+#9 10.67 Collecting pydantic_core==2.50.2 (from -r requirements.lock.txt (line 65))
+#9 10.67   Using cached pydantic_core-2.50.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.5 kB)
+#9 10.71 Collecting PyJWT==2.15.1 (from -r requirements.lock.txt (line 66))
+#9 10.72   Using cached pyjwt-2.15.1-py3-none-any.whl.metadata (3.5 kB)
+#9 10.77 Collecting pyparsing==3.3.3 (from -r requirements.lock.txt (line 67))
+#9 10.77   Using cached pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+#9 10.81 Collecting pytesseract==0.3.13 (from -r requirements.lock.txt (line 68))
+#9 10.81   Using cached pytesseract-0.3.13-py3-none-any.whl.metadata (11 kB)
+#9 10.86 Collecting python-dateutil==2.9.0.post0 (from -r requirements.lock.txt (line 69))
+#9 10.86   Using cached python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+#9 10.93 Collecting python-docx==1.2.0 (from -r requirements.lock.txt (line 70))
+#9 10.94   Using cached python_docx-1.2.0-py3-none-any.whl.metadata (2.0 kB)
+#9 10.98 Collecting python-dotenv==1.2.4 (from -r requirements.lock.txt (line 71))
+#9 10.98   Using cached python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+#9 11.03 Collecting python-magic==0.4.27 (from -r requirements.lock.txt (line 72))
+#9 11.03   Using cached python_magic-0.4.27-py2.py3-none-any.whl.metadata (5.8 kB)
+#9 11.08 Collecting python-multipart==0.0.32 (from -r requirements.lock.txt (line 73))
+#9 11.08   Using cached python_multipart-0.0.32-py3-none-any.whl.metadata (2.1 kB)
+#9 11.14 Collecting PyYAML==6.0.3 (from -r requirements.lock.txt (line 74))
+#9 11.14   Using cached pyyaml-6.0.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.4 kB)
+#9 11.19 Collecting razorpay==2.0.1 (from -r requirements.lock.txt (line 75))
+#9 11.19   Using cached razorpay-2.0.1-py3-none-any.whl.metadata (3.9 kB)
+#9 11.25 Collecting redis==8.1.0 (from -r requirements.lock.txt (line 76))
+#9 11.26   Using cached redis-8.1.0-py3-none-any.whl.metadata (16 kB)
+#9 11.34 Collecting requests==2.34.2 (from -r requirements.lock.txt (line 77))
+#9 11.34   Using cached requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+#9 11.38 Collecting six==1.17.0 (from -r requirements.lock.txt (line 78))
+#9 11.39   Using cached six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+#9 11.42 Collecting sniffio==1.3.1 (from -r requirements.lock.txt (line 79))
+#9 11.43   Using cached sniffio-1.3.1-py3-none-any.whl.metadata (3.9 kB)
+#9 11.88 Collecting SQLAlchemy==2.1.6 (from -r requirements.lock.txt (line 80))
+#9 11.89   Using cached sqlalchemy-2.1.6-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (9.7 kB)
+#9 11.95 Collecting starlette==1.10.0 (from -r requirements.lock.txt (line 81))
+#9 11.95   Using cached starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+#9 12.00 Collecting tenacity==9.1.4 (from -r requirements.lock.txt (line 82))
+#9 12.00   Using cached tenacity-9.1.4-py3-none-any.whl.metadata (1.2 kB)
+#9 12.07 Collecting tqdm==4.70.1 (from -r requirements.lock.txt (line 83))
+#9 12.07   Using cached tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+#9 12.11 Collecting truststore==0.10.5 (from -r requirements.lock.txt (line 84))
+#9 12.11   Using cached truststore-0.10.5-py3-none-any.whl.metadata (4.5 kB)
+#9 12.15 Collecting typing-inspection==0.4.4 (from -r requirements.lock.txt (line 85))
+#9 12.15   Using cached typing_inspection-0.4.4-py3-none-any.whl.metadata (2.6 kB)
+#9 12.20 Collecting typing_extensions==4.16.0 (from -r requirements.lock.txt (line 86))
+#9 12.20   Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#9 12.24 Collecting tzdata==2026.6 (from -r requirements.lock.txt (line 87))
+#9 12.24   Using cached tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+#9 12.28 Collecting tzlocal==5.4.5 (from -r requirements.lock.txt (line 88))
+#9 12.29   Using cached tzlocal-5.4.5-py3-none-any.whl.metadata (7.7 kB)
+#9 12.32 Collecting uritemplate==4.2.0 (from -r requirements.lock.txt (line 89))
+#9 12.33   Using cached uritemplate-4.2.0-py3-none-any.whl.metadata (2.6 kB)
+#9 12.39 Collecting urllib3==2.8.0 (from -r requirements.lock.txt (line 90))
+#9 12.39   Using cached urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+#9 12.45 Collecting uvicorn==0.54.0 (from -r requirements.lock.txt (line 91))
+#9 12.46   Using cached uvicorn-0.54.0-py3-none-any.whl.metadata (6.6 kB)
+#9 12.52 Collecting uvloop==0.23.0 (from -r requirements.lock.txt (line 92))
+#9 12.53   Using cached uvloop-0.23.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (5.1 kB)
+#9 12.57 Collecting vine==5.1.0 (from -r requirements.lock.txt (line 93))
+#9 12.57   Using cached vine-5.1.0-py3-none-any.whl.metadata (2.7 kB)
+#9 12.76 Collecting watchfiles==1.3.0 (from -r requirements.lock.txt (line 94))
+#9 12.76   Using cached watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.9 kB)
+#9 12.84 Collecting wcwidth==0.9.4 (from -r requirements.lock.txt (line 95))
+#9 12.84   Using cached wcwidth-0.9.4-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (23 kB)
+#9 13.08 Collecting websockets==17.4 (from -r requirements.lock.txt (line 96))
+#9 13.08   Using cached websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.3 kB)
+#9 13.69 Collecting boto3==1.43.123 (from -r requirements.lock.txt (line 98))
+#9 13.69   Using cached boto3-1.43.123-py3-none-any.whl.metadata (6.6 kB)
+#9 14.17 Collecting botocore==1.43.123 (from -r requirements.lock.txt (line 99))
+#9 14.18   Using cached botocore-1.43.123-py3-none-any.whl.metadata (5.6 kB)
+#9 14.22 Collecting jmespath==1.1.0 (from -r requirements.lock.txt (line 100))
+#9 14.22   Using cached jmespath-1.1.0-py3-none-any.whl.metadata (7.6 kB)
+#9 14.29 Collecting s3transfer==0.19.3 (from -r requirements.lock.txt (line 101))
+#9 14.29   Using cached s3transfer-0.19.3-py3-none-any.whl.metadata (1.7 kB)
+#9 16.43 Using cached aiofiles-25.1.0-py3-none-any.whl (14 kB)
+#9 16.43 Using cached alembic-1.20.1-py3-none-any.whl (270 kB)
+#9 16.43 Using cached amqp-5.4.1-py3-none-any.whl (51 kB)
+#9 16.44 Using cached annotated_doc-0.0.5-py3-none-any.whl (5.3 kB)
+#9 16.44 Using cached annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#9 16.44 Using cached anthropic-2.3.0-py3-none-any.whl (2.2 MB)
+#9 16.46 Using cached anyio-4.15.1-py3-none-any.whl (132 kB)
+#9 16.47 Using cached asyncpg-0.32.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (3.3 MB)
+#9 16.49 Using cached billiard-4.3.1-py3-none-any.whl (90 kB)
+#9 16.49 Using cached celery-5.6.3-py3-none-any.whl (451 kB)
+#9 16.50 Using cached certifi-2026.10.23-py3-none-any.whl (135 kB)
+#9 16.51 Using cached cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (217 kB)
+#9 16.51 Using cached charset_normalizer-3.5.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (269 kB)
+#9 16.52 Using cached click-8.5.0-py3-none-any.whl (125 kB)
+#9 16.52 Using cached click_didyoumean-0.3.1-py3-none-any.whl (3.6 kB)
+#9 16.52 Using cached click_plugins-1.1.1.2-py2.py3-none-any.whl (11 kB)
+#9 16.53 Using cached click_repl-0.4.1-py3-none-any.whl (14 kB)
+#9 16.53 Using cached cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl (4.8 MB)
+#9 16.57 Using cached distro-1.9.0-py3-none-any.whl (20 kB)
+#9 16.57 Using cached dnspython-2.9.1-py3-none-any.whl (360 kB)
+#9 16.58 Using cached docstring_parser-0.18.0-py3-none-any.whl (22 kB)
+#9 16.58 Using cached email_validator-2.3.0-py3-none-any.whl (35 kB)
+#9 16.58 Using cached et_xmlfile-2.0.0-py3-none-any.whl (18 kB)
+#9 16.59 Using cached fastapi-0.162.0-py3-none-any.whl (148 kB)
+#9 16.59 Using cached google_ai_generativelanguage-0.6.15-py3-none-any.whl (1.3 MB)
+#9 16.60 Using cached google_api_core-2.33.0-py3-none-any.whl (176 kB)
+#9 16.61 Using cached google_api_python_client-2.201.0-py3-none-any.whl (16.8 MB)
+#9 16.77 Using cached google_auth-2.62.0-py3-none-any.whl (267 kB)
+#9 16.78 Using cached google_auth_httplib2-0.4.4-py3-none-any.whl (9.5 kB)
+#9 16.78 Using cached google_genai-2.34.0-py3-none-any.whl (1.3 MB)
+#9 16.80 Using cached google_generativeai-0.8.6-py3-none-any.whl (155 kB)
+#9 16.80 Using cached googleapis_common_protos-1.75.0-py3-none-any.whl (300 kB)
+#9 16.81 Using cached greenlet-3.5.6-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (624 kB)
+#9 16.81 Using cached grpcio-1.85.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (7.4 MB)
+#9 16.87 Using cached grpcio_status-1.71.2-py3-none-any.whl (14 kB)
+#9 16.87 Using cached h11-0.16.0-py3-none-any.whl (37 kB)
+#9 16.88 Using cached httpcore-1.0.9-py3-none-any.whl (78 kB)
+#9 16.88 Using cached httpcore2-2.16.0-py3-none-any.whl (85 kB)
+#9 16.88 Using cached httplib2-0.32.1-py3-none-any.whl (92 kB)
+#9 16.89 Using cached httptools-0.9.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (499 kB)
+#9 16.89 Using cached httpx-0.28.1-py3-none-any.whl (73 kB)
+#9 16.89 Using cached httpx2-2.16.0-py3-none-any.whl (97 kB)
+#9 16.90 Using cached idna-3.20-py3-none-any.whl (69 kB)
+#9 16.90 Using cached jiter-0.18.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (337 kB)
+#9 16.91 Using cached kombu-5.6.2-py3-none-any.whl (214 kB)
+#9 16.91 Using cached lxml-6.1.3-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (5.2 MB)
+#9 16.95 Using cached mako-1.4.3-py3-none-any.whl (80 kB)
+#9 16.96 Using cached markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+#9 16.96 Using cached openai-3.42.0-py3-none-any.whl (2.4 MB)
+#9 16.97 Using cached openpyxl-3.1.5-py2.py3-none-any.whl (250 kB)
+#9 16.97 Using cached opentelemetry_api-1.45.2-py3-none-any.whl (60 kB)
+#9 16.97 Using cached pdfminer_six-20260107-py3-none-any.whl (6.6 MB)
+#9 17.02 Using cached pgvector-0.5.1-py3-none-any.whl (31 kB)
+#9 17.02 Using cached pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+#9 17.15 Using cached prompt_toolkit-3.0.53-py3-none-any.whl (392 kB)
+#9 17.16 Using cached proto_plus-1.28.2-py3-none-any.whl (50 kB)
+#9 17.16 Using cached protobuf-5.29.6-cp38-abi3-manylinux2014_x86_64.whl (320 kB)
+#9 17.17 Using cached pyasn1-0.6.5-py3-none-any.whl (84 kB)
+#9 17.18 Using cached pyasn1_modules-0.4.2-py3-none-any.whl (181 kB)
+#9 17.18 Using cached pycparser-3.12-py3-none-any.whl (62 kB)
+#9 17.18 Using cached pydantic-2.14.2-py3-none-any.whl (490 kB)
+#9 17.19 Using cached pydantic_settings-2.16.2-py3-none-any.whl (81 kB)
+#9 17.20 Using cached pydantic_core-2.50.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.2 MB)
+#9 17.23 Using cached pyjwt-2.15.1-py3-none-any.whl (33 kB)
+#9 17.23 Using cached pyparsing-3.3.3-py3-none-any.whl (126 kB)
+#9 17.24 Using cached pytesseract-0.3.13-py3-none-any.whl (14 kB)
+#9 17.24 Using cached python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+#9 17.25 Using cached python_docx-1.2.0-py3-none-any.whl (252 kB)
+#9 17.25 Using cached python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+#9 17.26 Using cached python_magic-0.4.27-py2.py3-none-any.whl (13 kB)
+#9 17.26 Using cached python_multipart-0.0.32-py3-none-any.whl (30 kB)
+#9 17.26 Using cached pyyaml-6.0.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (806 kB)
+#9 17.28 Using cached razorpay-2.0.1-py3-none-any.whl (176 kB)
+#9 17.28 Using cached redis-8.1.0-py3-none-any.whl (560 kB)
+#9 17.29 Using cached requests-2.34.2-py3-none-any.whl (73 kB)
+#9 17.30 Using cached six-1.17.0-py2.py3-none-any.whl (11 kB)
+#9 17.30 Using cached sniffio-1.3.1-py3-none-any.whl (10 kB)
+#9 17.30 Using cached sqlalchemy-2.1.6-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.7 MB)
+#9 17.36 Using cached starlette-1.10.0-py3-none-any.whl (80 kB)
+#9 17.36 Using cached tenacity-9.1.4-py3-none-any.whl (28 kB)
+#9 17.37 Using cached tqdm-4.70.1-py3-none-any.whl (80 kB)
+#9 17.37 Using cached truststore-0.10.5-py3-none-any.whl (19 kB)
+#9 17.37 Using cached typing_inspection-0.4.4-py3-none-any.whl (14 kB)
+#9 17.38 Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#9 17.38 Using cached tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+#9 17.39 Using cached tzlocal-5.4.5-py3-none-any.whl (18 kB)
+#9 17.39 Using cached uritemplate-4.2.0-py3-none-any.whl (11 kB)
+#9 17.39 Using cached urllib3-2.8.0-py3-none-any.whl (135 kB)
+#9 17.39 Using cached uvicorn-0.54.0-py3-none-any.whl (87 kB)
+#9 17.40 Using cached uvloop-0.23.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.0 MB)
+#9 17.45 Using cached vine-5.1.0-py3-none-any.whl (9.6 kB)
+#9 17.45 Using cached watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (458 kB)
+#9 17.46 Using cached wcwidth-0.9.4-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (785 kB)
+#9 17.47 Using cached websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (226 kB)
+#9 17.48 Using cached boto3-1.43.123-py3-none-any.whl (140 kB)
+#9 17.48 Using cached botocore-1.43.123-py3-none-any.whl (16.2 MB)
+#9 17.65 Using cached jmespath-1.1.0-py3-none-any.whl (20 kB)
+#9 17.65 Using cached s3transfer-0.19.3-py3-none-any.whl (90 kB)
+#9 18.42 Installing collected packages: websockets, wcwidth, vine, uvloop, urllib3, uritemplate, tzlocal, tzdata, typing_extensions, truststore, tqdm, tenacity, sniffio, six, redis, PyYAML, python-multipart, python-magic, python-dotenv, pyparsing, PyJWT, pycparser, pyasn1, protobuf, pillow, pgvector, MarkupSafe, lxml, jmespath, jiter, idna, httptools, h11, greenlet, et_xmlfile, docstring_parser, dnspython, distro, click, charset-normalizer, certifi, billiard, asyncpg, annotated-types, annotated-doc, aiofiles, uvicorn, typing-inspection, SQLAlchemy, requests, python-docx, python-dateutil, pytesseract, pydantic_core, pyasn1_modules, proto-plus, prompt_toolkit, opentelemetry-api, openpyxl, Mako, httplib2, httpcore2, httpcore, grpcio, googleapis-common-protos, email-validator, click-plugins, click-didyoumean, cffi, anyio, amqp, watchfiles, starlette, razorpay, pydantic, kombu, httpx2, httpx, grpcio-status, cryptography, click-repl, botocore, alembic, s3transfer, pydantic-settings, pdfminer.six, openai, google-auth, fastapi, celery, anthropic, google-auth-httplib2, google-api-core, boto3, google-genai, google-api-python-client, google-ai-generativelanguage, google-generativeai
+#9 36.88 Successfully installed Mako-1.4.3 MarkupSafe-3.0.4 PyJWT-2.15.1 PyYAML-6.0.3 SQLAlchemy-2.1.6 aiofiles-25.1.0 alembic-1.20.1 amqp-5.4.1 annotated-doc-0.0.5 annotated-types-0.8.0 anthropic-2.3.0 anyio-4.15.1 asyncpg-0.32.0 billiard-4.3.1 boto3-1.43.123 botocore-1.43.123 celery-5.6.3 certifi-2026.10.23 cffi-2.1.1 charset-normalizer-3.5.2 click-8.5.0 click-didyoumean-0.3.1 click-plugins-1.1.1.2 click-repl-0.4.1 cryptography-50.0.2 distro-1.9.0 dnspython-2.9.1 docstring_parser-0.18.0 email-validator-2.3.0 et_xmlfile-2.0.0 fastapi-0.162.0 google-ai-generativelanguage-0.6.15 google-api-core-2.33.0 google-api-python-client-2.201.0 google-auth-2.62.0 google-auth-httplib2-0.4.4 google-genai-2.34.0 google-generativeai-0.8.6 googleapis-common-protos-1.75.0 greenlet-3.5.6 grpcio-1.85.1 grpcio-status-1.71.2 h11-0.16.0 httpcore-1.0.9 httpcore2-2.16.0 httplib2-0.32.1 httptools-0.9.0 httpx-0.28.1 httpx2-2.16.0 idna-3.20 jiter-0.18.0 jmespath-1.1.0 kombu-5.6.2 lxml-6.1.3 openai-3.42.0 openpyxl-3.1.5 opentelemetry-api-1.45.2 pdfminer.six-20260107 pgvector-0.5.1 pillow-13.0.0 prompt_toolkit-3.0.53 proto-plus-1.28.2 protobuf-5.29.6 pyasn1-0.6.5 pyasn1_modules-0.4.2 pycparser-3.12 pydantic-2.14.2 pydantic-settings-2.16.2 pydantic_core-2.50.2 pyparsing-3.3.3 pytesseract-0.3.13 python-dateutil-2.9.0.post0 python-docx-1.2.0 python-dotenv-1.2.4 python-magic-0.4.27 python-multipart-0.0.32 razorpay-2.0.1 redis-8.1.0 requests-2.34.2 s3transfer-0.19.3 six-1.17.0 sniffio-1.3.1 starlette-1.10.0 tenacity-9.1.4 tqdm-4.70.1 truststore-0.10.5 typing-inspection-0.4.4 typing_extensions-4.16.0 tzdata-2026.6 tzlocal-5.4.5 uritemplate-4.2.0 urllib3-2.8.0 uvicorn-0.54.0 uvloop-0.23.0 vine-5.1.0 watchfiles-1.3.0 wcwidth-0.9.4 websockets-17.4
+#9 36.89 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#9 36.94 
+#9 36.94 [notice] A new release of pip is available: 24.0 -> 26.3
+#9 36.94 [notice] To update, run: pip install --upgrade pip
+#9 DONE 40.2s
+
+#10 [runner  3/10] RUN apt-get update && apt-get install -y --no-install-recommends libpq5 libmagic1 libstdc++6 curl tesseract-ocr tesseract-ocr-eng poppler-utils && rm -rf /var/lib/apt/lists/*
+#10 CACHED
+
+#11 [runner  4/10] RUN groupadd --system appgroup && useradd --system --gid appgroup --create-home appuser
+#11 CACHED
+
+#12 [runner  5/10] COPY --from=builder /install /usr/local
+#12 DONE 9.6s
+
+#13 [runner  6/10] COPY --chown=appuser:appgroup app ./app
+#13 DONE 1.0s
+
+#14 [runner  7/10] COPY --chown=appuser:appgroup alembic ./alembic
+#14 DONE 0.1s
+
+#15 [runner  8/10] COPY --chown=appuser:appgroup scripts ./scripts
+#15 DONE 0.1s
+
+#16 [runner  9/10] COPY --chown=appuser:appgroup alembic.ini entrypoint.sh ./
+#16 DONE 0.1s
+
+#17 [runner 10/10] RUN sed -i 's/\r$//' /app/entrypoint.sh && chmod 755 /app/entrypoint.sh
+#17 DONE 0.6s
+
+#18 exporting to image
+#18 exporting layers
+#18 exporting layers 15.0s done
+#18 exporting manifest sha256:cb7860070db85ade8d9313169de25efdd1301dff14c1e577091adcc29f8c5496 0.0s done
+#18 exporting config sha256:cf13185ca25e87a2a050e24417a52bdef9044c8692e079d1853a30066ddff5f8 0.0s done
+#18 exporting attestation manifest sha256:e42065b87f46f6b1355ae3560e6aca921024959a20aa27788b686032d602524a 0.0s done
+#18 exporting manifest list sha256:b107332f9b7005e31dc9fbdef3b9f2c6f7566b000fb3223bd67a70e60d9debae 0.0s done
+#18 naming to docker.io/library/wefylabs-v6-recovery-shipping:504328209304 done
+#18 unpacking to docker.io/library/wefylabs-v6-recovery-shipping:504328209304
+#18 unpacking to docker.io/library/wefylabs-v6-recovery-shipping:504328209304 7.9s done
+#18 DONE 23.1s
