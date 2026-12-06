@@ -37,3 +37,11 @@
 /docs/launch/evidence/pinned-recovery-workflows-*.json -text whitespace=cr-at-eol
 /docs/launch/evidence/pinned-recovery-workflows-*.xml -text whitespace=cr-at-eol
 /scripts/research/v6_runtime/check_retained_workflow.py -text whitespace=cr-at-eol
+
+# Preserve clean committed frontend and dependency-patch evidence bytes.
+/docs/launch/evidence/recovery-committed-web-*.json -text whitespace=cr-at-eol
+/docs/launch/evidence/recovery-next-patch-*.json -text whitespace=cr-at-eol
+/scripts/research/v6_runtime/check_committed_web.py -text whitespace=cr-at-eol
+/scripts/research/v6_runtime/review_committed_web.py -text whitespace=cr-at-eol
+/scripts/research/v6_runtime/check_committed_web_audit.py -text whitespace=cr-at-eol
+/scripts/research/v6_runtime/prepare_next_patch.py -text whitespace=cr-at-eol

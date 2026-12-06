@@ -1,0 +1,204 @@
+{
+  "successful": true,
+  "execution_status": "COMPLETED",
+  "source_commit": "d73d6268e2ca2275eaf19294b0b6cfc8d02f63c4",
+  "temporary_workdir": "C:\\Users\\aamir\\AppData\\Local\\Temp\\wefylabs-v6-committed-web-1k6yo1if",
+  "run_id": "4be18da2a50443ef97f14698663af870",
+  "checks": [
+    {
+      "name": "install",
+      "exit_code": 0,
+      "parent_timed_out": false,
+      "interrupted": false,
+      "duration_seconds": 34.7,
+      "observed_process_count": 3,
+      "owned_process_cleanup_verified": true,
+      "surviving_owned_pids": [],
+      "resource_observations": {
+        "total_memory_mb": 7975,
+        "minimum_available_memory_mb": 229,
+        "peak_observed_tree_rss_mb": 326,
+        "basis": "Periodic process/system samples; correlation only, not a crash cause or benchmark"
+      }
+    },
+    {
+      "name": "build",
+      "exit_code": 0,
+      "parent_timed_out": false,
+      "interrupted": false,
+      "duration_seconds": 80.4,
+      "observed_process_count": 16,
+      "owned_process_cleanup_verified": true,
+      "surviving_owned_pids": [],
+      "resource_observations": {
+        "total_memory_mb": 7975,
+        "minimum_available_memory_mb": 70,
+        "peak_observed_tree_rss_mb": 950,
+        "basis": "Periodic process/system samples; correlation only, not a crash cause or benchmark"
+      }
+    },
+    {
+      "name": "typecheck",
+      "exit_code": 0,
+      "parent_timed_out": false,
+      "interrupted": false,
+      "duration_seconds": 15.58,
+      "observed_process_count": 7,
+      "owned_process_cleanup_verified": true,
+      "surviving_owned_pids": [],
+      "resource_observations": {
+        "total_memory_mb": 7975,
+        "minimum_available_memory_mb": 47,
+        "peak_observed_tree_rss_mb": 593,
+        "basis": "Periodic process/system samples; correlation only, not a crash cause or benchmark"
+      }
+    },
+    {
+      "name": "test",
+      "exit_code": 0,
+      "parent_timed_out": false,
+      "interrupted": false,
+      "duration_seconds": 2.12,
+      "observed_process_count": 5,
+      "owned_process_cleanup_verified": true,
+      "surviving_owned_pids": [],
+      "resource_observations": {
+        "total_memory_mb": 7975,
+        "minimum_available_memory_mb": 236,
+        "peak_observed_tree_rss_mb": 200,
+        "basis": "Periodic process/system samples; correlation only, not a crash cause or benchmark"
+      }
+    }
+  ],
+  "checker_sha256": "4cb6879076d820ca431a0aeba1999902c3925c711ec917698ffd1ea898f8c3c0",
+  "scope": "Committed apps/web blob export and fresh npm lockfile installation with lifecycle scripts disabled; build/typecheck/specs only. No browser/API/worker/provider/operator or release acceptance.",
+  "committed_blob_bytes_verified": true,
+  "committed_files": 273,
+  "excluded_paths": [
+    "apps/web/.env.example",
+    "apps/web/.env.production.example",
+    "apps/web/tsconfig.tsbuildinfo"
+  ],
+  "source_manifest": "recovery-committed-web-20261206-source-manifest.json",
+  "source_manifest_sha256": "03e262f92e81b5d63ba9ef741b23ec3ec862fe725cbfbfc21ac097119a54605c",
+  "public_registry_only_lockfile_verified": true,
+  "node_version": "v24.14.1",
+  "npm_version": "11.11.0",
+  "node_heap_limit_mb": 2048,
+  "direct_dependency_pins": {
+    "@types/react": {
+      "expected": "18.3.31",
+      "actual": "18.3.31",
+      "matches": true
+    },
+    "lenis": {
+      "expected": "1.3.25",
+      "actual": "1.3.25",
+      "matches": true
+    },
+    "eslint-config-next": {
+      "expected": "15.5.28",
+      "actual": "15.5.28",
+      "matches": true
+    },
+    "eslint": {
+      "expected": "8.57.1",
+      "actual": "8.57.1",
+      "matches": true
+    },
+    "gsap": {
+      "expected": "3.15.0",
+      "actual": "3.15.0",
+      "matches": true
+    },
+    "typescript": {
+      "expected": "5.9.3",
+      "actual": "5.9.3",
+      "matches": true
+    },
+    "@types/node": {
+      "expected": "20.19.43",
+      "actual": "20.19.43",
+      "matches": true
+    },
+    "lucide-react": {
+      "expected": "0.454.0",
+      "actual": "0.454.0",
+      "matches": true
+    },
+    "react-dom": {
+      "expected": "19.2.8",
+      "actual": "19.2.8",
+      "matches": true
+    },
+    "autoprefixer": {
+      "expected": "10.5.4",
+      "actual": "10.5.4",
+      "matches": true
+    },
+    "playwright-core": {
+      "expected": "1.64.1",
+      "actual": "1.64.1",
+      "matches": true
+    },
+    "tailwind-merge": {
+      "expected": "2.6.1",
+      "actual": "2.6.1",
+      "matches": true
+    },
+    "react-countup": {
+      "expected": "6.5.3",
+      "actual": "6.5.3",
+      "matches": true
+    },
+    "tailwindcss": {
+      "expected": "3.4.19",
+      "actual": "3.4.19",
+      "matches": true
+    },
+    "@types/react-dom": {
+      "expected": "18.3.7",
+      "actual": "18.3.7",
+      "matches": true
+    },
+    "react": {
+      "expected": "19.2.8",
+      "actual": "19.2.8",
+      "matches": true
+    },
+    "clsx": {
+      "expected": "2.1.1",
+      "actual": "2.1.1",
+      "matches": true
+    },
+    "recharts": {
+      "expected": "2.15.4",
+      "actual": "2.15.4",
+      "matches": true
+    },
+    "framer-motion": {
+      "expected": "12.42.2",
+      "actual": "12.42.2",
+      "matches": true
+    },
+    "@gsap/react": {
+      "expected": "2.1.2",
+      "actual": "2.1.2",
+      "matches": true
+    },
+    "next": {
+      "expected": "15.5.28",
+      "actual": "15.5.28",
+      "matches": true
+    },
+    "postcss": {
+      "expected": "8.5.32",
+      "actual": "8.5.32",
+      "matches": true
+    }
+  },
+  "source_changes_after_checks": [],
+  "only_framework_declaration_changed": true,
+  "workdir_reference_pids": [],
+  "workdir_cleanup": "REMOVED"
+}

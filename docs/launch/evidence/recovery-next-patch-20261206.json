@@ -1,0 +1,87 @@
+{
+  "successful": true,
+  "source_commit": "d73d6268e2ca2275eaf19294b0b6cfc8d02f63c4",
+  "temporary_workdir": "C:\\Users\\aamir\\AppData\\Local\\Temp\\wefylabs-v6-next-patch-fxw3p68l",
+  "checker_sha256": "9d721b47e09cbc314041a0977298fe6465296ff53c6d4605b9b0797a76afa16d",
+  "target_version": "15.5.29",
+  "scope": "Public lockfile resolution only; no workspace dependency install, audit fix, account, customer or deployment action.",
+  "process": {
+    "exit_code": 0,
+    "parent_timed_out": false,
+    "interrupted": false,
+    "duration_seconds": 7.29,
+    "observed_process_count": 5,
+    "owned_process_cleanup_verified": true,
+    "surviving_owned_pids": [],
+    "resource_observations": {
+      "total_memory_mb": 7975,
+      "minimum_available_memory_mb": 187,
+      "peak_observed_tree_rss_mb": 317,
+      "basis": "Periodic process/system samples; correlation only, not a crash cause or benchmark"
+    }
+  },
+  "changed_locked_versions": {
+    "node_modules/@next/env": {
+      "before": "15.5.28",
+      "after": "15.5.29"
+    },
+    "node_modules/@next/eslint-plugin-next": {
+      "before": "15.5.28",
+      "after": "15.5.29"
+    },
+    "node_modules/@next/swc-darwin-arm64": {
+      "before": "15.5.28",
+      "after": "15.5.29"
+    },
+    "node_modules/@next/swc-darwin-x64": {
+      "before": "15.5.28",
+      "after": "15.5.29"
+    },
+    "node_modules/@next/swc-linux-arm64-gnu": {
+      "before": "15.5.28",
+      "after": "15.5.29"
+    },
+    "node_modules/@next/swc-linux-arm64-musl": {
+      "before": "15.5.28",
+      "after": "15.5.29"
+    },
+    "node_modules/@next/swc-linux-x64-gnu": {
+      "before": "15.5.28",
+      "after": "15.5.29"
+    },
+    "node_modules/@next/swc-linux-x64-musl": {
+      "before": "15.5.28",
+      "after": "15.5.29"
+    },
+    "node_modules/@next/swc-win32-arm64-msvc": {
+      "before": "15.5.28",
+      "after": "15.5.29"
+    },
+    "node_modules/@next/swc-win32-x64-msvc": {
+      "before": "15.5.28",
+      "after": "15.5.29"
+    },
+    "node_modules/eslint-config-next": {
+      "before": "15.5.28",
+      "after": "15.5.29"
+    },
+    "node_modules/next": {
+      "before": "15.5.28",
+      "after": "15.5.29"
+    }
+  },
+  "removed_lock_entries": [],
+  "target_artifacts": {
+    "package.json": {
+      "file": "recovery-next-patch-20261206-target-package.json",
+      "sha256": "183edea3bb1bb22adf216414c8dbde8f3c14011ad15a88772a1e7639fdc02b70"
+    },
+    "package-lock.json": {
+      "file": "recovery-next-patch-20261206-target-package-lock.json",
+      "sha256": "3c0555ab5808d2849400ebf7986e8d16334576d3a24afeae3c5c5357b389c40c"
+    }
+  },
+  "no_node_modules_installed": true,
+  "workdir_reference_pids": [],
+  "workdir_cleanup": "REMOVED"
+}

@@ -1,0 +1,12 @@
+{
+  "successful": true,
+  "baseline_commit": "d73d6268e2ca2275eaf19294b0b6cfc8d02f63c4",
+  "staged_package_sha256": "cfb6aa0f1b86e5dc9cbb03cf477bd2d974503e452a53c6f47a02cb605af10503",
+  "working_package_before_sha256": "7ad5e92111fc6c67e1708251cd6c7f9a517ec5730ab4849a5caa385b21ecffd8",
+  "working_package_after_sha256": "cf53a36796fc9b1f05a4958d16c27d8ed0c6d204a4731ed47c18c2e8f2ee4b10",
+  "only_owned_next_and_eslint_pins_changed": true,
+  "user_predev_change_preserved_unstaged": true,
+  "lockfile_sha256": "3c0555ab5808d2849400ebf7986e8d16334576d3a24afeae3c5c5357b389c40c",
+  "workspace_installed_next_version": "15.5.28",
+  "scope": "Owned two-version index patch only; user predev is preserved in working tree and absent from staged package. Existing installed dependencies are not upgraded or used as patched-runtime proof."
+}

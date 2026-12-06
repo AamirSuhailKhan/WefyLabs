@@ -1,0 +1,43 @@
+{
+  "successful": false,
+  "scan_completed": true,
+  "execution_status": "COMPLETED",
+  "source_commit": "d73d6268e2ca2275eaf19294b0b6cfc8d02f63c4",
+  "temporary_workdir": "C:\\Users\\aamir\\AppData\\Local\\Temp\\wefylabs-v6-web-audit-jcmgded5",
+  "run_id": "7cecf5a2be90490e895bc77a5dd6515a",
+  "checker_sha256": "70eab24b78b515d5b4f8262d9368b529fb185f4fe558d5bce9f5f7d8d3e28d77",
+  "scope": "Read-only npm audit of committed package/lock public dependency metadata, prod only. No audit fix, install, account, customer data or provider action; registry known-advisory scope only.",
+  "committed_file_hashes": {
+    "package.json": "a1bca950d90f35c51b1a1764cde265e2d8937c6ecce3a4e549d98c7c24bd634c",
+    "package-lock.json": "d00cd6f8dfbb6b1601e8650a0a4eaad4f933078bd090412885c197560149481e"
+  },
+  "process": {
+    "exit_code": 1,
+    "parent_timed_out": false,
+    "interrupted": false,
+    "duration_seconds": 3.38,
+    "observed_process_count": 5,
+    "owned_process_cleanup_verified": true,
+    "surviving_owned_pids": [],
+    "resource_observations": {
+      "total_memory_mb": 7975,
+      "minimum_available_memory_mb": 89,
+      "peak_observed_tree_rss_mb": 329,
+      "basis": "Periodic process/system samples; correlation only, not a crash cause or benchmark"
+    }
+  },
+  "report_file": "recovery-committed-web-audit-20261206-report.json",
+  "report_sha256": "8826122efd2e3a728914f928109b904834b93878ad8aeeb9db213c0f7cc1716e",
+  "vulnerabilities": {
+    "info": 0,
+    "low": 0,
+    "moderate": 1,
+    "high": 0,
+    "critical": 0,
+    "total": 1
+  },
+  "source_unchanged": true,
+  "no_dependency_install": true,
+  "workdir_reference_pids": [],
+  "workdir_cleanup": "REMOVED"
+}
