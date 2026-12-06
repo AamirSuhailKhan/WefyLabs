@@ -5,7 +5,6 @@ Exposes production REST APIs for finding available slots, booking appointments,
 rescheduling, cancellations, multi-property itineraries, AI briefs, outcomes, and conflicts.
 """
 
-import uuid
 import logging
 from typing import List, Optional
 from fastapi import APIRouter, Depends, HTTPException, status
@@ -81,6 +80,16 @@ async def book_appointment_endpoint(
     """
     Acquires 5-minute collision hold, creates external calendar event, and confirms appointment.
     """
+    from app.infrastructure.security.recovery_profile import RECOVERY_PREVIEW, resolve_application_profile
+    if resolve_application_profile(settings.ENV, settings.APPLICATION_PROFILE,
+            live_external_actions=settings.LIVE_EXTERNAL_ACTIONS_ENABLED) == RECOVERY_PREVIEW:
+        from app.infrastructure.security.lead_read_access import require_lead
+        await require_lead(db, dto.lead_id, tenant.organization_id, tenant.broker_id)
+        raise HTTPException(503, detail={
+            'code': 'RECOVERY_BOOKING_UNAVAILABLE',
+            'message': 'Appointment booking is unavailable in Recovery preview. '
+                       'No calendar invitation or appointment has been created.',
+        }, headers={'Cache-Control': 'no-store'})
     try:
         service = SchedulingOrchestratorService(db)
         broker_id = str(current_broker.id)

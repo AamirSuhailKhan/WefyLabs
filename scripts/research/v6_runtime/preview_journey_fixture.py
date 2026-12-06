@@ -15,6 +15,7 @@ from preview_api_runtime import LABEL, clean_environment, docker
 
 SEED = r'''
 import asyncio,json,sys,uuid
+from datetime import UTC,datetime,timedelta
 from urllib.parse import urlsplit
 from sqlalchemy import select
 import app.models
@@ -24,6 +25,7 @@ from app.models.broker import Broker
 from app.models.user import User
 from app.models.organization import Organization,OrganizationMember
 from app.models.lead import Lead
+from app.models.calendar_models import SchedulingMeeting
 from app.modules.auth.service import hash_password
 from app.infrastructure.events.event_bus import event_bus
 payload=json.load(sys.stdin)
@@ -41,6 +43,8 @@ async def seed():
         assert not await db.scalar(select(Broker.id).where(Broker.id.in_(actors)).limit(1))
         assert not await db.scalar(select(User.id).where(User.id.in_(actors)).limit(1))
         assert not await db.scalar(select(Lead.id).where(Lead.id.in_(leads)).limit(1))
+        if payload['past_visit_ids']:
+            assert not await db.scalar(select(SchedulingMeeting.id).where(SchedulingMeeting.id.in_(payload['past_visit_ids'])).limit(1))
         for index,oid in enumerate(orgs):
             db.add(Organization(id=oid,name=payload['org_names'][index],slug='v6-browser-'+oid.hex,
                 is_demo=True,plan='pro',country_code=None,currency_code='INR',reporting_currency_code='INR',
@@ -66,20 +70,26 @@ async def seed():
                 email='synthetic-contact-'+lid.hex+'@example.com',source='SYNTHETIC_LOCAL_FIXTURE',
                 status='pending',pipeline_stage='new',budget_min=None,budget_max=None,budget_currency=None,
                 country_code=None,last_message_at=None))
+        for mid in payload['past_visit_ids']:
+            db.add(SchedulingMeeting(id=mid,organization_id=str(orgs[0]),broker_id=actors[0],lead_id=leads[0],
+                title='Synthetic seeded past visit; not a provider booking',status='CONFIRMED',
+                start_utc=datetime.now(UTC)-timedelta(hours=2),end_utc=datetime.now(UTC)-timedelta(hours=1),
+                customer_timezone='UTC',broker_timezone='UTC',calendar_sync_status='SIMULATED'))
         await db.flush()
     await engine.dispose()
     assert not event_bus._handlers and not event_bus._wildcard_handlers
     return {'org_ids':payload['org_ids'],'actor_ids':payload['actor_ids'],'lead_ids':payload['lead_ids'],
             'org_names':payload['org_names'],'lead_names':payload['lead_names'],
             'membership_roles':['owner','agent','foreign-owner'],'synthetic_records_retained':True,
-            'paired_broker_user_identities':len(actors),
+            'paired_broker_user_identities':len(actors),'past_visit_ids':payload['past_visit_ids'],
+            'past_visit_basis':'EXPLICIT_SYNTHETIC_SEED_NOT_BOOKING_EXECUTION',
             'reporting_currency':'INR','reporting_currency_basis':'EXPLICIT_TEST_CONFIGURATION_NOT_CUSTOMER_LOCATION',
             'outreach_consent_grant_performed':False,'provider_task_execution_verified':False}
 print('JOURNEY_FIXTURE_RESULT='+json.dumps(asyncio.run(seed())))
 '''
 
 
-def seed_journey_fixture(runtime,on_allocated=None):
+def seed_journey_fixture(runtime,on_allocated=None,*,past_visit=False):
     if runtime.observed.get('readiness',{}).get('status')!='ready':
         raise RuntimeError('Owned actual API readiness must pass before provisioning fixture')
     current=json.loads(docker('inspect',runtime.name))[0]
@@ -91,9 +101,10 @@ def seed_journey_fixture(runtime,on_allocated=None):
              'org_names':['Synthetic owned workspace A','Synthetic agent workspace B','Synthetic foreign workspace C'],
              'lead_names':['Synthetic owned contact A','Synthetic assigned contact B','Synthetic foreign contact C'],
              'password':secrets.token_urlsafe(32)}
+    payload['past_visit_ids']=[str(uuid.uuid4())] if past_visit else []
     payload['emails']=['synthetic-operator-'+actor.replace('-','')+'@example.com' for actor in payload['actor_ids']]
     if on_allocated is not None:
-        on_allocated({key:payload[key] for key in ['run_id','org_ids','actor_ids','lead_ids','org_names','lead_names']})
+        on_allocated({key:payload[key] for key in ['run_id','org_ids','actor_ids','lead_ids','org_names','lead_names','past_visit_ids']})
     private=runtime.temp/'journey-fixture.local.json'
     private.write_text(json.dumps(payload,indent=2)+'\n',encoding='utf-8')
     process=subprocess.run(['docker','exec','-i',runtime.name,'python','-c',SEED],

@@ -27,3 +27,9 @@
 /scripts/research/v6_runtime/run_actual_recovery_journey.py -text whitespace=cr-at-eol
 /scripts/research/v6_runtime/check_actual_recovery_journey.mjs -text whitespace=cr-at-eol
 /scripts/research/v6_runtime/review_actual_recovery_journey.py -text whitespace=cr-at-eol
+
+# Preserve actual import/evidence workflow evidence and harness bytes.
+/docs/launch/evidence/recovery-workflows-*.json -text whitespace=cr-at-eol
+/docs/launch/evidence/recovery-booking-*.json -text whitespace=cr-at-eol
+/scripts/research/v6_runtime/*recovery_workflows* -text whitespace=cr-at-eol
+/scripts/research/v6_runtime/preview_workflow_audit.py -text whitespace=cr-at-eol

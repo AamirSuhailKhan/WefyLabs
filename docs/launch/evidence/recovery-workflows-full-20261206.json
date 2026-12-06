@@ -1,0 +1,17 @@
+{
+  "commit_sha": "4a8da807b47865c866939681338b1a33667e78d6",
+  "source_sha256": "b86042ec4c53b8f95483751bdae494ce3daaa2a6224fa86b97a69aedc400f0c8",
+  "run_at_utc": "2026-12-06T12:41:33.206349+00:00",
+  "tests_run": 870,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "successful": true,
+  "child_successful": true,
+  "execution_status": "COMPLETED",
+  "database_backend": "postgresql",
+  "scope": "Current source at child start; real local synthetic rows/HTTP where named and pure helpers; no production/provider calls",
+  "parent_metadata_file": "recovery-workflows-full-20261206-invocation.json",
+  "child_result_received": true,
+  "launcher_exit_code": 0
+}
