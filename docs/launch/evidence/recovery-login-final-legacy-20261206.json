@@ -1,0 +1,43 @@
+{
+  "successful": true,
+  "checks": [
+    "same_tab_session_change_removes_old_private_queue",
+    "new_session_does_not_inherit_workspace",
+    "explicit_choice_before_new_queue",
+    "chosen_current_membership_used",
+    "old_private_contact_absent",
+    "membership_refresh_retains_verified_workspace",
+    "completed_previous_workspace_response_rejected",
+    "late_401_cannot_clear_new_session",
+    "late_401_does_not_redirect_new_session",
+    "unknown_cached_workspace_does_not_select_first_membership",
+    "unknown_workspace_hides_previous_records",
+    "empty_membership_cannot_show_private_queue",
+    "unavailable_membership_cannot_show_private_queue",
+    "revoked_membership_cannot_show_private_queue",
+    "membership_pagination_reaches_current_workspace",
+    "mismatched_response_workspace_hides_queue",
+    "matching_response_workspace_recovers",
+    "old_workspace_csv_body_cancelled_without_download",
+    "current_workspace_csv_still_downloads",
+    "keyboard_workspace_selection",
+    "mobile_no_horizontal_overflow",
+    "late_logout_cannot_clear_new_session",
+    "current_session_logout_still_clears_credentials",
+    "logout_removes_private_records_and_workspace",
+    "legacy_login_retains_returned_workspace",
+    "legacy_login_restores_verified_queue",
+    "no_unexpected_api_calls",
+    "no_browser_runtime_errors"
+  ],
+  "check_count": 28,
+  "unexpected_api_calls": 0,
+  "blocked_external_requests": 0,
+  "page_error_count": 0,
+  "screenshots": [
+    "recovery-login-final-legacy-20261206-desktop.png",
+    "recovery-login-final-legacy-20261206-mobile.png"
+  ],
+  "scope": "Actual QueueScreen with synthetic browser storage and mocked queue response, including a contradictory legacy reply timestamp. No real API/auth/provider, manual accessibility or shipping acceptance.",
+  "browser_download_files_removed": true
+}

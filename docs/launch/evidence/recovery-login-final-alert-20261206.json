@@ -1,0 +1,8 @@
+{
+  "successful": false,
+  "checks": [],
+  "check_count": 0,
+  "error": "Production build timed out",
+  "page_error_count": 0,
+  "scope": "Incomplete production frontend profile check; API replies mocked."
+}

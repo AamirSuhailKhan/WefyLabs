@@ -15,3 +15,9 @@
 /scripts/research/v6_runtime/check_preview_manifest_settings.py -text whitespace=cr-at-eol
 /scripts/research/v6_runtime/run_container_checks.py -text whitespace=cr-at-eol
 /scripts/research/v6_runtime/review_pinned_evidence.py -text whitespace=cr-at-eol
+# Preserve recorded login/browser evidence and its controller identities.
+/docs/launch/evidence/recovery-login-*.json -text whitespace=cr-at-eol
+/scripts/research/v6_runtime/check_recovery_profile_ui.mjs -text whitespace=cr-at-eol
+/scripts/research/v6_runtime/check_recovery_message_time_ui.mjs -text whitespace=cr-at-eol
+/scripts/research/v6_runtime/run_legacy_automation_ui.py -text whitespace=cr-at-eol
+/scripts/research/v6_runtime/observe_web_checks.py -text whitespace=cr-at-eol

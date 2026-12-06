@@ -23,6 +23,8 @@ from safe_runtime import clean_environment  # noqa: E402
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--label', required=True)
+    parser.add_argument('--checks',nargs='+',choices=['typecheck','test','lint','build'],
+                        default=['typecheck','test','build'])
     args = parser.parse_args()
     if not args.label.replace('-', '').replace('_', '').isalnum():
         parser.error('Invalid label')
@@ -30,7 +32,7 @@ def main():
     if output.exists():
         parser.error('Retain prior evidence; use a fresh label')
     process = subprocess.Popen([sys.executable, str(ROOT / 'scripts/launch/run_web_checks.py'),
-        '--label', args.label, 'typecheck', 'test', 'build'], cwd=ROOT, env=clean_environment())
+        '--label', args.label, *args.checks], cwd=ROOT, env=clean_environment())
     births = {}
     roots = {}
     temporary = Path(tempfile.gettempdir()).resolve()
@@ -82,7 +84,8 @@ def main():
             remaining.append({'pid': pid, 'birth': birth, 'state': 'UNKNOWN'})
     for path, record in roots.items():
         record['absent_after_parent_exit'] = not Path(path).exists()
-    result = {'parent_exit_code': process.returncode, 'observed_births': [
+    result = {'parent_exit_code': process.returncode, 'requested_checks':args.checks,
+        'checker_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'observed_births': [
         {'pid': pid, 'birth': birth, 'name': name} for (pid, birth), name in births.items()],
         'surviving_observed_births': remaining, 'source_roots': roots,
         'observed_cleanup_verified': bool(births and roots) and not remaining and all(

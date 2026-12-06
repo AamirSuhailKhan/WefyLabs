@@ -1,0 +1,45 @@
+{
+  "execution_status": "COMPLETED",
+  "marker": {
+    "workspace": "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state",
+    "run_id": "4eb64432b0b142f5b08f69830ec96ea0"
+  },
+  "temporary_workdir": "C:\\Users\\aamir\\AppData\\Local\\Temp\\wefylabs-v6-ui-0e6rujul",
+  "scope": "Controlled UI preview, synthetic storage/mocked browser replies; no real API/auth/provider acceptance.",
+  "web_source_before_instrumentation": {
+    "commit_sha": "8c7c790b74c24fc75351cabce0fbeafac320dea8",
+    "source_sha256": "2aee58d104c7de94e5da6d9a5d893182af7e4253756a63dd70c0de93edbaa395",
+    "run_at_utc": "2026-12-06T07:24:22.502470+00:00"
+  },
+  "scenario": "recovery_context",
+  "component_sha256": {
+    "apps/web/src/components/recovery/RecoveryWorkspace.tsx": "7e40405525f6a9cb5437fd1e69f2043fc15cfa5389d3c4ad57dfe32bf2240c35",
+    "apps/web/src/lib/api-client.ts": "adab3bea41de66c2a42c7b60ed402a1c374969bb790f0207dd09ccc813d73917",
+    "apps/web/src/app/dashboard/recovery/recovery.css": "e5df8ad7937038d7bbd1eb844748b86a5dd32f018157c18705f9410b679fb13b",
+    "apps/web/src/components/recovery/RecoveryWorkspaceAccess.tsx": "3a6a2bda7fab1844670cc63f2d12c65809bb586ff7f404277adb355e593c9171",
+    "apps/web/src/components/recovery/PermissionedImport.tsx": "9e9f5d36bac128685301a5f5cbc5c8624ece30c03ea25343649fa37b780fdf5d",
+    "apps/web/src/lib/recovery-context.ts": "6756ef11f17876925ded1447afa41ef3154fb7daa45ff5fd9f3e24f19a6a1671",
+    "apps/web/src/app/dashboard/recovery/layout.tsx": "43b64986434edca430f5c164fce4110d62c3912b5cd9e6e366907430400ae237"
+  },
+  "preview_instrumentation": [
+    "Temporary bare root layout and dedicated component page; workspace files unchanged."
+  ],
+  "driver_sha256": "2d7f3b7afb8662064db219e950b0fd4db49d874a6f08eb463a8fda6941a0070c",
+  "exit_code": 0,
+  "parent_timed_out": false,
+  "interrupted": false,
+  "duration_seconds": 22.12,
+  "observed_process_count": 13,
+  "owned_process_cleanup_verified": true,
+  "surviving_owned_pids": [],
+  "resource_observations": {
+    "total_memory_mb": 7975,
+    "minimum_available_memory_mb": 481,
+    "peak_observed_tree_rss_mb": 1401,
+    "basis": "Periodic process/system samples; correlation only, not a crash cause or benchmark"
+  },
+  "component_source_unchanged": true,
+  "source_users_after_checks": [],
+  "source_cleanup": "REMOVED",
+  "successful": true
+}

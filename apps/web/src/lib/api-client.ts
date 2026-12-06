@@ -9,6 +9,7 @@ import {
   ActionQueueResponse, RevenueOpportunity, DemandIntelligenceResponse, RevenueBriefing, OutreachDraft
 } from '@/types';
 import type { WorkflowDefinition, WorkflowDraft, WorkflowGraph, WorkflowRun } from './workflow-types';
+import { isRecoveryPreview } from './application-profile';
 
 export const getApiBase = (): string => {
   let base = process.env.NEXT_PUBLIC_API_URL ? process.env.NEXT_PUBLIC_API_URL.replace(/\/$/, '') : '';
@@ -302,16 +303,24 @@ export const api = {
     },
 
     login: async (data: { email: string; password: string }) => {
+      const originatingToken = getToken();
       const res = await fetcher<{ access_token: string; token_type: string; broker: Broker; organization_id?: string }>('/auth/login', {
         method: 'POST',
         body: JSON.stringify(data)
       });
 
+      if (getToken() !== originatingToken) {
+        throw new Error('Your sign-in session changed. Please sign in again.');
+      }
       if (res.access_token) {
         setToken(res.access_token);
-        const orgId = res.organization_id || res.broker?.organization_id;
-        if (orgId) {
-          setOrganizationId(orgId);
+        if (isRecoveryPreview()) {
+          // Login hints do not replace an explicit current-membership choice.
+          // Clear even when the server returns the same token on re-login.
+          removeOrganizationId();
+        } else {
+          const orgId = res.organization_id || res.broker?.organization_id;
+          if (orgId) setOrganizationId(orgId);
         }
       }
       return res;

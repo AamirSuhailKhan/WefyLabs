@@ -40,6 +40,9 @@ try{
     const url=new URL(route.request().url());
     if(!['127.0.0.1','localhost'].includes(url.hostname)){blockedExternal++;return route.abort();}
     if(url.pathname.startsWith('/api/v1/')){
+      if(contextScenario&&url.pathname==='/api/v1/auth/login')return route.fulfill({status:200,json:{
+        access_token:'synthetic-ui-preview-token',token_type:'bearer',organization_id:org,
+        broker:{id:'11111111-1111-4111-8111-111111111111',organization_id:org}}});
       if(contextScenario&&url.pathname==='/api/v1/auth/logout'){
         if(logoutMode==='defer')await new Promise(resolve=>{releaseLogout=resolve;});
         return route.fulfill({status:200,json:{success:true},headers:{'cache-control':'no-store'}});
@@ -188,6 +191,12 @@ try{
     await page.getByRole('heading',{name:'Sign in to Recovery',exact:true}).waitFor();
     check('current_session_logout_still_clears_credentials',await page.evaluate(()=>!localStorage.getItem('wefylabs_token')&&!localStorage.getItem('beetlelabs_token')));
     check('logout_removes_private_records_and_workspace',await page.getByRole('heading',{name:'Synthetic second workspace contact',exact:true}).count()===0&&await page.evaluate(()=>!localStorage.getItem('wefylabs_org_id')));
+    await page.getByRole('button',{name:'Start legacy login',exact:true}).click();
+    await until(()=>page.evaluate(({org})=>localStorage.getItem('wefylabs_token')==='synthetic-ui-preview-token'
+      &&localStorage.getItem('wefylabs_org_id')===org&&localStorage.getItem('beetlelabs_org_id')===org,{org}),15000);
+    check('legacy_login_retains_returned_workspace',await page.evaluate(({org})=>localStorage.getItem('wefylabs_org_id')===org,{org}));
+    await until(()=>page.getByRole('article').count().then(count=>count>0),15000);
+    check('legacy_login_restores_verified_queue',await page.getByRole('heading',{name:'Every contact has a next step.',exact:true}).isVisible());
   }else{
   const known=page.getByRole('article').filter({has:page.getByRole('heading',{name:'Synthetic recorded time',exact:true})});
   const unknown=page.getByRole('article').filter({has:page.getByRole('heading',{name:'Synthetic unknown time',exact:true})});

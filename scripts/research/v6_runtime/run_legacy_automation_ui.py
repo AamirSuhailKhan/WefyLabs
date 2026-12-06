@@ -92,6 +92,7 @@ export default function Preview(){const [probe,setProbe]=useState('');const [vie
 <button onClick={()=>{void recoveryRequest<{private:string}>('/recovery/queue?q=stale-success').then(value=>setProbe(value.private)).catch(()=>setProbe('Previous response rejected'));}}>Start stale success</button>
 <button onClick={()=>removeToken()}>Clear preview session</button>
 <button onClick={()=>{void api.auth.logout();}}>Start logout request</button>
+<button onClick={()=>{void api.auth.login({email:'synthetic@example.invalid',password:'synthetic-controlled-password'});}}>Start legacy login</button>
 <button onClick={()=>setView('results')}>Preview results</button><button onClick={()=>setView('queue')}>Preview queue</button>
 <p role="status">{probe}</p></div><RecoveryWorkspaceAccess>{view==='results'?<ResultsScreen/>:<QueueScreen/>}</RecoveryWorkspaceAccess></>;}
 ''',encoding='utf-8')
