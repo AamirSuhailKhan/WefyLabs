@@ -1,0 +1,146 @@
+{
+  "successful": true,
+  "runtime_observations": {
+    "run_id": "02f4314cf6df43ee8ac58997cbd4125c",
+    "image_id": "sha256:2c82de6a25d8216be82adfd3348696b655bb619f42284f17a57ac6b984cf9912",
+    "api_container_name": "wefylabs-v6-preview-api-02f4314cf6df",
+    "runtime": "Actual image CMD/entrypoint; existing owned synthetic DB/Redis; no schema writes requested.",
+    "container_created": true,
+    "configuration_checks": {
+      "internal_network": true,
+      "only_owned_members": true,
+      "network_owner": true,
+      "api_only_owned_network": true,
+      "readonly_root": true,
+      "nonroot": true,
+      "only_tmpfs_no_host_mounts": true,
+      "default_image_command": true
+    },
+    "internal_network_verified": true,
+    "only_owned_network_members": true,
+    "api_uses_only_internal_network": true,
+    "api_has_no_published_port": true,
+    "read_only_root": true,
+    "nonroot_user": "appuser",
+    "no_host_mounts": true,
+    "default_image_command": [
+      "/app/entrypoint.sh"
+    ],
+    "loopback_relay_binding": true,
+    "relay_fixed_target": "api:8000",
+    "relay_has_application_credentials": false,
+    "relay_networks": [
+      "bridge",
+      "wefylabs-v6-preview-net-02f4314cf6df"
+    ],
+    "readiness": {
+      "status": "ready",
+      "database": "ok",
+      "cache": "ok",
+      "checks": {
+        "database": "ok",
+        "redis": "ok"
+      },
+      "version": "1.0.0"
+    }
+  },
+  "fixture_checker_sha256": "deaeaf332f99ae88f4792ebf1aa23c3c40869b4e7efee01e69492a3667e8d5cd",
+  "checker_sha256": "ff92ba9fc99f0f8d7f3b7d3803ea9b905c8c9e3796eb18385bb081240da3343f",
+  "allocated_fixture_ids": {
+    "run_id": "02f4314cf6df43ee8ac58997cbd4125c",
+    "org_ids": [
+      "e33f917d-6188-4f26-89a5-5175f65ec428",
+      "36b44d66-a363-4f65-be29-4dc35dede41d",
+      "07b501a7-6b8d-4b9f-af41-49ca2d43eb76"
+    ],
+    "actor_ids": [
+      "0192b488-8a2e-4418-9603-8044e960a606",
+      "3ddc52eb-ebd9-4d57-a7f2-34a8af67bb3a"
+    ],
+    "lead_ids": [
+      "06c45070-6149-4686-a2c6-4a30a74fd412",
+      "7908abfb-b37a-4e27-93e2-46a28ebde85b",
+      "edc1db09-c7cf-40b5-85f6-96daff76ead8"
+    ],
+    "org_names": [
+      "Synthetic owned workspace A",
+      "Synthetic agent workspace B",
+      "Synthetic foreign workspace C"
+    ],
+    "lead_names": [
+      "Synthetic owned contact A",
+      "Synthetic assigned contact B",
+      "Synthetic foreign contact C"
+    ],
+    "past_visit_ids": [
+      "08a45c2a-5334-4d57-b4ec-f0ea7e6722ab"
+    ]
+  },
+  "synthetic_fixture": {
+    "org_ids": [
+      "e33f917d-6188-4f26-89a5-5175f65ec428",
+      "36b44d66-a363-4f65-be29-4dc35dede41d",
+      "07b501a7-6b8d-4b9f-af41-49ca2d43eb76"
+    ],
+    "actor_ids": [
+      "0192b488-8a2e-4418-9603-8044e960a606",
+      "3ddc52eb-ebd9-4d57-a7f2-34a8af67bb3a"
+    ],
+    "lead_ids": [
+      "06c45070-6149-4686-a2c6-4a30a74fd412",
+      "7908abfb-b37a-4e27-93e2-46a28ebde85b",
+      "edc1db09-c7cf-40b5-85f6-96daff76ead8"
+    ],
+    "org_names": [
+      "Synthetic owned workspace A",
+      "Synthetic agent workspace B",
+      "Synthetic foreign workspace C"
+    ],
+    "lead_names": [
+      "Synthetic owned contact A",
+      "Synthetic assigned contact B",
+      "Synthetic foreign contact C"
+    ],
+    "membership_roles": [
+      "owner",
+      "agent",
+      "foreign-owner"
+    ],
+    "synthetic_records_retained": true,
+    "paired_broker_user_identities": 2,
+    "past_visit_ids": [
+      "08a45c2a-5334-4d57-b4ec-f0ea7e6722ab"
+    ],
+    "past_visit_basis": "EXPLICIT_SYNTHETIC_SEED_NOT_BOOKING_EXECUTION",
+    "reporting_currency": "INR",
+    "reporting_currency_basis": "EXPLICIT_TEST_CONFIGURATION_NOT_CUSTOMER_LOCATION",
+    "outreach_consent_grant_performed": false,
+    "provider_task_execution_verified": false,
+    "seed_checker_sha256": "deaeaf332f99ae88f4792ebf1aa23c3c40869b4e7efee01e69492a3667e8d5cd",
+    "seed_code_sha256": "9e7dcb3c3d27d00d894ec12c0e59c57317ef175eebd9020461bab18921dff692"
+  },
+  "failed_fixture_read_only_counts": {
+    "recovery-actual-workflows-20261206": {
+      "organizations": 0,
+      "brokers": 0,
+      "users": 0,
+      "leads": 0,
+      "scheduling_meetings": 0
+    },
+    "recovery-actual-seed-diagnostic-20261206": {
+      "organizations": 0,
+      "brokers": 0,
+      "users": 0,
+      "leads": 0,
+      "scheduling_meetings": 0
+    }
+  },
+  "runtime_cleanup": {
+    "relay_container_removed": true,
+    "api_container_removed": true,
+    "owned_network_removed": true,
+    "private_temp_removed": true,
+    "existing_services_preserved": true,
+    "successful": true
+  }
+}

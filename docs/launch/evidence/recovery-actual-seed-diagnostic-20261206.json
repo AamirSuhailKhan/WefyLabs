@@ -1,0 +1,95 @@
+{
+  "successful": false,
+  "runtime_observations": {
+    "run_id": "d87fa2cd80b44e3abd99885e1b8e1053",
+    "image_id": "sha256:2c82de6a25d8216be82adfd3348696b655bb619f42284f17a57ac6b984cf9912",
+    "api_container_name": "wefylabs-v6-preview-api-d87fa2cd80b4",
+    "runtime": "Actual image CMD/entrypoint; existing owned synthetic DB/Redis; no schema writes requested.",
+    "container_created": true,
+    "configuration_checks": {
+      "internal_network": true,
+      "only_owned_members": true,
+      "network_owner": true,
+      "api_only_owned_network": true,
+      "readonly_root": true,
+      "nonroot": true,
+      "only_tmpfs_no_host_mounts": true,
+      "default_image_command": true
+    },
+    "internal_network_verified": true,
+    "only_owned_network_members": true,
+    "api_uses_only_internal_network": true,
+    "api_has_no_published_port": true,
+    "read_only_root": true,
+    "nonroot_user": "appuser",
+    "no_host_mounts": true,
+    "default_image_command": [
+      "/app/entrypoint.sh"
+    ],
+    "loopback_relay_binding": true,
+    "relay_fixed_target": "api:8000",
+    "relay_has_application_credentials": false,
+    "relay_networks": [
+      "bridge",
+      "wefylabs-v6-preview-net-d87fa2cd80b4"
+    ],
+    "readiness": {
+      "status": "ready",
+      "database": "ok",
+      "cache": "ok",
+      "checks": {
+        "database": "ok",
+        "redis": "ok"
+      },
+      "version": "1.0.0"
+    },
+    "fixture_seed_failure": {
+      "error_type": "IntegrityError",
+      "original_type": "ForeignKeyViolationError",
+      "sqlstate": "23503",
+      "constraint_name": "scheduling_meetings_lead_id_fkey",
+      "table_name": "scheduling_meetings"
+    }
+  },
+  "fixture_checker_sha256": "5df2c063a5b3d9435cfd20c8a6e32e458e7807868730e150ef41e75e328cf968",
+  "checker_sha256": "583a1a3f2167d83dfb6781de5eefaf274d2f3dfa41fdf5a3e2d4f866a037a11b",
+  "allocated_fixture_ids": {
+    "run_id": "d87fa2cd80b44e3abd99885e1b8e1053",
+    "org_ids": [
+      "ea263afb-03e3-4851-a8e9-01947b0071ef",
+      "b4c426a3-ee30-4107-a475-9c6eccc06065",
+      "dfe68fd1-c750-4a08-beda-b3047b9ff8df"
+    ],
+    "actor_ids": [
+      "eecc5d47-6aaf-4a3c-81ea-ad09aab23840",
+      "b04aac37-f695-4e27-9abe-f427135803d4"
+    ],
+    "lead_ids": [
+      "76b3eb41-fae0-4e63-9019-9a62eeb892e2",
+      "eadc73e9-5f94-4dd7-a163-f3cf1e951b92",
+      "8f059a71-406d-4990-80a8-0a0e99fa7367"
+    ],
+    "org_names": [
+      "Synthetic owned workspace A",
+      "Synthetic agent workspace B",
+      "Synthetic foreign workspace C"
+    ],
+    "lead_names": [
+      "Synthetic owned contact A",
+      "Synthetic assigned contact B",
+      "Synthetic foreign contact C"
+    ],
+    "past_visit_ids": [
+      "6bc25859-4214-4ae2-ad9a-063b0dc6a5df"
+    ]
+  },
+  "error_type": "RuntimeError",
+  "runtime_cleanup": {
+    "relay_container_removed": true,
+    "api_container_removed": true,
+    "owned_network_removed": true,
+    "private_temp_removed": true,
+    "existing_services_preserved": true,
+    "successful": true
+  }
+}

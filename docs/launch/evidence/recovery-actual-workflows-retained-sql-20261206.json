@@ -1,0 +1,84 @@
+{
+  "successful": true,
+  "execution_status": "COMPLETED",
+  "journey_label": "recovery-actual-workflows-reviewed-20261206",
+  "runtime_observations": {
+    "run_id": "4f2b23183026425b8d621d43eadf70f3",
+    "image_id": "sha256:2c82de6a25d8216be82adfd3348696b655bb619f42284f17a57ac6b984cf9912",
+    "api_container_name": "wefylabs-v6-preview-api-4f2b23183026",
+    "runtime": "Actual image CMD/entrypoint; existing owned synthetic DB/Redis; no schema writes requested.",
+    "container_created": true,
+    "configuration_checks": {
+      "internal_network": true,
+      "only_owned_members": true,
+      "network_owner": true,
+      "api_only_owned_network": true,
+      "readonly_root": true,
+      "nonroot": true,
+      "only_tmpfs_no_host_mounts": true,
+      "default_image_command": true
+    },
+    "internal_network_verified": true,
+    "only_owned_network_members": true,
+    "api_uses_only_internal_network": true,
+    "api_has_no_published_port": true,
+    "read_only_root": true,
+    "nonroot_user": "appuser",
+    "no_host_mounts": true,
+    "default_image_command": [
+      "/app/entrypoint.sh"
+    ],
+    "loopback_relay_binding": true,
+    "relay_fixed_target": "api:8000",
+    "relay_has_application_credentials": false,
+    "relay_networks": [
+      "bridge",
+      "wefylabs-v6-preview-net-4f2b23183026"
+    ],
+    "readiness": {
+      "status": "ready",
+      "database": "ok",
+      "cache": "ok",
+      "checks": {
+        "database": "ok",
+        "redis": "ok"
+      },
+      "version": "1.0.0"
+    }
+  },
+  "fixture_run_id": "a41bcef3c6ac4c489288ccc912f29bf9",
+  "original_artifact_sha256": {
+    "recovery-actual-workflows-reviewed-20261206-invocation.json": "0e70a1bb67e07470a5ea83f7a93df31a0aa7557958aa99029970ebe416a04818",
+    "recovery-actual-workflows-reviewed-20261206.json": "4f7345cfbbaaad5a72231306dc75c49f4f036a303eeb76d926a7905a32de547c"
+  },
+  "checker_sha256": "0d9eb7dd3a1ebbb372a8433fd5a58662e04d986669870c126c94539389fd43ff",
+  "scope": "Separate read-only selected SQL observation of the same retained synthetic browser fixture. Original parent failure remains unchanged; no single-run success, erasure or release certificate.",
+  "read_only_workflow_audit": {
+    "successful": true,
+    "checks": {
+      "read_only_transaction": true,
+      "owned_synthetic_namespaces": true,
+      "exact_scoped_contact_counts": true,
+      "one_balanced_completed_import": true,
+      "one_attested_receipt_audit": true,
+      "new_contact_owner_and_unknown_budget": true,
+      "no_selected_consent_records": true,
+      "no_imported_followups": true,
+      "single_observational_import_fact": true,
+      "only_seeded_simulated_visit": true,
+      "two_retained_agent_reports_with_correction": true
+    },
+    "scope": "Selected read-only SQL postconditions only; retained synthetic data, no task execution/complete graph/erasure/rights or release certificate.",
+    "checker_sha256": "4f70d36a1959c2e5dc8799e48d6ed7cb9d5e0302fc727e7b4696f24b3e1bf95b",
+    "audit_code_sha256": "b825e19a44e36416f1464ca9a05a78d5ae9be78ebe891e4e58a6efbe7298c05d"
+  },
+  "current_frontend_bytes_match": true,
+  "runtime_cleanup": {
+    "relay_container_removed": true,
+    "api_container_removed": true,
+    "owned_network_removed": true,
+    "private_temp_removed": true,
+    "existing_services_preserved": true,
+    "successful": true
+  }
+}

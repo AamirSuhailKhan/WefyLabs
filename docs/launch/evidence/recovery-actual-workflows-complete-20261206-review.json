@@ -1,0 +1,47 @@
+{
+  "original_parent_status": "COMPLETED",
+  "separate_retained_sql_audit": null,
+  "successful": true,
+  "checks": {
+    "completed_browser_and_sql": true,
+    "actual_case_count": true,
+    "no_api_reply_mocks": true,
+    "real_auth_required_cases": true,
+    "browser_requests_and_runtime": true,
+    "real_runtime_configuration": true,
+    "real_readiness": true,
+    "paired_synthetic_identities": true,
+    "scoped_fixture_journal_matches": true,
+    "synthetic_workflow_record_correspondence": true,
+    "read_only_workflow_audit": true,
+    "fixture_retention_declared": true,
+    "owned_build_and_browser_cleanup": true,
+    "owned_source_absent": true,
+    "owned_runtime_cleanup": true,
+    "current_frontend_bytes": true,
+    "current_driver": true,
+    "current_runtime": true,
+    "current_fixture": true,
+    "current_orchestrator": true,
+    "current_containers_absent": true,
+    "current_networks_absent": true
+  },
+  "image_id": "sha256:2c82de6a25d8216be82adfd3348696b655bb619f42284f17a57ac6b984cf9912",
+  "frontend_source": {
+    "commit_sha": "8f3c371a6ba5dbf7bb1e7cab136feeae182c5a5c",
+    "source_sha256": "f3a80f45f2f1be9c79f2b17b3fd33da0a4d906c81243687e9879e199a637c7e9",
+    "run_at_utc": "2026-12-06T17:48:51.595676+00:00"
+  },
+  "frontend_files": 279,
+  "build_observed_births": 11,
+  "browser_observed_births": 14,
+  "artifact_sha256": {
+    "recovery-actual-workflows-complete-20261206-invocation.json": "4dff871c7e91390044fc2727ebd115beddded47a032c391858b7dd09a7bfbeee",
+    "recovery-actual-workflows-complete-20261206.json": "717db8588320a5e3151a14edf696c974d8ed00b7b258cfadce419e2aa4db2b4a",
+    "recovery-actual-workflows-complete-20261206-desktop.png": "60687dcbf8d21d5b07ce9e337260ae169b01d857b50205210afe1597531853c0",
+    "recovery-actual-workflows-complete-20261206-mobile.png": "5d293b524d2cfc3c1b833ad315f9f932c033a49a333c54facf140f37fc03bd0e",
+    "recovery-actual-workflows-complete-20261206-logout.png": "82c44b04b195aea817754fdb8032e17be9cd0e840740da4588ce6c79af32aa07"
+  },
+  "checker_sha256": "deaa8d94431197be4c8123b5a7a82ca092363dd8cc5d3247cb2651ff7402aa49",
+  "scope": "Current byte/artifact/configuration/cleanup review of actual local synthetic import/evidence/API/browser journey. Preview booking remains explicitly unavailable; the past visit is seeded, not booked by API. Composite browser and separate retained SQL proof when named; original parent failure retained, not a single-run success. Synthetic fixture rows retained; no full graph erasure, clean committed frontend, worker/provider, schema semantic, operator/business or release acceptance."
+}

@@ -1,0 +1,77 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.prod
+#1 transferring dockerfile:
+#1 transferring dockerfile: 1.43kB 0.7s done
+#1 DONE 0.9s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim-bookworm@sha256:94a8fee35252d06ab75856f15f12c7bae67b10e8a6da93c7fded82b2610926cd
+#2 DONE 12.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 33B 0.1s
+#3 transferring context: 519B 0.1s done
+#3 DONE 0.2s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [builder 1/5] FROM docker.io/library/python:3.11-slim-bookworm@sha256:94a8fee35252d06ab75856f15f12c7bae67b10e8a6da93c7fded82b2610926cd
+#5 resolve docker.io/library/python:3.11-slim-bookworm@sha256:94a8fee35252d06ab75856f15f12c7bae67b10e8a6da93c7fded82b2610926cd
+#5 resolve docker.io/library/python:3.11-slim-bookworm@sha256:94a8fee35252d06ab75856f15f12c7bae67b10e8a6da93c7fded82b2610926cd 2.2s done
+#5 DONE 6.3s
+
+#4 [internal] load build context
+#4 transferring context:
+#4 transferring context: 6.39MB 5.0s
+#4 transferring context: 9.77MB 7.9s done
+#4 DONE 8.1s
+
+#6 [runner  3/10] RUN apt-get update && apt-get install -y --no-install-recommends libpq5 libmagic1 libstdc++6 curl tesseract-ocr tesseract-ocr-eng poppler-utils && rm -rf /var/lib/apt/lists/*
+#6 CACHED
+
+#7 [runner  4/10] RUN groupadd --system appgroup && useradd --system --gid appgroup --create-home appuser
+#7 CACHED
+
+#8 [builder 3/5] RUN apt-get update && apt-get install -y --no-install-recommends build-essential libffi-dev libpq-dev && rm -rf /var/lib/apt/lists/*
+#8 CACHED
+
+#9 [builder 4/5] COPY requirements.txt requirements.lock.txt ./
+#9 CACHED
+
+#10 [builder 5/5] RUN --mount=type=cache,target=/root/.cache/pip pip install --prefix=/install -r requirements.lock.txt
+#10 CACHED
+
+#11 [builder 2/5] WORKDIR /app
+#11 CACHED
+
+#12 [runner  5/10] COPY --from=builder /install /usr/local
+#12 CACHED
+
+#13 [runner  6/10] COPY --chown=appuser:appgroup app ./app
+#13 DONE 6.3s
+
+#14 [runner  7/10] COPY --chown=appuser:appgroup alembic ./alembic
+#14 DONE 1.6s
+
+#15 [runner  8/10] COPY --chown=appuser:appgroup scripts ./scripts
+#15 DONE 0.2s
+
+#16 [runner  9/10] COPY --chown=appuser:appgroup alembic.ini entrypoint.sh ./
+#16 DONE 0.7s
+
+#17 [runner 10/10] RUN sed -i 's/\r$//' /app/entrypoint.sh && chmod 755 /app/entrypoint.sh
+#17 DONE 2.4s
+
+#18 exporting to image
+#18 exporting layers
+#18 exporting layers 2.4s done
+#18 exporting manifest sha256:5fecd5a088cd8c0a4ace68cb14b3fbc0347fc054452e7d16faa2f2a8700ef28a 0.0s done
+#18 exporting config sha256:aed0367067e31eef62f28976545ab7283e93ab3e038a82a90d6b3b94ef7e19b2 0.0s done
+#18 exporting attestation manifest sha256:844eb7f0188e949da054367211e83840a0ce159cfca6de1362c0ed773a47a0f4
+#18 exporting attestation manifest sha256:844eb7f0188e949da054367211e83840a0ce159cfca6de1362c0ed773a47a0f4 0.1s done
+#18 exporting manifest list sha256:2c82de6a25d8216be82adfd3348696b655bb619f42284f17a57ac6b984cf9912 0.0s done
+#18 naming to docker.io/library/wefylabs-v6-recovery-shipping:93a8abd725de 0.0s done
+#18 unpacking to docker.io/library/wefylabs-v6-recovery-shipping:93a8abd725de
+#18 unpacking to docker.io/library/wefylabs-v6-recovery-shipping:93a8abd725de 1.4s done
+#18 DONE 4.4s

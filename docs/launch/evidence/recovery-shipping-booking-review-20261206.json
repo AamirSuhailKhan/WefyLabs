@@ -1,0 +1,33 @@
+{
+  "successful": true,
+  "checks": {
+    "build_succeeded": true,
+    "blob_identity_verified": true,
+    "manifest_digest_matches": true,
+    "current_committed_api_matches": true,
+    "api_paths_no_tracked_worktree_changes": true,
+    "isolated_probe_passed": true,
+    "image_identity_matches": true,
+    "image_owner_matches": true,
+    "image_nonroot": true,
+    "exact_packaged_files_match": true,
+    "production_pins_match": true,
+    "owned_cleanup_verified": true,
+    "build_checker_current": true,
+    "probe_checker_current": true
+  },
+  "reviewed_commit": "8f3c371a6ba5dbf7bb1e7cab136feeae182c5a5c",
+  "source_commit": "8f3c371a6ba5dbf7bb1e7cab136feeae182c5a5c",
+  "image_id": "sha256:2c82de6a25d8216be82adfd3348696b655bb619f42284f17a57ac6b984cf9912",
+  "committed_files": 1146,
+  "packaged_files": 1142,
+  "production_pins": 99,
+  "checker_sha256": "f8c7cd48be908e7c2a99dfe233ae621ee8b0cb0d9c139e82beb708e01185d84f",
+  "artifact_sha256": {
+    "recovery-shipping-booking-build-20261206.json": "cddf7b9f68462a197a6b74463ff20a33d4c318283ef2c3cf6894f7f486708caa",
+    "recovery-shipping-booking-probe-20261206.json": "b636089d8fe7e9f7418fee1e9fdf707476cbe7c5226dec3c5064d2738f480880",
+    "recovery-shipping-booking-build-20261206-source-manifest.json": "84c765ba529ba3fb1166d7cbd818a2e9de63a786cad8cd1284adfc22e0db747a",
+    "recovery-shipping-booking-build-20261206-build.log": "2078b81adcaa7d53b1ada5b6b69586ac91763f3a3dd1205be31b6c14e6cfd798"
+  },
+  "scope": "Independent local artifact/hash/current committed API and image identity review. 99production lock pins;108prior cached test pins include test dependencies. No entrypoint/server/HTTP/DB/browser/worker-task/provider or release acceptance."
+}

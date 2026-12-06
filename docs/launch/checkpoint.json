@@ -2,11 +2,11 @@
   "base_sha": "1179b24e2ea2613fcfe72837b809bbd1c41879a6",
   "branch": "launch/v6-hardening",
   "release": "L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED",
-  "current_task": "Stage123 guarded preview booking and role-aware import UI verified; rebuild committed API and actual import/evidence workflow next.",
-  "next_command": "After owned stage123 checks/commit, python scripts/research/v6_runtime/build_shipping_image.py --label recovery-shipping-booking-build-20261206 --max-seconds 1800; then isolated image probe/review and run_actual_recovery_workflows.py --build-label recovery-shipping-booking-build-20261206 --label recovery-actual-workflows-20261206. Review actual proof and captures; fullV6 source identity update after receipt-only UI change. Preserve user edits and retained synthetic lab; preview booking remains unavailable, seeded past visit is not booking execution. Approved worker/provider/clean committed frontend/current full backend/schema/default/recovery/load/operator/business/rights remain OPEN.",
+  "current_task": "Finalize stage124 verified workflows evidence and commit; next fresh committed frontend lockfile install/build.",
+  "next_command": "Finish owned stage124 raw-byte/private/diff/credential/protected-path checks and commit. Then python scripts/research/v6_runtime/check_committed_web.py --label recovery-committed-web-20261206 (prepared untracked checker; export committed Git blobs only, fresh public npm lockfile install in owned Temp, scripts disabled, isolated npm configs/cache, build/typecheck/specs and direct dependency pins/cleanup). Never stage unrelated user changes. Approved worker lane/full current backend/schema/default/recovery/load/operator/business/rights remain OPEN; no account/deploy/push/provider actions.",
   "authorization": "V6 local implementation adopted by user; external actions excluded",
   "local_database": "Owned pinned PostgreSQL/Redis;0062;413models/414tables.24Novemberread-only audit retains490differences and6105column-default metadata entries; all semantic/migration decisions OPEN, vector reflection unrecognized. No replacement/reset/DDL or demo processes.",
-  "last_verified": "6December stage123: baseline actual imports26conditions pass then booking500; API preview guard after current contact authority returns explicit unavailable before provider or meeting-hold writes.5focused and870full V6 pass atb860; frontend-only receipt retention adjustment follows full run, then frontend1d30ec35 typecheck149specs and sampled owned cleanup pass. New actual workflow/reviewer/read-only SQL auditor prepared but not executed; candidate rebuild/42condition real workflow next. L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED.",
+  "last_verified": "6 December stage124: real committed APIimage2c82/production frontendf3a80f45 completes42browser+11read-only SQL checks in one parent, independent review,279current frozen hashes,11build+14browser births/owned cleanup and3inspected captures. Current870V6 methods0failures/errors/skips at25d0d453/source unchanged/owned cleanup pass. Native86methods+106subtests/108pins/1380hashes reviewed; frontend149specs/typecheck pass. Permissioned import/replay/no consent and agent evidence corrections verified; preview booking explicitly unavailable503; past visit seeded SIMULATED. Clean committed frontend/full backend/approved worker/provider/schema/default/recovery/operator/business/rights remain OPEN. L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED.",
   "running_checks": [],
   "latest_complete_backend": {
     "label": "pinned-backend-20261130",
@@ -51,12 +51,12 @@
   "overall_source_sha256": "ea188ca2766c4a0429be4eb1483a41251705cf142644673f3c80122cae150df0",
   "future_uncommitted_scope": [],
   "latest_complete_v6": {
-    "label": "recovery-workflows-full-20261206",
+    "label": "recovery-workflows-current-full-20261206",
+    "source_sha256": "25d0d4530095f88b06144872d5074a704eaddd488e2b216af16198c65f7007f1",
     "tests_run": 870,
     "failures": 0,
     "errors": 0,
     "skipped": 0,
-    "source_sha256": "b86042ec4c53b8f95483751bdae494ce3daaa2a6224fa86b97a69aedc400f0c8",
-    "status": "COMPLETED source unchanged/owned cleanup; before subsequent frontend-only receipt preservation edit; not full backend/shipping acceptance"
+    "status": "COMPLETED current source unchanged and owned process/workdir cleanup verified; not full backend"
   }
 }

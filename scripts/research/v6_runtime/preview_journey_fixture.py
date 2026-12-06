@@ -70,6 +70,8 @@ async def seed():
                 email='synthetic-contact-'+lid.hex+'@example.com',source='SYNTHETIC_LOCAL_FIXTURE',
                 status='pending',pipeline_stage='new',budget_min=None,budget_max=None,budget_currency=None,
                 country_code=None,last_message_at=None))
+        # Explicit ordering: this model has no ORM lead relationship to order the flush.
+        await db.flush()
         for mid in payload['past_visit_ids']:
             db.add(SchedulingMeeting(id=mid,organization_id=str(orgs[0]),broker_id=actors[0],lead_id=leads[0],
                 title='Synthetic seeded past visit; not a provider booking',status='CONFIRMED',
@@ -85,7 +87,18 @@ async def seed():
             'past_visit_basis':'EXPLICIT_SYNTHETIC_SEED_NOT_BOOKING_EXECUTION',
             'reporting_currency':'INR','reporting_currency_basis':'EXPLICIT_TEST_CONFIGURATION_NOT_CUSTOMER_LOCATION',
             'outreach_consent_grant_performed':False,'provider_task_execution_verified':False}
-print('JOURNEY_FIXTURE_RESULT='+json.dumps(asyncio.run(seed())))
+try:
+    print('JOURNEY_FIXTURE_RESULT='+json.dumps(asyncio.run(seed())))
+except Exception as error:
+    # Exception text/SQL parameters may contain the private credential payload.
+    original=getattr(error,'orig',None)
+    cause=getattr(original,'__cause__',None)
+    safe={'error_type':type(error).__name__,'original_type':type(original).__name__}
+    for name in ['sqlstate','constraint_name','table_name','column_name']:
+        value=getattr(cause,name,None) or getattr(original,name,None)
+        if isinstance(value,str) and value.replace('_','').isalnum():safe[name]=value[:100]
+    print('JOURNEY_FIXTURE_FAILURE='+json.dumps(safe))
+    sys.exit(1)
 '''
 
 
@@ -112,7 +125,9 @@ def seed_journey_fixture(runtime,on_allocated=None,*,past_visit=False):
         encoding='utf-8',errors='replace',timeout=60)
     markers=[line.split('=',1)[1] for line in process.stdout.splitlines() if line.startswith('JOURNEY_FIXTURE_RESULT=')]
     if process.returncode or len(markers)!=1:
-        # Preserve known fixture IDs privately; never print a command or raw logs.
+        failures=[line.split('=',1)[1] for line in process.stdout.splitlines() if line.startswith('JOURNEY_FIXTURE_FAILURE=')]
+        if len(failures)==1:runtime.observed['fixture_seed_failure']=json.loads(failures[0])
+        # Preserve known fixture IDs publicly; never print a command or raw logs.
         raise RuntimeError('Owned synthetic fixture seed failed; inspect its journal before retrying')
     public=json.loads(markers[0]);public['seed_checker_sha256']=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     public['seed_code_sha256']=hashlib.sha256(SEED.encode('utf-8')).hexdigest()

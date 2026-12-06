@@ -126,8 +126,9 @@ try{
   const historyResponse=await context.request.get(origin+'/api/v1/calendar/bookings/'+visit.id+'/evidence',{headers});
   const history=await historyResponse.json();workflowRecords.evidence_ids=history.items.map(row=>row.id);
   check('actual_agent_evidence_not_independent',history.independently_verified===false&&history.attendance_status==='AGENT_REPORTED_ATTENDED'&&history.buyer_confirmation_status==='NOT_RECORDED');
-  await page.getByLabel('Agent evidence type',{exact:true}).selectOption('AGENT_NOT_ATTENDED');
-  await page.getByLabel('Correct an earlier agent report (optional)',{exact:true}).selectOption(history.items[0].id);
+  workflowRecords.agent_evidence_label_text=await page.locator('label[for="agent-evidence-kind"]').innerText();
+  await page.getByLabel(/^Agent evidence type/).selectOption('AGENT_NOT_ATTENDED');
+  await page.getByLabel(/^Correct an earlier agent report/).selectOption(history.items[0].id);
   await page.getByLabel('What evidence supports this report?',{exact:true}).fill('Synthetic correction; original report remains in evidence history.');
   const correctionReply=page.waitForResponse(r=>new URL(r.url()).pathname.endsWith('/evidence')&&r.request().method()==='POST');
   await page.getByRole('button',{name:'Record agent evidence',exact:true}).click();

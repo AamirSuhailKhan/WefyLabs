@@ -33,3 +33,7 @@
 /docs/launch/evidence/recovery-booking-*.json -text whitespace=cr-at-eol
 /scripts/research/v6_runtime/*recovery_workflows* -text whitespace=cr-at-eol
 /scripts/research/v6_runtime/preview_workflow_audit.py -text whitespace=cr-at-eol
+/scripts/research/v6_runtime/check_preview_journey_seed.py -text whitespace=cr-at-eol
+/docs/launch/evidence/pinned-recovery-workflows-*.json -text whitespace=cr-at-eol
+/docs/launch/evidence/pinned-recovery-workflows-*.xml -text whitespace=cr-at-eol
+/scripts/research/v6_runtime/check_retained_workflow.py -text whitespace=cr-at-eol

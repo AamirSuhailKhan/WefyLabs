@@ -1,0 +1,78 @@
+{
+  "parent_exit_code": 0,
+  "requested_checks": [
+    "typecheck",
+    "test"
+  ],
+  "checker_sha256": "a8eade7c4a0b053bccdd3606c1579c029716f1de942e611cc56d9a664fcebfbb",
+  "observed_births": [
+    {
+      "pid": 21312,
+      "birth": 1796579268.433116,
+      "name": "python.exe"
+    },
+    {
+      "pid": 25632,
+      "birth": 1796579269.262686,
+      "name": "cmd.exe"
+    },
+    {
+      "pid": 24844,
+      "birth": 1796579269.305055,
+      "name": "cmd.exe"
+    },
+    {
+      "pid": 7308,
+      "birth": 1796579269.338366,
+      "name": "node.exe"
+    },
+    {
+      "pid": 10456,
+      "birth": 1796579269.9087198,
+      "name": "node.exe"
+    },
+    {
+      "pid": 9948,
+      "birth": 1796579270.3581161,
+      "name": "cmd.exe"
+    },
+    {
+      "pid": 10916,
+      "birth": 1796579270.4135196,
+      "name": "node.exe"
+    },
+    {
+      "pid": 23964,
+      "birth": 1796579284.1534312,
+      "name": "cmd.exe"
+    },
+    {
+      "pid": 4044,
+      "birth": 1796579284.344216,
+      "name": "node.exe"
+    },
+    {
+      "pid": 28896,
+      "birth": 1796579284.546692,
+      "name": "cmd.exe"
+    },
+    {
+      "pid": 25320,
+      "birth": 1796579284.5709372,
+      "name": "node.exe"
+    }
+  ],
+  "surviving_observed_births": [],
+  "source_roots": {
+    "C:\\Users\\aamir\\AppData\\Local\\Temp\\wefylabs-v6-web-31sni22s": {
+      "association": "Observed launched descendant cwd",
+      "compared_files": 279,
+      "mismatched_paths": [],
+      "missing_paths": [],
+      "captured_at_unix": 1796579269.5517068,
+      "absent_after_parent_exit": true
+    }
+  },
+  "observed_cleanup_verified": true,
+  "limits": "Normal completion and sampled descendants only; not all future descendants, hard-parent recovery or deadline proof."
+}

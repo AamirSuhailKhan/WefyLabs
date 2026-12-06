@@ -42,7 +42,7 @@ async def audit():
             batches[0].total_records,batches[0].processed_records,batches[0].duplicate_records,
             batches[0].failed_records,batches[0].status)==(2,1,1,0,'completed')
         rows=list((await db.scalars(select(AuditLog).where(AuditLog.organization_id==orgs[0],
-            AuditLog.action=='recovery.permissioned_import',AuditLog.resource_id==w['batch_id'])))).all())
+            AuditLog.action=='recovery.permissioned_import',AuditLog.resource_id==w['batch_id']))).all())
         checks['one_attested_receipt_audit']=len(rows)==1 and rows[0].new_values['authorized_source'] is True and (
             rows[0].new_values['result']['imported_ids']==w['imported_ids'] and
             rows[0].new_values['result']['outreach_consent']=='NOT_GRANTED_BY_IMPORT')
@@ -54,11 +54,11 @@ async def audit():
             CommunicationConsent.lead_id==str(imported.id)))
         checks['no_imported_followups']=not await db.scalar(select(func.count()).select_from(FollowUp).where(FollowUp.lead_id==imported.id))
         events=list((await db.scalars(select(OutboxEvent).where(OutboxEvent.tenant_id==str(orgs[0]),
-            OutboxEvent.event_type=='domain_event.dispatch')))).all())
+            OutboxEvent.event_type=='domain_event.dispatch'))).all())
         checks['single_observational_import_fact']=len(events)==1 and events[0].payload['event_type']=='LeadImported'
         visits=list((await db.scalars(select(SchedulingMeeting).where(SchedulingMeeting.organization_id.in_(f['org_ids'])))).all())
         checks['only_seeded_simulated_visit']=len(visits)==1 and visits[0].id==w['meeting_id'] and visits[0].calendar_sync_status=='SIMULATED'
-        evidence=list((await db.scalars(select(VisitEvidence).where(VisitEvidence.meeting_id==w['meeting_id'])))).all())
+        evidence=list((await db.scalars(select(VisitEvidence).where(VisitEvidence.meeting_id==w['meeting_id']))).all())
         checks['two_retained_agent_reports_with_correction']=len(evidence)==2 and set(row.id for row in evidence)==set(w['evidence_ids']) and (
             all(row.source=='HUMAN_AGENT' and row.is_simulated and row.organization_id==orgs[0] for row in evidence) and
             sum(row.supersedes_id is not None for row in evidence)==1 and
@@ -70,12 +70,15 @@ print('WORKFLOW_AUDIT_RESULT='+json.dumps(asyncio.run(audit())))
 '''
 
 
-def audit_workflow(runtime, fixture, workflow):
+compile(AUDIT, __file__+':child', 'exec')
+
+
+def audit_workflow(runtime, fixture, workflow, *, fixture_run_id=None):
     current = json.loads(docker('inspect', runtime.name))[0]
     if (current['Config']['Labels'].get('wefylabs.v6.workspace') != LABEL
             or current['Config']['Labels'].get('wefylabs.v6.run') != runtime.run_id):
         raise RuntimeError('Audit target ownership differs')
-    payload = {'fixture': fixture | {'run_id': runtime.run_id}, 'workflow': workflow}
+    payload = {'fixture': fixture | {'run_id': fixture_run_id or runtime.run_id}, 'workflow': workflow}
     process = subprocess.run(['docker', 'exec', '-i', runtime.name, 'python', '-c', AUDIT],
                              input=json.dumps(payload), env=clean_environment(), capture_output=True,
                              text=True, encoding='utf-8', errors='replace', timeout=60)
