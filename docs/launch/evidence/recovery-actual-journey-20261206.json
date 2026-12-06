@@ -1,0 +1,152 @@
+{
+  "successful": true,
+  "checks": [
+    "actual_password_login_accepted",
+    "actual_bearer_token_issued",
+    "real_login_hint_not_selected",
+    "no_private_queue_before_explicit_choice",
+    "only_current_memberships_listed",
+    "agent_workspace_real_queue_status",
+    "agent_response_is_current_scoped_record",
+    "agent_has_no_other_workspace_records",
+    "owner_workspace_real_queue_status",
+    "owner_response_is_current_scoped_record",
+    "owner_switch_removes_previous_records",
+    "real_multi_membership_requires_namespace",
+    "real_foreign_workspace_denied",
+    "real_foreign_contact_denied",
+    "actual_contact_detail_loads",
+    "actual_outreach_remains_paused",
+    "actual_empty_visits_load",
+    "actual_results_status",
+    "actual_results_scope_and_unknown_cost",
+    "actual_mobile_fits",
+    "actual_logout_accepted",
+    "actual_logout_clears_private_context",
+    "actual_server_rejects_revoked_bearer",
+    "no_external_browser_page_requests",
+    "no_browser_runtime_errors"
+  ],
+  "check_count": 25,
+  "api_calls": [
+    {
+      "path": "/api/v1/auth/login",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/workspaces",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/workspaces",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/queue",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/workspaces",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/queue",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/workspaces",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/leads/dcc8b809-c3c5-4fb8-ab8a-3783b922fdf9",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/workspaces",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/visits",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/workspaces",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/results",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/workspaces",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/queue",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/logout",
+      "method": "POST",
+      "status": 200
+    }
+  ],
+  "api_mocking_used": false,
+  "external_browser_page_requests": 0,
+  "page_error_count": 0,
+  "screenshots": [
+    "recovery-actual-journey-20261206-desktop.png",
+    "recovery-actual-journey-20261206-mobile.png",
+    "recovery-actual-journey-20261206-logout.png"
+  ],
+  "scope": "Actual frozen production frontend, default image API and existing synthetic PG/Redis; real password/JWT/membership/data/denials/logout revocation. No API response mocks, worker task/provider/operator/business or release acceptance."
+}

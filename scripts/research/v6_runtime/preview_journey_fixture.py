@@ -1,0 +1,108 @@
+﻿"""Provision explicitly synthetic scoped records inside the owned local API image.
+
+Fixture records are retained and labelled as synthetic; this is not import
+reversal, erasure, customer provisioning, lawful-source verification or billing.
+Only fixture IDs/names/roles are public; the password stays in owned private Temp.
+"""
+import hashlib
+import json
+from pathlib import Path
+import secrets
+import subprocess
+import uuid
+
+from preview_api_runtime import LABEL, clean_environment, docker
+
+SEED = r'''
+import asyncio,json,sys,uuid
+from urllib.parse import urlsplit
+from sqlalchemy import select
+import app.models
+from app.config import settings
+from app.database import AsyncSessionLocal,engine
+from app.models.broker import Broker
+from app.models.user import User
+from app.models.organization import Organization,OrganizationMember
+from app.models.lead import Lead
+from app.modules.auth.service import hash_password
+from app.infrastructure.events.event_bus import event_bus
+payload=json.load(sys.stdin)
+url=urlsplit(settings.DATABASE_URL)
+assert url.hostname=='postgres' and url.path=='/wefylabs_v6'
+assert settings.APPLICATION_PROFILE=='recovery_preview' and not settings.LIVE_EXTERNAL_ACTIONS_ENABLED
+assert not event_bus._handlers and not event_bus._wildcard_handlers
+async def seed():
+    orgs=[uuid.UUID(value) for value in payload['org_ids']]
+    actors=[uuid.UUID(value) for value in payload['actor_ids']]
+    leads=[uuid.UUID(value) for value in payload['lead_ids']]
+    async with AsyncSessionLocal.begin() as db:
+        assert db.bind.dialect.name=='postgresql'
+        assert not await db.scalar(select(Organization.id).where(Organization.id.in_(orgs)).limit(1))
+        assert not await db.scalar(select(Broker.id).where(Broker.id.in_(actors)).limit(1))
+        assert not await db.scalar(select(User.id).where(User.id.in_(actors)).limit(1))
+        assert not await db.scalar(select(Lead.id).where(Lead.id.in_(leads)).limit(1))
+        for index,oid in enumerate(orgs):
+            db.add(Organization(id=oid,name=payload['org_names'][index],slug='v6-browser-'+oid.hex,
+                is_demo=True,plan='pro',country_code=None,currency_code='INR',reporting_currency_code='INR',
+                default_timezone='UTC',settings={'v6_fixture_run':payload['run_id'],
+                    'synthetic':True,'real_customer_or_source_rights':False,'reporting_unit':'EXPLICIT_TEST_CONFIGURATION'}))
+        for index,actor in enumerate(actors):
+            db.add(Broker(id=actor,name='Synthetic browser operator '+str(index+1),email=payload['emails'][index],
+                password_hash=hash_password(payload['password']),is_demo=True,
+                onboarding_status='AUTHENTICATED_NOT_ONBOARDED',subscription_status='trial'))
+        await db.flush()
+        # Match the canonical email-account Broker/User identity pairing.
+        for index,actor in enumerate(actors):
+            db.add(User(id=actor,email=payload['emails'][index],name='Synthetic browser operator '+str(index+1),
+                organization_id=str(orgs[0] if index==0 else orgs[2]),auth_provider='email',
+                password_hash=hash_password(payload['password']),is_active=True,timezone='UTC',locale='en',
+                subscription_status='active'))
+        db.add_all([OrganizationMember(organization_id=orgs[0],broker_id=actors[0],role='owner'),
+                    OrganizationMember(organization_id=orgs[1],broker_id=actors[0],role='agent'),
+                    OrganizationMember(organization_id=orgs[2],broker_id=actors[1],role='owner')])
+        for index,lid in enumerate(leads):
+            db.add(Lead(id=lid,organization_id=orgs[index],broker_id=actors[1] if index==2 else actors[0],
+                name=payload['lead_names'][index],phone='+120255501'+str(index+1).zfill(2),
+                email='synthetic-contact-'+lid.hex+'@example.com',source='SYNTHETIC_LOCAL_FIXTURE',
+                status='pending',pipeline_stage='new',budget_min=None,budget_max=None,budget_currency=None,
+                country_code=None,last_message_at=None))
+        await db.flush()
+    await engine.dispose()
+    assert not event_bus._handlers and not event_bus._wildcard_handlers
+    return {'org_ids':payload['org_ids'],'actor_ids':payload['actor_ids'],'lead_ids':payload['lead_ids'],
+            'org_names':payload['org_names'],'lead_names':payload['lead_names'],
+            'membership_roles':['owner','agent','foreign-owner'],'synthetic_records_retained':True,
+            'paired_broker_user_identities':len(actors),
+            'reporting_currency':'INR','reporting_currency_basis':'EXPLICIT_TEST_CONFIGURATION_NOT_CUSTOMER_LOCATION',
+            'outreach_consent_grant_performed':False,'provider_task_execution_verified':False}
+print('JOURNEY_FIXTURE_RESULT='+json.dumps(asyncio.run(seed())))
+'''
+
+
+def seed_journey_fixture(runtime,on_allocated=None):
+    if runtime.observed.get('readiness',{}).get('status')!='ready':
+        raise RuntimeError('Owned actual API readiness must pass before provisioning fixture')
+    current=json.loads(docker('inspect',runtime.name))[0]
+    if (current['Config']['Labels'].get('wefylabs.v6.workspace')!=LABEL
+            or current['Config']['Labels'].get('wefylabs.v6.run')!=runtime.run_id):
+        raise RuntimeError('Fixture target ownership differs')
+    payload={'run_id':runtime.run_id,'org_ids':[str(uuid.uuid4()) for _ in range(3)],
+             'actor_ids':[str(uuid.uuid4()) for _ in range(2)],'lead_ids':[str(uuid.uuid4()) for _ in range(3)],
+             'org_names':['Synthetic owned workspace A','Synthetic agent workspace B','Synthetic foreign workspace C'],
+             'lead_names':['Synthetic owned contact A','Synthetic assigned contact B','Synthetic foreign contact C'],
+             'password':secrets.token_urlsafe(32)}
+    payload['emails']=['synthetic-operator-'+actor.replace('-','')+'@example.com' for actor in payload['actor_ids']]
+    if on_allocated is not None:
+        on_allocated({key:payload[key] for key in ['run_id','org_ids','actor_ids','lead_ids','org_names','lead_names']})
+    private=runtime.temp/'journey-fixture.local.json'
+    private.write_text(json.dumps(payload,indent=2)+'\n',encoding='utf-8')
+    process=subprocess.run(['docker','exec','-i',runtime.name,'python','-c',SEED],
+        input=json.dumps(payload),env=clean_environment(),capture_output=True,text=True,
+        encoding='utf-8',errors='replace',timeout=60)
+    markers=[line.split('=',1)[1] for line in process.stdout.splitlines() if line.startswith('JOURNEY_FIXTURE_RESULT=')]
+    if process.returncode or len(markers)!=1:
+        # Preserve known fixture IDs privately; never print a command or raw logs.
+        raise RuntimeError('Owned synthetic fixture seed failed; inspect its journal before retrying')
+    public=json.loads(markers[0]);public['seed_checker_sha256']=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    public['seed_code_sha256']=hashlib.sha256(SEED.encode('utf-8')).hexdigest()
+    return private,public

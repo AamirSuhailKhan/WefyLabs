@@ -21,3 +21,9 @@
 /scripts/research/v6_runtime/check_recovery_message_time_ui.mjs -text whitespace=cr-at-eol
 /scripts/research/v6_runtime/run_legacy_automation_ui.py -text whitespace=cr-at-eol
 /scripts/research/v6_runtime/observe_web_checks.py -text whitespace=cr-at-eol
+# Preserve actual synthetic auth/API/browser proof bytes.
+/docs/launch/evidence/recovery-actual-*.json -text whitespace=cr-at-eol
+/scripts/research/v6_runtime/preview_journey_fixture.py -text whitespace=cr-at-eol
+/scripts/research/v6_runtime/run_actual_recovery_journey.py -text whitespace=cr-at-eol
+/scripts/research/v6_runtime/check_actual_recovery_journey.mjs -text whitespace=cr-at-eol
+/scripts/research/v6_runtime/review_actual_recovery_journey.py -text whitespace=cr-at-eol

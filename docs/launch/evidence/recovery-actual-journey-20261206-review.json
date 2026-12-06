@@ -1,0 +1,43 @@
+{
+  "successful": true,
+  "checks": {
+    "completed_success": true,
+    "actual_case_count": true,
+    "no_api_reply_mocks": true,
+    "real_auth_required_cases": true,
+    "browser_requests_and_runtime": true,
+    "real_runtime_configuration": true,
+    "real_readiness": true,
+    "paired_synthetic_identities": true,
+    "scoped_fixture_journal_matches": true,
+    "fixture_retention_declared": true,
+    "owned_build_and_browser_cleanup": true,
+    "owned_source_absent": true,
+    "owned_runtime_cleanup": true,
+    "current_frontend_bytes": true,
+    "current_driver": true,
+    "current_runtime": true,
+    "current_fixture": true,
+    "current_orchestrator": true,
+    "current_containers_absent": true,
+    "current_networks_absent": true
+  },
+  "image_id": "sha256:117021e3e9781e2be4da6957336996f488a430b69e0017047e6d9506b583eb1c",
+  "frontend_source": {
+    "commit_sha": "49e4a5cfe5a8716b28f45cc8fb0b64d56e23a2e9",
+    "source_sha256": "789da6d2b4cd35ae962948387c8bef7d9bab1d8ef4ae1fc38c73833d234ef903",
+    "run_at_utc": "2026-12-06T12:16:27.780424+00:00"
+  },
+  "frontend_files": 279,
+  "build_observed_births": 11,
+  "browser_observed_births": 16,
+  "artifact_sha256": {
+    "recovery-actual-journey-20261206-invocation.json": "1684c2397552788dd9e55021425d062dbfbccd95009bf19c9309febb91b2cdb3",
+    "recovery-actual-journey-20261206.json": "4129133a3469cda249c54cf6067bb4e1d633f9bc4b817f67b0bfc374f33f5046",
+    "recovery-actual-journey-20261206-desktop.png": "6a71411b2b55d2654e88a6f07fcab5dc731ccdec56d2c22b40163f1048757ac7",
+    "recovery-actual-journey-20261206-mobile.png": "af5b784053b195fcf31f3f5df61927830786efb9631a76020339bd6cad8f1584",
+    "recovery-actual-journey-20261206-logout.png": "82c44b04b195aea817754fdb8032e17be9cd0e840740da4588ce6c79af32aa07"
+  },
+  "checker_sha256": "c8a455658c9d6ec537623609000ae052a71c7ff5a6c7c0c2a040080b136415da",
+  "scope": "Current byte/artifact/configuration/cleanup review of actual local synthetic auth/API/browser journey. Synthetic fixture rows retained; no full graph erasure, clean committed frontend, worker/provider, schema semantic, operator/business or release acceptance."
+}

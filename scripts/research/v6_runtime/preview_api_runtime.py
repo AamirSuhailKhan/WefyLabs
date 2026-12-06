@@ -89,8 +89,11 @@ def docker(*args,timeout=30):
 
 
 class OwnedPreviewApi:
-    def __init__(self,image,frontend_origin='http://127.0.0.1:1'):
+    def __init__(self,image,frontend_origin='http://127.0.0.1:1',relay_port=None):
         if not re.fullmatch('sha256:[0-9a-f]{64}',image):raise ValueError('Immutable image required')
+        if relay_port is not None and (type(relay_port) is not int or not 1<=relay_port<=65535):
+            raise ValueError('Relay port must be an integer1..65535')
+        self.relay_port=relay_port
         self.image=image;self.frontend_origin=frontend_origin;self.run_id=uuid.uuid4().hex
         self.name='wefylabs-v6-preview-api-'+self.run_id[:12]
         self.proxy_name='wefylabs-v6-preview-relay-'+self.run_id[:12]
@@ -116,7 +119,7 @@ class OwnedPreviewApi:
             if (parsed.hostname!='127.0.0.1' or len(bindings or [])!=1
                     or bindings[0]['HostIp']!='127.0.0.1' or int(bindings[0]['HostPort'])!=parsed.port):
                 raise RuntimeError('Existing runtime URL and owned loopback binding differ')
-        self.temp=Path(tempfile.mkdtemp(prefix='wefylabs-v6-preview-api-')).resolve()
+        self.temp=Path(tempfile.mkdtemp(prefix='wefylabs-v6-preview-api-'+self.run_id[:12]+'-')).resolve()
         marker={'workspace':str(ROOT.resolve()),'run_id':self.run_id}
         (self.temp/'owner.json').write_text(json.dumps(marker),encoding='utf-8')
         self.network_id=docker('network','create','--internal','--driver','bridge',
@@ -173,7 +176,8 @@ class OwnedPreviewApi:
             '--label','wefylabs.v6.workspace='+LABEL,'--label','wefylabs.v6.run='+self.run_id,
             '--network','bridge','--dns','127.0.0.1','--read-only',
             '--tmpfs','/tmp:rw,nosuid,nodev,size=16m','--memory','128m','--cpus','0.25',
-            '--cap-drop','ALL','--security-opt','no-new-privileges','--publish','127.0.0.1::8000',
+            '--cap-drop','ALL','--security-opt','no-new-privileges','--publish',
+            '127.0.0.1:'+('' if self.relay_port is None else str(self.relay_port))+':8000',
             '--entrypoint','python',self.image,'-u','-c',PROXY)
         docker('network','connect',self.network_id,proxy_id)
         docker('start',self.proxy_name)
@@ -181,6 +185,8 @@ class OwnedPreviewApi:
         bindings=proxy['NetworkSettings']['Ports'].get('8000/tcp')
         if len(bindings or [])!=1 or bindings[0]['HostIp']!='127.0.0.1':
             raise RuntimeError('Relay must publish only on loopback')
+        if self.relay_port is not None and int(bindings[0]['HostPort'])!=self.relay_port:
+            raise RuntimeError('Relay port differs from the reserved test endpoint')
         if set(proxy['NetworkSettings']['Networks'])!={'bridge',self.network_name}:
             raise RuntimeError('Relay has unexpected networks')
         net=json.loads(docker('network','inspect',self.network_id))[0]
