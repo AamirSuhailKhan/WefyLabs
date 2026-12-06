@@ -29,7 +29,9 @@ import http.client
 class Relay(BaseHTTPRequestHandler):
     def log_message(self,*args): pass
     def forward(self):
-        if not self.path.startswith(('/api/v1/','/health/')):
+        # Forward ordinary origin-form paths to the fixed API target, including
+        # denied docs/routes. The relay must not manufacture the API gate proof.
+        if not self.path.startswith('/') or self.path.startswith('//'):
             self.send_error(404);return
         maximum=6*1024*1024
         try:

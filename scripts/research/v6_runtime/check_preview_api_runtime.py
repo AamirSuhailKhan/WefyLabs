@@ -36,13 +36,22 @@ def main():
                 ('ready','/health/readiness','GET',200),
                 ('docs_unavailable','/openapi.json','GET',503),
                 ('registration_unavailable','/api/v1/auth/register','POST',503),
+                ('queue_trailing_alias_unavailable','/api/v1/recovery/queue/','GET',503),
+                ('queue_wrong_method_unavailable','/api/v1/recovery/queue','POST',503),
+                ('legacy_execute_unavailable','/api/v1/leads/11111111-1111-4111-8111-111111111111/sales-actions/22222222-2222-4222-8222-222222222222/execute','POST',503),
                 ('workspace_auth_required','/api/v1/recovery/workspaces','GET',401),
                 ('queue_auth_required','/api/v1/recovery/queue','GET',401)]:
-                response=client.request(method,runtime.base_url+path)
-                valid=response.status_code==expected
-                if expected==503:valid=valid and 'no-store' in response.headers.get('cache-control','')
+                response=client.request(method,runtime.base_url+path,
+                    **({'content':b'not-json','headers':{'Content-Type':'application/json'}} if method=='POST' else {}))
+                valid=response.status_code==expected and 'no-store' in response.headers.get('cache-control','')
+                denial_code=None
+                if expected==503:
+                    body=response.json()
+                    denial_code=body.get('detail',{}).get('code') if isinstance(body,dict) else None
+                    valid=valid and denial_code=='FEATURE_OUTSIDE_ACTIVE_SURFACE'
                 checks.append({'case':name,'status':response.status_code,'expected':expected,
-                               'successful':valid,'cache_control':response.headers.get('cache-control')})
+                               'successful':valid,'cache_control':response.headers.get('cache-control'),
+                               'api_denial_code':denial_code})
         result['successful']=all(item['successful'] for item in checks)
     except Exception as error:
         result.update(error_type=type(error).__name__,

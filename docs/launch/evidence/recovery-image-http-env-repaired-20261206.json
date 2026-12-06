@@ -1,0 +1,105 @@
+{
+  "successful": false,
+  "execution_status": "FAILED",
+  "source_commit": "44e0e28a446c475f3d8c59265048f3146cb5ca3a",
+  "image_id": "sha256:117021e3e9781e2be4da6957336996f488a430b69e0017047e6d9506b583eb1c",
+  "checker_sha256": "34a0a2298da06ee80f2bec9e8cb59fce9b1697e3985b78d173cf59479437040a",
+  "runtime_checker_sha256": "e81b7fe55eceb648259f961a79bd0d5e2ff0cc2df556894a015331546e61222a",
+  "scope": "Actual image default entrypoint/HTTP server with existing owned synthetic PG/Redis on disposable internal network and loopback HTTP; no source mounts or schema writes requested. Readiness is SELECT1/PING connectivity, not schema semantics, approved worker or release acceptance. No provisioned login/browser/task/provider acceptance in this check.",
+  "runtime_observations": {
+    "run_id": "00e3b8fa54154939a6a465df59ab5f6c",
+    "image_id": "sha256:117021e3e9781e2be4da6957336996f488a430b69e0017047e6d9506b583eb1c",
+    "api_container_name": "wefylabs-v6-preview-api-00e3b8fa5415",
+    "runtime": "Actual image CMD/entrypoint; existing owned synthetic DB/Redis; no schema writes requested.",
+    "container_created": true,
+    "configuration_checks": {
+      "internal_network": true,
+      "only_owned_members": true,
+      "network_owner": true,
+      "api_only_owned_network": true,
+      "readonly_root": true,
+      "nonroot": true,
+      "only_tmpfs_no_host_mounts": true,
+      "default_image_command": true
+    },
+    "internal_network_verified": true,
+    "only_owned_network_members": true,
+    "api_uses_only_internal_network": true,
+    "api_has_no_published_port": true,
+    "read_only_root": true,
+    "nonroot_user": "appuser",
+    "no_host_mounts": true,
+    "default_image_command": [
+      "/app/entrypoint.sh"
+    ],
+    "loopback_relay_binding": true,
+    "relay_fixed_target": "api:8000",
+    "relay_has_application_credentials": false,
+    "relay_networks": [
+      "bridge",
+      "wefylabs-v6-preview-net-00e3b8fa5415"
+    ],
+    "readiness": {
+      "status": "ready",
+      "database": "ok",
+      "cache": "ok",
+      "checks": {
+        "database": "ok",
+        "redis": "ok"
+      },
+      "version": "1.0.0"
+    }
+  },
+  "checks": [
+    {
+      "case": "live",
+      "status": 200,
+      "expected": 200,
+      "successful": true,
+      "cache_control": "no-store"
+    },
+    {
+      "case": "ready",
+      "status": 200,
+      "expected": 200,
+      "successful": true,
+      "cache_control": "no-store"
+    },
+    {
+      "case": "docs_unavailable",
+      "status": 404,
+      "expected": 503,
+      "successful": false,
+      "cache_control": null
+    },
+    {
+      "case": "registration_unavailable",
+      "status": 503,
+      "expected": 503,
+      "successful": true,
+      "cache_control": "no-store"
+    },
+    {
+      "case": "workspace_auth_required",
+      "status": 401,
+      "expected": 401,
+      "successful": true,
+      "cache_control": "no-store"
+    },
+    {
+      "case": "queue_auth_required",
+      "status": 401,
+      "expected": 401,
+      "successful": true,
+      "cache_control": "no-store"
+    }
+  ],
+  "cleanup": {
+    "relay_container_removed": true,
+    "api_container_removed": true,
+    "owned_network_removed": true,
+    "private_temp_removed": true,
+    "existing_services_preserved": true,
+    "successful": true
+  }
+}
