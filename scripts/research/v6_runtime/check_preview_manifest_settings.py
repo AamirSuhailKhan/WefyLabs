@@ -21,9 +21,8 @@ install_guard()
 logging.disable(logging.CRITICAL)
 from pydantic import ValidationError
 from app.common.config.validated_settings import EnterpriseSettings
-values = json.loads(sys.argv[2])
 try:
-    settings = EnterpriseSettings(_env_file=None, **values)
+    settings = EnterpriseSettings(_env_file=None)
 except ValidationError:
     print(json.dumps({'accepted': False}))
 else:
@@ -62,9 +61,9 @@ def main():
              ('sqlite_database', {'DATABASE_URL': 'sqlite+aiosqlite:///:memory:'}, False)]
     results = []
     for name, changes, accepted in cases:
-        process = subprocess.run([sys.executable, '-c', CHILD, str(ROOT / 'scripts/launch'),
-                                  json.dumps(values | changes)], cwd=ROOT / 'apps/api',
-                                 env=clean_environment(), capture_output=True, text=True,
+        process = subprocess.run([sys.executable, '-c', CHILD, str(ROOT / 'scripts/launch')],
+                                 cwd=ROOT / 'apps/api',
+                                 env=clean_environment() | (values | changes), capture_output=True, text=True,
                                  encoding='utf-8', timeout=30)
         result = json.loads(process.stdout) if process.returncode == 0 else {}
         valid = result.get('accepted') is accepted
@@ -77,8 +76,9 @@ def main():
                     for name, digest in hashes.items())
     result = {'successful': all(item['successful'] for item in results) and unchanged,
               'cases': results, 'source_hashes': hashes, 'source_unchanged': unchanged,
-              'scope': 'Fresh host Python actual EnterpriseSettings with Blueprint literals and explicit '
-                  'synthetic manual inputs; dotenv loading disabled, external Python network guard. '
+              'scope': 'Fresh host Python actual EnterpriseSettings environment-source loading with '
+                  'Blueprint literals and explicit synthetic manual inputs; no constructor field overrides; '
+                  'dotenv loading disabled, external Python network guard. '
                   'No secret or endpoint validation, server, native build, Render API/deployment, '
                   'database readiness or entrypoint execution. Shell migration flag separately '
                   'checked by Blueprint policy; not a settings model field.'}

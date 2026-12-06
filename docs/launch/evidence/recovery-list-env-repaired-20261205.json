@@ -1,0 +1,16 @@
+{
+  "commit_sha": "5dabfa6a5aaf4882d5c074e7b34dc0ecdb3334ec",
+  "source_sha256": "69ac43b2a59447e3020a6d3dd32ad4dbf91a686c785c618741453cc2d34e8c41",
+  "run_at_utc": "2026-12-05T11:41:19.818002+00:00",
+  "tests_run": null,
+  "failures": null,
+  "errors": null,
+  "skipped": null,
+  "scope": "Incomplete verification attempt; no final child test result or test totals inferred",
+  "child_successful": null,
+  "successful": false,
+  "execution_status": "INCOMPLETE_STARTUP_FAILED",
+  "parent_metadata_file": "recovery-list-env-repaired-20261205-invocation.json",
+  "child_result_received": false,
+  "launcher_exit_code": 1
+}

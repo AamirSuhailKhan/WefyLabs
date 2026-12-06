@@ -8,13 +8,13 @@ Ensures insecure defaults (placeholders, weak secret keys) are rejected in produ
 from __future__ import annotations
 
 import logging
+import json
 import os
-import sys
 from pathlib import Path
-from typing import List, Union, Optional, Literal
+from typing import Annotated, List, Union, Optional, Literal
 from dotenv import load_dotenv
 from pydantic import ValidationError, field_validator, model_validator
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 logger = logging.getLogger("beetlelabs.config")
 
@@ -205,7 +205,7 @@ class EnterpriseSettings(BaseSettings):
     WHATSAPP_APP_SECRET: Optional[str] = None
     # This is deliberately separate from tenant roles. Platform operations are
     # not a tenant capability and must fail closed until operators are named.
-    SUPER_ADMIN_EMAILS: List[str] = []
+    SUPER_ADMIN_EMAILS: Annotated[List[str], NoDecode] = []
 
     # Knowledge & Local OCR
     KNOWLEDGE_STORAGE_PROVIDER: str = "local"
@@ -228,7 +228,7 @@ class EnterpriseSettings(BaseSettings):
     AUTO_CREATE_SCHEMA_ON_STARTUP: bool = False
 
     # CORS
-    CORS_ORIGINS: List[str] = [
+    CORS_ORIGINS: Annotated[List[str], NoDecode] = [
         "http://localhost:3000",
         "http://127.0.0.1:3000",
         "https://wefylabs.com",
@@ -247,11 +247,21 @@ class EnterpriseSettings(BaseSettings):
 
     @field_validator("CORS_ORIGINS", "SUPER_ADMIN_EMAILS", mode="before")
     def parse_comma_separated_values(cls, v: Union[str, List[str]]) -> Union[List[str], str]:
-        if isinstance(v, str) and not v.startswith("["):
-            return [i.strip() for i in v.split(",")]
-        elif isinstance(v, (list, str)):
-            return v
-        raise ValueError(v)
+        # These documented CSV fields must reach this validator before the
+        # settings source attempts its default JSON decoding. JSON arrays and
+        # direct lists remain supported; invalid JSON never becomes CSV.
+        if isinstance(v, str):
+            raw = v.strip()
+            if raw.startswith(("[", "{")):
+                try:
+                    v = json.loads(raw)
+                except json.JSONDecodeError:
+                    raise ValueError("Expected a JSON array of strings") from None
+            else:
+                v = raw.split(",")
+        if not isinstance(v, list) or any(not isinstance(item, str) for item in v):
+            raise ValueError("Expected a list of strings")
+        return [item.strip() for item in v if item.strip()]
 
     @field_validator("PILOT_MODE", mode="before")
     def validate_pilot_mode(cls, v: str) -> str:

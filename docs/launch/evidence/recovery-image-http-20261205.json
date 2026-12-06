@@ -1,0 +1,25 @@
+{
+  "successful": false,
+  "execution_status": "FAILED",
+  "source_commit": "f81a234d6a99f3ebe5f22e9dce2c7e208ff83858",
+  "image_id": "sha256:b107332f9b7005e31dc9fbdef3b9f2c6f7566b000fb3223bd67a70e60d9debae",
+  "checker_sha256": "92ab9b51b0bf76e4240e3b2a5d4e6a5951e4bbb6ce45ecc8170ec6491703aa42",
+  "runtime_checker_sha256": "9f96194bc6530a4ef631f909a391dabb418b7001548e7f2f0e930082e03f9036",
+  "scope": "Actual image default entrypoint/HTTP server with existing owned synthetic PG/Redis on disposable internal network and loopback HTTP; no source mounts or schema writes requested. Readiness is SELECT1/PING connectivity, not schema semantics, approved worker or release acceptance. No provisioned login/browser/task/provider acceptance in this check.",
+  "error_type": "RuntimeError",
+  "sanitized_diagnostic": "",
+  "runtime_observations": {
+    "run_id": "d5dfed66e7d148ca93dfff4efcc75339",
+    "image_id": "sha256:b107332f9b7005e31dc9fbdef3b9f2c6f7566b000fb3223bd67a70e60d9debae",
+    "api_container_name": "wefylabs-v6-preview-api-d5dfed66e7d1",
+    "runtime": "Actual image CMD/entrypoint; existing owned synthetic DB/Redis; no schema writes requested."
+  },
+  "checks": [],
+  "cleanup": {
+    "api_container_removed": true,
+    "owned_network_removed": true,
+    "private_temp_removed": true,
+    "existing_services_preserved": true,
+    "successful": true
+  }
+}

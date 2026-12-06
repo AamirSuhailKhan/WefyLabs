@@ -1,0 +1,39 @@
+{
+  "successful": true,
+  "cases": [
+    {
+      "case": "network_owner_changed",
+      "successful": true,
+      "network_mutations": 0
+    },
+    {
+      "case": "unexpected_network_member",
+      "successful": true,
+      "network_mutations": 0
+    },
+    {
+      "case": "existing_service_owner_changed",
+      "successful": true,
+      "network_mutations": 0
+    },
+    {
+      "case": "source_volume_owner_changed",
+      "successful": true,
+      "volume_mutations": 0
+    },
+    {
+      "case": "source_volume_has_unknown_consumer",
+      "successful": true,
+      "volume_mutations": 0
+    },
+    {
+      "case": "source_consumer_absence_unverified",
+      "successful": true,
+      "volume_mutations": 0
+    }
+  ],
+  "checker_sha256": "2a1ce774c78fa424c2e2d9acaf4deecf0cdd1ba5dd2440f822ac7a0f83385831",
+  "runtime_checker_sha256": "e81b7fe55eceb648259f961a79bd0d5e2ff0cc2df556894a015331546e61222a",
+  "source_storage_checker_sha256": "1b7c3fdeef4a636dd76c3949a9f0a32c360e0fa08bfd0d6a90b382a0662c0d29",
+  "scope": "Pure altered-ownership/unknown-member cleanup fault injection; Docker and owned-container cleanup mocked. No actual Docker resources created/deleted; not runtime acceptance."
+}

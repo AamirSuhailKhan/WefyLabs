@@ -1,0 +1,16 @@
+{
+  "execution_status": "RUNNING",
+  "source_before": {
+    "commit_sha": "5dabfa6a5aaf4882d5c074e7b34dc0ecdb3334ec",
+    "source_sha256": "69ac43b2a59447e3020a6d3dd32ad4dbf91a686c785c618741453cc2d34e8c41",
+    "run_at_utc": "2026-12-05T11:42:07.430709+00:00"
+  },
+  "run_id": "d7d4be03a0da4d308076ae1e626ded4a",
+  "requested_pattern": "test_v6_*.py",
+  "database_requested": "postgresql",
+  "parent_deadline_seconds": 1200,
+  "temporary_workdir": "C:\\Users\\aamir\\AppData\\Local\\Temp\\wefylabs-v6-tests-mk_nawyf",
+  "log_file": "recovery-list-env-full-20261205.log",
+  "child_result_file": "recovery-list-env-full-20261205.json",
+  "scope": "Current working source; identity recorded before child discovery. Pure helpers and real synthetic cases only; no inherited keys or external sockets."
+}

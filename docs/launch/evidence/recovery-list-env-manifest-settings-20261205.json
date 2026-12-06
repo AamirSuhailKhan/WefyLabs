@@ -1,0 +1,57 @@
+{
+  "successful": true,
+  "cases": [
+    {
+      "case": "exact_literals_synthetic_manual_inputs",
+      "exit_code": 0,
+      "expected_accepted": true,
+      "successful": true
+    },
+    {
+      "case": "broad_deployed_profile",
+      "exit_code": 0,
+      "expected_accepted": false,
+      "successful": true
+    },
+    {
+      "case": "live_actions",
+      "exit_code": 0,
+      "expected_accepted": false,
+      "successful": true
+    },
+    {
+      "case": "implicit_startup_schema",
+      "exit_code": 0,
+      "expected_accepted": false,
+      "successful": true
+    },
+    {
+      "case": "short_signing_key",
+      "exit_code": 0,
+      "expected_accepted": false,
+      "successful": true
+    },
+    {
+      "case": "short_jwt_key",
+      "exit_code": 0,
+      "expected_accepted": false,
+      "successful": true
+    },
+    {
+      "case": "sqlite_database",
+      "exit_code": 0,
+      "expected_accepted": false,
+      "successful": true
+    }
+  ],
+  "source_hashes": {
+    "render.yaml": "c4c96e9b365167890a094d8e60b42c59cead6133df78b1fa15c38d35f04a68a2",
+    "apps/api/app/common/config/validated_settings.py": "7c2ae841d35561661d040780cbf690c81b585574d065ab02475244dcba6408d7",
+    "apps/api/app/infrastructure/security/recovery_profile.py": "abc8a4c8d89f1d13d4e4b97fe77f67532cae42f77e1bbe4193f2946377b12b03",
+    "apps/api/entrypoint.sh": "31a906f4f8ce6e536657741311a558edb644f48930740c3167b6581c2f45072d",
+    "scripts/launch/safe_runtime.py": "2dbf9633629033eecbc97d2d39cfc9c6b9b66fbf4f5ec96b049fa1c27b0fe886",
+    "scripts/research/v6_runtime/check_preview_manifest_settings.py": "ba4bb4891849900d4d6fd31e030129373d13f77bbd1543c508455e2abe23ccc3"
+  },
+  "source_unchanged": true,
+  "scope": "Fresh host Python actual EnterpriseSettings environment-source loading with Blueprint literals and explicit synthetic manual inputs; no constructor field overrides; dotenv loading disabled, external Python network guard. No secret or endpoint validation, server, native build, Render API/deployment, database readiness or entrypoint execution. Shell migration flag separately checked by Blueprint policy; not a settings model field."
+}

@@ -1,0 +1,27 @@
+{
+  "migration_heads": [
+    "0062_unknown_cost_evidence"
+  ],
+  "public_table_count": 414,
+  "redis_ping": true,
+  "successful": true,
+  "services": [
+    {
+      "name": "wefylabs-v6-pg-79917495",
+      "container_id": "14ac60fad1fdbb0ce559af887306a3d7bab04cb5982f02d9f2b139c565b224b1",
+      "running": true,
+      "named_volumes": [
+        "wefylabs-v6-pg-79917495-data"
+      ]
+    },
+    {
+      "name": "wefylabs-v6-redis-79917495",
+      "container_id": "b99e029dcb3f502aa9b2e711a7892af25160d9ad8e6bc74892546f9037f99d5c",
+      "running": true,
+      "named_volumes": [
+        "wefylabs-v6-redis-79917495-data"
+      ]
+    }
+  ],
+  "scope": "6 December2026 restart of exact existing owned containers with retained named volumes; readonly head/table count and RedisPING only. No replacement/reset/DDL/data repair. No before/after complete data equality, offsite/abrupt recovery or release acceptance inferred."
+}

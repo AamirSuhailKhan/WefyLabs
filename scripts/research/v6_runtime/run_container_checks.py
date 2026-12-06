@@ -55,7 +55,8 @@ SURFACE_PROFILE_TESTS=[*SURFACE_TESTS,'/verification/source/tests/audit/test_v6_
     '/verification/source/tests/audit/test_v6_recovery_workspace_authority.py',
     '/verification/source/tests/audit/test_v6_recovery_message_time_truth.py',
     '/verification/source/tests/audit/test_v6_worker_startup_profile.py',
-    '/verification/source/tests/audit/test_v6_recovery_lifespan.py']
+    '/verification/source/tests/audit/test_v6_recovery_lifespan.py',
+    '/verification/source/tests/audit/test_v6_settings_list_environment.py']
 POSTGRES_SUITES={'unit-postgres','predictive-postgres','contact-postgres','global-postgres','import-postgres','followup-postgres','surface-postgres'}
 OUT=ROOT/'docs/launch/evidence'
 
@@ -105,6 +106,49 @@ def cleanup_source_workspace(folder,run_id,absence_verified):
         return 'REMOVED' if not target.exists() else 'RETAINED_REMOVAL_UNVERIFIED'
     except (OSError,ValueError) as error:
         return 'RETAINED_CLEANUP_ERROR_'+type(error).__name__
+
+
+def cleanup_source_volume(name,run_id,container_absence_verified):
+    if not container_absence_verified:return False,'Source consumers remain unverified'
+    try:
+        names=docker('volume','ls','--filter','name=^'+name+'$','--format','{{.Name}}').splitlines()
+        if not names:return True,None
+        if names!=[name]:return False,'Unexpected source volume inventory'
+        volume=json.loads(docker('volume','inspect',name))[0]
+        if (volume['Labels'].get('wefylabs.v6.workspace')!=LABEL
+                or volume['Labels'].get('wefylabs.v6.run')!=run_id):
+            return False,'Source volume ownership differs'
+        if docker('ps','-aq','--filter','volume='+name):return False,'Source volume still has consumers'
+        docker('volume','rm',name)
+        absent=not docker('volume','ls','--filter','name=^'+name+'$','--format','{{.Name}}')
+        return absent,None if absent else 'Source volume removal unverified'
+    except (subprocess.CalledProcessError,subprocess.TimeoutExpired,OSError,ValueError,KeyError,TypeError) as error:
+        return False,'Source volume cleanup unverified: '+type(error).__name__
+
+
+def prepare_source_volume(workspace,run_id):
+    """Bulk-copy frozen bytes; the fill container is never started."""
+    volume='wefylabs-v6-source-'+run_id
+    helper='wefylabs-v6-source-fill-'+run_id[:12]
+    docker('volume','create','--label','wefylabs.v6.workspace='+LABEL,
+        '--label','wefylabs.v6.run='+run_id,volume)
+    observed=json.loads(docker('volume','inspect',volume))[0]
+    if (observed['Labels'].get('wefylabs.v6.workspace')!=LABEL
+            or observed['Labels'].get('wefylabs.v6.run')!=run_id):
+        raise RuntimeError('Source volume ownership differs')
+    try:
+        docker('create','--name',helper,'--label','wefylabs.v6.workspace='+LABEL,
+            '--label','wefylabs.v6.run='+run_id,'--network','none','--no-healthcheck',
+            '--mount','type=volume,source='+volume+',target=/verification',
+            '--entrypoint','python',IMAGE,'-c','raise SystemExit(0)')
+        docker('cp',str(workspace)+'/.' ,helper+':/verification',timeout=120)
+        state=json.loads(docker('inspect',helper))[0]['State']
+        if state['Running'] or state['StartedAt']!='0001-01-01T00:00:00Z':
+            raise RuntimeError('Source fill helper unexpectedly started')
+    finally:
+        removed,error=cleanup_owned_container(helper,run_id)
+        if not removed:raise RuntimeError(error or 'Source fill helper removal unverified')
+    return volume
 
 
 def freeze(destination,suite='sdk'):
@@ -157,6 +201,16 @@ def child(suite_name):
     from safe_runtime import install_guard
     install_guard()
     source=Path('/verification/source')
+    manifest=json.loads((source/'source-manifest.json').read_text(encoding='utf-8'))
+    source_mismatches=[]
+    for name,digest in manifest.items():
+        relative=Path(name)
+        if relative.is_absolute() or '..' in relative.parts:
+            source_mismatches.append(name);continue
+        path=source/relative
+        if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
+            source_mismatches.append(name)
+    harness_verified=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()==os.environ['V6_EXPECTED_HARNESS_SHA256']
     expected={}
     for name in ['requirements.lock.txt','requirements-test.txt']:
         for line in (source/'apps/api'/name).read_text().splitlines():
@@ -168,11 +222,13 @@ def child(suite_name):
         except metadata.PackageNotFoundError:installed[package]=None
     mismatch={key:{'expected':value,'actual':installed[key]} for key,value in expected.items() if installed[key]!=value}
     result={'python':platform.python_version(),'locked_distributions':len(expected),
+        'frozen_source_files_verified':len(manifest),'frozen_source_mismatches':source_mismatches,
+        'frozen_harness_verified':harness_verified,
         'versions':installed,'pin_mismatches':mismatch,'native_sdk_checks':[],
         'network':('Verified owned PostgreSQL network namespace; Python external socket/DNS denial'
             if suite_name in POSTGRES_SUITES else 'Docker network none plus Python external socket/DNS denial'),
         'provider_requests':0,'provider_acceptance':'NOT VERIFIED'}
-    if mismatch or sys.version_info[:2]!=(3,11):
+    if mismatch or source_mismatches or not harness_verified or sys.version_info[:2]!=(3,11):
         result['successful']=False
     else:
         async def native():
@@ -240,6 +296,7 @@ def child(suite_name):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--child',action='store_true');parser.add_argument('--label',default='pinned-sdk-offline')
+    parser.add_argument('--source-storage',choices=['bind','native-volume'],default='bind')
     parser.add_argument('--suite',choices=['sdk','inventory','backend','unit-postgres','predictive-postgres','contact-postgres','global-postgres','import-postgres','followup-postgres','surface','surface-postgres'],default='sdk')
     args=parser.parse_args()
     if args.child:return child(args.suite)
@@ -257,6 +314,7 @@ def main():
     if image['Id']!=IMAGE:raise RuntimeError('Cached dependency image identity mismatch')
     run_id=uuid.uuid4().hex;name='wefylabs-v6-sdk-'+run_id[:12]
     before=source_identity();result=None;created=False;failure=None
+    harness_digest=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     network='none';pg_url=None
     if args.suite in POSTGRES_SUITES:
         from urllib.parse import urlsplit,urlunsplit
@@ -278,15 +336,20 @@ def main():
         shutil.copyfile(source/'source-manifest.json',OUT/(args.label+'-source-manifest.json'))
         shutil.copyfile(Path(__file__),workspace/'probe.py')
         env=clean_environment()
+        env['V6_EXPECTED_HARNESS_SHA256']=harness_digest
         entries=['ENV','DATABASE_URL','REDIS_URL','SUPABASE_JWT_SECRET','PYTHONDONTWRITEBYTECODE','PYTHONIOENCODING']
+        entries+=['V6_EXPECTED_HARNESS_SHA256']
         if pg_url:
             env.update(DATABASE_URL=pg_url,V6_LOCAL_POSTGRES_ALLOWED='1',DATABASE_USE_NULLPOOL='true')
             entries+=['V6_LOCAL_POSTGRES_ALLOWED','DATABASE_USE_NULLPOOL']
+        source_volume='wefylabs-v6-source-'+run_id if args.source_storage=='native-volume' else None
+        source_mount=('type=volume,source='+source_volume+',target=/verification,readonly' if source_volume
+            else f'type=bind,source={workspace},target=/verification,readonly')
         command=['create','--name',name,'--label','wefylabs.v6.workspace='+LABEL,
             '--label','wefylabs.v6.run='+run_id,'--network',network,'--no-healthcheck','--read-only','--memory',
             '1536m' if args.suite in {'backend','surface-postgres'} else '768m',
             '--cpus','1','--pids-limit','128','--cap-drop','ALL','--security-opt','no-new-privileges',
-            '--tmpfs','/tmp:rw,noexec,nosuid,size=128m','--mount',f'type=bind,source={workspace},target=/verification,readonly',
+            '--tmpfs','/tmp:rw,noexec,nosuid,size=128m','--mount',source_mount,
             '--mount',f'type=bind,source={results},target=/verification-results',
             '--workdir','/tmp','--entrypoint','python']
         for key in entries:command+=['--env',key]
@@ -297,10 +360,12 @@ def main():
         invocation.write_text(json.dumps({'execution_status':'STARTING','source_before':before,
             'suite':args.suite,'cached_dependency_image_id':IMAGE,'container_name':name,
             'run_id':run_id,'workspace_label':LABEL,'temporary_source_path':str(workspace),
+            'source_storage':args.source_storage,'source_volume':source_volume,
             'allowlisted_source_manifest_sha256':digest,'allowlisted_source_file_count':count,
             'harness_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
             'scope':'Owned synthetic verification only; no environment/credential values recorded'},indent=2),encoding='utf-8')
         try:
+            if source_volume:prepare_source_volume(workspace,run_id)
             subprocess.run(['docker',*command],capture_output=True,text=True,encoding='utf-8',
                 env=env,timeout=30,check=True);created=True
             state=json.loads(invocation.read_text(encoding='utf-8'));state['execution_status']='RUNNING'
@@ -320,16 +385,23 @@ def main():
         except (subprocess.CalledProcessError,subprocess.TimeoutExpired):
             failure='Owned offline container command failed or reached its deadline'
         finally:
-            removed=False;cleanup_error=None
-            if created:
-                removed,cleanup_error=cleanup_owned_container(name,run_id)
-                if cleanup_error:failure=(failure+'; ' if failure else '')+cleanup_error
+            removed,cleanup_error=cleanup_owned_container(name,run_id)
+            if cleanup_error:failure=(failure+'; ' if failure else '')+cleanup_error
+            helper_removed,helper_error=cleanup_owned_container('wefylabs-v6-source-fill-'+run_id[:12],run_id)
+            if helper_error:failure=(failure+'; ' if failure else '')+helper_error
+            volume_removed,volume_error=(cleanup_source_volume(source_volume,run_id,removed and helper_removed)
+                if source_volume else (True,None))
+            if volume_error:failure=(failure+'; ' if failure else '')+volume_error
         source_cleanup=cleanup_source_workspace(workspace,run_id,removed)
         if source_cleanup!='REMOVED':failure=(failure+'; ' if failure else '')+'Temporary source '+source_cleanup
         after=source_identity()
+        harness_unchanged=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()==harness_digest
+        if not harness_unchanged:failure=(failure+'; ' if failure else '')+'Harness changed during run'
         evidence={'run_at_utc':datetime.now(timezone.utc).isoformat(),'source_before':before,'source_after':after,
             'allowlisted_source_manifest_sha256':digest,'allowlisted_source_file_count':count,
-            'cached_dependency_image_id':IMAGE,'harness_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+            'cached_dependency_image_id':IMAGE,'harness_sha256':harness_digest,'harness_unchanged':harness_unchanged,
+            'source_storage':args.source_storage,'source_fill_helper_removed':helper_removed,
+            'owned_source_volume_removed':volume_removed,
             'result':result,'error':failure,'container_creation_acknowledged':created,
             'owned_container_removed':removed,'container_cleanup_error':cleanup_error,
             'temporary_source_cleanup':source_cleanup,'suite':args.suite,

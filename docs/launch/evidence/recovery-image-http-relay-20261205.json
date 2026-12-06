@@ -1,0 +1,57 @@
+{
+  "successful": false,
+  "execution_status": "FAILED",
+  "source_commit": "f81a234d6a99f3ebe5f22e9dce2c7e208ff83858",
+  "image_id": "sha256:b107332f9b7005e31dc9fbdef3b9f2c6f7566b000fb3223bd67a70e60d9debae",
+  "checker_sha256": "34a0a2298da06ee80f2bec9e8cb59fce9b1697e3985b78d173cf59479437040a",
+  "runtime_checker_sha256": "767a172bd8f01ee901f09d2b452d88a3cf719f3b36cc4d3ad543b1f3eed99c93",
+  "scope": "Actual image default entrypoint/HTTP server with existing owned synthetic PG/Redis on disposable internal network and loopback HTTP; no source mounts or schema writes requested. Readiness is SELECT1/PING connectivity, not schema semantics, approved worker or release acceptance. No provisioned login/browser/task/provider acceptance in this check.",
+  "error_type": "RuntimeError",
+  "failure_stage": "API exited during normal entrypoint startup",
+  "sanitized_diagnostic": "",
+  "runtime_observations": {
+    "run_id": "0fdfb477f42945f4bc8eb101dc3aa294",
+    "image_id": "sha256:b107332f9b7005e31dc9fbdef3b9f2c6f7566b000fb3223bd67a70e60d9debae",
+    "api_container_name": "wefylabs-v6-preview-api-0fdfb477f429",
+    "runtime": "Actual image CMD/entrypoint; existing owned synthetic DB/Redis; no schema writes requested.",
+    "container_created": true,
+    "configuration_checks": {
+      "internal_network": true,
+      "only_owned_members": true,
+      "network_owner": true,
+      "api_only_owned_network": true,
+      "readonly_root": true,
+      "nonroot": true,
+      "only_tmpfs_no_host_mounts": true,
+      "default_image_command": true
+    },
+    "internal_network_verified": true,
+    "only_owned_network_members": true,
+    "api_uses_only_internal_network": true,
+    "api_has_no_published_port": true,
+    "read_only_root": true,
+    "nonroot_user": "appuser",
+    "no_host_mounts": true,
+    "default_image_command": [
+      "/app/entrypoint.sh"
+    ],
+    "loopback_relay_binding": true,
+    "relay_fixed_target": "api:8000",
+    "relay_has_application_credentials": false,
+    "relay_networks": [
+      "bridge",
+      "wefylabs-v6-preview-net-0fdfb477f429"
+    ],
+    "exit_code": 1,
+    "oom_killed": false
+  },
+  "checks": [],
+  "cleanup": {
+    "relay_container_removed": true,
+    "api_container_removed": true,
+    "owned_network_removed": true,
+    "private_temp_removed": true,
+    "existing_services_preserved": true,
+    "successful": true
+  }
+}

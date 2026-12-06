@@ -1,0 +1,22 @@
+{
+  "execution_status": "COMPLETED",
+  "source_before": {
+    "commit_sha": "5dabfa6a5aaf4882d5c074e7b34dc0ecdb3334ec",
+    "source_sha256": "69ac43b2a59447e3020a6d3dd32ad4dbf91a686c785c618741453cc2d34e8c41",
+    "run_at_utc": "2026-12-06T07:05:12.693555+00:00"
+  },
+  "suite": "surface-postgres",
+  "cached_dependency_image_id": "sha256:e79d0547913361538e3bbc9269f1bbcd855f9f7a93161cfb627b7dd8a998fb46",
+  "container_name": "wefylabs-v6-sdk-223ae4f4ce03",
+  "run_id": "223ae4f4ce034a4b81d981e7f4824743",
+  "workspace_label": "d970f47a235fb258",
+  "temporary_source_path": "C:\\Users\\aamir\\AppData\\Local\\Temp\\wefylabs-v6-sdk-9rtql_uq",
+  "source_storage": "native-volume",
+  "source_volume": "wefylabs-v6-source-223ae4f4ce034a4b81d981e7f4824743",
+  "allowlisted_source_manifest_sha256": "e37631ed603c74c69519a28f8d9e715dafaeec006ed3bdc2e430e31c55151e59",
+  "allowlisted_source_file_count": 1379,
+  "harness_sha256": "1b7c3fdeef4a636dd76c3949a9f0a32c360e0fa08bfd0d6a90b382a0662c0d29",
+  "scope": "Owned synthetic verification only; no environment/credential values recorded",
+  "result_file": "pinned-recovery-list-env-native-source-20261206.json",
+  "owned_container_removed": true
+}

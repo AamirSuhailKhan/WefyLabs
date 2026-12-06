@@ -67,6 +67,18 @@ def main():
     checks = ['source_unchanged', 'current_source_matches', 'current_manifest_files_match',
         'manifest_digest_matches', 'manifest_count_matches', 'metadata_physical_count_matches_xml',
         'reported_outcomes_match', 'selected_method_count_matches_xml', 'owned_container_removed']
+    if 'source_storage' in data:
+        review['source_storage']=data['source_storage']
+        review['source_storage_checks']={
+            'harness_unchanged':data.get('harness_unchanged') is True,
+            'current_harness_matches':hashlib.sha256(Path(__file__).with_name('run_container_checks.py').read_bytes()).hexdigest()==data['harness_sha256'],
+            'child_harness_verified':result.get('frozen_harness_verified') is True,
+            'child_frozen_file_count':result.get('frozen_source_files_verified')==len(manifest),
+            'child_frozen_bytes_match':result.get('frozen_source_mismatches')==[],
+            'fill_helper_removed':data.get('source_fill_helper_removed') is True,
+            'source_volume_removed':data.get('owned_source_volume_removed') is True}
+        review['source_storage_verified']=all(review['source_storage_checks'].values())
+        checks.append('source_storage_verified')
     review['successful_review'] = all(review[key] for key in checks) and (
         data['successful'] and result['successful'] and result['python'].startswith('3.11.')
         and result['locked_distributions'] > 0 and not result['pin_mismatches']

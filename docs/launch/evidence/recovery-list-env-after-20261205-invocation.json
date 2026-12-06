@@ -1,0 +1,30 @@
+{
+  "execution_status": "INCOMPLETE_STARTUP_FAILED",
+  "source_before": {
+    "commit_sha": "5dabfa6a5aaf4882d5c074e7b34dc0ecdb3334ec",
+    "source_sha256": "10d5f30f665b9043d84a3e32b7da90b838bc461db6d5463922d3fc2d14b22c95",
+    "run_at_utc": "2026-12-05T11:40:56.083362+00:00"
+  },
+  "run_id": "33a0a3ec9226476d9aed4c126b84ce4c",
+  "requested_pattern": "test_v6_settings_list_environment.py",
+  "database_requested": "sqlite",
+  "parent_deadline_seconds": 180,
+  "temporary_workdir": "C:\\Users\\aamir\\AppData\\Local\\Temp\\wefylabs-v6-tests-tkb7jpet",
+  "log_file": "recovery-list-env-after-20261205.log",
+  "child_result_file": "recovery-list-env-after-20261205.json",
+  "scope": "Current working source; identity recorded before child discovery. Pure helpers and real synthetic cases only; no inherited keys or external sockets.",
+  "source_after": {
+    "commit_sha": "5dabfa6a5aaf4882d5c074e7b34dc0ecdb3334ec",
+    "source_sha256": "10d5f30f665b9043d84a3e32b7da90b838bc461db6d5463922d3fc2d14b22c95",
+    "run_at_utc": "2026-12-05T11:40:56.783863+00:00"
+  },
+  "source_changed_during_attempt": false,
+  "exception_type": "PermissionError",
+  "child_result_received": false,
+  "launcher_exit_code": 1,
+  "child_exit_code": null,
+  "owned_process_cleanup_verified": true,
+  "workdir_cleanup": "REMOVED",
+  "workdir_reference_pids": [],
+  "finished_at_utc": "2026-12-05T11:40:56.784055+00:00"
+}

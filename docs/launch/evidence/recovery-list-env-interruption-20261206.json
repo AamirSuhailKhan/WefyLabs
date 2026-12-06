@@ -1,0 +1,13 @@
+{
+  "successful": false,
+  "execution_status": "INTERRUPTED_NO_FINAL_RESULT",
+  "previous_label": "recovery-list-env-full-20261205",
+  "previous_invocation_retained": true,
+  "final_result_present": false,
+  "test_totals_inferred": false,
+  "matching_test_processes_at_recovery": [],
+  "temporary_workdir_reference_pids": [],
+  "owner_marker_verified": true,
+  "owned_empty_workdir_removed": true,
+  "scope": "6 December2026 recovery inspection. Previous log ends during worker startup checks, with no final child/parent result. No total/pass/timeout/cause or original descendant cleanup proof inferred. Existing owned PG/Redis observed stopped exit255; retained services/data are restarted separately, without replacement/reset."
+}

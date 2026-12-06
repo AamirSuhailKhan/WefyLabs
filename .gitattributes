@@ -5,3 +5,13 @@
 /scripts/research/v6_runtime/build_shipping_image.py -text whitespace=cr-at-eol
 /scripts/research/v6_runtime/check_shipping_image.py -text whitespace=cr-at-eol
 /scripts/research/v6_runtime/review_shipping_image.py -text whitespace=cr-at-eol
+# Preserve exact environment/startup evidence and resource-harness identities.
+/docs/launch/evidence/recovery-list-env-*.json -text whitespace=cr-at-eol
+/docs/launch/evidence/recovery-image-http-*.json -text whitespace=cr-at-eol
+/docs/launch/evidence/pinned-recovery-list-env-*.json -text whitespace=cr-at-eol
+/scripts/research/v6_runtime/preview_api_runtime.py -text whitespace=cr-at-eol
+/scripts/research/v6_runtime/check_preview_api_runtime.py -text whitespace=cr-at-eol
+/scripts/research/v6_runtime/check_preview_runtime_cleanup.py -text whitespace=cr-at-eol
+/scripts/research/v6_runtime/check_preview_manifest_settings.py -text whitespace=cr-at-eol
+/scripts/research/v6_runtime/run_container_checks.py -text whitespace=cr-at-eol
+/scripts/research/v6_runtime/review_pinned_evidence.py -text whitespace=cr-at-eol

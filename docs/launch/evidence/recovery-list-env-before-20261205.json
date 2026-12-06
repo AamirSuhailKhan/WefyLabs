@@ -1,0 +1,17 @@
+{
+  "commit_sha": "5dabfa6a5aaf4882d5c074e7b34dc0ecdb3334ec",
+  "source_sha256": "60812edf57fbf41851fef24f5a64772c642246b5ccc5ede386b8d4ce71004a15",
+  "run_at_utc": "2026-12-05T11:40:02.227615+00:00",
+  "tests_run": 9,
+  "failures": 7,
+  "errors": 0,
+  "skipped": 0,
+  "successful": false,
+  "child_successful": false,
+  "execution_status": "COMPLETED_WITH_FAILURES",
+  "database_backend": "sqlite",
+  "scope": "Current source at child start; real local synthetic rows/HTTP where named and pure helpers; no production/provider calls",
+  "parent_metadata_file": "recovery-list-env-before-20261205-invocation.json",
+  "child_result_received": true,
+  "launcher_exit_code": 1
+}
