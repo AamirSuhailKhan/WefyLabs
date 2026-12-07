@@ -1,0 +1,440 @@
+{
+  "status": "PROPOSED NOT IMPLEMENTED",
+  "default": "DENY",
+  "version": "2026-11-07-research",
+  "jurisdictions": {
+    "IN": {
+      "counsel_signed_off": false,
+      "channels": {},
+      "allowed_actions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "required_evidence": [
+        "source_right",
+        "lawful_basis",
+        "purpose",
+        "suppression",
+        "quiet_hours",
+        "approved_actor",
+        "inventory_fresh",
+        "cost_reservation"
+      ]
+    },
+    "AE": {
+      "counsel_signed_off": false,
+      "channels": {},
+      "allowed_actions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "required_evidence": [
+        "source_right",
+        "lawful_basis",
+        "purpose",
+        "suppression",
+        "quiet_hours",
+        "approved_actor",
+        "inventory_fresh",
+        "cost_reservation"
+      ]
+    },
+    "SG": {
+      "counsel_signed_off": false,
+      "channels": {},
+      "allowed_actions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "required_evidence": [
+        "source_right",
+        "lawful_basis",
+        "purpose",
+        "suppression",
+        "quiet_hours",
+        "approved_actor",
+        "inventory_fresh",
+        "cost_reservation"
+      ]
+    },
+    "US": {
+      "counsel_signed_off": false,
+      "channels": {},
+      "allowed_actions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "required_evidence": [
+        "source_right",
+        "lawful_basis",
+        "purpose",
+        "suppression",
+        "quiet_hours",
+        "approved_actor",
+        "inventory_fresh",
+        "cost_reservation"
+      ]
+    },
+    "CA": {
+      "counsel_signed_off": false,
+      "channels": {},
+      "allowed_actions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "required_evidence": [
+        "source_right",
+        "lawful_basis",
+        "purpose",
+        "suppression",
+        "quiet_hours",
+        "approved_actor",
+        "inventory_fresh",
+        "cost_reservation"
+      ]
+    },
+    "GB": {
+      "counsel_signed_off": false,
+      "channels": {},
+      "allowed_actions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "required_evidence": [
+        "source_right",
+        "lawful_basis",
+        "purpose",
+        "suppression",
+        "quiet_hours",
+        "approved_actor",
+        "inventory_fresh",
+        "cost_reservation"
+      ]
+    },
+    "IE": {
+      "counsel_signed_off": false,
+      "channels": {},
+      "allowed_actions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "required_evidence": [
+        "source_right",
+        "lawful_basis",
+        "purpose",
+        "suppression",
+        "quiet_hours",
+        "approved_actor",
+        "inventory_fresh",
+        "cost_reservation"
+      ]
+    },
+    "DE": {
+      "counsel_signed_off": false,
+      "channels": {},
+      "allowed_actions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "required_evidence": [
+        "source_right",
+        "lawful_basis",
+        "purpose",
+        "suppression",
+        "quiet_hours",
+        "approved_actor",
+        "inventory_fresh",
+        "cost_reservation"
+      ]
+    },
+    "FR": {
+      "counsel_signed_off": false,
+      "channels": {},
+      "allowed_actions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "required_evidence": [
+        "source_right",
+        "lawful_basis",
+        "purpose",
+        "suppression",
+        "quiet_hours",
+        "approved_actor",
+        "inventory_fresh",
+        "cost_reservation"
+      ]
+    },
+    "ES": {
+      "counsel_signed_off": false,
+      "channels": {},
+      "allowed_actions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "required_evidence": [
+        "source_right",
+        "lawful_basis",
+        "purpose",
+        "suppression",
+        "quiet_hours",
+        "approved_actor",
+        "inventory_fresh",
+        "cost_reservation"
+      ]
+    },
+    "NL": {
+      "counsel_signed_off": false,
+      "channels": {},
+      "allowed_actions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "required_evidence": [
+        "source_right",
+        "lawful_basis",
+        "purpose",
+        "suppression",
+        "quiet_hours",
+        "approved_actor",
+        "inventory_fresh",
+        "cost_reservation"
+      ]
+    },
+    "PL": {
+      "counsel_signed_off": false,
+      "channels": {},
+      "allowed_actions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "required_evidence": [
+        "source_right",
+        "lawful_basis",
+        "purpose",
+        "suppression",
+        "quiet_hours",
+        "approved_actor",
+        "inventory_fresh",
+        "cost_reservation"
+      ]
+    },
+    "PT": {
+      "counsel_signed_off": false,
+      "channels": {},
+      "allowed_actions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "required_evidence": [
+        "source_right",
+        "lawful_basis",
+        "purpose",
+        "suppression",
+        "quiet_hours",
+        "approved_actor",
+        "inventory_fresh",
+        "cost_reservation"
+      ]
+    },
+    "AU": {
+      "counsel_signed_off": false,
+      "channels": {},
+      "allowed_actions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "required_evidence": [
+        "source_right",
+        "lawful_basis",
+        "purpose",
+        "suppression",
+        "quiet_hours",
+        "approved_actor",
+        "inventory_fresh",
+        "cost_reservation"
+      ]
+    },
+    "NZ": {
+      "counsel_signed_off": false,
+      "channels": {},
+      "allowed_actions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "required_evidence": [
+        "source_right",
+        "lawful_basis",
+        "purpose",
+        "suppression",
+        "quiet_hours",
+        "approved_actor",
+        "inventory_fresh",
+        "cost_reservation"
+      ]
+    },
+    "MY": {
+      "counsel_signed_off": false,
+      "channels": {},
+      "allowed_actions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "required_evidence": [
+        "source_right",
+        "lawful_basis",
+        "purpose",
+        "suppression",
+        "quiet_hours",
+        "approved_actor",
+        "inventory_fresh",
+        "cost_reservation"
+      ]
+    },
+    "PH": {
+      "counsel_signed_off": false,
+      "channels": {},
+      "allowed_actions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "required_evidence": [
+        "source_right",
+        "lawful_basis",
+        "purpose",
+        "suppression",
+        "quiet_hours",
+        "approved_actor",
+        "inventory_fresh",
+        "cost_reservation"
+      ]
+    },
+    "JP": {
+      "counsel_signed_off": false,
+      "channels": {},
+      "allowed_actions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "required_evidence": [
+        "source_right",
+        "lawful_basis",
+        "purpose",
+        "suppression",
+        "quiet_hours",
+        "approved_actor",
+        "inventory_fresh",
+        "cost_reservation"
+      ]
+    },
+    "KR": {
+      "counsel_signed_off": false,
+      "channels": {},
+      "allowed_actions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "required_evidence": [
+        "source_right",
+        "lawful_basis",
+        "purpose",
+        "suppression",
+        "quiet_hours",
+        "approved_actor",
+        "inventory_fresh",
+        "cost_reservation"
+      ]
+    },
+    "BR": {
+      "counsel_signed_off": false,
+      "channels": {},
+      "allowed_actions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "required_evidence": [
+        "source_right",
+        "lawful_basis",
+        "purpose",
+        "suppression",
+        "quiet_hours",
+        "approved_actor",
+        "inventory_fresh",
+        "cost_reservation"
+      ]
+    },
+    "ZA": {
+      "counsel_signed_off": false,
+      "channels": {},
+      "allowed_actions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "required_evidence": [
+        "source_right",
+        "lawful_basis",
+        "purpose",
+        "suppression",
+        "quiet_hours",
+        "approved_actor",
+        "inventory_fresh",
+        "cost_reservation"
+      ]
+    },
+    "SA": {
+      "counsel_signed_off": false,
+      "channels": {},
+      "allowed_actions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "required_evidence": [
+        "source_right",
+        "lawful_basis",
+        "purpose",
+        "suppression",
+        "quiet_hours",
+        "approved_actor",
+        "inventory_fresh",
+        "cost_reservation"
+      ]
+    },
+    "BH": {
+      "counsel_signed_off": false,
+      "channels": {},
+      "allowed_actions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "required_evidence": [
+        "source_right",
+        "lawful_basis",
+        "purpose",
+        "suppression",
+        "quiet_hours",
+        "approved_actor",
+        "inventory_fresh",
+        "cost_reservation"
+      ]
+    },
+    "QA": {
+      "counsel_signed_off": false,
+      "channels": {},
+      "allowed_actions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "required_evidence": [
+        "source_right",
+        "lawful_basis",
+        "purpose",
+        "suppression",
+        "quiet_hours",
+        "approved_actor",
+        "inventory_fresh",
+        "cost_reservation"
+      ]
+    },
+    "OM": {
+      "counsel_signed_off": false,
+      "channels": {},
+      "allowed_actions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "required_evidence": [
+        "source_right",
+        "lawful_basis",
+        "purpose",
+        "suppression",
+        "quiet_hours",
+        "approved_actor",
+        "inventory_fresh",
+        "cost_reservation"
+      ]
+    }
+  },
+  "global_invariants": [
+    "tenant authorization",
+    "recheck revocation before execution",
+    "approved template does not grant consent",
+    "no unsupported availability or investment claim",
+    "unknown legally material condition denies"
+  ],
+  "override": "Admin can request review; cannot override tenant authorization, revocation or missing legal sign-off by free text"
+}

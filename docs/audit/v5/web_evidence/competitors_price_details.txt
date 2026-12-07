@@ -1,0 +1,382 @@
+WhatsApp Messaging Pricing | Twilio (https://www.twilio.com/en-us/whatsapp/pricing)
+citeturn26view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: find({"ref_id":"turn20view2","pattern":"0.005"}); Total lines: 5372
+L702: ## Twilio WhatsApp pricing summary
+L703: 
+L704:   * Twilio’s message handling fee: $0.005 per message
+L705:   * Pay Meta’s template fees for Marketing, Utility, Authentication, Service messages
+L706:   * Utility and authentication messages start at $0.0034/message
+L707: 
+L708: 【131†Start for free】
+L709: 
+L710: Pricing current as of September 2026
+L711: 
+L712: Jump to:        【134†WhatsApp messaging】        【135†WhatsApp calling】        【136†FAQ】
+L713: ## WhatsApp messaging pricing calculator
+L714: 
+L715: WhatsApp pricing is calculated based on Twilio’s per-message fee, plus Meta’s per-template message fee, which Twilio passes through to customers. Twilio’s per-message fee for WhatsApp is $0.005, inbound or outbound*. Meta’s per-template message fees are available on 【137†WhatsApp’s rate cards†developers.facebook.com】.
+L716: ### How Meta's template fees and categories work
+L717: 
+L718: The Meta per-template message fee varies by use case: utility, authentication, marketing or service. You are charged for each template or non-template message you send.
+L719: 
+L720: During a customer service window, Meta charges for utility template messages and non-template outbound service messages.
+L721: 
+L722: A customer service window lasts for 24 hours after you receive a customer-initiated WhatsApp message.
+L723: 
+L724: * * *
+L725: Utility Template
+L726: Specific customer requests, transactions, post-purchase notifications, or billing reminders.
+L727: 
+L728: Authentication Template
+L729: **One-time passcodes.
+L730: 
+L731: 【138†See Verify WhatsApp pricing】
+L732: 
+L733: Marketing Template
+L734: Business-initiated template that does not qualify as utility or authentication (e.g. promotions, offers, informational updates, survey requests).
+L735: 
+L736: Service Messages
+L737: ***Non-template messages that are sent during a customer service window.
+L738: 
+L739: Country
+L740: 
+L741: [Select]
+L742: 
+L743: Estimated monthly total
+L744: # $0.00
+L745: 
+L746: [Button: Reset calculator]
+L747: 
+L748: Utility Template
+L749: 
+L750: $0.00
+L751: 
+L752: $0.0034 /message Meta fee outside the customer service window, no charge for messages during the customer service window
+L753: 
+L754: ,
+L755: 
+L756: 【130†volume discounts may apply】
+L757: 
+L758: = $0.00
+L759: 
+L760: $0.005/message Twilio Fee = $0.00
+L761: 
+L762: Number of messages during the customer service window: 0
+L763: 
+L764: [Input]
+L765: 
+L766: 0 80,000+
+L767: 
+L768: Number of messages outside the customer service window: 0
+L769: 
+L770: [Input]
+L771: 
+L772: 0 80,000+
+L773: 
+L774: Utility Template (Not available for this region)
+L775: Meta does not allow this type of template to be sent in this region
+L776: 
+L777: Authentication Template
+L778: 
+L779: $0.00
+L780: 
+L781: $0.0034 /message Meta Fee
+L782: 
+L783: .
+L784: 
+L785: Higher rates may apply based on Meta’s 【139†international authentication fees†help.twilio.com】
+L786: 
+L787: = $0.00
+L788: 
+L789: $0.005/message Twilio Fee = $0.00
+L790: 
+L791: Number of messages: 0
+L792: 
+L793: [Input]
+L794: 
+L795: 0 100,000+
+L796: 
+L797: Authentication Template (Not available for this region)
+L798: 
+L799: Meta does not allow this type of template to be sent in this region
+L800: 
+L801: Marketing Template
+L802: 
+L803: $0.00
+L804: 
+L805: No charge /message Meta Fee = $0.00
+L806: $0.005/message Twilio Fee = $0.00
+L807: 
+L808: Number of messages: 0
+L809: 
+L810: [Input]
+L811: 
+L812: 0 0+
+L813: 
+L814: Marketing Template (Not available for this region)
+L815: 
+L816: Meta does not allow this type of template to be sent in this region
+L817: 
+L818: Service messages
+L819: 
+L820: $0.00
+L821: 
+L822: $0.0034 /message Meta Fee = $0.00
+L823: 
+L824: $0.005/message Twilio Fee = $0.00
+L825: 
+L826: Number of messages: 0
+L827: 
+L828: [Input]
+L829: 
+L830: 0 100,000+
+L831: 
+L832: Service messages (Not available for this region)
+L833: 
+L834: Meta does not allow this type of template to be sent in this region
+L835: * Prices may change from time to time without notice. Calculation does not include 【140†add-on features】. A 【141†failed message processing fee†help.twilio.com】 of $0.001 per message will be applied only to messages that terminate in a "Failed" status.
+L836: 
+L837: ** Certain countries and customers are subject to authentication-international rates, which are reflected in Meta's rate cards. Learn more to see if these Authentication-International 【142†rates†developers.facebook.com】 apply to your traffic.
+L838: *** Free tier resets monthly and do not roll over.
+L839: ## Add on: Messaging Engagement Suite
+L840: 
+L841: Enhance your WhatsApp messaging functionality with features for better customer engagement and marketing performance.
+L842: 
+L843: Features  | Twilio per message fee
+L844: --- | ---
+L845: Link shortening/click tracking and
+L846: message scheduling  | $0.015
+L847: First 1,000 are free monthly
+L848: ## Less red tape, more read messages
+L849: 
+L850: Send and receive messages to 【143†WhatsApp†www.whatsapp.com】 users using the Twilio Messaging APIs you already know and avoid the complexities of integrating with Meta’s WhatsApp API. Twilio lets you scale your communications with less technical overhead. Start engaging customers sooner with quick onboarding, managed infrastructure, global compliance, and unified messaging tools.
+L851: 
+L852: 【131†Start for free】 【144†Download WhatsApp prices (.CSV)】
+L853: ## WhatsApp Business Calling pricing
+L854: 
+L855: WhatsApp Business Calling uses per-minute pricing. It’s calculated based on Twilio’s channel API fee, plus Meta’s WhatsApp Connectivity fee, which Twilio passes through to customers.
+L856: 
+L857: ### Twilio: WhatsApp Business Calling pricing
+L858: 
+L859: Channel API  | Inbound
+L860: Per minute  | Outbound
+L861: Per minute
+L862: --- | --- | ---
+L863: WhatsApp Channel API minute  | $0.005  | $0.005
+L864: ### Meta: WhatsApp Business Calling connectivity pricing
+L865: 
+L866: Meta’s per-minute WhatsApp connectivity fee is based on your customer’s WhatsApp country code. Choose a location below to estimate costs.
+L867: 
+L868: Location
+L869: 
+L870: [Select]
+L871: 
+L872: ### Country
+L873: 
+L874:  |
+L875: 
+L876: ### Meta Region
+L877: 
+L878:  |
+L879: 
+L880: ### Inbound per minute
+L881: 
+L882:  |
+L883: 
+L884: ### Outbound per minute
+L885: 
+L886: --- | --- | --- | ---
+L887: 
+L888: #### Afghanistan
+L889: 
+L890:  | Rest of Asia Pacific  | $0.00000  | $0.01140
+L891: 
+L892: ### Country
+L893: 
+L894:  |
+L895: 
+L896: ### Meta Region
+L897: 
+L898:  |
+L899: 
+L900: ### Inbound per minute
+L901: 
+L902:  |
+L5165: ### How is pricing calculated for Twilio WhatsApp messaging?
+L5166: 
+L5167: Twilio WhatsApp messaging pricing combines Twilio's per-message platform fee with Meta's per-template conversation fee. Twilio charges $0.005 per message inbound or outbound, while Meta fees vary by message category and destination country.
+L5171: ### Are utility template messages ever free?
+L5172: 
+L5173: Yes. Utility template messages do not incur Meta per-template fees when sent within an open customer service window. Twilio's standard per-message fee of $0.005 still applies.
+L5174: 
+L5175: ### Can I start testing WhatsApp on Twilio for free?
+L5176: 
+L5177: Yes. You can sign up for a free trial to start building and testing without entering a credit card, then transition to a paid plan and with usage-baed pricing as you scale.
+L5178: 
+L5179: ## Let's find the right products for you
+--------------------------------------------------------------------------------
+Internal Error ()
+citeturn26view1 [wordlim: 200] Source: find({"ref_id":"turn17view0","pattern":"$"}); 
+Failed to fetch https://www.sierrainteractive.com/pricing/: (403) Forbidden--------------------------------------------------------------------------------
+Real Estate CRM Pricing & Plans | Lofty (https://lofty.com/pricing ; rewritten summary of https://lofty.com/price-packages)
+citeturn26view2 [wordlim: 200] Crawled: today; Content type: text/html; Source: find({"ref_id":"turn21view0","pattern":"Pricing"}); Redirected to URL: https://lofty.com/price-packages; Total lines: 437
+L107: Website Design Services  | Add-on  | Add-on  | Add-on  | Add-on
+L108: SEO Setup Services  | Add-on  | Add-on  | Add-on  | Add-on
+L109: WordPress IDX Plugin  | Add-on  | Add-on  | Add-on  | Add-on
+L110: Lofty Present CMA Builder  | Add-on  | Add-on  | Add-on  | Add-on
+L111: Sales Agent  | Add-on  | Add-on  | Add-on  | Add-on
+L112: Social Agent  | Add-on  | Add-on  | Add-on  | Add-on
+L113: Homeowner Agent  | Add-on  | Add-on  | Add-on  | Add-on
+L114:  | [Button: Request Pricing ]  | [Button: Request Pricing ]  | [Button: Request Pricing ]  | [Button: Request Pricing ]
+L115: Digital Advertising
+L116: 
+L117: Lead Generation
+L118: 
+L119: Get a steady flow of new high-quality leads with Lofty's target-oriented ad campaigns.
+L120: 
+L121: Split up to 50% of your digital marketing spend by inviting a lender.
+L122: 
+L123: Buyer
+L124: 
+L125: 20-30
+L126: 
+L127: Buyer Leads
+L128: 
+L129: [Button: Request Pricing ]
+L130: 
+L131: 50-70
+L132: 
+L133: Buyer Leads
+L134: 
+L135: [Button: Request Pricing ]
+L136: 
+L137: More
+L138: 
+L139: Buyer Leads
+L140: 
+L141: [Button: Request Pricing ]
+L142: 
+L143: Seller
+L144: 
+L145: 10-20
+L146: 
+L147: Seller Leads
+L148: 
+L149: [Button: Request Pricing ]
+L150: 
+L151: 20-40
+L152: 
+L153: Seller Leads
+L154: 
+L155: [Button: Request Pricing ]
+L156: 
+L157: More
+L158: 
+L159: Seller Leads
+L160: 
+L161: [Button: Request Pricing ]
+L162: * Requires 20% ad management fee. If you purchase Seller Lead Generation without an IDX site you must pay $70/month for a Home Evaluation Page. The number of leads above is estimated values based on historical data, we don't guarantee the actual results.
+L163: 
+L164: Branding Ads
+L165: 
+L166: Get steady impressions in your service zone and for your sphere.
+L167: 
+L168: Ads by Zip Code
+L169: 
+L170: Make a name for yourself in your target zip codes
+L171: 
+L172: 【51†Image: Lofty ads by zip code】
+L173: 
+L174: 10,000 imps in zip code area
+L175: Stay focused on your target areas for local impact
+L176: 
+--------------------------------------------------------------------------------
+Propertybase by Lone Wolf | Salesforce-powered real estate CRM (https://www.propertybase.com/ ; rewritten summary of https://propertybase.lwolf.com/)
+citeturn26view3 [wordlim: 200] Crawled: today; Content type: text/html; Source: find({"ref_id":"turn17view1","pattern":"$89"}); Redirected to URL: https://propertybase.lwolf.com/; Total lines: 155
+L18: # Built to simplify every piece of your business.
+L19: 
+L20: The Salesforce-powered CRM trusted by over 20,000 users from the world's top real estate brands. Manage leads, listings, transactions, and commissions–all in one platform.
+L21: 
+L22: 【8†Book a demo】【7†Current customer? Login†login.salesforce.com】
+L23: 
+L24: Video player - propertybase-landing-main-hero-video-screenshot-image - Click to play video
+L25: 
+L26: 20k+
+L27: 
+L28: Users from top real estate brands
+L29: 
+L30: 363+
+L31: 
+L32: AgentExchange verified reviews
+L33: 
+L34: $89
+L35: 
+L36: Per user/month force.com incl.
+L37: 
+L38: 60+
+L89: ## Scale from 10 agents to 200+ without rebuilding.
+L90: 
+L91: Because Propertybase is built natively on Salesforce, your brokerage inherits enterprise-grade infrastructure from day one. Scale without re-implementation, system migrations, or adding complexity.
+L92: 
+L93:   * Enterprise-grade security — Enterprise-grade security with SOC 2, GDPR, and 99.9% uptime
+L94:   * Multi-office and multi-territory structures supported
+L95:   * 4,000+ apps via Salesforce AgentExchange
+L96:   * Updated every 3–6 weeks via AgentExchange releases
+L97: 【18†Image: propertybase-empower-agents-image-landing-page-image-4】
+L98: 
+L99: 20k+
+L100: 
+L101: Users from top real estate brands
+L102: 
+L103: 363+
+L104: 
+L105: AgentExchange verified reviews
+L106: 
+L107: $89
+L108: 
+L109: Per user/month force.com incl.
+L110: 
+L111: 60+
+L112: 
+L113: Countries worldwide
+L114: 
+L115: Common questions
+L116: ## We're here to make things easy.
+L117: 
+L118: What is Propertybase Salesforce Edition?
+L119: 
+L120: Propertybase is a real estate focused CRM powered by Lone Wolf built on Salesforce to help agents and brokerages manage clients and deals.
+L121: 
+L122: How does Propertybase leverage the Salesforce platform for real estate businesses?
+L123: 
+L124: Propertybase leverages Salesforce’s robust features to streamline workflows, automate tasks, and provide actionable insights for real estate professionals.
+L125: Can I integrate Propertybase with other tools and systems I already use?
+L126: 
+L127: Yes, you can easily connect it with many popular apps and tools you already use.
+L128: 
+L129: What features does Propertybase offer for managing leads and client relationships?
+L130: 
+L131: Propertybase offers tools for tracking leads, managing contacts, automating follow-ups, and organizing client interactions.
+L132: 
+L133: Is Propertybase scalable for growing real estate teams and brokerages?
+L134: Yes, Propertybase is designed to grow and adapt with your expanding team or brokerage.
+L135: 
+L136: 
+L137: 
+L138: Book a demo
+L139: ## See Propertybase in action.
+L140: 
+L141: Join brokerages in 60+ countries running their entire deal lifecycle on Propertybase — the only CRM built natively on Salesforce for real estate.
+L142: 
+L143:   * 363+ AgentExchange reviews: Most-reviewed real estate CRM on Salesforce
+L144:   * Force.com licence included: No hidden Salesforce fees, from $89/user/month
+L145:   * iOS & Android mobile CRM: Full feature access for agents in the field
+L146: ## Join brokerages in 60+ countries.
+L147: 
+L148: The #1 real estate CRM built natively on Salesforce. 363+ verified AppExchange reviews. Force.com licence included from $89/user/month.
+L149: 
+L150: 【8†Book a demo】【4†AppExchange listing†appexchange.salesforce.com】
+L151: 
+L152: © Copyright 2026. Lone Wolf Technologies. All rights reserved.
+L153: 
+L154: 【19†Privacy policy†www.lwolf.com】 | 【20†Terms of use†www.lwolf.com】
+

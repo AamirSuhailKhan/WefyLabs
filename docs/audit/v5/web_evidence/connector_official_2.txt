@@ -1,0 +1,599 @@
+Getting Started with Zoopla (https://developers.zoopla.co.uk/)
+citeturn58search0 [wordlim: 200] Crawled: last month; If you have a commercial requirement and would like to discuss the availability of Zoopla data, including but not limited to the listings API, then please get in touch via https://business.zoopla.co.uk/contact-us
+
+# Getting Started with Zoopla
+
+## Zoopla Developer Docs
+
+Welcome to the Zoopla Developer docs, we're happy to see you! These documents are in their early stages but we hope to bring you more content soon.
+
+The Zoopla listings API is no longer publicly available. If you have a commercial requirement and would like to discuss the availability of Zoopla data, including but not limited to the listings API, then please get in touch via https://business.zoopla.co.uk/contact-us--------------------------------------------------------------------------------
+Is There a Rightmove API? | Property Insights (https://www.propertyinsights.co.uk/compare/rightmove-api)
+citeturn58search1 [wordlim: 200] Crawled: today; Rightmove doesn't offer a public API for reading listings or property data. Its Real Time Datafeed is for estate agents and their software to send listings to Rightmove.
+
+Property data API
+
+# Is there a Rightmove API?
+
+No. Rightmove doesn't offer a public API for reading listings or property data. Its Real Time Datafeed is for estate agents and their software to send listings to Rightmove. If you need sold prices, valuations or property facts, you can get them from the public sources behind the portals.
+
+Checked against Rightmove's published documentation on 27 October 2026. Portal access terms can change.
+
+What you can use instead
+
+## The data behind the portals, through one API key
+
+What you need  | Property Insights API  | Source
+--- | --- | ---
+Sold prices for a street or postcode  | Sold prices and area sold prices  | HM Land Registry, England and Wales since 1995
+An estimated value  | Property valuation  | Land Registry sold prices and the House Price Index
+Property size, age and type  | Property attributes  | EPC register
+Energy rating  | EPC  | EPC register
+Rents and yields  | Rents and yields  | ONS private rents and DWP Local Housing Allowance
+Council tax band  | Council tax  | Valuation Office Agency
+Flood risk  | Flood risk  | Environment Agency and Natural Resources Wales
+Title and ownership  | Land Registry title  | HM Land Registry
+
+## What we don't provide
+
+We don't have live listings for sale or to let, asking prices, listing photos or agent details. If you need those, talk to Rightmove about data access.
+
+Common questions
+
+## Frequently asked questions
+
+Is there a Rightmove API?
+
+Not a public one for reading data. Rightmove's Real Time Datafeed lets estate agents and their software providers send listings to Rightmove and request reporting data, and Rightmove's Data Feed team sets up each connection.
+
+Where does Rightmove's sold price data come from?
+
+For England and Wales it comes from HM Land Registry price paid data. Our Sold prices API returns those Land Registry records directly, from 1995 onwards.
+
+Can I scrape Rightmove instead?
+
+Portal terms of use generally restrict automated copying of their content, so check Rightmove's terms before you try. If you need sold prices, valuations or property facts rather than listings, the public sources behind them are available through our API.
+
+Do you have Rightmove listings?
+
+No. We don't provide live listings, asking prices, photos or agent details. Our APIs cover sold prices, valuations, EPCs, rents, council tax, flood risk and title data.
+
+Is there a free trial?
+
+Yes. Every account starts with a 14-day trial and 500 test API credits, so you can try the APIs before choosing a plan.
+
+## Get sold prices, valuations and property facts today
+
+14 days free with 500 test credits. Your API key is ready as soon as you sign up.--------------------------------------------------------------------------------
+Set up or change my listing uploader (CRM) or API partner – REA Support (https://help.realestate.com.au/hc/en-us/articles/115002481503-Set-up-or-change-my-listing-uploader-CRM-or-API-partner)
+citeturn58search2 [wordlim: 200] Published: 9 months ago; Crawled: today; # Set up or change my listing uploader (CRM) or API partner ...   * Loading Listings - Loading listings on realestate.com.au or realcommercial.com.au and listings management.
+
+# Set up or change my listing uploader (CRM) or API partner
+
+Updated January 21, 2026 02:00
+
+This article is for agencies wanting to set up or change their listing uploader.
+
+Important Notice: You can now change your listing uploader or CRM directly on Ignite. 
+Read: How to change your listing uploader or CRM.
+
+Definitions 
+
+  * Loading Listings - Loading listings on realestate.com.au or realcommercial.com.au and listings management.
+  * Leads and Reporting - Allows access to buyer & seller leads, lead enrichment & campaign reporting.
+Allow this CRM Read access to read my listings data (API Export Permission)
+
+Note: If you want to transfer listings from one agency to another, view this article. If you are after a data extract, click here.
+
+You can use the steps below to:
+
+  * Setup or change your third party listing uploader.
+  * Setup or change your API Partner.
+
+ To change your listing uploader or CRM or API Partner in Agent Admin:
+
+  1. Click on 'XML Uploads' on the left.
+  2. Click the green 'Change my uploader' button on the top right.
+  3. Select either 'Loading Listings', 'Leads and Reporting' or 'Both' under the question "What will this Software Partner be used for?" This option is available if you are setting up or changing your API partner. 
+  4. Complete the form.
+  5. Click 'Submit' for our Customer Support team to process.
+
+The turnaround time for changes to take effect is 1-2 days.  
+
+We will be in touch once the set-up is complete. Any details of your existing listings (if your agency has any) will be provided to your new listing uploader.
+
+Tip: If your agent's email addresses are changing due to moving uploaders, ensure you update their Agent Profiles with their new email address to ensure email enquiries are still received.--------------------------------------------------------------------------------
+Rightmove listing data without a public API | Studio Amba (https://studioamba.dev/blog/rightmove-api/)
+citeturn58search3 [wordlim: 200] Published: 2 weeks ago; Crawled: last week; Its Real Time Data Feed is for estate agents and their software suppliers to upload listings, and it needs a certificate issued by Rightmove. ...   * "used to update UK and Overseas property data on Rightmove"
+
+# Rightmove listing data without a public API
+
+Jelle Desramaults 20 October 2026
+
+Rightmove has no API you can use to read listings. Its Real Time Data Feed is for estate agents and their software suppliers to upload listings, and it needs a certificate issued by Rightmove. Rightmove Data Services sells valuation and market data, with no public price.
+
+We found no public API that searches current listings (checked on 20 October 2026). If you need the listings themselves, a scraper reads the same pages you see in the browser.
+
+## Real Time Data Feed
+
+Rightmove publishes the Real Time Data Feed specification (version 1.4.1, November 2023). The first page of the introduction says what it is for:
+
+  * "used to update UK and Overseas property data on Rightmove"
+  * "add, update and delete properties alongside applying products and requesting reporting data"
+
+The calls are `SendProperty`, `RemoveProperty` and `GetBranchPropertyList`, plus calls for featured listings, performance reports and lead emails. They work on the branches of your own network. To use them, the Rightmove Data Feed Team sets up a network for you and issues a certificate. There is no call that searches other agents' listings.
+
+So it suits an estate agency software supplier. It does not help an analyst who wants prices across a city.
+
+## Rightmove Data Services
+
+For data, Rightmove has a separate business, Rightmove Data Services. It lists six products:
+
+  * Market Intelligence Centre (web access)
+  * Bespoke Data Analysis and the Development Insight Report (reports written by Rightmove's analysts)
+  * Surveyors Comparable Tool, Automated Valuation Model and Property Risk Alerts (web platform or API)
+
+The audience is lenders, surveyors, investors, housing associations and local authorities. The page has no prices. You fill in a contact form.
+--------------------------------------------------------------------------------
+ (https://realtime-listings.webservices.zpg.co.uk/)
+citeturn58search4 [wordlim: 200] Crawled: 3.3 years ago; The Real-time Listings Service documentation has moved, please use the https://www.zoopla.co.uk/realtime-documentation to access it.
+# Real-time Listings Service
+
+# Real-time Listings Service schema and example files storage
+
+The Real-time Listings Service documentation has moved, please use the https://www.zoopla.co.uk/realtime-documentation to access it.
+--------------------------------------------------------------------------------
+Zoopla API: official access, pricing and an alternative (https://listingrail.com/sources/zoopla/)
+citeturn58search5 [wordlim: 200] Crawled: 3 days ago; The response to that request, with one real Zoopla listing from 2026-10-27; the other listings follow in the same shape, and the credit numbers are an example for a 10,000-credit key. ...           "url": "https://www.zoopla.co.uk/for-sale/details/73493488/", ... ### Where is the Zoopla API documentation?
+
+# Zoopla API: listings as JSON
+
+Zoopla's former public API has been shut down. Listingrail reads live Zoopla sale and rent listings (United Kingdom) and returns them as JSON with one key, in the same format as the other 18 portals.
+
+## Is there an official Zoopla API?
+
+Zoopla's former public listings API is no longer available, and no replacement has been announced. Developers reported keys stopping without notice and the old developer portal going offline. Zoopla's developer page now says the listings API is not publicly available and sends commercial data enquiries to its business team.
+
+Access. No self-serve route to read listings. Commercial enquiries about Zoopla data go through business.zoopla.co.uk/contact-us.
+
+Price. Zoopla publishes no price for API access that we could find.
+
+What the official route covers. Nothing publicly available. The old API (property listings, area stats, average prices) was closed to new users.
+
+What it does not. Listing search, listing details, prices of single homes, agents and photos through an official API.
+--------------------------------------------------------------------------------
+Integrations API | Usage | REA Partner Platform (https://partner.realestate.com.au/integrations/usage/)
+citeturn58search6 [wordlim: 200] Crawled: last week;     GET https://api.realestate.com.au/me/v1/integrations ... Instead of polling the API frequently, subscribe to `IntegrationCreated`, `IntegrationUpdated`, and `IntegrationDeleted` webhook events through the Webhooks API.
+
+# Usage
+
+This guide demonstrates common usage patterns for the Integrations API, including how to retrieve integrations, filter results, and handle pagination.
+
+## Authentication
+
+Section titled “Authentication”
+
+All requests to the Integrations API require authentication using OAuth 2.0 Client Credentials flow.
+    
+    `
+    
+    Authorization: Bearer YOUR_ACCESS_TOKEN
+    
+    `
+
+## List all integrations
+
+Section titled “List all integrations”
+
+To retrieve a list of all integrations for your API account:
+
+#### Request
+
+Section titled “Request”
+    
+    `
+    
+    GET https://api.realestate.com.au/me/v1/integrations
+    
+    `
+
+#### Response
+
+Section titled “Response”
+    
+    `
+    
+    {
+    
+      "_links": {
+    
+        "self": {
+    
+          "href": "https://api.realestate.com.au/me/v1/integrations"
+    
+        },
+    
+        "next": {
+    
+          "href": "https://api.realestate.com.au/me/v1/integrations?nextPage=eyJ0aW1lc3RhbXAiOiIyMDI0LTA0LTAyVDAwOjAwOjAwWiIsImlkIjoiYWJjMTIzIn0=",
+
+## Combining filters and pagination
+
+Section titled “Combining filters and pagination”
+
+You can combine the `since` filter with pagination:
+
+#### Request
+
+Section titled “Request”
+    
+    `
+    
+    GET https://api.realestate.com.au/me/v1/integrations?since=2024-10-02T02:30:30.554399Z&nextPage=eyJ0aW1lc3RhbXAiOiIyMDI0LTA0LTAyVDAwOjAwOjAwWiIsImlkIjoiYWJjMTIzIn0=
+    
+    `
+
+## Using HAL links
+
+Section titled “Using HAL links”
+
+The API follows the HAL (Hypertext Application Language) specification. Each resource includes `_links` that you can use to navigate the API:
+    
+    `
+    
+    {
+    
+      "_links": {
+    
+        "self": {
+    
+          "href": "https://api.realestate.com.au/me/v1/integrations/123e4567-e89b-12d3-a456-426614174000"
+    
+        }
+    
+      }
+    
+    }
+    
+    `
+
+The `self` link always points to the canonical URL of the current resource. You can use these links to navigate the API without hardcoding URLs in your application.
+
+## Error handling
+
+Section titled “Error handling”
+
+The API returns standard HTTP status codes:
+
+  * 401 Unauthorized - Invalid or expired access token
+  * 403 Forbidden - Insufficient permissions to access this resource
+  * 404 Not Found - Integration not found
+  * 500 Internal Server Error - Server error occurred
+
+## Best practices
+
+Section titled “Best practices”
+
+### 1. Use webhook subscriptions for real-time updates
+
+Section titled “1. Use webhook subscriptions for real-time updates”
+
+Instead of polling the API frequently, subscribe to `IntegrationCreated`, `IntegrationUpdated`, and `IntegrationDeleted` webhook events through the Webhooks API. This provides real-time notifications when integrations change.
+
+### 2. Implement incremental sync
+
+Section titled “2. Implement incremental sync”
+
+Use the `since` parameter to fetch only integrations that have been updated since your last sync:
+    
+    `
+    
+    // Store the last sync timestamp
+    
+    const lastSyncTime = "2024-10-03T05:30:30.554399Z";
+--------------------------------------------------------------------------------
+Rightmove Automated Datafeed (ADF) Specifications (https://www.rightmove.co.uk/adf.html)
+citeturn58search7 [wordlim: 200] Crawled: 4 days ago; # Rightmove Automated Datafeed (ADF) Specifications ... UK Sales, Lettings and Overseas Sales Real Time Feed ...   * You send a test file to adfsupport@rightmove.co.uk for testing, with live property data in it (note - no 'empty' test data).
+
+# Rightmove Automated Datafeed (ADF) Specifications
+
+## UK Sales & Lettings
+
+For loading UK Sales & Lettings properties the following documents are required and need to be followed closely:
+
+  * Real Time Feed Specification
+  * RTDF - End User License Agreement
+  * Provider Contact Form
+
+Once a file is ready for testing:-
+
+  * For access to the schemas or to be set up on the testing environment, please contact the ADF Team at adfsupport@rightmove.co.uk
+  * We expect the following calls to be fully tested and available:
+    * Send property
+    * Remove property
+    * Get branch property list
+
+
+## Overseas Sales
+
+For loading Overseas Sales properties the following documents are required and need to be followed closely:
+
+  * Overseas Real Time Feed Specification
+  * RTDF - End User License Agreement
+  * Provider Contact Form
+
+Once a file is ready for testing:-
+
+  * For access to the schemas or to be set up on the testing environment, please contact the ADF Team at adfsupport@rightmove.co.uk
+  * We expect the following calls to be fully tested and available:
+    * Send property
+    * Remove property
+    * Get branch property list
+
+## New Homes
+
+For New Homes Developers properties the following documents are required and need to be followed closely:
+
+  * Version 4n Specification
+  * Provider Contact Form
+
+Once a file is ready for testing:-
+
+  * For access to the schemas or to be set up on the testing environment, please contact the ADF Team at adfsupport@rightmove.co.uk
+  * You send a test file to adfsupport@rightmove.co.uk for testing, with live property data in it (note - no 'empty' test data). Also send a completed Provider Contacts Form
+  * The ADF Team (hereafter 'we' or 'us') test the file for any errors, and provide feedback to you
+  * You make any necessary adjustments to the file and resend the file to us for further testing
+  * The 2 points above shall continue until a functional file structure is achieved
+  * We will send you the URL to our test site allowing you to view the test properties that have been uploaded, whilst organising you with a Rightmove FTP account
+  * We will send you the Username and Password for your unique Rightmove FTP server account, to where all property data should be loaded
+  * You will complete final tests via FTP of full property data, please notify us so that we can arrange to process the data and provide final test listings
+  * Once testing is completed, you must confirm that the Agent is happy with how the properties are to be displayed and that the Agent has all of their properties loaded on to the relevant software/website, in order for them to be uploaded
+  * Once confirmed, you will upload all data by FTP and notify us once complete so we can arrange for the data to be processed
+  * Once processed, the data shall be displayed on the LIVE website
+
+## ADF Guide
+
+**Please Note**
+For NEW Rightmove members, data will only appear live on Rightmove.co.uk if the Agent's branch is visible and has received a GO LIVE call from the Rightmove Customer Service Team.
+
+## ADF Guide
+
+  * UK Sales & Lettings
+  * Overseas Sales
+  * New Homes--------------------------------------------------------------------------------
+Rightmove Real Time         Data Feed (https://media.rightmove.co.uk/ps/pdf/guides/adf/Rightmove_Real_Time_Datafeed_Specification.pdf)
+citeturn58search12 [wordlim: 200] Published: 2.3 years ago; This document describes the Rightmove Real Time Data Feed (RTDF) which is used to update UK and Overseas property data on ... The Real Time Data Feed uses a series of callable methods over an HTTPS interface to the Rightmove Data Feed API enabling you
+1. 
+Introduction to the Rightmove Real Time Data Feed 
+This document describes the Rightmove Real Time Data Feed (RTDF) which is used to update UK and Overseas property data on 
+Rightmove. 
+The Real Time Data Feed allows you to add, update and delete properties alongside applying products and requesting reporting 
+data. 
+The Real Time Data Feed uses a series of callable methods over an HTTPS interface to the Rightmove Data Feed API enabling you 
+to provide us with incremental property data. In order to perform an action using the Rightmove Property API, you need to send 
+a request to a URL (the endpoint) specifying the action you wish to make (the method) and the required details (the parameters).  
+These calls can be made in JSON. If you need more information, please contact the Rightmove Data Feed Team. 
+Whenever a call is made the Rightmove Data Feed API you will receive a JSON response. 
+The endpoints, callable methods and parameters will be specified within this document and the associated web service schema 
+--------------------------------------------------------------------------------
+Commercial Listings API | Rightmove APIs - Early adopters (https://api-docs.rightmove.co.uk/docs/property-feed-api-product/1/overview)
+citeturn58search8 [wordlim: 200] Crawled: last week; These must continue to be uploaded via the Rightmove Real Time Data Feed API. ... For access credentials or onboarding support, please contact the Rightmove Data Feed Team: adfsupport@rightmove.co.uk
+
+# Commercial Listings API
+
+# Commercial Listings API
+
+## Overview
+
+The Commercial Listings API allows you to upload, update, retrieve, and remove Commercial property listings for display on the Rightmove website.
+
+It is designed for use by Commercial Agents and Feed Providers integrating with the Rightmove platform.
+
+### Purpose
+
+This API enables the management of commercial listings only. It supports:
+
+  * Uploading new listings
+
+  * Updating existing listings (based on the reference field)
+
+  * Retrieving and removing listings
+
+⚠ Residential listings are not supported by this API. These must continue to be uploaded via the Rightmove Real Time Data Feed API.
+
+### Property Scope
+
+  * This API supports commercial property listings only.
+
+  * Residential properties should still be uploaded using the Rightmove Real Time Data Feed APIs.
+
+  * If your branch uploads both commercial and residential properties, you must use the appropriate API per property type.
+
+* * *
+
+### Environments
+
+#### Api-test environment
+
+  * Used for development and testing.
+
+  * Requires test credentials issued by the Rightmove Data Feed Team (email: adfsupport@rightmove.co.uk).
+
+  * Listings submitted here will not appear on the live website.
+
+#### Production environment
+
+  * Used for live listings visible to consumers on the Rightmove site.
+
+  * Requires separate production credentials, also provided by the Rightmove Data Feed Team.
+
+  * To begin uploading for a new branch, please contact the Data Feed Team who will support you through setup and testing.
+
+### Authentication
+
+All endpoints require authentication using OAuth2 client credentials.
+
+Credentials must be supplied by the Rightmove Data Feed Team.
+
+Visit the authentication page for implementation details.
+
+* * *
+
+### Versioning
+
+This API follows semantic versioning (major.minor.patch):
+
+  * Major: Breaking changes (client updates required)
+
+  * Minor: Backwards-compatible enhancements
+
+  * Patch: Bug fixes or documentation updates (no structural changes)
+
+Please ensure your integration is resilient to additional fields being returned.
+--------------------------------------------------------------------------------
+APIs | Domain Developer Portal (https://developer.domain.com.au/docs/latest/apis/)
+citeturn58search9 [wordlim: 200] Crawled: last month; As a developer you may need access to multiple packages, which is certainly possible. ... The terms of use for the Domain Public API are outlined in detail over here.
+
+# § API Packages
+
+Here you will find multiple API Packages along with guides and references to the endpoints included in the packages. Each API package provides access to a distinct set of resources. Browse through the API packages and add them to your projects.
+
+  1. Address Suggestions Search for valid property addresses and properties.
+  2. Agents & Listings Access data on agents and listings directly from Domain.
+  3. Campaign API The Campaign API allows authenticated media agencies to access performance metrics
+  4. Campaign API - Preview The Campaign API Preview allows authenticated media agencies to access performance metrics in preview
+  5. Listings Management View, create, and update listings securely. Simplify lead management with real-time inquiries and stats.
+  6. Price Estimation Retrieve the current price estimate for any property.
+  7. Properties & Locations Explore auction results and property datasets. Access market performance and demographic stats.
+  8. Property Enrichment Enhance your property data with additional details.
+  9. Property Package Access a comprehensive package of property data.
+  10. PropertyRadar Manage property portfolios with PropertyRadar.
+  11. Rental AVM API Rental Estimates for Properties
+  12. Schools Data Retrieve detailed information on schools.
+  13. Webhooks Receive instant notifications when data updates in the Domain system.
+
+## § FAQ
+
+### § Can I access multiple packages?
+
+As a developer you may need access to multiple packages, which is certainly possible.
+
+In fact when you sign up you immediately receive access to "Agencies and Listings" and "Properties and Locations" once you create a project.
+
+You can add multiple packages to a project.
+
+### § Can I access multiple versions?
+
+Once an API is added to your project your access will be granted to all versions of that API.
+
+While some API endpoints only exist in a single version of the API, some endpoints will appear in multiple versions of the API.
+
+Be sure to specify the correct version in the path so that the functionality matches the documentation as expected.
+
+## § More detail
+
+You can always reach out to us if you have more queries.
+
+The terms of use for the Domain Public API are outlined in detail over here.--------------------------------------------------------------------------------
+Introduction | PropertyPal Developer Docs (https://api-docs.propertypal.com/docs/introduction/)
+citeturn58search10 [wordlim: 200] Crawled: yesterday; Backwards compatible with the Rightmove 2.0 API.PropertyPal / Rightmove RTDF Send, update, remove and list residential and commercial listings, and retrieve leads. Backwards compatible with the Rightmove Real Time Data Feed.PropertyPal Portal Feed Read the published listings of the estate agent accounts you are authorised for, to keep a third-party portal or site in sync.
+
+# Introduction
+
+Welcome to the PropertyPal developer documentation. This is the home for the APIs and integration guides you'll use to send property data to, and build on top of, PropertyPal.
+
+Our APIs are designed for estate agents, software providers, feed providers and portals integrating with the PropertyPal platform.
+
+## APIs​
+
+PropertyPal / Rightmove 2.0 Upload, update, retrieve, and remove commercial property listings. Backwards compatible with the Rightmove 2.0 API.PropertyPal / Rightmove RTDF Send, update, remove and list residential and commercial listings, and retrieve leads. Backwards compatible with the Rightmove Real Time Data Feed.PropertyPal Portal Feed Read the published listings of the estate agent accounts you are authorised for, to keep a third-party portal or site in sync.
+
+note
+
+More APIs are on the way. If there's an integration you need that isn't listed yet, get in touch with the PropertyPal Support Team.
+
+## Get started​
+
+Get credentials
+
+Contact the PropertyPal Support Team to receive your credentials: an OAuth2 `client_id` and `client_secret` for Rightmove 2.0 or the Portal Feed, or a network ID and client certificate for RTDF.
+
+Authenticate
+
+Rightmove 2.0 and the Portal Feed exchange your credentials for an access token; RTDF presents your client certificate on every request. See Authentication.
+
+Choose an API
+
+Head to the API you want to integrate with and follow its reference. Start with the Rightmove Commercial Listings API.
+
+## Need help?​
+
+For access credentials or onboarding support, contact the PropertyPal Support Team at [email protected].--------------------------------------------------------------------------------
+CRM Integrations | Customer Marketing Centre (https://customer.realestate.com.au/residential/crm-integrations/)
+citeturn58search11 [wordlim: 200] Crawled: today; We understand the importance of leads to our customers and the Leads API Version 1 ensures Buyer Enquiries and basic Seller Leads from realestate.com.au and realcommercial.com.au are delivered quickly and reliably. ... Learn more about the integrations available with realestate.com.au and access easy to follow instructions to integrate data into your digital channels with our user-friendly Partner Platform.
+
+## Partner Platform
+
+Learn more about the integrations available with realestate.com.au and access easy to follow instructions to integrate data into your digital channels with our user-friendly Partner Platform. 
+
+The Partner Platform offers a secure and reliable channel so your business can: 
+
+  * Access real time feedback on listing uploads, accelerating listing publication 
+
+  * Nurture consumer enquiries in your tool of choice 
+
+  * Get campaign performance data to help understand ROI from your realestate.com.au investment 
+
+Learn more                                    Sign up
+
+### Getting started
+
+For more information about CRM integrations by realestate.com.au, or if you have any questions about set-up or working with your CRM provider to integrate with realestate.com.au data, please get in touch with our Partnerships team. 
+
+Get in touch--------------------------------------------------------------------------------
+Getting Started (https://help.domain.com.au/hc/en-us/article_attachments/360032042153)
+citeturn58search13 [wordlim: 200] In order to start working on your first app, you need to complete the following steps: register with our portal and receive the api key, register your app, and get the scopes you need activated for the app. ... Go to developer.domain.com.au and click **Register**.
+--------------------------------------------------------------------------------
+Rightmove Automated Datafeed Specification (https://www.rightmove.co.uk/ps/pdf/guides/RightmoveDatafeedFormatV3iOVS_1.6.pdf)
+citeturn58search14 [wordlim: 200] Published: 13.1 years ago; Rightmove Automated Datafeed Specification ... adfteam@rightmove.co.uk
+--------------------------------------------------------------------------------
+Data in brief 27 (2019) 104616 (https://cronfa.swan.ac.uk/Record/cronfa53538/Download/53538__16691__ab914c4f67af4e598a123c793eff2b58.pdf)
+citeturn58search15 [wordlim: 200] Published: 7 months ago; Data from Zoopla (https://developer.zoopla.co.uk/), a house listings aggregation ... Application Programming Interface (API - https://developer.zoopla.co.uk/docs).
+--------------------------------------------------------------------------------
+Rightmove has official APIs—and none of them give you a listing feed (https://www.reddit.com/r/realtyapi/comments/1w3l6en/rightmove_has_official_apisand_none_of_them_give/)
+citeturn58reddit16 [wordlim: 200] Published: 2 months ago; “Does Rightmove have an API?” ... Official integrations support specific partner workflows, but they don't provide a general read API for searching UK listings.
+
+
+
+That leaves teams choosing among direct agreements, alternate licensed data, custom collection, or hosted endpoints.
+--------------------------------------------------------------------------------
+Where does realestate.com.au get its data? API? (https://www.reddit.com/r/australia/comments/h9fazb)
+citeturn58reddit17 [wordlim: 200] Published: 6.4 years ago; Crawled: 6.4 years ago; https://partner.realestate.com.au/documentation/api/ ... Rest is just pushed via api for listing by agents.
+--------------------------------------------------------------------------------
+whats the best way to scrape zillow.com, and how challenging it is now a day? (https://www.reddit.com/r/WebScrapingInsider/comments/1rslli7/whats_the_best_way_to_scrape_zillowcom_and_how/)
+citeturn58reddit18 [wordlim: 200] Published: 7 months ago; It takes forever and the data is stale by the time the report goes out. ... Primary listing and “Trending Homes” data is served via **GraphQL API calls**, with supplemental metadata in HTML and embedded JSON. ...   * Home page classified as `home_page`, but it already exposes **real listing data** via GraphQL. ...   * Brand and meta data (`title`, `meta[name='description']`, `meta[property='og:site_name']`).
+--------------------------------------------------------------------------------
+API (https://en.wikipedia.org/wiki/API)
+citeturn58search19 [wordlim: 200] Crawled: 5 days ago; The process of joining is called integration. ... Shaffer of Technologic Computer Letter in 1987 compared the situation to a baseball game in which "Microsoft owns all the bats and the field", and large vendors like Lotus Development and Ashton-Tate reportedly received information about MS-DOS 5.0 that smaller software developers did not. ... For example, the Java Database Connectivity API allows developers to query many different types of databases with the same set of functions, while the Java remote method invocation API uses the Java Remote Method Protocol to allow invocation of functions that operate remotely, but appear local to the developer. ... An example might be a shipping company API that can be added to an eCommerce-focused website to facilitate ordering shipping services and automatically include current shipping rates, without the site developer having to enter the shipper's rate table into a web database. ... * Partner: Only specific business partners can use the API. ... "Demystifying Application Programming Interfaces (APIs): Unlocking the Power of Large Language Models and Other Web-based AI Services in Social Work Research". arXiv:2410.20211 [cs.SE]. ... *  "GET trends/place". developer.twitter.com.
+--------------------------------------------------------------------------------
+How to legally get access to live rental listings + photos for a consumer-facing app? (https://www.reddit.com/r/RealEstateTechnology/comments/1pfriwo/how_to_legally_get_access_to_live_rental_listings/)
+citeturn58reddit20 [wordlim: 200] Published: 11 months ago; If you can live without photos, we provide nationwide sale and rental listing data through our RentCast API: ... getting real-time listings can be tricky tho. u might wanna check with local real estate boards or MLS systems. they often have rules about sharing data. also, some apps partner with agencies for access, so that could be an option too. i messed this up once by not checking the rules first, so def be careful. good luck with ur app!
+--------------------------------------------------------------------------------
+Zoopla listing has wrong number of bathrooms & receptions - how to change? (https://www.reddit.com/r/HousingUK/comments/15ltnz6)
+citeturn58reddit21 [wordlim: 200] Published: 3.2 years ago; Crawled: 2.7 years ago; Email grouplegal@zoopla.co.uk and explain that you want the listing either corrected or removed until the property description is corrected. ... Zoopla listings are either inputted manually or via an API to whichever software your estate agent is using.
+--------------------------------------------------------------------------------
+Zillow Application Programming Interfaces (API) (https://www.reddit.com/r/realtors/comments/1cp3ye2)
+citeturn58reddit22 [wordlim: 200] Published: 2.5 years ago; Crawled: 2.5 years ago; (... and don't feed the trolls, you have better things to do with your time) ... There isn't an API to display listings so, no, you can't create a downstream listing display site.
+--------------------------------------------------------------------------------
+Zoopla's old public API is gone—the documentation just makes it feel alive (https://www.reddit.com/r/realtyapi/comments/1w3l4wa/zooplas_old_public_api_is_gonethe_documentation/)
+citeturn58reddit23 [wordlim: 200] Published: 2 months ago; Developers still find Zoopla API docs and assume listing access is one signup away. ... UK property developers: what's been harder to source reliably—current listings, sold history, or agent metadata?
+--------------------------------------------------------------------------------
+Developer Experience with AI Coding Agents: HTTP Behavioral Signatures in Documentation Portals (https://arxiv.org/abs/2604.02544)
+citeturn58academia24 [wordlim: 200] Published: 7 months ago; We discuss practical adaptations for developer portal teams, including tokenomics-aware documentation design, adoption of emerging machine-readable standards (AGENTS.md, llms.txt, skill.md, agent-permissions.json), MCP server-based feedback channels, and analytics instrumentation for AI referral traffic.
+--------------------------------------------------------------------------------
+ZIllow Api access? (https://www.reddit.com/r/RealEstateTechnology/comments/1e2diwc/zillow_api_access/)
+citeturn58reddit25 [wordlim: 200] Published: 2.3 years ago;         We actually calculate them in real-time when each API request is made using the comp data we have available at that time. ...     Our listing data is updated daily, so it's near real-time.
+--------------------------------------------------------------------------------
+Help with Integrations (https://www.reddit.com/r/SaaS/comments/18xhogy/help_with_integrations/)
+citeturn58reddit26 [wordlim: 200] Published: 2.8 years ago; The software that people want to integrate with is all real estate specific and is not on Zapier, Make or any of the iPaaS providers. ... The other Real Estate Providers should make their APIs open, so integration is supported. ... Not a direct answer to your question, but if you're ever in need of high-quality, nationwide property and rental data, check out our RentCast API: URL.
+

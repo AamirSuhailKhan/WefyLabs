@@ -1,0 +1,325 @@
+Request Pricing | Sell.Do (https://www.sell.do/pricing)
+citeturn16view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://www.sell.do/pricing","lineno":null}); Total lines: 107
+L0: 【0†iframe†www.googletagmanager.com】
+L1: 
+L2: Pricing
+L3: # Pricing that fits your team — not a rate card
+L4: 
+L5: Every Sell.Do quote is built for the organisation buying it: team size, modules, AI usage and communication volumes. Tell us about yours and get a precise, written quote — typically within one business day.
+L6:   * A per-user quote for your exact team size (plans start at a minimum of 5 users)
+L7:   * Module fit: core CRM, the real-estate suite (inventory, CP, IRIS, post-sales) or both
+L8:   * AI add-ons priced for your volumes — Jarvis scoring, voice agents, call analysis
+L9:   * Communication costs for your channels: WhatsApp, telephony, SMS and email
+L10:   * Annual-contract discounts and onboarding scope, in writing
+L11: 
+L12: Prefer to talk first? Call +91 93555 93309 or write to contactus@sell.do.
+L13: ### Request your pricing
+L14: 
+L15: Name *[Input]
+L16: 
+L17: Work email *[Input]
+L18: 
+L19: Phone (WhatsApp) *
+L20: 
+L21: [Select][Input: 99876 54321]
+L22: 
+L23: Company *[Input]
+L24: 
+L25: City *[Select]
+L26: 
+L27: Sales team size [Input]
+L28: 
+L29: RE Developer or Channel Partner? *[Select]
+L30: 
+L31: What would you like to solve?
+L32: 
+L33: [Input]
+L34: 
+L35: [Input]I authorise Sell.Do & its representatives to contact me with updates and notifications via Email/SMS/WhatsApp/Call. This will override DND/NDNC.[Button: Request pricing]
+L36: 
+L37: By submitting you agree to our 【1†terms】 and 【2†privacy policy】.
+L38: ## Frequently asked questions
+L39: 
+L40: How is Sell.Do priced?
+L41: 
+L42: Per active user per month, with plans starting at a minimum of 5 users. The rate depends on the modules you need — core CRM or the full real-estate suite — with AI capabilities and communication channels as usage-based add-ons. Enterprise plans with white-label, SSO and a dedicated CSM are custom.
+L43: 
+L44: Why don't you publish a rate card?
+L45: 
+L46: Is there a minimum number of users?
+L47: 
+L48: Do you offer annual discounts?
+L49: 
+L50: Are the AI features included?
+L51: Can I migrate from my existing CRM?
+L52: ## Want to see it before you price it?
+L53: 
+L54: Book a 30-minute walkthrough on your own pipeline, projects and launch calendar — then price exactly what you saw.
+L55: 
+L56: 【3†Request a Demo】【4†Explore the platform】
+L57: 
+L58: +91 93555 93309【3†Enquire Now】
+L59: 
+L60: The AI-native revenue OS built for Indian real estate. From first lead to final possession, sell more with less.
+L61: 
+L62: Backed by Aurum PropTech ISO/IEC 27001:2022 certified Rated 4.5★ on Capterra
+L63: 
+L64: Products
+L65:   * 【4†Real Estate CRM】
+L66:   * 【5†IRIS Launch Platform】
+L67:   * 【6†Broker App】
+L68:   * 【7†Jarvis AI】
+L69:   * 【8†AI Voice Agents】
+L70:   * 【9†MCP Server】
+L71:   * 【10†AI Agent Army】
+L72:   * 【11†Pricing】
+L73: 
+L74: Solutions
+L75: 
+L76:   * 【12†For Developers】
+L77:   * 【13†For Brokers】
+L78:   * 【14†For Marketing Leaders】
+L79:   * 【15†For Sales Heads】
+L80:   * 【16†For Owners & CXOs】
+L81:   * 【17†vs Salesforce】
+L82:   * 【18†vs Zoho】
+L83: 
+L84: Company
+L85: 
+L86:   * 【19†About】
+L87:   * 【20†Newsroom】
+L88:   * 【21†Awards】
+L89:   * 【22†Investors】
+L90:   * 【23†Careers】
+L91:   * 【24†Security】
+L92:   * 【25†Partner Program】
+L93:   * 【26†Contact】
+L94: Resources
+L95: 
+L96:   * 【27†Blog】
+L97:   * 【28†Success Stories】
+L98:   * 【29†Videos】
+L99:   * 【30†Guides & Ebooks】
+L100:   * 【31†Webinars & Events】
+L101:   * 【32†Help Center】
+L102:   * 【33†ROI Calculator】
+L103: 
+L104: © 2026 Sell.Do. All rights reserved. Made for Indian real estate.
+L105: 
+L106: 【2†Privacy Policy】【1†Terms of Service】【34†Cookie Policy】【35†Sitemap】
+--------------------------------------------------------------------------------
+Sales CRM | LeadSquared Pricing (https://www.leadsquared.com/sales-crm-pricing/)
+citeturn16view1 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://www.leadsquared.com/sales-crm-pricing/","lineno":null}); Total lines: 324
+L0: 【0†iframe†www.googletagmanager.com】 【0†iframe†www.googletagmanager.com】
+L1: 
+L2: 080-47359453
+L3: 
+L4: 【1†Image: Globe black】【2†Image: Globe white】
+L5: 
+L6: 【3†Login†identity.leadsquared.com】
+L7: 
+L8: 【4†Book a demo】
+L9: 
+L10: # Sales CRM Pricing
+L11: 
+L12: All the tools you need for high sales efficiency.
+L13: 
+L14: ### Features
+L15: 
+L16: [Input]Expand all
+L17: 
+L18: ### Sales Pro
+L19: 
+L20: Essential tools for streamlined sales management
+L21: 
+L22: ₹2,500
+L23: 
+L24: user/mo Billed Annually
+L25: 
+L26: 【5†Let's Talk】
+L27: ### Sales Super
+L28: 
+L29: Comprehensive suite for advanced 【6†sales optimization】
+L30: 
+L31: ₹5,000
+L32: 
+L33: user/mo Billed Annually
+L34: 
+L35: 【5†Let's Talk】
+L36: ### Lead/Account/Opportunity Management
+L37: Lead Quality & Engagement Scoring  | 【7†Image: check】  | 【7†Image: check】
+L38: Duplication Blocking  | 【7†Image: check】  | 【7†Image: check】
+L39: Basic & Advanced
+L40: Lead Distribution  | 【7†Image: check】  | 【7†Image: check】
+L41: Bulk Import Leads  | 【7†Image: check】  | 【7†Image: check】
+L42: Merge Leads  | 【7†Image: check】  | 【7†Image: check】
+L43: Object Types  | 【8†Image: check】  | 【7†Image: check】
+L44: Account Management  | 【7†Image: check】  | 【7†Image: check】
+L45: Account Level
+L46: Activity Management  | 【7†Image: check】  | 【7†Image: check】
+L47: Account Types  | 【7†Image: check】  | 【7†Image: check】
+L48: Opportunity Management  | 【7†Image: check】  | 【7†Image: check】
+L49: Opportunity Collaboration  | 【7†Image: check】  | 【7†Image: check】
+L50: Opportunity Types  | 【7†Image: check】  | 【7†Image: check】
+L51: Contacts  | Unlimited  | Unlimited
+L52: Storage  | 2GB + 20MB per user  | 10GB + 20MB per user
+L53: ### Sales Management
+L54: Smart Views  | 【7†Image: check】  | 【7†Image: check】
+L55: Activity Management  | 【7†Image: check】  | 【7†Image: check】
+L56: Activity Types  | 【7†Image: check】  | 【7†Image: check】
+L57: Activity Reports  | 【7†Image: check】  | 【7†Image: check】
+L58: Deal Pipeline Reports  | 【7†Image: check】  | 【7†Image: check】
+L59: Task Management  | 【7†Image: check】  | 【7†Image: check】
+L60: Email Inclusions  | 50,000  | 100,000
+L61: Email Integration with Gmail/Outlook  | 【7†Image: check】  | 【7†Image: check】
+L62: Quote Creation and Management  | 【7†Image: check】  | 【7†Image: check】
+L63: Nudges and Notifications  | 【7†Image: check】  | 【7†Image: check】
+L64: ### User Management
+L65: Check-in/Check-out Tracking  | 【7†Image: check】  | 【7†Image: check】
+L66: Lead/Opportunity Assignment Quotas  | 【7†Image: check】  | 【7†Image: check】
+L67: Holiday Calendar  | 【7†Image: check】  | 【7†Image: check】
+L68: Workday Management  | 【7†Image: check】  | 【7†Image: check】
+L69: Email Notifications  | 【7†Image: check】  | 【7†Image: check】
+L70: Password Management  | 【7†Image: check】  | 【7†Image: check】
+L71: Permission Templates  | 7 permission templates  | Unlimited templates
+L72: Sales Team  | 【7†Image: check】  | 【7†Image: check】
+L73: Reporting Manager  | 【7†Image: check】  | 【7†Image: check】
+L74: Sales Groups  | 【7†Image: check】  | 【7†Image: check】
+L75: ### Processes, Automations and Workflows
+L76: 
+L77: Dynamic Forms  | 【7†Image: check】  | 【7†Image: check】
+L78: Process Designer  | 【7†Image: check】  | 【7†Image: check】
+L79: Workflow Automation  | 【7†Image: check】  | Unlimited
+L80: Permission Templates  | Basic  | Basic + Advanced
+L81: ### Reporting
+L82: 
+L83: Listing Page  | 【7†Image: check】  | 【7†Image: check】
+L84: Report Administration and Management  | 【7†Image: check】  | 【7†Image: check】
+L85: Standard Reports  | 【7†Image: check】  | 【7†Image: check】
+L86: Report Scheduler  | 【7†Image: check】  | 【7†Image: check】
+L87: Report Export  | 【7†Image: check】  | 【7†Image: check】
+L88: OOTB Dashboards  | 【7†Image: check】  | 【7†Image: check】
+L89:   * Report Builder
+L90:   * Expression Builder
+L91:   * Dashboard Builder
+L92:   * Report Export
+L93:   * Report Scheduler
+L94:   * Data Source Builder
+L95:   * Dashboard Builder
+L96:  | Build your own report (BYOR) – 2 per user  | Build your own report (BYOR) – 5 per user
+--------------------------------------------------------------------------------
+Property CRM & ERP for Builders and Brokers | Buildesk (https://buildesk.in/)
+citeturn16view2 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://buildesk.in/","lineno":null}); Total lines: 816
+L0: Happy DiwaliFrom Team Buildesk [Button: ×]
+L1: 
+L2: 【0†iframe†www.googletagmanager.com】
+L3: 
+L4:   * 【1†Home】
+L5:   * 【2†About】
+L6:   * 【3†Products】
+L7: 
+L8: CRM & ERP Solutions One integrated platform for every real estate operation.
+L9: 
+L10: Products
+L11: ### CRM & ERP Solutions
+L12: 
+L13: 【4†Buildesk CRM Leads, site visits & sales in one place.】
+L14: 【5†Buildesk ERP Projects, finance & operations together.】
+L15: 【6†CRM for Developers Leads, bookings & payments for builders.】
+L16: 【7†CRM for Channel Partners Run your brokerage from one CRM.】
+L17: 【8†Mandate & Sole Sellers Manage mandate sales & partners.】
+L18: 【9†CRM for Marketing Agencies Track campaigns & lead ROI.】
+L19: 
+L20: Sales & Post-Sales Management Manage every stage, from lead generation to post-sales support.
+L21: 
+L22: Products
+L23: ### Sales & Post-Sales Management
+L24: 
+L25: 【10†Post Sales for Developers Payments, demands & handover made easy.】
+L26: 【11†Customer App Payments, documents & updates for buyers.】
+L27: 【12†UnitDesk: Post Sales for Mandate Firms Post-booking tracking for mandate firms.】
+L28: 【7†CP Application Leads, visits & commissions on mobile.】
+L29: 【13†Reception Application: Walk-in App Capture every walk-in as a lead.】
+L30: 
+L31: Construction & Project Management Streamline construction and track project progress.
+L32: 
+L33: Products
+L34: ### Construction & Project Management
+L35: 
+L36: 【12†Construction Management Track site progress in real time.】
+L37: 【14†Procurement Management Purchase orders, vendors & materials.】
+L38: 【15†Project Management Milestones, DPRs, issues & site progress.】
+L39: 【12†Snagdesk: Quality Management Log & resolve snags before handover.】
+L40: 
+L41: 【16†Image】Automation & Business Tools Automate workflows and simplify daily business tasks.
+L42: 
+L43: Products
+L44: ### Automation & Business Tools
+L45: 
+L46: 【17†Call Log Sync Auto-sync every call to the CRM.】
+L47: 【18†SIM Based Auto-Dialer & Lead Builder Auto-dial leads from your own SIM.】
+L48: 
+L49: 【12†Contact Us】
+L50:   * 【1†Home】
+L51:   * 【1†Products】
+L52:     * 【4†Crm Software】
+L53:     * 【5†Erp Software】
+L54:     * 【8†Mandate & Sole Sellers】
+L55:     * 【14†Procurement Management】
+L56:     * 【18†Sim Based Auto Dialer】
+L57:     * 【17†Call Log Sync】
+L58:     * 【13†Reception App】
+L59:     * 【7†Channel Partner Application】
+L60:     * 【6†CRM For Developer】
+L61:     * 【10†Post Sales】
+L62:     * 【9†CRM for Marketing Agencies】
+L63:   * 【2†About Us】
+L64:   * 【12†Contact us】
+L65: 
+L66: Shubh Deepavaliशुभ दीपावलीWishing you a bright & prosperous Diwali
+L67: 【12†750+ Real estate businesses across India trust Buildesk ›Happy Diwali】
+L68: # Real Estate CRM India End-to-End Proptech Solution
+L69: 
+L70: Buildesk is the real estate CRM India platform, an end-to-end proptech solution for brokers, consultants, builders and property managers. With Buildesk, you can manage your sales pipeline, bookings, payments and the entire customer lifecycle in one centralized system. It is built specifically for the Indian real estate market and trusted by 750+ real estate businesses across India.
+L71: 
+L72: 【19†Schedule a free demo →】 【20†Explore products】
+L73: 
+L74: 9:41
+L75: 
+L76: K
+L77: Good morning,Kumar
+L78: 
+L79: Sky High AvenueUnit 501 · 5th Floor · A-Wing
+L80: 
+L81: Balance amount
+L82: 
+L83: ₹45,00,000Total asset value: ₹90,00,000
+L84: 
+L85: Owner info Timeline Receipts Payments
+L86: 
+L87: Refer & EarnInvite family & friends to get exciting rewards.🎁
+L88: 
+L89: 9:41
+L90: 
+L91: Hello, Raj!Welcome back
+L92: 
+L93: R
+L94: 
+L95: Today schedule08Site visits & follow-ups
+L96: 
+L97: Active leads24+12% this week
+L98: 
+L99: Timeline Total leads View projects Site visit Check bookings Total earning
+L100: 
+L101: 9:41
+L102: 
+L103: Dashboard
+L104: 
+L105: Lead pipelineView all
+L106: 
+L107: Other32 leads On follow-ups3 leads Fresh5 leads Cold5 leads
+L108: Lead analysis View summary
+L109: 
+L110: Total2,458
+L111: 
+

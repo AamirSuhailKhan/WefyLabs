@@ -1,0 +1,354 @@
+Guidance Notes - (https://inforegulator.org.za/guidance-notes/)
+citeturn46search0 [wordlim: 200] Published: 4.7 years ago; Crawled: 3 weeks ago; The purpose of this Guidance Note is to guide the responsible parties on how to comply with POPIA when processing personal information of data subjects for direct marketing by means of unsolicited non-electronic communications in terms of sections 11 and unsolicited electronic communications in ... The purpose of this Guidance Note is to guide responsible parties who are required to obtain authorization from the Regulator to process special personal information, as provided for in section 27(2) of POPIA.
+
+### Guidance note on direct marketing in terms of the Protection Of Personal Information Act of 2013 (POPIA)
+
+The purpose of this Guidance Note is to guide the responsible parties on how to comply with POPIA when processing personal information of data subjects for direct marketing by means of unsolicited non-electronic communications in terms of sections 11 and unsolicited electronic communications in
+terms of section 69 of POPIA.
+
+  * Guidance Note: Guidance note on direct marketing in terms of the Protection Of Personal Information Act of 2013 (POPIA), 03 December 2024
+
+### Processing of personal information of voters, and the countering of misinformation and disinformation during elections.
+
+The purpose of the guidance note is to guide political parties and independent candidates in respect of the scope and applicability of the Protection of Personal Information Act, 4 of 2013 (POPIA) and measures that can be taken to comply with the provisions of POPIA, whilst ensuring the free flow of accurate and reliable information to achieve free and fair elections.
+--------------------------------------------------------------------------------
+Guidance Note on (https://inforegulator.org.za/wp-content/uploads/2020/07/GUIDANCE-NOTE-ON-DIRECT-MARKETING-IN-TERMS-OF-THE-PROTECTION-OF-PERSONAL-INFORMATION-ACT-4-OF-2013-POPIA.pdf)
+citeturn46search12 [wordlim: 200] Published: 7 months ago; the-consent-of-a-data-subject-for-the-processing.pdf (inforegulator.org.za)<sup>25</sup>7.2.4    It is important to note that this form requires:(a) a data subject to consent to receive direct marketing messages through unsolicited electronic ... 25 https://inforegulator.org.za/popia-forms/  Link tested to be functional on 14.11.2024
+Guidance Note on Direct Marketing  157.2.3    The responsible party who wishes to obtain consent of the data subject must obtain the
+written consent by making use of Form 4 which has been prescribed by the Regulator or in
+any form which is substantially similar to this Form 4 and in manner that may be expedient,
+free of charge and readily accessible to the data subject by “data message; electronic
+communication; registered post; electronic email; facsimile and personal delivery” <sup>24</sup>. Form 4
+can be obtained from the Information Regulators’ website on this link - Form-4-Application-for-
+the-consent-of-a-data-subject-for-the-processing.pdf (inforegulator.org.za)<sup>25</sup>7.2.4    It is important to note that this form requires:(a) a data subject to consent to receive direct marketing messages through unsolicited electronic  
+communication,  
+(b) the responsible party to specify the goods or services he, she or it intends to market to the  
+data subject through unsolicited electronic communication. This will enable the data subject to  
+give voluntary, specific, and informed consent.  
+(c) a data subject to specify the method of communication which the responsible party can use  
+to send the communication to him or her. The responsible party must adhere to the method  
+chosen by the data subject to send him or her direct marketing messages.7.2.5    The responsible party who uses methods of communication such as a fax machine, a SMS or
+an email can use an electronic version of Form 4 to obtain consent of a data subject, as long
+as it contains all the information prescribed in that form. The form can contain the words “I
+give my consent” and “I do not give my consent” at the end.  A data subject can choose “I give
+my consent” to give consent or “I do not give my consent” to withhold consent.7.2.6    The responsible party who uses a telephone to obtain consent must read out the contents of
+         Form 4 to the data subject to obtain his or her consent. The telephone call must be recorded.
+7.2.7    The responsible party who uses an automatic calling machine must ensure that the recorded
+         message that they use to obtain consent of a data subject contains all the information in
+         Form 4 and that it enables a data subject to provide all the required information, including the
+         choice to “I give my consent” and “I do not give my consent”. A data subject’s response must
+         be recorded.7.2.8     In terms of section 11 (2) (a) of POPIA, the responsible party bears the onus of proving  
+that a data subject gave consent to receive direct marketing messages through unsolicited  
+electronic communication.7.2.9 A data subject who has given consent to receive direct marketing messages by means
+of unsolicited electronic communication can withdraw his, her or its consent at any time.
+However, the direct marketing messages received before the withdrawal of consent will not
+be affected.<sup>26</sup>24 Regulation 1 of the *Regulations Relating to Protection of Personal Information* (POPIA), 2018.  
+25 https://inforegulator.org.za/popia-forms/  Link tested to be functional on 14.11.2024  
+26 Section 11(2) (b) of POPIA.--------------------------------------------------------------------------------
+Perguntas Frequentes (https://www.gov.br/anpd/pt-br/acesso-a-informacao/perguntas-frequentes)
+citeturn46search1 [wordlim: 200] Published: 2.3 years ago; Crawled: today; O denunciante ou titular de dados pessoais deverá acessar a página do serviço, clicar no botão "Iniciar" e realizar a autenticação com o login GOV.BR. ... O art. 15 da LGPD estabelece, entre outras hipóteses, que quando houver solicitação do titular, inclusive no exercício do seu direito de revogação do consentimento, deve ocorrer o término do tratamento dos seus dados pessoais.
+2.4 - O que é tratamento de dados pessoais, de acordo com a LGPD?
+
+Segundo a LGPD, no art. 5º, X, tratamento de dados pessoais é toda operação realizada com dados pessoais, como as que se referem à coleta, produção, recepção, classificação, utilização, acesso, reprodução, transmissão, distribuição, processamento, arquivamento, armazenamento, eliminação, avaliação ou controle da informação, modificação, comunicação, transferência, difusão ou extração.
+
+2.5 - Em que hipóteses pode ser realizado o tratamento de dados pessoais?
+
+De acordo com a LGPD, o tratamento de dados pessoais pode ser realizado quando se verificar a ocorrência de qualquer uma das hipóteses previstas na Lei, como aquelas constantes em seu artigo 7o ou, no caso de dados pessoais sensíveis, as hipóteses previstas no artigo 11.
+
+Vale notar, conforme o art. 7º, § 4º, que a LGPD é aplicável também aos dados cujo acesso é público e àqueles tornados manifestamente públicos pelos titulares, resguardando-se a observância dos princípios gerais e dos direitos dos titulares previstos na Lei.
+
+2.6 - Quais são as bases legais para o tratamento de dados pessoais?
+
+O tratamento de dados pessoais poderá ser realizado em qualquer uma das seguintes hipóteses indicadas na LGPD, como é o caso das previstas no art 7º:
+
+  * Mediante o fornecimento de consentimento pelo titular;
+  * Para o cumprimento de obrigação legal ou regulatória pelo controlador;
+  * Para a execução de políticas públicas, pela administração pública;
+  * Para a realização de estudos por órgão de pesquisa;
+  * Para a execução de contrato ou de procedimentos preliminares relacionados a contrato do qual seja parte o titular, a pedido do titular dos dados;
+  * Para o exercício regular de direitos em processo judicial, administrativo ou arbitral;
+  * Para a proteção da vida ou da incolumidade física do titular ou de terceiro;
+  * Para a tutela da saúde, exclusivamente, em procedimento realizado por profissionais de saúde, serviços de saúde ou autoridade sanitária;
+  * Para atender aos interesses legítimos do controlador ou de terceiro, exceto no caso de prevalecerem direitos e liberdades fundamentais do titular que exijam a proteção dos dados pessoais; e
+  * Para a proteção do crédito.
+
+As bases legais para o tratamento de dados pessoais sensíveis estão previstas no art. 11 da LGPD. Já no caso de transferência internacional de dados pessoais, é necessário atender às hipóteses legais indicadas no art. 33.
+
+5.5 - Por quanto tempo os dados pessoais podem ser tratados?
+
+A LGPD não especifica um prazo durante o qual pode haver o tratamento dos dados pessoais, o que dependerá da circunstância e da finalidade do tratamento.
+
+Nos termos do art. 15 da LGPD, o término do tratamento de dados pessoais deve ocorrer nas seguintes hipóteses:
+
+  * verificação de que a finalidade foi alcançada ou de que os dados deixaram de ser necessários ou pertinentes ao alcance da finalidade específica almejada;
+  * fim do período de tratamento;
+  * comunicação do titular, inclusive no exercício de seu direito de revogação do consentimento, resguardado o interesse público; ou
+  * determinação da ANPD, quando houver violação ao disposto na LGPD.
+
+Na incidência de qualquer uma das hipóteses acima, a Lei determina que os dados pessoais sejam eliminados, conforme consta em seu art. 16, mas autoriza a conservação para as seguintes finalidades:
+
+  * cumprimento de obrigação legal ou regulatória pelo controlador;
+  * estudo por órgão de pesquisa, garantida, sempre que possível, a anonimização dos dados pessoais;
+
+Para o envio à ANPD de requerimentos que se enquadrem nas situações mencionadas acima, deve ser utilizado o Sistema de Requerimentos disponível na página do serviço Abrir requerimento relacionado à LGPD.
+
+O denunciante ou titular de dados pessoais deverá acessar a página do serviço, clicar no botão "Iniciar" e realizar a autenticação com o login GOV.BR.
+
+6.3 - Como ocorre o tratamento dos requerimentos recebidos pela ANPD?
+
+Conforme definido no art. 26 da Resolução CD/ANPD Nº 1, de 2021, normalmente,as petições de titulares e as denúncias de descumprimento da LGPD recebidas pela ANPD são analisadas de forma agregada pela Coordenação-Geral de Fiscalização, e as eventuais providências delas decorrentes são adotadas de forma padronizada
+
+Assim, não há necessariamente um tratamento individualizado desses requerimentos. Eles são considerados, contudo, para a seleção dos temas que serão selecionados nos ciclos de fiscalização.
+
+6.4 - Quais providências podem ser adotadas pelo titular de dados no caso de recebimento de chamadas telefônicas frequentes oferecendo serviços ou produtos?
+
+--------------------------------------------------------------------------------
+영문법령 > 본문 - 개인정보 보호법 | 국가법령정보센터 (https://www.law.go.kr/lsInfoP.do?lsiSeq=270351&urlMode=engLsInfoR&viewCls=engLsInfoR)
+citeturn46search2 [wordlim: 200] Published: 1.6 years ago; Crawled: last month; Article 1 (Purpose) The purpose of this Act is to protect the freedom and rights of individuals, and further, to realize the dignity and value of the individuals, by prescribing the processing and protection of personal information. ... (2) The Protection Commission shall be deemed a central administrative agency under Article 2 of the Government Organization Act; provided, Article 18 of the Government Organization Act shall not apply to any of the following matters:  <Amended on Feb.
+## PERSONAL INFORMATION PROTECTION ACT
+
+[Enforcement Date 02. Oct, 2025.] [Act No.20897, 01. Apr, 2025., Partial Amendment]
+
+CHAPTER I GENERAL PROVISIONS
+
+Article 1 (Purpose) The purpose of this Act is to protect the freedom and rights of individuals, and further, to realize the dignity and value of the individuals, by prescribing the processing and protection of personal information.  <Amended on Mar. 24, 2014>
+
+Article 2 (Definitions) The terms used in this Act are defined as follows:  <Amended on Mar. 24, 2014; Feb. 4, 2020; Mar. 14, 2023>
+
+1. The term "personal information" means any of the following information relating to a living individual:
+
+(a) Information that identifies a particular individual by his or her full name, resident registration number, pictures, etc.;
+
+(b) Information which, even if it by itself does not uniquely identify an individual, may be easily combined with other information to uniquely identify an individual. In such cases, whether or not there is ease of combination shall be determined by reasonably considering the time, cost, technology, etc. used to identify the individual such as likelihood that the other information can be procured;
+--------------------------------------------------------------------------------
+Perguntas Frequentes (https://www.gov.br/anpd/pt-br/acesso-a-informacao/perguntas-frequentes?trk=article-ssr-frontend-pulse_little-text-block)
+citeturn46search3 [wordlim: 200] Published: 2.3 years ago; Crawled: 3 weeks ago; A ANPD é uma autarquia de natureza especial, vinculada ao Ministério da Justiça e Segurança Pública, responsável por zelar pela proteção de dados pessoais e por regulamentar, implementar e fiscalizar o cumprimento da LGPD no Brasil. ...   * Editar regulamentos e procedimentos sobre proteção de dados pessoais e privacidade, bem como sobre relatórios de impacto à proteção de dados pessoais para os casos em que o tratamento representar alto risco à garantia dos princípios gerais de proteção de dados pessoais previstos na LGPD; ... A primeira composição do CNPD foi designada em 10 de agosto de 2021, e a lista dos respectivos membros encontra-se divulgada no site da ANPD.
+
+# Perguntas Frequentes
+
+# Perguntas Frequentes
+
+Publicado em 25/07/2024 15:35 Modificado em 09/09/2026 16:21
+
+1. Lei Geral de Proteção de Dados Pessoais (LGPD)
+
+1.1 - Do que trata a Lei Geral de Proteção de Dados pessoais – LGPD?
+
+A Lei Geral de Proteção de Dados Pessoais – LGPD (Lei n. 13.709, de 2018) dispõe sobre o tratamento de dados pessoais das pessoas naturais, definindo as hipóteses em que tais dados podem legitimamente ser utilizados por terceiros e estabelecendo mecanismos para proteger os titulares dos dados contra usos inadequados.
+A Lei é aplicável ao tratamento de dados realizado por pessoas naturais ou por pessoas jurídicas de direito público ou privado, e tem, conforme o art 1º, o objetivo de proteger os direitos fundamentais de liberdade e de privacidade e o livre desenvolvimento da personalidade da pessoa natural.
+
+1.2 - Como a legislação de proteção de dados pessoais pode ajudar o Brasil?
+
+A LGPD tem por objetivo proteger os direitos fundamentais relacionados à esfera informacional do cidadão. --------------------------------------------------------------------------------
+「個人情報の保護に関する法律についてのガイドライン」 に関するＱ＆Ａ ｜個人情報保護委員会 (https://www.ppc.go.jp/personalinfo/faq/APPI_QA/)
+citeturn46search4 [wordlim: 200] Published: last week; Crawled: today; [ PDF版 (PDF : 1536KB) | 令和８年10月30日 Q&Aの追加・更新 (PDF : 98KB) ] ... オンラインゲームで「ニックネーム」及び「ID」を公開していますが、個人情報に該当しますか。 ... 例えば、以下に掲げるような場合は、「外国において個人データを取り扱う場合」に該当するため、個人情報取扱事業者は、当該外国の個人情報の保護に関する制度等を把握した上で、安全管理措置を講じる必要があります。
+    Ａ11－２
+
+法第171条に基づき、外国にある個人情報取扱事業者等が、日本の居住者等の日本国内にある者に対する物品やサービスの提供に関連して、日本国内にある者を本人とする個人情報、当該個人情報として取得されることとなる個人関連情報又は当該個人情報を用いて作成された仮名加工情報若しくは匿名加工情報を、外国において取り扱う場合には、個人情報保護法が適用されます。
+
+そのため、外国にある個人情報取扱事業者が、日本国内にある者に対して音楽の配信サービスを提供することに関連して、日本国内にある者を本人とする個人情報を外国で取り扱う場合、当該外国にある個人情報取扱事業者による当該個人情報の取扱いには、個人情報保護法が適用されます。このことは、当該外国にある個人情報取扱事業者が、日本国内にある本人から直接個人情報を取得した場合であっても、日本国内の別の事業者から間接的に取得した場合であっても同様です（ガイドライン（通則編）８参照）。
+なお、ここでいうEUとは、平成31年個人情報保護委員会告示第１号に定める国（ただし、英国を除きます。）を指します。
+（令和３年９月更新）
+
+    Ｑ12－２
+
+「個人の権利利益を保護する上で我が国と同等の水準にあると認められる個人情報の保護に関する制度を有している外国」はどこですか。
+
+    Ａ12－２
+
+法第28条第１項の「個人の権利利益を保護する上で我が国と同等の水準にあると認められる個人情報の保護に関する制度を有している外国」とは、「個人の権利利益を保護する上で我が国と同等の水準にあると認められる個人情報の保護に関する制度を有している外国等」（平成31年個人情報保護委員会告示第１号）に定める国を指し、具体的には、令和３年９月時点でEU及び英国が該当します。なお、ここでいうEUとは、平成31年個人情報保護委員会告示第１号に定める国（ただし、英国を除きます。）を指します。
+（令和３年９月更新）
+
+    Ｑ12－３
+
+外国にあるサーバに個人データを含む電子データを保存することは外国にある第三者への提供に該当しますか。
+
+    Ａ12－３
+
+個人情報取扱事業者自らが外国に設置し、自ら管理・運営するサーバに個人データを保存することは、外国にある第三者への提供（法第28条第１項）に該当しません。
+
+--------------------------------------------------------------------------------
+外国に居住する外国人の個人情報についても、個人情報保護法による保護の対象になりますか。 ｜個人情報保護委員会 (https://www.ppc.go.jp/all_faq_index/faq1-q1-6/)
+citeturn46search5 [wordlim: 200] Crawled: yesterday; 外国に居住する外国人の個人情報についても、個人情報保護法による保護の対象になりますか。
+
+  1. ホーム
+  2. お問合せ
+  3. FAQ索引
+  4. 外国に居住する外国人の個人情報についても、個人情報保護法による保護の対象になりますか。
+
+# 外国に居住する外国人の個人情報についても、個人情報保護法による保護の対象になりますか。
+
+（個人情報）
+    Ｑ１－６
+
+外国に居住する外国人の個人情報についても、個人情報保護法による保護の対象になりますか。
+
+    Ａ１－６
+
+居住地や国籍を問わず、日本にある個人情報取扱事業者及び行政機関等が取り扱う個人情報は、個人情報保護法による保護の対象となり得ます。
+（令和４年４月更新）--------------------------------------------------------------------------------
+Documents - (https://inforegulator.org.za/document/)
+citeturn46search6 [wordlim: 200] Published: 4.8 years ago; Crawled: today; Guidelines, Guidance Notes and Notices – POPIA
+Policies, Plans & Terms of Reference
+
+January 17, 2022
+Codes of Conduct
+
+January 17, 2022
+Guidelines, Guidance Notes and Notices – POPIA
+
+September 22, 2021
+Government Gazettes
+
+October 26, 2021
+Legislation, Invites to Comment, Rules & Relevant Judgments
+
+July 24, 2020
+CEO’s Pledge
+
+July 24, 2020
+
+More Documents--------------------------------------------------------------------------------
+Chapter 8 Rights of Data Subjects Regarding Direct Marketing by Means of Unsolicited Electronic Communications, Directories and Automated Decision Making - (https://inforegulator.org.za/knowledge-base/category/popia/chapter-8-rights-of-data-subjects-regarding-direct-marketing-by-means-of-unsolicited-electronic-communications-directories-and-automated-decision-making/)
+citeturn46search7 [wordlim: 200] Published: 3.7 years ago; Crawled: 3 months ago; 📧 enquiries@inforegulator.org.za  📞 010 023 5200 ... # Category - Chapter 8 Rights of Data Subjects Regarding Direct Marketing by Means of Unsolicited Electronic Communications, Directories and Automated Decision Making
+📧 enquiries@inforegulator.org.za  📞 010 023 5200
+
+eServices Portal
+
+# Category - Chapter 8 Rights of Data Subjects Regarding Direct Marketing by Means of Unsolicited Electronic Communications, Directories and Automated Decision Making
+
+## Section 69 Direct marketing by means of unsolicited electronic communications
+
+  * Date February 23, 2023
+  * Author Siphokuhle Tyasi
+  * Categories Chapter 8 Rights of Data Subjects Regarding Direct Marketing by Means of Unsolicited Electronic Communications, Directories and Automated Decision Making
+
+Read More
+
+## Section 70 Directories
+
+  * Date February 23, 2023
+  * Author Siphokuhle Tyasi
+  * Categories Chapter 8 Rights of Data Subjects Regarding Direct Marketing by Means of Unsolicited Electronic Communications, Directories and Automated Decision Making
+
+Read More
+
+## Section 71 Automated decision making
+
+  * Date February 23, 2023
+  * Author Siphokuhle Tyasi
+  * Categories Chapter 8 Rights of Data Subjects Regarding Direct Marketing by Means of Unsolicited Electronic Communications, Directories and Automated Decision Making
+
+Read More--------------------------------------------------------------------------------
+Protection of Personal Information Act: Code of Conduct: Direct Marketing Association of Southern Africa (DMASA): Comments invited (https://www.gov.za/sites/default/files/gcis_document/202307/48865gon3627.pdf)
+citeturn46search13 [wordlim: 200] Published: 3.4 years ago; E-mail: POPIACompliance@inforegulator.gov.za ... ACT NO 4 OF 2013 (POPIA) CODE OF CONDUCT: THE DIRECT MARKETING ASSOCIATION
+28    No. 48865	
+GOVERNMENT GAZETTE, 30 June  2023
+DEPARTMENT OF JUSTICE AND CONSTITUTIONAL DEVELOPMENT
+NO.  3627
+30 June  2023
+   
+  
+  
+  
+  
+  
+   
+Address: 27 Stiemens Street, 4th Floor  
+JD House Building, Braamfontein,  
+Johannesburg, 2017  
+Tel: 010 023 5214  
+Fax: 0865003351  
+E-mail: POPIACompliance@inforegulator.gov.za   
+  
+    
+  
+  
+14 June 2023   
+  
+NOTICE IN TERMS OF SECTION 61(2) OF THE PROTECTION OF PERSONAL INFORMATION 
+ACT NO 4 OF 2013 (POPIA) CODE OF CONDUCT: THE DIRECT MARKETING ASSOCIATION 
+OF SOUTHERN AFRICA (DMASA).                         
+  
+1. 
+In terms of the provisions of section 61(2) of POPIA, the Information Regulator (Regulator) gives 
+notice that the Regulator is in receipt of a proposed code of conduct from the Direct Marketing 
+Association of Southern Africa (DMASA) that deals with how personal information will be 
+processed in the Direct Marketing Industry.   
+  
+2. 
+The purpose of the code of conduct is to-  
+2.1. promote appropriate practices by members of DMASA governing the processing of 
+personal information in terms of POPIA;  
+  
+2.2. encourage the establishment of appropriate agreements between members of DMASA 
+and third parties, regulating the processing of personal information as required by POPIA 
+and dictated by good business practice; and  
+  
+2.3. to establish procedures for members of DMASA to be guided in their interpretation of 
+principally POPIA, but also other laws or practices governing the processing of personal 
+information, allowing for complaints against DMASA to be considered and remedial action, 
+where appropriate, to be taken.   
+  
+3. 
+The code of conduct governs-  
+3.1. the processing of personal information (including personal information of data subjects) by 
+institutions that are members of DMASA.  
+ 
+ 
+Adv. FDP Tlakula (Chairperson), Adv. LC Stroom Nzama (Full-time Member), Adv. JC Weapond (Full-time  
+Member), Ms AR Tilley (Part-time Member), Mr MV Gwala (Part-time Member)  
+This gazette is also available free online at www.gpwonline.co.za--------------------------------------------------------------------------------
+GUIA ORIENTATIVO (https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia_tratamento_de_dados_pessoais_pelo_poder_publico___defeso_eleitoral.pdf/%40%40display-file/file)
+citeturn46search14 [wordlim: 200] Published: 4.4 years ago; A LGPD foi promulgada em 2018 e tem como objetivo regulamentar o tratamento de ... Importante ressaltar que a ANPD é o órgão central de interpretação da LGPD e do ... 4 O art. 4º, III, excepciona parcialmente a aplicação da LGPD aos tratamentos de dados pessoais realizados para
+incluindo as Cortes de Contas, e Judiciário e do Ministério Público”. 
+4 O art. 4º, III, excepciona parcialmente a aplicação da LGPD aos tratamentos de dados pessoais realizados para 
+fins exclusivos de segurança pública, defesa nacional, segurança do Estado ou atividades de investigação e 
+repressão de infrações penais. Os §§ 1º a 4º do mesmo artigo estabelecem que, nessas hipóteses, que serão regidas 
+por legislação específica, devem ser observados o devido processo legal e os princípios gerais de proteção e os 
+direitos do titular previstos na LGPD. Além disso, é atribuída à ANPD a competência para emitir opiniões técnicas 
+e recomendações, bem como para solicitar a elaboração de relatório de impacto à proteção de dados pessoais. É 
+vedado o tratamento de dados pessoais nessas hipóteses por pessoa jurídica de direito privado, exceto em 
+procedimentos sob tutela de pessoa jurídica de direito público, que serão objeto de informe específico à ANPD. A 
+lei estabelece, ainda, que em nenhum caso a totalidade de tais dados pessoais poderá ser tratada por pessoa jurídica 
+de direito privado, salvo por aquela que possua capital integralmente constituído pelo Poder Público. 
+5--------------------------------------------------------------------------------
+Direito dos Titulares (https://www.gov.br/anpd/pt-br/assuntos/titular-de-dados/direito-dos-titulares)
+citeturn46search8 [wordlim: 200] Crawled: today;   * Eliminação -  Para os tratamentos de dados pessoais que possuem o consentimento como base legal, tem o titular o direito de solicitar a sua eliminação exceto nas hipóteses previstas no art. 16 da LGPD. ... Por fim, a requisição de direitos pelo titular poderá ser realizada perante a ANPD e também perante os órgãos de defesa do consumidor sempre que o tratamento de dados ocorrer no contexto de uma relação de consumo.
+
+# Direito dos Titulares
+
+Titular, conheça seus direitos
+
+  * Informação -  A lei estabelece o direito do titular de dados à informação, ou seja, o direito de ser informado sobre como o tratamento de dados ocorrerá.
+  * Confirmação- O titular também tem direito à confirmação sobre a existência de um tratamento de seus dados por um controlador, e quando se confirmar o tratamento, ele terá o livre acesso aos seus próprios dados pessoais. Tanto a confirmação quanto o acesso aos dados pessoais pelo titular devem ser providenciados imediatamente pelo controlador, e para pedidos que envolvam a origem dos dados, a inexistência de registro, os critérios utilizados e a finalidade devem ser atendidos em até 15 dias.
+  * Correção de Dados Pessoais-  O titular possui o direito à correção de seus dados pessoais que estejam incorretos. Esse direito de correção compreende a possibilidade de atualização dos dados e, quando necessário, até mesmo a inserção de novos dados ao tratamento.
+--------------------------------------------------------------------------------
+BizPortal - Information Regulator Services (https://inforegulator.bizportal.gov.za/RegistrationCheck/Default.aspx)
+citeturn46search9 [wordlim: 200] Crawled: 3 days ago; Any CIPC-registered organisation that collects, stores, updates, or shares personal information — no matter how ordinary — is legally required to register with the Information Regulator under the Protection of Personal Information Act (POPIA). ...   * School records, medical info and photos of children
+--------------------------------------------------------------------------------
+POPIA | RCC Compliance Consulting (https://rcccompliance.co.za/resources/popia)
+citeturn46search10 [wordlim: 200] Crawled: today; Source: Information Regulator · inforegulator.org.za·PDF, 337 KB ...   * GUIDANCE NOTE ON DIRECT MARKETING IN TERMS OF THE PROTECTION OF PERSONAL INFORMATION ACT 4 OF 2013 POPIA
+--------------------------------------------------------------------------------
+Guias ANPD | Tribunal de Contas do Estado de São Paulo (https://tce.sp.gov.br/lgpd/guias-anpd)
+citeturn46search11 [wordlim: 200] Crawled: today; # Guias ANPD ... ## Guia orientativo para definições dos agentes de tratamento de dados pessoais e do encarregado
+--------------------------------------------------------------------------------
+Personal Information Protection Commission (South Korea) (https://en.wikipedia.org/wiki/Personal_Information_Protection_Commission_%28South_Korea%29)
+citeturn46search15 [wordlim: 200] Crawled: 4 months ago; It is formed as an independent agency in 2011 by the 'Personal Information Protection Act (PIPA, Korean: 개인정보 보호법)', and is now located in Government Complex Seoul. ... The Act also had a goal to form PIPC as integrated apex authority governing over all data protection issues in South Korea. ... * Official website of PIPC in English
+--------------------------------------------------------------------------------
+Personal Information Protection Commission (Japan) (https://en.wikipedia.org/wiki/Personal_Information_Protection_Commission_%28Japan%29)
+citeturn46search16 [wordlim: 200] Crawled: last month; The Personal Information Protection Commission (個人情報保護委員会, Kojin jōhō hogo iinkai; PPC) is a Japanese government commission charged with the protection of personal information. ... The Commission has also issued supplementary rules governing the handling of personal data transferred from the European Union and the United Kingdom under an adequacy decision.
+--------------------------------------------------------------------------------
+Personal Information Protection Law of the People's Republic of China (https://en.wikipedia.org/wiki/Personal_Information_Protection_Law_of_the_People%27s_Republic_of_China)
+citeturn46search17 [wordlim: 200] Crawled: 4 months ago; The Personal Information Protection Law of the People's Republic of China (Chinese: 中华人民共和国个人信息保护法; pinyin: Zhōnghuá rénmín gònghéguó gèrén xìnxī bǎohù fǎ) referred to as the Personal Information Protection Law or ("PIPL") protecting personal information rights and interests, standardize personal information handling activities, and promote the rational use of personal information. ... A reference English version was published on December 29, 2021. ... * Government Use of Personal Information – The PIPL includes when and how government agencies can collect and process data on individuals, including for national security, emergency, and other purposes;
+--------------------------------------------------------------------------------
+Agência Nacional de Proteção de Dados (https://pt.wikipedia.org/wiki/Ag%C3%AAncia_Nacional_de_Prote%C3%A7%C3%A3o_de_Dados)
+citeturn46search18 [wordlim: 200] Crawled: 3 days ago;  www.gov.br/anpd ... A Agência Nacional de Proteção de Dados (ANPD) é uma agência reguladora federal do Brasil, vinculada ao Ministério da Justiça e Segurança Pública, que protege os dados pessoais e fiscaliza o cumprimento da Lei Geral de Proteção de Dados Pessoais (LGPD). ... O uso exclusivamente particular e não econômico de dados por uma pessoa física e o tratamento para fins exclusivamente jornalísticos ou artísticos, ou exclusivamente ligados à segurança pública e à investigação criminal, não se submetem integralmente às regras da LGPD.
+--------------------------------------------------------------------------------
+Protection of Personal Information Act, 2013 (https://en.wikipedia.org/wiki/Protection_of_Personal_Information_Act%2C_2013)
+citeturn46search19 [wordlim: 200] Crawled: last month; * Private and public entities must report data leaks to the affected people and the Information Regulator. ... * Direct marketing, the sale and use of electronic directories and automated decision making are also severely curtailed.
+--------------------------------------------------------------------------------
+Chairperson of the Personal Information Protection Commission (South Korea) (https://en.wikipedia.org/wiki/Chairperson_of_the_Personal_Information_Protection_Commission_%28South_Korea%29)
+citeturn46search20 [wordlim: 200] Crawled: 2 months ago; Website | www.pipc.go.kr/eng
+The Chairperson of the Personal Information Protection Commission (Korean: 개인정보 보호위원회 위원장; Hanja: 個人情報 保護委員會 委員長; RR: Gaeinjeongbo bohowiwonhoe wiwonjang) is the Chairperson of the Personal Information Protection Commission in South Korea. ... * Official website of PIPC in English
+

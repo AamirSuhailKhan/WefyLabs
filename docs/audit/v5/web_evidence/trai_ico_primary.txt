@@ -1,0 +1,117 @@
+Press Release Page | Press Information Bureau (https://www.pib.gov.in/PressReleasePage.aspx?PRID=2311989 ; rewritten summary of https://www.pib.gov.in/PressReleasePage.aspx?PRID=2311989&reg=48&lang=2)
+citeturn13view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2311989","lineno":null}); Redirected to URL: https://www.pib.gov.in/PressReleasePage.aspx?PRID=2311989&reg=48&lang=2; Total lines: 127
+L0: [Input] [Input] [Input] [Input]
+L1: 
+L2: [Input] [Input] [Input]
+L3: 
+L4: [Input]
+L5: 
+L6: [Input]
+L7: 
+L8: [Input]
+L9: 
+L10: Ministry of Communications
+L11: 
+L12: 【0†Image: azadi ka amrit mahotsav†static.pib.gov.in】
+L13: 
+L14: # TRAI Strengthens Framework for Curbing Unsolicited Commercial Communications through Technology-Driven Enforcement and Enhanced Consumer Protection
+L15: ###
+L16: 
+L17: Posted On: 18 SEP 2026 3:22PM by PIB Delhi
+L18: 
+L19: [Input]
+L20: 
+L21: The Telecom Regulatory Authority of India (TRAI) has amended the Telecom Commercial Communications Customer Preference Regulations, 2018 (TCCCPR, 2018) to further strengthen the regulatory framework for curbing Unsolicited Commercial Communications (UCC), protect consumers from spam and prevent misuse of telecom resources for sending UCC.
+L22: TRAI issued “Draft Telecom Commercial Communication Customer Preference (Third Amendment) Regulations, 2026” for Consultation on 13th March 2026 to seek stakeholders' views on key regulatory amendments needed to strengthen the existing regulatory framework, enhance enforcement mechanisms and address emerging challenges in the prevention and regulation of UCC.
+L23: The consultation focused on several vital issues, including leveraging AI/ML-based suspected UCC detection to aid in regulatory enforcement, strengthening mechanism for complaint-based action, expanding scope of explicit consent to accommodate legacy consents available with the entities, providing for appeal mechanism, strengthening the accountability of Senders and Telemarketers, regulating Application-to-Person (A2P) calls, strengthening safeguards against the misuse of Headers and Content Templates etc.
+L24: The comments and counter-comments on the draft regulations were received till 19^{th} April, 2026, and 04^{th} May, 2026, respectively. The Open House Discussion (OHD) with the stakeholders was held on 3^{rd} June, 2026. After considering stakeholders’ feedback and carrying out detailed analysis, the Authority has introduced the Telecom Commercial Communication Customer Preference (Third Amendment) Regulations, 2026 today.
+L25: 
+L26: SALIENT FEATURES OF THE AMENDMENTS
+L27: (i) Leveraging AI/ML-based suspected UCC detection to aid in regulatory enforcement
+L28: 
+L29: (a) Major Telecom Service Providers (TSPs) have already deployed AI/ML-based systems to detect suspected spam communications and alert the customers. The Authority also issued a Direction on 27^{th} February, 2026 to the TSPs for using AI/ML-based intelligence on suspected UCC for inter-operator sharing and to carry out further investigation of suspected UCC senders.
+L30: (b) The provisions of the said Direction have been suitably incorporated into the TCCCPR, 2018 through the introduction of Regulation 21A which mandates the TSPs to identify the sender’s CLIs having a high probability of being used for sending UCC and share the information among the TSPs.
+L31: (c) Where five or more CLIs (Calling Line Identification) associated with a Sender are flagged within a period of ten days, further investigation and graded action will be initiated by the Access Providers, including KYC re-verification, physical verification, barring of outgoing services, and disconnection of telecom resource in cases of repeated violations and misuse of telecom resources.
+L32: (d) Special numbering series designated for commercial communications, including the 140xx, 1600xx and 1601xx series, shall not be flagged as suspected spam for recipients, thereby ensuring that legitimate commercial communications and government communications from the regulated series are not inadvertently missed.
+L33: 
+L34: (ii) Regulation of Application-to-Person (A2P) calls
+L35: (a) Application-to-Person (A2P) calling is being used for bulk commercial communications due to its ability to automate and scale large volumes of calls, and therefore, there exists a potential for their misuse for making spam calls.
+L36: (b) Accordingly, to regulate such calling, the amendments have defined A2P calls as voice calls initiated by an application, software system or automated platform without direct human dialing, including using autodialing, robo-calls and pre-recorded/artificial voice technologies. It has been mandated that every entity using A2P calls must pre-declare such use to its TSP along with the details of CLIs to be used for making such calls.
+L37: A2P calls made without the required prior declaration will be treated as UCC.
+L38: (c) To act as a deterrent, a termination charge of up to ₹0.05 per minute has been introduced to be levied by the Terminating Access Provider on the Originating Access Provider for A2P calls.
+L39: 
+L40: (d) A2P calls made through any numbering series designated by the Authority for regulated commercial calls, and Authority-authorized calls are exempted from termination charges.
+L41: 
+L42: (iii) Commercial Communications based on inquiry:
+L43: (a) Commercial communications may be sent to a customer on the basis of an inquiry made by the customer to the sender for goods or products or services, only for a period of seven days from the date of such inquiry.
+L44: 
+L45: (b) However, to prevent the misuse of such provision for sending spam, it has been mandated that such an inquiry shall be made in writing or through digital means, and shall be maintained in a verifiable form by the Sender.
+L46: (c) The amendment is intended primarily to facilitate e-Commerce and e-Service Platforms.
+L47: 
+L48: (iv) Introduction of Consumer Appeal Mechanism
+L49: 
+L50: (a) Consumers will now be able to prefer an appeal against the resolution of UCC complaints. The appeal may be preferred within 15 days before the Appellate Authority.
+L51: 
+L52: (b) Appeals will be resolved by the Appellate Authority as per the Telecom Consumers Complaint Redressal (TCCR) Regulations, 2012.
+L53: (c) The appeal may be preferred through any of the modes available for lodging UCC complaints i.e. through TRAI DND App, TSPs App/Portal, and call or SMS to 1909 besides the modes specified under TCCRR, 2012.
+L54: 
+L55: (v) Strengthening of Complaint-Based Action against UCC
+L56: 
+L57: (a) The existing regulations provide a complaint threshold of 5 or more unique complaints within a period of ten days to trigger action against the UCC Sender.
+L58: (b) To enable early identification of UCC senders and faster action against them, the amendments have mandated corroboration of the complaint data received from consumers with the data of Senders detected by service provider’s AI systems as suspected of sending UCC with high probability.
+L59: 
+L60: (c) Action will be triggered against the sender if there are 3 or more unique complaints within a period of ten days and the concerned Sender’s CLI is also flagged by the AI/ML-based system as suspected of sending UCC.
+L61: (d) Certain timelines prescribed under the complaint mechanism have been revised keeping in view the practical time required for implementation.
+L62: 
+L63: (vi) Expanded Scope of Explicit Consent
+L64: The definition of consent has been expanded to include legacy consents already available with the entities. The framework is being amended to enable the recognition and digitization of such legacy consents. However, the legacy consents shall be considered valid only where they have been obtained through verifiable means and are subsequently registered on the Digital Platform of the TSPs.
+L65: 
+L66: (vii) Strengthening Measures against Misuse of Headers and Content Templates
+L67: (a)  In cases involving misuse of Headers or Content Templates, the Originating Access Provider shall suspend the misused Headers or Content Templates, within six hours of becoming aware of such misuse, and issue a notice to the concerned Sender within the prescribed period.
+L68: (b) The concerned Sender shall be required to undertake specified remedial measures to prevent any further misuse, and file a complaint with the appropriate law enforcement agency. Where the misuse is attributed to a Telemarketer, all its telecom resources across the TSPs will be disconnected for a period of one year, along with blacklisting.
+L69: 
+L70: (viii) Essential conditions of Agreement between Access Providers and Senders/Telemarketers
+L71: (a) Under the regulatory framework, the TSPs have been obligated to ensure compliance of the regulatory provisions by the Senders and Telemarketer through contractual obligations between them.  However, it has been observed that TSPs many times do not put strict conditions in the agreements to ensure compliance by these entities, primarily due to competition issues.
+L72: (b) Accordingly, to have more effective action against the Senders and Telemarketers engaged in sending UCC, a new provision has been introduced whereby the Authority may prescribe the essential conditions that must mandatorily form part of these agreements between the Access Providers and the Senders/ Telemarketers.
+L73: 
+L74: (ix) Classification of Senders
+L75: There exists a variety of Senders based on considerations such as the criticality of the services and the sector to which a Sender belongs, the importance of the entity to the economy, scale of operations, extent of usage of telecom resources by the Sender, and the potential impact of suspending/ disconnecting telecom resources of the Sender on the consumers.
+L76: A new regulation has been introduced whereby the Authority may classify the Senders into different categories and may specify differentiated sets of enforcement measures applicable to such categories of Senders for violations of the regulations.
+L77: (x) Prohibition on blanket blocking/tagging by Call Management Applications
+L78: (a) Call Management Applications (CMAs) are prohibited from blanket blocking, filtering, or spam tagging calls from number series designated by the Authority or the Central Government for commercial communication such as 1600xx/1601xx for service and transactional calls, and 140xx for regulated promotional calls, since such tagging, without the safeguards built into the regulatory mechanism, risks mislabeling genuine commercial communications and government communications as spam, which are otherwise important to customers.
+L79: However, individual consumers retain full freedom to block, or filter calls on their own devices.
+L80: (b) To facilitate wider collation of data for action against spammers, it has also been mandated that no CMA shall offer the users to report any unsolicited commercial communication under any name such as spam, junk, etc. on its platform, unless the CMA sends such report to the DLT platform maintained by the Access Providers.
+L81: 
+L82: (xi) Digital Interface for VNOs with the DLT Platform
+L83: As Virtual Network Operators (VNOs) are also Access Provider under the regulatory framework, the Network Service Operator (NSO) will be required to provide the VNO a digital interface having real-time functionality with the DLT platform and other systems necessary for the VNO to discharge its obligations as an Access Provider under the Regulations. This will address the operational difficulty presently being faced by the VNOs with respect to the access to the DLT Platform.
+L84: The amendments are aimed at strengthening consumer confidence in the commercial communication ecosystem, ensuring greater accountability across stakeholders, and enabling more effective and timely action against misuse of telecom resources by the spammers.
+L85: 
+L86: For further information, Shri Deepak Sharma, Advisor (QoS-Il), TRAI, may be contacted at 011-20907760 or at email-id advqos@trai.gov.in
+L87: 
+L88: ****
+L89: 
+L90: NJ/ARJ
+L91: 
+L92: (Release ID: 2311989) Visitor Counter : 2281
+L93: Read this release in: 【1†Gujarati†pib.gov.in】 , 【2†Urdu†pib.gov.in】 , 【3†हिन्दी†pib.gov.in】 , 【4†Tamil†pib.gov.in】
+L94: 
+L95: [Input]
+L96: 
+L97: [Input]
+L98: ##
+L99: Ministry of Communications TRAI Strengthens Framework for Curbing Unsolicited Commercial Communications through Technology-Driven Enforcement and Enhanced Consumer Protection Posted On: 18 SEP 2026 3:22PM by PIB Delhi The Telecom Regulatory Authority of India (TRAI) has amended the Telecom Commercial Communications Customer Preference Regulations, 2018 (TCCCPR, 2018) to further strengthen the regulatory framework for curbing Unsolicited Commercial Communications (UCC), protect consumers from spam and prevent misuse of telecom resources for sending UCC.
+L100: TRAI issued “Draft Telecom Commercial Communication Customer Preference (Third Amendment) Regulations, 2026” for Consultation on 13th March 2026 to seek stakeholders' views on key regulatory amendments needed to strengthen the existing regulatory framework, enhance enforcement mechanisms and address emerging challenges in the prevention and regulation of UCC.
+L101: The consultation focused on several vital issues, including leveraging AI/ML-based suspected UCC detection to aid in regulatory enforcement, strengthening mechanism for complaint-based action, expanding scope of explicit consent to accommodate legacy consents available with the entities, providing for appeal mechanism, strengthening the accountability of Senders and Telemarketers, regulating Application-to-Person (A2P) calls, strengthening safeguards against the misuse of Headers and Content Templates etc.
+L102: The comments and counter-comments on the draft regulations were received till 19^{th} April, 2026, and 04^{th} May, 2026, respectively. The Open House Discussion (OHD) with the stakeholders was held on 3^{rd} June, 2026. After considering stakeholders’ feedback and carrying out detailed analysis, the Authority has introduced the Telecom Commercial Communication Customer Preference (Third Amendment) Regulations, 2026 today.
+L103: SALIENT FEATURES OF THE AMENDMENTS (i) Leveraging AI/ML-based suspected UCC detection to aid in regulatory enforcement (a) Major Telecom Service Providers (TSPs) have already deployed AI/ML-based systems to detect suspected spam communications and alert the customers. The Authority also issued a Direction on 27^{th} February, 2026 to the TSPs for using AI/ML-based intelligence on suspected UCC for inter-operator sharing and to carry out further investigation of suspected UCC senders.
+L104: (b) The provisions of the said Direction have been suitably incorporated into the TCCCPR, 2018 through the introduction of Regulation 21A which mandates the TSPs to identify the sender’s CLIs having a high probability of being used for sending UCC and share the information among the TSPs.
+L105: (c) Where five or more CLIs (Calling Line Identification) associated with a Sender are flagged within a period of ten days, further investigation and graded action will be initiated by the Access Providers, including KYC re-verification, physical verification, barring of outgoing services, and disconnection of telecom resource in cases of repeated violations and misuse of telecom resources.
+L106: (d) Special numbering series designated for commercial communications, including the 140xx, 1600xx and 1601xx series, shall not be flagged as suspected spam for recipients, thereby ensuring that legitimate commercial communications and government communications from the regulated series are not inadvertently missed.  (ii) Regulation of Application-to-Person (A2P) calls (a) Application-to-Person (A2P) calling is being used for bulk commercial communications due to its ability to automate and scale large volumes of calls, and therefore, there exists a potential for their misuse for making spam calls.
+L107: (b) Accordingly, to regulate such calling, the amendments have defined A2P calls as voice calls initiated by an application, software system or automated platform without direct human dialing, including using autodialing, robo-calls and pre-recorded/artificial voice technologies. It has been mandated that every entity using A2P calls must pre-declare such use to its TSP along with the details of CLIs to be used for making such calls.
+L108: A2P calls made without the required prior declaration will be treated as UCC. (c) To act as a deterrent, a termination charge of up to ₹0.05 per minute has been introduced to be levied by the Terminating Access Provider on the Originating Access Provider for A2P calls. (d) A2P calls made through any numbering series designated by the Authority for regulated commercial calls, and Authority-authorized calls are exempted from termination charges.
+L109: (iii) Commercial Communications based on inquiry: (a) Commercial communications may be sent to a customer on the basis of an inquiry made by the customer to the sender for goods or products or services, only for a period of seven days from the date of such inquiry. (b) However, to prevent the misuse of such provision for sending spam, it has been mandated that such an inquiry shall be made in writing or through digital means, and shall be maintained in a verifiable form by the Sender.
+L110: (c) The amendment is intended primarily to facilitate e-Commerce and e-Service Platforms. (iv) Introduction of Consumer Appeal Mechanism (a) Consumers will now be able to prefer an appeal against the resolution of UCC complaints. The appeal may be preferred within 15 days before the Appellate Authority. (b) Appeals will be resolved by the Appellate Authority as per the Telecom Consumers Complaint Redressal (TCCR) Regulations, 2012.
+--------------------------------------------------------------------------------
+Internal Error ()
+citeturn13view1 [wordlim: 200] Source: open({"ref_id":"https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/business-to-business-marketing/","lineno":null}); 
+Failed to fetch https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/business-to-business-marketing/: (403) Forbidden

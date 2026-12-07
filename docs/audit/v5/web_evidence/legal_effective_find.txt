@@ -1,0 +1,157 @@
+ (https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf)
+citeturn9view0 [wordlim: 200] Crawled: today; Content type: application/pdf; Number of pages: 41; Source: find({"ref_id":"turn8view0","pattern":"Short title and commencement"}); Total lines: 1668
+L821@P23: Extraordinary, Part II, Section 3, Sub-section (i), dated the 3rd January, 2025, inviting objections and
+L822@P23: suggestions from all persons likely to be affected thereby, before the expiry of the period of forty-five days
+L823@P23: from the date on which copies of the Official Gazette containing the said notification were made available
+L824@P23: to public;
+L825@P23: And whereas copies of the said Official Gazette were made available to the public on the 3rd January,
+L826@P23: 2025;
+L827@P23: And whereas objections and suggestions were received from the public in respect of the said draft
+L828@P23: rules have been considered by the Central Government;
+L829@P23: Now, therefore in exercise of powers conferred by sub-sections (1) and (2) of section 40 of the
+L830@P23: Digital Personal Data Protection Act, 2023 (22 of 2023), the Central Government hereby makes the
+L831@P23: following rules, namely: —
+L832@P23: 1. Short title and commencement. — (1) These rules may be called the Digital Personal Data Protection
+L833@P23: Rules, 2025.
+L834@P23: (2) Rules 1, 2 and 17 to 21 shall come into force on the date of their publication in the Official Gazette.
+L835@P23: (3) Rule 4 shall come into force one year after the date of publication of this Gazette.
+L836@P23: (4) Rules 3, 5 to 16, 22 and 23 shall come into force eighteen months after the date of publication
+L837@P23: of this Gazette.
+L838@P23: 2. Definitions. — (1) In these rules, unless the context otherwise requires, –
+L839@P23: (a) “Act” means the Digital Personal Data Protection Act, 2023 (22 of 2023);
+L840@P23: (b) “techno-legal measures” means as referred to under rules 20 and 22;
+L841@P23: (c) “user account” means the online account registered by the Data Principal with the Data Fiduciary, and
+L842@P23: includes any profiles, pages, handles, email address, mobile number and other similar presences by means
+L843@P23: of which such Data Principal is able to access the services of such Data Fiduciary; and
+L844@P23: (d) “verifiable consent” means a consent as specified in rule 10 or 11.
+--------------------------------------------------------------------------------
+ (https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf)
+citeturn9view1 [wordlim: 200] Crawled: today; Content type: application/pdf; Number of pages: 41; Source: find({"ref_id":"turn8view0","pattern":"eighteen months"}); Total lines: 1668
+L827@P23: And whereas objections and suggestions were received from the public in respect of the said draft
+L828@P23: rules have been considered by the Central Government;
+L829@P23: Now, therefore in exercise of powers conferred by sub-sections (1) and (2) of section 40 of the
+L830@P23: Digital Personal Data Protection Act, 2023 (22 of 2023), the Central Government hereby makes the
+L831@P23: following rules, namely: —
+L832@P23: 1. Short title and commencement. — (1) These rules may be called the Digital Personal Data Protection
+L833@P23: Rules, 2025.
+L834@P23: (2) Rules 1, 2 and 17 to 21 shall come into force on the date of their publication in the Official Gazette.
+L835@P23: (3) Rule 4 shall come into force one year after the date of publication of this Gazette.
+L836@P23: (4) Rules 3, 5 to 16, 22 and 23 shall come into force eighteen months after the date of publication
+L837@P23: of this Gazette.
+L838@P23: 2. Definitions. — (1) In these rules, unless the context otherwise requires, –
+L839@P23: (a) “Act” means the Digital Personal Data Protection Act, 2023 (22 of 2023);
+L840@P23: (b) “techno-legal measures” means as referred to under rules 20 and 22;
+L841@P23: (c) “user account” means the online account registered by the Data Principal with the Data Fiduciary, and
+L842@P23: includes any profiles, pages, handles, email address, mobile number and other similar presences by means
+L843@P23: of which such Data Principal is able to access the services of such Data Fiduciary; and
+L844@P23: (d) “verifiable consent” means a consent as specified in rule 10 or 11.
+L845@P23: (2) The words and expressions used in these rules and not defined, but defined in the Act, shall have the
+L846@P23: same meanings respectively assigned to them in the Act.
+L847@P23: 3. Notice given by Data Fiduciary to Data Principal. —The notice given by the Data Fiduciary to the
+L848@P23: Data Principal shall—
+L849@P23: (a) be presented and be understandable independently of any other information that has been, is or may
+L850@P23: be made available by such Data Fiduciary;
+L851@P23: (b) give, in clear and plain language, a fair account of the details necessary to enable the Data Principal
+--------------------------------------------------------------------------------
+ (https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf)
+citeturn9view2 [wordlim: 200] Crawled: today; Content type: application/pdf; Number of pages: 41; Source: find({"ref_id":"turn8view0","pattern":"one year"}); Total lines: 1668
+L834@P23: (2) Rules 1, 2 and 17 to 21 shall come into force on the date of their publication in the Official Gazette.
+L835@P23: (3) Rule 4 shall come into force one year after the date of publication of this Gazette.
+L836@P23: (4) Rules 3, 5 to 16, 22 and 23 shall come into force eighteen months after the date of publication
+L837@P23: of this Gazette.
+L838@P23: 2. Definitions. — (1) In these rules, unless the context otherwise requires, –
+L839@P23: (a) “Act” means the Digital Personal Data Protection Act, 2023 (22 of 2023);
+L917@P25: (e) for enabling the detection of unauthorised access, its investigation, remediation to prevent
+L918@P25: recurrence and continued processing in the event of such a compromise, retain such logs and
+L919@P25: personal data for a period of one year, unless compliance with any law for the time being in force
+L920@P25: requires otherwise;
+L921@P25: (f) appropriate provision in the contract entered into between such Data Fiduciary and such a Data
+L922@P25: Processor, wherever applicable, for taking reasonable security safeguards; and
+L951@P26: for the time being in force, or, for the corresponding time period specified in the Third Schedule, if the Data
+L952@P26: Principal neither approaches such Data Fiduciary for the performance of the specified purpose nor exercises
+L953@P26: her rights in relation to such processing.
+L954@P26: (2) At least forty-eight hours before completion of the time period for erasure of personal data under this
+L955@P26: rule, the Data Fiduciary shall inform the Data Principal that such personal data shall be erased upon
+L956@P26: completion of such period, unless she logs into her user account or otherwise initiates contact with the Data
+L957@P26: Fiduciary for the performance of the specified purpose or exercises her rights in relation to the processing
+L958@P26: of such personal data.
+L959@P26: (3) Without prejudice to sub-rules (1) and (2), a Data Fiduciary shall retain, in respect of any processing of
+L960@P26: personal data undertaken by it or on its behalf by a Data Processor, such personal data, associated traffic
+L961@P26: data and other logs of the processing for a minimum period of one year from the date of such processing,
+L962@P26: for the purposes as specified in the Seventh Schedule, after which the Data Fiduciary shall cause such
+L963@P26: personal data and logs to be erased, unless further retention is required for compliance with any other law
+L964@P26: for the time being in force or notified by the Government.
+L965@P26: Illustration.
+L966@P26: Case 1: X, a Data Principal purchases an e-book on an e-book platform Y. Once delivery is
+L967@P26: completed, the specified purpose of processing is served. The platform Y must retain the order details,
+L968@P26: personal data, and logs of the processing (such as order confirmation, payment, and delivery events) for at
+L969@P26: least one year from the date of the transaction, even if X deletes her account.
+L970@P26: Case 2: X, a company engages a cloud service provider C as its Data Processor to host customer
+L971@P26: records. X as the Data Fiduciary, is required to ensure that the C also retains the data and associated logs
+L972@P26: for at least one year before erasure, unless any other applicable law requires a longer period.
+L973@P26: 9. Contact information of person to answer questions about processing.— Every Data Fiduciary shall
+L974@P26: prominently publish on its website or app, and mention in every response to a communication for the
+L975@P26: exercise of the rights of a Data Principal under the Act, the business contact information of the Data
+L976@P26: Protection Officer, if applicable, or a person who is able to answer on behalf of the Data Fiduciary the
+L977@P26: questions of the Data Principal about the processing of her personal data.
+L978@P26: 10. Verifiable consent for processing of personal data of child.—(1) A Data Fiduciary shall adopt
+L979@P26: appropriate technical and organisational measures to ensure that verifiable consent of the parent is obtained
+L980@P26: before the processing of any personal data of a child and shall observe due diligence, for checking that the
+L981@P26: individual identifying herself as the parent is an adult who is identifiable if required in connection with
+L982@P26: compliance with any law for the time being in force in India, by reference to—
+L983@P26: (a) reliable details of identity and age of the individual available with the Data Fiduciary; or
+L984@P26: (b) details of identity and age, voluntarily provided —
+L985@P26: (i) by the individual; or
+L986@P26: (ii) through a virtual token mapped to such details, which is issued by an authorised entity.
+L987@P26: (2) In this rule, the expression—
+L988@P26: (a) “adult” shall mean an individual who has completed the age of eighteen years;
+L989@P26: (b) “authorised entity" shall mean —
+L990@P26: (i) an entity entrusted by law or by the Central Government or by the State Government with
+L991@P26-27: the issuance of details of the identity and age or a virtual token mapped to such details; or 28 THE GAZETTE OF INDIA : EXTRAORDINARY [PART II—SEC. 3(i)]
+L992@P27: (ii) a person appointed or permitted by the entity specified under clause (i), for such issuance,
+L993@P27: and also includes details of identity and age or token made available and verified by a Digital
+L994@P27: Locker Service Provider;
+L995@P27: (c) “Digital Locker service provider” shall mean such intermediary, including a body corporate or an
+L996@P27: agency of the appropriate Government, as may be notified by the Central Government, in
+L997@P27: accordance with the rules made in this regard under the Information Technology Act, 2000 (21 of
+L998@P27: 2000);
+L999@P27: Illustration.
+L1000@P27: C is a child, P is a parent, and DF is a Data Fiduciary. A user account of C is sought to be created
+L1001@P27: on the online platform of DF, by processing the personal data of C.
+--------------------------------------------------------------------------------
+Business Policy | WhatsApp for Business (https://business.whatsapp.com/policy ; rewritten summary of https://whatsappbusiness.com/policy/)
+citeturn9view3 [wordlim: 200] Crawled: today; Content type: text/html; Source: find({"ref_id":"turn7view0","pattern":"opt-out"}); Redirected to URL: https://whatsappbusiness.com/policy/; Total lines: 455
+L123:     * You are solely responsible for determining the method of opt-in, that you have obtained opt-in in a manner that complies with laws applicable to your communications, and that you have otherwise provided notices and obtained permissions that are required under applicable law. To help ensure a strong user experience, review the best practices suggested 【36†below】.
+L124:   * You must respect all requests (either on or off WhatsApp) by a person to block, discontinue, or otherwise opt out of communications from you via WhatsApp, including removing that person from your contacts list. Do not confuse, deceive, defraud, mislead, spam, or surprise people with your communications.
+L125:   * If you believe a WhatsApp account is infringing your intellectual property rights, please 【31†consult this page†www.whatsapp.com】.
+L126: ### 2. WhatsApp Business Platform Specific Terms
+L127:   * You may only initiate conversations using an approved Message Template (as defined in our 【37†documentation†developers.facebook.com】). Any Message Template must comply with our terms and these policies, and only be used for its designated purpose. We have the right to review, approve, pause and reject any Message Template at any time.
+L128:   * You may reply to a user message without use of a Message Template as long as it’s within the 24-hour 【38†customer service window†developers.facebook.com】, which opens and resets with each user message. Outside the 24-hour customer service window, you may only send messages via approved Message Templates.
+L129:   * Messages are priced according to our 【37†pricing policy†developers.facebook.com】.
+L130:   * You may use automation when responding during the 24-hour window, but must also have available prompt, clear, and direct escalation paths. These escalation paths include:
+L131:     * In-Chat Human Agent transfer
+L132:     * Phone number
+L133:     * Email
+L134:     * Web support (on the business website)
+L135:     * In-store visits (ex: visit retail store, bank branch), or
+L136:     * Support form
+L396: ### Best Practices for Opt-In
+L397: 
+L398: Users should expect the messages and calls they receive. You can set this expectation by:
+L399:   * Obtaining an opt-in that encompasses the different categories of messages that you will send (ex: order updates, relevant offers, product recommendations, etc.)
+L400:   * Obtaining a separate opt-in to initiate a call to a user.
+L401:   * Obtaining separate opt-in by specific message category.
+L402:     * This mitigates the risk that users will block your business because they receive unsolicited messages.
+L403:   * Provide clear instructions for how people can opt out of receiving specific categories of messages or calls, and honor these requests.
+L404:   * Ensure your opt-in and opt-out flows are clear and intuitive for users.
+L405:   * Clearly communicate the value of receiving this information.
+L406: We may also reactively evaluate a business’ opt-in flows, including review of user feedback, to flag policy violations and develop additional types of enforcement over time. 【45†Learn more about opt-in†developers.facebook.com】.
+L407: ## Steps to Take if Your Account is Suspended or Terminated
+L408: 
+L409: To maintain high quality conversations on WhatsApp, we enforce on WhatsApp Business Accounts that violate the WhatsApp Business Messaging Policy, 【29†WhatsApp Messaging Guidelines†www.whatsapp.com】, or our 【35†terms of service†www.whatsapp.com】.
+L410: 
+L411: If you believe your account has not violated our policies or terms, please consult the following resources for more information on how to appeal:
+L412:   * For more information on enforcement for the WhatsApp Business App, including how to appeal, please review 【46†the Business Help Center page†www.facebook.com】.
+L413:   * For more information on enforcement for the WhatsApp Business Platform, including how to appeal, please review 【44†Policy Enforcement – WhatsApp Business Platform†developers.facebook.com】.
+L414:   * For more information on banned accounts, please refer to 【47†this article†faq.whatsapp.com】 in our Help Center.
+

@@ -1,0 +1,101 @@
+24
+
+THE GAZETTE OF INDIA : EXTRAORDINARY  
+[PART I (https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf)
+citeturn2search12 [wordlim: 200] Published: last year; Crawled: last year; 846(E).—** Whereas draft of the Digital Personal Data Protection Rules, 2025 were published, as required under sub-section (1) of section 40 of the of the Digital Personal Data Protection Act, 2023 (22 of 2023), *vide* notification of the Government of India in the Ministry of Electronics and Information Technology *vide* number G.S.R. ... (4) Rules 3, 5 to 16, 22 and 23 shall come into force eighteen months after the date of publication of this Gazette.
+
+And whereas objections and suggestions were received from the public in respect of the said draft rules have been considered by the Central Government;
+
+Now, therefore in exercise of powers conferred by sub-sections (1) and (2) of section 40 of the Digital Personal Data Protection Act, 2023 (22 of 2023), the Central Government hereby makes the following rules, namely: —
+
+### 1. Short title and commencement.
+
+(1) These rules may be called the Digital Personal Data Protection Rules, 2025.
+
+(2) Rules 1, 2 and 17 to 21 shall come into force on the date of their publication in the Official Gazette.
+
+(3) Rule 4 shall come into force one year after the date of publication of this Gazette.
+
+(4) Rules 3, 5 to 16, 22 and 23 shall come into force eighteen months after the date of publication of this Gazette.
+
+### 2. Definitions.
+
+(1) In these rules, unless the context otherwise requires, –
+
+(a) “Act” means the Digital Personal Data Protection Act, 2023 (22 of 2023);
+
+(b) “techno-legal measures” means as referred to under rules 20 and 22;
+--------------------------------------------------------------------------------
+Press Release Page | Press Information Bureau (https://www.pib.gov.in/PressReleasePage.aspx?PRID=2311989&lang=2&reg=48)
+citeturn2search0 [wordlim: 200] Published: last month; Crawled: today; The Telecom Regulatory Authority of India (TRAI) has amended the Telecom Commercial Communications Customer Preference Regulations, 2018 (TCCCPR, 2018) to further strengthen the regulatory framework for curbing Unsolicited Commercial Communications (UCC), protect consumers from spam and prevent misuse of telecom resources for sending UCC.
+
+TRAI issued “Draft Telecom Commercial Communication Customer Preference (Third Amendment) Regulations, 2026” for Consultation on 13th March 2026 to seek stakeholders' views on key regulatory amendments needed to strengthen the existing regulatory framework, enhance enforcement mechanisms and address emerging challenges in the prevention and regulation of UCC.
+
+Ministry of Communications
+
+# TRAI Strengthens Framework for Curbing Unsolicited Commercial Communications through Technology-Driven Enforcement and Enhanced Consumer Protection
+
+Posted On: 18 SEP 2026 3:22PM by PIB Delhi
+
+The Telecom Regulatory Authority of India (TRAI) has amended the Telecom Commercial Communications Customer Preference Regulations, 2018 (TCCCPR, 2018) to further strengthen the regulatory framework for curbing Unsolicited Commercial Communications (UCC), protect consumers from spam and prevent misuse of telecom resources for sending UCC.
+
+TRAI issued “Draft Telecom Commercial Communication Customer Preference (Third Amendment) Regulations, 2026” for Consultation on 13th March 2026 to seek stakeholders' views on key regulatory amendments needed to strengthen the existing regulatory framework, enhance enforcement mechanisms and address emerging challenges in the prevention and regulation of UCC. The consultation focused on several vital issues, including leveraging AI/ML-based suspected UCC detection to aid in regulatory enforcement, strengthening mechanism for complaint-based action, expanding scope of explicit consent to accommodate legacy consents available with the entities, providing for appeal mechanism, strengthening the accountability of Senders and Telemarketers, regulating Application-to-Person (A2P) calls, strengthening safeguards against the misuse of Headers and Content Templates etc.
+--------------------------------------------------------------------------------
+Enforcement Timeline for the DPDP Act (2025) | IndiaCode (https://indiacode.ecourtsindia.com/rules/enforcement-timeline-for-the-dpdp-act-e1be0965/)
+citeturn2search1 [wordlim: 200] Published: last year; Crawled: 2 weeks ago; > (c) eighteen months from the date of publication of this gazette, on which the provision of sections 3 to 5, sub-sections (1) to (8) and (10) of section 6,sections 7 to 10, sections 11 to 17, section 27 except clause ...   * Corrigendum to Digital Personal Data Protection Rules, 2025 Rule 2025 ...   * Digital Personal Data Protection (DPDP) Rules, 2025 Rule 2025
+--------------------------------------------------------------------------------
+Advice to Senders | Telecom Regulatory Authority of India | Government of India (https://www.trai.gov.in/advice-to-senders)
+citeturn2search2 [wordlim: 200] Crawled: today; Entities who want to send Commercial Communication to send commercial communications to your customers. ... Code of practice for Entity (COP-Entity) to be developed by TSPs with reference to Schedule -I of TCCCPR, 2018. ... Promotional messages or promotional voice call means commercial communication message or voice call for which the sender has not taken any explicit consent from the intended Recipient to send such messages.
+--------------------------------------------------------------------------------
+COVER _ Meity_2025-26.cdr (https://www.meity.gov.in/static/uploads/2026/04/46face7d48c8f6a97030f713ad5fdab4.pdf)
+citeturn2search13 [wordlim: 200] Published: 8 months ago; They also introduce an eighteen-month phased timeline to enable smooth compliance. ... https://www.meity.gov.in/documents/act-and-policies/digital-personal-data-protection-rules-2025-
+--------------------------------------------------------------------------------
+Press Note Details: Press Information Bureau (https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=156054&id=156054&lang=2&reg=48)
+citeturn2search3 [wordlim: 200] Published: last year; Crawled: last month; The Government of India notified the Digital Personal Data Protection (DPDP) Rules, 2025 on 14 November 2025. ... The law creates a full framework for the protection of digital personal data in India. ... The Rules introduce an eighteen-month period for phased compliance.
+--------------------------------------------------------------------------------
+Rule 7 DPDP Rules 2025: Intimation of personal data breach (https://dpdprules.org/rules/7)
+citeturn2search4 [wordlim: 200] Published: last year; Crawled: 2 days ago;     Digital Personal Data Protection Rules, 2025 (English section of Gazette No. ... “Rules 3, 5 to 16, 22 and 23 shall come into force eighteen months after the date of publication in the Official Gazette.” ...     https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf ↗ ...     A press release of 16 May 2026 reporting the Secretary, MeitY, in reported speech, as noting that the Act becomes fully enforceable from 13 May 2027: the only official statement this site has located, as at 18 October 2026, that names the date this group computes to.
+--------------------------------------------------------------------------------
+Manage Your Consent | Telecom Regulatory Authority of India | Government of India (https://www.trai.gov.in/manage-your-consent)
+citeturn2search5 [wordlim: 200] Crawled: 3 weeks ago; A mobile subscriber/recipient of commercial communication gives consent to principal entities which digitally records using the consent acquisition process developed by collaboration of principal entities and TSPs.
+--------------------------------------------------------------------------------
+Information Note to the Press (Press Release No. 38 /2026) (https://trai.gov.in/sites/default/files/2026-03/PR_No.38of2026.pdf)
+citeturn2search14 [wordlim: 200] Published: 7 months ago; Crawled: 7 months ago; To curb the menace of Unsolicited Commercial Communications (UCC), TRAI issued Telecom Commercial Communications Customer Preference Regulations, 2018 (TCCCPR,2018) on 19th July, 2018, which put in place a framework for regulating Commercial Communication. ... The Draft Telecom Commercial Communication Preference (Third Amendment) Regulations, 2026, has been placed on TRAI's website www.trai.gov.in, seeking comments from the stakeholders.
+--------------------------------------------------------------------------------
+GOVERNMENT OF INDIA (https://sansad.in/getFile/loksabhaquestions/annex/186/AU1739_tEBGX1.pdf?source=pqals)
+citeturn2search15 [wordlim: 200] Published: 11 months ago; (a) the details of specific rationale for granting large tech firms a "staggered rollout" with compliance deadlines extending as far as May 2027 in reference to the Digital Personal Data Protection (DPDP) Rules, 2025, notified on November 14, 2025; ... The Rules mandate an eighteen-month period to allow organisations to implement appropriate technical and organizational measures to achieve compliance with the provisions of the Act.
+--------------------------------------------------------------------------------
+Directorate of Academics (https://www.icsi.edu/media/webmodules/Academics/SUBJECTWISE_MONTHLY_UPDATES_Nov.pdf)
+citeturn2search16 [wordlim: 200] Published: 10 months ago; (3) Rules 3, 5 to 16, 22 and 23 shall come into force eighteen months after the date of publication of this Gazette. Digital Personal Data Protection Rules, 2025 inter alia provides the provisions relating to Notice given by Data Fiduciary to Data Principal; Registration and obligations of Consent Manager; Processing of personal data for provision or issue of subsidy, benefit, service, certificate, licence or permit by State and its instrumentalities; Reasonable security safeguards etc.</td> ... <td><strong>Notification regarding Digital Personal Data Protection Act 2023 (November 14, 2025)</strong><br><br>In exercise of the powers conferred by section 1(2) of the Digital Personal Data Protection Act, 2023, the Central Government hereby appoints— (a) the date of publication of this notification in the Official Gazette as the date on which the provisions of sub-section (2) of section 1, section 2, sections 18 to 26 sections 35, 38, 39, 40, 41, 42, 43, and subsections (1) and (3) of section 44 of the said Act shall come into force; (b) one year from the date of publication of this gazette on which the provisions of sub-section (9) of section 6 and</td>
+--------------------------------------------------------------------------------
+MyOperator — Comments on TCCCPR (3rd Amendment) Regulations, 2026 (https://www.trai.gov.in/sites/default/files/2026-04/MyOperator_Response_TCCCPR_3rd_Amendment_2026_v2.pdf)
+citeturn2search17 [wordlim: 200] Crawled: 6 months ago; MyOperator — Comments on TCCCPR (3rd Amendment) Regulations, 2026 ... “(7) Where a Sender (Principal Entity) makes commercial communications through a Registered Cloud Communications Platform (RCCP) or other registered intermediary that maintains (a) digital KYC of the Sender, (b) a documented consent-management framework requiring every Principal Entity to maintain digital consent records for each commercial communication, with contractual rights for the platform to obtain such records on demand for the purpose of investigation under regulation 25 or notification under regulation 21A, (c) Call Detail Records and Message Detail Records traceable to the relevant content template, and (d) an internal abuse-detection and customer-action mechanism, the following shall apply:<br>
+--------------------------------------------------------------------------------
+Tcccpr | Telecom Regulatory Authority of India | Government of India (https://www.trai.gov.in/tcccpr)
+citeturn2search6 [wordlim: 200] Crawled: 3 weeks ago; The Telecom Commercial Communication Customer Preference Regulation (TCCCPR), 2018 on one hand protects customers from Unsolicited Commercial Communications (UCC) and on the other hand aids principal entities to send commercial communication to those customers who have opted their services or set their preferences to allow such communications. ... Direction: List all directions related to UCC available on TRAI Website
+--------------------------------------------------------------------------------
+Rule 1 DPDP Rules 2025: Short title and commencement (https://dpdprules.org/rules/1)
+citeturn2search7 [wordlim: 200] Published: last year; Crawled: 2 days ago; Status last checked 29 October 2026 against the MeitY library and India Code.
+
+This opening rule gives the rules their official name, the Digital Personal Data Protection Rules, 2025, and sets a phased schedule: Rules 1, 2 and 17 to 21 take effect on Gazette publication, Rule 4 1 year later, and Rules 3, 5 to 16, 22 and 23 after 18 months. ... (4) Rules 3, 5 to 16, 22 and 23 shall come into force eighteen months after the date of publication in the Official Gazette.
+--------------------------------------------------------------------------------
+G.S.R. 846(E) — the DPDP Rules, 2025 (https://www.bitscore.in/instruments/dpdp-rules-2025)
+citeturn2search8 [wordlim: 200] Published: last year; Crawled: today; MeitY · Rules ... 846(E) is the Digital Personal Data Protection Rules, 2025, notified on 13 November 2025 and commenced in three tranches by Rule 1. The definitions and the machinery of the Data Protection Board took effect on publication; Consent Manager registration follows one year later; and everything a Data Fiduciary actually has to do — notice, security safeguards, breach intimation, retention limits and Data Principal rights — commences eighteen months after publication, on 13 May 2027.
+--------------------------------------------------------------------------------
+Press Release Page | Press Information Bureau (https://www.pib.gov.in/PressReleasePage.aspx?PRID=2239885&lang=1&reg=3)
+citeturn2search9 [wordlim: 200] Published: 7 months ago; Crawled: last month; TRAI issued Telecom Commercial Communications Customer Preference Regulations, 2018 (TCCCPR,2018) on 19th July, 2018, which put in place a framework for regulating Commercial Communication. ... Ministry of Communications TRAI releases “Draft Telecom Commercial Communication Preference (Third Amendment) Regulations, 2026” for Consultation Posted On: 13 MAR 2026 7:54PM by PIB Delhi The Telecom Regulatory Authority of India (TRAI) today issued the draft “Telecom Commercial Communications Customer Preference (Third Amendment) Regulations, 2026, for consultation.
+--------------------------------------------------------------------------------
+DPDP Rules, 2025 — Full Text, Rule by Rule, with PDF Download — AGICENTRAL (https://www.agicentral.com/resources/dpdp-rules)
+citeturn2search10 [wordlim: 200] Published: last year; Crawled: today; # Digital Personal Data Protection Rules, 2025 ... Download PDF of the DPDP Rules, 2025 English · 18 pages · 366 KB Read the full text Official copy (MeitY)↗ (opens in a new tab) ...     The Digital Personal Data Protection Rules, 2025 (G.S.R. ... The summaries, links and labels around the text are Agicentral’s own and are not part of the law.
+--------------------------------------------------------------------------------
+Regulation and Amendment | Telecom Regulatory Authority of India | Government of India (https://trai.gov.in/release-publication/regulations/amendments-page/7617)
+citeturn2search11 [wordlim: 200] Crawled: 2 days ago; The Telecom Commercial Communications Customer Preference (Fourth Amendment) Regulations, 2026 ... The Telecom Commercial Communication Customer Preference Regulation, 2018
+--------------------------------------------------------------------------------
+Perspective: Digital Personal Data Protection Rules, 2025 | 17 November, 2025 - YouTube (https://www.youtube.com/watch?v=KQ5m8Y__dNA)
+citeturn2youtube18 [wordlim: 200] Published: last year; On the show today, we're looking at the Digital Personal Data Protection (DPDP) Rules, 2025, notified by the government on 14th November 2025 completing the full operationalisation of the Digital Personal Data Protection Act, 2023. ... To realise this vision, the DPDP Rules introduce several key provisions including an eighteen-month phased compliance period to help organisations upgrade their systems and adopt responsible data practices. ... The Rules further establish an entirely digital Data Protection Board of India comprising four members.
+--------------------------------------------------------------------------------
+DPDP Act Compliance Checklist for Indian Companies 2026 (https://www.reddit.com/r/u_jagadevandmukherjee/comments/1ws6dcu/dpdp_act_compliance_checklist_for_indian/)
+citeturn2reddit19 [wordlim: 200] Published: last month; Crawled: last month; The organisation must know what digital personal data it holds, why it processes that data, what notice or legal basis supports the processing, which vendors receive it, how long it is retained and how it will respond when an individual exercises a right or a breach occurs.
+
+The Digital Personal Data Protection Rules, 2025 were notified on 13 November 2025 with staggered commencement. Rules 1, 2 and 17 to 21 took effect on publication; Rule 4 is scheduled to commence one year after publication; and Rules 3, 5 to 16, 22 and 23 are scheduled to commence eighteen months after publication.
+

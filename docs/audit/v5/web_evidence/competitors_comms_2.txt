@@ -1,0 +1,436 @@
+Exotel Plans & Pricing (https://exotel.com/pricing/)
+citeturn22view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://exotel.com/pricing/","lineno":null}); Total lines: 111
+L0: 【0†iframe†www.googletagmanager.com】
+L1: 
+L2: Talk to Sales :
+L3: 
+L4: +91-808 8919 888
+L5: 
+L6:   * 【1†Contact Us】
+L7:   * 【2†Support†support.exotel.com】
+L8:   * 【3†Login†id.accounts.exotel.com】
+L9: [Select]
+L10: 
+L11: 【4†Products】
+L12: 
+L13: 【4†Solutions】
+L14: 
+L15: 【5†Pricing】
+L16: 
+L17: 【6†Resources】
+L18: 
+L19: 【4†Developer】
+L20: 
+L21: 【4†Company】
+L22: 
+L23: 【7†Try For Free†my.exotel.com】【8†Request Demo】
+L24: 
+L25: # Exotel plans and pricing
+L26: 
+L27: Transparent, scalable, and flexible pricing designed to fit your unique business needs.
+L28: 
+L29: 【9†Image: Exotel plans and pricing†exotel-strapi-s3-bucket.s3.ap-south-1.amazonaws.com】
+L30: ##
+L31: 
+L32:   * Enterprise Contact Center
+L33: 
+L34:   * Business Phone System
+L35: 
+L36:   * Communication APIs
+L37: 
+L38:   * AI & Automation
+L39: 
+L40: ### Streamline customer interactions with our Contact Center
+L41: 
+L42: Designed for enterprises managing high call volumes, our contact center unifies voice, SMS, WhatsApp, and more into a seamless omnichannel experience.
+L43: 
+L44: 2000+
+L45: 
+L46: Contact centre deployments
+L47: 
+L48: 60%
+L49: 
+L50: increase in productivity
+L51: 
+L52: 【10†View Pricing Details】
+L53: 
+L54: 【11†Image†exotel-strapi-s3-bucket.s3.ap-south-1.amazonaws.com】
+L55: ## Find the right plan for you
+L56: 
+L57: Explore flexible plans built to scale with your business. Compare pricing or reach out for a custom solution.
+L58: 
+L59: 【1†Talk to an Expert】
+L60: 
+L61: Products
+L62: 
+L63:   * 【12†AI & Automation】
+L64:   * 【13†AI Voice Agents】
+L65:   * 【14†AI Chat Agents】
+L66:   * 【15†Conversation Quality Analysis】
+L67:   * 【16†Exotel MCP Server】
+L68:   * 【17†Customer Experience】
+L69:   * 【18†Harmony Platform】
+L70:   * 【19†AI-powered Contact Center】
+L71:   * 【20†Voice API】
+L72:   * 【21†Voice Streaming】
+L73:   * 【22†StreamKit Cloud Connector】
+L74: 
+L75: Use Cases
+L76:   * 【23†Marketing Campaign】
+L77:   * 【24†Sales Automation Platform】
+L78:   * 【25†Customer Support】
+L79:   * 【26†Debt Collection】
+L80: 
+L81: Resources
+L82: 
+L83:   * 【27†Blogs】
+L84:   * 【28†Ebooks & Whitepapers】
+L85:   * 【29†Customer Stories】
+L86:   * 【30†Knowledge Base】
+L87: 
+L88: Compare
+L89: 
+L90:   * 【31†Exotel Vs Genesys】
+L91:   * 【32†Exotel Vs Avaya】
+L92:   * 【33†Exotel Vs Knowlarity】
+L93:   * 【34†Exotel Vs Ozonetel】
+L94: 
+L95: Company
+L96:   * 【35†About Us】
+L97:   * 【5†Pricing】
+L98:   * 【1†Contact Us】
+L99:   * 【36†Careers】
+L100:   * 【37†Newsroom】
+L101:   * 【2†Support†support.exotel.com】
+L102:   * 【38†Exotel for Startups】
+L103:   * 【39†Exotel for Amazon Seller】
+L104:   * 【40†CSR Policy】
+L105: 
+L106: How can we help? +91-808 8919 888
+L107: 
+L108:   *   *   *   *   *   * © 2026, Exotel Techcom Pvt. Ltd. All Rights Reserved
+L109: 
+L110: 【41†Terms of Service】 | 【42†Security】 | 【43†Privacy Policy】 | 【44†Sitemap】
+--------------------------------------------------------------------------------
+Pricing - Explore MyOperator's Tiers (https://myoperator.com/pricing)
+citeturn22view1 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://myoperator.com/pricing","lineno":null}); Total lines: 451
+L0: 【0†Image†www.facebook.com】
+L1: 
+L2: # Plans & Pricing
+L3: 
+L4: 12000+ Businesses | 15+ Years of Trust | 30-Day FULL REFUND POLICY
+L5: 
+L6: 【1†Image†cdn.prod.website-files.com】
+L7: 
+L8: ## Communication Platform as a Service
+L9: 
+L10: CPaaS (Calls + WhatsApp)
+L11: 
+L12: 
+L13: ### Sedan
+L14: #### ₹5,000/month
+L15: 
+L16: 10 Users
+L17: 
+L18: Unlimited Calling & WhatsApp*
+L19: 
+L20: 【2†Start Free Trial†signup.myoperator.com】【3†Image†cdn.prod.website-files.com】
+L21: 
+L22: Inclusions:
+L23: 
+L24: 【4†Image†cdn.prod.website-files.com】
+L25: 
+L26: IVR system
+L27: 
+L28: 【4†Image†cdn.prod.website-files.com】
+L29: 
+L30: Unlimited In-Out calling
+L31: 
+L32: 【4†Image†cdn.prod.website-files.com】
+L33: 
+L34: Call recording
+L35: 
+L36: 【4†Image†cdn.prod.website-files.com】
+L37: 
+L38: WhatsApp chat
+L39: 
+L40: 【4†Image†cdn.prod.website-files.com】
+L41: 
+L42: Sticky agents
+L43: 
+L44: 【4†Image†cdn.prod.website-files.com】
+L45: 
+L46: WhatsApp broadcasts
+L47: 【4†Image†cdn.prod.website-files.com】
+L48: 
+L49: Team and department setup
+L50: 
+L51: 【4†Image†cdn.prod.website-files.com】
+L52: 
+L53: Basic performance reports
+L54: 
+L55: 【4†Image†cdn.prod.website-files.com】
+L56: 
+L57: Shopify integration
+L58: 
+L59: 【5†Start Free Trial】
+L60: ### SUV
+L61: #### ₹15,000/month
+L62: 
+L63: 10 Users
+L64: 
+L65: More Capacity, Integration & Reporting
+L66: 
+L67: 【2†Start Free Trial†signup.myoperator.com】【3†Image†cdn.prod.website-files.com】
+L68: 
+L69: Everything in Sedan, plus:
+L70: 
+L71: Calling & Routing
+L72: 
+L73: 【4†Image†cdn.prod.website-files.com】
+L74: 
+L75: Higher calling capacity
+L76: 
+L77: 【4†Image†cdn.prod.website-files.com】
+L78: 
+L79: Web-call + Whispering & Barging
+L80: 
+L81: 【4†Image†cdn.prod.website-files.com】
+L82: 
+L83: Smart IVR + call routing
+L84: 
+L85: WhatsApp
+L86: 
+L87: 【4†Image†cdn.prod.website-files.com】
+L88: 
+L89: Higher broadcast limits
+L90: 
+L91: 【4†Image†cdn.prod.website-files.com】
+L92: After-call WhatsApp automation
+L93: 
+L94: Analytics & Integrations
+L95: 
+L96: 【4†Image†cdn.prod.website-files.com】
+L97: 
+L98: CRM and 100+ Integrations
+L99: 
+L100: 【4†Image†cdn.prod.website-files.com】
+L101: 
+L102: Webhooks and API access
+L103: 
+L104: 【4†Image†cdn.prod.website-files.com】
+L105: 
+L106: Real-time dashboards and reporting
+L107: 
+L108: 【4†Image†cdn.prod.website-files.com】
+L109: 
+L110: Agent shift management
+L111: 
+L112: &nbsp
+L113: 
+L114: 【5†Start Free Trial】
+L115: 
+L116: 【6†Image†cdn.prod.website-files.com】
+L117: ## Business AI Operator
+L118: 
+L119: CPaaS + AI Agents + Managed Services
+L120: 
+L121: ### AI Team
+L122: 
+L123: MOST POPULAR
+L124: #### Custom
+L125: 
+L126: 10 Users + AI Agents + AI Manager
+L127: 
+L128: For AI Team & Managed Services
+L129: 
+L130: 【2†Start Free Trial†signup.myoperator.com】【3†Image†cdn.prod.website-files.com】
+L131: 
+L132: Everything in SUV, plus:
+L133: 
+L134: AI Agents
+L135: 
+L136: 【4†Image†cdn.prod.website-files.com】
+L137: 
+L138: Voice and/or Chat AI agents
+L139: 
+L140: 【4†Image†cdn.prod.website-files.com】
+L141: 
+L142: AI automations and workflows
+L143: 
+L144: 【4†Image†cdn.prod.website-files.com】
+L145: 
+L146: Agent deployment & management
+L147: 
+L148: 【4†Image†cdn.prod.website-files.com】
+L149: 
+L150: Smart human handover
+L151: 
+L152: 【4†Image†cdn.prod.website-files.com】
+L153: Advanced agent integrations
+L154: 
+L155: Managed Services
+L156: 
+L157: 【4†Image†cdn.prod.website-files.com】
+L158: 
+L159: AI Agent Manager
+L160: 
+L161: 【4†Image†cdn.prod.website-files.com】
+L162: 
+L163: FDE for agent building
+L164: 
+L165: 【4†Image†cdn.prod.website-files.com】
+L166: 
+L167: Agent performance optimization
+L168: 
+L169: Analytics & Support
+L170: 
+L171: 【4†Image†cdn.prod.website-files.com】
+L172: 
+L173: Unified AI + human dashboard
+L174: 
+L175: 【4†Image†cdn.prod.website-files.com】
+L176: 
+L177: Priority support
+L178: 
+L179: 【5†Start Free Trial】
+L180: 
+L181: ^{*}Meta charges are additional.
+L182: All plans are billed yearly. GST applicable.
+L183: ## Having a hard time deciding?
+L184: 
+L185: Ask your favorite AI assistant, or talk to our team to see how MyOperator can help your business.
+L186: 
+L187: 【7†Ask ChatGPT†myo.bz】【8†Ask Claude†myo.bz】【9†Ask Perplexity†myo.bz】【10†Talk To Us Talk To Us】
+L188: 
+L189: Why managed?
+L190: ## Every team needs a manager.
+L191: Your AI team too.
+L192: 
+L193: AI agents are not set-and-forget. Business conversations evolve, and without continuous optimization, performance declines.
+L194: 
+--------------------------------------------------------------------------------
+Gupshup.ai | Autonomous AI Agents for Sales, Marketing & Customer Support (https://www.gupshup.io/ ; rewritten summary of https://www.gupshup.ai/)
+citeturn22view2 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://www.gupshup.io/","lineno":null}); Redirected to URL: https://www.gupshup.ai/; Total lines: 498
+L0: 【0†iframe†www.googletagmanager.com】
+L1: 
+L2: 【1†Chat with Gupshup AI†concierge.gupshup.io】
+L3: 
+L4:   * Platform
+L5:   * AI Offerings
+L6:   * Solutions
+L7:   * 【2†Customer Stories】
+L8:   * 【3†Partners】
+L9:   * Resources
+L10: 
+L11: 【4†Blog】
+L12: 
+L13: 【5†Guides】
+L14: 
+L15: 【6†Events and Webinars】
+L16: 
+L17: 【7†WhatsApp Chat Widget Generator】
+L18: 
+L19: 【8†E-books and Whitepapers】
+L20: 
+L21: 【9†WhatsApp QR Code Generator】
+L22: 
+L23:   * Company
+L24: 
+L25: 【10†About Us】
+L26: 
+L27: 【11†Newsroom】
+L28: 
+L29: 【12†Alliances】
+L30: 
+L31: 【13†Request a demo】
+L32: 
+L33: ×
+L34:   * Platform+
+L35:   * AI Offerings+
+L36:   * Solutions+
+L37:   * 【2†Customer Stories】
+L38:   * 【3†Partners】
+L39:   * Resources+
+L40:   * Company+
+L41: # Drive Business Growth【14†Image】【15†Image】
+L42: 
+L43: with One Platform for Every Customer Conversation
+L44: 
+L45: Reach and engage customers on WhatsApp, RCS, SMS and Voice, with AI Agents handling conversations 24/7. Built on an enterprise-grade, AI-powered platform you can start using today.
+L46: 
+L47: 【13†Start a conversation】
+L48: 
+L49: 【16†Image: hero image】
+L50: 
+L51: Google RCS Business Messaging Partner
+L52: # Stand out in the messaging inbox with RCS Business Messaging
+L53: 
+L54: Expand reach and grow engagement with rich media, brand logo, credible trust marks and conversational journeys - all in the native SMS inbox
+L55: 
+L56: 【17†Get Started】
+L57: 
+L58: 【18†Image: hero image】
+L59: 
+L60: NEW
+L61: # Reach Customers inside Truecaller with Verified Business Chat
+L62: 
+L63: Send messages with your brand name, logo and a verified tick. Add rich media, custom CTAs and smart replies to OTPs, transactions, bills, delivery updates and promotions.
+L64: 
+L65: 【19†Explore Truecaller】
+L66: 
+L67: 【20†Image: hero image】
+L68: # One Voice AI Platform.
+L69: Every Customer Call, Handled.
+L70: 
+L71: Build and deploy Voice AI agents that qualify leads, chase payments, recover carts, and answer every support call on phone and WhatsApp, at enterprise scale.
+L72: 
+L73: 【21†Get started for free】
+L74: 
+L75: 【22†Image: hero image】
+L76: 
+L77: AVAILABLE NOW
+L78: # Avatar Agent
+L79: 
+L80: Give your website a face with an AI assistant that chats, speaks and shows a talking face. Themed to your brand and live with one line of code.
+L81: 
+L82: 【23†Get Started†laminar.gupshup.io】
+L83: 
+L84: 【24†YouTube video player†www.youtube.com】
+L85: 
+L86: ## Trusted by over 50,000+ global brands and organizations, including
+L87: 
+L88: 【25†Image: netflix logo】【26†Image: hsbc logo】【27†Image: unilever logo】【28†Image: tata logo】【29†Image: flipkart logo】【30†Image: hotstar logo】
+L89: 
+L90: 【31†Image】【31†Image】【31†Image】
+L91: ## Automate every customer interaction with Gupshup AI Agents
+L92: 
+L93: Turn everyday transactions into an AI-driven two-way conversation to drive higher customer engagement, across almost every function and industry imaginable.
+L94: 
+L95: 【32†Image】
+L96: 
+L97: 【33†Image†gs-upload.gupshup.io】【34†Image†gs-upload.gupshup.io】【35†Image†gs-upload.gupshup.io】
+L98: 
+L99: 【36†Image】
+L100: 
+L101: 【37†Image: Assisted sales】 Assisted sales
+L102: 
+L103: 【38†Image: Account support and service】 Account support and service
+L104: 
+L105: 【39†Image: Product Enquiries 】 Product Enquiries
+L106: 【40†Image: Assisted shopping on WhatsApp】 Assisted shopping on WhatsApp
+L107: 
+L108: 【41†Image: Virtual enquiry assistant】 Virtual enquiry assistant
+L109: 
+L110: 【42†Image: Automated invoicing】 Automated invoicing
+L111: 
+L112: 【37†Image: Assisted sales】 Assisted sales
+L113: 
+L114: 【38†Image: Account support and service】 Account support and service
+L115: 
+L116: 【39†Image: Product Enquiries 】 Product Enquiries
+L117: 
+L118: 【40†Image: Assisted shopping on WhatsApp】 Assisted shopping on WhatsApp
+L119: 
+L120: 【41†Image: Virtual enquiry assistant】 Virtual enquiry assistant
+

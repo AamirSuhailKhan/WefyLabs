@@ -1,0 +1,324 @@
+Do you use a lead management tool and what don’t you like about it : r/RealEstateTechnology (https://www.reddit.com/r/RealEstateTechnology/comments/1u7rak8/do_you_use_a_lead_management_tool_and_what_dont/)
+citeturn31view0 [wordlim: 200] Crawled: last month; Content type: text/html; Source: open({"ref_id":"https://www.reddit.com/r/RealEstateTechnology/comments/1u7rak8/do_you_use_a_lead_management_tool_and_what_dont/","lineno":null}); Total lines: 652
+L0: 【0†Skip to main content】
+L1: 
+L2: Open menu Open navigation Go to Reddit Home
+L3: 
+L4: [Input: Search Reddit]
+L5: 
+L6: 【1†Log In】 Log in to Reddit
+L7: 
+L8: Expand user menu Open settings menu
+L9: 
+L10: 【2†Go to RealEstateTechnology】
+L11: 
+L12: 【2†r/RealEstateTechnology】
+L13: 
+L14: • 4mo ago
+L15: 
+L16: 【3†u/Imaginary_Cat4182】
+L17: # Do you use a lead management tool and what don’t you like about it
+L18: 
+L19: If someone built the perfect lead management tool what would it absolutely need to do? And what would you consider a fair monthly price?
+L20: 
+L21: 【4†Share】
+L22: 
+L23: Sort by:
+L24: 
+L25: Best
+L26: 
+L27: Open comment sort options
+L28: 
+L29: * Best
+L30: 
+L31: * Top
+L32: 
+L33: * New
+L34: 
+L35: * Controversial
+L36: 
+L37: * Old
+L38: 
+L39: * Q&A
+L40: # Comments Section
+L41: 
+L42: 【5†Parker-Russell】
+L43: 
+L44: •
+L45: 
+L46: 【6†4mo ago】
+L47: 
+L48: Oversaturated
+L49: 
+L50: 【7†ConsumerScientist】
+L51: 
+L52: •
+L53: 
+L54: 【8†4mo ago】
+L55: 
+L56: This!
+L57: 
+L58: 【9†fr0mn0wh3r3】
+L59: 
+L60: •
+L61: 
+L62: 【10†4mo ago】
+L63: 
+L64: Agree
+L65: 
+L66: 【11†Lorenz_Builds】
+L67: 
+L68: •
+L69: 
+L70: 【12†4mo ago】
+L71: The thing most lead tools get wrong is they're built for volume not follow-through. The perfect one would have smart reminders based on where the lead is in the journey, not just a drip sequence that blasts everyone the same way. Two-way texting built in, simple pipeline view, and under $50/month. Most charge way too much for features agents never use.
+L72: 
+L73: 【13†TheHomeHardener】
+L74: 
+L75: •
+L76: 
+L77: 【14†4mo ago】
+L78: Can you explain what you mean by "The perfect one would have smart reminders based on where the lead is in the journey"? I'm curious because I'm building out a website that could generate leads, but not sure how the tool could stay updated.
+L79: 
+L80: 【11†Lorenz_Builds】
+L81: 
+L82: •
+L83: 
+L84: 【15†4mo ago】
+L85: Think of it like stages: new lead, contacted, showing scheduled, offer made, under contract. A smart tool would nudge you differently at each one, like reminding you to follow up 24 hours after a showing instead of just blasting the same generic “checking in” text to everyone regardless of where they are. For your site, you’d just need to tag leads with a status field and
+L86: 
+L87: [deleted]
+L88: 
+L89: •
+L90: 
+L91: 【16†4mo ago】
+L92: 
+L93: Comment removed by moderator
+L94: 
+L95: 【11†Lorenz_Builds】
+L96: 
+L97: •
+L98: 
+L99: 【17†3mo ago】
+L100: 
+L101: I’ll check it out
+L102: 
+L103: 【18†Cl0wnL】
+L104: 
+L105: •
+L106: 【19†4mo ago】
+L107: 
+L108: $1/year
+L109: 
+L110: 【20†Forsaken-Courage-156】
+L111: 
+L112: •
+L113: 
+L114: 【21†4mo ago】
+L115: 
+L116: The follow through angle is real but what killed me was manual data entry, 20 minutes gone per lead. Price wise anything over $80/month better handle CRM, follow up sequences, and skip tracing in one spot or I'm not touching it
+L117: 
+L118: 【22†rastize】
+L119: 
+L120: •
+L121: 
+L122: 【23†4mo ago】
+L123: the manual entry problem is real and honestly one of the easier things to actually fix. most people don't realize how much of that can just be automated depending on where the leads are coming from. 20 minutes per lead adds up to a scary number when you run the math on a month
+L124: 
+L125: 【24†Afraid-Prior-3697】
+L126: 
+L127: •
+L128: 
+L129: 【25†4mo ago】
+L130: The dealbreaker for most agents I know is speed-to-lead and de-duping. Follow Up Boss nails the workflow but you pay for add-ons; Lofty/kvCORE bundle the dialer and IDX but the automations feel robotic out of the box and you have to rewrite every drip. If someone built the "perfect" one it'd do: instant two-way text on new lead, smart dedupe across sources, automations you can actually edit without a CS call, and honest per-seat pricing instead of "book a demo." I'd pay $50-80/seat for that.
+L131: 
+L132: 【22†rastize】
+L133: •
+L134: 
+L135: 【26†4mo ago】
+L136: 
+L137: the "automations you can actually edit without a CS call" part is so real. most platforms make you feel like you need a certification just to change a follow up sequence. and the per seat pricing thing is wild, you end up paying for features you never touch just because they're bundled in
+L138: 
+L139: 【24†Afraid-Prior-3697】
+L140: 
+L141: •
+L142: 
+L143: 【27†3mo ago】
+--------------------------------------------------------------------------------
+Has anyone used Lofty/Chime? The pitch was good and would knock down some costs to an all in one. Would love to hear experience whether good or bad. : r/realtors (https://www.reddit.com/r/realtors/comments/1choo62/ ; rewritten summary of https://www.reddit.com/r/realtors/comments/1choo62/has_anyone_used_loftychime_the_pitch_was_good_and/)
+citeturn31view1 [wordlim: 200] Crawled: last month; Content type: text/html; Source: open({"ref_id":"https://www.reddit.com/r/realtors/comments/1choo62/","lineno":null}); Redirected to URL: https://www.reddit.com/r/realtors/comments/1choo62/has_anyone_used_loftychime_the_pitch_was_good_and/; Total lines: 621
+L0: 【0†Skip to main content】
+L1: 
+L2: Open menu Open navigation Go to Reddit Home
+L3: 
+L4: [Input: Search Reddit]
+L5: 
+L6: 【1†Log In】 Log in to Reddit
+L7: 
+L8: Expand user menu Open settings menu
+L9: 
+L10: 【2†Go to realtors】
+L11: 
+L12: 【2†r/realtors】
+L13: 
+L14: • 2y ago
+L15: 
+L16: 【3†u/powderline】
+L17: # Has anyone used Lofty/Chime? The pitch was good and would knock down some costs to an all in one. Would love to hear experience whether good or bad.
+L18: 
+L19: 【4†Advice/Question】
+L20: 
+L21: Archived post. New comments cannot be posted and votes cannot be cast.
+L22: 
+L23: 【5†Share】
+L24: 
+L25: Sort by:
+L26: 
+L27: Best
+L28: 
+L29: Open comment sort options
+L30: 
+L31: * Best
+L32: 
+L33: * Top
+L34: 
+L35: * New
+L36: 
+L37: * Controversial
+L38: 
+L39: * Old
+L40: 
+L41: * Q&A
+L42: # Comments Section
+L43: 
+L44: 【6†AutoModerator】
+L45: 
+L46: •
+L47: 
+L48: 【7†2y ago】
+L49: 
+L50: Moderator Announcement 【8†Read More »】
+L51: 
+L52: This is a professional forum for professionals, so please keep your comments professional
+L53: 
+L54:   * Harrassment, hate speech, trolling, or anti-Realtor comments will not be tolerated and will result in an immediate ban without warning. (... and don't feed the trolls, you have better things to do with your time)
+L55: 
+L56:   * Recruiting, self-promotion, or seeking referrals is strictly forbidden, including in DMs.
+L57:   * Only advise within your scope of knowledge and area of expertise. 【9†The code of ethics applies here too†www.nar.realtor】. If you are not a broker, lawyer, or tax professional don't act like one.
+L58: 
+L59:   * 【10†Follow the rules】 and please report those that don't.
+L60: 
+L61: I am a bot, and this action was performed automatically. Please 【11†contact the moderators of this subreddit】 if you have any questions or concerns.
+L62: 
+L63: 【12†ThateXpRealtor】
+L64: 
+L65: •
+L66: 
+L67: 【13†2y ago】
+L68: I’ve used FUB, KVCORE, and Lofty. Currently using lofty and I really like it. The website is easy to customize with some great templates. Task system is good. The AI functionality is pretty cool. The mobile app is better than KVCORE’s which was a pretty big selling feature for me. Mine came with a vanity domain and a smart number that’s linked to my crm. In other platforms that was extra. The ppc lead gen I’m not the biggest fan of but I also have not run it consistently.
+L69: I’ve just done a few listing boosts here and there. Overall, for my business, it does exactly what I need a crm to do plus a little more. I don’t know if I’d pay $500/month for it, but I’m a solo agent and have a pretty simple business model. It may be different for someone operating a team at a high level.
+L70: 【14†WhizzyBurp】
+L71: 
+L72: •
+L73: 
+L74: 【15†2y ago】
+L75: 
+L76: 【16†Image: Profile Badge for the Achievement Top 1% Commenter†i.redd.it】 Top 1% Commenter
+L77: 
+L78: What’s the main use of Lofty if you have KVCore?
+L79: 
+L80: 【12†ThateXpRealtor】
+L81: 
+L82: •
+L83: 
+L84: 【17†2y ago】
+L85: I’ve phased kvcore out now. The primary reason I tried it was I wanted to implement the ai assistant. I still like the ai assistant but one of the main reasons I’ve stayed with it is that the lofty app is leaps and bounds better than the kvcore app. The kvcore app was basically unusable for me. The lofty app I use daily.
+L86: 
+L87: 【3†powderline】
+L88: 
+L89: •
+L90: 
+L91: 【18†2y ago】
+L92: 
+L93: I talked to a reference today live, and he said the app is awesome.
+L94: 
+L95: 【19†kennymayne13】
+L96: 
+L97: •
+L98: 
+L99: 【20†2y ago】
+L100: Do you get a discount on Lofty through your broker? If so, which broker are you with?
+L101: 
+L102: 【12†ThateXpRealtor】
+L103: 
+L104: •
+L105: 
+L106: 【21†2y ago】
+L107: 
+L108: I’m with eXp. It is discounted at $40/month.
+L109: 
+L110: 【3†powderline】
+L111: 
+L112: •
+L113: 
+L114: 【22†2y ago】
+L115: I appreciate the reply. I currently use FUB and it works well for me, but I'd like the site and marketing included as well. Trying to scale to closer to $10m this year. I'm a solo agent like you, but I do have another agent that is sometimes on my "team". I am curious about PPC... if that's no bueno, this might be a no go for me. The CRM looks pretty similiar to FUB overall, and I only pay $100/mo with virtual line and texting.
+--------------------------------------------------------------------------------
+LeadSquared Sales CRM Reviews 2026: Details, Pricing, & Features | G2 (https://www.g2.com/products/leadsquared-sales-crm/reviews)
+citeturn31view2 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://www.g2.com/products/leadsquared-sales-crm/reviews","lineno":null}); Total lines: 764
+L0: --- title: LeadSquared Sales CRM Reviews meta_title: 'LeadSquared Sales CRM Reviews 2026: Details, Pricing, & Features | G2' meta_description: Filter 303 reviews by the users' company size, role or industry to find out how LeadSquared Sales CRM works for a business like yours. aggregate_rating: rating_value: 4.5 review_count: 303 scale: '5' date_modified: '2026-11-06' parent_category: name: Sales Tools url: https://www.g2.com/categories/sales-tools ---
+L1: # LeadSquared Sales CRM Reviews & Product Details
+L2: 
+L3: Claimed
+L4: ###### Profile Status
+L5: 
+L6: This profile is currently managed by LeadSquared Sales CRM but has limited features.
+L7: Are you part of the LeadSquared Sales CRM team? 【0†Upgrade your plan†sell.g2.com】 to enhance your branding and engage with visitors to your profile!
+L8: LeadSquared Sales CRM is our core sales execution product, built to support inside sales, call center, and field sales teams in managing leads, tracking pipeline activity, and closing deals from a single platform. It functions as the central hub that our other modules — marketing, mobile, service — connect into. We cover several areas of the sales process.
+L9: Our lead management handles capturing leads from various sources, qualifying and scoring them automatically, and routing them to the appropriate rep or team based on configurable rules. We give sales reps a "Smart Views" interface intended to show them a prioritized list of just their own tasks and leads, rather than a cluttered general view.
+L10: Our opportunity management lets teams track deals with higher revenue potential separately from standard leads, including mapping multiple opportunities tied to the same account. We've built in communication tools including click-to-call dialing with call logging, and messaging via email, WhatsApp, and SMS, with the ability to send bulk campaigns or automated replies and track engagement on individual messages.
+L11: Our no-code workflow builder lets admins configure sales processes — approvals, follow-up sequences, notifications — without needing developer involvement, and we support multiple concurrent sales processes for organizations running several product lines or teams. For field-based reps, our CRM includes the mobile app functionality we described above (territory management, GPS tracking, beat planning).
+L12: Our reporting and dashboards cover call volume and connect rates, conversation tracking (opens/clicks on emails and messages), revenue by rep or region, and sales closure against targets, with role-based access so different teams see relevant views. We integrate with third-party tools spanning WhatsApp Business API, analytics platforms, telephony providers, payment gateways, and meeting schedulers.
+L13: We typically price this product on a per-user, per-month basis, and we publish a separate pricing page for specific tiers. We market this product broadly across industries including education, financial services, healthcare, real estate, and automotive, and cite customers from various NBFCs and educational institutions in our case studies.
+L14: * * *
+L15: 
+L16: Seller
+L17: 
+L18: 【1†LeadSquared】
+L19: 
+L20: Discussions
+L21: 
+L22: 【2†LeadSquared Sales CRM Community】
+L23: 
+L24: Languages Supported
+L25: 
+L26: English, Hindi, Indonesian, Portuguese, Spanish, Vietnamese
+L27: 
+L28: Solution Type
+L29: 
+L30: All-in-One
+L31: 
+L32: Overview by
+L33: 
+L34: Shibani Roy (Brand Marketing at LeadSquared)
+L35: 
+L36: Show More
+L37: ## Pricing
+L38: 
+L39: Pricing provided by LeadSquared Sales CRM.
+L40: 
+L41: ### PRO
+L42: 
+L43: $50.00
+L44: 
+L45: 1 user/month Per Year
+L46: 
+L47: ### SUPER
+L48: 
+L49: $100.00
+L50: 
+L51: 1 user/month Per Year
+L52: 
+L53: 【3†View More Pricing Information】
+L54: 
+

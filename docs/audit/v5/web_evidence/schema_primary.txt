@@ -1,0 +1,260 @@
+Schema Validation - jsonschema 4.26.0 documentation (https://python-jsonschema.readthedocs.io/en/stable/validate/)
+citeturn61view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://python-jsonschema.readthedocs.io/en/stable/validate/","lineno":null}); Total lines: 510
+L0: [Input] [Input] 【0†Skip to content】
+L1: 
+L2: 【1†jsonschema 4.26.0 documentation】
+L3: 
+L4: 【1†jsonschema 4.26.0 documentation】
+L5: 
+L6: [Input: Search] [Input] [Input]
+L7: 
+L8:   * 【2†Schema Validation】
+L9:   * 【3†Handling Validation Errors】
+L10:   * 【4†JSON (Schema) Referencing】
+L11:   * 【5†Creating or Extending Validator Classes】
+L12:   * 【6†Frequently Asked Questions】
+L13:   * 【7†API Reference】[Input]
+L14:     * 【8†`jsonschema.validators`】
+L15:     * 【9†`jsonschema.exceptions`】
+L16:     * 【10†`jsonschema.protocols`】
+L17: 
+L18: 【2†Back to top】
+L19: # Schema Validation【11†¶】
+L20: 
+L21: Tip
+L22: 
+L23: Most of the documentation for this package assumes you’re familiar with the fundamentals of writing JSON schemas themselves, and focuses on how this library helps you validate with them in Python.
+L24: 
+L25: If you aren’t already comfortable with writing schemas and need an introduction which teaches about JSON Schema the specification, you may find 【12†Understanding JSON Schema†json-schema.org】 to be a good read!
+L26: ## The Basics【13†¶】
+L27: 
+L28: The simplest way to validate an instance under a given schema is to use the 【14†`validate`】 function.
+L29: 
+L30: jsonschema.validate(instance, schema, cls=None, *args, **kwargs)【15†[source]】
+L31: 
+L32: 
+L33: Validate an instance under the given schema.
+L34: 
+L35:     >>> validate([2, 3, 4], {"maxItems": 2})
+L36:     Traceback (most recent call last):
+L37:         ...
+L38:     ValidationError: [2, 3, 4] is too long
+L39: 【14†`validate()`】 will first verify that the provided schema is itself valid, since not doing so can lead to less obvious error messages and fail in less obvious or consistent ways.
+L40: 
+L41: If you know you have a valid schema already, especially if you intend to validate multiple instances with the same schema, you likely would prefer using the 【16†`jsonschema.protocols.Validator.validate`】 method directly on a specific validator (e.g. `Draft202012Validator.validate`).
+L42: 
+L43: Parameters:
+L44:   * instance – The instance to validate
+L45: 
+L46:   * schema – The schema to validate with
+L47: 
+L48:   * cls (【17†jsonschema.protocols.Validator】) – The class that will be used to validate the instance.
+L49: If the `cls` argument is not provided, two things will happen in accordance with the specification. First, if the schema has a 【18†$schema†json-schema.org】 keyword containing a known meta-schema 【19†[1]】 then the proper validator will be used. The specification recommends that all schemas contain 【18†$schema†json-schema.org】 properties for this reason. If no 【18†$schema†json-schema.org】 property is found, the default validator class is the latest released draft.
+L50: Any other provided positional and keyword arguments will be passed on when instantiating the `cls`.
+L51: 
+L52: Raises:
+L53: 
+L54: 
+L55:   * 【20†jsonschema.exceptions.ValidationError】 – if the instance is invalid
+L56: 
+L57:   * 【21†jsonschema.exceptions.SchemaError】 – if the schema itself is invalid
+L58: 
+L59: Footnotes
+L60: 
+L61: [【22†1】]
+L62: 
+L63: known by a validator registered with 【23†`jsonschema.validators.validates`】
+L64: ## The Validator Protocol【24†¶】
+L65: 
+L66: 【25†`jsonschema`】 defines a 【26†`protocol`†docs.python.org】 that all validator classes adhere to.
+L67: 
+L68: Hint
+L69: 
+L70: If you are unfamiliar with protocols, either as a general notion or as specifically implemented by 【26†`typing.Protocol`†docs.python.org】, you can think of them as a set of attributes and methods that all objects satisfying the protocol have.
+L71: Here, in the context of 【25†`jsonschema`】, the 【27†`Validator.iter_errors`】 method can be called on 【28†`jsonschema.validators.Draft202012Validator`】, or 【29†`jsonschema.validators.Draft7Validator`】, or indeed any validator class, as all of them have it, along with all of the other methods described below.
+L72: class jsonschema.protocols.Validator(schema: Mapping | 【30†bool†docs.python.org】, resolver: Any = None, format_checker: 【31†jsonschema.FormatChecker】 | 【32†None†docs.python.org】 = None, * (Keyword-only parameters separator (PEP 3102)), registry: 【33†referencing.jsonschema.SchemaRegistry†referencing.readthedocs.io】 = Ellipsis)【34†[source]】
+L73: 
+L74: 
+L75: The protocol to which all validator classes adhere.
+L76: 
+L77: Parameters:
+L78:   * schema – The schema that the validator object will validate with. It is assumed to be valid, and providing an invalid schema can lead to undefined behavior. See 【35†`Validator.check_schema`】 to validate a schema first.
+L79: 
+L80:   * registry – a schema registry that will be used for looking up JSON references
+L81: 
+L82:   * resolver –
+L83: 
+L84: a resolver that will be used to resolve 【36†$ref†json-schema.org】 properties (JSON references). If unprovided, one will be created.
+L85: Deprecated since version v4.18.0: 【37†`RefResolver`】 has been deprecated in favor of 【4†JSON (Schema) Referencing】, and with it, this argument.
+L86:   * format_checker – if provided, a checker which will be used to assert about 【38†format†json-schema.org】 properties present in the schema. If unprovided, no format validation is done, and the presence of format within schemas is strictly informational. Certain formats require additional packages to be installed in order to assert against instances. Ensure you’ve installed 【25†`jsonschema`】 with its 【39†extra (optional) dependencies】 when invoking `pip`.
+L87: Deprecated since version v4.12.0: Subclassing validator classes now explicitly warns this is not part of their public API.
+L88: 
+L89: FORMAT_CHECKER: ClassVar[【31†jsonschema.FormatChecker】]
+L90: 
+L91: 
+L92: A 【31†`jsonschema.FormatChecker`】 that will be used when validating 【38†format†json-schema.org】 keywords in JSON schemas.
+L93: 
+L94: ID_OF: 【40†_typing.id_of】
+L95: 
+L96: 
+L97: A function which given a schema returns its ID.
+L98: 
+L99: META_SCHEMA: ClassVar[Mapping]
+--------------------------------------------------------------------------------
+JSON Schema: A Media Type for Describing JSON Documents (https://json-schema.org/draft/2020-12/json-schema-core)
+citeturn61view1 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://json-schema.org/draft/2020-12/json-schema-core","lineno":null}); Total lines: 1868
+L0: Internet-Draft  | JSON Schema  | June 2022
+L1: Wright, et al.  | Expires 18 December 2022  | [Page]
+L2: 
+L3: Workgroup:
+L4:     Internet Engineering Task Force
+L5: Internet-Draft:
+L6:     draft-bhutton-json-schema-01
+L7: Published:
+L8:     16 June 2022
+L9: Intended Status:
+L10:     Informational
+L11: Expires:
+L12:     18 December 2022
+L13: Authors:
+L14: 
+L15: 
+L16: A. Wright, Ed.
+L17: 
+L18: H. Andrews, Ed.
+L19: 
+L20: B. Hutton, Ed.
+L21: 
+L22: Postman
+L23: 
+L24: G. Dennis
+L25: 
+L26: # JSON Schema: A Media Type for Describing JSON Documents
+L27: ## 【0†Abstract】
+L28: 
+L29: JSON Schema defines the media type "application/schema+json", a JSON-based format for describing the structure of JSON data. JSON Schema asserts what a JSON document must look like, ways to extract information from it, and how to interact with it. The "application/schema-instance+json" media type provides additional feature-rich integration with "application/schema+json" beyond what can be offered for "application/json" documents.【1†¶】
+L30: ## 【2†Note to Readers】
+L31: 
+L32: The issues list for this draft can be found at 【3†https://github.com/json-schema-org/json-schema-spec/issues†github.com】.【4†¶】
+L33: 
+L34: For additional information, see 【5†https://json-schema.org/】.【6†¶】
+L35: 
+L36: To provide feedback, use this issue tracker, the communication methods listed on the homepage, or email the document editors.【7†¶】
+L37: ## 【8†Status of This Memo】
+L38: 
+L39: This Internet-Draft is submitted in full conformance with the provisions of BCP 78 and BCP 79.【9†¶】
+L40: 
+L41: Internet-Drafts are working documents of the Internet Engineering Task Force (IETF). Note that other groups may also distribute working documents as Internet-Drafts. The list of current Internet-Drafts is at 【10†https://datatracker.ietf.org/drafts/current/†datatracker.ietf.org】.【11†¶】
+L42: Internet-Drafts are draft documents valid for a maximum of six months and may be updated, replaced, or obsoleted by other documents at any time. It is inappropriate to use Internet-Drafts as reference material or to cite them other than as "work in progress."【12†¶】
+L43: 
+L44: This Internet-Draft will expire on 18 December 2022.【13†¶】
+L45: ## 【14†Copyright Notice】
+L46: 
+L47: Copyright (c) 2022 IETF Trust and the persons identified as the document authors. All rights reserved.【15†¶】
+L48: This document is subject to BCP 78 and the IETF Trust's Legal Provisions Relating to IETF Documents (【16†https://trustee.ietf.org/license-info†trustee.ietf.org】) in effect on the date of publication of this document. Please review these documents carefully, as they describe your rights and restrictions with respect to this document.
+L49: Code Components extracted from this document must include Revised BSD License text as described in Section 4.e of the Trust Legal Provisions and are provided without warranty as described in the Revised BSD License.【17†¶】
+L50: 【18†▲】
+L51: ## 【19†Table of Contents】
+L52: 
+L53:   * 【20†1】.  【21†Introduction】
+L54: 
+L55:   * 【22†2】.  【23†Conventions and Terminology】
+L56: 
+L57:   * 【24†3】.  【25†Overview】
+L58: 
+L59:   * 【26†4】.  【27†Definitions】
+L60: 
+L61:     * 【28†4.1】.  【29†JSON Document】
+L62: 
+L63:     * 【30†4.2】.  【31†Instance】
+L64: 
+L65:       * 【32†4.2.1】.  【33†Instance Data Model】
+L66: 
+L67:       * 【34†4.2.2】.  【35†Instance Equality】
+L68: 
+L69:       * 【36†4.2.3】.  【37†Non-JSON Instances】
+L70: 
+L71:     * 【38†4.3】.  【39†JSON Schema Documents】
+L72: 
+L73:       * 【40†4.3.1】.  【41†JSON Schema Objects and Keywords】
+L74:       * 【42†4.3.2】.  【43†Boolean JSON Schemas】
+L75: 
+L76:       * 【44†4.3.3】.  【45†Schema Vocabularies】
+L77: 
+L78:       * 【46†4.3.4】.  【47†Meta-Schemas】
+L79: 
+L80:       * 【48†4.3.5】.  【49†Root Schema and Subschemas and Resources】
+L81: 
+L82:   * 【50†5】.  【51†Fragment Identifiers】
+L83: 
+L84:   * 【52†6】.  【53†General Considerations】
+L85: 
+L86:     * 【54†6.1】.  【55†Range of JSON Values】
+L87: 
+L88:     * 【56†6.2】.  【57†Programming Language Independence】
+L89: 
+L90:     * 【58†6.3】.  【59†Mathematical Integers】
+L91: 
+L92:     * 【60†6.4】.  【61†Regular Expressions】
+L93:     * 【62†6.5】.  【63†Extending JSON Schema】
+L94: 
+L95:   * 【64†7】.  【65†Keyword Behaviors】
+L96: 
+L97:     * 【66†7.1】.  【67†Lexical Scope and Dynamic Scope】
+L98: 
+L99:     * 【68†7.2】.  【69†Keyword Interactions】
+L100: 
+L101:     * 【70†7.3】.  【71†Default Behaviors】
+L102: 
+L103:     * 【72†7.4】.  【73†Identifiers】
+L104: 
+L105:     * 【74†7.5】.  【75†Applicators】
+L106: 
+L107:       * 【76†7.5.1】.  【77†Referenced and Referencing Schemas】
+L108: 
+L109:     * 【78†7.6】.  【79†Assertions】
+L110: 
+L111:       * 【80†7.6.1】.  【81†Assertions and Instance Primitive Types】
+L112: 
+L113:     * 【82†7.7】.  【83†Annotations】
+L114:       * 【84†7.7.1】.  【85†Collecting Annotations】
+L115: 
+L116:     * 【86†7.8】.  【87†Reserved Locations】
+L117: 
+L118:     * 【88†7.9】.  【89†Loading Instance Data】
+L119: 
+L120:   * 【90†8】.  【91†The JSON Schema Core Vocabulary】
+L121: 
+L122:     * 【92†8.1】.  【93†Meta-Schemas and Vocabularies】
+L123: 
+L124:       * 【94†8.1.1】.  【95†The "$schema" Keyword】
+L125: 
+L126:       * 【96†8.1.2】.  【97†The "$vocabulary" Keyword】
+L127: 
+L128:       * 【98†8.1.3】.  【99†Updates to Meta-Schema and Vocabulary URIs】
+L129: 
+L130:     * 【100†8.2】.  【101†Base URI, Anchors, and Dereferencing】
+L131:       * 【102†8.2.1】.  【103†The "$id" Keyword】
+L132: 
+L133:       * 【104†8.2.2】.  【105†Defining location-independent identifiers】
+L134: 
+L135:       * 【106†8.2.3】.  【107†Schema References】
+L136: 
+L137:       * 【108†8.2.4】.  【109†Schema Re-Use With "$defs"】
+L138: 
+L139:     * 【110†8.3】.  【111†Comments With "$comment"】
+L140: 
+L141:   * 【112†9】.  【113†Loading and Processing Schemas】
+L142: 
+L143:     * 【114†9.1】.  【115†Loading a Schema】
+L144: 
+L145:       * 【116†9.1.1】.  【117†Initial Base URI】
+L146: 
+L147:       * 【118†9.1.2】.  【119†Loading a referenced schema】
+L148:       * 【120†9.1.3】.  【121†Detecting a Meta-Schema】
+L149: 
+L150:     * 【122†9.2】.  【123†Dereferencing】
+L151: 
+L152:       * 【124†9.2.1】.  【125†JSON Pointer fragments and embedded schema resources】
+L153: 
+

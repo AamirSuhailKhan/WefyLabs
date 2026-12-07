@@ -1,0 +1,119 @@
+The Domain Name System (https://site.nasa.cs.nycu.edu.tw/na/2025/11_DNS.pdf)
+citeturn53search12 [wordlim: 200] Published: 1.7 years ago; <td>Taiwan (Province of China)</td> ... <td>TW</td> ... Source: https://www.iso.org/obp/ui/#search
+Country-code TLD (ccTLD)
+
+• Country code extension applications began in 1985. The registered country code extensions in that year included .us (United States), .uk (United Kingdom) and .il (Israel).
+
+• Creation and delegation of ccTLDs is described in RFC 1591, corresponding to ISO 3166-1 alpha-2 country codes (i.e., all identifiers are two letters long).
+
+<table id="e1">
+<tr>
+<th>English short name</th>
+<th>French short name</th>
+<th>Alpha-2 code</th>
+<th>Alpha-3 code</th>
+<th>Numeric</th>
+</tr>
+<tr>
+<td>China</td>
+<td>Chine (la)</td>
+<td>CN</td>
+<td>CHN</td>
+<td>156</td>
+</tr>
+<tr>
+<td>Taiwan (Province of China)</td>
+<td>Taïwan (Province de Chine)</td>
+<td>TW</td>
+<td>TWN</td>
+<td>158</td>
+</tr>
+</table>
+
+QQ
+
+Source: https://www.iso.org/obp/ui/#search
+
+13--------------------------------------------------------------------------------
+PART 7 – Certification (https://www.fisheries.noaa.gov/s3/2026-04/part-7-certification-4.10.26.pdf)
+citeturn53search13 [wordlim: 200] Published: 6 months ago; Please list Taiwan and the ISO country code TW (https://www.iso.org/obp/ui/#search – list of
+This process allows U.S. exporters to have products of several origins on the same health 
+certificate. 
+Box I.8 Region of origin 
+This information is populated in box I.28 
+Box I.9 Country of destination 
+Please list Taiwan and the ISO country code TW (https://www.iso.org/obp/ui/#search – list of 
+country names and code elements). 
+Box I.10 Region of destination 
+This box is invalidated in the model health certificate. 
+Box I.11 Place of origin 
+Please give the name and address (street, town and region/province/state, as applicable) of the 
+dispatch establishment (e.g. warehouse/cold storage) where the goods were loaded into the 
+container/means of transport being used for their carriage. The veterinary approval number of 
+the establishment should also be stated. 
+Box I.12 Place of destination 
+Please give the name and address of the final destination of the consignment. 
+Box I.13 Place of loading 
+This is the place (port or airport) where the container was loaded on the means of transport to 
+Taiwan. 
+Box I.14 Date of departure 
+--------------------------------------------------------------------------------
+PART 7 – Certification (https://www.fisheries.noaa.gov/s3/2024-07/Part-7-Certification7.29.24.pdf)
+citeturn53search14 [wordlim: 200] Published: 1.4 years ago; Please list Taiwan and the ISO country code TW (https://www.iso.org/obp/ui/#search – list of
+--------------------------------------------------------------------------------
+Part_7_Certification (https://media.fisheries.noaa.gov/dam-migration/part_7_certification.pdf)
+citeturn53search15 [wordlim: 200] Published: 6.4 years ago; Please list Taiwan and the ISO country code TW (https://www.iso.org/obp/ui/#search – list of country names and code elements).
+--------------------------------------------------------------------------------
+[cooperation-wg] Discuss ISO-3166 mark TAIWAN as a Provinces of China on the RIPE NCC website cooperation-wg — RIPE Network Coordination Centre (https://www.ripe.net/ripe/mail/archives/cooperation-wg/2024-April/001760.html)
+citeturn53search0 [wordlim: 200] Published: 2.6 years ago; Crawled: 2.3 years ago; # [cooperation-wg] Discuss ISO-3166 mark TAIWAN as a Provinces of China on the RIPE NCC website ...     https://www.iso.org/obp/ui/#iso:code:3166:TW
+--------------------------------------------------------------------------------
+[OFBIZ-9122] Check GeoData against 2016 updates for ISO region codes - ASF Jira (https://issues.apache.org/jira/browse/OFBIZ-9122)
+citeturn53search1 [wordlim: 200] Published: 10.0 years ago; Crawled: last month; TW <https://www.iso.org/obp/ui/#iso:code:3166:TW> /Taiwan (Province of China)/
+--------------------------------------------------------------------------------
+[cooperation-wg] Discuss ISO-3166 mark TAIWAN as a Provinces of China on the RIPE NCC website cooperation-wg — RIPE Network Coordination Centre (https://www.ripe.net/ripe/mail/archives/cooperation-wg/2024-April/001763.html)
+citeturn53search2 [wordlim: 200] Published: 2.6 years ago; Crawled: 2.3 years ago;     Under ISO 3166-1 (2), Taiwan is listed as "TAIWAN, PROVINCE OF CHINA," with ...     2) https://www.iso.org/obp/ui/#iso:code:3166:TW
+--------------------------------------------------------------------------------
+[cooperation-wg] Discuss ISO-3166 mark TAIWAN as a Provinces of China on the RIPE NCC website cooperation-wg — RIPE Network Coordination Centre (https://www.ripe.net/ripe/mail/archives/cooperation-wg/2024-March/001754.html)
+citeturn53search3 [wordlim: 200] Published: 2.6 years ago; Crawled: 2.3 years ago;     > https://www.iso.org/obp/ui/#iso:code:3166:TW ...     > Taiwan is listed as a "Province of China," which may cause confusion and
+--------------------------------------------------------------------------------
+NIAID Data Discovery Portal | Counts of COVID-19 reported in TAIWAN, PROVINCE OF CHINA: 2019-2021 (https://data.niaid.nih.gov/resources?id=tycho_tw.840539006)
+citeturn53search4 [wordlim: 200] Published: 4.2 years ago; Crawled: 3 weeks ago;         * identifier:"https://www.iso.org/obp/ui/#iso:code:3166:TW"
+        * name:"TAIWAN, PROVINCE OF CHINA"
+--------------------------------------------------------------------------------
+Test (https://www.normandie.cci.fr/sites/g/files/mwbcuj1116/files/2022-03/RGEFI_GuideUtilisationListeMarchandiseATA_V1.pdf)
+citeturn53search16 [wordlim: 200] Published: 7.0 years ago; PAYS Afrique du Sud | CODE ISO ZA --- | --- PAYS Algérie | CODE ISO DZ PAYS Allemagne | CODE ISO DE PAYS Andorre | CODE ISO AD PAYS Arabie saoudite | CODE ISO SA PAYS Argentine | CODE ISO AR PAYS Australie | CODE ISO AU PAYS Autriche | CODE ISO AT PAYS Bangladesh | CODE ISO BD PAYS Belgique | CODE ISO BE PAYS Brésil | CODE ISO BR PAYS Canada | CODE ISO CA PAYS Chine | CODE ISO CN PAYS Corée du sud | CODE ISO KR PAYS Danemark | CODE ISO DK PAYS Espagne | CODE ISO ES PAYS France | CODE ISO FR PAYS Hong Kong | CODE ISO HK PAYS Inde | CODE ISO IN PAYS Irlande | CODE ISO IE PAYS Israël | CODE ISO IL PAYS Italie | CODE ISO IT PAYS Japon | CODE ISO JPPAYS Malaisie | CODE ISO MY --- | --- PAYS Maroc | CODE ISO MA PAYS Maurice | CODE ISO MU PAYS Mexique | CODE ISO MX PAYS Nouvelle-Zélande | CODE ISO NZ PAYS Pakistan | CODE ISO PK PAYS Pays-Bas | CODE ISO NL PAYS Pologne | CODE ISO PL PAYS Portugal | CODE ISO PT PAYS République Slovaque | CODE ISO SK PAYS République Tchèque | CODE ISO CZ PAYS Roumanie | CODE ISO RO PAYS Royaume-Uni | CODE ISO GB PAYS Russie | CODE ISO RU PAYS Singapour | CODE ISO SG PAYS Sri Lanka | CODE ISO LK PAYS Suède | CODE ISO SE PAYS Suisse | CODE ISO CH PAYS Taïwan | CODE ISO TW PAYS Thaïlande | CODE ISO TH PAYS Tunisie | CODE ISO TN PAYS Turquie | CODE ISO TR PAYS Union Européenne | CODE ISO CE ou EU PAYS Usa | CODE ISO US PAYS Vietnam | CODE ISO VNL
+--------------------------------------------------------------------------------
+API Reference (https://support.huaweicloud.com/eu/api-live/api-live-pdf.pdf)
+citeturn53search17 [wordlim: 200] Published: 10 months ago; For the code format, see ISO 3166-1alpha-2 (https://www.iso.org/obp/ui/#search/code/).<br><br>Some options are as follows:<br>• CN-IN: Chinese mainland<br>• CN-HK: Hong Kong (China)<br>• CN-MO: Macao (China)<br>• CN-TW: Taiwan (China)<br>• BR: Brazil</td>
+--------------------------------------------------------------------------------
+[cooperation-wg] Discuss ISO-3166 mark TAIWAN as a Provinces of China on the RIPE NCC website cooperation-wg — RIPE Network Coordination Centre (https://www.ripe.net/ripe/mail/archives/cooperation-wg/2024-March/001755.html)
+citeturn53search5 [wordlim: 200] Published: 2.6 years ago; Crawled: 2.3 years ago;     >     https://www.iso.org/obp/ui/#iso:code:3166:TW ...     >>     Taiwan is listed as a "Province of China," which may cause
+--------------------------------------------------------------------------------
+Locations Extension (https://www.w3.org/community/reports/dpvcg/CG-FINAL-loc-20240801/)
+citeturn53search6 [wordlim: 200] Published: 2.3 years ago; Crawled: 3 weeks ago; `loc:TW`  | Taiwan (Province of China)  | `TW`  | `TWN`  | `158`  | ``  | N/A  | ISO OBP; EU Vocab
+--------------------------------------------------------------------------------
+其實簽證上 TWN 代表的不是 Taiwan：ISO 組織及國家編碼的小故事 | CitiOrange 公民報橘 (https://buzzorange.com/citiorange/2015/11/10/the-story-of-twn-and-iso/)
+citeturn53search7 [wordlim: 200] Published: 11.0 years ago; Crawled: 5 months ago; 也因此，在這件大事之後才推出的 ISO 標準裡面，「TW」、「TWN」或「158」的名稱是「台灣，中國的一省 (Taiwan, Province of China)」。 ... 台灣的編碼方式截圖：https://www.iso.org/obp/ui/#iso:code:3166:TW
+--------------------------------------------------------------------------------
+ (https://www.ripe.net/ripe/mail/archives/cooperation-wg/attachments/20240403/1454cbaa/attachment.html)
+citeturn53search8 [wordlim: 200] Published: 2.6 years ago; Crawled: 2.3 years ago; As far as I can see, it seems that the Short name is marked as TAIWAN, PROVINCE OF CHINA.</div><div><a href="https://www.iso.org/obp/ui/#iso:code:3166:TW" target="_blank">https://www.iso.org/obp/ui/#iso:code:3166:TW</a><br><br>I will ask RIPE Support to check which ISO 3166 they implement, and back to here ASAP.<br><br></div><div>Thank you!
+--------------------------------------------------------------------------------
+Re: [cooperation-wg] Discuss ISO-3166 mark TAIWAN as a Provinces of China on the RIPE NCC website (https://www.mail-archive.com/cooperation-wg%40ripe.net/msg01451.html)
+citeturn53search9 [wordlim: 200] Published: 2.6 years ago; Crawled: last month;     2) https://www.iso.org/obp/ui/#iso:code:3166:TW ...     > that the Short name is marked as TAIWAN, PROVINCE OF CHINA.
+--------------------------------------------------------------------------------
+TWNIC (https://twnic.tw/dnservice/?lang=en)
+citeturn53search10 [wordlim: 200] Crawled: today; For example, Taiwan’s ccTLD is .tw, the United Kingdom uses .uk, and the Cocos (Keeling) Islands use .cc. ... In addition, TWNIC is the world’s first national registry operator to be certified under ISO 27001 (Information Security Management System), ISO 9001 (Quality Management System), and PIMS (Privacy Information Management System). ... Organization  | .org.tw  | A foundation, a non-profit organization or a non-departmental public body registered under the laws of the Republic of China; A foreign non-profit organization registered under its national, state or federal laws.
+--------------------------------------------------------------------------------
+[Feature] Ability to change "Taiwan, a Province of China" to just "Taiwan" · immich-app immich · Discussion #25943 · GitHub (https://github.com/immich-app/immich/discussions/25943)
+citeturn53search11 [wordlim: 200] Published: 9 months ago; Crawled: 3 months ago; TW => Taiwan, Province of China ... And that "Province of China" is actually coming from https://www.iso.org/obp/ui/#iso:code:3166:TW.
+--------------------------------------------------------------------------------
+ISO 3166-2:TW (https://en.wikipedia.org/wiki/ISO_3166-2%3ATW)
+citeturn53search18 [wordlim: 200] Crawled: 5 months ago; ISO 3166-2:TW is the entry for Taiwan, "Taiwan, Province of China", or "Taiwan (Province of China)", in ISO 3166-2, part of the ISO 3166 standard published by the International Organization for Standardization (ISO), which defines codes for the names of the principal subdivisions (e.g., provinces or states) of all countries coded in ISO 3166-1. ... The government of the People's Republic of China, which resides in Beijing, also claims these islands but considers ROC-held Fujian islands of Kinmen and Matsu to be within its Fujian Province, not its nominal Taiwan Province (ISO 3166-2 code: CN-TW).
+--------------------------------------------------------------------------------
+ISO 3166-2:TW (https://zh.wikipedia.org/wiki/ISO_3166-2%3ATW)
+citeturn53search19 [wordlim: 200] Crawled: 1.1 years ago;  短名 | Taiwan, Province of China | Taïwan, Province de Chine | 臺灣，中國的省 | ISO英法文名有逗號，近似聯合國統計局（英语：United Nations Statistics Division）只限用於統計目的所叫的“中国台湾省”不用逗號 ... 在ISO 3166-2:CN（即“中华人民共和国”一级行政区目录）中，台湾以“臺灣省”的名义被列其中的CN-71，2017年11月23日改成CN-TW，從而使台灣以中国一部分的名义同時出現於ISO 3166-1及ISO 3166-2。 ...  OBP（页面存档备份，存于互联网档案馆）  | 2015年11月27日  | 新增、刪除行政區與變更行政區類型；變更宜蘭縣的羅馬拼音（Ilan→Yilan）。 ... The ISO 3166 directory of names of countries and territories registers Taiwan (TW) sepeartely from and in addition to the People's Republic of China, but lists Taiwan as "Taiwan, Province of China" based on the name used by the UN under PRC pressure.
+--------------------------------------------------------------------------------
+www.iso.org (https://www.iso.org/obp/ui/)
+citeturn53view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://www.iso.org/obp/ui/#iso:code:3166:TW","lineno":null}); Total lines: 1
+L0: You have to enable javascript in your browser to use an application built with Vaadin.
+

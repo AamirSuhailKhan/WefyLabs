@@ -1,0 +1,36 @@
+{
+  "source_commit": "b3e452a",
+  "candidates": [
+    {
+      "status": "SUSPECTED",
+      "path": "apps/api/app/models/agent_models.py",
+      "symbol": "ToolExecution.source_verified",
+      "line": 263,
+      "observation": "ORM default=True; requires caller and consumer review."
+    },
+    {
+      "status": "SUSPECTED",
+      "path": "apps/api/app/modules/ai_agent/tool_executor/executor.py",
+      "symbol": "ToolResult.source_verified",
+      "line": 34,
+      "observation": "Dataclass defaults source_verified=True; several wrappers also default omitted source_verified to True."
+    },
+    {
+      "status": "SUSPECTED",
+      "path": "apps/api/app/modules/ai_agent/response_generator/safety_guard.py",
+      "symbol": "ResponseSafetyGuard.validate",
+      "line": 105,
+      "observation": "Price check accepts any successful verified property_service or crm_service result; matching each claim to its evidence needs review."
+    },
+    {
+      "status": "SUSPECTED",
+      "path": "apps/api/app/models/knowledge_models.py",
+      "symbol": "KnowledgePermission.ai_allowed",
+      "line": 503,
+      "observation": "Default=True; actual external-AI/source-rights authorization semantics and writers need review."
+    }
+  ],
+  "reproductions": 0,
+  "semantics_approved": 0,
+  "scope": "Source inspection candidates only; no module execution, DB changes, worker/provider activity or permission/accuracy certificate."
+}

@@ -1,0 +1,23 @@
+{
+  "seed": 61107,
+  "iterations": 1000,
+  "weights": {
+    "pain": 18,
+    "economics": 18,
+    "purchase_trigger": 12,
+    "founder_reach": 12,
+    "tech_readiness": 12,
+    "integration": 10,
+    "regulation": 8,
+    "time_to_value": 6,
+    "defensibility": 4
+  },
+  "wins": {
+    "India CP companion": 564,
+    "Dubai brokerage companion": 141,
+    "SG agency companion": 138,
+    "US buyer team": 87,
+    "UK lettings": 70
+  },
+  "meaning": "Synthetic sensitivity frequency, NOT probability of commercial success"
+}

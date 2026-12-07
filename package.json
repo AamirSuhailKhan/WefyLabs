@@ -3,10 +3,13 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/free-port.js 8000 3000",
     "dev": "node scripts/dev.js",
     "dev:all": "node scripts/dev.js",
     "dev:concurrently": "concurrently -k -n \"api,web\" -c \"blue,magenta\" \"npm run dev:api\" \"npm run dev:web\"",
+    "predev:api": "node scripts/free-port.js 8000",
     "dev:api": "python -m uvicorn app.main:app --app-dir apps/api --host 0.0.0.0 --port 8000 --reload",
+    "predev:web": "node scripts/free-port.js 3000",
     "dev:web": "npm run dev --prefix apps/web",
     "build": "npm run build --prefix apps/web",
     "start": "npm run start --prefix apps/web",

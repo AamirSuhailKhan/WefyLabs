@@ -1,0 +1,811 @@
+{
+  "route_inventory_stats": {
+    "total_mounted": 1065,
+    "unauthenticated_flagged": 76,
+    "non_tenant_scoped_flagged": 81,
+    "exempt_paths": 36
+  },
+  "dead_code": {
+    "mounted": [
+      "app/modules/ai_agent/router.py",
+      "app/modules/auth/router.py",
+      "app/modules/autonomous_loop/router.py",
+      "app/modules/calendar/router.py",
+      "app/modules/command_center/router.py",
+      "app/modules/communication/router.py",
+      "app/modules/conversation_intelligence/router.py",
+      "app/modules/crm_intelligence/router.py",
+      "app/modules/customer_intelligence/router.py",
+      "app/modules/discovery/router.py",
+      "app/modules/enrichment/router.py",
+      "app/modules/follow_up/router.py",
+      "app/modules/global_/router.py",
+      "app/modules/identity_resolution/router.py",
+      "app/modules/intelligence/router.py",
+      "app/modules/inventory/router.py",
+      "app/modules/leads/router.py",
+      "app/modules/lead_intelligence/router.py",
+      "app/modules/lead_qualification/router.py",
+      "app/modules/marketing/router.py",
+      "app/modules/memory/router.py",
+      "app/modules/onboarding/router.py",
+      "app/modules/portal/router.py",
+      "app/modules/predictive/router.py",
+      "app/modules/property_intelligence/router.py",
+      "app/modules/property_recommendation/router.py",
+      "app/modules/prospect_intelligence/router.py",
+      "app/modules/recommendation/router.py",
+      "app/modules/revenue_autopilot/router.py",
+      "app/modules/revenue_intelligence/router.py",
+      "app/modules/revenue_intelligence/router_b09.py",
+      "app/modules/sales_action/router.py",
+      "app/modules/sales_pipeline/router.py",
+      "app/modules/security/router.py",
+      "app/modules/workflow/router.py",
+      "app/modules/metrics/metrics_controller.py",
+      "app/modules/webhooks/controller/webhook_controller.py",
+      "app/modules/timeline/controller/timeline_controller.py",
+      "app/modules/telemetry/controller/telemetry_controller.py",
+      "app/modules/system_health/controller/health_controller.py",
+      "app/modules/settings/controller/settings_controller.py",
+      "app/modules/security/controller/security_controller.py",
+      "app/modules/search_history/controller/search_history_controller.py",
+      "app/modules/search/controller/search_controller.py",
+      "app/modules/saved_searches/controller/saved_search_controller.py",
+      "app/modules/notifications/controller/notification_controller.py",
+      "app/modules/lead_acquisition/controller/acquisition_controller.py",
+      "app/modules/lead_acquisition/controller/public_capture_controller.py",
+      "app/modules/leads/controller/lead_controller.py",
+      "app/modules/integrations/controller/integration_controller.py",
+      "app/modules/ingestion/controller/ingestion_controller.py",
+      "app/modules/incident/controller/incident_controller.py",
+      "app/modules/health/controller/health_controller.py",
+      "app/modules/feature_flags/controller/feature_flag_controller.py",
+      "app/modules/event_history/controller/event_history_controller.py",
+      "app/modules/diagnostics/controller/diagnostics_controller.py",
+      "app/modules/deals/controller/deal_controller.py",
+      "app/modules/crm/controller/crm_controller.py",
+      "app/modules/audit/controller/audit_controller.py",
+      "app/modules/api_keys/controller/api_key_controller.py",
+      "app/modules/alerts/controller/alert_controller.py",
+      "app/modules/ai_agent/workforce/controller.py"
+    ],
+    "unmounted": []
+  },
+  "duplicate_logic": [
+    {
+      "category": "Property Recommendation",
+      "canonical": "app/modules/property_recommendation (Part 21.3)",
+      "rationale": "Part 21.3 is the comprehensive, active, vectorized property matching engine with deep preferences and budget bounds, whereas recommendation (Vol 2 Part 7) is an older heuristic stub.",
+      "candidates": [
+        {
+          "name": "recommendation (legacy Vol 2 Part 7)",
+          "path": "apps/api/app/modules/recommendation",
+          "files": 13,
+          "loc": 1612
+        },
+        {
+          "name": "property_recommendation (Part 21.3)",
+          "path": "apps/api/app/modules/property_recommendation",
+          "files": 16,
+          "loc": 4598
+        }
+      ]
+    },
+    {
+      "category": "Revenue Intelligence & Autopilot",
+      "canonical": "app/modules/revenue_intelligence (Part 11) & app/modules/revenue_autopilot (Part 35)",
+      "rationale": "revenue_autopilot provides actionable deal risk and autopilot tasks, while revenue_intelligence provides high-level aggregation. autonomous_loop (Part 21.8) handles the event loop.",
+      "candidates": [
+        {
+          "name": "revenue_autopilot (Part 35)",
+          "path": "apps/api/app/modules/revenue_autopilot",
+          "files": 7,
+          "loc": 2490
+        },
+        {
+          "name": "revenue_intelligence (Part 11)",
+          "path": "apps/api/app/modules/revenue_intelligence",
+          "files": 7,
+          "loc": 5590
+        },
+        {
+          "name": "autonomous_loop (Part 21.8)",
+          "path": "apps/api/app/modules/autonomous_loop",
+          "files": 31,
+          "loc": 12650
+        }
+      ]
+    },
+    {
+      "category": "Communication & Messaging",
+      "canonical": "app/modules/communication (Vol 2 Part 6)",
+      "rationale": "app/modules/communication contains the multi-channel ChannelManager (WhatsApp Cloud, SMS, Telegram, Webchat, Email) with clean provider abstraction. Legacy app/routers/whatsapp.py and conversations.py are unversioned single-purpose routers.",
+      "candidates": [
+        {
+          "name": "communication (Vol 2 Part 6 / Omnichannel)",
+          "path": "apps/api/app/modules/communication",
+          "files": 44,
+          "loc": 8769
+        },
+        {
+          "name": "whatsapp (legacy router)",
+          "path": "apps/api/app/routers/whatsapp.py",
+          "files": 1,
+          "loc": 195
+        },
+        {
+          "name": "conversations (legacy router)",
+          "path": "apps/api/app/routers/conversations.py",
+          "files": 1,
+          "loc": 43
+        },
+        {
+          "name": "presentation communication",
+          "path": "apps/api/app/presentation/api/v1/communication.py",
+          "files": 1,
+          "loc": 129
+        }
+      ]
+    },
+    {
+      "category": "Lead Scoring & Qualification",
+      "canonical": "app/modules/lead_qualification (Part 21.4)",
+      "rationale": "lead_qualification implements rigorous BANT/CHAMP frameworks and stage transitions. app/routers/scoring.py is a simple 5-rule static scoring heuristic from the early prototype.",
+      "candidates": [
+        {
+          "name": "scoring (legacy router)",
+          "path": "apps/api/app/routers/scoring.py",
+          "files": 1,
+          "loc": 49
+        },
+        {
+          "name": "lead_qualification (Part 21.4)",
+          "path": "apps/api/app/modules/lead_qualification",
+          "files": 11,
+          "loc": 4547
+        },
+        {
+          "name": "lead_intelligence (Vol 2 Part 4)",
+          "path": "apps/api/app/modules/lead_intelligence",
+          "files": 21,
+          "loc": 1684
+        }
+      ]
+    },
+    {
+      "category": "Leads CRUD & Management",
+      "canonical": "app/modules/leads (app.modules.leads.router)",
+      "rationale": "app.modules.leads.router contains the full CRM CRUD with pipeline stage transitions, activities, and DB integration tested by test_leads.py. hex_leads and clean_leads are DDD/Clean Architecture adapter experiments.",
+      "candidates": [
+        {
+          "name": "leads_router (canonical app.modules.leads.router)",
+          "path": "apps/api/app/modules/leads/router.py",
+          "files": 1,
+          "loc": 181
+        },
+        {
+          "name": "clean_leads_v1 (app.presentation.api.v1.leads)",
+          "path": "apps/api/app/presentation/api/v1/leads.py",
+          "files": 1,
+          "loc": 65
+        },
+        {
+          "name": "hex_leads_v1 (app.modules.leads.controller.lead_controller)",
+          "path": "apps/api/app/modules/leads/controller/lead_controller.py",
+          "files": 1,
+          "loc": 145
+        }
+      ]
+    }
+  ],
+  "alembic": {
+    "heads": "0058_explicit_schema_defaults (head)",
+    "current_db": "0051_add_leads_org_deleted_created_index",
+    "total_migration_files": 51,
+    "orm_tables_count": 410,
+    "is_linear": true,
+    "migrations_ahead_of_db": 0
+  },
+  "celery": {
+    "registered_runtime_tasks": 9,
+    "discovered_task_definitions": 51,
+    "discovered_task_files": 25,
+    "discovered_task_sample": [
+      "celery_worker.async_qualify_lead_task",
+      "followup_tasks.send_follow_up",
+      "followup_tasks.check_and_schedule_followups",
+      "followup_tasks.evaluate_followups",
+      "followup_tasks.escalate_stale_lead",
+      "followup_tasks.process_followup_rule",
+      "followup_tasks.send_daily_briefing",
+      "onboarding_tasks.cleanup_expired_demo_sessions_task",
+      "onboarding_tasks.calculate_activation_snapshot_task",
+      "queue_workers.process_webhook_event"
+    ],
+    "beat_schedule_count": 29,
+    "beat_schedule": [
+      {
+        "name": "dispatch-domain-event-outbox",
+        "task": "domain_events.dispatch_outbox",
+        "schedule": "10.0"
+      },
+      {
+        "name": "check-hourly-followups",
+        "task": "app.tasks.followup_tasks.check_and_schedule_followups",
+        "schedule": "<crontab: 0 * * * * (m/h/dM/MY/d)>"
+      },
+      {
+        "name": "evaluate-followups-periodic",
+        "task": "app.tasks.followup_tasks.evaluate_followups",
+        "schedule": "<crontab: */5 * * * * (m/h/dM/MY/d)>"
+      },
+      {
+        "name": "escalate-stale-leads-periodic",
+        "task": "app.tasks.followup_tasks.escalate_stale_lead",
+        "schedule": "<crontab: */10 * * * * (m/h/dM/MY/d)>"
+      },
+      {
+        "name": "send-daily-followup-briefing",
+        "task": "app.tasks.followup_tasks.send_daily_briefing",
+        "schedule": "<crontab: 0 7 * * * (m/h/dM/MY/d)>"
+      },
+      {
+        "name": "expire-stale-knowledge",
+        "task": "app.modules.knowledge.workers.knowledge_tasks.expire_stale_knowledge",
+        "schedule": "<crontab: 0 */6 * * * (m/h/dM/MY/d)>"
+      },
+      {
+        "name": "dispatch-due-calendar-reminders",
+        "task": "app.modules.calendar.workers.calendar_tasks.process_due_reminders_task",
+        "schedule": "<crontab: */5 * * * * (m/h/dM/MY/d)>"
+      },
+      {
+        "name": "cleanup-expired-booking-holds",
+        "task": "app.modules.calendar.workers.calendar_tasks.cleanup_expired_holds_task",
+        "schedule": "<crontab: */5 * * * * (m/h/dM/MY/d)>"
+      },
+      {
+        "name": "reconcile-calendar-conflicts",
+        "task": "app.modules.calendar.workers.calendar_tasks.reconcile_calendar_conflicts_task",
+        "schedule": "<crontab: */15 * * * * (m/h/dM/MY/d)>"
+      },
+      {
+        "name": "monitor-sla-breaches",
+        "task": "app.modules.crm_intelligence.workers.intelligence_tasks.monitor_sla_breaches_task",
+        "schedule": "<crontab: */2 * * * * (m/h/dM/MY/d)>"
+      },
+      {
+        "name": "evaluate-lead-health-and-decay",
+        "task": "app.modules.crm_intelligence.workers.intelligence_tasks.evaluate_lead_health_and_decay_task",
+        "schedule": "<crontab: */10 * * * * (m/h/dM/MY/d)>"
+      },
+      {
+        "name": "calculate-agent-workload",
+        "task": "app.modules.crm_intelligence.workers.intelligence_tasks.calculate_agent_workload_task",
+        "schedule": "<crontab: */15 * * * * (m/h/dM/MY/d)>"
+      },
+      {
+        "name": "evaluate-pipeline-stagnation",
+        "task": "app.modules.crm_intelligence.workers.intelligence_tasks.evaluate_pipeline_stagnation_task",
+        "schedule": "<crontab: */30 * * * * (m/h/dM/MY/d)>"
+      },
+      {
+        "name": "detect-crm-anomalies",
+        "task": "app.modules.crm_intelligence.workers.intelligence_tasks.detect_crm_anomalies_task",
+        "schedule": "<crontab: 0 * * * * (m/h/dM/MY/d)>"
+      },
+      {
+        "name": "generate-daily-briefs",
+        "task": "app.modules.crm_intelligence.workers.intelligence_tasks.generate_daily_briefs_task",
+        "schedule": "<crontab: 0 7 * * * (m/h/dM/MY/d)>"
+      },
+      {
+        "name": "refresh-active-lead-predictions",
+        "task": "app.modules.predictive.workers.predictive_tasks.refresh_active_lead_predictions",
+        "schedule": "<crontab: */15 * * * * (m/h/dM/MY/d)>"
+      },
+      {
+        "name": "recalculate-pipeline-revenue-forecasts",
+        "task": "app.modules.predictive.workers.predictive_tasks.recalculate_pipeline_revenue_forecasts",
+        "schedule": "<crontab: */30 * * * * (m/h/dM/MY/d)>"
+      },
+      {
+        "name": "monitor-prediction-drift",
+        "task": "app.modules.predictive.workers.predictive_tasks.monitor_prediction_drift",
+        "schedule": "<crontab: 0 * * * * (m/h/dM/MY/d)>"
+      },
+      {
+        "name": "process-due-workflow-waits",
+        "task": "app.modules.workflow.workers.workflow_tasks.process_due_workflow_waits_task",
+        "schedule": "<crontab: * * * * * (m/h/dM/MY/d)>"
+      },
+      {
+        "name": "evaluate-memory-decay",
+        "task": "app.modules.memory.workers.memory_tasks.evaluate_memory_decay_task",
+        "schedule": "<crontab: 0 3 * * * (m/h/dM/MY/d)>"
+      },
+      {
+        "name": "autonomous-loop-inactive-lead-scan",
+        "task": "autonomous_loop.evaluate_inactive_leads",
+        "schedule": "<crontab: */5 * * * * (m/h/dM/MY/d)>"
+      },
+      {
+        "name": "autonomous-loop-retry-failed",
+        "task": "autonomous_loop.retry_failed_events",
+        "schedule": "<crontab: */2 * * * * (m/h/dM/MY/d)>"
+      },
+      {
+        "name": "scan-revenue-opportunities",
+        "task": "app.modules.revenue_autopilot.tasks.scan_all_tenants_revenue_opportunities_task",
+        "schedule": "<crontab: */10 * * * * (m/h/dM/MY/d)>"
+      },
+      {
+        "name": "expire-stale-revenue-opportunities",
+        "task": "app.modules.revenue_autopilot.tasks.expire_stale_opportunities_task",
+        "schedule": "<crontab: 0 * * * * (m/h/dM/MY/d)>"
+      },
+      {
+        "name": "dispatch-due-followup-executions",
+        "task": "follow_up.dispatch_due_executions",
+        "schedule": "<crontab: */5 * * * * (m/h/dM/MY/d)>"
+      },
+      {
+        "name": "nightly-revenue-learning-cycle",
+        "task": "intelligence.run_nightly_learning_cycle",
+        "schedule": "<crontab: 0 2 * * * (m/h/dM/MY/d)>"
+      },
+      {
+        "name": "daily-data-quality-scan",
+        "task": "intelligence.run_data_quality_scan",
+        "schedule": "<crontab: 0 3 * * * (m/h/dM/MY/d)>"
+      },
+      {
+        "name": "advance-policy-rollouts",
+        "task": "intelligence.advance_policy_rollouts",
+        "schedule": "<crontab: 30 * * * * (m/h/dM/MY/d)>"
+      },
+      {
+        "name": "generate-daily-pilot-snapshots",
+        "task": "autonomous_loop.generate_daily_pilot_snapshots",
+        "schedule": "<crontab: 30 0 * * * (m/h/dM/MY/d)>"
+      }
+    ],
+    "queue_count": 51
+  },
+  "frontend": {
+    "total_frontend_routes": 58,
+    "routes_with_api": 49,
+    "routes_with_mock": 0,
+    "routes_with_magic_numbers": 8,
+    "routes": [
+      {
+        "route": "admin/page.tsx",
+        "has_api_integration": false,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      },
+      {
+        "route": "api/contact/route.ts",
+        "has_api_integration": true,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      },
+      {
+        "route": "auth/callback/page.tsx",
+        "has_api_integration": true,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      },
+      {
+        "route": "dashboard/analytics/executive/page.tsx",
+        "has_api_integration": true,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      },
+      {
+        "route": "dashboard/analytics/page.tsx",
+        "has_api_integration": true,
+        "has_mock_data": false,
+        "magic_metric_count": 1,
+        "magic_metric_sample": [
+          "100%"
+        ]
+      },
+      {
+        "route": "dashboard/analytics/predictions/page.tsx",
+        "has_api_integration": false,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      },
+      {
+        "route": "dashboard/automations/page.tsx",
+        "has_api_integration": true,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      },
+      {
+        "route": "dashboard/autopilot/page.tsx",
+        "has_api_integration": false,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      },
+      {
+        "route": "dashboard/calendar/page.tsx",
+        "has_api_integration": true,
+        "has_mock_data": false,
+        "magic_metric_count": 2,
+        "magic_metric_sample": [
+          "100%",
+          "100%"
+        ]
+      },
+      {
+        "route": "dashboard/crm/activities/page.tsx",
+        "has_api_integration": true,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      },
+      {
+        "route": "dashboard/crm/customers/[id]/page.tsx",
+        "has_api_integration": true,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      },
+      {
+        "route": "dashboard/crm/customers/page.tsx",
+        "has_api_integration": true,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      },
+      {
+        "route": "dashboard/crm/leads/page.tsx",
+        "has_api_integration": true,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      },
+      {
+        "route": "dashboard/crm/page.tsx",
+        "has_api_integration": true,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      },
+      {
+        "route": "dashboard/crm/pipeline/page.tsx",
+        "has_api_integration": true,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      },
+      {
+        "route": "dashboard/crm/tasks/page.tsx",
+        "has_api_integration": true,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      },
+      {
+        "route": "dashboard/deals/page.tsx",
+        "has_api_integration": true,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      },
+      {
+        "route": "dashboard/follow-ups/page.tsx",
+        "has_api_integration": true,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      },
+      {
+        "route": "dashboard/inbox/page.tsx",
+        "has_api_integration": true,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      },
+      {
+        "route": "dashboard/intelligence/page.tsx",
+        "has_api_integration": true,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      },
+      {
+        "route": "dashboard/inventory/page.tsx",
+        "has_api_integration": true,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      },
+      {
+        "route": "dashboard/lead-capture/events/page.tsx",
+        "has_api_integration": true,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      },
+      {
+        "route": "dashboard/lead-capture/forms/page.tsx",
+        "has_api_integration": true,
+        "has_mock_data": false,
+        "magic_metric_count": 2,
+        "magic_metric_sample": [
+          "100%",
+          "540"
+        ]
+      },
+      {
+        "route": "dashboard/lead-capture/import/page.tsx",
+        "has_api_integration": true,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      },
+      {
+        "route": "dashboard/lead-capture/page.tsx",
+        "has_api_integration": true,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      },
+      {
+        "route": "dashboard/lead-capture/sources/page.tsx",
+        "has_api_integration": true,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      },
+      {
+        "route": "dashboard/leads/page.tsx",
+        "has_api_integration": true,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      },
+      {
+        "route": "dashboard/marketing/assets/page.tsx",
+        "has_api_integration": true,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      },
+      {
+        "route": "dashboard/marketing/campaigns/page.tsx",
+        "has_api_integration": true,
+        "has_mock_data": false,
+        "magic_metric_count": 2,
+        "magic_metric_sample": [
+          "50000",
+          "50000"
+        ]
+      },
+      {
+        "route": "dashboard/marketing/landing-pages/page.tsx",
+        "has_api_integration": true,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      },
+      {
+        "route": "dashboard/marketing/launches/page.tsx",
+        "has_api_integration": true,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      },
+      {
+        "route": "dashboard/marketing/listings/page.tsx",
+        "has_api_integration": true,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      },
+      {
+        "route": "dashboard/marketing/page.tsx",
+        "has_api_integration": true,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      },
+      {
+        "route": "dashboard/matching/page.tsx",
+        "has_api_integration": true,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      },
+      {
+        "route": "dashboard/page.tsx",
+        "has_api_integration": true,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      },
+      {
+        "route": "dashboard/partners/page.tsx",
+        "has_api_integration": true,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      },
+      {
+        "route": "dashboard/performance/page.tsx",
+        "has_api_integration": false,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      },
+      {
+        "route": "dashboard/pipeline/page.tsx",
+        "has_api_integration": true,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      },
+      {
+        "route": "dashboard/properties/page.tsx",
+        "has_api_integration": true,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      },
+      {
+        "route": "dashboard/revenue-intelligence/page.tsx",
+        "has_api_integration": true,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      },
+      {
+        "route": "dashboard/settings/page.tsx",
+        "has_api_integration": true,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      },
+      {
+        "route": "dashboard/tasks/page.tsx",
+        "has_api_integration": true,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      },
+      {
+        "route": "invite/accept/page.tsx",
+        "has_api_integration": true,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      },
+      {
+        "route": "knowledge/page.tsx",
+        "has_api_integration": true,
+        "has_mock_data": false,
+        "magic_metric_count": 2,
+        "magic_metric_sample": [
+          "100%",
+          "100%"
+        ]
+      },
+      {
+        "route": "leads/[id]/page.tsx",
+        "has_api_integration": true,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      },
+      {
+        "route": "login/page.tsx",
+        "has_api_integration": true,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      },
+      {
+        "route": "mobile/page.tsx",
+        "has_api_integration": false,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      },
+      {
+        "route": "onboarding/page.tsx",
+        "has_api_integration": true,
+        "has_mock_data": false,
+        "magic_metric_count": 2,
+        "magic_metric_sample": [
+          "15000000",
+          "15000000"
+        ]
+      },
+      {
+        "route": "operations/page.tsx",
+        "has_api_integration": false,
+        "has_mock_data": false,
+        "magic_metric_count": 1,
+        "magic_metric_sample": [
+          "15%"
+        ]
+      },
+      {
+        "route": "page.tsx",
+        "has_api_integration": false,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      },
+      {
+        "route": "portal/[org]/chat/page.tsx",
+        "has_api_integration": true,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      },
+      {
+        "route": "portal/[org]/property/[id]/page.tsx",
+        "has_api_integration": true,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      },
+      {
+        "route": "portal/page.tsx",
+        "has_api_integration": true,
+        "has_mock_data": false,
+        "magic_metric_count": 1,
+        "magic_metric_sample": [
+          "787500"
+        ]
+      },
+      {
+        "route": "register/page.tsx",
+        "has_api_integration": true,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      },
+      {
+        "route": "settings/billing/page.tsx",
+        "has_api_integration": true,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      },
+      {
+        "route": "settings/page.tsx",
+        "has_api_integration": true,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      },
+      {
+        "route": "settings/security/page.tsx",
+        "has_api_integration": false,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      },
+      {
+        "route": "simulator/page.tsx",
+        "has_api_integration": false,
+        "has_mock_data": false,
+        "magic_metric_count": 0,
+        "magic_metric_sample": []
+      }
+    ]
+  }
+}

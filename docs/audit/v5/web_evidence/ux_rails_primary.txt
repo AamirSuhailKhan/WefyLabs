@@ -1,0 +1,349 @@
+Stripe global availability (https://stripe.com/global)
+citeturn60view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://stripe.com/global","lineno":null}); Total lines: 588
+L0: #
+L1: 
+L2:   * Products
+L3:   * Solutions
+L4:   * Developers
+L5:   * Resources
+L6:   * 【0†Pricing】
+L7:   * 【1†Guide me】
+L8: 
+L9: 【2†Contact sales 】
+L10: 
+L11: Back
+L12: 
+L13:   * Products
+L14: 
+L15:   * Solutions
+L16: 
+L17:   * Developers
+L18: 
+L19:   * Resources
+L20: 
+L21:   * 【0†Pricing】
+L22:   * Not sure where to start?
+L23: 
+L24: 【1†Get recommendations Tell us about your business】 【3†See all products Explore our full product catalog】
+L25: # Payments
+L26: 
+L27:   * 【4†Payments   Online payments】
+L28:   * 【5†Managed Payments   Merchant of record solution】
+L29:   * 【6†Payment links   No-code payments】
+L30:   * 【7†Checkout   Prebuilt payment UIs】
+L31:   * 【8†Elements   Flexible UI components】
+L32:   * 【9†Payment methods   Access to 125+】
+L33:   * 【10†Terminal   In-person payments】
+L34:   * 【11†Authorization Boost   Acceptance optimizations】
+L35:   * 【12†Link   Accelerated checkout】
+L36:   * 【13†Financial Connections   Linked financial account data】
+L37: # Revenue
+L38: 
+L39:   * 【14†Billing   Recurring revenue】
+L40:   * 【15†Metronome   Usage-based billing】
+L41:   * 【16†Subscriptions   Subscription management】
+L42:   * 【17†Invoicing   One-time or recurring】
+L43:   * 【18†Tax   Sales tax & VAT automation】
+L44:   * 【19†Revenue Recognition   Accounting automation】
+L45:   * 【20†Stripe Sigma   Custom reports】
+L46:   * 【21†Data Pipeline   Data sync】
+L47: # Money management
+L48: 
+L49:   * 【22†Treasury   Business finances】
+L50:   * 【23†Global Payouts   Payouts to third parties】
+L51:   * 【24†Capital   Business financing】
+L52:   * 【25†Crypto   Wallet, stablecoin issuing, and card infrastructure】
+L53:   * 【26†Crypto Onramp   Embeddable crypto purchases】
+L54: 
+L55: # Embedded Finance
+L56: 
+L57:   * 【27†Connect   Payments for platforms】
+L58:   * 【28†Capital for platforms   Customer financing】
+L59:   * 【29†Treasury for platforms   Embedded financial services】
+L60:   * 【30†Issuing   Physical and virtual cards】
+L61: # More
+L62: 
+L63:   * 【31†Product roadmap   See what’s ahead】
+L64:   * 【32†Radar   Fraud prevention】
+L65:   * 【33†Atlas   Startup incorporation】
+L66:   * 【34†Climate   Carbon removal】
+L67:   * 【35†Identity   Online identity verification】
+L68: 
+L69: Stripe Sessions 2026 See how Stripe is building the economic infrastructure for AI.
+L70: 
+L71: 【36†Watch now 】
+L72: 
+L73: 【37†Image: Sessions Background†images.stripeassets.com】
+L74: 
+L75: By stage
+L76: 
+L77:   * 【38†Enterprises  】
+L78:   * 【39†Startups  】
+L79: By use case
+L80:   * 【40†Agentic commerce  】
+L81:   * 【25†Crypto  】
+L82:   * 【41†Ecommerce  】
+L83:   * 【42†Embedded finance  】
+L84:   * 【43†Finance automation  】
+L85:   * 【44†Global businesses  】
+L86:   * 【45†In-app payments  】
+L87:   * 【46†Marketplaces  】
+L88:   * 【47†Money management  】
+L89:   * 【48†Platforms  】
+L90:   * 【49†SaaS  】
+L91: By industry
+L92:   * 【50†AI companies  】
+L93:   * 【51†Creator economy  】
+L94:   * 【52†Fintech  】
+L95:   * 【53†Gaming  】
+L96:   * 【54†Hospitality, travel, and leisure  】
+L97:   * 【55†Insurance  】
+L98:   * 【56†Media and entertainment  】
+L99:   * 【57†Nonprofits  】
+L100:   * 【58†Professional services  】
+L101:   * 【59†Retail  】
+L102: Ecosystem
+L103: 
+L104:   * 【60†Partners  】
+L105:   * 【61†Stripe App Marketplace  †marketplace.stripe.com】
+L106: 
+L107: Documentation
+L108:   * 【62†Stripe docs  †docs.stripe.com】
+L109:   * 【63†API reference  †docs.stripe.com】
+L110:   * 【64†Libraries and SDKs  †docs.stripe.com】
+L111:   * 【65†Stripe Apps  †docs.stripe.com】
+L112: Guides
+--------------------------------------------------------------------------------
+About International Payments - Razorpay (https://razorpay.com/docs/payments/international-payments/ ; rewritten summary of https://razorpay.com/docs/payments/international-payments)
+citeturn60view1 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://razorpay.com/docs/payments/international-payments/","lineno":null}); Redirected to URL: https://razorpay.com/docs/payments/international-payments; Total lines: 438
+L0: > ## Documentation Index
+L1: >
+L2: > Fetch the complete documentation index at: 【0†/docs/llms.txt】
+L3: >
+L4: > Use this file to discover all available pages before exploring further.
+L5: 
+L6: 【1†Skip to main content】
+L7: 
+L8: 【2†Razorpay home page】
+L9: 
+L10: Search...
+L11: 
+L12: Navigation
+L13: 
+L14: International Payments
+L15: 
+L16: About International Payments
+L17: 
+L18: 【3†Home】【4†Payments】【5†Engage】【6†POS】【7†Banking Plus】【8†Payroll】【9†Partners】【10†API Reference】【11†Developer Tools】
+L19: 
+L20:   * 【4†Razorpay Payments Suite】
+L21: 
+L22:   * 【12†Razorpay Reviews】
+L23: 
+L24:   * 【13†Collect Reviews】
+L25:   * 【14†Quickstart Guide】
+L26: 
+L27:   * Solutions by Industry
+L28: 
+L29:   * Sign Up
+L30: 
+L31:   * Dashboard
+L32: 
+L33:   * Customers
+L34: 
+L35:   * Orders
+L36: 
+L37:   * Payments
+L38: 
+L39:   * International Payments
+L40: 
+L41:     * International Businesses
+L42: 
+L43:     * Domestic Businesses
+L44:     * 【15†Support for Non-3D Secure Transactions】
+L45:     * 【16†Payments Above Transaction Limit】
+L46:     * 【17†Superior Plan】
+L47:     * 【18†Visa MERP】
+L48:     * 【19†Address Verification System】
+L49:     * 【20†Glossary】
+L50:     * 【21†Frequently Asked Questions (FAQs)】
+L51:     * 【22†India Billing API - Integration Guide for Stripe Merchants】
+L52: 
+L53:   * Payment Methods
+L54: 
+L55:   * Settlements
+L56: 
+L57:   * Refunds
+L58: 
+L59:   * Disputes
+L60: 
+L61:   * Payment Gateway
+L62: 
+L63:   * Ecommerce Plugins
+L64: 
+L65:   * Widgets
+L66: 
+L67:   * Magic Checkout
+L68: 
+L69:   * Razorpay - Payments on WhatsApp
+L70:   * Payment Links
+L71: 
+L72:   * Payment Button
+L73: 
+L74:   * Payment Pages
+L75: 
+L76:   * Webstore
+L77: 
+L78:   * Invoices
+L79: 
+L80:   * QR Codes
+L81: 
+L82:   * Offers
+L83: 
+L84:   * EMI²
+L85: 
+L86:   * Subscriptions
+L87: 
+L88:   * Smart Collect
+L89: 
+L90:   * Optimizer
+L91: 
+L92:   * Route
+L93: 
+L94:   * Third-Party Validation
+L95: 
+L96:   * Payments Mobile App
+L97: 
+L98:   * 【23†Payments Changelog】
+L99: 
+L100:   * 【24†Glossary】
+L101: 
+L102: International Payments
+L103: # About International Payments
+L104: 
+L105: Accept payments in international currencies, through international bank accounts and/or payments via cards issued by foreign banks. Check the list of supported purpose codes and currencies.
+L106: 
+L107: Copy page Copy page
+L108: 
+L109: Available in🇮🇳 India🇲🇾 Malaysia🇸🇬 Singapore🇺🇸 United States
+L110: ## International Payments Changelog
+L111: 
+L112: Discover new features, updates and deprecations related to Razorpay International Payments (since Jan 2024).
+L113: 
+L114: You can accept payments from your customers in more than 160+ foreign currencies using our Payment Gateway and other products such as Payment Pages, Payment Button, Payment Links and Invoices. Razorpay supports 【25†3D Secure 2.0】 for international cards.
+L115: 
+L116: ## List of Purpose Codes
+L117: 
+L118: Download the list of transaction purpose codes.
+L119: ## Supported Products
+L120: 
+L121: List of products available for international payments.
+L122: 
+L123: ## Supported Currencies
+L124: 
+L125: List of supported currencies for international payments.
+L126: 
+L127: ##
+L128: 
+L129: 【26†​】
+L130: 
+L131: Get Started
+L132: 
+L133: Check these steps to accept international payments from 【27†Indian Businesses】 and 【28†International Businesses】.
+L134: ###
+L135: 
+L136: 【27†​】
+L137: 
+L138: Indian Businesses
+L139: 
+L140: Indian businesses can easily activate international payment methods to expand their global reach.
+L141: 
+L142: New Razorpay User
+L143: 
+L144: If you are a new user, you will need to complete the following steps displayed on the onboarding screens to activate international payment methods.
+--------------------------------------------------------------------------------
+How to Meet WCAG (Quickref Reference) (https://www.w3.org/WAI/WCAG22/quickref/)
+citeturn60view2 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://www.w3.org/WAI/WCAG22/quickref/","lineno":null}); Total lines: 2859
+L0: # How to Meet WCAG (Web Content Accessibility Guidelines) (Quick Reference)
+L1: 
+L2: A customizable quick reference to Web Content Accessibility Guidelines (WCAG) 2 requirements (success criteria) and techniques. Show Hide About & How to Use
+L3: 
+L4: About
+L5: 
+L6: This tool provides a customizable view of WCAG 2 resources:
+L7: 
+L8:   * Web Content Accessibility Guidelines web standard — 【0†WCAG 2.2】, 【1†WCAG 2.1】, 【2†WCAG 2.0】
+L9:   * Techniques for WCAG 2 implementation guidance
+L10:   * Understanding WCAG 2 supporting information
+L11: Background on these resources is provided in the 【3†WCAG Overview】 and 【4†The WCAG 2 documents】. For important information about techniques, see 【5†Understanding Techniques for WCAG Success Criteria】.
+L12: 
+L13: How to Use
+L14: 
+L15: Select the “Filter” tab in the main menu to customize:
+L16: 
+L17:   * Tags: Shows only success criteria associated with the selected tags.
+L18: 
+L19:   * Levels: Shows only success criteria for the selected levels.
+L20: 
+L21:   * Technologies: Shows only techniques for the selected technologies.
+L22:   * Techniques: Shows only the types of techniques and/or failures selected.
+L23: 
+L24: The Share this view button provides a link to this tool with the filters you have set. The SHARE buttons provide links to individual success criteria.
+L25: 
+L26:   * Hide
+L27:   * 【6†Contents】
+L28:   * 【7†Filter】
+L29:   * 【8†1. Perceivable】
+L30:     * 【9†1.1 Text Alternatives】
+L31:       * 【10†1.1.1 Non-text Content】
+L32:     * 【11†1.2 Time-based Media】
+L33:       * 【12†1.2.1 Audio-only and Video-only (Prerecorded)】
+L34:       * 【13†1.2.2 Captions (Prerecorded)】
+L35:       * 【14†1.2.3 Audio Description or Media Alternative (Prerecorded)】
+L36:       * 【15†1.2.4 Captions (Live)】
+L37:       * 【16†1.2.5 Audio Description (Prerecorded)】
+L38:       * 【17†1.2.6 Sign Language (Prerecorded)】
+L39:       * 【18†1.2.7 Extended Audio Description (Prerecorded)】
+L40:       * 【19†1.2.8 Media Alternative (Prerecorded)】
+L41:       * 【20†1.2.9 Audio-only (Live)】
+L42:     * 【21†1.3 Adaptable】
+L43:       * 【22†1.3.1 Info and Relationships】
+L44:       * 【23†1.3.2 Meaningful Sequence】
+L45:       * 【24†1.3.3 Sensory Characteristics】
+L46:       * 【25†1.3.4 Orientation】
+L47:       * 【26†1.3.5 Identify Input Purpose】
+L48:       * 【27†1.3.6 Identify Purpose】
+L49:     * 【28†1.4 Distinguishable】
+L50:       * 【29†1.4.1 Use of Color】
+L51:       * 【30†1.4.2 Audio Control】
+L52:       * 【31†1.4.3 Contrast (Minimum)】
+L53:       * 【32†1.4.4 Resize Text】
+L54:       * 【33†1.4.5 Images of Text】
+L55:       * 【34†1.4.6 Contrast (Enhanced)】
+L56:       * 【35†1.4.7 Low or No Background Audio】
+L57:       * 【36†1.4.8 Visual Presentation】
+L58:       * 【37†1.4.9 Images of Text (No Exception)】
+L59:       * 【38†1.4.10 Reflow】
+L60:       * 【39†1.4.11 Non-text Contrast】
+L61:       * 【40†1.4.12 Text Spacing】
+L62:       * 【41†1.4.13 Content on Hover or Focus】
+L63:   * 【42†2. Operable】
+L64:     * 【43†2.1 Keyboard Accessible】
+L65:       * 【44†2.1.1 Keyboard】
+L66:       * 【45†2.1.2 No Keyboard Trap】
+L67:       * 【46†2.1.3 Keyboard (No Exception)】
+L68:       * 【47†2.1.4 Character Key Shortcuts】
+L69:     * 【48†2.2 Enough Time】
+L70:       * 【49†2.2.1 Timing Adjustable】
+L71:       * 【50†2.2.2 Pause, Stop, Hide】
+L72:       * 【51†2.2.3 No Timing】
+L73:       * 【52†2.2.4 Interruptions】
+L74:       * 【53†2.2.5 Re-authenticating】
+L75:       * 【54†2.2.6 Timeouts】
+--------------------------------------------------------------------------------
+www.pdpc.gov.sg (https://www.pdpc.gov.sg/-/media/Files/PDPC/PDF-Files/Sector-Specific-Advisory/real-estate.pdf)
+citeturn60view3 [wordlim: 200] Crawled: yesterday; Content type: text/html; Source: open({"ref_id":"https://www.pdpc.gov.sg/-/media/Files/PDPC/PDF-Files/Sector-Specific-Advisory/real-estate.pdf","lineno":null}); Total lines: 3
+L0: # JavaScript is disabled
+L1: 
+L2: In order to continue, we need to verify that you're not a robot. This requires JavaScript. Enable JavaScript and then reload the page.
+

@@ -1,0 +1,214 @@
+RESO Web API | RESO - Real Estate Standards Organization (https://www.reso.org/reso-web-api/)
+citeturn56search0 [wordlim: 200] Published: 10.8 years ago; Crawled: 6 days ago; Companies are moving away from older, deprecated data transports like the Real Estate Transaction Standard (RETS) and transitioning to the RESO Web API for its superior technology benefits. ... They also see much higher standardization of data via RESO’s certification standards for Data Dictionary on the Web API. ... RESO does not provide MLS real estate data.
+  * Data Dictionary 1.7 Specification
+  * Data Dictionary 1.7 Ratified Spreadsheet
+  * Data Dictionary Representation in the Web API
+  * RESO Commander Testing Tool
+  * Common Schema Reference Metadata (Web API Core 1.0.2+, DD 1.7)
+
+## Common Questions
+
+Why Web API Instead of RETS?
+RETS is an older standard that is proprietary to the real estate industry. It has been deprecated and is no longer supported by RESO because the industry needs to move to a more well-known technology standard.
+
+Can I get data from RESO through the Web API?
+RESO does not provide MLS real estate data. RESO creates data standards. Other organizations build technology based upon those standards. Data requests should be made to MLSs. MLSs owned and operated by REALTOR® associations are required by the National Association of REALTORS® to have production-level access available to their data via Web API.
+--------------------------------------------------------------------------------
+Terms of Use - Data & APIs (https://www.zillowgroup.com/developers/terms/)
+citeturn56search1 [wordlim: 200] Crawled: today; If you are approved by Zillow for use of the Zillow API, and subject to these Terms of Use, you may access the components of the Zillow API for which you have received approval, implement such Zillow API components on your Site(s), and distribute the corresponding Zillow Data to consumers for their personal use without charge on your Site(s), all in accordance with the Zillow API Network Branding and Display Requirements. ...   * If you become aware that any user of your implementation is in material breach of these API Terms of Use, any provisions you are required to offer under these API Terms of Use, or the terms of Zillow Terms of Use linked pursuant to Section 3 and the Zillow API Network Branding and Display Requirements (the “Applicable Terms”), then you agree to notify Zillow promptly of such breach by e-mail to APINetwork@zillow.com , and to take prompt commercially reasonable corrective action at your expense to remedy such breach.
+
+# Terms of Use
+
+This document sets forth the terms on which Zillow makes the Zillow API (as defined below) available for use by approved licensees on websites and other properties approved by Zillow (each, individually, a “Site”, collectively, “Sites”). By using the Zillow API, you and the organization identified in your application for the Zillow API (“you”) agree to be bound by the following terms of use (“API Terms of Use”).
+
+#### 1. ZILLOW API.
+
+The Zillow API is Zillow’s service that allows preapproved licensees to retrieve certain data relating to residential real estate and mortgages (“Zillow Data”). The Zillow API consists of multiple application program interfaces for retrieving various types of Zillow Data, grouped generally by the type of data being retrieved, and includes, without limitation, calls to retrieve valuation data (the “Home Valuation API”), calls to receive attributes about particular properties (the “Property Details API”), calls to receive information about mortgage rates (the “Mortgage API”), calls to receive information about homes posted for sale (the “Postings API”), and calls to receive information about real estate professionals (the “Reviews API” and the “Directory API”). Zillow may release subsequent versions of the Zillow API and require you to obtain and use the most recent version. New versions may not be compatible with your previous implementation. Zillow will identify releases at www.zillow.com/howto/api/APIOverview.htm.
+
+#### 2. LICENSE TO ZILLOW API & DATA.
+
+If you are approved by Zillow for use of the Zillow API, and subject to these Terms of Use, you may access the components of the Zillow API for which you have received approval, implement such Zillow API components on your Site(s), and distribute the corresponding Zillow Data to consumers for their personal use without charge on your Site(s), all in accordance with the Zillow API Network Branding and Display Requirements. This license is subject to the following restrictions:
+
+  * All calls to the Zillow API must reference the ZWSID issued to you as an approved licensee.
+  * If you are using a general developer ZWSID pursuant to Zillow’s alpha program, when notified by Zillow you must request, obtain and utilize a unique ZWSID.
+  * You agree that you will provide the Zillow Data to users on “as is” terms, with disclaimers substantially equivalent to those set forth in Sections 7 and 8.
+  * You agree to keep the ZWSID confidential, and not to share it with any third party. This license is personal to you, and any affiliates must seek and obtain their own license and ZWSID.
+  * You may not implement the Zillow API or distribute the Zillow Data on a mobile app such that the Zillow API is the primary functionality on the mobile app and/or the Zillow Data makes up the majority of the content on the mobile app.
+  * You may present the Zillow Data only on a transactional basis. You will not permit your users to access the Zillow Data in bulk.
+  * You may not retain any copies of the Zillow Data. Your license to Zillow Data is limited to making direct server calls to the Zillow API for the Zillow Data and distributing the Zillow Data to your end user(s) on your Site(s), immediately upon receipt by your servers.
+  * You may not present the Zillow Data (or permit the Zillow Data to be presented) so that it appears to be available from a third party website.
+  * You may not use the Zillow Data for direct marketing (i.e., mailing) or telemarketing lists.
+  * You may not separate address information from the Zestimate^{®} or Rent Zestimate valuation for the property at that address or the for-sale or for-rent information, if applicable.
+  * You may not separately extract and provide or otherwise use data elements from the Zillow Data to enhance the data files of third parties.
+  * You further agree not to otherwise reproduce, modify, distribute, decompile, disassemble or reverse engineer any portion of the Zillow API or any data provided by Zillow.
+  * You are limited to one thousand (1000) calls to the Home Valuations API and the Property Details API per day. Zillow may approve higher daily call limits if you adhere to these API Terms of Use and pass a Zillow audit and review.
+  * If you become aware that any user of your implementation is in material breach of these API Terms of Use, any provisions you are required to offer under these API Terms of Use, or the terms of Zillow Terms of Use linked pursuant to Section 3 and the Zillow API Network Branding and Display Requirements (the “Applicable Terms”), then you agree to notify Zillow promptly of such breach by e-mail to APINetwork@zillow.com , and to take prompt commercially reasonable corrective action at your expense to remedy such breach. In addition, upon request of Zillow, you will either (a) use commercially reasonable efforts to obtain such equitable relief to prevent harm to Zillow or its licensors, or (b) assign any of your applicable rights to permit Zillow or the applicable licensor to seek such equitable relief. Your obligations to report and enforce the Applicable Terms will survive termination of these API Terms of Use or your use of the Zillow API.
+
+--------------------------------------------------------------------------------
+Lead-API-Quick-Start (https://support.realtor.com/s/lead-api-quick-start)
+citeturn56search2 [wordlim: 200] Crawled: last year; Learn how to connect the Lead Delivery API directly to your CRM. ... Keep your data secure: Do not share your API key with anyone, including Realtor.com representatives.
+--------------------------------------------------------------------------------
+How to setup Lead API Integration (https://support.realtor.com/s/how-to-setup-lead-api-integration)
+citeturn56search3 [wordlim: 200] Crawled: 1.1 years ago; Where to Locate Lead Delivery API section. ... Brokerage > Organization Settings > Lead products > Connections℠ Plus > Lead Delivery API > Add a Lead Delivery API ... “API Key” will be supplied by the CRM provider.
+--------------------------------------------------------------------------------
+Realtor.com | Rechat. Help Center (https://help.rechat.com/guides/crm/contacts/adding-contacts/connect-to-lead-sources/connect-to-realtor)
+citeturn56search4 [wordlim: 200] Crawled: 8 months ago; From the Lead settings, click the Add Lead Delivery API link. ...      * Application URL: api.rechat.com/leads/channels/realtor
+--------------------------------------------------------------------------------
+Spark API - Spark (https://dev.sparkplatform.com/docs)
+citeturn56search5 [wordlim: 200] Crawled: today; IDX stands for Internet Data Exchange and is an MLS policy that allows authorized MLS members to display designated MLS information on their web sites and mobile applications to consumers (web site visitors). ... In this way, the license and terms of use for both the MLS data and the software is agreed to consistently by every user gaining access to the data through the API. ... One of the core objectives for the Spark Platform is to help MLS organizations implement the Real Estate Standards Organization (RESO) data dictionary being developed. ... Fields not able to be mapped to a standard field currently will still be supported in the API as custom fields.
+--------------------------------------------------------------------------------
+Paragon Data Vendor Support (https://vendorsupport.paragonrels.com/)
+citeturn56search6 [wordlim: 200] Crawled: last year; Each Organization (MLS, Association or Board) chooses how to transport their data to vendors. ... RESO has deprecated the RETS standard in favor of OData through Web API. ... You'll find links to our RETS Best Practice Guide and all RESO's specifications here or this site's menu. ... We offer two RESO Data Dictionary compliant Web API products:
+--------------------------------------------------------------------------------
+Connections Plus Support & Resource Guide (https://support.realtor.com/s/connections-plus)
+citeturn56search7 [wordlim: 200] Crawled: last year; Learn how to customize your Realtor.com Agent Dashboard settings, including notifications, lead routing, and auto-responders. ... Learn how to connect API Lead Delivery to your CRM, manage email backups, and route your leads effectively.
+--------------------------------------------------------------------------------
+RESO Web API FAQ | RESO - Real Estate Standards Organization (https://www.reso.org/knowledge-base/reso-web-api-faq/)
+citeturn56search8 [wordlim: 200] Published: 2.4 years ago; Crawled: last week; The transition to the RESO Web API is essential, because it represents the industry’s shift towards a more modern and efficient data standard. ... MLSs not listed should contact RESO to be included in the leaderboard and refer to the Web API Transition Guide for advice. ... This transition requires significant planning and communication, and the guide provides a path forward with advice from RESO and MLS organizations that have already converted their customers to Web API It is a best practices guide that covers preparation, communication, scheduling and execution based upon the experiences of MLS industry leaders. ... The Autofill Service is designed to provide a standard method for automatically filling in forms with data stored in a user’s profile or other data sources.
+--------------------------------------------------------------------------------
+RESO Web API vs. RETS: Which MLS Standard Should You Use? (https://www.itechguides.com/reso-web-api-vs-rets-which-mls-data-standard-should-you-use/)
+citeturn56search9 [wordlim: 200] Published: last month; Crawled: today; RESO’s Web API is the current transport standard for requesting and exchanging MLS data. ... RESO creates standards; it does not provide MLS listing data.
+--------------------------------------------------------------------------------
+Lead Delivery Api | APIs.io APIs (https://apis.io/apis/realtor/lead-delivery-api/)
+citeturn56search10 [wordlim: 200] Crawled: last month; The Realtor.com Lead Delivery API is an end-to-end integration layer that delivers real estate leads directly from Realtor.com to third-party CRM systems.
+--------------------------------------------------------------------------------
+Which API? - Spark (https://dev.sparkplatform.com/docs/overview/which_api)
+citeturn56search11 [wordlim: 200] Crawled: today;   * Our RESO Web API, which is nested inside the Spark API, returns Flexmls data in standardized RESO Data Dictionary fields (1.6) for maximum compatibility across MLSs. ... | Uses RESO Data Dictionary fields to provide the highest possible degree of standardization and field name consistency between MLSs. ...  | Supports standard services, including but not limited to:
+--------------------------------------------------------------------------------
+Implementing (https://www.reso.org/download/reso-data-dictionary-via-web-api-matthew-mcguire-web-api-extensibility-matthew-mcguire-implementing-web-api-update-ashish-antal/?tmstv=1705709927)
+citeturn56search12 [wordlim: 200] Published: 8 months ago; DATA ... Update API
+MLS System
+--------------------------------------------------------------------------------
+Why should I switch from using RETS to the RESO Web API? (https://www.miamirealtors.com/wp-content/uploads/bsk-pdf-manager/2019/12/Get-started-with-the-Bridge-API-in-4-easy-steps.pdf)
+citeturn56search13 [wordlim: 200] Published: 7.9 years ago; While the RETS data transport has been a successful workhorse for the decade, it is no longer being updated and many MLSs are now requiring vendors to use the RESO Web API instead. ... The MLS has full flexibility when granting you data access, and ultimately the scope of the data you have access to is up to them. ... Bridge Interactive does not charge the vendor for data access to the MiamiRE dataset.
+--------------------------------------------------------------------------------
+Partnering With Data Consumers (https://councilofmls.org/wp-content/uploads/2024/09/PartneringWIthDataConsumersW.pdf)
+citeturn56search14 [wordlim: 200] Published: 1.1 years ago; They maintain a database of all active, pending, and sold listings that is not ... MLS Vendor: Software companies that provide software to MLS organizations. ... https://www.reso.org/new-reso-workgroup-tackles-data-payload-standardization/
+API (Application Program Interface): An API is a set of tools and protocols that helps ... for developers to integrate big data, devices, and almost everything on the web.
+--------------------------------------------------------------------------------
+This change, from a 20-year-old, pre-mobile technology that requires specialized, industry-specific knowledge to adopt, to a standardized method of delivering data leveraging already-in-place global technologies will be huge for the industry. Sometime in 2019, MLSRT members will no longer give out new accounts utilizing the old RETS data feeds, but only Platinum-certified RESO Web API credentials for accessing MLS data. (https://apps.carolinarealtors.com/files/Important-MLS-Questions-Answered.pdf)
+citeturn56search15 [wordlim: 200] Published: 8.1 years ago; Sometime in 2019, MLSRT members will no longer give out new accounts utilizing the old RETS data feeds, but only Platinum-certified RESO Web API credentials for accessing MLS data. ... Because the Standard employs technology that is widely adopted outside the real estate world, some MLSs have developed their own software implementation of the API. ... Finally, there are outside technology companies that will provide a Web API to MLSs to certify them compliant to the RESO specifications.
+--------------------------------------------------------------------------------
+Laredo Association of REALTORSÒ (https://laredorealtors.org/wp-content/uploads/2023/03/MLS-Rules-March-2023.pdf)
+citeturn56search16 [wordlim: 200] Published: 1.1 years ago; Dictionary by January 1, 2016; the RESO Web API by June 30, 2016 and will keep current ... methods such as RETS or FTP systems, and MLS fields that exist in the RESO Data 
+Dictionary must be delivered in conformance with the standard. ... That participants are entitled to use, and MLSs must provide to participants, the BBO Data, ... which MLS does not have a sufficient license for use in the Brokerage Back Office Feed.
+--------------------------------------------------------------------------------
+RESO Web API: (https://www.reso.org/wp-content/uploads/dlm_uploads/2016/02/webapi_statusupdate.pdf)
+citeturn56search17 [wordlim: 200] Published: 6 months ago; • 1.0.2 standard may be downloaded here ... • N.A.R MLS Policy Statement 7.90 ... • Finalizing Entity Data Model for data
+--------------------------------------------------------------------------------
+How to API to my MLS? (https://www.reddit.com/r/RealEstateTechnology/comments/1fmxnla/how_to_api_to_my_mls/)
+citeturn56reddit18 [wordlim: 200] Published: 2.1 years ago; RESO sets standards for the industry, but it doesn’t act as an MLS or data aggregator. ... We provide nationwide property and rental data in the US through our RentCast API, which includes dozens of data points (many of which you won't find on the MLS), but I'm not sure if you're strictly looking for MLS data (we don't offer that if that's the case). ... So canvas/font/WebGL/JA3 fingerprints are all real. `navigator.webdriver` is false because there's no webdriver. ...     What's the site you're trying to pull from?
+--------------------------------------------------------------------------------
+Zillow API no data storage (https://www.reddit.com/r/RealEstateTechnology/comments/1f7qwhu)
+citeturn56reddit19 [wordlim: 200] Published: 2.2 years ago; Crawled: 2.2 years ago; Hi everyone, I recently applied to the Zillow API in order to automate Zestimate data into excel for specific addresses I own as rentals. ... Thank you for your understanding and for using Zillow Group.” ... We offer much of the same data as Zillow, but have very flexible terms, fully self-serve developer dashboard, great docs and great support, none of which you’ll get from Zillow/Bridge.
+--------------------------------------------------------------------------------
+API for Housevalue (https://www.reddit.com/r/RealEstateTechnology/comments/1fknvxt)
+citeturn56reddit20 [wordlim: 200] Published: 2.1 years ago; Crawled: 1.1 years ago; Zillow https://www.zillowgroup.com/developers/ ... I am working with a freelance developer but basically it is all built on AWS with python. ... Website like Zillow or Refin may be against terms of service. ... Zillow bridge API lets you pull Zestimates. ... There *are* three (+one other) possible approaches that would work: 1- write code to scrape the data from a site like Zillow (their regular desktop website interface), though they have anti-scraping techniques in place so that will be doable but tricky; 2- use county data sources, i.e. the county tax appraisal values for each house; 3- link up with (or become) a real estate agent, since they have access to the MLS, which I believe might come with some form of home valuation data.
+--------------------------------------------------------------------------------
+Zillow Api (https://www.reddit.com/r/RealEstateTechnology/comments/1ik2sqi/zillow_api/)
+citeturn56reddit21 [wordlim: 200] Published: 1.7 years ago; If you're looking for an alternative property and rental data API that doesn't involve scraping Zillow or applying through their Bridge Interactive platform, take a look at RentCast: ... We've had hundreds of real estate app developers switch over to our platform when Zillow discontinued their public API a few years ago and they've been very happy. ... if you want to avoid the headache of maintaining infrastructure and just want a stable, developer-friendly endpoint, i made the platform public at zillapi.com i added 100 free pings so you can test the data quality and latency directly before integrating it into your stack.
+--------------------------------------------------------------------------------
+Zillow API transition to Bridge API (https://www.reddit.com/r/RealEstateTechnology/comments/ip2z07)
+citeturn56reddit22 [wordlim: 200] Published: 6.2 years ago; Crawled: 6.2 years ago; See part of the email from Zillow Group below: ... > We understand that some organizations are not yet ready to switch to a  new API suite, but we do want to ensure ample time to make the  transition for those who rely on the unique data that Zillow produces. ... Were you able to get access to Zillow data through Bridge?
+--------------------------------------------------------------------------------
+whats the best way to scrape zillow.com, and how challenging it is now a day? (https://www.reddit.com/r/WebScrapingInsider/comments/1rslli7/whats_the_best_way_to_scrape_zillowcom_and_how/)
+citeturn56reddit23 [wordlim: 200] Published: 7 months ago; | Network APIs / XHR | ✅ Primary | Core listing data loaded via GraphQL at `https://www.zillow.com/graphql` |
+Primary listing and “Trending Homes” data is served via **GraphQL API calls**, with supplemental metadata in HTML and embedded JSON. ...   * Example fields from `https://www.zillow.com/graphql`: category (“Trending Homes”), product name, price (numeric), currency, product ID, availability, seller, etc. ...   * Brand and meta data (`title`, `meta[name='description']`, `meta[property='og:site_name']`).
+--------------------------------------------------------------------------------
+Looking for Partnership: Our AI-Powered SMS Platform for Motivated Seller Lead Generation (https://www.reddit.com/r/RealEstateTechnology/comments/1idletc)
+citeturn56reddit24 [wordlim: 200] Published: 1.8 years ago; Crawled: 1.7 years ago; * **Built-In CRM:** Keep track of leads and conversations in one place, without juggling external CRM platforms (though you can still integrate if you want).
+* **Automated Lead Status:** The system updates lead statuses (e.g., “Wrong Number,” “Qualified,” “Unqualified”) based on replies, so you can focus on the leads that matter. ... * **Seamless Integrations:** We can connect to a variety of tools, including Salesforce, Calltools, Zapier, Calendly, and more (as long as there’s API access). ... * **Product Validation:** We want partners to put our platform through its paces in real-world scenarios and provide feedback to help us make it even better.
+--------------------------------------------------------------------------------
+Zillow Application Programming Interfaces (API) (https://www.reddit.com/r/realtors/comments/1cp3ye2)
+citeturn56reddit25 [wordlim: 200] Published: 2.5 years ago; Crawled: 2.5 years ago; There isn't an API to display listings so, no, you can't create a downstream listing display site. ... Zillow don’t have the rights to distribute listing data inputted in the MLS. ... Consumers should be aware when going to a 3rd party site like Zillow you are engaging a middle man who hasn't done much but build a flashy website & have a massive marketing budget.
+--------------------------------------------------------------------------------
+Multiple listing service (https://en.wikipedia.org/wiki/Multiple_listing_service)
+citeturn56search26 [wordlim: 200] Crawled: 2 weeks ago; However, there is a data standard for MLS systems. The Real Estate Standards Organization provides the Data Dictionary for common real estate terms and data structures, and the RESO Web API for data transport. ... While most real estate boards participate in the national MLS, known as the Data Distribution System, others provide listings to a Quebec-based service known as Centris. ... Flat-free providers disputed the argument, claiming that their services were no different than posting listings on classifieds, and that they were not necessarily trading.
+--------------------------------------------------------------------------------
+MLS that supports RESO Web API? (https://www.reddit.com/r/RealEstateTechnology/comments/e5qs1f)
+citeturn56reddit27 [wordlim: 200] Published: 6.9 years ago; Crawled: 6.9 years ago; RESO is a governing standards body, not a data provider. ...   Indeed, RMLS does not support RESO Web API. ... At this time, RMLS does not provide a WEB API interface.
+--------------------------------------------------------------------------------
+zillow locked down their API, so i spent 3 months reverse-engineering a clean alternative (https://www.reddit.com/r/SideProject/comments/1t1k8ji/zillow_locked_down_their_api_so_i_spent_3_months/)
+citeturn56reddit28 [wordlim: 200] Published: 6 months ago; if you're building anything in proptech, you already know it: bridge interactive takes a month just to reject your application, the rapidapi zillow listings get rate-limited or rotated dead within hours, and rolling your own scraper means patching parsers every weekend the moment zillow ships a markup change.
+
+so i built Zillapi a managed REST API for public zillow listing data. you ping an endpoint, you get clean normalized JSON for property details, zestimates, comps, sold history, and rent estimates. no proxy management, no 4-week waitlists, no firefighting markup changes.
+--------------------------------------------------------------------------------
+Moving from RETS to RESO API (https://www.reddit.com/r/RealEstateTechnology/comments/1es0mft)
+citeturn56reddit29 [wordlim: 200] Published: 2.2 years ago; Crawled: 1.3 years ago; We support not only Toronto data but any MLS in North America. ...   The issue is the API is using a new standard (RESO) which is not giving me the same information, or I'm missing it. ... If you are seeing "Condo" as a PropertyType, they are not implementing the standard correctly: https://ddwiki.reso.org/display/DDW17/PropertyType+Lookups
+--------------------------------------------------------------------------------
+Getting data from Zillow (https://www.reddit.com/r/PrivatePackets/comments/1p3o83b/getting_data_from_zillow/)
+citeturn56reddit30 [wordlim: 200] Published: last year; **Browser automation** using tools like Selenium or Playwright is effective because it renders JavaScript just like a real user. ... Other popular providers in this space include **Bright Data**, **ZenRows**, and **ScraperAPI**. ... To get these credentials, open Zillow in your web browser and access the Developer Tools (F12). ...         target_url = "https://www.zillow.com/homedetails/EXAMPLE-ADDRESS/12345_zpid/" ... If the script fails to find the `__NEXT_DATA__` block, Zillow may have updated their frontend architecture or you might be looking at a CAPTCHA page instead of a listing. ... Always check the `robots.txt` file to understand the site's preferred crawling rules.
+--------------------------------------------------------------------------------
+Lead Gen & CRM review 2026 (https://www.techradar.com/pro/software-services/sharpspring-crm-review)
+citeturn56news31 [wordlim: 100] Published: 4 months ago; I was able to use Zapier to set up an integration that sends new leads from my website's contact form directly into Lead Gen & CRM, then creates tasks for a hypothetical sales team to reach out to.Lead Gen & CRM also provides a full-featured REST API that allows developers to integrate the CRM with any other system. ... Buyers must keep an eye on their contact ceilings, however: crossing into a higher contact bracket mid-cycle triggers an automatic account upgrade, and exceeding your monthly tiered email delivery volume limits results in an overage fee of $0.002 per email.
+Lead Gen & CRM review 2026
+Date: Mon Jun 29 14:27:00 2026 UTC
+
+Constant Contact Lead Gen & CRM's (formerly SharpSpring) is a powerful yet user-friendly marketing automation and CRM platform that caters to the needs of small to mid-sized businesses. As an all-in-one solution, it offers a solid set of features, including lead management, email marketing, social media management, and a built-in CRM at no extra cost.
+Lead Gen & CRM's key strength lies in its intuitive interface, which makes it easy to create complex automation workflows without requiring extensive technical knowledge. The visual campaign builder allows marketers to design multi-step campaigns with ease, while the opportunity management and task tracking features enable sales teams to stay on top of their pipeline.
+However, Lead Gen & CRM is not without its drawbacks. Some users have reported occasional glitches and slower performance compared to other platforms. Additionally, while the feature set is comprehensive, it may not be as advanced as some enterprise-level solutions. Lead Gen & CRM review 2026
+Date: Mon Jun 29 14:27:00 2026 UTC
+
+How easy is Lead Gen & CRM to use? 
+
+Lead Gen & CRM's user interface aims to simplify navigation and reduce the learning curve for new users. Key customization options allow the platform to adapt to various business needs and use cases.I found Lead Gen & CRM's visual campaign builder to be very intuitive once you get oriented. However, for non-marketers or those new to marketing automation, the workflow may be a bit overwhelming at first. Lead Gen & CRM does provide an excellent knowledge base to help users get up to speed, though.Lead Gen & CRM's onboarding is one of its standout features. You get paired with an Onboarding Specialist who guides you through training over your first 60 days.  The process starts with goal-setting and expectation-setting calls. Then you move into the thick of it with platform setup, data and system integration, as well as instance configuration. 
+After that, Lead Gen & CRM offers a menu of 30-60 minute training sessions on key platform capabilities that can be mixed, matched, and ordered to your needs. Topics include the CRM, marketing campaigns, landing pages, forms, automation, analytics, and more.
+So while the workflow UI might not be immediately intuitive for all, Lead Gen & CRM compensates with strong training and onboarding. With guidance from the onboarding team, most users seem to gain proficiency within the first couple of months.
+A potential downside is the flip side of customization; it may take more time to configure the platform to your needs than a more standardized tool. But if you want that flexibility and are willing to invest some upfront effort, it pays off in the long run.
+Overall, I give Lead Gen & CRM high marks for its user interface, training resources, and customization options to fit diverse business cases. With a bit of time to orient and personalized onboarding, new users can harness its power.
+
+Lead Gen & CRM integrations 
+
+[Image 0: screenshot of SharpSpring app marketplace]
+Lead Gen & CRM offers a robust set of integration options to connect it with other business applications and extend its functionality. The CRM integrates with a wide variety of popular apps out of the box through its App Marketplace. Here you can find connectors for marketing tools like Facebook Lead Ads, Unbounce, Eventbrite, SurveyMonkey, and more. I found the integration with Unbounce particularly useful, as it allows marketing leads captured on Unbounce landing pages to automatically sync into Lead Gen & CRM for follow-up. The Facebook Lead Ads integration is also handy for pulling in leads generated from social media campaigns.For more custom integrations, Lead Gen & CRM supports popular automation platforms Zapier and Make (formerly Integromat). With these iPaaS (integration platform as a service) tools, you can connect Lead Gen & CRM to over 1000 other apps without needing to write any code. I was able to use Zapier to set up an integration that sends new leads from my website's contact form directly into Lead Gen & CRM, then creates tasks for a hypothetical sales team to reach out to.Lead Gen & CRM also provides a full-featured REST API that allows developers to integrate the CRM with any other system. The API documentation is comprehensive, and the platform uses standard OAuth 2.0 authentication. Advanced users suggest that the API is relatively straightforward to work with when building a custom integration.One thing I would like to see is more granular user permissions around integrations. Currently, any user can set up an integration, which could potentially lead to data being unintentionally exposed. It would be nice to have admin-level controls over what integrations and connected apps each user can access.But in the end, Lead Gen & CRM's integration capabilities are quite strong. The combination of pre-built app connectors, iPaaS support, and a robust API means the platform can fit into most any tech stack. And based on my experience, the integrations are stable, and the data syncing between systems is reliable. Lead Gen & CRM has clearly put a lot of thought into making its CRM as extensible as possible.
+
+Lead Gen & CRM review 2026
+Date: Mon Jun 29 14:27:00 2026 UTC
+
+How good is Lead Gen & CRM customer support?
+
+Lead Gen & CRM provides a robust customer support experience for its CRM users. They offer a variety of channels to get help, including phone, email, and live chat support. Live chat is especially responsive and helpful for getting quick answers to questions. The company also has a well-organized knowledge base with tutorials, training resources, and FAQs to help users self-serve and troubleshoot issues on their own. The articles are clear and include helpful screenshots. There's a handy search feature to find relevant content quickly.  However, Lead Gen & CRM could improve a few areas of its support. First, the live support channels are not 24/7 - you can generally only get real-time help during extended business hours. Off hours, you have to rely on their ticket system and wait for a response. But, while many customers rave about the quality and friendliness of the support, some reviews mention that the first response time can occasionally be a bit slow, and complex issues may require some back and forth to fully resolve. Lead Gen & CRM doesn't publish official response time averages that I could find.
+
+Lead Gen & CRM pricing and plans 
+
+Plan
+Lite
+Standard
+Premium
+Starting Price (500 contacts)
+$12/month
+$33/month
+$120/month
+Price at 1,000 Contacts
+$35/month
+$55/month
+$160/month
+Price at 10,000 Contacts
+$80/month
+$110/month
+$275/month
+Best for
+Solopreneurs & basic list management
+Growing small businesses needing automation
+High-volume teams and advanced marketing
+Limitations
+1 user seat; single-step welcome automations; 10x contact email send limit
+3 user seats; multi-step behavioral workflows; A/B testing; 12x email send limit
+Unlimited user seats; custom behavioral paths; revenue attribution; 24x email send limit
+Following its corporate acquisition and transition into Constant Contact Lead Gen & CRM, the platform has fundamentally abandoned its old, prohibitively expensive entry pricing structure. Rather than forcing early-stage startups to commit to a massive $449 monthly baseline just to manage 1,000 contacts, the platform now operates on a sliding, feature-tiered scale that makes full-funnel marketing automation accessible to microscopic budgets. 
+Lead Gen & CRM review 2026
+Date: Mon Jun 29 14:27:00 2026 UTC
+
+How we tested Lead Gen & CRM
+
+At TechRadar Pro, our CRM testing methodology goes beyond vendor's advertised functionality. To properly evaluate Constant Contact Lead Gen & CRM and its core promise of delivering a unified sales-and-marketing environment, our testing analysts deployed the software in a live production environment configured for mid-market business demands.
+We conducted a visual automation stress test, carried out visitor de-anonymization tracking, and assessed the dynamic content performance. Support was also a key feature for the review, and because Constant Contact locks real-time help desks behind extended regional business hours rather than offering global 24/7 coverage, we systematically verified their customer support turnaround. That way you can trust our review wherever you're based.
+
+
+Lead Gen & CRM review: Summary
+
+Lead Gen & CRM is a solid, intuitive, and easy-to-use CRM solution that provides good value for small to mid-sized businesses and marketing agencies. The platform offers a robust set of features, including lead management, email marketing, social media management, and a built-in CRM at an affordable price point compared to some competitors. However, Lead Gen & CRM is not without some shortcomings. While the core feature set is solid, it may fall short for companies with very advanced sales automation needs. Some users have also reported occasional performance issues and bugs.
+--------------------------------------------------------------------------------
+Real Estate Transaction Standard (https://en.wikipedia.org/wiki/Real_Estate_Transaction_Standard)
+citeturn56search32 [wordlim: 200] Crawled: 2 weeks ago; Prior to RETS, much of the data exchange was done using the FTP protocol, which did not allow for queries, and required transfer of complete datasets. ... Most North American multiple listing service (MLS) data exchange service providers use the RETS protocol. ... In 2018, the Real Estate Standards Organization announced that it planned to retire RETS and replace it with the RESO Web API, a RESTful API. ... * reso.org Real Estate Standards Organization
+

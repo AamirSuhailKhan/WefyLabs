@@ -1,0 +1,154 @@
+U.S. DEPARTMENT OF HOUSING AND URBAN DEVELOPMENT (https://www.hud.gov/sites/dfiles/FHEO/documents/General%20FAQ%20-%20Housing%20Providers%20and%20Fair%20Housing.pdf)
+citeturn6search12 [wordlim: 200] Published: 1.1 years ago; any classes protected by the Fair Housing Act, i.e., race, color, religion, sex (including ... managers should refer to HUD’s fair housing advertising guidance for more information.
+Affirmative Marketing 
+Q: What may landlords and property managers do and not do to advertise to 
+specific groups? 
+A: Landlords and property managers should not publish or cause to be published an 
+advertisement that expresses a preference, limitation or discrimination on the basis of 
+any classes protected by the Fair Housing Act, i.e., race, color, religion, sex (including 
+gender identity and sexual orientation), disability, familial status, or national origin.  
+Landlords and property managers may target marketing to populations least likely to 
+apply for housing without special outreach efforts.  “Least likely to apply” has been 
+defined in some contexts to mean that there is an identifiable presence of a specific 
+demographic group (i.e., the protected characteristics listed above) in the housing 
+market area, but members of that group are not likely to apply for housing in the 
+absence of special outreach efforts. Special outreach efforts may include marketing 
+materials in other languages for limited English proficient individuals, and alternative 
+formats for persons with disabilities. The reasons for not applying may include, but are 
+not limited to, insufficient information about housing opportunities, language barriers, or 
+transportation impediments.     
+It is important to know that landlords and property managers should avoid targeting 
+advertisements solely to one group of persons because of a protected characteristic 
+under the Fair Housing Act.  In other words, advertising that includes a marketing to one 
+specific population should be part of a larger non-selective advertising campaign to 
+persons with a range of protected characteristics.  
+It is perfectly legal to advertise housing in languages other than English. However, the 
+content of advertisements should not be discriminatory, and languages should not be 
+limited in a manner that discriminates because of a protected characteristic. 
+Advertisements should make clear that no one will get special preference – or be 
+discriminated against – based on their protected characteristic. Landlords and property 
+managers should refer to HUD’s fair housing advertising guidance for more information.   
+Examples: 
+• Allowed: Landlord in an area with several large communities of limited English 
+proficient speakers advertises in multiple languages as part of a larger non-
+selective advertising campaign.  
+ 
+• Not allowed: Landlord in an area with several large communities of limited 
+English proficient speakers advertises only in one non-English language. 
+ 
+ 
+ 
+3--------------------------------------------------------------------------------
+WhatsApp Messaging Guidelines (https://www.whatsapp.com/legal/messaging-guidelines?lang=en&trk=public_post_comment-text)
+citeturn6search0 [wordlim: 200] Published: last month; Crawled: 4 days ago; All users of WhatsApp for Business must comply with our WhatsApp Business Messaging Policy located here, in addition to these Guidelines. ... Automated data processing is central to our review process and automates decisions for certain areas where account behavior or reported message content is highly likely to be in violation of these Guidelines.
+
+### WhatsApp Messaging Guidelines
+
+Last updated: September 23, 2026
+
+WhatsApp is a simple, secure and reliable way to send messages and make calls. No one, not even WhatsApp, can see your personal messages which are end-to-end encrypted by default.
+
+These Messaging Guidelines (these “Guidelines”) apply to chats, calls, group chats, status updates, and communities.
+
+Use of the WhatsApp Messenger Application is governed by our Terms of Service and these Guidelines. The use of the WhatsApp Business App is governed by the WhatsApp Terms for WhatsApp Business App, and use of the WhatsApp Business Platform is governed by the WhatsApp Terms for WhatsApp Business Platform. All users of WhatsApp for Business must comply with our WhatsApp Business Messaging Policy located here, in addition to these Guidelines.
+
+WhatsApp may take action against violations of our terms of service, our policies, or these Guidelines, based on the limited information available to WhatsApp, including basic account, group, and community profile information, as well as messages reported by other users. --------------------------------------------------------------------------------
+U.S. DEPARTMENT OF HOUSING AND URBAN DEVELOPMENT (https://www.hud.gov/sites/dfiles/FHEO/documents/FHEO_Guidance_on_Advertising_through_Digital_Platforms.pdf)
+citeturn6search13 [wordlim: 200] Published: 1.1 years ago; characteristics protected by the Act or it perpetuates segregation.16  If such a discriminatory ... The Act also explicitly forbids discriminatory statements and advertising practices. ... Act specifically prohibits making, printing, or publishing any housing-related advertisement
+HUD in an administrative enforcement action) has the burden to prove that a policy or practice 
+has a discriminatory effect, meaning that it has a disparate impact based on one or more of the 
+characteristics protected by the Act or it perpetuates segregation.16  If such a discriminatory 
+effect is proven, the burden shifts to the defendant (or respondent in an administrative action) 
+to prove that the policy or practice is necessary to achieve a substantial, legitimate, 
+nondiscriminatory interest.17  If a defendant or respondent successfully meets this burden, the 
+burden shifts back to the plaintiff or HUD to prove that such interest could be served by 
+another practice that has a less discriminatory effect.18    
+The Act also explicitly forbids discriminatory statements and advertising practices.  The 
+Act specifically prohibits making, printing, or publishing any housing-related advertisement 
+which indicates any preference, limitation or discrimination because of a protected 
+characteristic.19  HUD’s regulations implementing the Act prohibit “[u]sing words, phrases, 
+photographs, illustrations, symbols or forms which convey that dwellings are available or not 
+available to a particular group of persons because of [protected characteristics]”20; “[s]electing 
+media or locations for [housing-related advertising] which deny particular segments of the 
+ 
+defendant intended to discriminate. See, e.g.,  |  | Rodriguez v. Vill. Green Realty, Inc., 788 F.3d 31, 41, 52–54 (2d Cir. 2015); Corey v. Sec’y, Dep’t of
+--- | --- | ---
+Hous. & Urb. Dev. ex rel. Walker, 719 F.3d 322, 326 (4th Cir. 2013); White v. Dep’t of Hous. & Urb. Dev., 475 F.3d 898, 905–06 (7th Cir. 2007).  |  | 
+20 24 C.F.R.  | § 100.75(c)(1).  |  
+ 
+April 29, 2024 
+3--------------------------------------------------------------------------------
+Guidance on Application of the Fair Housing Act to the Advertising of Housing, Credit, and Other Real Estate-Related Transactions through Digital Platforms (https://archives.hud.gov/news/2024/FHEO_Guidance_on_Advertising_through_Digital_Platforms.pdf)
+citeturn6search14 [wordlim: 200] Published: 2.5 years ago; One way that ad platforms’ and advertisers’ use of these tools for housing-related ads may violate the Act is by limiting protected class groups from accessing information about housing opportunities. ... ²⁸ In the housing context, this customization may violate the Fair Housing Act if, for example, it results in meaningfully different information about housing opportunities being made available to consumers on the
+segmented potential audiences by protected characteristics, such as gender, parental status, country of origin, religion, or affiliation with disability-rights groups.²³ Other categorization tools have segmented audiences based on proxies for protected characteristics.²⁴ Examples of such proxies are precise geographic location (e.g., census blocks), language spoken, purchases of diapers, cribs, or other child-needs, or engagement with culturally-specific media.²⁵
+
+One way that ad platforms’ and advertisers’ use of these tools for housing-related ads may violate the Act is by limiting protected class groups from accessing information about housing opportunities. For example, they may do so when used to exclude families with children or people with service animals from the eligible audience for a rental ad, or when used to exclude residents of predominately Black and Hispanic neighborhoods from the eligible audience for a home insurance ad. Such exclusion risks violating the Act even if done for purportedly ‘benign’ purposes—such as an advertiser’s belief that a particular property is inappropriate for children because it has potentially hazardous features like stairs or pools.--------------------------------------------------------------------------------
+PART 109--FAIR HOUSING ADVERTISING (https://www.hud.gov/sites/dfiles/FHEO/documents/BBE%20Part%20109%20Fair%20Housing%20Advertising.pdf)
+citeturn6search15 [wordlim: 200] Published: 1.1 years ago; PART 109--FAIR HOUSING ADVERTISING ... The provisions of the Fair Housing Act (42 U.S.C. 3600, et seq.)
+it unlawful to make, print, or publish, or cause to be made, printed, or published, any notice, 
+statement, or advertisement, with respect to the sale or rental of a dwelling, that indicates any 
+preference, limitation, or discrimination because of race, color, religion, sex, handicap, familial 
+status, or national origin, or an intention to make any such preference, limitation, or discrimination. 
+However, the prohibitions of the act regarding familial status do not apply with respect to housing 
+for older persons, as defined in section 807(b) of the act. 
+ 
+§ 109.10  Purpose. 
+ 
+ 
+The purpose of this part is to assist all advertising media, advertising agencies and all other 
+persons who use advertising to make, print, or publish, or cause to be made, printed, or published, 
+advertisements with respect to the sale, rental, or financing of dwellings which are in compliance 
+with the requirements of the Fair Housing Act. These regulations also describe the matters this 
+Department will review in evaluating compliance with the Fair Housing Act in connection with 
+investigations of complaints alleging discriminatory housing practices involving advertising. 
+ 
+§ 109.15  Definitions. 
+ 
+ 
+As used in this part:--------------------------------------------------------------------------------
+Política de comercio | WhatsApp Business (https://business.whatsapp.com/policy/preview?lang=es_LA)
+citeturn6search1 [wordlim: 200] Crawled: today; # Política de mensajes de WhatsApp Business ...       * Puedes responder el mensaje de un usuario sin usar una Plantilla de mensaje, siempre que sea dentro de un plazo de 24 horas desde el último mensaje que envió el usuario.
+Tenemos el derecho de revisar, aprobar, pausar y rechazar cualquier Plantilla de mensaje cuando lo consideremos oportuno.
+      * Puedes responder el mensaje de un usuario sin usar una Plantilla de mensaje, siempre que sea dentro de un plazo de 24 horas desde el último mensaje que envió el usuario. Las conversaciones iniciadas por los usuarios se abren una vez que se entrega el primer mensaje de la empresa. Se aplican precios estándar a estas conversaciones iniciadas por los usuarios. Fuera del intervalo del servicio de atención al cliente de 24 horas, solo puedes enviar mensajes por medio de Plantillas de mensajes aprobadas, por los que cobraremos la tasa de conversaciones iniciadas por la empresa.
+      * Puedes responder con mensajes automáticos durante el intervalo de 24 horas. Sin embargo, debes contar con vías de escalamiento oportunas, claras y directas. Estas vías de escalamiento incluyen:
+        * Transferencia a un chat con un agente humano
+        * Número de teléfono
+        * Correo electrónico
+        * Ayuda web (en el sitio web de la empresa)
+        * Visitas en la tienda (por ejemplo, visitas en la tienda minorista, sucursal bancaria)
+        * Formulario de ayuda
+
+--------------------------------------------------------------------------------
+Fair Housing: Rights and Obligations | HUD.gov / U.S. Department of Housing and Urban Development (HUD) (https://www.hud.gov/program_offices/fair_housing_equal_opp/fair_housing_rights_and_obligations)
+citeturn6search2 [wordlim: 200] Crawled: 4 days ago; The mission of HUD’s Office of Fair Housing and Equal Opportunity (FHEO) is to faithfully enforce federal fair housing and civil rights laws enacted by Congress, combat unlawful discrimination, protect equal access to housing, promote economic opportunity, and ensure accountability under the law so that every American has the opportunity to live in a safe, stable home and thrive in a prosperous community. ...   * Advertising ... The Fair Housing Act prohibits discrimination in loans that are secured by residential real estate or that are for the purchasing, constructing, improving, repairing or maintaining a dwelling.
+--------------------------------------------------------------------------------
+WhatsApp Legal Resources (https://www.whatsapp.com/legal?l=en)
+citeturn6search3 [wordlim: 200] Crawled: yesterday;   * WhatsApp Business App Privacy Policy
+  * WhatsApp Business Messaging Policy
+--------------------------------------------------------------------------------
+WhatsApp Terms for WhatsApp Business App (https://www.whatsapp.com/legal/WhatsApp-Terms-for-WhatsApp-Business-App?lang=uk&trk=article-ssr-frontend-pulse_little-text-block)
+citeturn6search4 [wordlim: 200] Published: last month; Crawled: 3 days ago;   * WhatsApp Business Messaging Policy ... If you do not wish for WhatsApp to communicate with you regarding (c) above, you may opt-out of future communications by writing to WhatsApp as specified in the Notices section below, or by clicking the “unsubscribe” link in any such communication.
+--------------------------------------------------------------------------------
+Housing Discrimination Under the Fair Housing Act | HUD.gov / U.S. Department of Housing and Urban Development (HUD) (https://www.hud.gov/program_offices/fair_housing_equal_opp/fair_housing_act_overview/)
+citeturn6search5 [wordlim: 200] Crawled: 4 days ago; The Fair Housing Act protects people from discrimination when they are renting or buying a home, getting a mortgage, seeking housing assistance, or engaging in other housing-related activities.
+
+## Who Is Protected?
+--------------------------------------------------------------------------------
+WhatsApp Text Messaging Terms of Use (https://www.whatsapp.com/legal/text-messaging-terms-of-use)
+citeturn6search6 [wordlim: 200] Published: 4 months ago; Crawled: today; "Opting In," "Opt In," and "Opt-In" refer to requesting, joining, agreeing to, enrolling in, signing up for, acknowledging, responding to, or otherwise consenting to receive one or more text messages by registering for WhatsApp’s messaging services. ... The Text Message Program provides informational and/or conversational SMS messages related to your use of WhatsApp products and services, including account-related notices, security alerts (such as verification codes and suspicious activity notifications), and service updates. ... By Opting In, you expressly consent to receive text messages from us, you agree to these Text Messaging Terms of Use, as well as our Terms of Service and Privacy Policy, which are incorporated herein by reference.
+--------------------------------------------------------------------------------
+HUD Empowers Real Estate Agents to Better Support American Homebuyers | HUD.gov / U.S. Department of Housing and Urban Development (HUD) (https://www.hud.gov/news/hud-no-26-028)
+citeturn6search7 [wordlim: 200] Published: 6 months ago; Crawled: 2 days ago; Department of Housing and Urban Development (HUD) sent a “Dear Colleague” letter to real estate professionals clarifying they are not violating the Fair Housing Act when they share information with prospective homebuyers about neighborhood crime rates and school quality data. ... In the letter, Assistant Secretary for Fair Housing and Equal Opportunity Craig Trainor explains that unlawful steering under the Fair Housing Act requires intentional discrimination based on protected characteristics.
+--------------------------------------------------------------------------------
+Normas de los mensajes de WhatsApp (https://www.whatsapp.com/legal/messaging-guidelines?lang=es&trk=public_post_comment-text)
+citeturn6search8 [wordlim: 200] Published: last month; Crawled: today; El uso de la aplicación de WhatsApp Business se rige por las Condiciones de WhatsApp para la aplicación de WhatsApp Business, y el uso de la plataforma de WhatsApp Business se rige por las Condiciones de WhatsApp para la plataforma de WhatsApp Business.
+--------------------------------------------------------------------------------
+WhatsApp Legal Resources (https://www.whatsapp.com/legal?eea=1&kref=OPG2ZYAjzSYf&kuid=317a7d6d-c086-437f-9ab0-df56eaf7fd8b&lang=af)
+citeturn6search9 [wordlim: 200] Crawled: 5 days ago;   * WhatsApp Business Messaging Policy
+--------------------------------------------------------------------------------
+How to use WhatsApp responsibly | WhatsApp Help Center (https://faq.whatsapp.com/361005896189245/?eea=0&locale=en_US)
+citeturn6search10 [wordlim: 200] Crawled: last month;   * Automated or bulk messages: Don't bulk message, auto-message, or auto-dial using WhatsApp. ... For more information on how WhatsApp prevents abuse of automated and bulk messaging, you can read this white paper.
+--------------------------------------------------------------------------------
+Politique Business | WhatsApp Business (https://business.whatsapp.com/policy/preview?lang=fr_FR)
+citeturn6search11 [wordlim: 200] Crawled: yesterday;   * La section "Types de messages acceptables" ci-dessous s’applique uniquement à la plateforme WhatsApp Business. ... Au-delà du délai de 24 heures du service clientèle, vous ne pourrez envoyer des messages qu’en utilisant des modèles de message, que nous facturons au prix des conversations lancées par l’entreprise.
+

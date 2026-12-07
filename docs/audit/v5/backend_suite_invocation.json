@@ -1,0 +1,32 @@
+{
+  "command": [
+    "C:\\Users\\aamir\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+    "-m",
+    "pytest",
+    "-q",
+    "--continue-on-collection-errors",
+    "--tb=short",
+    "--junitxml",
+    "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state\\docs\\audit\\v5\\backend_suite.xml",
+    "--durations=15",
+    "-n",
+    "4",
+    "--dist",
+    "loadfile",
+    "--timeout",
+    "45"
+  ],
+  "cwd": "ephemeral tracked-source copy/apps/api",
+  "copied_files": 3005,
+  "head": "1179b24e2ea2613fcfe72837b809bbd1c41879a6",
+  "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "isolation": "empty env file; no inherited app credentials; external network blocked in Python children",
+  "limitations": [
+    "SQLite cannot prove PostgreSQL semantics",
+    "No git metadata in isolated source",
+    "No live provider credentials"
+  ],
+  "timed_out": false,
+  "exit_code": 1,
+  "duration_seconds": 1752.64
+}

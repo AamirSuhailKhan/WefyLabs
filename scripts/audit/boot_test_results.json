@@ -1,0 +1,28 @@
+{
+  "backend_import": {
+    "status": "SUCCESS",
+    "title": "WefyLabs API",
+    "version": "1.0.0",
+    "import_time_sec": 26.57
+  },
+  "celery_import": {
+    "status": "SUCCESS",
+    "registered_tasks_count": 9,
+    "import_time_sec": 0.73
+  },
+  "db_connection": {
+    "status": "SUCCESS",
+    "details": {
+      "database": "leadscore_isolated_test",
+      "version": "PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit"
+    }
+  },
+  "frontend_typecheck": {
+    "status": "ERROR",
+    "error": "[WinError 2] The system cannot find the file specified"
+  },
+  "frontend_specs": {
+    "status": "ERROR",
+    "error": "[WinError 2] The system cannot find the file specified"
+  }
+}

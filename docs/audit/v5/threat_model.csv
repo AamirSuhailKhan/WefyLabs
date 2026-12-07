@@ -1,0 +1,9 @@
+﻿surface,threat,backlog,proof_required,status
+API/worker object references,Cross-tenant IDOR,ISSUE001/002/008/009/010,"Actual JWT+rows, every alias and parent relation",Mixed reproduced/source hypothesis; consult per-issue label
+provider callbacks,Forged/replayed foreign-account receipt,ISSUE019,"Signature/body/account binding, monotonic state, replay key",Mixed reproduced/source hypothesis; consult per-issue label
+user-configured URL,SSRF/metadata/DNS redirect,ISSUE022,Actual call-site egress deny/private DNS/redirect tests,Mixed reproduced/source hypothesis; consult per-issue label
+attachments/export,"Foreign signed URL, malicious MIME, PII retention",ISSUE023/029/032,"Object authorization, size/type/scan failure, erasure receipt",Mixed reproduced/source hypothesis; consult per-issue label
+LLM retrieval/tool,Prompt injection/cross-tenant vector/cache,ISSUE024 plus Stage22,Scope at retrieval/tool gate; sources cannot grant rights,Mixed reproduced/source hypothesis; consult per-issue label
+calendar/unit hold,Concurrent double booking,ISSUE015,"RealPG competing transactions, expiry/retry",Mixed reproduced/source hypothesis; consult per-issue label
+billing,Foreign entitlement/webhook/replay/cash confusion,ISSUE017/020/021,Contract-bound server catalog and ledger tests,Mixed reproduced/source hypothesis; consult per-issue label
+supply chain/secrets,Dependency DoS or suspected key fixture,ISSUE025/026,"Owner credential triage, compatible update, no key validation",Mixed reproduced/source hypothesis; consult per-issue label

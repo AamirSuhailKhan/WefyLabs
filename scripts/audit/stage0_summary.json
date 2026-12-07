@@ -1,0 +1,332 @@
+{
+  "loc_stats": {
+    "JSON": {
+      "files": 167,
+      "lines": 1972687
+    },
+    "Markdown": {
+      "files": 509,
+      "lines": 58457
+    },
+    "YAML": {
+      "files": 5,
+      "lines": 714
+    },
+    "Python": {
+      "files": 1732,
+      "lines": 353408
+    },
+    "Shell": {
+      "files": 3,
+      "lines": 162
+    },
+    "TypeScript": {
+      "files": 68,
+      "lines": 9087
+    },
+    "JavaScript": {
+      "files": 8,
+      "lines": 1479
+    },
+    "TypeScript (React)": {
+      "files": 152,
+      "lines": 45552
+    },
+    "CSS": {
+      "files": 1,
+      "lines": 265
+    },
+    "SQL": {
+      "files": 1,
+      "lines": 100
+    }
+  },
+  "zip_info": {
+    "WefyLabs-level-3.zip": {
+      "path": "C:\\Users\\aamir\\Downloads\\WefyLabs-level-3.zip",
+      "size_bytes": 5205526,
+      "entry_count": 2478,
+      "sample_date": [
+        2026,
+        10,
+        4,
+        1,
+        54,
+        54
+      ]
+    },
+    "WefyLabs-level-3 research.zip": {
+      "path": "C:\\Users\\aamir\\Downloads\\WefyLabs-level-3 research.zip",
+      "size_bytes": 47108799,
+      "entry_count": 3602,
+      "sample_date": [
+        2026,
+        11,
+        3,
+        23,
+        29,
+        12
+      ]
+    }
+  },
+  "env_info": [
+    {
+      "file": ".env.example",
+      "keys": [
+        "ENV",
+        "API_URL",
+        "FRONTEND_URL",
+        "CORS_ORIGINS",
+        "SECRET_KEY",
+        "SUPER_ADMIN_EMAILS",
+        "DATABASE_URL",
+        "SUPABASE_URL",
+        "SUPABASE_JWT_SECRET",
+        "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+        "SUPABASE_SERVICE_ROLE_KEY",
+        "REDIS_URL",
+        "CELERY_BROKER_URL",
+        "CELERY_RESULT_BACKEND",
+        "GEMINI_API_KEY",
+        "GEMINI_MODEL",
+        "SMTP_HOST",
+        "SMTP_PORT",
+        "SMTP_USERNAME",
+        "SMTP_PASSWORD",
+        "SMTP_FROM_EMAIL",
+        "SMTP_FROM_NAME",
+        "SMTP_USE_TLS",
+        "SMTP_SECURITY",
+        "GOOGLE_CLIENT_ID",
+        "GOOGLE_CLIENT_SECRET",
+        "GOOGLE_OAUTH_REDIRECT_URI",
+        "RAZORPAY_KEY_ID",
+        "RAZORPAY_KEY_SECRET",
+        "RAZORPAY_WEBHOOK_SECRET",
+        "RAZORPAY_ENVIRONMENT",
+        "PAYMENTS_EMERGENCY_PAUSE",
+        "WHATSAPP_ENABLED",
+        "WHATSAPP_ACCESS_TOKEN",
+        "PHONE_NUMBER_ID",
+        "WABA_ID",
+        "WHATSAPP_VERIFY_TOKEN",
+        "WHATSAPP_APP_SECRET",
+        "KNOWLEDGE_STORAGE_PROVIDER",
+        "KNOWLEDGE_STORAGE_ROOT",
+        "KNOWLEDGE_OCR_PROVIDER",
+        "KNOWLEDGE_EMBEDDING_PROVIDER",
+        "KNOWLEDGE_EMBEDDING_MODEL",
+        "CLAMAV_HOST",
+        "CLAMAV_PORT",
+        "CLAMAV_TIMEOUT_SECONDS",
+        "ALERT_SLACK_WEBHOOK_URL",
+        "ALERT_PAGERDUTY_ROUTING_KEY",
+        "ALERT_WEBHOOK_URL",
+        "NEXT_PUBLIC_API_URL",
+        "NEXT_PUBLIC_FRONTEND_URL"
+      ]
+    },
+    {
+      "file": "apps\\api\\.env.production.example",
+      "keys": [
+        "ENV",
+        "PROJECT_NAME",
+        "VERSION",
+        "API_V1_STR",
+        "API_URL",
+        "FRONTEND_URL",
+        "CORS_ORIGINS",
+        "SECRET_KEY",
+        "DATABASE_URL",
+        "SUPABASE_URL",
+        "SUPABASE_JWT_SECRET",
+        "REDIS_URL",
+        "CELERY_BROKER_URL",
+        "CELERY_RESULT_BACKEND",
+        "GEMINI_API_KEY",
+        "GEMINI_MODEL",
+        "SMTP_HOST",
+        "SMTP_PORT",
+        "SMTP_USER",
+        "SMTP_PASSWORD",
+        "SMTP_FROM_EMAIL",
+        "SMTP_FROM_NAME",
+        "SMTP_USE_TLS",
+        "SMTP_SECURITY",
+        "GOOGLE_CLIENT_ID",
+        "GOOGLE_CLIENT_SECRET",
+        "GOOGLE_OAUTH_REDIRECT_URI",
+        "RAZORPAY_KEY_ID",
+        "RAZORPAY_KEY_SECRET",
+        "RAZORPAY_WEBHOOK_SECRET",
+        "RAZORPAY_ENVIRONMENT",
+        "PAYMENTS_EMERGENCY_PAUSE",
+        "WHATSAPP_ENABLED",
+        "WHATSAPP_ACCESS_TOKEN",
+        "PHONE_NUMBER_ID",
+        "WABA_ID",
+        "WHATSAPP_VERIFY_TOKEN",
+        "WHATSAPP_APP_SECRET",
+        "ALERT_SLACK_WEBHOOK_URL",
+        "ALERT_PAGERDUTY_ROUTING_KEY",
+        "ALERT_WEBHOOK_URL",
+        "SUPER_ADMIN_EMAILS",
+        "CLAMAV_HOST",
+        "CLAMAV_PORT",
+        "CLAMAV_TIMEOUT_SECONDS"
+      ]
+    }
+  ],
+  "flags_sample": [
+    {
+      "file": "apps\\api\\app\\common\\config\\validated_settings.py",
+      "line": 115,
+      "code": "# enabled here AND the adapter code supports the channel. This flag is the"
+    },
+    {
+      "file": "apps\\api\\app\\common\\config\\validated_settings.py",
+      "line": 140,
+      "code": "# registered and scheduled but inert until this flag is turned on, so enabling"
+    },
+    {
+      "file": "apps\\api\\app\\modules\\global_\\feature_flags\\market_flag_service.py",
+      "line": 2,
+      "code": "MarketFlagService \u2014 Country/Market-Aware Feature Flags"
+    },
+    {
+      "file": "apps\\api\\app\\modules\\global_\\feature_flags\\market_flag_service.py",
+      "line": 6,
+      "code": "NEVER hardcode: if country == \"AE\": enable_feature()"
+    },
+    {
+      "file": "apps\\api\\app\\modules\\global_\\feature_flags\\market_flag_service.py",
+      "line": 7,
+      "code": "Instead query: MarketFlagService.is_enabled(\"feature.golden_visa\", market_id, org_id)"
+    },
+    {
+      "file": "apps\\api\\app\\modules\\global_\\feature_flags\\market_flag_service.py",
+      "line": 9,
+      "code": "Flag evaluation order (most specific wins):"
+    },
+    {
+      "file": "apps\\api\\app\\modules\\global_\\feature_flags\\market_flag_service.py",
+      "line": 11,
+      "code": "2. Market-level flag"
+    },
+    {
+      "file": "apps\\api\\app\\modules\\global_\\feature_flags\\market_flag_service.py",
+      "line": 12,
+      "code": "3. Country-level flag (all markets in country)"
+    },
+    {
+      "file": "apps\\api\\app\\modules\\global_\\feature_flags\\market_flag_service.py",
+      "line": 16,
+      "code": "- Binary on/off flags"
+    },
+    {
+      "file": "apps\\api\\app\\modules\\global_\\feature_flags\\market_flag_service.py",
+      "line": 18,
+      "code": "- JSON config payloads per flag"
+    },
+    {
+      "file": "apps\\api\\app\\modules\\global_\\feature_flags\\market_flag_service.py",
+      "line": 31,
+      "code": "# System-level flag defaults (global baseline \u2014 all OFF unless enabled per market/org)"
+    },
+    {
+      "file": "apps\\api\\app\\modules\\global_\\feature_flags\\market_flag_service.py",
+      "line": 32,
+      "code": "SYSTEM_FLAG_DEFAULTS: Dict[str, bool] = {"
+    },
+    {
+      "file": "apps\\api\\app\\modules\\global_\\feature_flags\\market_flag_service.py",
+      "line": 56,
+      "code": "class MarketFlagService:"
+    },
+    {
+      "file": "apps\\api\\app\\modules\\global_\\feature_flags\\market_flag_service.py",
+      "line": 58,
+      "code": "Market and organization-aware feature flag evaluator."
+    },
+    {
+      "file": "apps\\api\\app\\modules\\global_\\feature_flags\\market_flag_service.py",
+      "line": 61,
+      "code": "service = MarketFlagService(db)"
+    },
+    {
+      "file": "apps\\api\\app\\modules\\global_\\feature_flags\\market_flag_service.py",
+      "line": 72,
+      "code": "flag_key: str,"
+    },
+    {
+      "file": "apps\\api\\app\\modules\\global_\\feature_flags\\market_flag_service.py",
+      "line": 79,
+      "code": "Evaluate whether a feature flag is enabled for the given context."
+    },
+    {
+      "file": "apps\\api\\app\\modules\\global_\\feature_flags\\market_flag_service.py",
+      "line": 80,
+      "code": "Evaluation order: Org override \u2192 Market flag \u2192 System default."
+    },
+    {
+      "file": "apps\\api\\app\\modules\\global_\\feature_flags\\market_flag_service.py",
+      "line": 82,
+      "code": "cache_key = f\"{flag_key}|{market_id}|{organization_id}\""
+    },
+    {
+      "file": "apps\\api\\app\\modules\\global_\\feature_flags\\market_flag_service.py",
+      "line": 86,
+      "code": "from app.models.global_models import MarketFeatureFlag"
+    },
+    {
+      "file": "apps\\api\\app\\modules\\global_\\feature_flags\\market_flag_service.py",
+      "line": 90,
+      "code": "stmt = select(MarketFeatureFlag).where(and_("
+    },
+    {
+      "file": "apps\\api\\app\\modules\\global_\\feature_flags\\market_flag_service.py",
+      "line": 91,
+      "code": "MarketFeatureFlag.flag_key == flag_key,"
+    },
+    {
+      "file": "apps\\api\\app\\modules\\global_\\feature_flags\\market_flag_service.py",
+      "line": 92,
+      "code": "MarketFeatureFlag.organization_id == organization_id,"
+    },
+    {
+      "file": "apps\\api\\app\\modules\\global_\\feature_flags\\market_flag_service.py",
+      "line": 93,
+      "code": "MarketFeatureFlag.market_id == market_id,"
+    },
+    {
+      "file": "apps\\api\\app\\modules\\global_\\feature_flags\\market_flag_service.py",
+      "line": 96,
+      "code": "flag = result.scalar_one_or_none()"
+    },
+    {
+      "file": "apps\\api\\app\\modules\\global_\\feature_flags\\market_flag_service.py",
+      "line": 97,
+      "code": "if flag:"
+    },
+    {
+      "file": "apps\\api\\app\\modules\\global_\\feature_flags\\market_flag_service.py",
+      "line": 98,
+      "code": "enabled = self._apply_rollout(flag, user_id)"
+    },
+    {
+      "file": "apps\\api\\app\\modules\\global_\\feature_flags\\market_flag_service.py",
+      "line": 102,
+      "code": "# 2. Check market-level flag"
+    },
+    {
+      "file": "apps\\api\\app\\modules\\global_\\feature_flags\\market_flag_service.py",
+      "line": 104,
+      "code": "stmt = select(MarketFeatureFlag).where(and_("
+    },
+    {
+      "file": "apps\\api\\app\\modules\\global_\\feature_flags\\market_flag_service.py",
+      "line": 105,
+      "code": "MarketFeatureFlag.flag_key == flag_key,"
+    }
+  ]
+}

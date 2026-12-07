@@ -6,37 +6,20 @@
  * Cross-platform process lifecycle manager for FastAPI & Next.js.
  * 
  * Features:
- * - Pre-flight port availability verification (ports 8000 and 3000).
+ * - Pre-flight port availability verification & cleanup (ports 8000 and 3000).
+ * - IPv4 & IPv6 dual-stack socket detection.
  * - Automatic detection and cleanup of stale/orphaned processes from previous sessions.
  * - Clean recursive process-tree termination on SIGINT (Ctrl+C), SIGTERM, and unexpected exits.
  * - Cross-platform compatibility (Windows, macOS, Linux).
  */
 
 const { spawn, execSync } = require('child_process');
-const net = require('net');
 const path = require('path');
-const os = require('os');
+const { freePort, isPortInUse } = require('./free-port');
 
 const IS_WIN = process.platform === 'win32';
 const API_PORT = 8000;
 const WEB_PORT = 3000;
-
-function isPortInUse(port) {
-  return new Promise((resolve) => {
-    const server = net.createServer();
-    server.once('error', (err) => {
-      if (err.code === 'EADDRINUSE') {
-        resolve(true);
-      } else {
-        resolve(false);
-      }
-    });
-    server.once('listening', () => {
-      server.close(() => resolve(false));
-    });
-    server.listen(port, '0.0.0.0');
-  });
-}
 
 function killProcessTree(pid) {
   if (!pid) return;
@@ -44,46 +27,10 @@ function killProcessTree(pid) {
     if (IS_WIN) {
       execSync(`taskkill /pid ${pid} /T /F`, { stdio: 'ignore' });
     } else {
-      process.kill(-pid, 'SIGTERM');
+      process.kill(-pid, 'SIGKILL');
     }
   } catch (e) {
     // Process might already be dead
-  }
-}
-
-function freePort(port) {
-  try {
-    if (IS_WIN) {
-      try {
-        const stdout = execSync(`powershell -NoProfile -Command "Get-NetTCPConnection -LocalPort ${port} -ErrorAction SilentlyContinue | Select-Object -ExpandProperty OwningProcess"`, { encoding: 'utf-8' });
-        const pids = stdout.trim().split(/\r?\n/).map(s => s.trim()).filter(s => /^\d+$/.test(s) && s !== '0' && s !== String(process.pid));
-        for (const pid of new Set(pids)) {
-          console.log(`[BeetleLabs Dev] Freeing port ${port} held by PID ${pid}...`);
-          try {
-            execSync(`taskkill /pid ${pid} /T /F`, { stdio: 'ignore' });
-          } catch (e) {}
-        }
-      } catch (err) {
-        const stdout = execSync(`netstat -ano`, { encoding: 'utf-8' });
-        const lines = stdout.split(/\r?\n/);
-        for (const line of lines) {
-          if (line.includes(`:${port}`) && line.includes('LISTENING')) {
-            const parts = line.trim().split(/\s+/);
-            const pid = parts[parts.length - 1];
-            if (pid && /^\d+$/.test(pid) && pid !== '0' && pid !== String(process.pid)) {
-              console.log(`[BeetleLabs Dev] Freeing port ${port} held by PID ${pid}...`);
-              try {
-                execSync(`taskkill /pid ${pid} /T /F`, { stdio: 'ignore' });
-              } catch (e) {}
-            }
-          }
-        }
-      }
-    } else {
-      execSync(`lsof -ti:${port} | xargs kill -9`, { stdio: 'ignore' });
-    }
-  } catch (e) {
-    // Port was likely already free
   }
 }
 
@@ -92,22 +39,13 @@ async function start() {
   console.log('\x1b[36m%s\x1b[0m', '           BEETLELABS ENTERPRISE DEV SERVER ORCHESTRATOR             ');
   console.log('\x1b[36m%s\x1b[0m', '═════════════════════════════════════════════════════════════════════');
 
-  // Pre-flight port availability check
-  const apiPortBusy = await isPortInUse(API_PORT);
-  const webPortBusy = await isPortInUse(WEB_PORT);
+  // Pre-flight port verification and cleanup
+  console.log(`[BeetleLabs Dev] Verifying port availability (API:${API_PORT}, WEB:${WEB_PORT})...`);
+  await freePort(API_PORT);
+  await freePort(WEB_PORT);
 
-  if (apiPortBusy) {
-    console.log(`\x1b[33m[BeetleLabs Dev] Port ${API_PORT} is currently busy. Cleaning up stale process...\x1b[0m`);
-    freePort(API_PORT);
-  }
-
-  if (webPortBusy) {
-    console.log(`\x1b[33m[BeetleLabs Dev] Port ${WEB_PORT} is currently busy. Cleaning up stale process...\x1b[0m`);
-    freePort(WEB_PORT);
-  }
-
-  // Small pause to ensure OS releases socket handles
-  await new Promise((r) => setTimeout(r, 600));
+  // Pause to ensure OS releases socket handles
+  await new Promise((r) => setTimeout(r, 400));
 
   const rootDir = path.resolve(__dirname, '..');
   const webDir = path.resolve(rootDir, 'apps/web');
@@ -151,7 +89,7 @@ async function start() {
 
   let isShuttingDown = false;
 
-  function shutdown(signal) {
+  async function shutdown(signal) {
     if (isShuttingDown) return;
     isShuttingDown = true;
 
@@ -163,12 +101,12 @@ async function start() {
       }
     }
 
-    freePort(API_PORT);
-    freePort(WEB_PORT);
+    await freePort(API_PORT);
+    await freePort(WEB_PORT);
 
     setTimeout(() => {
       process.exit(0);
-    }, 500);
+    }, 400);
   }
 
   process.on('SIGINT', () => shutdown('SIGINT'));

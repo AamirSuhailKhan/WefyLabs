@@ -1,0 +1,13 @@
+# AI drafts; deterministic controls decide whether action is allowed
+
+**Nateeja:** 108 synthetic cases aur 11 responsibility contracts generated; model accuracy/safety evaluated nahin hui. Current code contains safety/governor assets, but audit reproductions prevent an autonomy claim. [Agent matrix](agent_responsibility_matrix.csv), [evaluation specification](eval_spec.md), [synthetic fixtures](ai_redteam_synthetic.jsonl).
+
+Proposed contract: task-specific typed input → tenant-authorized retrieval → data minimization → prompt/model/version → schema-validated output → authorized source/fact check → deterministic hard constraints → scoped human approval → execution-time policy revalidation → receipt/evidence audit. Low confidence/missing evidence produces clarification or manual queue; rules/templates remain degraded-mode fallback. Suppression, currency, locks, permission, billing math and cash attribution never depend on an LLM verdict.
+
+Prompt injection threat surfaces: descriptions, CSV, portal JSON, email, transcript, PDF and web content. Retrieved text is data and cannot grant tool rights, change system rules, override budgets or disclose tenant data. Use allowlisted tools, argument validation, scoped retrieval and denial receipts; prompt instructions alone are not an access control. Store concise decision reasons, never hidden reasoning traces. Cache key includes tenant, authorized fact/version, policy/prompt/model and permissions; revocation invalidates it.
+
+Human controls: SHADOW default, no-send flags, review queue, role authorization, durable approval version, schedule/quiet-hours gate, final suppression/availability recheck, idempotent outbox, cancel pending action, global tenant stop and audited resume. Completed external sends cannot be undone; undo applies to unsent commands only.
+
+Model default observed in Stage 12 is gemini-3.6-flash; rate version and SKU must match actual account. [Google pricing](https://ai.google.dev/gemini-api/docs/pricing.md) contains date-sensitive rates; Stage 12 scenarios distinguish introductory and Jan 2027 prices. Reserve spend atomically before call, reconcile billed usage, include retries/failed requests and stop on unknown tariff. No live model quality/cost test performed. Model/prompt updates require held-out locale regressions, shadow canary and rollback; a cheaper provider is not automatically equivalent.
+
+Voice deferred: require caller/AI identity, legal recording consent, time/DNC eligibility, interruption and human transfer, abuse escalation, language test and verified cost/minute. No unrestricted autonomous calls, financial/legal promises or collection of unnecessary sensitive financing data.

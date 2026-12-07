@@ -1,0 +1,310 @@
+Pricing | Sierra Interactive (https://www.sierrainteractive.com/pricing/)
+citeturn17view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://www.sierrainteractive.com/pricing/","lineno":null}); Total lines: 388
+L0: 【0†iframe†www.googletagmanager.com】 【1†Skip to main content】
+L1: 
+L2:   * 【2†Partnerships】
+L3:   * 【3†Contact Us†sinteractive.wpengine.com】
+L4:   * 【4†Sign In†client.sierrainteractivedev.com】
+L5: 
+L6:   * [Button: Who We Help ]
+L7:     * 【5†Who We Help†sinteractive.wpengine.com】
+L8: 
+L9: Whether a small scrappy team or a large enterprise team with advanced needs, you always need more leads, more deals and less cost and hassle. Sierra has you covered.
+L10: 
+L11: Learn More
+L12:     * 【6†Small Teams†sinteractive.wpengine.com】
+L13: For scrappy teams with big dreams and an agent or two and ops/admin help
+L14: 
+L15:     * 【7†Growing Teams†sinteractive.wpengine.com】
+L16: 
+L17: For teams growing fast and needing to scale with several agents, admin staff, ISAs and transaction coordinators
+L18: 
+L19:     * 【8†Enterprise Teams†sinteractive.wpengine.com】
+L20: 
+L21: Advanced tools for advanced teams with dozens of agents and thousands of leads a month
+L22: 
+L23:   * [Button: Our Solutions ]
+L24:     * 【9†Our Solutions†sinteractive.wpengine.com】
+L25: Explore Sierra Interactive’s all-in-one real estate solutions: Real Estate CRM, IDX Websites and Ad Management Services designed to simplify and boost your business growth.
+L26: 
+L27: Explore Solutions
+L28:     * 【10†Real Estate CRM†sinteractive.wpengine.com】
+L29:       * 【11†Marketing Automation†sinteractive.wpengine.com】
+L30:       * 【12†Email Marketing†sinteractive.wpengine.com】
+L31:       * 【13†Dialer†sinteractive.wpengine.com】
+L32:       * 【14†Text Message Marketing†sinteractive.wpengine.com】
+L33:       * 【15†Lead Engage†sinteractive.wpengine.com】
+L34:     * 【16†Real Estate Websites†sinteractive.wpengine.com】
+L35:       * 【17†Ace Real Estate Website†sinteractive.wpengine.com】
+L36:       * 【18†Exec Real Estate Website†sinteractive.wpengine.com】
+L37:       * 【19†Luxury Real Estate Website†sinteractive.wpengine.com】
+L38:       * 【20†Pro Real Estate Website†sinteractive.wpengine.com】
+L39:       * 【21†Pinnacle Real Estate Website†sinteractive.wpengine.com】
+L40:       * 【22†IntelliSearch†sinteractive.wpengine.com】
+L41:       * 【23†AI Search†sinteractive.wpengine.com】
+L42:     * 【24†Ad Management†sinteractive.wpengine.com】
+L43:       * 【25†Real Estate Google PPC†sinteractive.wpengine.com】
+L44:       * 【26†Real Estate Facebook PPC†sinteractive.wpengine.com】
+L45:     * 【27†How We Compare†sinteractive.wpengine.com】
+L46:       * 【28†Sierra Interactive vs AgentFire†sinteractive.wpengine.com】
+L47:       * 【29†Sierra Interactive vs AgentLoft†sinteractive.wpengine.com】
+L48:       * 【30†Sierra Interactive vs BoldTrail†sinteractive.wpengine.com】
+L49:       * 【31†Sierra Interactive vs Brivity†sinteractive.wpengine.com】
+L50:       * 【32†Sierra Interactive vs CINC†sinteractive.wpengine.com】
+L51:       * 【33†Sierra Interactive vs Follow Up Boss†sinteractive.wpengine.com】
+L52:       * 【34†Sierra Interactive vs Lofty†sinteractive.wpengine.com】
+L53:       * 【35†Sierra Interactive vs Luxury Presence†sinteractive.wpengine.com】
+L54:       * 【36†Sierra Interactive vs Real Geeks†sinteractive.wpengine.com】
+L55:       * 【37†Sierra Interactive vs Ylopo†sinteractive.wpengine.com】
+L56:   * [Button: Insights ]
+L57:     * Insights
+L58: Case studies, best practices, market trends and more from our experts, customers and partners in the industry.
+L59: 
+L60: Explore Insights
+L61:     * 【38†Resource Center†sinteractive.wpengine.com】
+L62: 
+L63: All our industry resources right here at your fingertips.
+L64: 
+L65:       * 【39†Hub: AI Authority†sinteractive.wpengine.com】
+L66:       * 【40†Hub: Lead Management†sinteractive.wpengine.com】
+L67:       * 【41†Hub: Lead Generation†sinteractive.wpengine.com】
+L68:     * 【42†Case Studies†sinteractive.wpengine.com】
+L69: Need more proof? Don’t take our word for it. See our customers’ results.
+L70: 
+L71:     * 【43†Sierra Blog†sinteractive.wpengine.com】
+L72: 
+L73: Read the latest from the Sierra team and our industry friends.
+L74: 
+L75:     * 【44†On Demand†sinteractive.wpengine.com】
+L76: 
+L77: Stream our latest videos on demand and at the ready.
+L78: 
+L79:   * [Button: About Us ]
+--------------------------------------------------------------------------------
+Propertybase by Lone Wolf | Salesforce-powered real estate CRM (https://www.propertybase.com/ ; rewritten summary of https://propertybase.lwolf.com/)
+citeturn17view1 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://www.propertybase.com/","lineno":null}); Redirected to URL: https://propertybase.lwolf.com/; Total lines: 155
+L0: 【0†iframe†www.googletagmanager.com】
+L1: 
+L2: 【1†Skip to content】
+L3: 
+L4: 【2†Homepage†www.lwolf.com】
+L5: 
+L6: 【3†Contact sales†www.lwolf.com】
+L7: 
+L8: 【3†Contact sales†www.lwolf.com】
+L9: 
+L10: Salesforce AgentExchange 363+ verified reviews · 4.77/5 — Most-reviewed real estate CRM on Salesforce 【4†Read more†appexchange.salesforce.com】
+L11: 
+L12:   * 【5†FAQ】
+L13:   * 【6†Support†community.lwolf.com】
+L14:   * 【7†Login†login.salesforce.com】
+L15:   * 【8†Book a demo】
+L16: 
+L17: Propertybase by Lone Wolf
+L18: # Built to simplify every piece of your business.
+L19: 
+L20: The Salesforce-powered CRM trusted by over 20,000 users from the world's top real estate brands. Manage leads, listings, transactions, and commissions–all in one platform.
+L21: 
+L22: 【8†Book a demo】【7†Current customer? Login†login.salesforce.com】
+L23: 
+L24: Video player - propertybase-landing-main-hero-video-screenshot-image - Click to play video
+L25: 
+L26: 20k+
+L27: 
+L28: Users from top real estate brands
+L29: 
+L30: 363+
+L31: 
+L32: AgentExchange verified reviews
+L33: 
+L34: $89
+L35: 
+L36: Per user/month force.com incl.
+L37: 
+L38: 60+
+L39: Countries worldwide
+L40: ## Trusted by some of the largest real estate brands around the world.
+L41: 
+L42: 【9†Image: leading-re-black-logo-propertybase】
+L43: 
+L44: 【10†Image: one-sothebys-international-logo-propertybase】
+L45: 
+L46: 【11†Image: whos-who-in-luxury-logo-propertybase】
+L47: 
+L48: 【12†Image: 2-costa-rica-logo-propertybase】
+L49: 
+L50: 【13†Image: hawaii-life-logo-propertybase】
+L51: 
+L52: 【14†Image: keller-williams-logo-propertybase】
+L53: 
+L54: 【15†Image: propertybase-dashboards-product-image-landing-page-image-1】
+L55: 
+L56: All-in-one platform
+L57: ## Run your entire business from a single login.
+L58: 
+L59: Propertybase Salesforce Edition brings marketing, lead generation, deal tracking, and reporting together–all powered by Salesforce and configured for real estate. No stitching tools together. No duplicate data entry.
+L60: 
+L61:   * Lead capture, routing, and auto-matching to listings
+L62:   * Deal pipeline from first enquiry to commission payout
+L63:   * Built-in email marketing and property alerts
+L64:   * Real-time reporting and Salesforce dashboards
+L65: 
+L66: Designed for modern teams
+L67: ## Empower agents. Eliminate complexity.
+L68: 
+L69: Give your agents intuitive tools that accelerate growth and automate the repetitive work — so they stay focused on clients and closing deals, not on admin.
+L70: 
+L71:   * Automated lead follow-up and task creation
+L72:   * Mobile CRM — full access on iOS and Android
+L73:   * Salesforce Agentforce AI for lead scoring and deal predictions
+L74:   * Workflow automation built on Salesforce Flow
+L75: 
+L76: 【16†Image: propertybase-designed-form-modern-teams-image-landing-page-image-2】
+L77: 【17†Image: propertybase-listings-product-image-landing-page-image-3】
+L78: 
+L79: Seamless client experience
+L80: ## From first showing to final close – automatically.
+L81: 
+L82: Deliver a consistent, professional client journey at every stage. Lone Wolf  Authentisign is built in — not bolted on — so offers are sent, signed, and tracked inside the CRM without switching tools.
+L83: 
+L84:   * Automated client communication at every milestone
+L85:   * Compliance checklists and document management
+L86:   * Milestone tracking from contract to close
+L87: 
+L88: Built for scalability
+L89: ## Scale from 10 agents to 200+ without rebuilding.
+L90: 
+L91: Because Propertybase is built natively on Salesforce, your brokerage inherits enterprise-grade infrastructure from day one. Scale without re-implementation, system migrations, or adding complexity.
+L92: 
+L93:   * Enterprise-grade security — Enterprise-grade security with SOC 2, GDPR, and 99.9% uptime
+L94:   * Multi-office and multi-territory structures supported
+L95:   * 4,000+ apps via Salesforce AgentExchange
+L96:   * Updated every 3–6 weeks via AgentExchange releases
+--------------------------------------------------------------------------------
+REsimpli CRM Pricing - Get started with a 14-day free trial (https://resimpli.com/pricing/)
+citeturn17view2 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://resimpli.com/pricing/","lineno":null}); Total lines: 268
+L0: 【0†Image†www.facebook.com】 【1†Image: icon†www.facebook.com】 【2†Image†secure.leadforensics.com】 【3†iframe†www.googletagmanager.com】
+L1: 
+L2: 【4†Image†www.facebook.com】
+L3: 
+L4: 【5†Get Started For Free】【5†Sign Up】
+L5:   * 【6†Features】
+L6:     *       *         * 【7†DATA】
+L7:         * 【8†List Stacking】
+L8:         * 【9†Skip Tracing】
+L9:         * 【10†Driving For Dollars】
+L10:         * 【11†List Pulling】
+L11:       *         * 【7†MARKETING】
+L12:         * 【12†Automations】
+L13:         * 【13†Direct mail】
+L14:         * 【14†Seller Website】
+L15:         * 【15†Triple Line Dialer】
+L16:       *         * 【7†SALES】
+L17:         * 【16†ALL-in-One CRM】
+L18:         * 【17†Speed to Lead】
+L19:         * 【18†Custom Pipelines】
+L20:         * 【19†E-Sign】
+L21:       *         * 【7†OPERATION】
+L22:         * 【20†KPI Dashboard】
+L23:         * 【21†Full Accounting】
+L24:         * 【22†Contact Management】
+L25:         * 【23†Open api】
+L26:       *         * 【7†MORE】
+L27:         * 【6†All Features】
+L28:         * 【24†Ai Agents】
+L29:         * 【25†Book A Demo】
+L30:   * 【26†Case Study】
+L31:     *       *         * 【27†Dean Rogers D.Rogers’ KPI-Focused Decisions Through REsimpli Generated 1 Million Dollar Revenue】
+L32:         * 【27†Read the Case Study】
+L33:       *         * 【28†Sara Giret Scaling & Diversifying Real Estate Investing Portfolio with REsimpli】
+L34:         * 【28†Read the Case Study】
+L35:       *         * 【29†Casey Gregersen From $0 to $2,000,000 in Real Estate: Casey Gregersen with REsimpli】
+L36:         * 【29†Read the Case Study】
+L37:     *       *         * 【26†SEE ALL】
+L38:   * 【30†Testimonials】
+L39:     *       *         * Ryan Dossey REsimpli has helped me close deals across wholesales, flips, and rentals since 2019.
+L40:       *         * Phil Long REsimpli’s Drip Campaign automates perfect follow-ups for future leads.
+L41:       *         * Michael Pinter REsimpli replaces multiple tools—ditched CallRail and QuickBooks, saving me $300!
+L42:     *       *         * 【30†SEE ALL TESTIMONIALS】
+L43:   * 【7†Compare】
+L44:     *       *         * 【31†Left Main REI】
+L45:         * 【32†DataSift】
+L46:         * 【33†InvestorFuse】
+L47:         * 【34†REIBlackbook】
+L48:       *         * 【35†Podio】
+L49:         * 【36†Forefront CRM】
+L50:         * 【37†Salesforce】
+L51:         * 【38†REIReply】
+L52:       *         * 【39†Reipro】
+L53:         * 【40†DealMachine】
+L54:         * 【41†Carrot】
+L55:         * 【42†smrtPhone】
+L56:       *         * 【43†Mojo Dialer】
+L57:         * 【44†Pebble】
+L58:         * 【45†GoHighLevel】
+L59:         * 【46†BatchDialer】
+L60:       *         * 【47†Smarter Contact】
+L61:         * 【48†Xleads】
+L62:         * 【49†Cycl Sales】
+L63:         * 【50†Propstream】
+L64:       *         * 【51†Batchleads】
+L65:   * 【7†Resource】
+L66:     *       *         * 【7†Learn】
+L67:         * 【52†The Real Talk With REsimpli Podcast†realtalkwithresimpli.podbean.com】
+L68:       *         * 【7†DISCOVER】
+L69:         * 【53†Blog】
+L70:         * 【26†Case Studies】
+L71:         * 【54†Our Story】
+L72:         * 【55†AI Recordings】
+L73:       *         * 【7†REVIEWS】
+L74:         * 【56†G2†www.g2.com】
+L75:         * 【57†Google†share.google】
+L76:         * 【58†Trustpilot†www.trustpilot.com】
+L77:         * 【59†TrustRadius†www.trustradius.com】
+L78:       *         * 【7†ADDITIONAL】
+L79:         * 【60†Calculators】
+L80:         * 【61†Affiliate】
+L81:         * 【62†Contact】
+L82:         * 【63†Help Center†help.resimpli.com】
+L83:       *         * 【7†CUSTOMER STORIES】
+L84:         * 【25†Want to see REsimpli in action?】
+L85:   * 【5†Pricing】
+L86: 【64†Log in†dashboard.resimpli.com】 【5†Get Started For Free】
+L87: 
+L88: Pricing
+L89: # One Platform. Unlimited.
+L90: 
+L91: Unlimited Calling
+L92: 
+L93: Unlimited SMS
+L94: 
+L95: Unlimited Email
+L96: 
+L97: Unlimited eSign
+L98: 
+L99: Unlimited List Stacking
+L100: 
+L101: Unlimited Cash Buyer Searches
+L102: 
+L103: 【65†New AI Agents are now free on every plan】
+L104: 
+L105: Every feature on every plan
+L106: 
+L107: Save up to 29% with yearly
+L108: 
+L109: [Button: Monthly] Save up to 29% billed annually [Button: Yearly]
+L110: 
+L111: ★★★★★Rated 4.9 from 2,547+ investors
+L112: 
+L113: Replaces 11+ separate tools
+L114: 
+L115: 14-day free trial
+L116: 
+L117: Free unlimited onboarding
+L118: 
+L119: Complete Feature List
+L120: 
+L121: Solo
+L122: 
+L123: 【66†Start Free Trial†dashboard.resimpli.com】
+

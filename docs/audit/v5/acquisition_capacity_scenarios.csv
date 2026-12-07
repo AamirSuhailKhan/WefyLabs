@@ -1,0 +1,4 @@
+﻿scenario,status,monthly_MQL,monthly_SQL,monthly_demo,monthly_paid_pilot,monthly_activated,monthly_subscribed,monthly_churn,accounts_36m_before_capacity,accounts_36m_with_40_support_hours_at_4h_per_account,CAC
+bear,HYPOTHETICAL EXPECTED VALUES; not actual fractional buyers,20,5.0,2.5,0.5,0.35,0.175,0.08,2.08,2.08,UNKNOWN: (sales labor + marketing + partner fees) / actual new subscribed accounts
+base,HYPOTHETICAL EXPECTED VALUES; not actual fractional buyers,40,16.0,9.6,2.88,2.304,1.3823999999999999,0.04,26.61,10,UNKNOWN: (sales labor + marketing + partner fees) / actual new subscribed accounts
+bull,HYPOTHETICAL EXPECTED VALUES; not actual fractional buyers,80,40.0,28.0,11.200000000000001,10.080000000000002,7.056000000000001,0.02,182.32,10,UNKNOWN: (sales labor + marketing + partner fees) / actual new subscribed accounts

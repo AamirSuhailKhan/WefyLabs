@@ -1,0 +1,192 @@
+ISO - ISO 3166 — Country Codes (https://www.iso.org/iso-3166-country-codes.html)
+citeturn50search0 [wordlim: 200] Published: 5.4 years ago; Crawled: today; The ISO 3166 Maintenance Agency (MA) is responsible to maintain the officially assigned set of country codes and their subdivisions, which are accessible on the ISO Online Browsing Platform (OBP) at www.iso.org/obp/ ... Moreover, due to the limited number of two-letter combinations, the ISO 3166/MA assigns country codes very carefully since once a two-letter country code element is assigned and then deleted, it cannot be re-used for 50 years.
+
+The International Standard for country codes and codes for their subdivisions
+
+The purpose of ISO 3166 is to define internationally recognized codes of letters and/or numbers that we can use when we refer to countries and their subdivisions. However, it does not define the names of countries – this information comes from United Nations sources (Terminology Bulletin Country Names and the Country and Region Codes for Statistical Use maintained by the United Nations Statistics Divisions).
+
+Using codes saves time and avoids errors as instead of using a country’s name (which will change depending on the language being used), we can use a combination of letters and/or numbers that are understood all over the world.
+
+For example, all national postal organizations throughout the world exchange international mail in containers identified with the relevant country code. Internet domain name systems use the codes to define top-level domain names such as “.fr” for France, “.au” for Australia. In addition, in machine-readable passports, the codes are used to determine the nationality of the user and, when we send money from one bank to another, the country codes are a way to identify where the bank is based.
+
+#### Contact the ISO 3166 Maintenance Agency
+
+The ISO 3166/MA should be contacted through its secretariat. Please use the following address:
+
+ISO 3166 Maintenance Agency
+c/o International Organization for Standardization
+Chemin de Blandonnet 8
+CP 401
+1214 Vernier, Geneva
+Switzerland
+
+Telephone: +41 22 749 01 11
+E-mail: customerservice@iso.org
+
+### How can I access ISO 3166?
+
+The codes in ISO 3166 are available on the Online Browsing Platform. The information on the OBP is always up to date and you can sign up for notifications to be informed when changes are made by clicking on the follow function in the top right-hand corner.
+
+Users of ISO country codes can consult an archive of changes to the standard on our server.
+
+We also have a product, the Country Codes Collection, which you can preview free of charge on the OBP (where you will also find a decoding table). It contains the codes from Parts 1, 2 and 3 of ISO 3166 in three different formats (.xml, .csv, and .xls) for easy integration into your own systems. You will be notified when changes are made so you can download the latest versions. In this way, you can be sure that your database is always using the most up-to-date information from ISO.
+
+### What is included in ISO 3166?
+
+ISO 3166 has three parts: codes for countries, codes for subdivisions and formerly used codes (codes that were once used to describe countries but are no longer in use).
+
+The country codes can be represented either as a two-letter code (alpha-2) which is recommended as the general-purpose code, a three-letter code (alpha-3) which is more closely related to the country name and a three-digit numeric code (numeric-3) which can be useful if you need to avoid using Latin script.
+
+The codes for subdivisions are represented as the alpha-2 code for the country, followed by up to three characters. For example ID-RI is the Riau province of Indonesia and NG-RI is the Rivers province in Nigeria. Names and codes for subdivisions are usually taken from relevant official national information sources.
+
+The formerly used codes are four-letter codes (alpha-4). How the alpha-4 codes are constructed depends on the reason why the country name has been removed.
+
+Read more about the different types of codes in the Glossary for ISO 3166.
+
+Country Codes Collection
+
+Allows you to download the most recent official lists of country codes and/or subdivisions, not to mention formerly used codes, in one convenient location.
+
+#### Using ISO Codes
+
+ISO allows free-of-charge use of its country, currency and language codes from ISO 3166, ISO 4217 and ISO 639, respectively.
+
+Users of ISO country codes have the option to subscribe to a paid service that automatically provides updates and supplies the data in formats^{*} that are ready-to-use for a wide range of applications. For more information, visit the ISO Store. 
+
+*(.csv, .xml and .xls formats)
+--------------------------------------------------------------------------------
+ISO 3166-1:2020 - Codes for the representation of names of countries and their subdivisions — Part 1: Country code (https://www.iso.org/standard/72482.html)
+citeturn50search1 [wordlim: 200] Published: 6.2 years ago; Crawled: last week; Codes for the representation of names of countries and their subdivisions — Part 1: Country code ... ISO 3166 — Country Codes
+
+Reference number
+ISO 3166-1:2020
+
+International Standard
+
+ISO 3166-1:2020
+
+Codes for the representation of names of countries and their subdivisions — Part 1: Country code
+
+Edition 4
+2020-08
+
+Published (Edition 4, 2020)
+
+This publication was last reviewed and confirmed in 2025. Therefore this version remains current.
+
+### Preview ISO 3166-1:2020
+
+## Abstract
+
+This document specifies basic guidelines for the implementation and maintenance of country codes.
+
+This code is intended for use in any application requiring the expression of current country names in coded form.
+
+## General information
+
+Note: This standard is updated by a Maintenance Agency or Registration Authority
+
+  * Status
+
+ : Published
+
+Publication date
+
+ : 2020-08
+
+Stage
+
+: International Standard confirmed [90.93]
+
+  * Edition
+
+ : 4
+
+Number of pages
+
+ : 31
+
+  * Technical Committee :
+
+ISO/TC 46
+
+ICS :
+
+01.140.30 
+
+ISO 3166 — Country Codes
+
+Avoid confusion when referring to countries and their subdivisions with this standard.
+--------------------------------------------------------------------------------
+List of ISO 3166 country codes (https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes)
+citeturn50search12 [wordlim: 200] Crawled: last month; The sortable table below contains the three sets of ISO 3166-1 country codes for each of its 249 countries, links to the ISO 3166-2 country subdivision codes, and the Internet country code top-level domains (ccTLD) which are based on the ISO 3166-1 alpha-2 standard with the few exceptions noted. ...   Taiwan  Taiwan (Province of China)  | Disputed  | TW  | TWN  | 158  | ISO 3166-2:TW  | .tw
+--------------------------------------------------------------------------------
+List of Country Codes and RIRs — RIPE Network Coordination Centre (https://www.ripe.net/community/internet-governance/internet-technical-community/the-rir-system/list-of-country-codes-and-rirs/)
+citeturn50search2 [wordlim: 200] Crawled: today; We maintain a list of ISO 3166 defined country codes on our site. ... We update the list whenever a change to the official code list in ISO 3166-1 is made by the ISO 3166/MA.
+--------------------------------------------------------------------------------
+ISO - ISO 3166 — Country Codes (https://www.iso.org/iso-3166-country-codes.html?content_language=English)
+citeturn50search3 [wordlim: 200] Published: 5.4 years ago; Crawled: last month; The ISO 3166 Maintenance Agency (MA) is responsible to maintain the officially assigned set of country codes and their subdivisions, which are accessible on the ISO Online Browsing Platform (OBP) at www.iso.org/obp/ ... Moreover, due to the limited number of two-letter combinations, the ISO 3166/MA assigns country codes very carefully since once a two-letter country code element is assigned and then deleted, it cannot be re-used for 50 years.
+--------------------------------------------------------------------------------
+Country & region codes (https://www.w3.org/International/O-misc-iso3166)
+citeturn50search4 [wordlim: 200] Crawled: 16.9 years ago; You can also find the 2-letter ISO 3166 codes at official list of ISO 3166-1 country codes. ... Note that Internet top-level domain names use almost the same codes, but not quite (eg. the ISO code for the United Kingdom is GB, whereas the internet TLD is UK).
+--------------------------------------------------------------------------------
+APPENDIX B ISO 3166 COUNTRY CODES (https://files.isric.org/public/documents/ISRIC_TechPap15b.pdf)
+citeturn50search13 [wordlim: 200] Published: 20.0 years ago; Crawled: 20.0 years ago; APPENDIX B ISO 3166 COUNTRY CODES ... TW Taiwan,ProvinceChina
+--------------------------------------------------------------------------------
+ISO - ISO 3166 — Country Codes (https://www.iso.org/iso-3166-country-codes.html?referral=LP)
+citeturn50search5 [wordlim: 200] Published: 5.4 years ago; Crawled: last month; The ISO 3166 Maintenance Agency (MA) is responsible to maintain the officially assigned set of country codes and their subdivisions, which are accessible on the ISO Online Browsing Platform (OBP) at www.iso.org/obp/ ... Moreover, due to the limited number of two-letter combinations, the ISO 3166/MA assigns country codes very carefully since once a two-letter country code element is assigned and then deleted, it cannot be re-used for 50 years.
+--------------------------------------------------------------------------------
+Global and National (https://www.isric.org/sites/default/files/isric_report_2012_04.pdf)
+citeturn50search14 [wordlim: 200] Published: 1.1 years ago; Country codes according to ISO-3166 of 1994 ... Taiwan
+--------------------------------------------------------------------------------
+Differences between SCCAI 2022 and ISO 3166-1:2020 (https://www.statcan.gc.ca/en/subjects/standard/sccai/2022/sccai2022-iso3166-12020)
+citeturn50search6 [wordlim: 200] Crawled: last week; # Differences between SCCAI 2022 and ISO 3166-1:2020 ... Taiwan  | Taiwan, Province of China ...     Sark is an area of interest listed by the United Nations Statistics Division (Source: Standard Country or Area Codes for Statistical Use [accessed January 24, 2023]).
+--------------------------------------------------------------------------------
+| TAG-MRTD/16  | (https://www.icao.int/Meetings/TAG-MRTD/Documents/Tag-Mrtd-16/TagMrtd16_017_en.pdf)
+citeturn50search15 [wordlim: 200] Published: 1.9 years ago; 158  | TWN  | TW  | (ISO 3166-2)  | Taiwan, Province of China ... Information on reserved codes taken from "Reserved code elements under ISO 3166-1" published by Secretariat of ISO/TC 46,
+--------------------------------------------------------------------------------
+Monitoring (https://openknowledge.worldbank.org/bitstream/handle/10986/25141/9781464809613.pdf)
+citeturn50search16 [wordlim: 200] Published: 2.2 years ago; in the International Organization for Standardization (ISO) 3166-1 list. ... ISO list includes Kosovo, population 1.8 million, and Taiwan, China, ... 195 UN members and the 249 of the ISO list lies in the fact that the ISO
+--------------------------------------------------------------------------------
+ISO 3166-1:2020 - Codes for the representation of names of countries and their subdivisions — Part 1: Country code (https://www.iso.org/cms/live/live/en/sites/isoorg/contents/data/standard/07/24/72482.html?browse=tc)
+citeturn50search7 [wordlim: 200] Published: 6.2 years ago; Crawled: last month; Codes for the representation of names of countries and their subdivisions — Part 1: Country code ... ISO 3166 — Country Codes
+--------------------------------------------------------------------------------
+country codelist :: TED Developer Docs (https://docs.ted.europa.eu/eforms/latest/reference/code-lists/country.html)
+citeturn50search8 [wordlim: 200] Crawled: yesterday; List of three characters country codes, correlated with the ISO 3166 international standard and additional authority codes for some countries without assigned ISO code. ... `TWN`  | Taiwan
+--------------------------------------------------------------------------------
+[cooperation-wg] Discuss ISO-3166 mark TAIWAN as a Provinces of China on the RIPE NCC website cooperation-wg — RIPE Network Coordination Centre (https://www.ripe.net/ripe/mail/archives/cooperation-wg/2024-April/001763.html)
+citeturn50search9 [wordlim: 200] Published: 2.6 years ago; Crawled: 2.3 years ago; # [cooperation-wg] Discuss ISO-3166 mark TAIWAN as a Provinces of China on the RIPE NCC website ...     >> <https://www.iso.org/iso-3166-country-codes.html> as as start.
+--------------------------------------------------------------------------------
+Country - HL7 Terminology (THO) v7.3.0 (https://terminology.hl7.org/7.3.0/en/ValueSet-v3-Country.html)
+citeturn50search10 [wordlim: 200] Published: 12.6 years ago; Crawled: last week; `urn:iso:std:iso:3166`  |   TWN  | Taiwan, Province of China  | [Button: ]  | [Button: ]
+--------------------------------------------------------------------------------
+มาตรฐานธุรกรรมทางอิเล็กทรอนิกส์ (https://www.mdes.go.th/law/download/1365)
+citeturn50search17 [wordlim: 200] Published: 11.0 years ago; ISO Country Code for Representation of Names of Countries ... The full text of ISO 3166, with the official names of the
+--------------------------------------------------------------------------------
+Partners | Reference Materials | Country Codes (https://docs.dnb.com/partner/en-US/iso_country_codes)
+citeturn50search11 [wordlim: 200] Crawled: today; Taiwan (China Rep of)  | 161  | CT  | Taiwan, Province of China  | 158  | TWN  | TW  | ... Midway Island  | 938  | IM  | United States Minor Outlying Islands  | 581  | UMI  | UM  | ISO includes as US Minor Outlying Islands
+--------------------------------------------------------------------------------
+ISO 3166-1 (https://en.wikipedia.org/wiki/ISO_3166-1)
+citeturn50search18 [wordlim: 200] Crawled: last month; The complete ISO 3166-1 list of countries and their assigned codes, listed in alphabetical order by the country's English short name used by the ISO 3166/MA: ...   Taiwan, Province of China  | TW | TWN | 158 | ISO 3166-2:TW | No
+--------------------------------------------------------------------------------
+ISO 3166-1 (https://zh.wikipedia.org/wiki/ISO_3166-1)
+citeturn50search19 [wordlim: 200] Crawled: 3 months ago;  Taiwan, Province of China  | TW | TWN | 158 | ISO 3166-2:TW | 中国台湾省 | 否
+--------------------------------------------------------------------------------
+List of country codes: L–Z (https://en.wikipedia.org/wiki/List_of_country_codes%3A_L%E2%80%93Z)
+citeturn50search20 [wordlim: 200] Crawled: 4 months ago; ### Taiwan
+
+ISO 3166-1 numeric ...   | IOC country code
+--------------------------------------------------------------------------------
+ISO 3166-1 alpha-2 (https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)
+citeturn50search21 [wordlim: 200] Crawled: last week; The following is a complete list of the 249 current officially assigned ISO 3166-1 alpha-2 codes, with the following columns: ... * Country name: English short name officially used by the ISO 3166 Maintenance Agency (ISO 3166/MA)
+--------------------------------------------------------------------------------
+ISO 3166 (https://fr.wikipedia.org/wiki/ISO_3166)
+citeturn50search22 [wordlim: 200] Crawled: last month; ISO 3166 ...  Taiwan (Province of China)  | Taïwan (Province de Chine)  | TW  | TWN  | 158
+--------------------------------------------------------------------------------
+Anyone has a dictionary with phone num prefixes and the country name ? (https://www.reddit.com/r/learnpython/comments/j8p8kw)
+citeturn50reddit23 [wordlim: 200] Published: 6.1 years ago;     COUNTRY	COUNTRY CODE	ISO CODES ...     Sudan	249	SD / SDN ...     Taiwan	886	TW / TWN
+--------------------------------------------------------------------------------
+www.iso.org (https://www.iso.org/obp/ui/)
+citeturn50view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://www.iso.org/obp/ui/#search/code/","lineno":null}); Total lines: 1
+L0: You have to enable javascript in your browser to use an application built with Vaadin.
+

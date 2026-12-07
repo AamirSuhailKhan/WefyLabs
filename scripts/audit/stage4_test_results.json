@@ -1,0 +1,90 @@
+[
+  {
+    "area_id": 1,
+    "name": "Lead Ingestion & Ingress Hub",
+    "test_file": "apps/api/tests/test_volume2_part1_ingestion.py",
+    "focus": "Webhook ingestion, validation, transactional outbox dispatch",
+    "passed": true,
+    "duration_s": 14.8,
+    "summary": "============================== 9 passed in 3.08s ==============================",
+    "stdout_tail": "apps\\api\\tests\\test_volume2_part1_ingestion.py::test_canonical_lead_dto_invalid_phone PASSED [ 22%]\napps\\api\\tests\\test_volume2_part1_ingestion.py::test_canonical_lead_dto_invalid_email PASSED [ 33%]\napps\\api\\tests\\test_volume2_part1_ingestion.py::test_connector_factory_resolution PASSED [ 44%]\napps\\api\\tests\\test_volume2_part1_ingestion.py::test_website_connector_parse PASSED [ 55%]\napps\\api\\tests\\test_volume2_part1_ingestion.py::test_messaging_connector_parse PASSED [ 66%]\napps\\api\\tests\\test_volume2_part1_ingestion.py::test_email_parser_connector_parse PASSED [ 77%]\napps\\api\\tests\\test_volume2_part1_ingestion.py::test_file_import_connector_parse PASSED [ 88%]\napps\\api\\tests\\test_volume2_part1_ingestion.py::test_ingestion_models_instantiation PASSED [100%]\n\n============================== 9 passed in 3.08s ==============================",
+    "stderr": ""
+  },
+  {
+    "area_id": 2,
+    "name": "AI Sales Agent & LLM Orchestration",
+    "test_file": "apps/api/tests/test_part5_ai_agent.py",
+    "focus": "Autonomous conversation turn, memory retrieval, human escalation",
+    "passed": true,
+    "duration_s": 35.04,
+    "summary": "============================= 12 passed in 27.11s =============================",
+    "stdout_tail": "apps\\api\\tests\\test_part5_ai_agent.py::test_llm_router PASSED            [ 41%]\napps\\api\\tests\\test_part5_ai_agent.py::test_tool_executor PASSED         [ 50%]\napps\\api\\tests\\test_part5_ai_agent.py::test_safety_guard_hallucination_and_pii PASSED [ 58%]\napps\\api\\tests\\test_part5_ai_agent.py::test_decision_engine_escalation PASSED [ 66%]\napps\\api\\tests\\test_part5_ai_agent.py::test_qualification_tracker PASSED [ 75%]\napps\\api\\tests\\test_part5_ai_agent.py::test_handoff_service PASSED       [ 83%]\napps\\api\\tests\\test_part5_ai_agent.py::test_conversation_manager_roundtrip PASSED [ 91%]\napps\\api\\tests\\test_part5_ai_agent.py::test_session_restore PASSED       [100%]\n\n============================= 12 passed in 27.11s =============================",
+    "stderr": ""
+  },
+  {
+    "area_id": 3,
+    "name": "Omnichannel Communication & Delivery",
+    "test_file": "apps/api/tests/test_part21_6_communication_providers.py",
+    "focus": "ChannelManager multi-channel dispatch, SMS/Email fallbacks",
+    "passed": true,
+    "duration_s": 58.45,
+    "summary": "============================= 37 passed in 52.12s =============================",
+    "stdout_tail": "apps\\api\\tests\\test_part21_6_communication_providers.py::test_whatsapp_webhook_valid_signature_accepted PASSED [ 81%]\napps\\api\\tests\\test_part21_6_communication_providers.py::test_whatsapp_webhook_forged_signature_rejected PASSED [ 83%]\napps\\api\\tests\\test_part21_6_communication_providers.py::test_duplicate_webhook_deduplication PASSED [ 86%]\napps\\api\\tests\\test_part21_6_communication_providers.py::test_tenant_isolation_execution_scoping PASSED [ 89%]\napps\\api\\tests\\test_part21_6_communication_providers.py::test_tenant_isolation_idempotency_key_partitioning PASSED [ 91%]\napps\\api\\tests\\test_part21_6_communication_providers.py::test_mask_org_id_cryptographic_hash PASSED [ 94%]\napps\\api\\tests\\test_part21_6_communication_providers.py::test_human_handoff_escalation_records_brief_truthfully PASSED [ 97%]\napps\\api\\tests\\test_part21_6_communication_providers.py::test_sales_action_executor_truthful_failure_when_unconfigured PASSED [100%]\n\n============================= 37 passed in 52.12s =============================",
+    "stderr": ""
+  },
+  {
+    "area_id": 4,
+    "name": "Property Intelligence & Inventory OS",
+    "test_file": "apps/api/tests/test_part19_inventory.py",
+    "focus": "Unit inventory state machine, status transitions",
+    "passed": true,
+    "duration_s": 34.38,
+    "summary": "============================= 5 passed in 21.97s ==============================",
+    "stdout_tail": "asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\ncollecting ... collected 5 items\n\napps\\api\\tests\\test_part19_inventory.py::test_developer_crud PASSED      [ 20%]\napps\\api\\tests\\test_part19_inventory.py::test_project_crud_and_counters PASSED [ 40%]\napps\\api\\tests\\test_part19_inventory.py::test_unit_state_machine_and_audit_log PASSED [ 60%]\napps\\api\\tests\\test_part19_inventory.py::test_price_book_versioning_and_publishing PASSED [ 80%]\napps\\api\\tests\\test_part19_inventory.py::test_inventory_snapshot_materialization PASSED [100%]\n\n============================= 5 passed in 21.97s ==============================",
+    "stderr": ""
+  },
+  {
+    "area_id": 5,
+    "name": "Sales Pipeline & Opportunities",
+    "test_file": "apps/api/tests/test_master_build_08_sales_pipeline.py",
+    "focus": "Pipeline stage transitions, validation rules",
+    "passed": true,
+    "duration_s": 187.42,
+    "summary": "======================= 41 passed in 179.89s (0:02:59) ========================",
+    "stdout_tail": "apps\\api\\tests\\test_master_build_08_sales_pipeline.py::test_negotiation_prices_are_decimal_not_float PASSED [ 82%]\napps\\api\\tests\\test_master_build_08_sales_pipeline.py::test_booking_intent_price_is_decimal PASSED [ 85%]\napps\\api\\tests\\test_master_build_08_sales_pipeline.py::test_tenant_isolation_on_stage_advance PASSED [ 87%]\napps\\api\\tests\\test_master_build_08_sales_pipeline.py::test_reconciliation_task_created_and_resolved PASSED [ 90%]\napps\\api\\tests\\test_master_build_08_sales_pipeline.py::test_stage_history_is_immutable_and_complete PASSED [ 92%]\napps\\api\\tests\\test_master_build_08_sales_pipeline.py::test_stage_history_contains_snapshot PASSED [ 95%]\napps\\api\\tests\\test_master_build_08_sales_pipeline.py::test_new_legacy_deal_can_enter_canonical_pipeline PASSED [ 97%]\napps\\api\\tests\\test_master_build_08_sales_pipeline.py::test_fabricated_booking_evidence_cannot_close_deal PASSED [100%]\n\n======================= 41 passed in 179.89s (0:02:59) ========================",
+    "stderr": ""
+  },
+  {
+    "area_id": 6,
+    "name": "Site Visits & Calendar OS",
+    "test_file": "apps/api/tests/test_tasks_and_reminders.py",
+    "focus": "Site visit scheduling, reminders, conflict checks",
+    "passed": true,
+    "duration_s": 33.69,
+    "summary": "======================== 4 passed, 1 warning in 26.53s ========================",
+    "stdout_tail": "apps\\api\\tests\\test_tasks_and_reminders.py::test_broker_isolation_for_tasks PASSED [ 75%]\napps\\api\\tests\\test_tasks_and_reminders.py::test_task_validation_rejections PASSED [100%]\n\n============================== warnings summary ===============================\ntests/test_tasks_and_reminders.py::test_task_validation_rejections\n  C:\\Users\\aamir\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\site-packages\\starlette\\_exception_handler.py:59: StarletteDeprecationWarning: 'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instead.\n    response = await handler(conn, exc)  # type: ignore[arg-type]\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n======================== 4 passed, 1 warning in 26.53s ========================",
+    "stderr": ""
+  },
+  {
+    "area_id": 7,
+    "name": "Customer Portal & Deal Room",
+    "test_file": "apps/api/tests/test_part21_customer_security.py",
+    "focus": "Magic link authentication, tenant isolation in portal",
+    "passed": true,
+    "duration_s": 6.16,
+    "summary": "============================== 5 passed in 0.60s ==============================",
+    "stdout_tail": "asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\ncollecting ... collected 5 items\n\napps\\api\\tests\\test_part21_customer_security.py::TestCustomerPortalSecurity::test_get_current_portal_customer_valid_jwt PASSED [ 20%]\napps\\api\\tests\\test_part21_customer_security.py::TestCustomerPortalSecurity::test_rejects_broker_jwt_as_portal_customer PASSED [ 40%]\napps\\api\\tests\\test_part21_customer_security.py::TestCustomerPortalSecurity::test_rejects_expired_customer_token PASSED [ 60%]\napps\\api\\tests\\test_part21_customer_security.py::TestCustomerPortalSecurity::test_internal_crm_notes_never_leak_to_customer PASSED [ 80%]\napps\\api\\tests\\test_part21_customer_security.py::TestCustomerPortalSecurity::test_customer_cannot_upload_to_another_customers_document PASSED [100%]\n\n============================== 5 passed in 0.60s ==============================",
+    "stderr": ""
+  },
+  {
+    "area_id": 8,
+    "name": "Revenue Autopilot & Learning",
+    "test_file": "apps/api/tests/test_part35_celery.py",
+    "focus": "Opportunity scanning, periodic Celery tasks",
+    "passed": true,
+    "duration_s": 6.75,
+    "summary": "============================== 7 passed in 1.65s ==============================",
+    "stdout_tail": "\napps\\api\\tests\\test_part35_celery.py::test_celery_revenue_tasks_registered PASSED [ 14%]\napps\\api\\tests\\test_part35_celery.py::test_celery_beat_schedule_configured PASSED [ 28%]\napps\\api\\tests\\test_part35_celery.py::test_celery_task_evaluate_revenue_opportunities PASSED [ 42%]\napps\\api\\tests\\test_part35_celery.py::test_celery_task_scan_all_tenants PASSED [ 57%]\napps\\api\\tests\\test_part35_celery.py::test_celery_task_expire_stale PASSED [ 71%]\napps\\api\\tests\\test_part35_celery.py::test_celery_price_change_event PASSED [ 85%]\napps\\api\\tests\\test_part35_celery.py::test_celery_site_visit_completed_event PASSED [100%]\n\n============================== 7 passed in 1.65s ==============================",
+    "stderr": ""
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "status": "PROPOSED SQL/DB tests NOT RUN",
+  "cases": [
+    "tenant+source+version unique inbox key; duplicate/out-of-order receipts one effect",
+    "zero foreign tenant IDs in joins, vector results, exports, files and worker arguments",
+    "each attended event links an authorized visit and independently reviewed evidence; self/GPS excluded from primary KPI",
+    "all preassigned eligible IDs remain denominator, including no-send/fail/opt-out after assignment with appropriate exclusion policy pre-registered",
+    "commission received sum by currency less refunds equals matched cash receipts, never listing value",
+    "inventory verified timestamp/source/version/TTL valid at selection and execution; conflicts fail closed",
+    "legal hold retains explicit scoped records; completed erasure cannot have in-scope identifying fields or unresolved downstream receipts",
+    "approval carries expected data/policy version; DB transaction emits outbox atomically; DLQ cannot silently skip policy"
+  ]
+}

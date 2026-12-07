@@ -1,0 +1,9 @@
+# 111 opportunities, five user-facing P0 capabilities
+
+**Nateeja:** existing 93 feature jobs +18 clearly marked concepts = 111 opportunity rows. Sab build karne ki recommendation nahin. [Matrix](feature_opportunity_matrix.csv), [15 PRD briefs](top15_prds.md). Current-code status is inherited from source-grounded Stage 2, not upgraded by this design exercise; Stage 4/5/8 defects override broad CODE_IMPLEMENTED candidates.
+
+P0 bundle (five capabilities): permissioned quality-checked cohort import; owner/agent exception queue; human-approved factual follow-up with receipts; visit confirmation and independently evidenced attendance; honest cohort results. Security/consent/FX/cost controls are mandatory infrastructure across those five, not extra product features. P1: only recurring paid jobs, confirmed integrations, reliable inventory and identity reconciliation. P2: evidence passport, experiment engine, portability and other concepts only after data rights, outcome and renewal proof. Per-row P0 components collapse into the same five capabilities, never a broad platform launch.
+
+Discard/defer five attractive ideas: autonomous outbound voice (unproven need and regulatory/per-minute exposure); protected-trait buyer scoring (unacceptable steering/privacy risk); global portal scraping (rights not obtained); public commission/inventory exchange (network/authority absent); investment-return guarantees (unsupported causal/financial claims). Do not label common evidence ledgers or decision rooms unique inventions.
+
+Invention council roles: buyer asks for recent paid job; engineer asks what existing path can be repaired; finance includes support/transport costs; privacy asks for permission and retention; adversary configures the incumbent alternative. No actual external council or customer validation was held. Concepts fail if the current tool solves the task safely at lower total cost.

@@ -1,0 +1,33 @@
+{
+  "status": "PROPOSED NOT IMPLEMENTED",
+  "ingest": [
+    "tenant+connector identity",
+    "signed webhook or scoped token",
+    "source object/version+event time",
+    "inbox idempotency",
+    "transactional canonical write+outbox",
+    "async reconcile"
+  ],
+  "constraints": {
+    "unique": [
+      "organization_id",
+      "connector_id",
+      "source_object_id",
+      "source_version"
+    ],
+    "duplicates": "Human-reviewed collision queue; phone alone cannot merge households/tenants",
+    "ordering": "Compare source version; late event cannot overwrite newer authoritative state",
+    "deletion": "Versioned tombstone propagates through downstream receipts; retention/hold policy applies",
+    "cursor_expiry": "Mark partial sync, backfill permitted interval, reconcile before healthy",
+    "failure": "Bounded exponential retries+jitter, 429 Retry-After, poison DLQ, visible stale state",
+    "offline": "Version/ETag conflict; never silently overwrite authority or regrant consent"
+  },
+  "tests": [
+    "duplicate delivery one effect",
+    "replay/cross-account signature rejected",
+    "out-of-order no regression",
+    "expired token no fabricated success",
+    "backfill counts reconcile",
+    "revoke before execution blocks send"
+  ]
+}

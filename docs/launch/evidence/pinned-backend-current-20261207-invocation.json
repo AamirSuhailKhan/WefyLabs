@@ -1,0 +1,22 @@
+{
+  "execution_status": "COMPLETED_WITH_FAILURE_OR_LIMIT",
+  "source_before": {
+    "commit_sha": "b3e452ae57c86b25f319911637f437da94d9d0f0",
+    "source_sha256": "f51e226de5294db1a7e17997b17338573407348897b84059c5ad0098055f9332",
+    "run_at_utc": "2026-12-07T06:36:45.734385+00:00"
+  },
+  "suite": "backend",
+  "cached_dependency_image_id": "sha256:e79d0547913361538e3bbc9269f1bbcd855f9f7a93161cfb627b7dd8a998fb46",
+  "container_name": "wefylabs-v6-sdk-87addd668df1",
+  "run_id": "87addd668df14f38bc1c20c5dad80386",
+  "workspace_label": "d970f47a235fb258",
+  "temporary_source_path": "C:\\Users\\aamir\\AppData\\Local\\Temp\\wefylabs-v6-sdk-7l93ak3s",
+  "source_storage": "native-volume",
+  "source_volume": "wefylabs-v6-source-87addd668df14f38bc1c20c5dad80386",
+  "allowlisted_source_manifest_sha256": "d66d5bbef36d2738af3d784c3b27a34faccb7b55868d10dcc3aebb12bfd95e6b",
+  "allowlisted_source_file_count": 1435,
+  "harness_sha256": "54342c29d3d0a5a5f8f8aace428068151e9fadb8fcda8ff6f037914c2deacb22",
+  "scope": "Owned synthetic verification only; no environment/credential values recorded",
+  "result_file": "pinned-backend-current-20261207.json",
+  "owned_container_removed": true
+}

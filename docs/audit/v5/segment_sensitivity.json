@@ -1,0 +1,17 @@
+{
+  "draws": 1000,
+  "seed": 20261107,
+  "weight_change": "uniform +/-20%, renormalized to 100",
+  "score_change": "independent uniform +/-1 on 1-5 scale; artificial scenario assumption",
+  "rank_first_scenario_counts": {
+    "C": 271,
+    "A": 491,
+    "J": 145,
+    "D": 48,
+    "G": 17,
+    "H": 9,
+    "B": 14,
+    "E": 5
+  },
+  "interpretation": "not empirical probabilities; uncertainty can overturn base ranking"
+}

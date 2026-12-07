@@ -1,0 +1,49 @@
+{
+  "command": [
+    "C:\\Users\\aamir\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+    "-m",
+    "pytest",
+    "-q",
+    "--continue-on-collection-errors",
+    "--tb=short",
+    "--junitxml",
+    "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state\\docs\\audit\\v5\\backend_supplemental.xml",
+    "--durations=15",
+    "tests/test_master_document_parser_roundtrip.py",
+    "tests/test_razorpay_production.py::test_emergency_payment_pause",
+    "tests/test_phase2c3e_operational_truth.py::TestConnectionCapacityReconciliation::test_a5_nullpool_test_isolation",
+    "tests/test_part33_unit.py::TestEnvironmentMatrix::test_root_env_example_exists_and_classified",
+    "tests/test_part33_unit.py::TestEnvironmentMatrix::test_frontend_env_template_contains_only_public_variables",
+    "-p",
+    "v5_pytest_fixtures",
+    "-n",
+    "4",
+    "--dist",
+    "loadfile",
+    "--timeout",
+    "45"
+  ],
+  "selection": [
+    "tests/test_master_document_parser_roundtrip.py",
+    "tests/test_razorpay_production.py::test_emergency_payment_pause",
+    "tests/test_phase2c3e_operational_truth.py::TestConnectionCapacityReconciliation::test_a5_nullpool_test_isolation",
+    "tests/test_part33_unit.py::TestEnvironmentMatrix::test_root_env_example_exists_and_classified",
+    "tests/test_part33_unit.py::TestEnvironmentMatrix::test_frontend_env_template_contains_only_public_variables"
+  ],
+  "label": "backend_supplemental",
+  "in_memory_redis_double_for_pause": true,
+  "explicit_nullpool_override": true,
+  "cwd": "ephemeral tracked-source copy/apps/api",
+  "copied_files": 3010,
+  "head": "1179b24e2ea2613fcfe72837b809bbd1c41879a6",
+  "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "isolation": "empty env file; no inherited app credentials; external network blocked in Python children",
+  "limitations": [
+    "SQLite cannot prove PostgreSQL semantics",
+    "No git metadata in isolated source",
+    "No live provider credentials"
+  ],
+  "timed_out": false,
+  "exit_code": 0,
+  "duration_seconds": 57.68
+}

@@ -1,0 +1,373 @@
+Internal Error ()
+citeturn27view0 [wordlim: 200] Source: find({"ref_id":"turn20view1","pattern":"₹"}); 
+Failed to fetch https://www.interakt.shop/pricing: (400) Timeout fetching--------------------------------------------------------------------------------
+Wati Pricing | WhatsApp Business API (https://www.wati.io/pricing/)
+citeturn27view1 [wordlim: 200] Crawled: today; Content type: text/html; Source: find({"ref_id":"turn20view0","pattern":"Growth"}); Total lines: 367
+L90: # Get great features at a price that makes sense
+L91: 
+L92: 7 days free trial, zero setup fees and affordable pricing
+L93: 
+L94: Save up to 10%
+L95: 
+L96: [Button: Monthly][Button: Quarterly][Button: Annual]
+L97: 
+L98:   * ## Growth
+L99: 
+L100: Reach thousands of customers with automations that keep conversations moving 24*7
+--------------------------------------------------------------------------------
+Pricing | Plans Built to Scale Your Business (https://respond.io/pricing)
+citeturn27view2 [wordlim: 200] Crawled: today; Content type: text/html; Source: find({"ref_id":"turn14view2","pattern":"Starter"}); Total lines: 543
+L116: ## starter
+L117: 
+L118: $
+L119: 
+L120: 79/month
+L121: 
+L122: $1,188 $948/yr (billed yearly)
+L123: 
+L124: Big wins for small teams: Manage conversations across all channels collaboratively and achieve your business goals.
+L125: 
+L126: 【78†Start Free Trial†app.respond.io】
+L127: 
+L128: Includes:
+L129: 
+L130:   * Team & Custom Inboxes
+L131:   * Mobile App
+L132:   * AI Prompt
+L133:   * AI Assist
+L134:   * Basic Reports
+L135:   * Two-Factor Authentication (2FA)
+L136:   * Growth Widgets
+L137: 
+L138: Most Popular
+L139: ## growth
+L140: 
+L141: $
+L142: 
+L143: 159/month
+L144: 
+L145: $2,388 $1,908/yr (billed yearly)
+L146: 
+L147: For growth-oriented teams: Track marketing campaign engagement and maximize conversions with automation and AI.
+L148: 
+L149: 【78†Start Free Trial†app.respond.io】
+L150: 
+L151: Everything in Starter, plus:
+L152: 
+L153:   * Broadcasts
+L154:   * Workflows automation
+L155:   * AI Agents
+L156:   * Advanced Reports
+L157:   * Zapier & Make Integrations
+L158:   * Developer API
+L159: ## advanced
+L160: 
+L161: $
+L162: 
+L163: 279/month
+L164: 
+L165: $4,188 $3,348/yr (billed yearly)
+L166: 
+L167: For tech-savvy teams: Scale with advanced integrations, multiple workspaces and enhanced security.
+L168: 
+L169: 【79†Talk to Sales】
+L170: 
+L171: Everything in Growth, plus:
+L172: 
+L173:   * Mask Phone Number & Email Address
+L174:   * Multiple Workspaces
+L175:   * HTTP Requests in Workflows
+L176:   * Incoming & Outgoing Webhooks
+L177:   * Single Sign-On (SSO)
+L178:   * Custom Channels
+L179: ## enterprise
+L180: 
+L181: Custom
+L182: 
+L183: Tailored solutions for large teams: Double down on what works with unlimited users, more workspaces and higher API rate limits.
+L184: 
+L185: 【79†Talk to Sales】
+L186: 
+L187: Everything in Advanced, Plus:
+L188: 
+L189:   * Unlimited Users
+L190:   * Higher limit of workspaces
+L191:   * Higher API rate limits
+L192: 
+L193: *Prices are in USD
+L194: 
+L195: 【80†Image†assets1-proxy.respond.io】
+L196: 
+L197: 【81†Image†assets1-proxy.respond.io】
+L198: 
+L199: 【82†Image†assets1-proxy.respond.io】
+L200: 
+L201: 【83†Image†assets1-proxy.respond.io】
+L202: 
+L203: 【84†Image†assets1-proxy.respond.io】
+L204: 【85†Image†assets1-proxy.respond.io】
+L205: 
+L206: 【86†Image†assets1-proxy.respond.io】
+L207: 
+L208: 【87†Image†assets1-proxy.respond.io】
+L209: 
+L210: 【88†Image†assets1-proxy.respond.io】
+L211: 
+L212: Compare plans
+L213: 
+L214: [Input]
+L215: 
+L216: Yearly
+L217: 
+L218: Key features All features
+L219: 
+L220: starter
+L221: 
+L222: $79/month
+L223: 
+L224: 【78†Start Free Trial†app.respond.io】
+L225: 
+L226: growth
+L227: 
+L228: $159/month
+L229: 
+L230: 【78†Start Free Trial†app.respond.io】
+L231: 
+L232: advanced
+L233: 
+L234: $279/month
+L235: 
+L236: 【79†Talk to Sales】
+L237: 
+L238: Enterprise
+L239: 
+L240: Custom
+L241: 
+L242: 【79†Talk to Sales】
+L243: ## ⚙️ Usage
+L244: 
+L245: Users
+L246: 
+L247: 5
+L248: 
+L249: Additional Users at $12/month
+L250: 
+L251: 10
+L252: 
+L253: Additional Users at $20/month
+L254: 
+L255: 10
+L256: 
+L257: Additional Users at $24/month
+L258: 
+L259: ♾️ Unlimited
+L260: 
+L261: Monthly Active Contacts
+L262: 
+L263: ♾️ Unlimited
+L264: 
+L265: Starts with 1,000
+L266: 
+L267: Starts with 1,000
+L268: 
+--------------------------------------------------------------------------------
+Sales Software Pricing | HubSpot (https://www.hubspot.com/pricing/sales)
+citeturn27view3 [wordlim: 200] Crawled: today; Content type: text/html; Source: find({"ref_id":"turn14view0","pattern":"Starter"}); Total lines: 841
+L163: ## By Team Size
+L164: 
+L165:     * ### For Small Businesses & Startups
+L166: 
+L167: HubSpot’s all-in-one Starter Customer Platform helps your growing startup or small business find and win customers from day one.
+L168: 
+L169: 【22†Learn more】
+L170: 
+L171:     * ### For Enterprises
+L172: 
+L173: With HubSpot’s integrated Enterprise Customer Platform, you don’t have to sacrifice power for ease of use.
+L174: 
+L175: 【39†Learn more】
+L247:     * 【21†Agent Hub Your central home for building and managing AI agents across the platform】
+L248:     *     * 【22†Small Business Bundle The Starter edition of each product, built for startups and small businesses】
+L249:     * 【23†AEO (Beta) Answer engine optimization tools that track and improve your brand's visibility in AI results】
+L250:     * 【24†HubSpot Marketplace Connect your favorite apps to HubSpot†ecosystem.hubspot.com】
+L251:   * Solutions
+L252:     * By Use Case
+L253:       *       * ## Marketing
+L281: ### For Small Businesses & Startups
+L282: 
+L283: HubSpot’s all-in-one Starter Customer Platform helps your growing startup or small business find and win customers from day one.
+L284: 
+L285: 【22†Learn more】
+L286: 
+L287:         * 【69†Image: 195309752642】
+L288: 
+L289: ### For Enterprises
+L290: 
+L291: With HubSpot’s integrated Enterprise Customer Platform, you don’t have to sacrifice power for ease of use.
+L292: 
+L293: 【39†Learn more】
+L294: 
+L295:     * Why HubSpot?
+L296:       *       * ## Why HubSpot?
+L297: 
+L298:         * 【70†Image: 195309752643】
+L427: ## Starter
+L428: 
+L429: Essential marketing, sales, service, content, and data management software
+L430: 
+L431: Starts at
+L432: 
+L433: $7/mo/seat
+L434: 
+L435: $20/mo/seat
+L436: 
+L437: Billing period
+L438: 
+L439: [Input]
+L440: 
+L441: Pay Monthly
+L442: 
+L443: Commit monthly
+L444: 
+L445: [Input]
+L446: 
+L447: Pay Annually
+L448: 
+L449: Best Value
+L450: 
+L451: Buy now
+L452: 
+L453: Loading
+L454: 
+L455: 【7†Talk to Sales†offers.hubspot.com】
+L456: 
+L457: 500 HubSpot Credits
+L458: 
+L459: See Details
+L460: 
+L461: *Discounts available for new customers only.
+L716: Close Deals  | Free tools【83†Get started free†app.hubspot.com】  | Starter$7/mo/seat Buy now Loading  | Professional$90/mo/seat Buy now Loading  | Enterprise$150/mo/seat【7†Talk to Sales†offers.hubspot.com】
+L717: --- | --- | --- | --- | ---
+L718: Pipelines  |  | Up to 15 total pipelines per account across object types.  | Up to 100 total pipelines per account across object types.  | Up to 350 total pipelines per account across object types.
+L719: Deal Summaries  |  |  |  |
+L720: Deal Progression(Beta)  |  |  |  |
+L780: Sales Hub is available in three editions: Starter, Professional, and Enterprise. Each plan is designed to fit a different budget and includes tools to solve specific customer problems. This means that you can find a plan to fit your needs, whether your goal is to grow a small business or scale a booming enterprise. 【15†Learn more about Sales Hub.】
+L785: Sales Hub is built on top of that foundation and adds the specialized productivity tools that your sales team needs to do their actual job: prospecting, pipeline management, sales coaching, and so much more. If HubSpot Smart CRM is the system of record, Sales Hub is what your reps and managers live in day to day.
+L789: Give users access to your Professional or Enterprise Sales Hub plan with Sales Seats. Paid Sales Hub plans are priced per seat. Starter Sales Hub plans are accessed with Core Seats.
+L790: You can increase the number of seats on your Sales Hub subscription on a per-user basis for an additional monthly cost. The edition of your Sales Hub plan determines the cost of additional paid users.
+L791: You can also allow a user to access your Sales Hub account without making any changes with View-only Seats. View-only Seats are available at no additional cost.
+L792: #####
+L793: 
+L794: How many HubSpot Credits do I get with my Sales Hub plan?
+L795: HubSpot Credits provide a simple, flexible way to power AI agents and features that deliver work to scale your impact. Learn more about the agents and features that run on HubSpot Credits with our 【96†Rate Sheet†legal.hubspot.com】.
+L796: Paid Sales Hub subscriptions include HubSpot Credits at no additional cost. Included credits are not additive across products. If you've purchased multiple products, you'll receive the highest available included credit allotment based on the highest level of your subscription services.
+L797:   * Sales Hub Starter subscriptions include 500 HubSpot Credits
+L798:   * Sales Hub Professional subscriptions include 3,000 HubSpot Credits
+L799:   * Sales Hub Enterprise subscriptions include 5,000 HubSpot Credits
+L800: You can choose when and how to add HubSpot Credits to your account at $0.010 per credit. Buy HubSpot Credits in packs to easily plan your spend, or enable Pay-as-You-Go to add credits automatically as you use them.
+L801: HubSpot Credits reset monthly during your subscription term. Unused credits do not roll over into the following month.
+L802: #####
+L803: 
+L804: What's the difference between Sales and Service Hub?
+L805: Sales Hub is powerful sales software that connects without complexity, drives productivity with easy-to-adopt tools, and supports growing sales orgs. Service Hub is a customer service software that provides everything you need to delight and retain customers for life, while strengthening the success of your whole front office.
+L806: Both Sales Hub and Service Hub are available in three editions: Starter, Professional, and Enterprise. Each plan is designed to fit a different budget and includes tools to solve specific customer problems. This means that you can find a plan to fit your needs, whether you work for a small business or a booming enterprise.
+L807: #####
+L808: 
+L809: What type of support does HubSpot offer?
+L810: The types of support available to you depend on which Sales Hub plan you purchase. With Sales Hub Starter, you'll have access to email support. With Sales Hub Professional and Enterprise, you'll gain access to email and phone support. Multi-language support is available for all Sales Hub users. HubSpot supports English, French, German, Japanese, and Portuguese among other languages. For a full list of languages, view HubSpot's 【97†language offering.†knowledge.hubspot.com】
+L811: All Sales Hub users (including free HubSpot users) can also chat with fellow software users in 【48†HubSpot Community†community.hubspot.com】, sharpen their skills in 【58†HubSpot Academy†academy.hubspot.com】, and get expert advice on HubSpot tools in the 【60†Knowledge Base.†knowledge.hubspot.com】.
+L812: #####
+L813: 
+L814: Does HubSpot offer discount pricing for startups and nonprofits?
+L815: 
+L816: HubSpot offers discount pricing for eligible startups and nonprofits through the ​HubSpot for Startups and HubSpot for Nonprofits programs. If you work for a startup and would like to determine your eligibility for the startup program and apply, visit 【98†HubSpot for Startups Program.】 If you are part of a nonprofit and would like to determine your eligibility for the nonprofit program and apply, visit 【99†HubSpot for Nonprofits.】
+--------------------------------------------------------------------------------
+CRM Pricing Plans | Affordable CRM Software Costs | Pipedrive (https://www.pipedrive.com/en/pricing)
+citeturn27view4 [wordlim: 200] Crawled: today; Content type: text/html; Source: find({"ref_id":"turn15view2","pattern":"Lite"}); Total lines: 320
+L26: # Plans built to help you close more deals, faster
+L27: 
+L28: Free 14-day trial. No commitment – you can make changes anytime.
+L29: 
+L30: Billed monthly[Input]Billed annually(Save up to 42%)
+L31: 
+L32: Lite
+L33: 
+L34: Focus on selling and let meeting intelligence handle the admin
+L35: 
+L36: €14
+L37: 
+L38: One payment of € 168 per seat/year
+L39: 
+L40: Per seat per month, billed annually
+L41: 
+L42: Try it free
+L43: 
+L44: Free 14-day trial. No credit card required.
+L45: 
+L46: Key features
+L47: 
+L48: View and manage leads, deals, contacts, calendar events and more in one place.
+L49: 
+L50: Lead, calendar and pipeline management
+L51: Generate reports using text input or choose from pre-written prompts
+L52: 
+L53: AI-powered report creation
+L54: 
+L55: Easily import data from a spreadsheet or CRM. Integrate with 500+ apps, including Zapier, Zoom and Lemlist.
+L56: 
+L57: 500+ integrations
+L58: 
+L59: Get a brief before every meeting, a transcript of every call and ready-to-approve CRM updates afterward with Pipedrive Nova, our built-in meeting intelligence tool.
+L60: 
+L61: Meeting intelligence
+L62: 
+L63: New
+L64: 
+L65: See all features
+L66: 
+L67: Growth
+L68: 
+L69: Automate emails and follow-ups so you can focus on closing
+L70: 
+L71: €39
+L72: One payment of € 468 per seat/year
+L73: 
+L74: Per seat per month, billed annually
+L75: 
+L76: Try it free
+L77: 
+L78: Free 14-day trial. No credit card required.
+L79: 
+L80: Lite plan +
+L81: 
+L82: Fully sync Gmail, Outlook or your company email. Send bulk emails and track opens and link clicks in real time.
+L83: 
+L84: Full email sync with tracking
+L85: 
+L86: Automate repetitive tasks and complex workflows. Create sequences of personalized emails and follow-ups to nurture deals over time.
+L87: 
+L88: Automations and nurturing sequences
+L89: Sell and track products billed as subscriptions or installments, and anticipate revenue with built-in forecasts.
+L90: 
+L91: Subscriptions and forecast reports
+L92: 
+L93: Let customers pick a meeting time that works for you both, and view a full history of interactions in the contacts timeline.
+L94: 
+L95: Meeting scheduler and contacts timeline
+L96: 
+L97: See all features
+L98: 
+L99: MOST POPULAR
+L100: 
+L101: Premium
+L102: 
+L103: Drive success from lead to close with full-cycle sales tools
+L104: 
+L105: €59
+L106: 
+L107: One payment of € 708 per seat/year
+L108: 
+L109: Per seat per month, billed annually
+L110: 
+L111: Try it free
+

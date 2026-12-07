@@ -1,0 +1,52 @@
+[
+  {
+    "suite": "Tenant Isolation Security",
+    "file": "apps/api/tests/test_tenant_isolation_security.py",
+    "checks": "Cross-tenant data leakage, IDOR rejection, token validation",
+    "passed": true,
+    "duration_s": 45.88,
+    "summary": "============================= 4 passed in 15.97s ==============================",
+    "stdout_tail": "plugins: anyio-4.14.2, asyncio-1.4.0, timeout-2.4.0, xdist-3.8.0\nasyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\ncollecting ... collected 4 items\n\napps\\api\\tests\\test_tenant_isolation_security.py::TestTenantIsolationAndSecurity::test_tenant_a_cannot_access_tenant_b_leads PASSED [ 25%]\napps\\api\\tests\\test_tenant_isolation_security.py::TestTenantIsolationAndSecurity::test_idor_rejection_on_cross_tenant_task PASSED [ 50%]\napps\\api\\tests\\test_tenant_isolation_security.py::TestTenantIsolationAndSecurity::test_rbac_denies_unauthorized_permission PASSED [ 75%]\napps\\api\\tests\\test_tenant_isolation_security.py::TestTenantIsolationAndSecurity::test_token_signature_verification PASSED [100%]\n\n============================= 4 passed in 15.97s ==============================",
+    "stderr": ""
+  },
+  {
+    "suite": "RBAC & Role Dependencies",
+    "file": "apps/api/tests/test_rbac_dependency.py",
+    "checks": "Hierarchical role enforcement, unauthorized privilege escalation",
+    "passed": true,
+    "duration_s": 24.61,
+    "summary": "============================= 5 passed in 13.06s ==============================",
+    "stdout_tail": "asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\ncollecting ... collected 5 items\n\napps\\api\\tests\\test_rbac_dependency.py::test_role_is_resolved_from_membership_not_a_default PASSED [ 20%]\napps\\api\\tests\\test_rbac_dependency.py::test_missing_membership_is_denied PASSED [ 40%]\napps\\api\\tests\\test_rbac_dependency.py::test_unknown_membership_role_is_denied PASSED [ 60%]\napps\\api\\tests\\test_rbac_dependency.py::test_agent_cannot_pass_an_organization_management_guard PASSED [ 80%]\napps\\api\\tests\\test_rbac_dependency.py::test_role_is_bound_to_the_selected_tenant PASSED [100%]\n\n============================= 5 passed in 13.06s ==============================",
+    "stderr": ""
+  },
+  {
+    "suite": "Logout Token Revocation",
+    "file": "apps/api/tests/test_logout_token_revocation.py",
+    "checks": "Redis token denylist, immediate revocation on logout",
+    "passed": true,
+    "duration_s": 35.51,
+    "summary": "============================= 1 passed in 24.55s ==============================",
+    "stdout_tail": "cachedir: .pytest_cache\nrootdir: C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state\\apps\\api\nconfigfile: pyproject.toml\nplugins: anyio-4.14.2, asyncio-1.4.0, timeout-2.4.0, xdist-3.8.0\nasyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\ncollecting ... collected 1 item\n\napps\\api\\tests\\test_logout_token_revocation.py::test_logout_revokes_current_access_token PASSED [100%]\n\n============================= 1 passed in 24.55s ==============================",
+    "stderr": ""
+  },
+  {
+    "suite": "Webhook Security & HMAC Verification",
+    "file": "apps/api/tests/test_webhook_security.py",
+    "checks": "HMAC-SHA256 signature verification, replay protection",
+    "passed": true,
+    "duration_s": 53.6,
+    "summary": "======================= 15 passed, 1 warning in 26.69s ========================",
+    "stdout_tail": "apps\\api\\tests\\test_webhook_security.py::TestProductionWebhookSecretValidation::test_production_rejects_short_webhook_token PASSED [ 93%]\napps\\api\\tests\\test_webhook_security.py::TestProductionWebhookSecretValidation::test_production_accepts_secure_32byte_webhook_token PASSED [100%]\n\n============================== warnings summary ===============================\n..\\..\\..\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\site-packages\\fastapi\\testclient.py:1\n  C:\\Users\\aamir\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\site-packages\\fastapi\\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n======================= 15 passed, 1 warning in 26.69s ========================",
+    "stderr": ""
+  },
+  {
+    "suite": "Auth & JWT Security",
+    "file": "apps/api/tests/test_auth.py",
+    "checks": "Password hashing, JWT generation, expired token rejection",
+    "passed": true,
+    "duration_s": 90.62,
+    "summary": "================== 7 passed, 2 warnings in 71.58s (0:01:11) ===================",
+    "stdout_tail": "apps\\api\\tests\\test_auth.py::test_google_oauth_url_and_exchange PASSED   [100%]\n\n============================== warnings summary ===============================\ntests/test_auth.py::test_registration_and_validation\ntests/test_auth.py::test_google_oauth_url_and_exchange\n  C:\\Users\\aamir\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\site-packages\\starlette\\_exception_handler.py:59: StarletteDeprecationWarning: 'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instead.\n    response = await handler(conn, exc)  # type: ignore[arg-type]\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n================== 7 passed, 2 warnings in 71.58s (0:01:11) ===================",
+    "stderr": ""
+  }
+]

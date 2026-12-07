@@ -1,0 +1,333 @@
+Internal Error ()
+citeturn39view0 [wordlim: 200] Source: open({"ref_id":"https://ai.google.dev/gemini-api/docs/pricing","lineno":null}); 
+Failed to fetch https://ai.google.dev/gemini-api/docs/pricing: (400) Unsupported content-type: text/markdown--------------------------------------------------------------------------------
+Payment Gateway Charges - Simple & Transparent Pricing (https://razorpay.com/pricing/)
+citeturn39view1 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://razorpay.com/pricing/","lineno":null}); Total lines: 622
+L0: 【0†Skip to content】
+L1: 
+L2: [Button: Payments][Button: Online Payments]
+L3: 
+L4: 【1†Payment Gateway】【2†Payment Links】【3†Payment Buttons】
+L5: 
+L6: * * *
+L7: 
+L8: ACCEPT PAYMENTS ONLINE
+L9: 
+L10: 【4†Payment Aggregator Accepting payments made easy for businesses】【1†Payment Gateway Payments on your Website & App】【2†Payment Links Create & send links to collect money】【5†Payment Pages Get paid with personalized page】【6†Webstore NEW List, sell, get paid in minutes】【7†QR Codes Multi-feature QR for your business】
+L11: 【8†UPI Payments NEW Discover the complete UPI stack】【9†Magic Checkout NEW Improve Order Conversions & Reduce RTOs】【10†Subscriptions Collect recurring subscription payments】【11†Instant Settlement Customer payments settled faster】【12†Optimizer Manage multiple payment gateways】
+L12: 
+L13: ACCEPT PAYMENTS OFFLINE
+L14: 
+L15: 【13†Razorpay POS NEW Accept Payments In-Store】
+L16: 
+L17: ACCEPT INTERNATIONAL PAYMENTS
+L18: 【14†International Payments Accept payments from across the globe】【15†International Bank Transfers Accept USD, GBP, EUR in your global account】
+L19: 
+L20: BUILT FOR GLOBAL BUSINESSES
+L21: 
+L22: 【16†Accept Payments from India NEW Seamless INR collections via UPI & cards】
+L23: 
+L24: Payment aggregation services provided by Razorpay Payments Private Limited, An RBI Authorised Payment Aggregator
+L25: 
+L26: 【17†Image】Explore Banking Suite【18†Engage】【19†Pricing】【20†Image】Resources【21†Image】Partners【22†Startups】【23†Image】Support
+L27: 【24†Log In†dashboard.razorpay.com】
+L28: 
+L29: [Button: Offline Payments]
+L30: 
+L31: 【13†Razorpay POS】
+L32: 
+L33: Explore Payment Suite
+L34: 
+L35: * * *
+L36: 
+L37: Razorpay Payment Suite
+L38: 
+L39: ACCEPT PAYMENTS ONLINE
+L40: 
+L41: 【4†Payment Aggregator Accepting payments made easy for businesses】【1†Payment Gateway Payments on your Website & App】【2†Payment Links Create & send links to collect money】【5†Payment Pages Get paid with personalized page】【6†Webstore NEW List, sell, get paid in minutes】【7†QR Codes Multi-feature QR for your business】
+L42: 【8†UPI Payments NEW Discover the complete UPI stack】【9†Magic Checkout NEW Improve Order Conversions & Reduce RTOs】【10†Subscriptions Collect recurring subscription payments】【11†Instant Settlement Customer payments settled faster】【12†Optimizer Manage multiple payment gateways】
+L43: 
+L44: ACCEPT PAYMENTS OFFLINE
+L45: 
+L46: 【13†Razorpay POS NEW Accept Payments In-Store】
+L47: 
+L48: ACCEPT INTERNATIONAL PAYMENTS
+L49: 【14†International Payments Accept payments from across the globe】【15†International Bank Transfers Accept USD, GBP, EUR in your global account】
+L50: 
+L51: BUILT FOR GLOBAL BUSINESSES
+L52: 
+L53: 【16†Accept Payments from India NEW Seamless INR collections via UPI & cards】
+L54: 
+L55: Payment aggregation services provided by Razorpay Payments Private Limited, An RBI Authorised Payment Aggregator
+L56: 
+L57: 【17†Image】Explore Banking Suite【18†Engage】【19†Pricing】【20†Image】Resources【21†Image】Partners【22†Startups】【23†Image】Support
+L58: 【24†Log In†dashboard.razorpay.com】
+L59: 
+L60: [Button: Banking+][Button: Razorpay X - Banking Suite]
+L61: 
+L62: 【25†Current Accounts】【26†Source to Pay】【27†Payroll】
+L63: 
+L64: Explore Banking Suite
+L65: 
+L66: * * *
+L67: 
+L68: Razorpay Banking Suite
+L69: 
+L70: BUSINESS BANKING PLUS
+L71: 【28†RazorpayX Business banking supercharged for disruptors】【26†Source to Pay NEW Integrated Accounts Payable Automation】【29†Payouts 24x7, Instant & Automated Payouts】【30†Payout Links Send money without recipient account details】【31†View Live Demo See RazorpayX in action, no signup required!†x.razorpay.com】
+L72: 【25†Current Account Supercharged for businesses】【32†Escrow+ Account NEW Escrow account for digital-first businesses】【33†Forex/FDI Transfers NEW Expert-led service to bring foreign currency】【34†Bank Account Verification NEW Instantly verify Bank Account, UPI ID or IFSC】【35†Tax Payments Pay your business taxes in under 30 seconds】
+L73: 
+L74: 
+L75: 
+L76: 【36†Corporate Cards Streamline your business expenses】
+L77: 
+L78: Digital Lending
+L79: 
+L80: 【37†Razorpay Capital Get money for your business needs】
+L81: 
+L82: START YOUR BUSINESS
+L83: 【38†Company Registration NEW Simplify your business incorporation journey】
+L84: 
+L85: Business Banking+ is operated under RZPX Private Limited where the banking services are provided by scheduled commercial banks.
+L86: 
+L87: Digital Lending is operated under Razorpay Tech Solutions Private Limited, a Lending Service Provider to Regulated Entities authorised by RBI.
+L88: 
+L89: 【39†Image】Explore Payments Suite【18†Engage】【19†Pricing】【20†Image】Resources【21†Image】Partners【22†Startups】【23†Image】Support
+L90: 
+L91: 【24†Log In†dashboard.razorpay.com】
+L92: [Button: Payroll]
+L93: 
+L94: PAYROLL
+L95: 
+L96: 【27†For Startups & SMEs】 【40†For Enterprises NEW】
+L97: 
+L98: 【17†Image】Explore Banking Suite【39†Image】Explore Payments Suite【18†Engage】【19†Pricing】【20†Image】Resources【21†Image】Partners【22†Startups】【23†Image】Support
+L99: 
+L100: 【24†Log In†dashboard.razorpay.com】
+L101: 
+L102: 【18†Engage】
+L103: 
+L104: [Button: Partners]
+L105: 
+L106: Partners
+L107: 
+L108: 【41†Partner Program】 【42†RazorpayX Partners】
+L109: 
+L110: 【17†Image】Explore Banking Suite【39†Image】Explore Payments Suite【18†Engage】【19†Pricing】【20†Image】Resources【22†Startups】【23†Image】Support
+L111: 【24†Log In†dashboard.razorpay.com】
+L112: 
+L113: 【22†Startups】
+L114: 
+L115: [Button: Resources]
+L116: 
+L117: Resources
+L118: 
+L119: AWARENESS
+L120: 
+L121: 【43†Blog Know about the nitty gritty of Payments, Banking & more!】 【44†Learn Learn about Business Management, Freelance & more!】 【45†Events Learn more about Startups, Products, Sales and Funding】 【46†White papers From data-driven fintech insights to best practices around handling payments】 【47†Customer Stories 50,00,000+ businesses powering payments with Razorpay】
+L122: 
+L123: DEVELOPERS
+L124: 【48†Developer Docs Get started with SDKs here】 【49†Integrations 30+ platforms that Razorpay supports】 【50†API Reference Official references for the Razorpay APIs】 【51†API Playground】 【52†Onboarding APIs】
+L125: 
+L126: SOLUTIONS
+L127: 【53†SaaS Multi-channel, Multi-mode Payments Experience】 【54†E-commerce Seamlessly accept, manage and disburse money!】 【55†Education Facilitate learning & growth for your students & customers】 【56†BFSI Solve unique challenges across lending, wealth management, and insurance sectors】 【57†Freelance Accept both domestic & international payments from your clients and cutomers!】
+L128: 
+L129: FREE TOOLS
+L130: 【58†GST Calculator The easiest way for businesses to calculate their GST】 【59†GST Number Search The easiest way for businesses to view their GST Details】 【60†GST Search by PAN The easiest way for businesses to view their PAN Details】 【61†ROI Calculator NEW Easily assess the returns on your investments in one minute】 【62†CAGR Calculator NEW Accurately Calculate the Compounded Growth for your Business or Investment】 【63†EBITDA Calculator NEW Instantly Calculate Your Business’s Performance】 【64†Business Directory NEW Instantly Access Information on 2M+ Companies: Directors, Financials & GST Filings】
+L131: 【17†Image】Explore Banking Suite【39†Image】Explore Payments Suite【18†Engage】【19†Pricing】【21†Image】Partners【22†Startups】【23†Image】Support
+L132: 
+L133: 【24†Log In†dashboard.razorpay.com】
+L134: 
+L135: 【19†Pricing】
+L136: 
+L137: 【65†Image: Support】
+L138: 
+L139: Support
+L140: 
+L141: RAISE A TICKET
+L142: 
+L143: 【66†Payments】 【67†Banking+】 【68†Payroll】 【69†POS】 【70†Digital Lending】
+L144: 
+L145: OTHERS
+L146: 
+--------------------------------------------------------------------------------
+Pricing | Render (https://render.com/pricing)
+citeturn39view2 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://render.com/pricing","lineno":null}); Total lines: 177
+L0: Introducing Render Sandboxes: a computer for every agent.
+L1: 
+L2: 【0†Learn more】
+L3: 
+L4:   * Agent execution
+L5: 
+L6:     * 【0†Sandboxes Beta Give agents an isolated computer】
+L7:     * 【1†Workflows Orchestrate dynamic background work】
+L8: 
+L9: Core compute
+L10: 
+L11:     * 【2†Web services Host dynamic web apps at a public URL】
+L12:     * 【3†Private services Host apps for internal traffic】
+L13:     * 【4†Background workers Offload asynchronous jobs】
+L14:     * 【5†Cron jobs Schedule recurring workloads】
+L15:     * 【6†Static sites Deploy websites for free, forever】
+L16: Managed data
+L17: 
+L18:     * 【7†Shared filesystems Early Access Share persistent files across sandboxes】
+L19:     * 【8†Postgres DBs Run enterprise-grade DBs at scale】
+L20:     * 【9†Key Value stores Provision Redis-compatible datastores】
+L21:     * 【10†Persistent disks Preserve filesystem changes for services】
+L22: 
+L23: Ship faster
+L24: 
+L25:     * 【11†Native runtimes】
+L26:     * 【12†Full-stack PR previews】
+L27:     * 【13†Zero-downtime deploys】
+L28:     * 【14†Infrastructure-as-code】
+L29: 
+L30: Scale and secure
+L31:     * 【15†Automatic private networking】
+L32:     * 【16†Load-based autoscaling】
+L33:     * 【17†DDoS protection】
+L34:     * 【18†HIPAA applications】
+L35: 
+L36:   * Use cases
+L37: 
+L38:     * 【19†Render + Coding Agents】
+L39: 
+L40: By company
+L41: 
+L42:     * 【20†Startups】
+L43:     * 【21†HIPAA Compliance】
+L44: 
+L45: Customers
+L46: 
+L47:     * 【22†How OpenAI’s DX team builds breakout apps on Render】
+L48:     * 【23†All customer stories →】
+L49: 
+L50: Migrate
+L51: 
+L52:     * 【24†Migration Credits】
+L53:     * 【25†Heroku Migration Guide】
+L54:     * 【26†Railway Migration Guide】
+L55: 
+L56:   * Build
+L57:     * 【27†Templates】
+L58:     * 【28†Framework Quickstarts】
+L59:     * 【29†Community†community.render.com】
+L60:     * 【30†Find a Render Expert】
+L61: 
+L62: Stay current
+L63: 
+L64:     * 【31†Changelog】
+L65:     * 【32†Status†status.render.com】
+L66: 
+L67: Blog
+L68: 
+L69:     * 【33†Introducing Render Sandboxes: A computer for every agent】
+L70:     * 【34†Read the blog →】
+L71: 
+L72: Company
+L73: 
+L74:     * 【35†About Us】
+L75:     * 【36†Careers】
+L76:     * 【37†Newsroom】
+L77:     * 【38†Brand Kit†cdn.sanity.io】
+L78:     * 【39†Security】
+L79:     * 【40†Contact】
+L80: 
+L81:   *   * 【24†Migrate to Render】
+L82: 【41†Sign in†dashboard.render.com】【42†Get started†dashboard.render.com】
+L83: 
+L84: Workspace Plans
+L85: 
+L86: Plan Details and Features Prompt
+L87: 
+L88: Compute
+L89: 
+L90: Features
+L91: 
+L92: FAQ
+L93: 
+L94: CTA
+L95: 
+L96: Services
+L97: 
+L98:   * 【43†Render Sandboxes】
+L99:   * 【44†Render Workflows】
+L100:   * 【45†Web Services†docs.render.com】
+L101:   * 【46†Private Services†docs.render.com】
+L102:   * 【47†Background Workers†docs.render.com】
+L103:   * 【48†Cron Jobs†docs.render.com】
+L104:   * 【49†Static Sites†docs.render.com】
+L105:   * 【8†Render Postgres】
+L106:   * 【9†Render Key Value】
+L107:   * 【50†Persistent Disks†docs.render.com】
+L108: Features
+L109: 
+L110:   * 【51†Preview Environments†docs.render.com】
+L111:   * 【52†Infrastructure As Code†docs.render.com】
+L112:   * 【53†Zero Downtime Deploys†docs.render.com】
+L113:   * 【54†Render CLI】
+L114:   * 【55†Render MCP】
+L115:   * 【56†Docker support】
+L116:   * 【57†REST API†docs.render.com】
+L117:   * 【58†Autoscaling†docs.render.com】
+L118:   * 【15†Private Networking】
+L119: 
+L120: Developers
+L121: 
+L122:   * 【59†Docs】
+L123:   * 【19†Agents】
+L124:   * 【28†Framework Quickstarts】
+L125:   * 【27†Templates】
+L126:   * 【31†Changelog】
+L127:   * 【34†Blog】
+L128:   * 【60†Articles】
+L129: 
+L130: Resources
+L131:   * 【61†Pricing】
+L132:   * 【23†Customers】
+L133:   * 【20†Render for Startups】
+L134:   * 【21†HIPAA on Render】
+L135:   * 【24†Migration Credits】
+L136:   * 【25†Heroku Migration Guide】
+L137:   * 【26†Railway Migration Guide】
+L138: 
+L139: Company
+L140: 
+L141:   * 【35†About】
+L142:   * 【36†Careers】
+L143:   * 【37†Newsroom】
+L144:   * 【38†Brand Kit†cdn.sanity.io】
+L145:   * 【40†Contact】
+L146: 
+L147: Compare
+L148: 
+L149:   * 【62†Vercel】
+L150:   * 【63†Heroku】
+L151:   * 【64†Railway】
+L152:   * 【65†Fly.io】
+L153: 
+L154: Legal
+L155:   * 【66†Privacy Policy】
+L156:   * 【39†Security】
+L157:   * 【67†Shared Responsibility Model】
+L158:   * 【68†Terms of Use】
+L159:   * 【69†DMCA Policy】
+L160:   * 【70†DPA】
+L161:   * 【71†Acceptable Use】
+L162: 
+L163: Socials
+L164: 
+L165:   * 【72†X†x.com】
+L166:   * 【73†LinkedIn†www.linkedin.com】
+L167:   * 【74†GitHub†github.com】
+L168:   * 【75†Discord†discord.gg】
+L169:   * 【76†Reddit†www.reddit.com】
+L170:   * 【77†YouTube†www.youtube.com】
+L171: 
+L172: 【32†All Systems Operational†status.render.com】
+L173: 
+L174: © Render Inc. All rights reserved.
+L175: 
+L176: 【78†iframe†www.googletagmanager.com】
+

@@ -1,0 +1,402 @@
+{
+  "run_at_utc": "2026-12-07T07:19:38.239946+00:00",
+  "source_before": {
+    "commit_sha": "b3e452ae57c86b25f319911637f437da94d9d0f0",
+    "source_sha256": "f51e226de5294db1a7e17997b17338573407348897b84059c5ad0098055f9332",
+    "run_at_utc": "2026-12-07T06:36:45.734385+00:00"
+  },
+  "source_after": {
+    "commit_sha": "b3e452ae57c86b25f319911637f437da94d9d0f0",
+    "source_sha256": "f51e226de5294db1a7e17997b17338573407348897b84059c5ad0098055f9332",
+    "run_at_utc": "2026-12-07T07:19:38.237945+00:00"
+  },
+  "allowlisted_source_manifest_sha256": "d66d5bbef36d2738af3d784c3b27a34faccb7b55868d10dcc3aebb12bfd95e6b",
+  "allowlisted_source_file_count": 1435,
+  "cached_dependency_image_id": "sha256:e79d0547913361538e3bbc9269f1bbcd855f9f7a93161cfb627b7dd8a998fb46",
+  "harness_sha256": "54342c29d3d0a5a5f8f8aace428068151e9fadb8fcda8ff6f037914c2deacb22",
+  "harness_unchanged": true,
+  "source_storage": "native-volume",
+  "source_fill_helper_removed": true,
+  "owned_source_volume_removed": true,
+  "result": {
+    "python": "3.11.18",
+    "locked_distributions": 108,
+    "frozen_source_files_verified": 1435,
+    "frozen_source_mismatches": [],
+    "frozen_harness_verified": true,
+    "versions": {
+      "aiofiles": "25.1.0",
+      "alembic": "1.20.1",
+      "amqp": "5.4.1",
+      "annotated-doc": "0.0.5",
+      "annotated-types": "0.8.0",
+      "anthropic": "2.3.0",
+      "anyio": "4.15.1",
+      "asyncpg": "0.32.0",
+      "billiard": "4.3.1",
+      "celery": "5.6.3",
+      "certifi": "2026.10.23",
+      "cffi": "2.1.1",
+      "charset-normalizer": "3.5.2",
+      "click": "8.5.0",
+      "click-didyoumean": "0.3.1",
+      "click-plugins": "1.1.1.2",
+      "click-repl": "0.4.1",
+      "cryptography": "50.0.2",
+      "distro": "1.9.0",
+      "dnspython": "2.9.1",
+      "docstring_parser": "0.18.0",
+      "email-validator": "2.3.0",
+      "et_xmlfile": "2.0.0",
+      "fastapi": "0.162.0",
+      "google-ai-generativelanguage": "0.6.15",
+      "google-api-core": "2.33.0",
+      "google-api-python-client": "2.201.0",
+      "google-auth": "2.62.0",
+      "google-auth-httplib2": "0.4.4",
+      "google-genai": "2.34.0",
+      "google-generativeai": "0.8.6",
+      "googleapis-common-protos": "1.75.0",
+      "greenlet": "3.5.6",
+      "grpcio": "1.85.1",
+      "grpcio-status": "1.71.2",
+      "h11": "0.16.0",
+      "httpcore": "1.0.9",
+      "httpcore2": "2.16.0",
+      "httplib2": "0.32.1",
+      "httptools": "0.9.0",
+      "httpx": "0.28.1",
+      "httpx2": "2.16.0",
+      "idna": "3.20",
+      "jiter": "0.18.0",
+      "kombu": "5.6.2",
+      "lxml": "6.1.3",
+      "Mako": "1.4.3",
+      "MarkupSafe": "3.0.4",
+      "openai": "3.42.0",
+      "openpyxl": "3.1.5",
+      "opentelemetry-api": "1.45.2",
+      "packaging": "26.3",
+      "pdfminer.six": "20260107",
+      "pgvector": "0.5.1",
+      "pillow": "13.0.0",
+      "prompt_toolkit": "3.0.53",
+      "proto-plus": "1.28.2",
+      "protobuf": "5.29.6",
+      "pyasn1": "0.6.5",
+      "pyasn1_modules": "0.4.2",
+      "pycparser": "3.12",
+      "pydantic": "2.14.2",
+      "pydantic-settings": "2.16.2",
+      "pydantic_core": "2.50.2",
+      "PyJWT": "2.15.1",
+      "pyparsing": "3.3.3",
+      "pytesseract": "0.3.13",
+      "python-dateutil": "2.9.0.post0",
+      "python-docx": "1.2.0",
+      "python-dotenv": "1.2.4",
+      "python-magic": "0.4.27",
+      "python-multipart": "0.0.32",
+      "PyYAML": "6.0.3",
+      "razorpay": "2.0.1",
+      "redis": "8.1.0",
+      "requests": "2.34.2",
+      "six": "1.17.0",
+      "sniffio": "1.3.1",
+      "SQLAlchemy": "2.1.6",
+      "starlette": "1.10.0",
+      "tenacity": "9.1.4",
+      "tqdm": "4.70.1",
+      "truststore": "0.10.5",
+      "typing-inspection": "0.4.4",
+      "typing_extensions": "4.16.0",
+      "tzdata": "2026.6",
+      "tzlocal": "5.4.5",
+      "uritemplate": "4.2.0",
+      "urllib3": "2.8.0",
+      "uvicorn": "0.54.0",
+      "uvloop": "0.23.0",
+      "vine": "5.1.0",
+      "watchfiles": "1.3.0",
+      "wcwidth": "0.9.4",
+      "websockets": "17.4",
+      "boto3": "1.43.123",
+      "botocore": "1.43.123",
+      "jmespath": "1.1.0",
+      "s3transfer": "0.19.3",
+      "pytest": "9.1.1",
+      "pytest-asyncio": "1.4.0",
+      "pytest-xdist": "3.8.0",
+      "pytest-timeout": "2.4.0",
+      "aiosqlite": "0.22.1",
+      "execnet": "2.1.2",
+      "iniconfig": "2.3.1",
+      "pluggy": "1.7.0",
+      "Pygments": "2.21.0"
+    },
+    "pin_mismatches": {},
+    "native_sdk_checks": [
+      "openai constructs with retries disabled and closes",
+      "anthropic constructs with retries disabled and closes",
+      "google constructs retry configuration and async chat interface and closes"
+    ],
+    "network": "Docker network none plus Python external socket/DNS denial",
+    "provider_requests": 0,
+    "provider_acceptance": "NOT VERIFIED",
+    "pytest": {
+      "tests": 3933,
+      "failures": 5,
+      "errors": 0,
+      "skipped": 44,
+      "exit_code": 1,
+      "selected_collected_tests": 3933,
+      "terminal_outcome_counts": {
+        "warnings": 23,
+        "": 7857,
+        "passed": 3884,
+        "skipped": 44,
+        "failed": 5
+      },
+      "xml_test_count_includes_subtests": true,
+      "xml_suite_reported_tests": 3933,
+      "xml_testcase_elements": 3933,
+      "tests_count_basis": "JUnit suite attributes, which can include subtests; not physical testcase elements."
+    },
+    "skipped_test_reasons": [
+      {
+        "name": "test_concurrent_invitation_acceptance_race",
+        "class": "tests.test_concurrent_invitation_acceptance",
+        "reason": "Test requires PostgreSQL engine-level row locking semantics"
+      },
+      {
+        "name": "test_invitation_security_tampering_and_edge_cases",
+        "class": "tests.test_concurrent_invitation_acceptance",
+        "reason": "Test requires PostgreSQL engine-level semantics"
+      },
+      {
+        "name": "test_database_check_only_on_missing_schema",
+        "class": "tests.test_database_bootstrap_and_migrations",
+        "reason": "Native PostgreSQL bootstrap; run with isolated local PostgreSQL ENV_FILE"
+      },
+      {
+        "name": "test_database_bootstrap_and_idempotence",
+        "class": "tests.test_database_bootstrap_and_migrations",
+        "reason": "Native PostgreSQL bootstrap; run with isolated local PostgreSQL ENV_FILE"
+      },
+      {
+        "name": "test_transaction_rollback_safety",
+        "class": "tests.test_database_bootstrap_and_migrations",
+        "reason": "Native PostgreSQL bootstrap; run with isolated local PostgreSQL ENV_FILE"
+      },
+      {
+        "name": "test_production_check_only_allowed_and_read_only",
+        "class": "tests.test_database_bootstrap_and_migrations",
+        "reason": "Native PostgreSQL bootstrap; run with isolated local PostgreSQL ENV_FILE"
+      },
+      {
+        "name": "test_exhaustive_multi_tenant_and_rbac_isolation",
+        "class": "tests.test_exhaustive_domain_multitenancy",
+        "reason": "Test requires PostgreSQL engine-level multi-tenant semantics"
+      },
+      {
+        "name": "test_extended_security_boundaries_across_all_domains",
+        "class": "tests.test_extended_core_security_boundaries",
+        "reason": "Test requires PostgreSQL engine-level semantics"
+      },
+      {
+        "name": "test_live_gemini",
+        "class": "tests.test_gemini_direct",
+        "reason": "Manual direct integration test with live Gemini API"
+      },
+      {
+        "name": "test_complete_safe_live_inference_path_when_authorized",
+        "class": "tests.test_google_adapter_contract",
+        "reason": "Skipping live inference test (ALLOW_LIVE_AI_CALLS_IN_TESTS!=1)"
+      },
+      {
+        "name": "test_invitation_security_comprehensive_matrix",
+        "class": "tests.test_invitation_security",
+        "reason": "Test requires PostgreSQL engine-level semantics"
+      },
+      {
+        "name": "test_lead_count_optimization_correctness_and_parity",
+        "class": "tests.test_lead_count_correctness",
+        "reason": "Test requires PostgreSQL engine-level semantics"
+      },
+      {
+        "name": "test_native_concurrent_snapshot_http_and_independent_database_proof",
+        "class": "tests.test_master_native_analytics",
+        "reason": "Requires explicitly isolated local PostgreSQL fixture"
+      },
+      {
+        "name": "test_native_budget_http_validation_precision_and_valid_parent_references",
+        "class": "tests.test_master_native_budget_input",
+        "reason": "Requires exact isolated local PostgreSQL fixture"
+      },
+      {
+        "name": "test_native_promise_replay_has_one_unknown_deadline_and_one_internal_review",
+        "class": "tests.test_master_native_commitment_integrity",
+        "reason": "Requires explicitly isolated local PostgreSQL fixture"
+      },
+      {
+        "name": "test_native_csv_http_atomicity_independent_reads_and_parallel_event_claims",
+        "class": "tests.test_master_native_csv_atomicity",
+        "reason": "Requires explicitly isolated local PostgreSQL fixture"
+      },
+      {
+        "name": "test_native_delivery_serializes_independent_event_loops_and_keeps_real_parents[sent]",
+        "class": "tests.test_master_native_delivery",
+        "reason": "Requires explicitly isolated local PostgreSQL fixture"
+      },
+      {
+        "name": "test_native_delivery_serializes_independent_event_loops_and_keeps_real_parents[failed]",
+        "class": "tests.test_master_native_delivery",
+        "reason": "Requires explicitly isolated local PostgreSQL fixture"
+      },
+      {
+        "name": "test_native_delivery_serializes_independent_event_loops_and_keeps_real_parents[scheduled]",
+        "class": "tests.test_master_native_delivery",
+        "reason": "Requires explicitly isolated local PostgreSQL fixture"
+      },
+      {
+        "name": "test_native_document_gates_persist_evidence_and_stop_invalid_parser",
+        "class": "tests.test_master_native_document_security",
+        "reason": "Requires exact local PostgreSQL and isolated local ClamAV engine"
+      },
+      {
+        "name": "test_real_parser_worker_commits_parse_and_publishes_actual_stage_messages",
+        "class": "tests.test_master_native_document_worker",
+        "reason": "Requires explicitly enabled exact local PostgreSQL/Redis parser worker"
+      },
+      {
+        "name": "test_real_domain_event_worker_persists_history_and_replay_is_empty",
+        "class": "tests.test_master_native_domain_event_worker",
+        "reason": "Requires dedicated local PostgreSQL/Redis worker verification"
+      },
+      {
+        "name": "test_native_default_upgrade_does_not_invent_measurements_or_consent",
+        "class": "tests.test_master_native_explicit_defaults",
+        "reason": "Requires explicitly isolated local PostgreSQL fixture"
+      },
+      {
+        "name": "test_native_concurrent_index_coverage_retry_and_conflict",
+        "class": "tests.test_master_native_index_coverage",
+        "reason": "Requires explicitly isolated local PostgreSQL fixture"
+      },
+      {
+        "name": "test_native_public_capture_preserves_crm_and_conversations_and_stale_owner_claim_is_denied",
+        "class": "tests.test_master_native_intake_authority",
+        "reason": "Requires explicitly isolated local PostgreSQL fixture"
+      },
+      {
+        "name": "test_native_foreign_parent_rejected_before_lead_or_acquisition_event[source_id]",
+        "class": "tests.test_master_native_intake_parents",
+        "reason": "Requires exact isolated local PostgreSQL fixture"
+      },
+      {
+        "name": "test_native_foreign_parent_rejected_before_lead_or_acquisition_event[campaign_id]",
+        "class": "tests.test_master_native_intake_parents",
+        "reason": "Requires exact isolated local PostgreSQL fixture"
+      },
+      {
+        "name": "test_native_foreign_parent_rejected_before_lead_or_acquisition_event[property_id]",
+        "class": "tests.test_master_native_intake_parents",
+        "reason": "Requires exact isolated local PostgreSQL fixture"
+      },
+      {
+        "name": "test_native_foreign_parent_rejected_before_lead_or_acquisition_event[campaign_foreign_source]",
+        "class": "tests.test_master_native_intake_parents",
+        "reason": "Requires exact isolated local PostgreSQL fixture"
+      },
+      {
+        "name": "test_native_retrieval_hydration_respects_current_parent_policy",
+        "class": "tests.test_master_native_knowledge_permissions",
+        "reason": "Requires explicitly isolated local PostgreSQL fixture"
+      },
+      {
+        "name": "test_native_embedding_worker_writes_vectors_for_all_chunks_before_indexing",
+        "class": "tests.test_master_native_knowledge_permissions",
+        "reason": "Requires explicitly isolated local PostgreSQL fixture"
+      },
+      {
+        "name": "test_real_periodic_worker_replays_one_snapshot_profile_and_issue",
+        "class": "tests.test_master_native_periodic_worker",
+        "reason": "Requires explicitly isolated local PostgreSQL and dedicated worker queue"
+      },
+      {
+        "name": "test_native_portal_http_maps_own_listing_and_preserves_unresolved_foreign_reference",
+        "class": "tests.test_master_native_portal_reference",
+        "reason": "Requires exact isolated local PostgreSQL fixture"
+      },
+      {
+        "name": "test_native_schema_upgrade_preserves_arrays_json_and_unknown_deadlines",
+        "class": "tests.test_master_native_schema_integrity",
+        "reason": "Requires explicitly isolated local PostgreSQL fixture"
+      },
+      {
+        "name": "test_native_workflow_http_ownership_approval_and_stored_role_denial",
+        "class": "tests.test_master_native_workflow_boundaries",
+        "reason": "Requires exact isolated local PostgreSQL fixture"
+      },
+      {
+        "name": "test_real_workflow_timer_worker_creates_one_task_and_replay_is_empty",
+        "class": "tests.test_master_native_workflow_worker",
+        "reason": "Requires explicitly enabled exact local PostgreSQL/Redis worker fixture"
+      },
+      {
+        "name": "test_pg_service_hold_race_and_repeated_history",
+        "class": "tests.test_master_transaction_boundaries",
+        "reason": "PostgreSQL row-lock certification requires an explicit local test database"
+      },
+      {
+        "name": "test_pg_invitation_competing_transactions_preserve_membership[accept]",
+        "class": "tests.test_master_transaction_boundaries",
+        "reason": "PostgreSQL row-lock certification requires an explicit local test database"
+      },
+      {
+        "name": "test_pg_invitation_competing_transactions_preserve_membership[revoke]",
+        "class": "tests.test_master_transaction_boundaries",
+        "reason": "PostgreSQL row-lock certification requires an explicit local test database"
+      },
+      {
+        "name": "test_pg_invitation_cannot_reactivate_suspended_account",
+        "class": "tests.test_master_transaction_boundaries",
+        "reason": "PostgreSQL row-lock certification requires an explicit local test database"
+      },
+      {
+        "name": "test_native_vector_filtering_and_dimension_integrity",
+        "class": "tests.test_master_vector_boundaries",
+        "reason": "Requires dedicated local PostgreSQL vector acceptance"
+      },
+      {
+        "name": "test_cross_worker_oauth_state_validation_via_redis",
+        "class": "tests.test_oauth_multiworker_security",
+        "reason": "Live Redis not reachable in current environment"
+      },
+      {
+        "name": "test_postgresql_concurrent_unit_hold_race",
+        "class": "tests.test_true_pg_concurrency_race",
+        "reason": "Test requires PostgreSQL engine-level concurrency semantics"
+      },
+      {
+        "name": "test_actual_isolated_clam_engine_clean_and_synthetic_signature_detection",
+        "class": "app.modules.security.tests.test_local_clamav_engine",
+        "reason": "Requires explicitly enabled isolated local ClamAV engine"
+      }
+    ],
+    "excluded_live_test": null,
+    "successful": false
+  },
+  "error": "Offline child checks failed",
+  "container_creation_acknowledged": true,
+  "owned_container_removed": true,
+  "container_cleanup_error": null,
+  "temporary_source_cleanup": "REMOVED",
+  "suite": "backend",
+  "scope": "Current allowlisted API source in cached exact dependency image; no pull/build, accounts, requests or database",
+  "limits": [
+    "Not a rebuilt release image or full backend/worker acceptance.",
+    "Constructor/interface checks and transport/normalization doubles do not prove live provider/model/account availability."
+  ],
+  "successful": false
+}

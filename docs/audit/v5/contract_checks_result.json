@@ -1,0 +1,9 @@
+{
+  "scope": "PROPOSED CONTRACTS/RESEARCH PROTOTYPE ONLY; not application or provider protection",
+  "tests_run": 9,
+  "failures": 0,
+  "errors": 0,
+  "successful": true,
+  "named_event_variants": 21,
+  "live_model_or_provider_calls": 0
+}

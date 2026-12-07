@@ -1,0 +1,23 @@
+{
+  "reported_cases": 3926,
+  "outcomes": {
+    "error": 1,
+    "passed": 3876,
+    "failure": 5,
+    "skipped": 44
+  },
+  "exit_code": 1,
+  "duration_seconds": 1752.64,
+  "timed_out": false,
+  "static_functions": 3691,
+  "mock_marker_functions": 478,
+  "zero_assert_ast_functions": 238,
+  "exact_pytest_summary": "5 failed, 3876 passed, 44 skipped, 42 warnings, 1 error in 1726.31s (0:28:46)",
+  "supplemental": {
+    "exit_code": 0,
+    "cases": 5,
+    "failures": 0,
+    "errors": 0,
+    "limitations": "locked python-docx added to temporary path, example templates copied, explicit NullPool override, fake Redis only for pause case"
+  }
+}

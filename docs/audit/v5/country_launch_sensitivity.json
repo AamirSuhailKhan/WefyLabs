@@ -1,0 +1,13 @@
+{
+  "seed": 301107,
+  "iterations": 1000,
+  "wins": {
+    "IN": 583,
+    "AE": 109,
+    "SG": 202,
+    "US": 18,
+    "GB": 88
+  },
+  "interpretation": "Hypothetical scoring stability, NOT market-success probability",
+  "unknown_countries": "Directory entries not individually scored; no evidence for worldwide rank"
+}

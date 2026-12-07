@@ -1,0 +1,415 @@
+Real Estate CRM Pricing & Plans | Lofty (https://lofty.com/pricing ; rewritten summary of https://lofty.com/price-packages)
+citeturn21view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://lofty.com/pricing","lineno":null}); Redirected to URL: https://lofty.com/price-packages; Total lines: 437
+L0: 【0†Skip to content】
+L1: 
+L2:   * Who We Help
+L3: 
+L4: 【1†For Agents Automate your marketing programs, capture and convert more leads into deals.】 【2†For Teams Streamline your sales process, maximize collaboration, and increase sales volume.】 【3†For Brokers Boost agent productivity, lower operating costs, and accelerate profitable growth.】 【4†For Lenders Partner with agents, receive shared leads, and grow your loan pipeline with a free companion CRM.】
+L5: 
+L6:   * Solutions
+L7: 
+L8: 【5†Image: Lofty AI†cdn.chime.me】 Lofty AI
+L9: Put your business growth on auto-pilot with Lofty AI.
+L10: 
+L11: 【6†Image: Agentic AI Platform†cdn.chime.me】 Agentic AI Platform
+L12: 
+L13: Our award-winning productivity platform for real estate, powered by Agentic AI.
+L14: 
+L15: 【5†Image: Lead Gen Services†cdn.chime.me】 Lead Gen Services
+L16: 
+L17: Be seen everywhere your clients are searching — and turn that visibility into your next closing.
+L18: 
+L19: 【6†Image: Website Services†cdn.chime.me】 Website Services
+L20: 
+L21: Hyperlocal websites built to be found and used, across search and AI answer engines.
+L22: 【7†Multi-Channel Advertising Reach buyers on Google, Facebook & Microsoft — every channel managed, every lead in one CRM.】 【8†OpenAI Ads New Managed ChatGPT ads that put your name in front of buyers at the deciding moment.】 【9†Lofty Blast One click turns a new listing into Facebook & Instagram ads and email.】 【10†Own Your ZIP Code Facebook ads + direct mail postcards that farm your exclusive ZIP code for seller leads.】 【11†Social Ads Managed Facebook & Instagram ads — sphere referrals and MLS-driven buyer & seller leads.】 【12†Google LSA Google Screened — position zero above every ad, pay only for verified buyer calls.】
+L23: 【13†Overview Flexible and scalable AI solutions that save time and boost productivity.】 【14†Cowork Streamline daily business operations and maximize productivity.】 【15†Sales Agent Your very own virtual ISA, working 24/7 to capture and convert more leads into appointments.】 【16†Social Agent Your always-on digital marketing assistant, to amplify your brand across social media and boost lead generation.】 【17†Homeowner Agent Turn your database into an always-on seller pipeline—no manual outreach or management required.】 【18†Custom Agents Build an AI agent for the repetitive jobs only you do—set it up once and it just runs inside your CRM.】
+L24: 【19†Real Estate CRM Powered by Agentic AI, our Smart CRM is designed to identify and develop new sales opportunities.】 【20†Power Dialer Easily scale outbound communications to your leads, team members, and loyal customers.】 【21†Smart Plans Automated, multi-step workflows that nurture every lead across email, text, calls, and direct mail — with built-in AI.】 【22†IDX Website An SEO-optimized, fully customizable IDX website with intelligent home search that turns visitors into leads.】 【23†Hyperlocal Website A done-for-you, hyperlocal IDX website built on Lofty to make you the local expert.】 【24†WordPress IDX Plugin Lofty’s IDX Plugin provides a seamless integration between WordPress websites and our award-winning Agentic platform.】 【25†Social Studio Put social on autopilot with a fully automated social media marketing tool.】 【26†Transaction Management Streamline transactions from start to finish with paperless tools, and a full reporting suite.】 【27†Mobile Apps All the power of our award-winning platform in the palm of your hand.】 【28†Closely App Deliver an elevated, mobile-optimized home search experience for your customers.】 【29†Back Office  From first interview to closed transaction, we handle the operations so you can focus on growing your business.】 【30†Lofty MCP Server Securely connect your own AI agents to the Lofty data and workflows that power your brokerage.】
+--------------------------------------------------------------------------------
+BoldTrail: Your AI-Powered Real Estate Solution (https://boldtrail.com/)
+citeturn21view1 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://boldtrail.com/","lineno":null}); Total lines: 196
+L0: 【0†iframe†www.googletagmanager.com】
+L1: 
+L2: Call Sales (877) 896-0778
+L3: 
+L4: Login
+L5: 
+L6:   * 【1†BoldTrail Platform Login†app.boldtrail.com】
+L7:   * 【2†BoldTrail BackOffice Login†my.brokermint.com】
+L8:   * 【3†BoldTrail Recruit Login†portal.ampstats.com】
+L9: 
+L10:   * Products
+L11: 
+L12:     * 【4†BoldTrail Platform】
+L13: 
+L14:       * Scalable all-in-one front office solution, including:
+L15: 
+L16:       * 【5†Image】
+L17: 
+L18: Not Sure Where to Start? Compare & Explore Packages
+L19: 
+L20: Find the perfect tools & features curated to for your unique needs.
+L21: 
+L22: 【6†Take The Quiz】
+L23:     * 【7†BoldTrail BackOffice】
+L24: 
+L25:       * Simple, modern back-office solution, including:
+L26: 
+L27:       * 【8†Image】
+L28: 
+L29: Not Sure Where to Start? Compare & Explore Packages
+L30: 
+L31: Find the perfect tools & features curated to for your unique needs.
+L32: 
+L33: 【9†Take The Quiz】
+L34: 
+L35:     * 【10†BoldTrail Recruit】
+L36: 
+L37:       * Your brokerage’s solution to recruitment, retention, and growth coaching
+L38: 
+L39:     * 【11†BoldTrail Marketplace】
+L40: 
+L41:       * Powerful add-ons to further customize your platform.
+L42: 
+L43:   * Products
+L44: 
+L45:     * 【4†BoldTrail Platform】
+L46:       * Scalable all-in-one front office solution, including:
+L47: 
+L48:       * 【5†Image】
+L49: 
+L50: Not Sure Where to Start? Compare & Explore Packages
+L51: 
+L52: Find the perfect tools & features curated to for your unique needs.
+L53: 
+L54: 【6†Take The Quiz】
+L55: 
+L56:     * 【7†BoldTrail BackOffice】
+L57: 
+L58:       * Simple, modern back-office solution, including:
+L59: 
+L60:       * 【8†Image】
+L61: 
+L62: Not Sure Where to Start? Compare & Explore Packages
+L63: 
+L64: Find the perfect tools & features curated to for your unique needs.
+L65: 
+L66: 【9†Take The Quiz】
+L67: 
+L68:     * 【10†BoldTrail Recruit】
+L69:       * Your brokerage’s solution to recruitment, retention, and growth coaching
+L70: 
+L71:     * 【11†BoldTrail Marketplace】
+L72: 
+L73:       * Powerful add-ons to further customize your platform.
+L74: 
+L75:   * Get a Demo
+L76: 
+L77: Get a Demo
+L78: # AI That Lets Agents Do What They Do Best
+L79: 
+L80: ##### An AI-powered mobile app that delivers high-intent signals to agents’ phones the moment they happen– with an AI Assistant that helps them act in seconds.
+L81: 
+L82: 【12†Image: homesearch ai carousel image】
+L83: 
+L84: 【13†Get Started】
+L85: 
+L86: 【14†Learn More】
+L87: 
+L88: 【12†Image: homesearch ai carousel image】
+L89: 
+L90: ### Meet BoldTrail.
+L91: Real Estate’s Growth Engine.
+L92: ##### Skyrocket Your ROI, Boost Productivity, and Fuel Your Growth in One Seamless Ecosystem.
+L93: 
+L94: 【15†Image: Real estate CRM dashboard showing property listings, client activity, lead information, and a 94% vital score metric.】
+L95: 
+L96: 【13†Get Started】
+L97: 
+L98: Watch Video
+L99: 
+L100: 【15†Image: Real estate CRM dashboard showing property listings, client activity, lead information, and a 94% vital score metric.】
+L101: # Your Website? Smarter. Your Client Relationships? Stronger.
+L102: 
+L103: The Most Engaging Home Search Experience in Real Estate
+L104: 
+L105: 【16†Image: Smartphone showing AI-powered real estate search with natural language query for homes in Springville, displaying results with 97% match accuracy.】
+L106: 
+L107: 【13†Get Started】
+L108: 
+L109: 【14†Learn More】
+L110: 
+L111: 【17†Image: light gray gradient background】
+L112: 
+L113: ### A Proud Partner to Hundreds of Top Real Estate Brands
+L114: #### BoldTrail combines the Inside Real Estate portfolio of solutions into one cohesive ecosystem, powering and streamlining your workflow to drive maximum productivity.
+L115: 
+L116: −
+L117: 
+L118: BoldTrail
+L119: 
+L120: The most modern AI-powered CRM platform and productivity engine for real estate professionals—empowering agents, teams, and brokerages to generate leads, engage clients, and drive business growth with smarter automation.
+L121: 
+L122: +
+L123: 
+L124: BoldTrail BackOffice
+--------------------------------------------------------------------------------
+Compare Our Solutions and Request Pricing (https://www.cincpro.com/pricing)
+citeturn21view2 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://www.cincpro.com/pricing","lineno":null}); Total lines: 928
+L0: 【0†iframe†www.googletagmanager.com】
+L1: 
+L2:   * Features
+L3: 
+L4: ###### All-in-One platform
+L5: 
+L6:     * Product Overview
+L7: 
+L8: An enterprise solution for rapidly expanding brokerages.
+L9: ###### explore by feature
+L10: 
+L11: 【1†View Overview】
+L12: 
+L13:     * ###### Lead Generation
+L14: 
+L15: Generate potential home buyers and sellers.
+L16: 
+L17:     * ###### Team Management
+L18: 
+L19: Manage lead routing and team structure.
+L20: 
+L21:     * ###### Integrations
+L22: 
+L23: Connect other products with your CINC CRM.
+L24: 
+L25:     * ###### CRM
+L26: 
+L27: Keep track of your prospects, leads, and customers.
+L28: 
+L29:     * ###### Consumer Website
+L30: 
+L31: Search website using IDX feed to engage consumers.
+L32: 
+L33:     * ###### Seller Suite
+L34: 
+L35: Drive listing leads with home evaluation landing pages.
+L36:     * ###### Communication Tools
+L37: 
+L38: Scale your ability to connect with consumers.
+L39: 
+L40:     * ###### Automation
+L41: 
+L42: Automate lead nurture and keep leads engaged.
+L43: 
+L44:     * ###### CINC AI
+L45: 
+L46: 24/7 text-based conversation intelligence to convert real estate leads.
+L47: 
+L48:     * ###### Mobile Apps
+L49: 
+L50: Run and build your business anywhere.
+L51: 
+L52:     * ###### PROLINC Referral Network
+L53: 
+L54: Exclusive, verified referral network.
+L55: 
+L56:   * Solutions
+L57: 
+L58:     * 【2†Image: cinc_solo_logo】
+L59: ###### Solo
+L60: 
+L61: A solution for ambitious agent looking to grow.
+L62: 
+L63:     * 【3†Image: cinc_ramp_logo】
+L64: 
+L65: ###### Ramp
+L66: 
+L67: A solution for teams focused on scaling their business.
+L68: 
+L69:     * 【4†Image: cinc_pro_logo】
+L70: 
+L71: ###### Pro
+L72: 
+L73: A solution for larger teams producing together.
+L74: 
+L75:     * 【5†Image: cinc_select_logo】
+L76: 
+L77: ###### Select
+L78: 
+L79: A solution for multi-location teams leveraging systems.
+L80: 
+L81:   * Company
+L82: 
+L83:     * 【6†Image: cinc_logo】
+L84: 
+L85: ###### About Us
+L86: 
+L87: Built to be the indispensable technology partner.
+L88: 
+L89:     * 【7†Image: cinc_careers_icon】
+L90: ###### Careers
+L91: 
+L92: Find your next role.
+L93: 
+L94:     * 【8†Image: cinc_blog_icon】
+L95: 
+L96: ###### In The News
+L97: 
+L98: Latest and greatest of all things CINC.
+L99: 
+L100:     * 【9†Image: reviews】
+L101: 
+L102: ###### Reviews
+L103: 
+L104: Trust what our clients say about CINC.
+L105: 
+L106:     * 【8†Image: cinc_leadership_icon】
+L107: 
+L108: ###### Leadership
+L109: 
+L110: Learn about our teams.
+L111: 
+L112:     * 【10†Image: cinc_chat_icon】
+L113: 
+L114: ###### Contact Us
+L115: 
+L116: Get in touch with us.
+L117: 
+L118:   * Resources
+L119: 
+L120:     * 【11†Image: email_templates】
+L121: ###### Resource Library
+L122: 
+L123: Best practices to help you convert more.
+L124: 
+L125:     * 【12†Image: Icon 2】
+L126: 
+L127: ###### Blog
+L128: 
+L129: Stories and resources to hit the ground running.
+L130: 
+L131:     * 【8†Image: blog】
+L132: 
+L133: ###### CINC Live
+L134: 
+L135: Schedule of upcoming live events.
+L136: 
+L137:     * 【13†Image: Icon-1】
+L138: 
+L139: ###### Help Center & Support
+L140: 
+L141: Resources and CINC Academy for current clients.
+L142: 
+L143: ###### New Free Tool
+L144: 
+L145: 【14†View all】
+L146: 
+L147: 【15†Image: Keyword Generator】
+L148: ######
+L149: 
+L150: Secret Submarket Finder Tool for Real Estate Leads
+L151: 
+L152: 【16†🔗Request Free Access】
+L153: 
+L154:   * Compare Solutions
+L155: 
+L156: 【17†Contact Us】 【18†Request a Demo】 1 (855) 259-7277
+L157: 
+L158: our solutions
+L159: 
+L160: # Compare Solutions
+L161: 
+L162: Whether you’re a solo agent or a multi-office team, CINC helps you capture high-quality, ready-to-nurture leads.
+L163: 
+L164: ###### Features
+L165: 
+L166: #### Compare Solutions
+L167: 
+L168: Find the CINC solution that fits your business.
+L169: 
+L170: ###### Solo
+L171: 
+L172: ##### 1 User
+L173: 
+L174: 【19†Request Pricing】
+L175: 
+L176: ###### ramp
+L177: ##### Up to 4 Users
+L178: 
+L179: 【19†Request Pricing】
+L180: 
+L181: Most Popular
+L182: 
+L183: ###### pro
+L184: 
+L185: ##### Up to 49 Users
+L186: 
+L187: 【19†Request Pricing】
+L188: 
+L189: ###### Select
+L190: 
+L191: ##### 50+ Users
+L192: 
+L193: 【19†Request Pricing】
+L194: ##### Core Features
+L195: 
+L196: CRM
+L197: 
+L198: AutoTracks
+L199: 
+L200: Mobile Apps
+L201: 
+L202: Landing Pages
+L203: 
+L204: Seller Suite
+L205: 
+L206: Switchboard Sarah
+L207: 
+L208: Custom Labels
+L209: 
+L210: Mass Messaging
+L211: 
+L212: Database Imports
+L213: 
+L214: Video Messaging
+L215: 
+L216: Basic Package
+L217: 
+L218: Basic Package
+L219: 
+L220: Advanced
+L221: 
+L222: Advanced
+L223: 
+L224: Lead Routing
+L225: 
+L226: Basic
+L227: 
+L228: Advanced
+L229: 
+L230: Advanced
+L231: 
+L232: Advanced
+L233: 
+L234: System Integrations
+L235: 
+L236: CRM Connect
+L237: 
+L238: Google
+L239: 
+L240: CRM Connect
+L241: 
+L242: Google
+L243: 
+L244: Zapier
+L245: 
+L246: MOJO
+L247: 
+L248: BombBomb
+L249: 
+L250: CRM Connect
+L251: 
+L252: Google
+L253: 
+L254: Zapier
+L255: 
+

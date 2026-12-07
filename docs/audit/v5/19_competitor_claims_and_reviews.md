@@ -1,0 +1,9 @@
+# Complaints identify questions, not a market gap by themselves
+
+**Nateeja:** 33 gap hypotheses mein sirf selected support/setup/cost/feature/exit/manual-entry themes ko sparse public reports support karte hain. Eight actual observed reports remain separate; repeated prevalence, country fit and WefyLabs superiority are unproven.
+
+[Complaint hypotheses](complaint_register.csv), [actual eight reports](complaints.csv), [top ten experiments](top10_gap_experiments.md), [battlecards](battlecards.md). The same anecdote can inform several hypotheses; do not sum rows as customers. Counts of independently verified identities are UNKNOWN. Exact date unknown is retained rather than invented from changing relative timestamps. No security failure attributed to a competitor from WefyLabs tests.
+
+Five strongest report-backed themes in this limited sample: Lofty feature/support frustration; Lofty annual-exit frustration; LeadSquared setup complexity; LeadSquared onboarding/service allegation; Follow Up Boss added-cost or support complaint. “Strongest” is relative to this sparse sample, not representative prevalence. Same sources include positive workflow/support experiences; LeadSquared configuration flexibility is also praised. FUB official pricing discloses calling add-ons, so perceived complexity is not proof of deceptive billing. Sell.Do/Zoho/Buildesk complaint absence in this capture does not establish satisfaction or feature completeness.
+
+Customers rationally stay for integrations, trained staff, history, embedded websites/lead flow, existing terms, support relationships, network inventory and adequate automation. Their switching loss can exceed a narrow operational improvement. Proposed proof standard is same-input/time, same segment/region/plan, matched implementation assistance, observable errors/effort/cost and actual paid switching willingness. No “world first/only,” absence or guaranteed uplift claim is justified.

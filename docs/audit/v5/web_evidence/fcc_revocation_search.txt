@@ -1,0 +1,129 @@
+Federal Communications Commission                                                                 DA 26-12 (https://docs.fcc.gov/public/attachments/DA-26-12A1.pdf)
+citeturn4search12 [wordlim: 200] Crawled: 3 months ago; In this Order, we extend the waiver of section 64.1200(a)(10) of the Commission’s rules to the extent the rule requires callers to treat a request to revoke consent made by a called party in response to one type of informational message as applicable to all future robocalls and robotexts from that caller on unrelated matters.1 Specifically, we find that good cause exists to extend the effective date for this requirement until January 31, 2027, to allow sufficient time to review the record compiled in response to a recent Further Notice of Proposed Rulemaking and to avoid imposing potentially unnecessary compliance costs on affected parties.2 ... On February 16, 2024, the Commission released the TCPA Consent Order adopting various rules governing, and issuing clarifications relating to, the ability of consumers to revoke consent to receive unwanted robocalls and robotexts.3 In so doing, the Commission adopted section 64.1200(a)(10) of the rules, which requires in relevant part that “[i]f a called party uses any [reasonable] method to revoke consent, that consent is considered definitively revoked and the caller may not send additional robocalls and robotexts.”
+Federal Communications Commission                                                                 DA 26-12
+
+Before the  
+Federal Communications Commission  
+Washington, D.C. 20554
+
+In the Matter of
+
+Rules and Regulations Implementing the  
+Telephone Consumer Protection Act of 1991
+
+)  
+)  
+)  
+)  
+CG Docket No. 02-278
+
+ORDER
+
+Adopted: January 6, 2026                                                                 Released: January 6, 2026
+
+By the Chief, Consumer and Governmental Affairs Bureau:
+
+I. INTRODUCTION
+
+1. In this Order, we extend the waiver of section 64.1200(a)(10) of the Commission’s rules to the extent the rule requires callers to treat a request to revoke consent made by a called party in response to one type of informational message as applicable to all future robocalls and robotexts from that caller on unrelated matters.1 Specifically, we find that good cause exists to extend the effective date for this requirement until January 31, 2027, to allow sufficient time to review the record compiled in response to a recent Further Notice of Proposed Rulemaking and to avoid imposing potentially unnecessary compliance costs on affected parties.2
+
+II. BACKGROUND
+
+2. TCPA Consent Order. On February 16, 2024, the Commission released the TCPA Consent Order adopting various rules governing, and issuing clarifications relating to, the ability of consumers to revoke consent to receive unwanted robocalls and robotexts.3 In so doing, the Commission adopted section 64.1200(a)(10) of the rules, which requires in relevant part that “[i]f a called party uses any [reasonable] method to revoke consent, that consent is considered definitively revoked and the caller may not send additional robocalls and robotexts.”4
+
+3. The Commission also clarified that for those robocalls for which consent is required under the TCPA “[o]nce that consent is revoked, the caller may no longer make robocalls or send
+
+1 See Rules and Regulations Implementing the Telephone Consumer Protection Act of 1991, CG Docket No. 02-278, Order, 40 FCC Rcd 2395 (CGB 2025) (granting a waiver delaying the effective date of this requirement until April 11, 2026) (2025 Waiver Order). For purposes of this Order, the terms “robocall” and “robotext” mean any call or text made using an autodialer or any call that contains an artificial or prerecorded voice message.
+
+2 See Advanced Methods to Target and Eliminate Unlawful Robocalls, Call Authentication Trust Anchor, Rules and Regulations Implementing the Telephone Consumer Protection Act of 1991, Ninth Further Notice of Proposed Rulemaking in CG Docket No. 17-59, Seventh Further Notice of Proposed Rulemaking in WC Docket No. 17-97, Further Notice of Proposed Rulemaking in CG Docket No. 02-278, FCC 25-76 at paras. 101-04 (2025) (2025 TCPA FNPRM).
+
+3 See Rules and Regulations Implementing the Telephone Consumer Protection Act of 1991, CG Docket No. 02-278, Report and Order and Further Notice of Proposed Rulemaking, 39 FCC Rcd 1988 (2024) (TCPA Consent Order). The Telephone Consumer Protection Act (TCPA) generally requires any person making robocalls or sending robotexts to obtain the recipient’s prior express consent absent an emergency purpose or an applicable exemption. See 47 U.S.C. § 227(b).
+
+4 See 47 CFR § 64.1200(a)(10).--------------------------------------------------------------------------------
+Federal Communications Commission  FCC-CIRC 2609-05 (https://docs.fcc.gov/public/attachments/DOC-424844A1.pdf)
+citeturn4search13 [wordlim: 200] Published: last month; Crawled: last month; We also seek comment on updating various TCPA rules relating to the timeframe callers must honor revocation requests, requirements for two-way texting functionality, requiring a revoke all method, and the treatment of affiliates, as raised by the American Bankers Association, the National Consumer Law Center, and ACA International in a joint filing to the Commission. ... ⁶ The Commission also clarified that, for those robocalls for which consent is required under the TCPA, “[o]nce that consent is revoked, the caller may no longer make robocalls or send robotexts to a called party absent an exemption to the consent obligation.” ... 02-278, Order, DA 26-12 (CGB Jan. 6, 2026) (granting waiver extending the effective date until January 31, 2027).
+Federal Communications Commission  FCC-CIRC 2609-05
+
+Bureau (CGB) in consultation with the Enforcement Bureau to review our robocall rules³ to ensure that those rules are clear and easy to read. We also seek comment on updating various TCPA rules relating to the timeframe callers must honor revocation requests, requirements for two-way texting functionality, requiring a revoke all method, and the treatment of affiliates, as raised by the American Bankers Association, the National Consumer Law Center, and ACA International in a joint filing to the Commission.⁴
+
+II. BACKGROUND
+
+A. Breadth of Revocation
+
+3. *TCPA Consent Order.* In 2024, the Commission released the *TCPA Consent Order*, adopting various rules governing, and issuing clarifications relating to, the ability of consumers to revoke consent to receive robocalls.⁵ In so doing, the Commission adopted section 64.1200(a)(10), which requires in relevant part that “[i]f a called party uses any [reasonable] method to revoke consent, that consent is considered definitively revoked and the caller may not send additional robocalls and robotexts.”30, 2026) (Joint Letter).
+
+⁵ See *Rules and Regulations Implementing the Telephone Consumer Protection Act of 1991*, CG Docket No. 02-278, Report and Order and Further Notice of Proposed Rulemaking, 39 FCC Rcd 1988 (2024) (*TCPA Consent Order*).
+
+⁶ 47 CFR § 64.1200(a)(10).
+
+⁷ *TCPA Consent Order*, 39 FCC Rcd at 1997, para. 29. On October 11, 2024, the Commission published an announcement in the Federal Register that the effective date of the amendments and new rules set forth in the *TCPA Consent Order*, including those contained in 47 CFR § 64.1200(a)(10), is April 11, 2025. See Federal Communications Commission, *Strengthening the Ability of Consumers to Stop Robocalls*, 89 Fed. Reg. 82518 (Oct. 11, 2024). CGB granted waivers delaying the effective date of the “revoke all” provision of section 64.1200(a)(10) until January 31, 2027. See *Rules and Regulations Implementing the Telephone Consumer Protection Act of 1991*, CG Docket No. 02-278, Order, 40 FCC Rcd 2395 (CGB 2025) (granting waiver delaying the effective date until April 11, 2026); *Rules and Regulations Implementing the Telephone Consumer Protection Act of 1991*, CG Docket No. 02-278, Order, DA 26-12 (CGB Jan. 6, 2026) (granting waiver extending the effective date until January 31, 2027).
+
+⁸ See *Advanced Methods to Target and Eliminate Unlawful Robocalls, Call Authentication Trust Anchor, Rules and Regulations Implementing the Telephone Consumer Protection Act of 1991*, Ninth Further Notice of Proposed Rulemaking in CG Docket No. 17-59, Seventh Further Notice of Proposed Rulemaking in WC Docket No. 17-97, Further Notice of Proposed Rulemaking in CG Docket No. 02-278, 40 FCC Rcd 8640, 8668, para. 101 (2025) (2025 *TCPA FNPRM*) (emphasis in original). The Commission sought comment on additional TCPA-related issues that are not addressed herein. Those issues remain pending for future consideration.
+
+⁹ See Letter from Jonathan Thessin, Vice President and Senior Counsel, American Bankers Association, and Patrick Crotty, Senior Attorney, National Consumer Law Center, to Brendan Carr, Chairman, FCC, CG Docket No. 02-278 (filed Sept. 18, 2025).
+
+2--------------------------------------------------------------------------------
+Federal Communications Commission                                                                 DA 25-312 (https://docs.fcc.gov/public/attachments/DA-25-312A1_Rcd.pdf)
+citeturn4search14 [wordlim: 200] Published: 1.2 years ago; Adopted: April 7, 2025                                                                 Released: April 7, 2025 ... In this Order, we grant a limited waiver delaying the effective date of section 64.1200(a)(10) of the Commission’s rules to the extent the rule requires callers to treat a request to revoke consent made by a called party in response to one type of message as applicable to all future robocalls and robotexts from that caller on unrelated matters.¹ Specifically, we find that good cause exists to delay the effective date for this requirement until April 11, 2026 to allow affected parties a reasonable opportunity to implement modifications to communications systems in a cost-effective manner to ensure that they can process revocation requests in accordance with this rule. ... * On February 16, 2024, the Commission released the *TCPA Consent Order* adopting various rules governing, and issuing clarifications relating to, the ability of consumers to revoke consent to receive unwanted robocalls and robotexts.
+Federal Communications Commission                                                                 DA 25-312
+
+Before the  
+Federal Communications Commission  
+Washington, D.C. 20554
+
+In the Matter of
+
+Rules and Regulations Implementing the  
+Telephone Consumer Protection Act of 1991
+
+)  
+)  
+)  
+)  
+CG Docket No. 02-278
+
+ORDER
+
+Adopted: April 7, 2025                                                                 Released: April 7, 2025
+
+By the Acting Chief, Consumer and Governmental Affairs Bureau:
+
+I. INTRODUCTION
+
+1. In this Order, we grant a limited waiver delaying the effective date of section 64.1200(a)(10) of the Commission’s rules to the extent the rule requires callers to treat a request to revoke consent made by a called party in response to one type of message as applicable to all future robocalls and robotexts from that caller on unrelated matters.¹ Specifically, we find that good cause exists to delay the effective date for this requirement until April 11, 2026 to allow affected parties a reasonable opportunity to implement modifications to communications systems in a cost-effective manner to ensure that they can process revocation requests in accordance with this rule.
+
+II. BACKGROUND
+
+2. *TCPA Consent Order.* On February 16, 2024, the Commission released the *TCPA Consent Order* adopting various rules governing, and issuing clarifications relating to, the ability of consumers to revoke consent to receive unwanted robocalls and robotexts.² In so doing, the Commission adopted section 64.1200(a)(10) of the rules, which requires in relevant part that “[i]f a called party uses any [reasonable] method to revoke consent, that consent is considered definitively revoked and the caller may not send additional robocalls and robotexts.”³
+
+3. The Commission also clarified that “[o]nce that consent is revoked, the caller may no longer make robocalls or send robotexts to a called party absent an exemption to the consent obligation.”⁴ The Commission noted that it has granted exemptions from the consent requirement for certain categories
+
+¹ See 47 CFR § 64.1200(a)(10). As of the date of this Order, section 64.1200(a)(10) has not been published in the CFR. The current effective date for compliance with this requirement is April 11, 2025. For purposes of this Order, the terms “robocall” and “robotext” mean any call or text made using an autodialer or any call that contains an artificial or prerecorded voice message.
+
+² See *Rules and Regulations Implementing the Telephone Consumer Protection Act of 1991*, CG Docket No. 02-278, Report and Order and Further Notice of Proposed Rulemaking, FCC 24-24 (rel. Feb. 16, 2024) (*TCPA Consent Order*). The Telephone Consumer Protection Act (TCPA) generally requires any person making robocalls or sending robotexts to obtain the recipient’s prior express consent absent an emergency purpose or an applicable exemption. See 47 U.S.C. § 227(b).
+
+³ See 47 CFR § 64.1200(a)(10).
+
+⁴ *TCPA Consent Order* at para. 29.
+
+2395--------------------------------------------------------------------------------
+Submit a request – BDC Help Center (https://help.bdc.fcc.gov/hc/en-us/requests/new)
+citeturn4search0 [wordlim: 200] Crawled: today; Government Issues(optional) [Input] ... Please enter the phone number in the following format 555-555-5555
+--------------------------------------------------------------------------------
+Filing a Complaint Questions and Answers – FCC Complaints (https://consumercomplaints.fcc.gov/hc/en-us/articles/205082880-Filing-a-Complaint-Questions-and-Answers)
+citeturn4search1 [wordlim: 200] Crawled: today; If you are not using the latest release of your browser, you may want to download the current version to navigate this site effectively. ... Each party must comply with specific procedural rules, appear before the FCC and file documents that address legal issues. Parties filing formal complaints usually are represented by lawyers or experts in communications law and the FCC's procedural rules.
+--------------------------------------------------------------------------------
+How the FCC Handles Your Complaint – FCC Complaints (https://consumercomplaints.fcc.gov/hc/en-us/articles/202752940-How-the-FCC-Handles-Your-Complaint)
+citeturn4search2 [wordlim: 200] Crawled: today; These complaints help inform FCC enforcement and policy work and may be shared with other Bureaus and Offices internally.
+
+In some instances, we will provide you with a referral to another federal, state or local agency that can better address your complaint. ... Not all complaints are actionable or constitute a rule violation.
+--------------------------------------------------------------------------------
+High-Cost Program Fabric Resources – BDC Help Center (https://help.bdc.fcc.gov/hc/en-us/articles/45508830409755-High-Cost-Program-Fabric-Resources)
+citeturn4search3 [wordlim: 200] Crawled: today; Prior to the Bureau’s release of the final required location lists in December 2026, if a RDOF carrier appears to be unable to meet an interim service milestone because there are significantly fewer existing locations between its interim required locations list and the estimated number of locations by the CAM, a RDOF carrier can seek waiver of non-compliance with the relevant service milestone. ... RDOF carriers with fewer locations shall submit a notification in ECFS in WC Docket Nos. 10-90 & 19-126, and AU Docket No. 20-34 by March 1, 2027, and may incorporate the Fabric by reference by certifying that it has reviewed the December 2026 version of the Fabric and that there are fewer locations identified in the latest version of December 2026 version of the Fabric in the carrier’s relevant service area than the carrier’s model estimated locations total.
+--------------------------------------------------------------------------------
+FCC Wireless Telecommunications Bureau Organization (https://wireless.fcc.gov/organization/public.html)
+citeturn4search4 [wordlim: 200] Crawled: 19.6 years ago; » (202) 418-0680 | send a message The Public Safety and Critical Infrastructure Division is responsible for developing and implementing a dynamic and innovative regulatory framework designed to ensure that public health and safety personnel and other entities involved in the Nation's critical infrastructure industries (e.g., utilities, transportation entities, and other businesses integral to the Nation's economy) have access to effective and efficient communications technologies and services, particularly in times of emergencies and crises. ...     * Legal matters (e.g., petitions to deny, petitions for recon, waiver requests) ... PA-Public Safety 4940-4990 MHz Band
+--------------------------------------------------------------------------------
+ (https://opendata.fcc.gov/w/769t-sxvv/6844-amng?cur=AWCvilid8vQ&from=ITMybXqTGDx)
+citeturn4search5 [wordlim: 200] Crawled: 6 days ago; 202012-3060-007 ... 3060-1116 ... Secure Telephone Identity Governance Authority Token Revocation Review Process ... 3060-1147
+

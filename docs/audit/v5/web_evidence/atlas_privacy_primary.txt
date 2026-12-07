@@ -1,0 +1,455 @@
+Legal framework of EU data protection - European Commission (https://commission.europa.eu/law/law-topic/data-protection/data-protection-eu_en ; rewritten summary of https://commission.europa.eu/law/law-topic/data-protection/legal-framework-eu-data-protection_en)
+citeturn52view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://commission.europa.eu/law/law-topic/data-protection/data-protection-eu_en","lineno":null}); Redirected to URL: https://commission.europa.eu/law/law-topic/data-protection/legal-framework-eu-data-protection_en; Total lines: 135
+L0: 【0†en】
+L1: 
+L2: Select your language
+L3: 
+L4: Close
+L5:   * 【1†bg български】
+L6:   * 【2†es español】
+L7:   * 【3†cs čeština】
+L8:   * 【4†da dansk】
+L9:   * 【5†de Deutsch】
+L10:   * 【6†et eesti】
+L11:   * 【7†el ελληνικά】
+L12:   * 【0†en English】
+L13:   * 【8†fr français】
+L14:   * 【9†ga Gaeilge】
+L15:   * 【10†hr hrvatski】
+L16:   * 【11†it italiano】
+L17:   * 【12†lv latviešu】
+L18:   * 【13†lt lietuvių】
+L19:   * 【14†hu magyar】
+L20:   * 【15†mt Malti】
+L21:   * 【16†nl Nederlands】
+L22:   * 【17†pl polski】
+L23:   * 【18†pt português】
+L24:   * 【19†ro română】
+L25:   * 【20†sk slovenčina】
+L26:   * 【21†sl slovenščina】
+L27:   * 【22†fi suomi】
+L28:   * 【23†sv svenska】
+L29: 
+L30: Search[Input]
+L31: Search[Input][Input]
+L32: # Legal framework of EU data protection
+L33: 
+L34: Information on EU legislation concerning the protection of personal data, as well as on the authorities that ensure that this legislation is applied consistently.
+L35: 
+L36: Page contents
+L37: 
+L38: Page contents
+L39: ## Overview
+L40: 
+L41: Data protection is a fundamental right in the EU. This right is enshrined in Article 8 of the 【24†EU Charter of Fundamental Rights†eur-lex.europa.eu】.
+L42: 
+L43: EU data protection legislation is comprised of the General Data Protection Regulation (GDPR), the Law Enforcement Directive (LED), and the Data Protection Regulation for EU institutions, bodies, offices and agencies (EUDPR).
+L44: To ensure that this legislation is applied consistently, national and European data protection authorities and bodies have been established.
+L45: 
+L46: The 【25†Commission expert group on the GDPR and LED†ec.europa.eu】 serves as a forum for the exchange of views and information between the Commission and Member States on the application of the GDPR and the LED.
+L47: ## Legislation
+L48: ### The General Data Protection Regulation (GDPR)
+L49: 
+L50: 【26†Regulation (EU) 2016/679†eur-lex.europa.eu】 on the protection of natural persons with regard to the processing of personal data and on the free movement of such data. This text includes the corrigendum published in the OJEU of 23 May 2018.
+L51: The adoption of the GDPR was an essential step to strengthen individuals' fundamental rights in the digital age and facilitate business by clarifying rules for companies and public bodies in the digital single market. A single law significantly reduces the fragmentation in different national systems and unnecessary administrative burdens.
+L52: 
+L53: The Regulation entered into force on 24 May 2016 and applies since 25 May 2018.
+L54: The GDPR has been incorporated into the 【27†EEA Agreement†www.efta.int】, making it applicable throughout the European Economic Area.
+L55: 
+L56: EU Member States must 【28†notify the Commission about how they implemented a number of the GDPR provisions】.
+L57: 
+L58: 【29†Access reports, communications and other publications on the GDPR】
+L59: #### GDPR Procedural Regulation
+L60: Following, the 【30†proposal】 from the Commission, the Council and European Parliament agreed in May 2025 to lay down new procedural rules relating to the enforcement of the GDPR. The new law aims to deliver faster and more effective enforcement of the GDPR in large, cross-border cases.  The new regulation provides detailed rules to support the smooth functioning of the cooperation and consistency mechanism established by the GDPR.
+L61: It will clarify what information individuals need to submit when making a complaint, harmonise the due process rights of parties under investigation, ensure complainants are appropriately involved in the process, provide concrete rules on cooperation between DPAs and fixed deadlines to deliver a draft decision, streamline dispute resolution and ensure greater transparency on the enforcement system.
+L62: The Regulation will not affect any substantial elements of the GDPR, such as the rights of data subjects, the obligations of data controllers and processors, or the lawful grounds for processing personal data as set by the GDPR.
+L63: The provisionally agreed text is now going through formal adoption by the co-legislators, in the Council and European Parliament.
+L64: #### Guidance and tools for the application of the GDPR
+L65: 
+L66: The Commission issued guidance on the 【31†application of EU data protection law in the electoral context†eur-lex.europa.eu】 in September 2018, and guidance on 【32†apps supporting the fight against COVID-19 pandemic in relation to data protection†eur-lex.europa.eu】 in April 2020.
+--------------------------------------------------------------------------------
+Office of the Privacy Commissioner | Privacy Act 2020 (https://www.privacy.org.nz/privacy-act-2020/privacy-principles/ ; rewritten summary of https://www.privacy.org.nz/privacy-principles/)
+citeturn52view1 [wordlim: 200] Crawled: yesterday; Content type: text/html; Source: open({"ref_id":"https://www.privacy.org.nz/privacy-act-2020/privacy-principles/","lineno":null}); Redirected to URL: https://www.privacy.org.nz/privacy-principles/; Total lines: 89
+L0: Our website uses cookies so we can analyse our site usage and give you the best experience. Click "Accept" if you’re happy with this, or click "More" for information about cookies on our site, how to opt out, and how to disable cookies altogether.
+L1: 
+L2: 【0†More】 Accept ×
+L3: 
+L4: We respect your Do Not Track preference.
+L5: 
+L6: Close ×
+L7: 
+L8: 【1†2 = Site map】 【2†3 = New on the website】 【3†4 = About OPC】 【4†5 = The Privacy Act 1993】 【5†6 = Your privacy rights】 【6†7 = Privacy for agencies】 【7†8 = Data breaches】
+L9: 
+L10: [Input: Search]
+L11: [Input]
+L12: 
+L13:   * 【8†Privacy Act 2020】
+L14:   * 【5†Your privacy rights】
+L15:   * 【6†Privacy for agencies】
+L16:   * 【9†Resources and learning】
+L17:   * 【10†Tūhono│Connect】
+L18:   * 【3†About OPC】
+L19:   * 【11†Focus areas】
+L20: 
+L21: Remove Ask Knowledge Base Ask us a question
+L22: 
+L23: [Input: Ask us a question] [Button: Search]
+L24: 
+L25: [Button: Close]
+L26: # Privacy Act 2020
+L27: 
+L28: Print | Email this page
+L29: ## Privacy Act 2020
+L30: 
+L31: The Privacy Act 2020 has a set of principles that govern how agencies (organisations and businesses) can collect, store, use and share personal information. All New Zealanders regardless of age or circumstance have privacy rights.
+L32: 
+L33: The Privacy Act makes sure that:
+L34: 
+L35: 【12†Image: A person with glasses reads a page in a large folder of papers while sitting at a desk.】
+L36:   * you know when your information is being collected
+L37:   * your information is used and shared appropriately
+L38:   * your information is kept safe and secure
+L39:   * you can get access to your information.
+L40: The Privacy Amendment Act 2025 brought into force information privacy principle (IPP) 3A from 1 May 2026, adding to the Privacy Act’s set of 13 IPPs. IPP3A is a new notification obligation, covering the collection of personal information other than from the individual concerned (that is, indirect collection). It sits alongside the existing notification obligation IPP3, covering collection of information from the individual concerned.
+L41: To avoid any confusion, the set of IPPs is still numbered 1-13 with new IPP 3A being inserted to follow IPP3. We will be gradually updating our website content as resources allow to reflect this change. 【13†We have guidance on the new IPP3A.】 A number of codes of practice have also been amended following consultation to include new rule 3A.
+L42: ## See the privacy principles in detail below
+L43:   * 【14†Principle 1   - Purpose for collection】
+L44:   * 【15†Principle 2   - Source of information - collection from the individual】
+L45:   * 【16†Principle 3   - what to tell the individual when you collect their information directly】
+L46:   * 【17†Principle 3A - What to tell the individual when you collect their information from another source】
+L47:   * 【18†Principle 4   - Manner of collection】
+L48:   * 【19†Principle 5   - Storage and security of information】
+L49:   * 【20†Principle 6   - Providing people access to their information】
+L50:   * 【21†Principle 7   - Correction of personal information】
+L51:   * 【22†Principle 8   - Ensure accuracy before using information】
+L52:   * 【23†Principle 9   - Limits on retention of personal information】
+L53:   * 【24†Principle 10 - Use of personal information】
+L54:   * 【25†Principle 11 - Disclosing personal information】
+L55:   * 【26†Principle 12 - Disclosure outside New Zealand】
+L56:   * 【27†Principle 13 - Unique identifiers】
+L57: 【28†Read the Privacy Act on the New Zealand legislation website†www.legislation.govt.nz】.
+L58: 
+L59: 【29†Read the definition of what ‘personal information’ means†www.legislation.govt.nz】.
+L60: 
+L61: IPP3A came into effect in May 2026. 【13†Read our guidance on this new principle.】
+L62: 【30†Download a two-page PDF of the privacy principles】 (opens to PDF, 178 KB).
+L63: 
+L64: Codes of practice
+L65: The Privacy Act 2020 gives the Privacy Commissioner the power to issue codes of practice that become part of the law. These codes modify the operation of the Privacy Act and set rules for specific industries, organisations, or types of personal information.
+L66: 【31†Read about the Codes of Practice and what they mean】.
+L67: ## Case notes
+L68: 
+L69: 【32†We have a large archive of case notes】. These are detailed records summarising the key information, progress, and actions taken in a specific case. They are a great reference for seeing how the Privacy Act has applied in various situations. The Privacy Act 2020 came into force on 1 December 2020, replacing the Privacy Act 1993.
+--------------------------------------------------------------------------------
+Internal Error ()
+citeturn52view2 [wordlim: 200] Source: open({"ref_id":"https://www.oaic.gov.au/privacy/your-privacy-rights/more-privacy-rights/direct-marketing","lineno":null}); 
+URL https://www.oaic.gov.au/privacy/your-privacy-rights/more-privacy-rights/direct-marketing is not accessible via this tool.--------------------------------------------------------------------------------
+Personal Data Protection Act 2010 [Act 709] • Personal Data Protection (https://www.pdp.gov.my/en/akta/pdp-act-2010-en/)
+citeturn52view3 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://www.pdp.gov.my/en/akta/pdp-act-2010-en/","lineno":null}); Total lines: 246
+L0:   * 【0†Main Page】
+L1:   * 【1†Public】
+L2:     * 【2†Data Subject Rights】
+L3:     * 【3†Principles of Personal Data Protection​】
+L4:     * 【4†Personal Data Protection Standard 2015​】
+L5:   * 【5†Organization Guide】
+L6:     * 【5†Introduction】
+L7:     * 【6†Data Protection Officer Registration Guide (DPO)】
+L8:     * 【7†Data Breach Notification (DBN) Report】
+L9:     * 【8†Registration of Data Controller】
+L10:       * 【9†New Application and Renewal of Certificate】
+L11:       * 【10†Registration Fee​】
+L12:       * 【11†Change, Replacement and Cancellation of Registration Certificate】
+L13:       * 【12†13 Class of Data Controller】
+L14:   * 【13†ACT 709】
+L15:   * 【14†FAQ】
+L16:   * 【15†About Us】
+L17:     * 【15†Corporate】
+L18:     * 【16†Personal Data Protection Commissioner Office】
+L19:     * 【17†Personal Data Protection Department】
+L20:     * 【18†Commissioner】
+L21:     * 【19†Chief Digital Officer​】
+L22:     * 【20†Role of Division and Section】
+L23:     * 【21†Organization Chart​】
+L24:     * 【22†Directory】
+L25:   * 【23†Online Application】
+L26: Menu
+L27:   * 【0†Main Page】
+L28:   * 【1†Public】
+L29:     * 【2†Data Subject Rights】
+L30:     * 【3†Principles of Personal Data Protection​】
+L31:     * 【4†Personal Data Protection Standard 2015​】
+L32:   * 【5†Organization Guide】
+L33:     * 【5†Introduction】
+L34:     * 【6†Data Protection Officer Registration Guide (DPO)】
+L35:     * 【7†Data Breach Notification (DBN) Report】
+L36:     * 【8†Registration of Data Controller】
+L37:       * 【9†New Application and Renewal of Certificate】
+L38:       * 【10†Registration Fee​】
+L39:       * 【11†Change, Replacement and Cancellation of Registration Certificate】
+L40:       * 【12†13 Class of Data Controller】
+L41:   * 【13†ACT 709】
+L42:   * 【14†FAQ】
+L43:   * 【15†About Us】
+L44:     * 【15†Corporate】
+L45:     * 【16†Personal Data Protection Commissioner Office】
+L46:     * 【17†Personal Data Protection Department】
+L47:     * 【18†Commissioner】
+L48:     * 【19†Chief Digital Officer​】
+L49:     * 【20†Role of Division and Section】
+L50:     * 【21†Organization Chart​】
+L51:     * 【22†Directory】
+L52:   * 【23†Online Application】
+L53: 【24†Image】
+L54: 
+L55: [Select]
+L56:   * 【0†Main Page】
+L57:   * 【1†Public】
+L58:     * 【2†Data Subject Rights】
+L59:     * 【3†Principles of Personal Data Protection​】
+L60:     * 【4†Personal Data Protection Standard 2015​】
+L61:   * 【5†Organization Guide】
+L62:     * 【5†Introduction】
+L63:     * 【6†Data Protection Officer Registration Guide (DPO)】
+L64:     * 【7†Data Breach Notification (DBN) Report】
+L65:     * 【8†Registration of Data Controller】
+L66:       * 【9†New Application and Renewal of Certificate】
+L67:       * 【10†Registration Fee​】
+L68:       * 【11†Change, Replacement and Cancellation of Registration Certificate】
+L69:       * 【12†13 Class of Data Controller】
+L70:   * 【13†ACT 709】
+L71:   * 【14†FAQ】
+L72:   * 【15†About Us】
+L73:     * 【15†Corporate】
+L74:     * 【16†Personal Data Protection Commissioner Office】
+L75:     * 【17†Personal Data Protection Department】
+L76:     * 【18†Commissioner】
+L77:     * 【19†Chief Digital Officer​】
+L78:     * 【20†Role of Division and Section】
+L79:     * 【21†Organization Chart​】
+L80:     * 【22†Directory】
+L81:   * 【23†Online Application】
+L82: Menu
+L83:   * 【0†Main Page】
+L84:   * 【1†Public】
+L85:     * 【2†Data Subject Rights】
+L86:     * 【3†Principles of Personal Data Protection​】
+L87:     * 【4†Personal Data Protection Standard 2015​】
+L88:   * 【5†Organization Guide】
+L89:     * 【5†Introduction】
+L90:     * 【6†Data Protection Officer Registration Guide (DPO)】
+L91:     * 【7†Data Breach Notification (DBN) Report】
+L92:     * 【8†Registration of Data Controller】
+L93:       * 【9†New Application and Renewal of Certificate】
+L94:       * 【10†Registration Fee​】
+L95:       * 【11†Change, Replacement and Cancellation of Registration Certificate】
+L96:       * 【12†13 Class of Data Controller】
+L97:   * 【13†ACT 709】
+L98:   * 【14†FAQ】
+L99:   * 【15†About Us】
+L100:     * 【15†Corporate】
+L101:     * 【16†Personal Data Protection Commissioner Office】
+L102:     * 【17†Personal Data Protection Department】
+L103:     * 【18†Commissioner】
+L104:     * 【19†Chief Digital Officer​】
+L105:     * 【20†Role of Division and Section】
+L106:     * 【21†Organization Chart​】
+L107:     * 【22†Directory】
+L108:   * 【23†Online Application】
+L109: [Input: Search...]
+L110: 
+L111: [Input]
+L112: ### Personal Data Protection Act 2010 [Act 709]
+L113: 
+L114:   * 【13†Personal Data Protection Act 2010 [Act 709] (Reprint)】
+L115:   * 【25†Personal Data Protection (Amendment) Act 2024】
+L116:   * 【26†Personal Data Protection Act 2010 [Act 709]】
+L117: 
+L118: ### Gazette
+L119: 
+L120:   * 【27†Appointment Of Personal Data Protection Commissioner】
+L121:   * 【28†Personal Data Protection (Amendment) Act 2024 – Appointment Of Date Of Coming Into Operation】
+L122:   * 【29†Application and Non-Application of the Act】
+--------------------------------------------------------------------------------
+Right to Object - National Privacy CommissionNational Privacy Commission (https://privacy.gov.ph/right-to-object/)
+citeturn52view4 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://privacy.gov.ph/right-to-object/","lineno":null}); Total lines: 100
+L0: 【0†Image】
+L1: #####
+L2: 
+L3:   * 【1†ABOUT US】
+L4:     * 【2†Quality Policy】
+L5:     * 【3†Mission and Vision】
+L6:     * 【4†Message】
+L7:     * 【5†List of Officials】
+L8:     * 【6†Organizational Chart】
+L9:     * 【7†Powers & Functions】
+L10: 
+L11:   * 【8†DATA SUBJECT】
+L12:     * 【9†Promotional Videos】
+L13:     * 【10†30 Ways to Love Yourself Online】
+L14:     * 【11†Privacy Safety Security and Trust Online (PSST)】
+L15:     * 【11†Privacy in the Spotlight】
+L16:     * 【12†Kabataang Digital (KD)】
+L17:   * 【13†NEWS AND EVENTS】
+L18:     * 【14†News】
+L19:     * 【15†Events】
+L20:     * 【16†Calendar of Events】
+L21:     * 【17†Events Gallery】
+L22:     * 【18†The 4 Minute Read】
+L23:     * 【19†PAW Awards 2026】
+L24: 
+L25:   * 【13†ISSUANCES】
+L26:     * 【20†Advisories & Circulars】
+L27:     * 【21†Decisions】
+L28:     * 【22†Orders】
+L29:     * 【23†Resolutions】
+L30:   * 【24†RESOURCES】
+L31:     * 【25†Public Advisory on Online Lending Platforms (OLPs)】
+L32:     * 【26†Accountability Agent Recognition】
+L33:     * 【27†PhilHealthLeak Guidance】
+L34:     * 【28†Online Payment】
+L35:     * 【29†Forms】
+L36:     * 【30†Presentations】
+L37:     * 【31†Advisory Opinions】
+L38:     * 【32†Toolkits】
+L39:     * 【33†Newsletters】
+L40:     * 【34†Posters】
+L41:     * 【35†Videos】
+L42:     * 【36†Brochures】
+L43:     * 【37†Annual Reports】
+L44:     * 【38†Quick Guides】
+L45:     * 【39†Satisfactory Survey】
+L46:     * 【40†Other Resources】
+L47: 
+L48: ×
+L49: 
+L50: [Input] [Input]
+L51: 
+L52: Search..
+L53: 
+L54: 【41†Image】
+L55: ## THE RIGHT TO OBJECT
+L56: 
+L57: As a data subject, you shall have the right to object to the processing of your personal data where such processing is based on consent or legitimate interest.
+L58: #### When I can object to the processing of my personal data?
+L59:   * If there is any significant change or amendment to the information provided to you in a consent form, privacy notice, or similar communication, you should be notified and given an opportunity to object and/or withdraw consent, if consent was previously given for such personal data processing
+L60:   * You can also object to the processing of your personal data for:
+L61:     * direct marketing
+L62:     * profiling, or
+L63:     * in cases of automated processing where your personal data will, or is likely to, be made as the sole basis for any decision that significantly affects or will affect you.
+L64: #### What happens when I object to the processing of my personal data by the PIC?
+L65: 
+L66: If you object to the processing of your personal data, the PIC shall cease the processing of personal data and comply with the objection, unless the processing falls under any other allowable instances pursuant to in Sections 12 or 13, other than consent and legitimate interest.
+L67: 
+L68: communicate and inform you of said lawful basis or compelling reason to continue processing.
+L69: 
+L70: ### 【42†RIGHT TO RECTIFY】
+L71: 
+L72: 【43†Image】
+L73: ###### REPUBLIC OF THE PHILIPPINES
+L74: 
+L75: All content is in the public domain unless otherwise stated.
+L76: 
+L77: ###### ABOUT GOVPH
+L78: 
+L79: Learn more about the Philippine government, its structure, how government works and the officials behind it.
+L80: 
+L81: 【44†GOV.PH†www.gov.ph】
+L82: 【45†Open Data Portal†www.gov.ph】
+L83: 【46†Official Gazette†www.officialgazette.gov.ph】
+L84: ###### GOVERNMENT LINKS
+L85: 
+L86: 【47†Department of Information and Communications Technology†dict.gov.ph】
+L87: 【48†Office of the President†president.gov.ph】
+L88: 【49†Office of the Vice President†ovp.gov.ph】
+L89: 【50†Senate of the Philippines†www.senate.gov.ph】
+L90: 【51†House of Representatives†www.congress.gov.ph】
+L91: 【52†Supreme Court†sc.judiciary.gov.ph】
+L92: 【53†Court of Appeals†ca.judiciary.gov.ph】
+L93: 【54†Sandiganbayan†sb.judiciary.gov.ph】
+L94: 
+L95: ###### 【55†NPC PRIVACY NOTICE】
+L96: 
+L97: 【56†CONTACT US】
+L98: 
+L99: 【57†[email protected]】
+--------------------------------------------------------------------------------
+Direito dos Titulares (https://www.gov.br/anpd/pt-br/assuntos/titular-de-dados/direito-dos-titulares)
+citeturn52view5 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://www.gov.br/anpd/pt-br/assuntos/titular-de-dados/direito-dos-titulares","lineno":null}); Total lines: 47
+L0: 【0†Ir para o conteúdo】【1†Ir para a navegação】【2†Ir para a busca】【3†Ir para o rodapé】
+L1: # Direito dos Titulares
+L2: 
+L3: 【4†Image】
+L4: 
+L5: Titular, conheça seus direitos
+L6:   * Informação -  A lei estabelece o direito do titular de dados à informação, ou seja, o direito de ser informado sobre como o tratamento de dados ocorrerá.
+L7:   * Confirmação- O titular também tem direito à confirmação sobre a existência de um tratamento de seus dados por um controlador, e quando se confirmar o tratamento, ele terá o livre acesso aos seus próprios dados pessoais. Tanto a confirmação quanto o acesso aos dados pessoais pelo titular devem ser providenciados imediatamente pelo controlador, e para pedidos que envolvam a origem dos dados, a inexistência de registro, os critérios utilizados e a finalidade devem ser atendidos em até 15 dias.
+L8:   * Correção de Dados Pessoais-  O titular possui o direito à correção de seus dados pessoais que estejam incorretos. Esse direito de correção compreende a possibilidade de atualização dos dados e, quando necessário, até mesmo a inserção de novos dados ao tratamento.
+L9:   * Bloqueio, Exclusão e Portabilidade - Sempre que dados forem tratados em desconformidade com a lei ou seu tratamento não for necessário, cabe ao titular a possibilidade de pedir a sua anonimização, o seu bloqueio ou mesmo a sua exclusão. Ainda, cabe ao titular o direito de solicitar a sua portabilidade a outro controlador para o qual deseje migrar a operação de tratamento.
+L10:   * Eliminação -  Para os tratamentos de dados pessoais que possuem o consentimento como base legal, tem o titular o direito de solicitar a sua eliminação exceto nas hipóteses previstas no art. 16 da LGPD.
+L11:   * Revogação do consentimento - O titular poderá revogar o consentimento que forneceu ao tratamento de seus dados a qualquer momento, sem necessidade de fundamentação, e o controlador deverá facilitar esse procedimento.
+L12:   * Solicitação de informações - O titular tem o direito de solicitar informações sobre as entidades com quem houve uso compartilhado de seus dados pessoais e sobre as consequências de não fornecer o seu consentimento para o tratamento de dados pessoais quando o pedem.
+L13: O titular pode também solicitar informações sobre a finalidade do tratamento, a sua forma e duração, identificação e informações de contato do controlador, as informações sobre o uso compartilhado de dados pelo controlador e a finalidade, responsabilidades dos agentes que realizarão o tratamento, além de qualquer outra informação que seja relevante para o tratamento específico.
+L14:   * Revisão das decisões Automatizadas - Quando dados pessoais são utilizados para decisões tomadas unicamente com base no tratamento automatizado que afetem seus interesses, como por exemplo definir o seu perfil pessoal, profissional, de consumo e de crédito ou os aspectos de sua personalidade, cabe ao titular o direito de solicitar a revisão dessas decisões para ter ciência dos critérios e parâmetros utilizados e contestá-los quando for o caso.
+L15:   * Solicitação de explicação -  É garantido o direito de solicitar explicação sobre os critérios e procedimentos adotados para a decisão automatizada.
+L16: Ainda, o titular não poderá ser cobrado pelos custos do exercício de seus direitos. Os prazos para atendimento dos seus pedidos serão estabelecidos em regulamento pela ANPD.
+L17: 
+L18: Por fim, a requisição de direitos pelo titular poderá ser realizada perante a ANPD e também perante os órgãos de defesa do consumidor sempre que o tratamento de dados ocorrer no contexto de uma relação de consumo.
+L19: ## Links de compartilhamento em redes sociais
+L20: 
+L21: Compartilhe:
+L22: 
+L23: 【5†Assuntos】
+L24: 
+L25: 【6†Notícias】【7†Deliberações do Conselho Diretor】【8†Denúncia de descumprimento da LGPD】【9†Comunicação de incidente de segurança】【10†Titular de Dados】【11†Fiscalização】【12†Regulação】【13†Assuntos Internacionais】【14†Projetos/Ações/Iniciativas】【15†Eca Digital】【16†Marco Civil da Internet】
+L26: 
+L27: 【17†Acesso à Informação】
+--------------------------------------------------------------------------------
+Guidance Notes - (https://inforegulator.org.za/guidance-notes/)
+citeturn52view6 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://inforegulator.org.za/guidance-notes/","lineno":null}); Total lines: 72
+L0: 📧 enquiries@inforegulator.org.za  📞 010 023 5200
+L1: 
+L2: 【0†eServices Portal†eservices.inforegulator.org.za】
+L3: ### Guidance note on direct marketing in terms of the Protection Of Personal Information Act of 2013 (POPIA)
+L4: 
+L5: The purpose of this Guidance Note is to guide the responsible parties on how to comply with POPIA when processing personal information of data subjects for direct marketing by means of unsolicited non-electronic communications in terms of sections 11 and unsolicited electronic communications in
+L6: terms of section 69 of POPIA.
+L7:   * Guidance Note: 【1†Guidance note on direct marketing in terms of the Protection Of Personal Information Act of 2013 (POPIA),】 03 December 2024
+L8: ### Processing of personal information of voters, and the countering of misinformation and disinformation during elections.
+L9: 
+L10: The purpose of the guidance note is to guide political parties and independent candidates in respect of the scope and applicability of the Protection of Personal Information Act, 4 of 2013 (POPIA) and measures that can be taken to comply with the provisions of POPIA, whilst ensuring the free flow of accurate and reliable information to achieve free and fair elections.
+L11:   * Guidance Note: 【2†the processing of personal information of voters, and the countering of misinformation and disinformation during elections in terms of the Protection of Personal Information Act, 4 of 2013,】 14 May 2024
+L12: ### Processing of Special information
+L13: 
+L14: The purpose of this Guidance Note is to guide responsible parties who are required to obtain authorization from the Regulator to process special personal information, as provided for in section 27(2) of POPIA.
+L15: 
+L16:   * Guidance note: 【3† the processing of Special Personal Information】, 28 June 2021
+L17:   * FORM:  【4†Application form for authorisation to process Special Personal Information 】
+L18: ### Processing of Personal Information of Children
+L19: 
+L20: The purpose of this Guidance Note is to guide responsible parties who are required to obtain authorisation from the Regulator to process personal information of children, as provided for in section 35(2) of POPIA.
+L21: 
+L22:   * Guidance Note: 【5†the processing of personal information of children】
+L23:   * FORM: 【6†Application form for authorisation to process Personal Information of Children Information】, 28 Jun 2021
+L24: ### Processing Personal Information in The Management and Containment of COVID-19 Pandemic
+L25: 
+L26:   * Guidance Note: 【7†the processing of personal information in the management and containment of Covid-19 Pandemic in terms of the Protection of Personal Information Act 4 Of 2013 (POPIA),】 03 Apr 2020
+L27: ### Processing of Personal Information of a Voter by a Political Party
+L28: 
+L29: The purpose of the document is to guide political parties with regards to the scope and applicability of the Protection of Personal Information Act, 4 of 2013 (POPIA) in relation to political parties.
+L30: 
+L31:   * Guidance Note: 【8†Processing of Personal Information of a Voter by a Political Party in terms of the Protection of Personal Information Act, 4 of 2013,】 28 Jan 2019
+L32: 
+L33: Close
+L34: #### Privacy Overview
+L35: This website uses cookies to improve your experience while you navigate through the website. Out of these, the cookies that are categorized as necessary are stored on your browser as they are essential for the working of basic functionalities of the website. We also use third-party cookies that help us analyze and understand how you use this website. These cookies will be stored in your browser only with your consent. You also have the option to opt-out of these cookies.
+L36: But opting out of some of these cookies may affect your browsing experience.
+L37: Necessary
+L38: 
+L39: [Input] Necessary
+L40: 
+L41: Always Enabled
+L42: Necessary cookies are absolutely essential for the website to function properly. These cookies ensure basic functionalities and security features of the website, anonymously.
+L43: Cookie  | Duration  | Description
+L44: --- | --- | ---
+L45: cookielawinfo-checkbox-analytics  | 11 months  | This cookie is set by GDPR Cookie Consent plugin. The cookie is used to store the user consent for the cookies in the category "Analytics".
+

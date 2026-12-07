@@ -1,0 +1,69 @@
+acks_late,autoretry_for,default_retry_delay,file_path,idempotency_verified,line,max_retries,name,tenant_context_verified
+False,(),180,apps/api/app/modules/calendar/workers/calendar_tasks.py,UNKNOWN,43,3,app.modules.calendar.workers.calendar_tasks.cleanup_expired_holds_task,UNKNOWN
+False,(),180,apps/api/app/modules/calendar/workers/calendar_tasks.py,UNKNOWN,111,3,app.modules.calendar.workers.calendar_tasks.evaluate_no_show_risk_task,UNKNOWN
+False,(),180,apps/api/app/modules/calendar/workers/calendar_tasks.py,UNKNOWN,97,3,app.modules.calendar.workers.calendar_tasks.generate_meeting_prep_brief_task,UNKNOWN
+False,(),180,apps/api/app/modules/calendar/workers/calendar_tasks.py,UNKNOWN,29,3,app.modules.calendar.workers.calendar_tasks.process_due_reminders_task,UNKNOWN
+False,(),180,apps/api/app/modules/calendar/workers/calendar_tasks.py,UNKNOWN,68,3,app.modules.calendar.workers.calendar_tasks.reconcile_calendar_conflicts_task,UNKNOWN
+False,(),60,apps/api/app/modules/crm_intelligence/workers/intelligence_tasks.py,UNKNOWN,77,3,app.modules.crm_intelligence.workers.intelligence_tasks.calculate_agent_workload_task,UNKNOWN
+False,(),180,apps/api/app/modules/crm_intelligence/workers/intelligence_tasks.py,UNKNOWN,94,3,app.modules.crm_intelligence.workers.intelligence_tasks.detect_crm_anomalies_task,UNKNOWN
+False,(),60,apps/api/app/modules/crm_intelligence/workers/intelligence_tasks.py,UNKNOWN,25,3,app.modules.crm_intelligence.workers.intelligence_tasks.evaluate_lead_health_and_decay_task,UNKNOWN
+False,(),120,apps/api/app/modules/crm_intelligence/workers/intelligence_tasks.py,UNKNOWN,60,3,app.modules.crm_intelligence.workers.intelligence_tasks.evaluate_pipeline_stagnation_task,UNKNOWN
+False,(),300,apps/api/app/modules/crm_intelligence/workers/intelligence_tasks.py,UNKNOWN,111,3,app.modules.crm_intelligence.workers.intelligence_tasks.generate_daily_briefs_task,UNKNOWN
+False,(),30,apps/api/app/modules/crm_intelligence/workers/intelligence_tasks.py,UNKNOWN,43,3,app.modules.crm_intelligence.workers.intelligence_tasks.monitor_sla_breaches_task,UNKNOWN
+False,"(<class 'Exception'>,)",30,UNKNOWN,UNKNOWN,0,3,app.modules.intelligence.tasks.generate_actionable_insights_task,UNKNOWN
+False,"(<class 'Exception'>,)",60,UNKNOWN,UNKNOWN,0,3,app.modules.intelligence.tasks.generate_intelligence_snapshot_task,UNKNOWN
+False,"(<class 'Exception'>,)",30,UNKNOWN,UNKNOWN,0,3,app.modules.intelligence.tasks.scan_data_quality_task,UNKNOWN
+False,(),30,apps/api/app/modules/knowledge/workers/knowledge_tasks.py,UNKNOWN,495,3,app.modules.knowledge.workers.knowledge_tasks.chunk_document_task,UNKNOWN
+False,(),30,apps/api/app/modules/knowledge/workers/knowledge_tasks.py,UNKNOWN,851,3,app.modules.knowledge.workers.knowledge_tasks.delete_document_knowledge,UNKNOWN
+False,(),180,apps/api/app/modules/knowledge/workers/knowledge_tasks.py,UNKNOWN,1005,3,app.modules.knowledge.workers.knowledge_tasks.expire_stale_knowledge,UNKNOWN
+False,(),30,apps/api/app/modules/knowledge/workers/knowledge_tasks.py,UNKNOWN,363,3,app.modules.knowledge.workers.knowledge_tasks.extract_facts,UNKNOWN
+False,(),30,apps/api/app/modules/knowledge/workers/knowledge_tasks.py,UNKNOWN,620,3,app.modules.knowledge.workers.knowledge_tasks.generate_embeddings,UNKNOWN
+False,(),30,apps/api/app/modules/knowledge/workers/knowledge_tasks.py,UNKNOWN,698,3,app.modules.knowledge.workers.knowledge_tasks.index_document,UNKNOWN
+False,(),30,apps/api/app/modules/knowledge/workers/knowledge_tasks.py,UNKNOWN,87,3,app.modules.knowledge.workers.knowledge_tasks.process_document,UNKNOWN
+False,(),30,apps/api/app/modules/knowledge/workers/knowledge_tasks.py,UNKNOWN,796,3,app.modules.knowledge.workers.knowledge_tasks.reindex_document,UNKNOWN
+False,(),30,apps/api/app/modules/knowledge/workers/knowledge_tasks.py,UNKNOWN,1052,3,app.modules.knowledge.workers.knowledge_tasks.run_evaluation,UNKNOWN
+False,(),30,apps/api/app/modules/knowledge/workers/knowledge_tasks.py,UNKNOWN,267,3,app.modules.knowledge.workers.knowledge_tasks.run_ocr,UNKNOWN
+False,(),180,apps/api/app/modules/memory/workers/memory_tasks.py,UNKNOWN,22,3,app.modules.memory.workers.memory_tasks.evaluate_memory_decay_task,UNKNOWN
+False,(),180,apps/api/app/modules/predictive/workers/predictive_tasks.py,UNKNOWN,82,3,app.modules.predictive.workers.predictive_tasks.monitor_prediction_drift,UNKNOWN
+False,(),180,apps/api/app/modules/predictive/workers/predictive_tasks.py,UNKNOWN,53,3,app.modules.predictive.workers.predictive_tasks.recalculate_pipeline_revenue_forecasts,UNKNOWN
+False,(),180,apps/api/app/modules/predictive/workers/predictive_tasks.py,UNKNOWN,24,3,app.modules.predictive.workers.predictive_tasks.refresh_active_lead_predictions,UNKNOWN
+False,(),180,apps/api/app/modules/revenue_autopilot/tasks.py,UNKNOWN,30,3,app.modules.revenue_autopilot.tasks.evaluate_revenue_opportunities_task,UNKNOWN
+False,(),180,apps/api/app/modules/revenue_autopilot/tasks.py,UNKNOWN,69,3,app.modules.revenue_autopilot.tasks.expire_stale_opportunities_task,UNKNOWN
+False,(),180,apps/api/app/modules/revenue_autopilot/tasks.py,UNKNOWN,89,3,app.modules.revenue_autopilot.tasks.process_price_change_event_task,UNKNOWN
+False,(),180,apps/api/app/modules/revenue_autopilot/tasks.py,UNKNOWN,110,3,app.modules.revenue_autopilot.tasks.process_site_visit_completed_task,UNKNOWN
+False,(),180,apps/api/app/modules/revenue_autopilot/tasks.py,UNKNOWN,50,3,app.modules.revenue_autopilot.tasks.scan_all_tenants_revenue_opportunities_task,UNKNOWN
+False,(),180,apps/api/app/modules/workflow/workers/workflow_tasks.py,UNKNOWN,37,3,app.modules.workflow.workers.workflow_tasks.dispatch_workflow_trigger_task,UNKNOWN
+False,(),180,apps/api/app/modules/workflow/workers/workflow_tasks.py,UNKNOWN,23,3,app.modules.workflow.workers.workflow_tasks.process_due_workflow_waits_task,UNKNOWN
+False,(),180,apps/api/app/tasks/followup_tasks.py,UNKNOWN,140,3,app.tasks.followup_tasks.check_and_schedule_followups,UNKNOWN
+False,(),120,apps/api/app/tasks/followup_tasks.py,UNKNOWN,201,2,app.tasks.followup_tasks.escalate_stale_lead,UNKNOWN
+False,(),60,apps/api/app/tasks/followup_tasks.py,UNKNOWN,170,2,app.tasks.followup_tasks.evaluate_followups,UNKNOWN
+False,(),60,apps/api/app/tasks/followup_tasks.py,UNKNOWN,249,3,app.tasks.followup_tasks.process_followup_rule,UNKNOWN
+False,(),180,apps/api/app/tasks/followup_tasks.py,UNKNOWN,282,3,app.tasks.followup_tasks.send_daily_briefing,UNKNOWN
+False,(),7200,apps/api/app/tasks/followup_tasks.py,UNKNOWN,131,2,app.tasks.followup_tasks.send_follow_up,UNKNOWN
+False,(),60,apps/api/app/tasks/onboarding_tasks.py,UNKNOWN,42,2,app.tasks.onboarding_tasks.calculate_activation_snapshot_task,UNKNOWN
+False,(),30,apps/api/app/tasks/onboarding_tasks.py,UNKNOWN,21,2,app.tasks.onboarding_tasks.cleanup_expired_demo_sessions_task,UNKNOWN
+False,(),15,apps/api/app/tasks/queue_workers.py,UNKNOWN,45,3,app.tasks.queue_workers.process_ai_qualification,UNKNOWN
+False,"(<class 'Exception'>,)",180,UNKNOWN,UNKNOWN,0,3,app.tasks.queue_workers.process_analytics_event,UNKNOWN
+False,"(<class 'Exception'>,)",10,UNKNOWN,UNKNOWN,0,3,app.tasks.queue_workers.process_email_dispatch,UNKNOWN
+False,"(<class 'Exception'>,)",10,UNKNOWN,UNKNOWN,0,5,app.tasks.queue_workers.process_lead_event,UNKNOWN
+False,(),10,apps/api/app/tasks/queue_workers.py,UNKNOWN,20,5,app.tasks.queue_workers.process_webhook_event,UNKNOWN
+False,(),180,apps/api/app/tasks/queue_workers.py,UNKNOWN,118,3,app.tasks.queue_workers.process_whatsapp_dispatch,UNKNOWN
+False,(),5,apps/api/app/tasks/queue_workers.py,UNKNOWN,196,3,app.tasks.queue_workers.revoke_google_oauth_token_task,UNKNOWN
+False,(),180,apps/api/app/modules/autonomous_loop/workers/loop_tasks.py,UNKNOWN,194,1,autonomous_loop.evaluate_inactive_leads,UNKNOWN
+False,(),180,apps/api/app/modules/autonomous_loop/workers/loop_tasks.py,UNKNOWN,303,2,autonomous_loop.generate_daily_pilot_snapshots,UNKNOWN
+False,(),30,apps/api/app/modules/autonomous_loop/workers/loop_tasks.py,UNKNOWN,34,3,autonomous_loop.process_sales_loop_event,UNKNOWN
+False,(),180,apps/api/app/modules/autonomous_loop/workers/loop_tasks.py,UNKNOWN,127,1,autonomous_loop.retry_failed_events,UNKNOWN
+False,(),180,UNKNOWN,UNKNOWN,0,3,celery.accumulate,UNKNOWN
+False,(),180,UNKNOWN,UNKNOWN,0,3,celery.backend_cleanup,UNKNOWN
+False,(),180,UNKNOWN,UNKNOWN,0,3,celery.chain,UNKNOWN
+False,(),180,UNKNOWN,UNKNOWN,0,3,celery.chord,UNKNOWN
+False,(),1.0,UNKNOWN,UNKNOWN,0,,celery.chord_unlock,UNKNOWN
+False,(),180,UNKNOWN,UNKNOWN,0,3,celery.chunks,UNKNOWN
+False,(),180,UNKNOWN,UNKNOWN,0,3,celery.group,UNKNOWN
+False,(),180,UNKNOWN,UNKNOWN,0,3,celery.map,UNKNOWN
+False,(),180,UNKNOWN,UNKNOWN,0,3,celery.starmap,UNKNOWN
+False,"(<class 'Exception'>,)",180,UNKNOWN,UNKNOWN,0,3,domain_events.dispatch_outbox,UNKNOWN
+False,(),180,apps/api/app/modules/follow_up/tasks.py,UNKNOWN,200,3,follow_up.dispatch_due_executions,UNKNOWN
+False,(),60,apps/api/app/modules/intelligence/tasks.py,UNKNOWN,248,2,intelligence.advance_policy_rollouts,UNKNOWN
+False,(),180,apps/api/app/modules/intelligence/tasks.py,UNKNOWN,124,3,intelligence.run_data_quality_scan,UNKNOWN
+False,(),180,apps/api/app/modules/intelligence/tasks.py,UNKNOWN,135,3,intelligence.run_nightly_learning_cycle,UNKNOWN

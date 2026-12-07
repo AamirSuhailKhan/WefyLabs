@@ -1,0 +1,143 @@
+Gemini Developer API pricing  |  Gemini API  |  Google AI for Developers (https://ai.google.dev/gemini-api/docs/pricing.md)
+citeturn40search0 [wordlim: 200] Crawled: last month; ## Gemini 3.6 Flash
+
+`gemini-3.6-flash`
+## Gemini 3.6 Flash
+
+`gemini-3.6-flash`
+
+Try it in Google AI Studio
+
+Our previous generation Flash model, balancing speed and multimodal capabilities across general agentic and everyday tasks.
+
+### Standard
+
+ | Free Tier  | Paid Tier, per 1M tokens in USD
+--- | --- | ---
+Input price  | Free of charge  | $0.75 through December 31, 2026.
+$1.50 starting January 1, 2027.
+Output price (including thinking tokens)  | Free of charge  | $3.75 through December 31, 2026.
+$7.50 starting January 1, 2027.
+Context caching price  | Free of charge  | $0.075 through December 31, 2026.
+$0.15 starting January 1, 2027.
+$0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026.
+$1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.
+Grounding with Google Search^{*}  | Not available^{**}  | 5,000 free search requests per month (shared across all Gemini 3.x models), then $14 per 1,000 requests.
+Grounding with Google Maps  | Not available^{**}  | 5,000 prompts per month (free, shared across Gemini 3), then $14 / 1,000 search queries
+--------------------------------------------------------------------------------
+Agent Platform Pricing | Google Cloud (https://cloud.google.com/model-garden/pricing)
+citeturn40search1 [wordlim: 200] Crawled: last week; Gemini 3.8 Flash*through December 31, 2026  | Input (text, image, video, audio)  | Global  | $0.375  | $0.375  | $0.0375  | $0.0375 ... * For non-global endpoints, pricing will go into effect for the Generally available Gemini 3 and later families of all Google models starting on July 1, 2026.
+ | Text output (response and reasoning)  | Global  | $3.75  | $3.75  | N/A  | N/A
+ |  | Non-global  | $4.125  | $4.125  | N/A  | N/A
+Gemini 3.6 Flash *through December 31, 2026  | Input (text, image, video, audio)  | Global  | $0.375  | $0.375  | $0.0375  | $0.0375
+ |  | Non-global  | $0.4125  | $0.4125  | $0.04125  | $0.04125
+ | Text output (response and reasoning)  | Global  | $1.875  | $1.875  | N/A  | N/A
+ |  | Non-global  | $2.0625  | $2.0625  | N/A  | N/A
+Gemini 3.6 Flash starting January 1, 2027  | Input (text, image, video, audio)  | Global  | $0.75  | $0.75  | $0.075  | $0.075
+ |  | Non-global  | $0.825  | $0.825  | $0.0825  | $0.0825
+ | Text output (response and reasoning)  | Global  | $3.75  | $3.75  | N/A  | N/A
+ |  | Non-global  | $4.125  | $4.125  | N/A  | N/A
+Gemini 3 Flash Preview  | Input (text, image, video)  | Global  | $0.25  | $0.25  | N/A  | N/A
+ | Input (audio)  | Global  | $0.50  | $0.50  | N/A  | N/A
+ | Text output (response and reasoning)  | Global  | $1.50  | $1.50  | N/A  | N/A
+Gemini 3.5 Flash  | Input (text, image, video, audio)  | Global (Batch)  | $0.75  | $0.75  | $0.075  | $0.075
+ |  | Global (Flex)  | $0.75  | $0.75  | $0.075  | $0.075
+ |  | Non-global^{*}  | $0.825  | $0.825  | $0.0825  | $0.0825
+ | Text output (response and reasoning)  | Global  | $4.50  | $4.50  | N/A  | N/A
+ |  | Non-global^{*}  | $4.95  | $4.95  | N/A  | N/A
+Gemini 3.5 Flash-Lite  | Input (text, image, video, audio)  | Global  | $0.15  | $0.15  | $0.015  | $0.015
+ |  | Non-global^{*}  | $0.165  | $0.165  | $0.0165  | $0.0165
+ | Text output (response and reasoning)  | Global  | $1.25  | $1.25  | N/A  | N/A
+ |  | Non-global^{*}  | $1.375  | $1.375  | N/A  | N/A
+Gemini 3.1 Flash-Lite  | Input (text, image, video)  | Global  | $0.125  | $0.125  | $0.0125  | $0.0125
+ |  | Non-global^{*}  | $0.1375  | $0.1375  | $0.01375  | $0.01375
+ | Input (audio)  | Global  | $0.25  | $0.25  | $0.025  | $0.025
+ |  | Non-global^{*}  | $0.275  | $0.275  | $0.0275  | $0.0275
+ | Text output (response and reasoning)  | Global  | $0.75  | $0.75  | N/A  | N/A
+ |  | Non-global^{*}  | $0.825  | $0.825  | N/A  | N/A
+
+--------------------------------------------------------------------------------
+Agent Platform Pricing | Google Cloud (https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing?trk=public_post_comment-text)
+citeturn40search2 [wordlim: 200] Crawled: last month; Gemini 3.6 Flash *through December 31, 2026  | Input (text, image, video, audio)  | Global  | $1.35  | $1.35  | $0.135  | $0.135
+ |  | Non-global  | $2.97  | $2.97  | $0.297  | $0.297
+ | Text output (response and reasoning)  | Global  | $13.50  | $13.50  | N/A  | N/A
+ |  | Non-global  | $14.85  | $14.85  | N/A  | N/A
+Gemini 3.6 Flash *through December 31, 2026  | Input (text, image, video, audio)  | Global  | $1.35  | $1.35  | $0.135  | $0.135
+ |  | Non-global  | $1.485  | $1.485  | $0.1485  | $0.1485
+ | Text output (response and reasoning)  | Global  | $6.75  | $6.75  | N/A  | N/A
+ |  | Non-global  | $7.425  | $7.425  | N/A  | N/A
+Gemini 3.6 Flash starting January 1, 2027  | Input (text, image, video, audio)  | Global  | $2.70  | $2.70  | $0.27  | $0.27
+ |  | Non-global  | $2.97  | $2.97  | $0.297  | $0.297
+ | Text output (response and reasoning)  | Global  | $13.50  | $13.50  | N/A  | N/A
+ |  | Non-global  | $14.85  | $14.85  | N/A  | N/A
+Gemini 3 Flash Preview  | Input (text, image, video)  | Global  | $0.90  | $0.90  | $0.09  | $0.09
+ | Input (audio)  | Global  | $1.80  | $1.80  | $0.18  | $0.18
+ | Text output (response and reasoning)
+--------------------------------------------------------------------------------
+Agent Platform Pricing | Google Cloud (https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing?authuser=3)
+citeturn40search3 [wordlim: 200] Crawled: last month; Gemini 3.8 Flash, Gemini 3.7 Flash, Gemini 3.6 Flash, and CodeMender using these models are offered with introductory pricing of $0.75 / $3.75 per 1M tokens input / output through December 31, 2026. ... Gemini 3.5 Flash  | Price per 1M input tokens
+Gemini 3.6 Flash *through December 31, 2026  | Input (text, image, video, audio)  | Global  | $0.75  | $0.75  | $0.075  | $0.075
+ |  | Non-global  | $0.825  | $0.825  | $0.0825  | $0.0825
+ | Text output (response and reasoning)  | Global  | $3.75  | $3.75  | N/A  | N/A
+ |  | Non-global  | $4.125  | $4.125  | N/A  | N/A
+Gemini 3.6 Flash starting January 1, 2027  | Input (text, image, video, audio)  | Global  | $1.50  | $1.50  | $0.15  | $0.15
+ |  | Non-global  | $1.65  | $1.65  | $0.165  | $0.165
+ | Text output (response and reasoning)  | Global  | $7.50  | $7.50  | N/A  | N/A
+ |  | Non-global  | $8.25  | $8.25  | N/A  | N/A
+Gemini 3 Flash Preview  | Input (text, image, video)  | Global  | $0.50  | $0.50  | $0.05  | $0.05
+ | Input (audio)  | Global  | $1.00  | $1.00  | $0.10  | $0.10
+Gemini 3.5 Flash  | Input (text, image, video, audio)  | Global  | $1.50  | $1.50  | $0.15  | $0.15
+ |  | Non-global^{*}
+ | $1.65  | $1.65  | $0.165  | $0.165
+ | Text output (response and reasoning)  | Global  | $9.00  | $9.00  | N/A  | N/A
+--------------------------------------------------------------------------------
+Gemini 3.6 Flash  |  Gemini Enterprise Agent Platform  |  Google Cloud Documentation (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-6-flash)
+citeturn40search4 [wordlim: 200] Published: 3 months ago; Crawled: today; Try in Agent Studio Deploy example app Developer guide Pricing ... Model ID  | `gemini-3.6-flash`
+--------------------------------------------------------------------------------
+Gemini 3.6 Flash  |  Gemini API  |  Google AI for Developers (https://ai.google.dev/gemini-api/docs/models/gemini-3.6-flash?hl=en)
+citeturn40search5 [wordlim: 200] Crawled: 3 months ago; id_card Model code  | `gemini-3.6-flash`
+--------------------------------------------------------------------------------
+What's new in Gemini 3.8 Flash  |  Gemini API  |  Google AI for Developers (https://ai.google.dev/gemini-api/docs/latest-model)
+citeturn40search6 [wordlim: 200] Crawled: last month; Take advantage of introductory pricing across Google AI Studio and Gemini Enterprise Agent Platform through December 31, 2026 for Gemini 3.8 Flash, Gemini 3.7 Flash, and Gemini 3.6 Flash.
+--------------------------------------------------------------------------------
+Developer's guide to Gemini 3.6 Flash  |  Gemini Enterprise Agent Platform  |  Google Cloud Documentation (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/guides/gemini-3-6-flash)
+citeturn40search7 [wordlim: 200] Crawled: yesterday; Gemini 3.6 Flash is a high-speed, cost-effective powerhouse model in the Gemini 3 family. ... It offers near-Pro level capabilities at Flash speed and pricing.
+--------------------------------------------------------------------------------
+Agent Platform Pricing | Google Cloud (https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing?hl=lv)
+citeturn40search8 [wordlim: 200] Crawled: last month; Gemini 3.7 Flash *through December 31, 2026  | Input (text, image, video, audio)  | Global  | $0.75  | $0.75  | $0.075  | $0.075
+--------------------------------------------------------------------------------
+Preços da API Gemini Developer  |  Gemini API  |  Google AI for Developers (https://ai.google.dev/gemini-api/docs/pricing?hl=pt-br)
+citeturn40search9 [wordlim: 200] Published: last month; Crawled: last month; ## Gemini 3.6 Flash
+--------------------------------------------------------------------------------
+Precios de la API de Gemini Developer  |  Gemini API  |  Google AI for Developers (https://ai.google.dev/gemini-api/docs/pricing?hl=es)
+citeturn40search10 [wordlim: 200] Crawled: last month; ## Gemini 3.6 Flash
+--------------------------------------------------------------------------------
+Flex inference  |  Gemini API  |  Google AI for Developers (https://ai.google.dev/gemini-api/docs/flex-inference?generate-content=true)
+citeturn40search11 [wordlim: 200] Crawled: 2 months ago; ## Pricing ... Gemini 3.6 Flash  | ✔️
+--------------------------------------------------------------------------------
+Payment Gateway Charges - Simple & Transparent Pricing (https://razorpay.com/pricing/)
+citeturn40view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: find({"ref_id":"turn39view1","pattern":"2%"}); Total lines: 622
+L398: ## FAQs
+L399: 
+L400: What are payment processing charges?
+L401: 
+L402: ### What are payment processing charges?
+L403: 
+L404: Payment gateway charges refer to the cost which is charged to facilitate online payment via the payment gateway (ex: Razorpay) on the website or app.
+L405: Payment gateway charges are calculated as a percentage of an online payment amount and vary according to the type of online payment methods used by the customer.
+L406: 
+L407: What does Razorpay's 2% + GST pricing include?
+L408: ### What does Razorpay's 2% + GST pricing include?
+L409: Razorpay's pricing reflects the true cost of reliable, scalable payment infrastructure—not just transaction processing. The rate is designed to maximise realised revenue while keeping pricing predictable and transparent.
+L410: The 2% fee includes:
+L411: • High payment reliability built for scale, with high success rates
+L412: • Intelligent routing and retries to reduce failed transactions
+L413: • Strong uptime and platform stability
+L414: • No setup fees, annual maintenance charges, or hidden costs
+L417: ### Does Razorpay charge Annual Maintenance Charges (AMC) or setup fees?
+L418: 
+L419: There are zero setup fees and zero Annual Maintenance Charges (AMC). The commercial model is strictly pay-as-you-go, you pay only the 2% transaction fee on successful payments. Unlike legacy providers that mandate upfront capital or fixed annual maintenance fees (ranges between ₹4,999 - ₹9,999), this Razorpay's pricing ensures costs remain proportional to transaction volume, preventing liability during lean periods.
+--------------------------------------------------------------------------------
+Pricing | Render (https://render.com/pricing)
+citeturn40view1 [wordlim: 200] Crawled: today; Content type: text/html; Source: find({"ref_id":"turn39view2","pattern":"Starter"}); Total lines: 177
+No matching text found for "Starter"

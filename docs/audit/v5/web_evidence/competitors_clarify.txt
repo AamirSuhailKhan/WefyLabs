@@ -1,0 +1,455 @@
+Real Estate & Construction ERP India — Farvision (https://farvisionerp.com/)
+citeturn32view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://farvisionerp.com/","lineno":null}); Total lines: 612
+L0: 【0†Image†www.facebook.com】 【1†Image†px.ads.linkedin.com】
+L1: 
+L2: Mumbai · Delhi · Bengaluru · Pune · Kolkata
+L3: 
+L4: +91 8420735330 【2†Login →】
+L5: 
+L6: [Button: India] [Button: GCC]
+L7: 
+L8: 【3†Book a demo】
+L9: 
+L10: Industries
+L11: 
+L12: Build & Sell
+L13: 
+L14: 【4†01 Real Estate Developers】 【5†02 Contractors】 【6†03 Manufacturing】
+L15: 
+L16: Manage & Operate
+L17: 
+L18: 【7†04 Leasing Management】 【8†05 Community Managers】 【9†06 Facility Managers (CAFM)】
+L19: 
+L20: Modules
+L21: 
+L22: Core ERP
+L23: 
+L24: 【10†Financials】 【11†Materials & P2P】 【12†Engineering】 【13†CRM】 【14†HRMS & Payroll】
+L25: 
+L26: Sales & Care
+L27: 【15†Sales Force Automation】 【16†Customer Care】 【17†Customer Support】 【18†Property Management】
+L28: 
+L29: Compliance — India
+L30: 
+L31: 【19†GST Portal】 【19†TDS / 26QB】 【10†RERA & SRA】 【20†VAT (FTA)】 【20†Corporate Tax】 【14†WPS & EOSB】
+L32: 
+L33: 【21†Journeys】 【22†Why Farvision】 【23†AI】 【24†Tech】 【25†Apps & portals】 【26†Customers】 【27†Resources】
+L34: 
+L35: Built for Indian real estate & construction
+L36: # The ERP construction
+L37: actually runs on.
+L38: 
+L39: From plot acquisition to possession — and from leasehold to leak repair. The construction-grade ERP trusted by 900+ developers, contractors, property & FM operators across 30+ Indian cities. Purpose-built for real estate, where horizontal ERPs are not.
+L40: 
+L41: 【28†Book a 30-min demo】 【29†Download brochure】 ✓ RERA-ready ✓ GST & e-invoicing
+L42: 
+L43: 900^{+} Real estate & construction firms running on Farvision in India
+L44: ₹ 2.4^{L Cr} Project value managed annually across customer base
+L45: 
+L46: 28^{yrs} Domain depth — built since 1996, the year RERA was barely a whisper
+L47: 
+L48: Six verticals, one platform
+L49: ## Pick the vertical.
+L50: We've already mapped the workflow.
+L51: 
+L52: Farvision is not a generic ERP we re-skinned for construction. It was built, ground up, for the six industries inside the construction value chain — each with its own version of finance, materials, sales and operations.
+L53: 
+L54: 01 / Build & Sell
+L55: ### Real Estate Developers
+L56: 
+L57: Land bank to handover. Liaison, legal, sales, customer care, finance, materials and engineering — connected end-to-end.
+L58: 
+L59: Financials Sales & CRM Materials Engineering HRMS BD & Land Bank RERA DLD / Oqood
+L60: 
+L61: 02 / Build for Others
+L62: 
+L63: ### Contractors
+L64: 
+L65: Tender to client bill, with sub-contractor billing, equipment maintenance and progressive payment certification — all auditable.
+L66: 
+L67: Tendering Client Billing Sub-contractor Asset & Equipment Materials Financials
+L68: 
+L69: 03 / Operate
+L70: ### Property Managers
+L71: 
+L72: Leasing operations for commercial & residential portfolios. Lease abstraction, rent escalation, CAM, tenant portal.
+L73: 
+L74: Leasing Mgmt Tenant Portal Financials HRMS Ejari
+L75: 
+L76: 04 / Operate
+L77: 
+L78: ### Community Managers
+L79: 
+L80: Society / community operations — billing, maintenance, complaints, visitors, polls, society books and audit.
+L81: 
+L82: Community Mgmt Resident App Visitor Mgmt Materials Financials
+L83: 
+L84: 05 / Operate
+--------------------------------------------------------------------------------
+Freshsales Pricing & Plans | Freshworks (https://www.freshworks.com/crm/pricing/)
+citeturn32view1 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://www.freshworks.com/crm/pricing/","lineno":null}); Total lines: 222
+L0: 【0†Skip to main content】
+L1: 
+L2:   * Products
+L3: 
+L4:   * AI Platform
+L5: 
+L6:   * Resources
+L7: 
+L8:   * 【1†Pricing】
+L9: 
+L10: * 【2†Start for free†freshworks.com】
+L11: 
+L12: 【3†Get a demo】
+L13: 
+L14:   * Products
+L15: 
+L16:   * 【4†AI Platform】
+L17:   * Resources
+L18: 
+L19:   * 【3†Demo】
+L20:   * 【1†Pricing】
+L21:   * 【5†Try it free】
+L22: 
+L23: 【6†Image†px.ads.linkedin.com】
+L24: 
+L25: 【7†Image†dam.freshworks.com】
+L26: 
+L27: # Plans for
+L28: 
+L29: Freshsales
+L30: 
+L31: Save 20%[Button: Annually][Button: Monthly]
+L32: 
+L33: $9/user/month, billed annually For startups and SMBs
+L34: ### Growth
+L35: 
+L36: Built for teams that want:
+L37: 
+L38:   * Kanban view
+L39: 
+L40:   * Contact lifecycle stages
+L41: 
+L42:   * Chat, Email, and phone
+L43: 
+L44:   * Email templates
+L45: 
+L46:   * Custom fields
+L47: 
+L48:   * Basic workflows
+L49: 
+L50: Available add-ons
+L51: 
+L52:   * Branded documents $19/user/month
+L53: 
+L54:   * Freddy AI Agent $49/100 sessions
+L55: 
+L56: 【8†Try it Free】
+L57: 
+L58: $39/user/month, billed annually For growing and mid-sized businesses
+L59: ### Pro
+L60: 
+L61: Everything in Growth, plus:
+L62: 
+L63:   * Contact scoring
+L64: 
+L65:   * Deal insights
+L66: 
+L67:   * Custom sales activities
+L68: 
+L69:   * Custom fields
+L70: 
+L71:   * Territory management
+L72: 
+L73:   * Sales sequences
+L74: 
+L75: Available add-ons
+L76: 
+L77:   * Branded documents $19/user/month
+L78: 
+L79:   * Freddy AI Agent $49/100 sessions
+L80: 
+L81: 【9†Try it Free】
+L82: 
+L83: $59/user/month, billed annually For mid to large-sized businesses
+L84: ### Enterprise
+L85: 
+L86: Everything in Pro, plus:
+L87: 
+L88:   * Forecasting insights
+L89: 
+L90:   * Field-level permissions
+L91: 
+L92:   * Custom modules
+L93: 
+L94:   * Sandbox
+L95: 
+L96:   * Audit logs
+L97: 
+L98: Available add-ons
+L99: 
+L100:   * Branded documents $19/user/month
+L101: 
+L102:   * Freddy AI Agent $49/100 sessions
+L103: 
+L104: 【10†Try it Free】
+L105: ## Trusted by 74,000+ Businesses Worldwide
+L106: 
+L107: 【11†Image: Texas A&M Logo†dam.freshworks.com】
+L108: 
+L109: 【12†Image: Databricks Logo †dam.freshworks.com】
+L110: 
+L111: 【13†Image: Elsevier Logo†dam.freshworks.com】
+L112: 
+L113: 【14†Image: Carrefour Logo†dam.freshworks.com】
+L114: 
+L115: 【15†Image: Ringcentral Logo†dam.freshworks.com】
+L116: 
+L117: 【16†Image: McLaren Logo†dam.freshworks.com】
+L118: 
+L119: 【17†Image: NHS Logo†dam.freshworks.com】
+L120: 
+L121: 【18†Image: TaylorMade Logo†dam.freshworks.com】
+L122: 
+L123: 【11†Image: Texas A&M Logo†dam.freshworks.com】
+L124: 
+L125: 【12†Image: Databricks Logo †dam.freshworks.com】
+L126: 【13†Image: Elsevier Logo†dam.freshworks.com】
+L127: 
+L128: 【14†Image: Carrefour Logo†dam.freshworks.com】
+L129: 
+L130: 【15†Image: Ringcentral Logo†dam.freshworks.com】
+L131: 
+L132: 【16†Image: McLaren Logo†dam.freshworks.com】
+L133: 
+L134: 【17†Image: NHS Logo†dam.freshworks.com】
+L135: 
+L136: 【18†Image: TaylorMade Logo†dam.freshworks.com】
+L137: 
+L138: 【11†Image: Texas A&M Logo†dam.freshworks.com】
+L139: 
+L140: 【12†Image: Databricks Logo †dam.freshworks.com】
+L141: ## Frequently Asked Questions
+L142: 
+L143: How does the 21-day trial work?
+L144: 
+L145: When you sign up, you instantly get access to the fully-loaded CRM for 21 days. We will email you when your trial expires. You can then select a plan and pay by credit card to continue using the product. If you choose not to continue, your account will be suspended.
+L146: 
+L147: Is my data safe?
+--------------------------------------------------------------------------------
+HighLevel Pricing (https://www.gohighlevel.com/pricing)
+citeturn32view2 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://www.gohighlevel.com/pricing","lineno":50}); Total lines: 418
+L1: # Enterprise Plan
+L2: 
+L3:   * Dedicated Customer Success Manager and Account Manager
+L4: 
+L5:   * Custom development opportunities
+L6: 
+L7:   * Dedicated slack channel
+L8: 
+L9:   * Premium Support included with purchase
+L10: 
+L11:   * Increase API Limit by request
+L12: 
+L13:   * Dedicated Customer Success
+L14: 
+L15:   * Manager and Account Manager
+L16: 
+L17:   * Custom development opportunities
+L18: 
+L19:   * Dedicated slack channel
+L20: 
+L21:   * Premium Support included with purchase
+L22: 
+L23:   * Increase API Limit by request
+L24: 
+L25:   * Quarterly Business Reviews
+L26: 
+L27:   * Enterprise reporting
+L28:   * White Label Mobile App included in purchase
+L29: 
+L30:   * HIPAA compliance included in purchase
+L31: 
+L32:   * Full feature set of HighLevel highest available platform subscription plan
+L33: 
+L34:   * Quarterly Business Reviews
+L35: 
+L36:   * Enterprise reporting
+L37: 
+L38:   * White Label Mobile App included in purchase
+L39: 
+L40:   * HIPAA compliance included in purchase
+L41: 
+L42:   * Full feature set of HighLevel highest available platform subscription plan
+L43: 
+L44: 【0†Learn More About Enterprise Plan†api.leadconnectorhq.com】
+L45: 【1†Image: HighLevel†images.leadconnectorhq.com】
+L46: 
+L47:   * 【2†Login to App†app.gohighlevel.com】
+L48: # Start with a FREE 14-day trial on any plan below!
+L49: 
+L50: Unlimited contacts, unlimited Users. Scale your business without a tax on growth.
+L51: 
+L52: 【3†Monthly】
+L53: 
+L54: 【3†Save with annual】
+L55: 
+L56: Starter
+L57: 
+L58: ## $97 /Month
+L59: 
+L60: ## $970 /Year
+L61: 
+L62: For one business or a few clients
+L63: 
+L64: Chat and phone support
+L65: 
+L66: Workflow Builder
+L67: 
+L68: Campaign Builder
+L69: 
+L70: 2 way SMS
+L71: 
+L72: 2 way Email
+L73: 
+L74: App Marketplace for Agency & Sub-accounts
+L75: 
+L76: All Core Features
+L77: 
+L78: Start Your Trial
+L79: 
+L80: Experience it for 14 Days FREE
+L81: 
+L82: MOST POPULAR
+L83: 
+L84: Founder
+L85: 
+L86: ## $497 /Month
+L87: ## $2970 /Year
+L88: 
+L89: Perfect for founders, agencies, consultants, and service providers looking to scale
+L90: 
+L91: Everything in Unlimited, plus:
+L92: 
+L93: SaaS mode with unlimited reselling
+L94: 
+L95: HighLevel Partner Network Coming soon
+L96: 
+L97: Ready-made industry solutions
+L98: 
+L99: Project management
+L100: 
+L101: Meeting rooms
+L102: 
+L103: Events
+L104: 
+L105: Exclusive access to features and discounts
+L106: 
+L107: Start Your Trial
+L108: 
+L109: Experience it for 14 Days FREE
+L110: 
+L111: Unlimited
+L112: 
+L113: ## $297 /Month
+L114: ## $4970 /Year
+L115: 
+L116: For agencies managing unlimited clients
+L117: 
+L118: Everything in Starter Plan and...
+L119: 
+L120: White-label desktop app
+L121: 
+L122: Basic API access
+L123: 
+L124: Pass-through billing for usage and add-ons
+L125: 
+L126: Start Your Trial
+L127: 
+L128: Experience it for 14 Days FREE
+L129: 
+L130: Enterprise plan
+L131: 
+L132: Speak with Our Enterprise Team
+L133: 
+L134: 【4†Image†images.leadconnectorhq.com】
+L135: 
+L136: Designed for high volume businesses & agencies, our Enterprise plan is custom tailored to each business in order to maximize margins and deliver the best of what HighLevel has to offer.
+L137: View Details
+L138: 
+L139: Features
+L140: ## Core features
+L141: 
+L142:   * Conversation AI*
+L143: 
+L144:   * Voice AI*
+L145: 
+L146:   * Content AI
+L147: 
+L148:   * Funnel AI
+L149: 
+L150:   * Reviews AI*
+L151: 
+L152:   * Website & Funnel Builder
+L153: 
+L154:   * Domain Management
+L155: 
+L156:   * CRM & Pipelines
+L157: 
+L158:   * Custom Dashboards & Reporting
+L159: 
+L160:   * Email + SMS Marketing*
+L161: 
+L162:   * Inbound & outbound calling*
+L163: 
+L164:   * Unified Conversations
+L165: 
+L166:   * Social Media Management
+L167: 
+L168:   * Workflow Automation
+L169: 
+L170:   * Forms, Surveys & Quizzes
+L171: 
+L172:   * Booking Calendars
+L173: 
+L174:   * Ad Manager
+L175: 
+L176:   * Online Reputation Management
+L177: 
+L178:   * Prospecting tool
+L179: 
+L180:   * Payments & Invoicing
+L181:   * HighLevel mobile app
+L182: 
+L183:   * Courses
+L184: 
+L185:   * Communities
+L186: 
+L187:   * API Access
+L188: 
+L189:   * And more!
+L190: 
+L191: *Usage based charges apply. 【5†Click here†help.gohighlevel.com】 to learn more about general usage pricing or 【6†click here†help.gohighlevel.com】 to learn more about AI usage pricing.
+L192: ## Included Integrations
+L193: 
+L194: HighLevel is built to integrate into the tools you're already using.
+L195: 
+L196: Add-ons
+L197: ## Optional Add-ons
+L198: 
+L199: Tailor HighLevel with these optional add-ons. Enable only the capabilities you need and expand anytime as your business grows. Competitive additional charges apply for these features, most of which can be resold with your own markup in the Agency Pro plan.
+L200: 
+L201: 【7†Image†images.leadconnectorhq.com】
+L202: 
+L203: AI Employee Growth Plan
+L204: 
+L205: $50/month per sub-account
+L206: 
+L207: 【7†Image†images.leadconnectorhq.com】
+L208: 
+L209: AI Employee Unlimited Plan
+L210: 
+L211: $97/month per sub-account
+L212: 
+L213: 【8†Image†images.leadconnectorhq.com】
+

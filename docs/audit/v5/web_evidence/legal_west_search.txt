@@ -1,0 +1,95 @@
+Transparency obligations under Article 50 of the AI Act | Shaping Europe’s digital future (https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act)
+citeturn3search0 [wordlim: 200] Crawled: 3 weeks ago; Where the deployer of an AI system is a legal person under whose authority the system is used (e.g. an advertising company), the individual employees that act under the instructions and under the control of that legal person (e.g. digital animators, web designers, content creators, journalists) should not be considered as separate deployers of that system. ... The Code of Practice on Transparency of AI-generated content provides a voluntary practical tool to help providers and deployers of generative AI systems demonstrate compliance with the marking and labelling obligations under Article 50(2), (4) and (5) of the AI Act. ... A limited grace period is envisaged only for AI systems placed on the market before 2 August 2026 and only as regards the marking and detection obligation for AI-generated content (Article 50(2) of the AI Act).
+--------------------------------------------------------------------------------
+Business-to-business marketing (https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/business-to-business-marketing?n=%40)
+citeturn3search1 [wordlim: 200] Crawled: last month; It makes good business sense for you to keep a ‘do not email or text’ list of any corporate subscribers that object or opt-out of your direct marketing by electronic mail. ... If you are processing personal data when sending marketing by electronic mail to another business, you need to comply with the UK GDPR (including complying with the right to object to direct marketing). ... ☐ If we are not sure whether a business is a corporate subscriber, we ensure that we have their consent to receive our electronic mail (unless contacting previous customers about our own similar products, and we offered them an opt-out when they gave us their details).
+--------------------------------------------------------------------------------
+Guidance on direct marketing using electronic mail (https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-direct-marketing-using-electronic-mail/?trk=public_post_comment-text)
+citeturn3search2 [wordlim: 200] Crawled: last month; This allows charities to send direct marketing by electronic mail without people’s consent if certain requirements are met.
+--------------------------------------------------------------------------------
+2
+4
+8
+14
+28
+About this guidance
+What is electronic (https://ico.org.uk/media/for-organisations/guide-to-pecr/guidance-on-direct-marketing-using-electronic-mail-1-0.pdf)
+citeturn3search12 [wordlim: 200] Published: 2.1 years ago; PECR says that you can only send direct marketing by electronic mail if: ... Therefore, you can send electronic mail marketing to a corporate subscriber (eg a limited ... In general, you must have people’s consent to send them marketing by electronic mail.
+--------------------------------------------------------------------------------
+Guidelines on transparency obligations for providers and deployers of certain AI systems | Shaping Europe’s digital future (https://digital-strategy.ec.europa.eu/en/policies/guidelines-ai-transparency-obligations)
+citeturn3search3 [wordlim: 200] Crawled: 3 weeks ago; These guidelines help providers and deployers of AI systems and competent authorities in ensuring compliance with the transparency obligations under Article 50 of the AI Act. ... Article 50 of the AI Act applies from 2 August 2026.
+--------------------------------------------------------------------------------
+Guidelines on transparency obligations for providers and deployers of AI systems | Shaping Europe’s digital future (https://digital-strategy.ec.europa.eu/en/library/guidelines-transparency-obligations-providers-and-deployers-ai-systems)
+citeturn3search4 [wordlim: 200] Published: 3 months ago; Crawled: last month; 2 - Communication to the Commission - Approval of the content of the Guidelines on the implementation of the transparency obligations for certain AI systems under Article 50 of the AI Act ... The European Commission has published guidelines to assist providers and deployers of artificial intelligence (AI) systems in meeting the AI Act's transparency obligations, which start to apply on 2 August 2026.
+--------------------------------------------------------------------------------
+Electronic mail marketing (https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guide-to-pecr/electronic-and-telephone-marketing/electronic-mail-marketing/?q=service)
+citeturn3search5 [wordlim: 200] Crawled: last month; You can email or text any corporate body (a company, Scottish partnership, limited liability partnership or government body). ... If you are marketing using direct messaging via social media, the electronic mail marketing rules apply. ... If you are using personal data, you also need to comply with the Data Protection Act and the UK GDPR. ... ☐ We only send electronic mail with consent (unless contacting previous customers about our own similar products, and we offered them an opt-out when they gave us their details).
+--------------------------------------------------------------------------------
+Plan direct marketing (https://cy.ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/direct-marketing-guidance/plan-direct-marketing/)
+citeturn3search6 [wordlim: 200] Crawled: 5 days ago; So, if you want to send electronic mail marketing to corporate subscribers the PECR rules on having either consent or the ‘soft opt-ins’ (see below) don’t apply. ... You obtained the contact details – you must have obtained the contact details directly from the individual subscriber you want to send electronic mail to. ... Apart from sending electronic marketing (such as by phone, email, text etc), other direct marketing activities are not covered by the marketing provisions in PECR.
+--------------------------------------------------------------------------------
+67240 | Federal Register / Vol. 91, No. 205 / Monday, October 26, 2026 / Proposed Rules (https://www.govinfo.gov/content/pkg/FR-2026-10-26/pdf/FR-2026-10-26.pdf)
+citeturn3search13 [wordlim: 200] Published: 2 weeks ago; Smith, *Richard.Smith@fcc.gov*, Consumer and Governmental Affairs Bureau, (717) 338–2797. ... On June 30, 2026, American Bankers Association, National Consumer Law Center, and ACA International filed a joint letter expressing concerns with the Commission’s TCPA Consent Order, published at 89 FR 82518 on October 11, 2024, and proposing additional revisions to our TCPA rules. ... Because callers may now designate an exclusive, automated means by which consumers must revoke consent, we seek comment on whether they can now process revocation requests more quickly and efficiently.
+--------------------------------------------------------------------------------
+Information Commissioner’s Office (https://ico.org.uk/media/for-organisations/direct-marketing-guidance-and-resources/direct-marketing-guidance-1-0.pdf)
+citeturn3search14 [wordlim: 200] Published: 2.1 years ago; Can we use electronic mail (including emails and texts) for our direct marketing? ... want to send electronic mail marketing to corporate subscribers the PECR rules on having either consent or
+--------------------------------------------------------------------------------
+September 9, 2026 (https://docs.fcc.gov/public/attachments/DOC-424844A1.pdf)
+citeturn3search15 [wordlim: 200] Published: last month; Crawled: last month; September 9, 2026 ... - Seek comment on updating various TCPA-related rules including revisiting the timeframe for callers to honor revocation requests, requiring two-way texting functionality to allow for revocation via reply text, requiring callers to provide a method to revoke consent to all robocalls, and the treatment of affiliates. ... Any presentations or views on the subject expressed to the Commission or its staff, including by email, must be filed in CG Docket No. 02-278, which may be accessed via the Electronic Comment Filing System (https://www.fcc.gov/ecfs).
+--------------------------------------------------------------------------------
+Code of Practice on Transparency of AI-generated Content | Shaping Europe’s digital future (https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content)
+citeturn3search7 [wordlim: 200] Crawled: 2 weeks ago; These transparency obligations, applicable from 2 August 2026, complement other rules like those for high-risk AI systems or general-purpose AI models. ... Even though adherence to the code is voluntary, the transparency requirements under article 50 of the AI Act are legal obligations.
+--------------------------------------------------------------------------------
+Data protection: Consent - ASA | CAP (https://www.asa.org.uk/advice-online/data-protection-consent.html)
+citeturn3search8 [wordlim: 200] Published: 4.0 years ago; Crawled: today; It does not constitute legal advice, and marketers are encouraged to seek legal advice or consult the ICO's published resources, such as the ICO Direct Marketing guidance. ... Consent is not required if the marketing communication is sent to corporate subscribers. ... Similarly, if an ad includes a statement that by providing their contact details, consumers are automatically opted-in to receive marketing communications through electronic mail, this would not count as consent through a specific affirmative action.
+--------------------------------------------------------------------------------
+Plan direct marketing (https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/direct-marketing-guidance/plan-direct-marketing/?q=consent)
+citeturn3search9 [wordlim: 200] Crawled: last month;   * ICO Opinion on data protection and privacy expectations for online advertising proposals ... It applies if you want to send direct marketing messages by phone call, electronic mail (eg emails and texts) or use cookies and similar technologies for online advertising. ... For example, sometimes you don’t need consent under PECR to make marketing calls and send electronic mail marketing.
+--------------------------------------------------------------------------------
+FCC Delayed the Revoke-All Opt-Out Rule to January 2027, Then Replaced It | TCPA.com (https://tcpa.com/articles/fcc-delayed-the-revoke-all-opt-out-rule-to-january-2027-then-replaced-it/)
+citeturn3search10 [wordlim: 200] Published: yesterday; Crawled: today; The Federal Communications Commission (FCC) Consumer and Governmental Affairs Bureau issued an order on January 6, 2026, extending its waiver of part of the revocation of consent rule until January 31, 2027. ... On February 16, 2024, the FCC issued a Telephone Consumer Protection Act (TCPA) order on consumers' ability to revoke consent.
+--------------------------------------------------------------------------------
+Marketing and data protection in detail (https://cy.ico.org.uk/for-organisations/advice-for-small-organisations/direct-marketing-and-data-protection/marketing-and-data-protection-in-detail/)
+citeturn3search11 [wordlim: 200] Crawled: last week; If you want to send any marketing emails or texts to corporate subscribers, which include limited companies and limited liability partnerships, you don't need consent under PECR. For example, emailing a generic business email address such as [email protected] with information about your products or services would usually be considered marketing to a corporate subscriber. ... ## What counts as consent for direct marketing?
+--------------------------------------------------------------------------------
+Privacy and Electronic Communications Regulations (https://ico.org.uk/media/for-organisations/documents/2618769/direct-marketing-guidance-test-dl.pdf)
+citeturn3search16 [wordlim: 200] Published: 1.7 years ago; of direct marketing will apply. ... These rules on consent, the soft opt-in and the right to opt out ... ‘corporate subscribers’ which means companies and other ... addresses (eg firstname.lastname@org.co.uk), and individual ... by extension, emails and other forms of electronic mail).
+--------------------------------------------------------------------------------
+ICO issues updated guidance on Direct (https://service.betterregulation.com/sites/default/files/2022-11/ICO%20issues%20updated%20guidance%20on%20Direct%20Email%20Marketing.pdf)
+citeturn3search17 [wordlim: 200] Published: 1.1 years ago; marketing to corporate subscribers or individual subscribers. ... PECR states that you can only send direct marketing by electronic mail if: ... The Guidance provides detail on how to use consent to send marketing by electronic email,
+--------------------------------------------------------------------------------
+Transparency as Architecture: Structural Compliance Gaps in EU AI Act Article 50 II (https://arxiv.org/abs/2603.26983)
+citeturn3academia18 [wordlim: 200] Published: 7 months ago; Title: Transparency as Architecture: Structural Compliance Gaps in EU AI Act Article 50 II ... This requirement, entering into force in August 2026, collides with fundamental constraints of current generative AI systems.
+--------------------------------------------------------------------------------
+Opt-in to email marketing question (https://www.reddit.com/r/gdpr/comments/1awbcp6)
+citeturn3reddit19 [wordlim: 200] Published: 2.7 years ago; Crawled: 2.7 years ago; Company emails - ie generic addresses made public already by companies (but NOT sole traders etc) - would be classified as "corporate subscribers" and can be emailed without checking for consent first, but must always be given an unsubscribe option. ... If it’s a company email with a specific name or job title (eg name@company.co.uk or ceo@comoany.com) you also can email them, but you need to include an opt out link.
+--------------------------------------------------------------------------------
+Celebrating the AI Act delay? The EU AI Act's chatbot and content rules apply this week (https://www.techradar.com/pro/celebrating-the-ai-act-delay-the-eu-ai-acts-chatbot-and-content-rules-apply-this-week)
+citeturn3news21 [wordlim: 100] Published: 3 months ago; On August 2, 2026, Article 50 of the EU AI Act goes live, bringing new transparency requirements for the AI tools businesses already rely on. ... The May 2026 "Digital Omnibus" amendment formally rolled back the compliance deadlines for complex AI architectures, leading many burned-out business owners to assume the entire rulebook had been kicked down the road.
+Celebrating the AI Act delay? The EU AI Act’s chatbot and content rules apply this week
+Date: Sun Aug  2 11:00:00 2026 UTC
+
+If your business celebrated the European Union's (EU) delay of high-risk AI penalties, don't open the champagne just yet. On August 2, 2026, Article 50 of the EU AI Act goes live, bringing new transparency requirements for the AI tools businesses already rely on. While backend compliance demands have been delayed, chatbots, AI generators, and synthetic media systems are now in the spotlight.
+The AI Act delays may have dominated headlines, but Article 50 never stopped moving. The European Commission has now finalized the transparency guidelines businesses need to follow, giving regulators a clear framework to enforce consumer disclosure rules starting this weekend.
+Think the EU AI Act only targets big tech? Think again. Small or medium-sized enterprises (SMEs) serving European users are also in scope, wherever they operate. Because these deep enterprise tools require massive infrastructure overhauls and independent third-party audits, the EU simply gave businesses a longer runway until late 2027 and 2028 to prepare.
+Basic consumer transparency, however, received no free pass. The European Commission made it clear that protecting everyday users from digital deception could not be delayed. As a result, Article 50 moves forward on schedule, separate from the postponed systemic deadlines. To guide businesses through this transition, the EU has established the Code of Practice on Transparency of AI-generated Content as the benchmark for compliance.
+
+Article 50 and the four pillars of AI transparency
+
+If your business utilizes AI to interact with customers or create content, Article 50 is now part of your operating reality. The EU has broken down its transparency rules into four core pillars, aiming to remove the mystery around automated systems without slowing down innovation.
+For SMEs, the era of set-it-and-forget-it AI is firmly over. Depending on how your business uses generative tools, you are now legally required to update user interfaces, verify compliance from software vendors, or change how AI-generated content is published.
+
+AI chatbot transparency rules
+
+The first pillar is the "Human-AI Interaction" rule, and it targets the conversational bots handling your customer service, lead generation, or basic troubleshooting. Under the new guidelines, you can no longer trick a consumer into thinking they are chatting with a human employee when they are actually interacting with a large language model (LLM) script.
+Starting this week, deployers must stop hiding AI behind a human-looking interface. Crucially, users need a clear notification that they are interacting with an AI system before the conversation starts, not a disclaimer buried in a wall of legal text. For SMEs using AI customer support, that means updating chat interfaces immediately to include an undeniable "I am an AI assistant" disclaimer.
+
+Synthetic media watermarking
+
+The second pillar shifts the technical burden onto the builders of generative AI tools. If your business creates or distributes software that generates synthetic text, audio, images, or video, you must embed machine-readable digital watermarks into the assets those tools produce.
+The purpose of these markers is to help other software, like social media platforms or verification services, automatically detect that a piece of media was created by an AI. While existing providers have limited time to implement this infrastructure, any new generative AI tools launched after this week must include watermarking from day one.
+
+Labeling AI-generated content
+
+While watermarking happens behind the scenes, the third pillar requires clear labeling on the surface of the content itself. This rule specifically targets what the EU defines as deepfakes and synthetic output that could influence public understanding. If your marketing team uses AI to create realistic images, videos, or audio that could be mistaken for real people or events, you must slap a clear "AI-generated" warning label on them.
+This responsibility falls on the businesses publishing the content. 

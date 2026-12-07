@@ -1,0 +1,303 @@
+Zoho CRM Pricing and Editions - Free for 3 users (https://www.zoho.com/crm/zohocrm-pricing.html)
+citeturn34view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: find({"ref_id":"turn15view1","pattern":"₹"}); Total lines: 373
+No matching text found for "₹"--------------------------------------------------------------------------------
+CRM Pricing Plans | Affordable CRM Software Costs | Pipedrive (https://www.pipedrive.com/en/pricing)
+citeturn34view1 [wordlim: 200] Crawled: today; Content type: text/html; Source: find({"ref_id":"turn15view2","pattern":"168"}); Total lines: 320
+L0: 【0†Skip to main content】
+L1: 
+L2:   * Features
+L3: 
+L4: 【1†Pipeline management】【2†Lead management】【3†Sales automation】【4†Email sync and tracking】【5†Reporting and analytics】【6†Meeting intelligence】【7†Pipedrive MCP】【8†Pipedrive AI】【9†LeadBooster】【10†Projects】【11†Integrations and Marketplace】【12†Mobile CRM app】【13†WhatsApp Business integration】【14†Email marketing】【15†Security and permissions management】
+L5: 
+L6:   * Why Pipedrive
+L7: 【16†HubSpot】【17†Salesforce】【18†Monday.com】【19†See all comparisons】【20†Tiffany Largie】【21†AI Bees】【22†Big Dog Solar】【23†See all case studies】【24†Real estate】【25†Travel agency】【26†Information technology】【27†See all industries】【28†Contact managers】【29†Lead managers】【30†Designers】【31†See all roles】
+L8: 
+L9:   * Resources
+L10: 【32†About us】【33†Jobs】【34†Newsroom】【35†Partner】【36†Status†status.pipedrive.com】【37†Contact support†support.pipedrive.com】【38†Onboarding】【39†Knowledge base†support.pipedrive.com】【40†Blog】【41†Learn†learn.pipedrive.com】【42†CRM Hub】【43†Developers†developers.pipedrive.com】【44†Downloadable】
+L11: 
+L12:   * 【45†Contact sales】
+L13: 
+L14:   * 【46†Pricing】
+L15: 
+L16: [Input: Search Pipedrive]
+L17: 
+L18: All categories Marketplace apps Blog Knowledge Base Academy
+L19: 
+L20: All results: 0
+L21: 
+L22: No results found.
+L23: 【46†English】【47†Čeština】【48†Deutsch】【49†Eesti】【50†Español】【51†Français】【52†Magyar】【53†Bahasa Indonesia】【54†Italiano】【55†Japanese (日本語)】【56†Korean (한국어)】【57†Latviešu valoda】【58†Nederlands】【59†Norsk】【60†Polski】【61†Português (BR)】【62†Română】【63†Русский】【64†Suomi】【65†Svenska】【66†ภาษาไทย】【67†Türkçe】【68†Українська】【69†Chinese (繁體中文)】
+L24: 
+L25: 【70†Log in†app.pipedrive.com】Try it free
+L26: # Plans built to help you close more deals, faster
+L27: 
+L28: Free 14-day trial. No commitment – you can make changes anytime.
+L29: 
+L30: Billed monthly[Input]Billed annually(Save up to 42%)
+L31: 
+L32: Lite
+L33: 
+L34: Focus on selling and let meeting intelligence handle the admin
+L35: 
+L36: €14
+L37: 
+L38: One payment of € 168 per seat/year
+L39: 
+L40: Per seat per month, billed annually
+L41: 
+L42: Try it free
+L43: 
+L44: Free 14-day trial. No credit card required.
+L45: 
+L46: Key features
+L47: 
+L48: View and manage leads, deals, contacts, calendar events and more in one place.
+L49: 
+L50: Lead, calendar and pipeline management
+L51: Generate reports using text input or choose from pre-written prompts
+L52: 
+L53: AI-powered report creation
+L54: 
+L55: Easily import data from a spreadsheet or CRM. Integrate with 500+ apps, including Zapier, Zoom and Lemlist.
+L56: 
+L57: 500+ integrations
+L58: 
+L59: Get a brief before every meeting, a transcript of every call and ready-to-approve CRM updates afterward with Pipedrive Nova, our built-in meeting intelligence tool.
+L60: 
+L61: Meeting intelligence
+L62: 
+L63: New
+L64: 
+L65: See all features
+L66: 
+L67: Growth
+L68: 
+L69: Automate emails and follow-ups so you can focus on closing
+L70: 
+L71: €39
+L72: One payment of € 468 per seat/year
+L73: 
+L74: Per seat per month, billed annually
+L75: 
+L76: Try it free
+L77: 
+L78: Free 14-day trial. No credit card required.
+L79: 
+L80: Lite plan +
+L81: 
+L82: Fully sync Gmail, Outlook or your company email. Send bulk emails and track opens and link clicks in real time.
+L83: 
+L84: Full email sync with tracking
+L85: 
+L86: Automate repetitive tasks and complex workflows. Create sequences of personalized emails and follow-ups to nurture deals over time.
+L87: 
+L88: Automations and nurturing sequences
+L89: Sell and track products billed as subscriptions or installments, and anticipate revenue with built-in forecasts.
+L90: 
+L91: Subscriptions and forecast reports
+L92: 
+L93: Let customers pick a meeting time that works for you both, and view a full history of interactions in the contacts timeline.
+L94: 
+L95: Meeting scheduler and contacts timeline
+L96: 
+L97: See all features
+L98: 
+L99: MOST POPULAR
+L100: 
+L101: Premium
+L102: 
+L103: Drive success from lead to close with full-cycle sales tools
+L104: 
+L105: €59
+L106: 
+L107: One payment of € 708 per seat/year
+L108: 
+L109: Per seat per month, billed annually
+L110: 
+L111: Try it free
+L112: Free 14-day trial. No credit card required.
+L113: 
+L114: Growth plan +
+L115: 
+L116: Capture high-quality inbound and outbound leads with LeadBooster, then route them automatically to the right reps for faster follow-ups.
+L117: 
+L118: Lead generation and routing
+L119: 
+L120: Create custom scoring models tailored to your sales process and enrich company data with fields like industry, size and revenue.
+L121: 
+L122: Custom scoring and company data enrichment
+L123: Write, summarize, and reply to emails instantly with AI. Collaborate through shared team inboxes and sync multiple email accounts at once.
+L124: 
+L125: AI-powered multi-email tools
+L126: 
+L127: Send and track quotes, proposals, and contracts directly in Pipedrive with built-in e-signatures.
+L128: 
+L129: Contracts and e-signatures
+L130: Improve data quality with required and pipeline-specific fields, automate deal calculations with formula fields and build reports with custom data. Control visibility and access with flexible permissions at group and individual levels.
+L131: 
+L132: Enhanced customization for teams, reports and data fields
+L133: 
+L134: See all features
+L135: 
+L136: Ultimate
+L137: 
+L138: Optimize performance with our complete suite of capabilities
+L139: 
+L140: €79
+L141: 
+L142: One payment of € 948 per seat/year
+L143: 
+L144: Per seat per month, billed annually
+L145: 
+L146: Try it free
+L147: Free 14-day trial. No credit card required.
+L148: 
+L149: Premium plan +
+L150: 
+L151: Secure your account with alerts for suspicious account activity. Add password security requirements and IP- and time-based access restrictions.
+L152: 
+L153: Fortified account security with rules and alerts
+L154: 
+L155: Quickly enrich contact data with email and phone number info for more personalized outreach.
+L156: 
+L157: Phone and email data enrichment
+L158: 
+L159: Test setups and workflows safely in a sandbox account, without risk to your live environment.
+L160: 
+L161: Sandbox testing account
+L162: Enjoy longer phone support hours and request calls from Monday to Friday, 7:00 am to 11:00 pm (CET/CEST).
+L163: 
+L164: Extended phone support
+L165: 
+L166: Save 20% on PandaDoc and CloudTalk subscriptions, and 15% on Surfe.
+L167: 
+L168: Partnership discounts
+L169: 
+L170: See all features
+L171: ### Need help choosing the right plan?
+L172: 
+L173: Compare plans
+L174: ## Enrich your plan with more features
+L175: 
+L176: 【9†LeadBooster add-on Capture more leads Starting from €32.50 Opens in new window】
+L177: 
+L178: 【10†Projects add-on Deliver projects and reach goals faster Starting from €16 Opens in new window】
+L179: 
+L180: 【14†Campaigns add-on Send awesome email marketing campaigns Starting from €13.33 Opens in new window】
+L181: 
+L182: 【71†Web Visitors add-on See who’s browsing your site Starting from €41 Opens in new window】
+L183: 【72†Smart Docs add-on Manage all your documents in one place Starting from €32.50 Opens in new window】
+L184: ## 500+ integrations to boost workflows
+L185: 
+L186: Seamlessly integrate the apps your business relies on, or find new ones with tailored recommendations to enrich your CRM and help your business flourish.
+L187: 
+L188: 【11†Browse all apps】
+L189: 
+L190: 【73†Image†www-cms.pipedriveassets.com】
+L191: ## Already a Pipedrive user?
+L192: 
+L193: 【74†Upgrade your plan†app.pipedrive.com】
+L194: 
+L195: 【75†Image†www-cms.pipedriveassets.com】
+L196: 
+L197: 【76†Image†www-cms.pipedriveassets.com】
+L198: 
+L199: 【77†Image†www-cms.pipedriveassets.com】
+L200: 
+L201: 【78†Image†www-cms.pipedriveassets.com】
+L202: 
+L203: 【79†Image†www-cms.pipedriveassets.com】
+L204: 
+L205: 【80†Image†www-cms.pipedriveassets.com】
+L206: 
+L207: Please note that our prices are VAT exclusive. VAT will be billed to EU customers in line with the applicable rates of their member state unless a valid VAT number is provided.
+L208: 【81†Image: Capterra rating:†www-cms.pipedriveassets.com】
+L209: 
+L210: 4.5/5
+L211: 
+L212: 4.5 of 5
+L213: 
+L214: 【82†Image: G2 rating:†www-cms.pipedriveassets.com】
+L215: 
+L216: 4.2/5
+L217: 
+L218: 4.2 of 5
+L219: 
+L220: 【83†Image: Gartner rating:†www-cms.pipedriveassets.com】
+L221: 
+L222: 4.3/5
+L223: 
+L224: 4.3 of 5
+L225: 
+L226: 【84†Image: GetApp rating:†www-cms.pipedriveassets.com】
+L227: 
+L228: 4.5/5
+L229: 
+L230: 4.5 of 5
+L231: 
+L232: 【85†Image: Software Advice rating:†www-cms.pipedriveassets.com】
+L233: 
+L234: 4.5/5
+L235: 
+L236: 4.5 of 5
+L237: 
+L238: 【86†Image: SourceForge rating:†www-cms.pipedriveassets.com】
+L239: 
+L240: 4.7/5
+L241: 
+L242: 4.7 of 5
+L243: ## Trusted by over 100,000 sales teams around the world
+L244: 
+L245: You guys rock for online sales pipeline management! Thanks for making software that thinks about users above a feature list. Loving every minute.
+L246: 
+L247: 【87†Image: DK†www-cms.pipedriveassets.com】Darrell KeezerCEO, Candybox Marketing Inc.
+L248: Pipedrive has been invaluable in helping us keep our clients happy. It's a really intuitive tool that's easy to use and quick to master. Perhaps the most useful feature for us is the flexibility and level of integrations it has. It's not just our CRM, it's part of our whole sales and account management process, so the ability to talk with the other tools we use is critical.
+L249: 
+L250: 【88†Image: GT†www-cms.pipedriveassets.com】Guy ThorntonManaging Director, Picked Group Ltd
+L251: The ability to completely customize the data fields and workflow gives me a tailor made CRM. Much different than my past experiences with these types of programs! The mobile app is just as functional as the desktop version, and even has a few little extras.
+L252: 
+L253: 【89†Image: CW†www-cms.pipedriveassets.com】Chris WolpertManaging Member, Group Benefit Solutions
+L254: ## Frequently asked questions
+L255: 
+L256:   * ### What is CRM pricing and how is it determined? What factors affect CRM software cost?
+L257: 
+L258: CRM pricing refers to the cost of implementing and using 【90†customer relationship management software】. The price is determined by factors like number of users, features included in the software, integrations and level of support provided by CRM companies.
+L259: 
+L260:   * ### How much does a CRM cost on average?
+L261: CRM costs vary widely depending on the CRM company and features included. On average, the typical cost of CRM software ranges from less than a hundred to several hundred dollars per user per year, with some enterprise-level solutions costing even more. To find the best CRM software prices, research and compare CRM providers based on their pricing plans and features. Pipedrive offers different solutions at price points to match users’ requirements. Learn more on our 【91†CRM price comparison】 pages.
+L262:   * ### Can my co-workers join my free trial?
+L263: 
+L264: Yes, you can invite as many people as you want to join your Pipedrive trial. Simply click on your profile in the top right corner of your screen and select “Add more users” from the drop-down menu.
+L265: 
+L266:   * ### Will my data be safe?
+L267: 
+L268: Protecting your business data is one of our highest priorities. Learn more about our rigorous 【92†security and privacy】 standards.
+L269: 
+L270:   * ### What is an add-on?
+L271: 
+L272: Add-ons are additional Pipedrive tools that you can add to any plan.
+L273:   * ### What’s the difference between annual and monthly billing?
+L274: 
+L275: The difference is 【93†how often you pay†support.pipedrive.com】 your subscription fee. With monthly billing, you will be charged on the same day each month. With annual billing, you are charged once for the whole year.
+L276: 
+L277:   * ### Which payment methods do you accept?
+L278: There are 【94†different ways†support.pipedrive.com】 to pay for Pipedrive including major credit cards, debit cards and PayPal. Your payment options depend on the country you live in.
+L279: 
+L280:   * ### How can I contact customer support?
+L281: 
+L282: Our friendly support team is ready to help out. 【37†Here’s how to get in touch.†support.pipedrive.com】
+L283: 
+L284:   * ### What are the prices associated with CRM?
+L285: As well as the cost of the customer relationship management software itself, which differs based on pricing tier, some providers also charge users for implementation, setup, training, data migration, support and more. You may also be able to purchase credits to get access to more features or more access to the features already on your plan. Try to find a CRM that’s transparent about its pricing. Pipedrive has no hidden costs, making it an excellent choice for anyone with a fixed budget.
+L286:   * ### What does it cost to implement a CRM?
+L287: 
+--------------------------------------------------------------------------------
+Internal Error ()
+citeturn34view2 [wordlim: 200] Source: find({"ref_id":"turn20view1","pattern":"999"}); 
+Failed to fetch https://www.interakt.shop/pricing: (400) Timeout fetching--------------------------------------------------------------------------------
+Internal Error ()
+citeturn34view3 [wordlim: 200] Source: find({"ref_id":"turn17view0","pattern":"399"}); 
+Failed to fetch https://www.sierrainteractive.com/pricing/: (403) Forbidden--------------------------------------------------------------------------------
+REsimpli CRM Pricing - Get started with a 14-day free trial (https://resimpli.com/pricing/)
+citeturn34view4 [wordlim: 200] Crawled: today; Content type: text/html; Source: find({"ref_id":"turn17view2","pattern":"month"}); Total lines: 268
+No matching text found for "month"

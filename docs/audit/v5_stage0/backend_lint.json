@@ -1,0 +1,16 @@
+{
+  "command": [
+    "uv",
+    "tool",
+    "run",
+    "--from",
+    "ruff==0.17.3",
+    "ruff",
+    "check",
+    "apps/api",
+    "--statistics"
+  ],
+  "exit_code": 1,
+  "status": "FAIL",
+  "scope": "apps/api; existing Ruff config; no fixes applied"
+}

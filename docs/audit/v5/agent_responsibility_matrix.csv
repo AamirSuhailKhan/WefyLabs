@@ -1,0 +1,12 @@
+﻿agent,LLM_role,deterministic_or_human_boundary,status
+qualification,extract only; ask unknown fields,Deterministic schema/consent; no protected-trait score,PROPOSED; current modules do not prove end-to-end quality
+summary,cited authorized facts,Omit unsupported claims; human-readable source links,PROPOSED; current modules do not prove end-to-end quality
+outreach drafting,optional language draft,Never autonomously send; facts and permission rechecked,PROPOSED; current modules do not prove end-to-end quality
+matching,optional semantic retrieval,Hard budget/status/freshness/tenant constraints deterministic,PROPOSED; current modules do not prove end-to-end quality
+meeting assistance,suggest authorized slots,Deterministic locks/timezones; no fabricated confirmation,PROPOSED; current modules do not prove end-to-end quality
+no-show suggestion,describe evidence gaps,No calibrated probability until validated/calibrated,PROPOSED; current modules do not prove end-to-end quality
+manager copilot,summarize exceptions,Read-only scoped query; refuse cross-tenant data,PROPOSED; current modules do not prove end-to-end quality
+recovery,suggest reviewed next action,"Budget, cadence, opt-out, approval deterministic",PROPOSED; current modules do not prove end-to-end quality
+call QA,deferred permissioned analysis,No recording/transcription without rights,PROPOSED; current modules do not prove end-to-end quality
+dispute assistance,assemble cited source evidence,Human/contract authority decides; never invent entitlement,PROPOSED; current modules do not prove end-to-end quality
+post-visit follow-up,draft based on observed outcome,No new property/finance promise or hidden contact change,PROPOSED; current modules do not prove end-to-end quality

@@ -1,0 +1,634 @@
+Industry statistics | Council for Estate Agencies (https://www.cea.gov.sg/about-cea/newsroom-publications/industry-statistics/)
+citeturn51view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://www.cea.gov.sg/about-cea/newsroom-publications/industry-statistics/","lineno":null}); Total lines: 87
+L0: 【0†Skip to main content】
+L1: 
+L2: A Singapore Government Agency Website How to identify
+L3: 
+L4: Official website links end with .gov.sg
+L5: 
+L6: Government agencies communicate via .gov.sg websites (e.g. go.gov.sg/open). 【1†Trusted websites (opens in new tab)†www.gov.sg】
+L7: 
+L8: Secure websites use HTTPS
+L9: 
+L10: Look for a lock () or https:// as an added precaution. Share sensitive information only on official, secure websites.
+L11: 
+L12:   * Consumers
+L13:   * Real estate professionals
+L14:   * 【2†Regulatory matters】
+L15:   * e-Services
+L16:   * About CEA
+L17: # Industry statistics
+L18: 
+L19: Here are the key statistics for on real estate agency industry.
+L20: 
+L21: Last updated on 16 January 2026
+L22: 
+L23: ## Number of property agents
+L24: 
+L25: Year (as at 1 Jan)   | Number of Property Agents
+L26: 2026  | 36,816
+L27: 2025  | 36,058
+L28: 2024  | 35,251
+L29: 
+L30: ## Number of property agencies
+L31: 
+L32: Year (as at 1 Jan)   | Number of Property Agencies
+L33: 2026  | 997
+L34: 2025  | 1,046
+L35: 2024  | 1,090
+L36: ## Size of agencies
+L37: 
+L38: Size of Property Agency   | As at 1 Jan 2026
+L39: >500 agents   | 5
+L40: 51 - 500 agents   | 13
+L41: 31 - 50 agents    | 12
+L42: 11 - 30 agents    | 43
+L43: 1 - 10 agents   | 924
+L44: ## Top 10 largest property agencies as of 1 Jan 2026
+L45: 
+L46: S/N    | Property Agency    | Number of Agents
+L47: 1   | PropNex Realty Pte Ltd  | 13,945
+L48: 2   | ERA Realty Network Pte Ltd  | 8,427
+L49: 3    | Huttons Asia Pte Ltd  | 5,760
+L50: 4    | OrangeTee & Tie Pte Ltd  | 2,518
+L51: 5    | SRI Pte Ltd  | 1,621
+L52: 6    | C&H Properties Pte Ltd  | 190
+L53: 7   | SN Real Estate Pte Ltd  | 177
+L54: 8   | Century 21 Pte Ltd  | 132
+L55: 9   | CBRE Pte Ltd  | 104
+L56: 10   | KF Property Network Pte Ltd  | 98
+L57: ## Council for Estate Agencies
+L58: 
+L59: 【3†Consumers】【4†Real estate professionals】【2†Regulatory matters】【5†e-Services】【6†About CEA】
+L60: 
+L61: 【7†Useful links】【8†Newsroom & publications】
+L62: ### Reach us
+L63: 
+L64: 【9†Contact】【10†Feedback】
+L65: 
+L66: © 2026 Government of Singapore, last updated on 5 November 2026
+L67: 
+L68: 【11†Report Vulnerability (opens in new tab)†go.gov.sg】【12†Privacy Statement】【13†Terms of Use】【14†REACH (opens in new tab)†www.reach.gov.sg】
+L69: 
+L70: 【15†Made with Isomer (opens in new tab)†www.isomer.gov.sg】【16†Built by Open Government Products (opens in new tab)†www.open.gov.sg】
+L71: ## Council for Estate Agencies
+L72: 
+L73: 【3†Consumers】【4†Real estate professionals】【2†Regulatory matters】【5†e-Services】【6†About CEA】
+L74: 
+L75: 【7†Useful links】【8†Newsroom & publications】
+L76: ### Reach us
+L77: 
+L78: 【9†Contact】【10†Feedback】
+L79: 
+L80: © 2026 Government of Singapore, last updated on 5 November 2026
+L81: 
+L82: 【11†Report Vulnerability (opens in new tab)†go.gov.sg】【12†Privacy Statement】【13†Terms of Use】【14†REACH (opens in new tab)†www.reach.gov.sg】
+L83: 
+L84: 【15†Made with Isomer (opens in new tab)†www.isomer.gov.sg】【16†Built by Open Government Products (opens in new tab)†www.open.gov.sg】
+L85: 
+L86: 【17†iframe†www.googletagmanager.com】
+--------------------------------------------------------------------------------
+Profile of Real Estate Firms (https://www.nar.realtor/research-and-statistics/research-reports/profile-of-real-estate-firms)
+citeturn51view1 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://www.nar.realtor/research-and-statistics/research-reports/profile-of-real-estate-firms","lineno":null}); Total lines: 808
+L0:   * 【0†REALTOR® Store†store.realtor】
+L1: 
+L2:   * 【1†Contact】
+L3: 
+L4:   * 【2†Pay Dues†secure.realtor.org】
+L5: 
+L6:   *   * 【3†Real Estate Topics Open submenu】
+L7: 
+L8: Your resource for all things Real Estate. Including Legal, Agent & Broker, and Property Rights Issues.
+L9: 
+L10:   * 【4†Membership Open submenu】
+L11: 
+L12: Whether you’re a new agent or an experienced broker you have access to a wide array of resources designed to help you succeed in today's market.
+L13: 
+L14:   * 【5†Research & Statistics Open submenu】
+L15: Including home buying and selling, commercial, international, NAR member information, and technology. Use the data to improve your business through knowledge of the latest trends and statistics.
+L16: 
+L17:   * 【6†Advocacy Open submenu】
+L18: 
+L19: NAR is widely considered one of the most effective advocacy organizations in the country.
+L20: 
+L21:   * 【7†Education Open submenu】
+L22: 
+L23: NAR and its affiliated Institutes, Societies, and Councils offer a wide selection of real estate training options.
+L24: 
+L25:   * 【8†News & Events Open submenu】
+L26: Stay current on industry issues with daily news from NAR. Network with other professionals, attend a seminar, and keep up with industry trends through events hosted by NAR.
+L27: 
+L28:   * 【9†About NAR Open submenu】
+L29: 
+L30: The National Association of REALTORS® is an American trade association involved in all aspects of residential and commercial real estate.
+L31: 
+L32:   * 【10†More Open submenu】
+L33: 
+L34: Real Estate Topics
+L35: 
+L36:   * 【11†View All】
+L37: 
+L38:   * 【12†Fraud】
+L39: 
+L40:   * 【13†Get the Facts】
+L41: The facts and latest news on NAR's policy updates. For REALTORS®, MLSs, brokers, buyers, and sellers.
+L42: 
+L43:   * 【14†Marketing】
+L44: 
+L45: 【15†MLS & Online Listings】
+L46: 
+L47: 【16†Social Media】
+L48: 
+L49: 【17†Sales Tips & Techniques】
+L50: 
+L51: 【14†View More】
+L52: 
+L53:   * 【18†Being a Real Estate Professional】
+L54: 
+L55: 【19†Being a Broker】
+L56: 
+L57: 【20†Starting Your Career】
+L58: 
+L59: 【21†Being an Agent】
+L60: 
+L61: 【18†View More】
+L62: 
+L63:   * 【22†Residential Real Estate】
+L64: 
+L65: 【23†Condominiums】
+L66: 
+L67: 【24†Smart Growth】
+L68: 
+L69: 【25†Vacation, Resort, & 2nd Homes】
+L70: 
+L71: 【26†FHA Programs】
+L72: 
+L73: 【27†Home Inspections】
+L74: 
+L75: 【22†View More】
+L76:   * 【28†Legal】
+L77: 
+L78: 【29†Fair Housing】
+L79: 
+L80: 【30†Copyright】
+L81: 
+L82: 【31†Arbitration & Dispute Resolution】
+L83: 
+L84: 【28†View More】
+L85: 
+L86:   * 【11†More】
+L87: 
+L88: Membership
+L89: 
+L90:   * 【32†Realtors Property Resource® (RPR)†onelink.to】
+L91: 
+L92:   * 【33†All Membership Benefits】
+L93: 
+L94:   * 【34†NAR REALTOR Benefits®】
+L95: 
+L96: Bringing you savings and unique offers on products and services just for REALTORS®.
+L97: 
+L98:   * 【35†Directories】
+L99: 
+L100: Complete listing of state and local associations, MLSs, members, and more.
+L101: 
+L102:   * 【36†Dues Information & Payment】
+L103: 
+L104:   * 【37†Become a Member】
+L105: As a member, you are the voice for NAR – it is your association and it exists to help you succeed.
+L106: 
+L107:   * 【38†Logos and Trademark Rules】
+L108: 
+L109: Only members of NAR can call themselves a REALTOR®. Learn how to properly use the logo and terms.
+L110: 
+L111:   * 【39†Your Membership Account】
+L112: 
+L113: Review your membership preferences and Code of Ethics training status.
+L114: 
+L115: Research & Statistics
+L116: 
+L117:   * 【40†Highlights & News】
+L118: 
+L119: Get the latest top line research, news, and popular reports.
+L120: 
+L121:   * 【41†Housing Statistics】
+L122: National, regional, and metro-market level housing statistics where data is available.
+L123: 
+L124:   * 【42†Commercial Research】
+L125: 
+L126: Analysis of commercial market sectors and commercial-focused issues and trends.
+L127: 
+L128:   * 【43†Research Reports】
+L129: 
+L130: Research on a wide range of topics of interest to real estate practitioners.
+L131: 
+L132:   * 【44†State & Metro Area Data】
+L133: 
+L134: Affordability, economic, and buyer & seller profile data for areas in which you live and work.
+L135: 
+L136:   * 【45†Statistical News Release Schedule】
+L137: 
+L138: Advocacy
+L139:   * 【46†Advocacy Issues & News】
+L140: 
+L141:   * 【47†Federal Advocacy】
+L142: 
+L143: From its building located steps away from the U.S. Capitol, NAR advocates for you.
+L144: 
+L145:   * 【48†REALTORS® Political Action Committee (RPAC)】
+L146: 
+L147: Promoting the election of pro-REALTOR® candidates across the United States.
+L148: 
+L149:   * 【49†State & Local Advocacy】
+L150: 
+L151: Resources to foster and harness the grassroots strength of the REALTOR® Party.
+L152: 
+L153:   * 【50†Advocacy Impact】
+L154: 
+L155: Highlighting work to expand housing access and defend property rights.
+L156:   * 【51†REALTOR® Party†www.realtorparty.realtor】
+L157: 
+L158: A powerful alliance working to protect and promote homeownership and property investment.
+L159: 
+L160:   * 【52†Get Involved】
+L161: 
+L162: Now more than ever, it is critical for REALTORS® across America to come together and speak with one voice.
+L163: 
+L164: Education
+L165: 
+L166:   * 【53†All Education & Professional Development】
+L167: 
+L168:   * 【54†Code of Ethics Training】
+L169: 
+L170: Fulfill your COE training requirement with free courses for new and existing members.
+L171: 
+L172:   * 【55†Fair Housing Training】
+L173: REALTORS® are required to complete Fair Housing every three years, coinciding with COE training.
+L174: 
+L175:   * 【56†Real Estate Designations and Certifications】
+L176: 
+L177: Increase your skills, proficiency, and knowledge to help boost your salary and client base.
+L178: 
+L179:   * 【57†Continuing Education (CE)】
+L180: 
+L181: Meet the continuing education (CE) requirement in state(s) where you hold a license.
+L182: 
+L183:   * 【58†Online Real Estate Courses】
+L184: 
+L185: Explore certificate courses, leadership and business tools, and affiliate offerings.
+L186:   * 【59†Library & Archives】
+L187: 
+L188: Offering research services and thousands of print and digital resources.
+L189: 
+L190: News & Events
+L191: 
+L192:   * 【60†NAR Newsroom】
+L193: 
+L194: Official news releases from NAR.
+L195: 
+L196:   * 【61†NAR REALTOR® News】
+L197: 
+L198:   * 【62†Blogs】
+L199: 
+L200: Commentary from NAR experts on technology, staging, placemaking, and real estate trends.
+L201: 
+L202:   * 【63†Newsletters】
+L203: 
+L204: Stay informed on the most important real estate business news and business specialty updates.
+L205: 
+L206:   * 【64†NAR NXT™】
+L207: 
+L208:   * 【65†REALTORS® Legislative Meetings】
+L209: 
+L210:   * 【66†AE Institute】
+L211:   * 【67†All Events】
+L212: 
+L213: About NAR
+L214: 
+L215:   * 【68†Mission, Vision, Culture & Impact】
+L216: 
+L217:   * 【69†Code of Ethics】
+L218: 
+L219:   * 【70†Leadership & Staff】
+L220: 
+L221: National, state & local leadership, staff directories, leadership opportunities, and more.
+L222: 
+L223:   * 【71†Committee & Liaisons】
+L224: 
+L225:   * 【72†History】
+L226: 
+L227: Founded as the National Association of Real Estate Exchanges in 1908.
+L228: 
+L229:   * 【73†Affiliated Organizations】
+L230: 
+L231:   * 【74†2026-2028 NAR Strategic Plan】
+L232: 
+L233: Serving REALTORS® better and strengthening the association for long-term success.
+L234:   * 【75†Policies】
+L235: 
+L236:   * 【76†Governing Documents】
+L237: 
+L238: Code of Ethics, NAR's Constitution & Bylaws, and model bylaws for state & local associations.
+L239: 
+L240:   * 【77†Awards & Grants】
+L241: 
+L242: Member recognition and special funding, including the REALTORS® Relief Foundation.
+L243: 
+L244:   * 【78†NAR's Consumer Outreach】
+L245: 
+L246: More
+L247: 
+L248:   * 【79†View All】
+L249: 
+L250:   * 【35†Top Directories】
+L251: 
+L252: 【80†Find a Member†directories.apps.realtor】
+L253: 
+--------------------------------------------------------------------------------
+Internal Error ()
+citeturn51view2 [wordlim: 200] Source: open({"ref_id":"https://dashboard.mohua.gov.in/","lineno":null}); 
+Failed to fetch https://dashboard.mohua.gov.in/: (400) Timeout fetching--------------------------------------------------------------------------------
+Internal Error ()
+citeturn51view3 [wordlim: 200] Source: open({"ref_id":"https://www.mediaoffice.ae/en/news/2025/july/26-07/brokers-cement-their-role-in-dubai-real-estate-market-contributing-to-over-42000-transactions","lineno":null}); 
+Failed to fetch https://www.mediaoffice.ae/en/news/2025/july/26-07/brokers-cement-their-role-in-dubai-real-estate-market-contributing-to-over-42000-transactions: (502) Bad Gateway--------------------------------------------------------------------------------
+ (https://rega.gov.sa/media/epbftwqe/real-estate-brokerage-law.pdf)
+citeturn51view4 [wordlim: 200] Crawled: yesterday; Content type: application/pdf; Number of pages: 8; Source: open({"ref_id":"https://rega.gov.sa/media/epbftwqe/real-estate-brokerage-law.pdf","lineno":null}); Total lines: 259
+L0@P0: Bureau of Experts at the Council of Ministers
+L1@P0: Official Translation Department
+L2@P0: Real Estate Brokerage Law
+L3@P0: Royal Decree No. M/130
+L4@P0: June 29, 2022
+L5@P0-1: Translation of Saudi LawsNOTES:
+L6@P1: 1. This translation is provided for guidance. The governing text is the Arabic text.
+L7@P1: 2. The translation of Saudi laws takes the following into consideration:
+L8@P1:  Words used in the singular form include the plural and vice versa.
+L9@P1:  Words used in the masculine form include the feminine.
+L10@P1:  Words used in the present tense include the present as well as the future.
+L11@P1:  The word “person” or “persons” and their related pronouns (he, his, him, they,
+L12@P1: their, them, and who) refer to a natural and legal person.
+L13@P1: For any comments or inquiries, please contact the Official Translation
+L14@P1: Department at:
+L15@P1-2: otd@boe.gov.saReal Estate Brokerage Law
+L16@P2: 1
+L17@P2: Real Estate Brokerage Law
+L18@P2: Article 1
+L19@P2: For the application of this Law, the following words and phrases shall have the
+L20@P2: meanings assigned thereto, unless the context requires otherwise:
+L21@P2: Law: Real Estate Brokerage Law.
+L22@P2: Regulations: Implementing Regulations of this Law.
+L23@P2: REGA: Real Estate General Authority.
+L24@P2: Board: REGA’s Board of Directors.
+L25@P2: Real Estate Brokerage: Acting as an intermediary between parties in
+L26@P2: concluding a real estate transaction for a commission. It shall include brokerage
+L27@P2: conducted through electronic means, such as websites, social media platforms,
+L28@P2: and the like.
+L29@P2: Real Estate Services: Activities relating to the marketing, management, lease,
+L30@P2: and sale of real estate as well as the sale of its usufruct, including real estate
+L31@P2: marketing, property management, facility management, real estate auctions,
+L32@P2: real estate advertisements, and real estate analysis and consultancy.
+L33@P2: Complementary Real Estate Services: Activities licensed under specific laws.
+L34@P2: Real Estate Transactions: The sale, purchase, or lease of a real estate or its
+L35@P2: usufruct.
+L36@P2: Brokerage Contract: An agreement between the real estate broker and the
+L37@P2: beneficiary of real estate brokerage to conclude a real estate transaction or
+L38@P2: provide a real estate service.
+L39@P2: Real Estate Broker: A natural or legal person licensed to practice real estate
+L40@P2: brokerage or provide real estate services in accordance with this Law.
+L41@P2: Commission: An amount of money the real estate broker is entitled to in return
+L42@P2: for real estate brokerage.
+L43@P2: Real Estate Marketing: Promotion of a real estate product through
+L44@P2: advertisements and promotional means.
+L45@P2: Property Management: Managing the financial and administrative affairs of a
+L46@P2: real estate on behalf of its owner or usufructuary.
+L47@P2: Facility Management: Managing the technical affairs of a real estate on behalf
+L48@P2: of its owner or usufructuary, including the management of its utilities such as
+L49@P2: water, gas, electricity, air conditioning, telephone, computer networks,
+L50@P2: television, sewage, rainwater drainage, waste disposal, as well as the delivery
+L51@P2: of mail, parcels, goods, and the like.
+L52@P2: Real Estate Auctions: Public auctions held for the sale or lease of the real
+L53@P2: estate or the sale of its usufruct to the highest bidder, including electronic
+L54@P2: auctions.
+L55@P2-3: Security deposit: An amount of money paid by the lessee as security to Real Estate Brokerage Law
+L56@P3: 2
+L57@P3: compensate the owner or usufructuary of a real estate for any damage to the
+L58@P3: real estate caused by the lessee during the lease term.
+L59@P3: Article 2
+L60@P3: This Law aims to regulate real estate brokerage and real estate services.
+L61@P3: Article 3
+L62@P3: The provisions of this Law shall apply to any person who practices, engages in,
+L63@P3: or benefits from real estate brokerage and real estate services.
+L64@P3: Article 4
+L65@P3: 1. Engaging in real estate brokerage or providing real estate services shall not
+L66@P3: be permissible without obtaining a license from REGA. The Regulations shall
+L67@P3: determine the license’s provisions, conditions, procedures, term, and
+L68@P3: renewal.
+L69@P3: 2. The real estate broker may, upon obtaining a license from the competent
+L70@P3: authority and subject to the rules specified by the Regulations, provide
+L71@P3: complementary real estate services in accordance with Article 6(6) of this
+L72@P3: Law.
+L73@P3: Article 5
+L74@P3: REGA shall undertake the following:
+L75@P3: 1. Preparing the mandatory and uniform contracts forms provided for in this
+L76@P3: Law.
+L77@P3: 2. Developing programs and mechanisms to promote real estate brokerage
+L78@P3: and real estate services covered by this Law.
+L79@P3: 3. Determining the requirements and criteria for real estate marketing means.
+L80@P3: 4. Setting standards and controls for practicing real estate brokerage.
+L81@P3: 5. Developing procedures for detecting and recording violations and
+L82@P3: responding to reports and complaints.
+L83@P3: Article 6
+L84@P3: The Board shall assume the following duties:
+L85@P3: 1. Approving the regulations governing the activities and services falling within
+L86@P3: REGA’s jurisdiction in accordance with this Law.
+L87@P3: 2. Adopting the rules and controls for practicing real estate brokerage.
+L88@P3: 3. Determining the fees for the issuance or renewal of licenses by REGA
+L89@P3: pursuant to this Law.
+L90@P3: 4. Adopting procedures for detecting and recording violations and responding
+L91@P3: to reports and complaints.
+L92@P3: 5. Determining the real estate services a real estate broker may provide as well
+L93@P3: as relevant controls and conditions.
+L94@P3: 6. Determining the complementary real estate services a real estate broker
+L95@P3-4: may provide, in coordination with relevant licensing authorities.Real Estate Brokerage Law
+L96@P4: 3
+L97@P4: Article 7
+L98@P4: 1. The brokerage contract must be in writing, and the broker shall deposit a
+L99@P4: copy thereof with REGA; failure to deposit a copy of the contract shall render
+L100@P4: such contract unenforceable. The Regulations shall specify the depositing
+L101@P4: procedures.
+L102@P4: 2. The brokerage contract must be for a definite term. If the term is not
+L103@P4: stipulated in the contract, it shall be for 90 days from the date the contract is
+L104@P4: concluded.
+L105@P4: Article 8
+L106@P4: The real estate broker may enter into a contract with one or more real estate
+L107@P4: brokers to broker the real estate subject of the brokerage contract in
+L108@P4: accordance with the terms of such contract, unless such contract stipulates
+L109@P4: otherwise.
+L110@P4: Article 9
+--------------------------------------------------------------------------------
+Law No (27) of 2017 promulgating the Real Estate Regulatory Law (https://www.slrb.gov.bh/en/law-no-27-of-2017-promulgating-the-real-estate-regulatory-law)
+citeturn51view5 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://www.slrb.gov.bh/en/law-no-27-of-2017-promulgating-the-real-estate-regulatory-law","lineno":null}); Total lines: 1403
+L0: 【0†Image: An official government website of the Kingdom of Bahrain】
+L1: 
+L2: An official government website of the Kingdom of Bahrain How to identify?
+L3: 
+L4: 【1†Skip to main content】
+L5: 
+L6: Home Official websites end with gov.bh
+L7: 
+L8: Official websites of ministries and government authorities of the Kingdom of Bahrain end with gov.bh (e. g. website.gov.bh).
+L9: 
+L10: Secured .gov.bh websites use HTTPS.
+L11: 
+L12: Look for a lock () or https:// at the beginning of the website URL to ensure that the website is trusted and safe to use.
+L13:   * العربية
+L14:   * [Input: What are you looking for?]
+L15: 
+L16: العربية
+L17:   * About SLRB
+L18:     *       1. 【2†SLRB Overview】
+L19:       2. 【3†Our Speciality】
+L20:       3. 【4†Message from the President】
+L21:       4. 【5†Our Strategy & Projects】
+L22:       5. 【6†History & Timeline】
+L23:       6. 【7†Executive Management】
+L24:       7. 【8†Customer Charter】
+L25:       8. 【9†Sustainable Development Goals】
+L26:       9. 【10†Partnerships and Bilateral Agreements】
+L27:       10. 【11†Emerging Technologies】
+L28:       11. 【12†eParticipation】
+L29:       12. 【13†Equal Opportunities Committee】
+L30:       13. 【14†Outstanding Government Customer Service Representative Program】
+L31:   * Products & Services
+L32:     * 【15†Products & Services Overview】
+L33: 
+L34: Survey
+L35: 
+L36:       1. 【16†Cadastral Survey】
+L37:       2. 【17†Topographic Survey】
+L38:       3. 【18†Hydrographic Survey】
+L39: 
+L40: Land Registration
+L41: 
+L42:       1. 【19†Registration & Follow-up】
+L43:       2. 【20†Technical Affairs】
+L44: 
+L45: Partners
+L46: 
+L47:       1. 【21†Private Survey Companies】
+L48:       2. 【22†Private Audit companies】
+L49: 
+L50:   * E-Services
+L51:     * 【23†E-Services Overview】
+L52: 
+L53: Property Registration
+L54:       1. 【24†(Watha'iq) Property Registration and Ownership Transfer Request】
+L55:       2. 【25†Applicants Status】
+L56:       3. 【26†Property Check】
+L57:       4. 【27†Property Registration Transaction Calculator】
+L58:       5. 【28†Extension of the Real Estate Registration Period under Preferential Terms Service】
+L59:       6. 【29†Real Estate Valuation Grievance Request Service】
+L60: 
+L61: Cadastral Survey
+L62:       1. 【30†Survey Quotation】
+L63:       2. 【31†Application Status】
+L64:       3. 【32†Deed Plan Preparation for Land Registration】
+L65:       4. 【33†Land Survey Certificate Request】
+L66: 
+L67: Quick Pay Services
+L68: 
+L69:       1. 【34†Quick Pay】
+L70: 
+L71: Corporate Services
+L72: 
+L73:       1. 【35†Corporate Cadastral Survey】
+L74:       2. 【36†As-built System】
+L75:       3. 【37†Purchase Cadastral Maps】
+L76:       4. 【38†Cadastral Data Request】
+L77: 
+L78: Hydrographic Survey
+L79: 
+L80:       1. 【39†Hydrographic Survey Request Service】
+L81:       2. 【40†Request Status Inquiry Service】
+L82: Topographic Survey
+L83: 
+L84:       1. 【41†GNSS CORS Registration Service (PRN)】
+L85:       2. 【42†PRN Request Status Inquiry Service】
+L86:       3. 【43†Geodetic Control Points Request】
+L87:       4. 【44†Geodetic Control Points Request Status Inquiry Service】
+L88:       5. 【45†Provision of Building Age Certification Service】
+L89:   * Legislations & Resources
+L90:     *       1. 【46†Land Registration Law】
+L91:       2. 【47†Real Estate Sector Law and Amendments】
+L92:       3. 【48†Laws Regulating the Real Estate Sector】
+L93:       4. 【49†Other Nationalities Ownership In Kingdom Of Bahrain】
+L94:       5. 【50†Cadastral Survey Standards General Guidelines Manual】
+L95:       6. 【51†Bahrain Property Measurement Standards】
+L96:       7. 【52†Components of the Media Plan for the Unsurveyed Real Estate Survey Project】
+L97:       8. 【53†Nautical Charts Correction】
+L98:       9. 【54†Guidelines for Valuation Standards】
+L99:       10. 【55†Guidelines for Property Registration and Ownership Transfer Request】
+L100:   * Reports & Statistics
+L101:     * 【56†Live Statistics】
+L102:     * 【57†Reports】
+L103:     * 【58†Open Data】
+L104:     * 【59†Daily Property Transaction Report】
+L105:   * Customer Service Center
+L106:     * 【60†Services Manual】
+L107:     * 【61†Services Fees】
+L108:     * 【62†Service Centre Average Waiting Time】
+L109:     * 【63†Service Level Agreement】
+L110:     * 【64†FAQs】
+L111:     * 【65†Feedback】
+L112:     * 【66†Phone Directory】
+L113:     * 【67†Virtual Customer Service】
+L114:     * 【68†Virtual Customer Service Center Evaluation】
+L115:     * 【69†Customer Service Center Evaluation Results】
+L116:   * Media
+L117:     * 【70†News】
+L118:     * 【71†Video Gallery】
+L119:     * 【72†Upcoming Event】
+L120:     * 【73†eParticipation Events】
+L121:     * 【74†Publications】
+L122:   * 【75†Contact Us】
+L123: ## Legislations & Resources
+L124:   * 【46†Land Registration Law】
+L125:   * 【47†Real Estate Sector Law and Amendments】
+L126:   * 【48†Laws Regulating the Real Estate Sector】
+L127:   * 【49†Other Nationalities Ownership In Kingdom Of Bahrain】
+L128:   * 【50†Cadastral Survey Standards General Guidelines Manual】
+L129:   * 【51†Bahrain Property Measurement Standards】
+L130:   * 【52†Components of the Media Plan for the Unsurveyed Real Estate Survey Project】
+L131:   * 【53†Nautical Charts Correction】
+L132:   * 【54†Guidelines for Valuation Standards】
+L133:   * 【55†Guidelines for Property Registration and Ownership Transfer Request】
+L134: 2017
+L135: 
+L136: Law No (27) of 2017 promulgating the Real Estate Regulatory Law
+L137: 
+L138: 【76†Image: pdf】
+L139: 
+L140: 【77†Download Report 292.29 KB, 72 pages】
+L141: Disclaimer: The official version of the law and any amendments thereto is published in Arabic in the Official Gazette. This version of the law, including amendments thereto, is provided for guidance and easy reference purposes. The Legislation & Legal Opinion Commission does not accept any liability for any discrepancy between this version and the official version as published in the Official Gazette and / or any inaccuracy or errors in the translation.
+L142: For any corrections, remarks, or suggestions, kindly contact us on translate@lloc.gov.bh
+L143: 
+L144: Published on the website on May 2024
+L145: 
+L146: Law No (27) of 2017 promulgating the Real Estate Regulatory Law
+L147: 
+L148: We, Hamad bin Isa Al Khalifa, King of the Kingdom of Bahrain.
+L149: 
+L150: Having reviewed the Constitution,
+L151: 
+L152: Civil and Commercial Procedures Law promulgated by Legislative Decree No. (12) of 1971 as amended;
+L153: 
+L154: Legislative Decree No. (14) of 1971 regarding Notarization;
+L155: Legislative Decree No. (3) of 1972 regarding the Judicial Fees as amended;
+L156: 
+L157: Legislative Decree No. (14) of 1973 regarding the Regulation of Notification;
+L158: 
+L159: Penal Code promulgated by Legislative Decree No. (15) of 1976, as amended;
+L160: 
+L161: Legislative Decree No (21) of 1976 regulating the Real Estate Brokerage Profession;
+L162: 
+L163: Regulation of Buildings Law, promulgated by Legislative Decree No. (13) of 1977 as amended;
+

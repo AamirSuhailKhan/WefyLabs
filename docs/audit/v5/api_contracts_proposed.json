@@ -1,0 +1,382 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "WefyLabs PROPOSED contract sketch, NOT IMPLEMENTED",
+    "version": "0.1"
+  },
+  "paths": {
+    "/proposed/v1/imports/preview": {
+      "post": {
+        "summary": "Preview authorized CSV mapping without writes",
+        "description": "PROPOSAL ONLY; not mounted in current application. Tenant from authenticated membership, never body-controlled.",
+        "security": [
+          {
+            "tenantBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "source_permission_ref",
+                  "mapping_version",
+                  "upload_ref"
+                ],
+                "properties": {
+                  "source_permission_ref": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "mapping_version": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "upload_ref": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Authorized command receipt; not external success"
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "403": {
+            "description": "Denied scope"
+          },
+          "404": {
+            "description": "Unavailable scoped object"
+          },
+          "409": {
+            "description": "Version/idempotency conflict"
+          },
+          "422": {
+            "description": "Policy/evidence incomplete"
+          },
+          "503": {
+            "description": "Dependency unavailable; no success fabrication"
+          }
+        }
+      }
+    },
+    "/proposed/v1/actions/approve": {
+      "post": {
+        "summary": "Approve a scoped fact/policy version; execution still revalidates",
+        "description": "PROPOSAL ONLY; not mounted in current application. Tenant from authenticated membership, never body-controlled.",
+        "security": [
+          {
+            "tenantBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "action_id",
+                  "expected_version",
+                  "approval_reason"
+                ],
+                "properties": {
+                  "action_id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "expected_version": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "approval_reason": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Authorized command receipt; not external success"
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "403": {
+            "description": "Denied scope"
+          },
+          "404": {
+            "description": "Unavailable scoped object"
+          },
+          "409": {
+            "description": "Version/idempotency conflict"
+          },
+          "422": {
+            "description": "Policy/evidence incomplete"
+          },
+          "503": {
+            "description": "Dependency unavailable; no success fabrication"
+          }
+        }
+      }
+    },
+    "/proposed/v1/visits/verify-attendance": {
+      "post": {
+        "summary": "Submit evidence for independent review, never turn provider delivery into attendance",
+        "description": "PROPOSAL ONLY; not mounted in current application. Tenant from authenticated membership, never body-controlled.",
+        "security": [
+          {
+            "tenantBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "visit_id",
+                  "expected_version",
+                  "evidence_ref"
+                ],
+                "properties": {
+                  "visit_id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "expected_version": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "evidence_ref": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Authorized command receipt; not external success"
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "403": {
+            "description": "Denied scope"
+          },
+          "404": {
+            "description": "Unavailable scoped object"
+          },
+          "409": {
+            "description": "Version/idempotency conflict"
+          },
+          "422": {
+            "description": "Policy/evidence incomplete"
+          },
+          "503": {
+            "description": "Dependency unavailable; no success fabrication"
+          }
+        }
+      }
+    },
+    "/proposed/v1/reports/cohort": {
+      "post": {
+        "summary": "Read preassigned cohort/window counts with missingness, no fabricated causal uplift",
+        "description": "PROPOSAL ONLY; not mounted in current application. Tenant from authenticated membership, never body-controlled.",
+        "security": [
+          {
+            "tenantBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "cohort_id",
+                  "window_end"
+                ],
+                "properties": {
+                  "cohort_id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "window_end": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Authorized command receipt; not external success"
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "403": {
+            "description": "Denied scope"
+          },
+          "404": {
+            "description": "Unavailable scoped object"
+          },
+          "409": {
+            "description": "Version/idempotency conflict"
+          },
+          "422": {
+            "description": "Policy/evidence incomplete"
+          },
+          "503": {
+            "description": "Dependency unavailable; no success fabrication"
+          }
+        }
+      }
+    },
+    "/proposed/v1/exports": {
+      "post": {
+        "summary": "Create authorized portable manifest subject to role/retention",
+        "description": "PROPOSAL ONLY; not mounted in current application. Tenant from authenticated membership, never body-controlled.",
+        "security": [
+          {
+            "tenantBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "scope_ref",
+                  "purpose_ref"
+                ],
+                "properties": {
+                  "scope_ref": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "purpose_ref": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Authorized command receipt; not external success"
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "403": {
+            "description": "Denied scope"
+          },
+          "404": {
+            "description": "Unavailable scoped object"
+          },
+          "409": {
+            "description": "Version/idempotency conflict"
+          },
+          "422": {
+            "description": "Policy/evidence incomplete"
+          },
+          "503": {
+            "description": "Dependency unavailable; no success fabrication"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "tenantBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

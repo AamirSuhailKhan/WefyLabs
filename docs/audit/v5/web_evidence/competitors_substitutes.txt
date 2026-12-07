@@ -1,0 +1,400 @@
+Google Sheets: Onlinetabellen und Vorlagen | Google Workspace (https://workspace.google.com/products/sheets/)
+citeturn24view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://workspace.google.com/products/sheets/","lineno":null}); Total lines: 1688
+L0: Lösungen
+L1: 
+L2: Für Einzelunternehmer
+L3: 
+L4: 【0†Übersicht】
+L5: 
+L6: Für Unternehmen
+L7: 
+L8: 【1†Überblick】 【2†Kleine Unternehmen】 【3†Neue Unternehmen】 【4†Start-ups】
+L9: 
+L10: Für große Unternehmen
+L11: 
+L12: 【5†Überblick】 【6†Frontline-Beschäftigte】 【7†Cybersicherheit】
+L13: 
+L14: 【8†Entwickler】【9†Education†edu.google.com】【10†Nonprofit-Organisationen†www.google.com】
+L15: 
+L16: Produkte
+L17: 【11†Gmail】 【12†Drive】 【13†Meet】 【14†Chat】 【15†Kalender】 【16†Tasks】 【17†Admin-Konsole】 【18†Docs】 【19†Tabellen】 【20†Präsentationen】 【21†Formulare】 【22†Sites】 【23†Notizen】 【24†Gemini】 【25†Gemini Notebook】 【26†Studio】 【27†Vids】 【28†Pics】 【29†AppSheet†about.appsheet.com】 【30†Voice Separater Tarif】
+L18: 
+L19: 【24†KI-Lösungen】【7†Sicherheit】【31†Add-ons】【32†Weitere Apps】
+L20: 
+L21: Branchen
+L22: 
+L23: Branchen
+L24: 【33†Finanzdienstleistungen】 【34†Gesundheitswesen und Biowissenschaften】 【35†Einzelhandel】 【36†Produktion/Fertigung】 【37†Behörden und öffentlicher Sektor】 【38†Dienstleistungen】 【39†Technologie】
+L25: 
+L26: Abteilungen
+L27: 
+L28: 【40†Vertrieb】 【41†Marketing】 【42†Personalwesen】
+L29: 
+L30: 【7†Sicherheit】
+L31: 
+L32: 【24†KI】
+L33: 
+L34: 【43†Preise】
+L35: 
+L36: Ressourcen
+L37: 
+L38: Entdecken
+L39: 
+L40: 【44†KI-Wissen für den Arbeitsalltag】 【7†Sicherheit und Vertrauen】 【45†Blog】 【46†Kundenberichte】
+L41: 
+L42: Lernen
+L43: 【47†FAQ】 【48†Schulung und Zertifizierung】 【49†Online-Veranstaltungen und Webinare†cloudonair.withgoogle.com】 【50†Eventreihe „Gen AI at Work“】
+L44: 
+L45: Verbinden
+L46: 
+L47: 【51†Partner†cloud.google.com】 【52†Google Workspace Marketplace】 【8†Integrationen】 【53†Refer Google Workspace】
+L48: 
+L49: 【54†Mehr anzeigen】
+L50: 
+L51: 【55†Support für Administratoren】【56†Support für Nutzer†support.google.com】
+L52: 
+L53: 【57†Anmelden†docs.google.com】【58†Unternehmensversion testen】
+L54: 
+L55: 【59†Skip to main content】 Lösungen
+L56: 
+L57: [Button: close]
+L58: 
+L59: Lösungen
+L60: 
+L61: Für Einzelunternehmer
+L62: 【0†Übersicht Google Workspace für Einzelpersonen】
+L63: 
+L64: Für Unternehmen
+L65: 
+L66: 【1†Überblick Google Workspace Business】 【2†Kleine Unternehmen Produktivitäts-Tools für kleine Unternehmen】 【3†Neue Unternehmen Tools für neue Unternehmen】 【4†Start-ups Produktivitäts-Tools für Start-ups】
+L67: 
+L68: Für große Unternehmen
+L69: 
+L70: 【5†Überblick Google Workspace Enterprise】 【6†Frontline-Beschäftigte Google Workspace für Frontline-Beschäftigte】 【7†Cybersicherheit Gut gewappnet gegen Cyberangriffe】
+L71: 【8†Entwickler】【9†Education†edu.google.com】【10†Nonprofit-Organisationen†www.google.com】
+L72: 
+L73: Produkte
+L74: 
+L75: [Button: close]
+L76: 
+L77: 【11†Gmail Benutzerdefinierte geschäftliche E-Mail-Adressen】 【12†Drive Cloud-Speicher】 【13†Meet Abhalten von Videokonferenzen】 【14†Chat Kommunikations-App für Teams】 【15†Kalender Gemeinsame Kalender】 【16†Tasks Aufgaben und Aufgabenlisten】 【17†Admin-Konsole IT-Verwaltung】
+L78: 【18†Docs Dokumente erstellen und freigeben】 【19†Tabellen Tabellen】 【20†Präsentationen Präsentationen erstellen und freigeben】 【21†Formulare Onlineformulare und -umfragen】 【22†Sites Team- und Projektwebsites】 【23†Notizen Digitale Notizen】 【30†Voice Separater Tarif Cloudbasierte Telefontarife】
+L79: 
+L80: 【24†Gemini KI-Assistent】 【25†Gemini Notebook KI-Rechercheassistent】 【26†Studio Automatisierung durch KI】 【27†Vids Video-Editor】 【28†Pics KI-Bildeditor】 【29†AppSheet No-Code-Apps†about.appsheet.com】
+--------------------------------------------------------------------------------
+Sales Pricing | Microsoft Dynamics 365 (https://www.microsoft.com/en-us/dynamics-365/products/sales/pricing)
+citeturn24view1 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://www.microsoft.com/en-us/dynamics-365/products/sales/pricing","lineno":null}); Total lines: 294
+L0: This is the Trace Id: 27e4897f0380018390743eb0b78c1ed6
+L1: 
+L2: 【0†Dynamics 365】
+L3: 
+L4: 【1†Image†cdn-dynmedia-1.microsoft.com】
+L5: 
+L6: # Dynamics 365 Sales pricing
+L7: 
+L8: Empower sales teams with automation, contextual insights, and next-generation AI.
+L9: 
+L10: Pricing
+L11: 
+L12:   * 【2†Pricing】
+L13:   * 【3†Comparison table】
+L14:   * 【4†FAQ】
+L15:   * 【5†Licensing guide】
+L16:   * 【6†Next steps】
+L17: 
+L18: * * *
+L19: 
+L20: 【7†Image†cdn-dynmedia-1.microsoft.com】
+L21: 
+L22: PRICING
+L23: ## Dynamic 365 Sales plans
+L24: 
+L25: Base plans Copilot Credits
+L26: 
+L27: Previous
+L28: 
+L29: Next
+L30: 
+L31: Previous Slide
+L32: 
+L33:   1.   2.   3.   4.   5. Next Slide
+L34: 
+L35: # Dynamics 365 Sales free trial
+L36: 
+L37: Help your sales team stay focused, boost productivity, and build customer trust.
+L38: 
+L39: Free
+L40: 
+L41: Try for free Try for free
+L42: 
+L43: # Dynamics 365 Sales Professional
+L44: 
+L45: Core sales force automation, Microsoft 365 interoperation, reporting, and dashboards.
+L46: 
+L47: $65.00
+L48: 
+L49: user/month, paid yearly
+L50: 
+L51: 【8†Buy now†go.microsoft.com】 【9†Contact us】
+L52: # Dynamics 365 Sales Enterprise Edition
+L53: 
+L54: Industry-leading sales force automation with contextual insights, AI, and advanced customization.
+L55: 
+L56: $105.00
+L57: 
+L58: user/month, paid yearly
+L59: 
+L60: 【10†Buy now†go.microsoft.com】 【9†Contact us】
+L61: 
+L62: #### Includes Copilot in Dynamics 365 and agentic capabilities:
+L63: 
+L64:   * Access to prebuilt agents like Sales Close Agent
+L65: 
+L66:   * Natural language insights
+L67: 
+L68:   * Email and meeting assistance
+L69: 
+L70:   * Opportunity summaries
+L71: # Dynamics 365 Sales Premium
+L72: 
+L73: Advanced sales intelligence, agentic insights and automation.
+L74: 
+L75: $150.00
+L76: 
+L77: user/month, paid yearly
+L78: 
+L79: 【9†Contact us】
+L80: 
+L81: #### Includes everything in Sales Enterprise plus:
+L82: 
+L83:   * 1,000 Copilot Credits
+L84: 
+L85:   * Sales Insights
+L86: 
+L87:   * AI-powered recommended actions
+L88: 
+L89:   * AI-powered data enrichment
+L90: # Microsoft Relationship Sales
+L91: 
+L92: Dynamics 365 Sales Enterprise plus LinkedIn Sales Navigator.^{【11†*】}
+L93: 
+L94: Variable
+L95: 
+L96: 【9†Contact us】
+L97: 
+L98:   * Requires a 10-seat minimum
+L99: 
+L100:   * Contact a Dynamics 365 sales specialist for pricing information
+L101: 
+L102: Back to PRICING - Dynamics 365 Sales plans section
+L103: ### Microsoft Copilot Studio
+L104: 
+L105: Pre-purchase plan that includes Copilot Credit Commit Units to run Dynamics 365 agents that can transform your business processes.
+L106: 
+L107: Pre-purchase plan
+L108: 
+L109: 【12†Get started†go.microsoft.com】 【13†Learn more†go.microsoft.com】
+L110: 
+L111: An Azure subscription is required to use agents.
+L112: 
+L113:   * Choose your credit amount up front to manage variable month-to-month usage
+L114: 
+L115:   * Save up to 20% with an upfront purchase of Copilot Credit Commit Units
+L116:   * Avoid interruption with automatic pay-as-you-go coverage when prepaid credits run out
+L117: ### Microsoft Copilot Studio
+L118: 
+L119: Pay-as-you-go plan that uses Copilot Credits to run Dynamics 365 agents that can transform your business processes.
+L120: 
+L121: Pay-as-you-go
+L122: 
+L123: 【12†Get started†go.microsoft.com】 【14†Explore pricing†go.microsoft.com】
+L124: 
+L125: An Azure subscription is required to use agents.
+L126: 
+L127:   * Best for customers getting started or with variable monthly usage
+L128: 
+L129:   * Start using agents without an upfront commitment
+L130: 
+L131:   * Keep business-critical agents running
+L132: 
+L133: 
+L134: Back to tabs
+L135: 
+L136: 【15†Image†cdn-dynmedia-1.microsoft.com】
+--------------------------------------------------------------------------------
+monday.com CRM pricing: find the plan that works for you (https://monday.com/crm/pricing)
+citeturn24view2 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://monday.com/crm/pricing","lineno":null}); Total lines: 1085
+L0: 【0†Skip to main content】
+L1: 
+L2: AI platform
+L3: 
+L4: Solutions
+L5: 
+L6: Resources
+L7: 
+L8: 【1†Enterprise】
+L9: 
+L10: 【2†Pricing】
+L11: 
+L12: 【3†Log in†auth.monday.com】
+L13: 
+L14: 【4†Contact sales】
+L15: 
+L16: Get Started
+L17: 
+L18: CRM products
+L19: 
+L20: 【5†monday CRM】【6†monday campaigns】
+L21: 
+L22: Overview
+L23: 
+L24: 【7†Features】【8†Templates】【9†Integrations】
+L25: 
+L26: Learn
+L27: 
+L28: 【10†What’s new?】【11†Blog】【12†Knowledge base†support.monday.com】【13†CRM academy】【14†Webinars & videos†www.youtube.com】【15†Events】【16†Guides】【17†CRM care†www.crmcare.org】
+L29: 
+L30: 【18†Partners】
+L31: 
+L32: Pricing
+L33: 
+L34: 【19†monday CRM pricing】【18†monday campaigns pricing】
+L35: 【20†Log in†auth.monday.com】【21†Request a demo】【18†Get Started】
+L36: 
+L37: 【22†Image: switcher icon hp†dapulse-res.cloudinary.com】
+L38: 
+L39: Explore featured products
+L40: 
+L41: 【23†Work management】【5†CRM】【24†Dev】【25†Service】
+L42: 
+L43: More products
+L44: 
+L45: 【26†WorkForms†workforms.com】【27†WorkCanvas†workcanvas.com】
+L46: 
+L47: CRM products
+L48: 
+L49: 【5†monday CRM】【6†monday campaigns】
+L50: 
+L51: Overview
+L52: 
+L53: 【7†Features】【8†Templates】【9†Integrations】
+L54: 
+L55: Learn
+L56: 【10†What’s new?】【11†Blog】【12†Knowledge base†support.monday.com】【13†CRM academy】【14†Webinars & videos†www.youtube.com】【15†Events】【16†Guides】【17†CRM care†www.crmcare.org】
+L57: 
+L58: 【28†Partners】
+L59: 
+L60: Pricing
+L61: 
+L62: 【19†monday CRM pricing】【29†monday campaigns pricing】
+L63: 
+L64: Products
+L65: 
+L66: Tailored to your teams' needs
+L67: 
+L68: 【30†monday work management】【5†monday CRM】【24†monday dev】【25†monday service】
+L69: 
+L70: More by monday.com
+L71: 
+L72: 【18†WorkForms】【18†WorkCanvas】
+L73: 
+L74: Teams
+L75: 
+L76: By team
+L77: 【18†Marketing】【18†Project management】【18†Sales】【18†Product development】【18†Operations】【18†IT】【18†HR】
+L78: 
+L79: By business size
+L80: 
+L81: 【18†Enterprise】【18†Small business】【18†Nonprofit】
+L82: 
+L83: By industry
+L84: 
+L85: 【18†Retail】【18†Media】【18†Construction】【18†Government】
+L86: 
+L87: Features
+L88: 
+L89: 【18†Dashboards】【18†Integrations】【18†Automations】【18†AI】【18†Gantt】【18†Kanban】【18†Docs】【18†Forms】
+L90: 
+L91: Resources
+L92: 
+L93: Learn
+L94: 
+L95: 【18†Help center】【18†What's new】【18†About us】【18†Blog】【18†Certifications】
+L96: 
+L97: Connect
+L98: 
+L99: 【18†24/7 support】【18†Partners】【18†Global events】【18†Community】
+L100: Build
+L101: 
+L102: 【18†App development】【18†Template center】【18†Spaces】
+L103: 
+L104: 【18†Discover AI】【2†Pricing】【4†Contact sales】【3†Log in†auth.monday.com】
+L105: 
+L106: 【31†Go to homepage】
+L107: 
+L108: CRM Products
+L109: 
+L110: Overview
+L111: 
+L112: Learn
+L113: 
+L114: 【28†Partners】
+L115: 
+L116: Pricing
+L117: 
+L118: 【5†monday CRM】【6†monday campaigns】
+L119: 
+L120: 【19†monday CRM pricing】【29†monday campaigns pricing】
+L121: 
+L122: 【7†Features】【8†Templates】【18†Integrations】
+L123: 
+L124: 【10†What’s new?】【11†Blog】【18†Knowledge base】【18†CRM academy】【18†Webinars & videos】【18†Events】【18†Guides】【18†CRM care】
+L125: # The AI-First CRM your
+L126: team will love
+L127: ## Start free, no credit card needed.
+L128: 
+L129: Get Started
+L130: 
+L131: Choose team size:
+L132: 
+L133: 10 Seats
+L134: 
+L135: [Input]
+L136: 
+L137: [Input]
+L138: 
+L139: Yearly SAVE 33%
+L140: 
+L141: |
+L142: 
+L143: Monthly
+L144: 
+L145: Basic
+L146: 
+L147: Organize all your team’s leads, contacts, & deals
+L148: 
+L149: €18
+L150: 
+L151: €
+L152: 
+L153: 12
+L154: 
+L155: seat /
+L156: month
+L157: 
+L158: Try for free
+L159: 
+L160: AI Usage
+L161: 
+L162: 1 workspace
+L163: 
+L164: Get data-driven insights about your team's work using robust dashboards
+L165: 
+L166: 1 custom dashboard
+L167: 
+L168: 1,000 active contacts & deals
+L169: 
+L170: Build your boards the way you want using dozens of column types
+L171: 
+L172: 5 columns per board max
+

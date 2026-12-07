@@ -1,0 +1,9 @@
+id,stage,question,status_label,missing_evidence,next_action
+U-S0-001,0,Does a fresh local PostgreSQL DB migrate successfully?,UNKNOWN,Docker engine unavailable,Stage 1 isolated bootstrap when engine available
+U-S0-002,0,Does Redis-backed worker execute retry and reconcile tasks?,UNKNOWN,Only memory-broker boot observed,Stage 1 and 6 local queue tests
+U-S0-003,0,Are supplied WefyLabs and local BeetleLabs remotes the same repository?,UNKNOWN,No remote rename or equivalence verification,Verify repository identity without changing remotes
+U-S0-004,0,Which flags are reachable and effective per tenant?,UNKNOWN,Only AST and frontend env candidates scanned,Stage 1 and 2 route and runtime tracing
+U-S0-005,0,Does the full backend suite pass?,UNKNOWN,Historical counts not rerun,Stage 6 safe isolated suite
+U-S0-006,0,Do provider delivery receipts and opt-out work end to end?,UNKNOWN,No live-provider actions authorized,Static and mocked local verification first
+U-S0-007,0,Does standalone production artifact boot correctly?,UNKNOWN,Only next start homepage checked,Inspect deployment contract and test standalone locally
+U-S0-008,0,Can users complete the business workflow in browser?,UNKNOWN,Only local homepage HTML smoke checked,Stage 24 task-based browser verification

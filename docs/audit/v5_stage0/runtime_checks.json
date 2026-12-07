@@ -1,0 +1,99 @@
+[
+  {
+    "name": "api",
+    "command": [
+      "C:\\Users\\aamir\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+      "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state\\scripts\\audit\\v5_stage0_checks.py",
+      "--probe",
+      "api"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "duration_seconds": 18.38,
+    "status": "PASS",
+    "log": "docs/audit/v5_stage0/api.log"
+  },
+  {
+    "name": "worker",
+    "command": [
+      "C:\\Users\\aamir\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+      "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state\\scripts\\audit\\v5_stage0_checks.py",
+      "--probe",
+      "worker"
+    ],
+    "exit_code": 1,
+    "timed_out": true,
+    "duration_seconds": 45.04,
+    "status": "PASS",
+    "log": "docs/audit/v5_stage0/worker.log",
+    "limitation": "Worker reached ready on memory broker; terminated after bounded observation; no Redis/tasks verified."
+  },
+  {
+    "name": "frontend_typecheck",
+    "command": [
+      "npm.cmd",
+      "run",
+      "typecheck"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "duration_seconds": 23.79,
+    "status": "PASS",
+    "log": "docs/audit/v5_stage0/frontend_typecheck.log"
+  },
+  {
+    "name": "frontend_lint",
+    "command": [
+      "npm.cmd",
+      "run",
+      "lint"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "duration_seconds": 11.23,
+    "status": "PASS",
+    "log": "docs/audit/v5_stage0/frontend_lint.log"
+  },
+  {
+    "name": "frontend_specs",
+    "command": [
+      "npm.cmd",
+      "run",
+      "test"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "duration_seconds": 0.68,
+    "status": "PASS",
+    "log": "docs/audit/v5_stage0/frontend_specs.log"
+  },
+  {
+    "name": "frontend_build",
+    "command": [
+      "npm.cmd",
+      "run",
+      "build"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "duration_seconds": 70.14,
+    "status": "PASS",
+    "log": "docs/audit/v5_stage0/frontend_build.log"
+  },
+  {
+    "name": "frontend_boot",
+    "command": [
+      "node",
+      "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state\\scripts\\audit\\.v5-stage0-4dfjnt7o\\web\\node_modules\\next\\dist\\bin\\next",
+      "start",
+      "--hostname",
+      "127.0.0.1",
+      "--port",
+      "57142"
+    ],
+    "status": "PASS",
+    "scope": "GET / HTML on local Next server; no browser interactions or backend flow",
+    "http_status": 200,
+    "html_bytes": 76695
+  }
+]

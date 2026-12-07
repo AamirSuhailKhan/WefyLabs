@@ -1,0 +1,1036 @@
+file_path,module,static_reachable,verdict
+apps/api/app/celery_app.py,app.celery_app,True,STATIC_IMPORT_PATH
+apps/api/app/common/auth/__init__.py,app.common.auth,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/common/auth/oauth_state.py,app.common.auth.oauth_state,True,STATIC_IMPORT_PATH
+apps/api/app/common/budget_parser.py,app.common.budget_parser,True,STATIC_IMPORT_PATH
+apps/api/app/common/config/validated_settings.py,app.common.config.validated_settings,True,STATIC_IMPORT_PATH
+apps/api/app/common/errors/exceptions.py,app.common.errors.exceptions,True,STATIC_IMPORT_PATH
+apps/api/app/common/logger/logging_config.py,app.common.logger.logging_config,True,STATIC_IMPORT_PATH
+apps/api/app/common/logger/redaction.py,app.common.logger.redaction,True,STATIC_IMPORT_PATH
+apps/api/app/common/middleware/correlation.py,app.common.middleware.correlation,True,STATIC_IMPORT_PATH
+apps/api/app/common/redis/__init__.py,app.common.redis,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/common/redis/distributed_lock.py,app.common.redis.distributed_lock,True,STATIC_IMPORT_PATH
+apps/api/app/common/redis/rate_limiter.py,app.common.redis.rate_limiter,True,STATIC_IMPORT_PATH
+apps/api/app/common/response.py,app.common.response,True,STATIC_IMPORT_PATH
+apps/api/app/common/security/__init__.py,app.common.security,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/common/security/rate_limiter.py,app.common.security.rate_limiter,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/common/security/ssrf_protection.py,app.common.security.ssrf_protection,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/common/security/token_encryption.py,app.common.security.token_encryption,True,STATIC_IMPORT_PATH
+apps/api/app/common/tasks/reliability.py,app.common.tasks.reliability,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/config.py,app.config,True,STATIC_IMPORT_PATH
+apps/api/app/core/application/communication/use_cases.py,app.core.application.communication.use_cases,True,STATIC_IMPORT_PATH
+apps/api/app/core/application/leads/use_cases.py,app.core.application.leads.use_cases,True,STATIC_IMPORT_PATH
+apps/api/app/core/async_runner.py,app.core.async_runner,True,STATIC_IMPORT_PATH
+apps/api/app/core/cache_manager.py,app.core.cache_manager,True,STATIC_IMPORT_PATH
+apps/api/app/core/database_safety.py,app.core.database_safety,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/core/domain/analytics/entities.py,app.core.domain.analytics.entities,True,STATIC_IMPORT_PATH
+apps/api/app/core/domain/analytics/ports.py,app.core.domain.analytics.ports,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/core/domain/automation/entities.py,app.core.domain.automation.entities,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/core/domain/automation/ports.py,app.core.domain.automation.ports,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/core/domain/bi/entities.py,app.core.domain.bi.entities,True,STATIC_IMPORT_PATH
+apps/api/app/core/domain/bi/ports.py,app.core.domain.bi.ports,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/core/domain/communication/entities.py,app.core.domain.communication.entities,True,STATIC_IMPORT_PATH
+apps/api/app/core/domain/communication/ports.py,app.core.domain.communication.ports,True,STATIC_IMPORT_PATH
+apps/api/app/core/domain/copilot/entities.py,app.core.domain.copilot.entities,True,STATIC_IMPORT_PATH
+apps/api/app/core/domain/copilot/ports.py,app.core.domain.copilot.ports,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/core/domain/leads/entities.py,app.core.domain.leads.entities,True,STATIC_IMPORT_PATH
+apps/api/app/core/domain/leads/ports.py,app.core.domain.leads.ports,True,STATIC_IMPORT_PATH
+apps/api/app/core/domain/localization/plugin.py,app.core.domain.localization.plugin,True,STATIC_IMPORT_PATH
+apps/api/app/core/domain/mobile/entities.py,app.core.domain.mobile.entities,True,STATIC_IMPORT_PATH
+apps/api/app/core/domain/mobile/ports.py,app.core.domain.mobile.ports,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/core/domain/performance/entities.py,app.core.domain.performance.entities,True,STATIC_IMPORT_PATH
+apps/api/app/core/domain/performance/ports.py,app.core.domain.performance.ports,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/core/domain/portal/entities.py,app.core.domain.portal.entities,True,STATIC_IMPORT_PATH
+apps/api/app/core/domain/portal/ports.py,app.core.domain.portal.ports,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/core/domain/properties/entities.py,app.core.domain.properties.entities,True,STATIC_IMPORT_PATH
+apps/api/app/core/domain/properties/ports.py,app.core.domain.properties.ports,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/core/domain/transactions/entities.py,app.core.domain.transactions.entities,True,STATIC_IMPORT_PATH
+apps/api/app/core/domain/transactions/ports.py,app.core.domain.transactions.ports,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/core/events/event_bus.py,app.core.events.event_bus,True,STATIC_IMPORT_PATH
+apps/api/app/core/integrations/provider_interface.py,app.core.integrations.provider_interface,True,STATIC_IMPORT_PATH
+apps/api/app/core/internationalization.py,app.core.internationalization,True,STATIC_IMPORT_PATH
+apps/api/app/core/plugins/plugin_runtime.py,app.core.plugins.plugin_runtime,True,STATIC_IMPORT_PATH
+apps/api/app/database.py,app.database,True,STATIC_IMPORT_PATH
+apps/api/app/dependencies.py,app.dependencies,True,STATIC_IMPORT_PATH
+apps/api/app/infrastructure/__init__.py,app.infrastructure,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/infrastructure/ai_gateway/__init__.py,app.infrastructure.ai_gateway,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/infrastructure/ai_gateway/action_auth.py,app.infrastructure.ai_gateway.action_auth,True,STATIC_IMPORT_PATH
+apps/api/app/infrastructure/ai_gateway/gateway.py,app.infrastructure.ai_gateway.gateway,True,STATIC_IMPORT_PATH
+apps/api/app/infrastructure/cache/query_cache.py,app.infrastructure.cache.query_cache,True,STATIC_IMPORT_PATH
+apps/api/app/infrastructure/channels/channel_adapters.py,app.infrastructure.channels.channel_adapters,True,STATIC_IMPORT_PATH
+apps/api/app/infrastructure/errors/exceptions.py,app.infrastructure.errors.exceptions,True,STATIC_IMPORT_PATH
+apps/api/app/infrastructure/errors/handlers.py,app.infrastructure.errors.handlers,True,STATIC_IMPORT_PATH
+apps/api/app/infrastructure/events/event_bus.py,app.infrastructure.events.event_bus,True,STATIC_IMPORT_PATH
+apps/api/app/infrastructure/events/subscribers.py,app.infrastructure.events.subscribers,True,STATIC_IMPORT_PATH
+apps/api/app/infrastructure/middleware/idempotency.py,app.infrastructure.middleware.idempotency,True,STATIC_IMPORT_PATH
+apps/api/app/infrastructure/middleware/observability_middleware.py,app.infrastructure.middleware.observability_middleware,True,STATIC_IMPORT_PATH
+apps/api/app/infrastructure/middleware/request_tracing.py,app.infrastructure.middleware.request_tracing,True,STATIC_IMPORT_PATH
+apps/api/app/infrastructure/monitoring/observability.py,app.infrastructure.monitoring.observability,True,STATIC_IMPORT_PATH
+apps/api/app/infrastructure/outbox/__init__.py,app.infrastructure.outbox,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/infrastructure/outbox/domain_events.py,app.infrastructure.outbox.domain_events,True,STATIC_IMPORT_PATH
+apps/api/app/infrastructure/outbox/outbox_service.py,app.infrastructure.outbox.outbox_service,True,STATIC_IMPORT_PATH
+apps/api/app/infrastructure/persistence/base_repository.py,app.infrastructure.persistence.base_repository,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/infrastructure/persistence/sqlalchemy_lead_repository.py,app.infrastructure.persistence.sqlalchemy_lead_repository,True,STATIC_IMPORT_PATH
+apps/api/app/infrastructure/persistence/unit_of_work.py,app.infrastructure.persistence.unit_of_work,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/infrastructure/plugins/country_registry.py,app.infrastructure.plugins.country_registry,True,STATIC_IMPORT_PATH
+apps/api/app/infrastructure/plugins/global_country_config.py,app.infrastructure.plugins.global_country_config,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/infrastructure/repositories/tenant_repository.py,app.infrastructure.repositories.tenant_repository,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/infrastructure/security/api_keys.py,app.infrastructure.security.api_keys,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/infrastructure/security/pii_sanitizer.py,app.infrastructure.security.pii_sanitizer,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/infrastructure/security/prompt_guard.py,app.infrastructure.security.prompt_guard,True,STATIC_IMPORT_PATH
+apps/api/app/infrastructure/security/rbac.py,app.infrastructure.security.rbac,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/infrastructure/security/secops.py,app.infrastructure.security.secops,True,STATIC_IMPORT_PATH
+apps/api/app/infrastructure/security/security_headers.py,app.infrastructure.security.security_headers,True,STATIC_IMPORT_PATH
+apps/api/app/infrastructure/security/tenant_guard.py,app.infrastructure.security.tenant_guard,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/infrastructure/storage/__init__.py,app.infrastructure.storage,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/infrastructure/storage/object_storage.py,app.infrastructure.storage.object_storage,True,STATIC_IMPORT_PATH
+apps/api/app/infrastructure/tenancy/__init__.py,app.infrastructure.tenancy,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/infrastructure/tenancy/scope.py,app.infrastructure.tenancy.scope,True,STATIC_IMPORT_PATH
+apps/api/app/main.py,app.main,True,STATIC_IMPORT_PATH
+apps/api/app/models/__init__.py,app.models,True,STATIC_IMPORT_PATH
+apps/api/app/models/acquisition_models.py,app.models.acquisition_models,True,STATIC_IMPORT_PATH
+apps/api/app/models/agent_models.py,app.models.agent_models,True,STATIC_IMPORT_PATH
+apps/api/app/models/ai_foundation_models.py,app.models.ai_foundation_models,True,STATIC_IMPORT_PATH
+apps/api/app/models/audit_log.py,app.models.audit_log,True,STATIC_IMPORT_PATH
+apps/api/app/models/audit_models.py,app.models.audit_models,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/models/base_mixins.py,app.models.base_mixins,True,STATIC_IMPORT_PATH
+apps/api/app/models/billing_models.py,app.models.billing_models,True,STATIC_IMPORT_PATH
+apps/api/app/models/broker.py,app.models.broker,True,STATIC_IMPORT_PATH
+apps/api/app/models/calendar_models.py,app.models.calendar_models,True,STATIC_IMPORT_PATH
+apps/api/app/models/command_center_models.py,app.models.command_center_models,True,STATIC_IMPORT_PATH
+apps/api/app/models/communication_models.py,app.models.communication_models,True,STATIC_IMPORT_PATH
+apps/api/app/models/conversation.py,app.models.conversation,True,STATIC_IMPORT_PATH
+apps/api/app/models/copilot_models.py,app.models.copilot_models,True,STATIC_IMPORT_PATH
+apps/api/app/models/crm_intelligence_models.py,app.models.crm_intelligence_models,True,STATIC_IMPORT_PATH
+apps/api/app/models/crm_models.py,app.models.crm_models,True,STATIC_IMPORT_PATH
+apps/api/app/models/customer_success_models.py,app.models.customer_success_models,True,STATIC_IMPORT_PATH
+apps/api/app/models/deal_models.py,app.models.deal_models,True,STATIC_IMPORT_PATH
+apps/api/app/models/developer_models.py,app.models.developer_models,True,STATIC_IMPORT_PATH
+apps/api/app/models/discovery_models.py,app.models.discovery_models,True,STATIC_IMPORT_PATH
+apps/api/app/models/enrichment_models.py,app.models.enrichment_models,True,STATIC_IMPORT_PATH
+apps/api/app/models/follow_up.py,app.models.follow_up,True,STATIC_IMPORT_PATH
+apps/api/app/models/follow_up_models.py,app.models.follow_up_models,True,STATIC_IMPORT_PATH
+apps/api/app/models/global_models.py,app.models.global_models,True,STATIC_IMPORT_PATH
+apps/api/app/models/identity_models.py,app.models.identity_models,True,STATIC_IMPORT_PATH
+apps/api/app/models/infrastructure_models.py,app.models.infrastructure_models,True,STATIC_IMPORT_PATH
+apps/api/app/models/ingestion_models.py,app.models.ingestion_models,True,STATIC_IMPORT_PATH
+apps/api/app/models/intelligence_models.py,app.models.intelligence_models,True,STATIC_IMPORT_PATH
+apps/api/app/models/inventory_models.py,app.models.inventory_models,True,STATIC_IMPORT_PATH
+apps/api/app/models/invitation_models.py,app.models.invitation_models,True,STATIC_IMPORT_PATH
+apps/api/app/models/knowledge_models.py,app.models.knowledge_models,True,STATIC_IMPORT_PATH
+apps/api/app/models/lead.py,app.models.lead,True,STATIC_IMPORT_PATH
+apps/api/app/models/lead_intelligence_models.py,app.models.lead_intelligence_models,True,STATIC_IMPORT_PATH
+apps/api/app/models/marketing_models.py,app.models.marketing_models,True,STATIC_IMPORT_PATH
+apps/api/app/models/marketplace_models.py,app.models.marketplace_models,True,STATIC_IMPORT_PATH
+apps/api/app/models/memory_models.py,app.models.memory_models,True,STATIC_IMPORT_PATH
+apps/api/app/models/observability_models.py,app.models.observability_models,True,STATIC_IMPORT_PATH
+apps/api/app/models/onboarding_models.py,app.models.onboarding_models,True,STATIC_IMPORT_PATH
+apps/api/app/models/organization.py,app.models.organization,True,STATIC_IMPORT_PATH
+apps/api/app/models/outbox_models.py,app.models.outbox_models,True,STATIC_IMPORT_PATH
+apps/api/app/models/payment_models.py,app.models.payment_models,True,STATIC_IMPORT_PATH
+apps/api/app/models/portal_models.py,app.models.portal_models,True,STATIC_IMPORT_PATH
+apps/api/app/models/predictive_models.py,app.models.predictive_models,True,STATIC_IMPORT_PATH
+apps/api/app/models/property_models.py,app.models.property_models,True,STATIC_IMPORT_PATH
+apps/api/app/models/prospect_intelligence_models.py,app.models.prospect_intelligence_models,True,STATIC_IMPORT_PATH
+apps/api/app/models/qualification_models.py,app.models.qualification_models,True,STATIC_IMPORT_PATH
+apps/api/app/models/recommendation_models.py,app.models.recommendation_models,True,STATIC_IMPORT_PATH
+apps/api/app/models/revenue_autopilot_models.py,app.models.revenue_autopilot_models,True,STATIC_IMPORT_PATH
+apps/api/app/models/revenue_intelligence_b09_models.py,app.models.revenue_intelligence_b09_models,True,STATIC_IMPORT_PATH
+apps/api/app/models/revenue_intelligence_models.py,app.models.revenue_intelligence_models,True,STATIC_IMPORT_PATH
+apps/api/app/models/sales_pipeline_models.py,app.models.sales_pipeline_models,True,STATIC_IMPORT_PATH
+apps/api/app/models/score.py,app.models.score,True,STATIC_IMPORT_PATH
+apps/api/app/models/search_models.py,app.models.search_models,True,STATIC_IMPORT_PATH
+apps/api/app/models/security_models.py,app.models.security_models,True,STATIC_IMPORT_PATH
+apps/api/app/models/subscription.py,app.models.subscription,True,STATIC_IMPORT_PATH
+apps/api/app/models/transaction_models.py,app.models.transaction_models,True,STATIC_IMPORT_PATH
+apps/api/app/models/user.py,app.models.user,True,STATIC_IMPORT_PATH
+apps/api/app/models/workflow_models.py,app.models.workflow_models,True,STATIC_IMPORT_PATH
+apps/api/app/modules/__init__.py,app.modules,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/ai_agent/__init__.py,app.modules.ai_agent,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/ai_agent/action_executor.py,app.modules.ai_agent.action_executor,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/action_policy.py,app.modules.ai_agent.action_policy,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/agent_trace.py,app.modules.ai_agent.agent_trace,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/channel_gateway/__init__.py,app.modules.ai_agent.channel_gateway,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/ai_agent/channel_gateway/gateway.py,app.modules.ai_agent.channel_gateway.gateway,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/context_builder/__init__.py,app.modules.ai_agent.context_builder,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/ai_agent/context_builder/builder.py,app.modules.ai_agent.context_builder.builder,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/conversation_manager/__init__.py,app.modules.ai_agent.conversation_manager,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/ai_agent/conversation_manager/manager.py,app.modules.ai_agent.conversation_manager.manager,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/decision_engine/__init__.py,app.modules.ai_agent.decision_engine,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/ai_agent/decision_engine/engine.py,app.modules.ai_agent.decision_engine.engine,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/events/__init__.py,app.modules.ai_agent.events,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/ai_agent/events/events.py,app.modules.ai_agent.events.events,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/ai_agent/handoff/__init__.py,app.modules.ai_agent.handoff,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/ai_agent/handoff/handoff_service.py,app.modules.ai_agent.handoff.handoff_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/llm_router/__init__.py,app.modules.ai_agent.llm_router,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/ai_agent/llm_router/adapters/__init__.py,app.modules.ai_agent.llm_router.adapters,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/ai_agent/llm_router/adapters/anthropic_adapter.py,app.modules.ai_agent.llm_router.adapters.anthropic_adapter,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/llm_router/adapters/azure_adapter.py,app.modules.ai_agent.llm_router.adapters.azure_adapter,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/ai_agent/llm_router/adapters/google_adapter.py,app.modules.ai_agent.llm_router.adapters.google_adapter,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/llm_router/adapters/openai_adapter.py,app.modules.ai_agent.llm_router.adapters.openai_adapter,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/llm_router/base_adapter.py,app.modules.ai_agent.llm_router.base_adapter,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/llm_router/provider_factory.py,app.modules.ai_agent.llm_router.provider_factory,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/llm_router/router.py,app.modules.ai_agent.llm_router.router,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/memory_adapter/__init__.py,app.modules.ai_agent.memory_adapter,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/ai_agent/memory_adapter/long_term.py,app.modules.ai_agent.memory_adapter.long_term,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/memory_adapter/short_term.py,app.modules.ai_agent.memory_adapter.short_term,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/ai_agent/memory_adapter/summary_writer.py,app.modules.ai_agent.memory_adapter.summary_writer,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/monitoring/__init__.py,app.modules.ai_agent.monitoring,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/ai_agent/monitoring/tracker.py,app.modules.ai_agent.monitoring.tracker,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/next_best_action.py,app.modules.ai_agent.next_best_action,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/objection_engine.py,app.modules.ai_agent.objection_engine,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/orchestrator/__init__.py,app.modules.ai_agent.orchestrator,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/ai_agent/orchestrator/orchestrator.py,app.modules.ai_agent.orchestrator.orchestrator,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/ai_agent/prompt_engine/__init__.py,app.modules.ai_agent.prompt_engine,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/ai_agent/prompt_engine/builder.py,app.modules.ai_agent.prompt_engine.builder,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/prompt_engine/templates.py,app.modules.ai_agent.prompt_engine.templates,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/response_generator/__init__.py,app.modules.ai_agent.response_generator,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/ai_agent/response_generator/safety_guard.py,app.modules.ai_agent.response_generator.safety_guard,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/router.py,app.modules.ai_agent.router,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/safety/runtime_governor.py,app.modules.ai_agent.safety.runtime_governor,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/ai_agent/sales_agent.py,app.modules.ai_agent.sales_agent,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/seeder.py,app.modules.ai_agent.seeder,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/state_machine/__init__.py,app.modules.ai_agent.state_machine,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/ai_agent/state_machine/fsm.py,app.modules.ai_agent.state_machine.fsm,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/state_machine/persistence.py,app.modules.ai_agent.state_machine.persistence,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/strategy_engine/__init__.py,app.modules.ai_agent.strategy_engine,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/ai_agent/strategy_engine/selector.py,app.modules.ai_agent.strategy_engine.selector,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/strategy_engine/strategies.py,app.modules.ai_agent.strategy_engine.strategies,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/tool_executor/__init__.py,app.modules.ai_agent.tool_executor,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/ai_agent/tool_executor/executor.py,app.modules.ai_agent.tool_executor.executor,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/tool_executor/registry.py,app.modules.ai_agent.tool_executor.registry,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/tool_executor/services.py,app.modules.ai_agent.tool_executor.services,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/websocket_handler.py,app.modules.ai_agent.websocket_handler,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/workers/__init__.py,app.modules.ai_agent.workers,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/ai_agent/workers/tasks.py,app.modules.ai_agent.workers.tasks,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/ai_agent/workforce/__init__.py,app.modules.ai_agent.workforce,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/ai_agent/workforce/context.py,app.modules.ai_agent.workforce.context,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/workforce/controller.py,app.modules.ai_agent.workforce.controller,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/workforce/enums.py,app.modules.ai_agent.workforce.enums,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/workforce/orchestrator.py,app.modules.ai_agent.workforce.orchestrator,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/workforce/policy.py,app.modules.ai_agent.workforce.policy,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/workforce/protocols.py,app.modules.ai_agent.workforce.protocols,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/workforce/registry.py,app.modules.ai_agent.workforce.registry,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/workforce/router.py,app.modules.ai_agent.workforce.router,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/workforce/specialists/__init__.py,app.modules.ai_agent.workforce.specialists,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/workforce/specialists/appointment_assistant.py,app.modules.ai_agent.workforce.specialists.appointment_assistant,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/workforce/specialists/base.py,app.modules.ai_agent.workforce.specialists.base,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/workforce/specialists/followup_agent.py,app.modules.ai_agent.workforce.specialists.followup_agent,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/workforce/specialists/handoff_assistant.py,app.modules.ai_agent.workforce.specialists.handoff_assistant,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/workforce/specialists/manager_command_agent.py,app.modules.ai_agent.workforce.specialists.manager_command_agent,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/workforce/specialists/property_advisor.py,app.modules.ai_agent.workforce.specialists.property_advisor,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/workforce/specialists/qualification_agent.py,app.modules.ai_agent.workforce.specialists.qualification_agent,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/workforce/specialists/revenue_copilot.py,app.modules.ai_agent.workforce.specialists.revenue_copilot,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/workforce/specialists/sales_agent.py,app.modules.ai_agent.workforce.specialists.sales_agent,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ai_agent/workforce/tool_matrix.py,app.modules.ai_agent.workforce.tool_matrix,True,STATIC_IMPORT_PATH
+apps/api/app/modules/alerts/controller/alert_controller.py,app.modules.alerts.controller.alert_controller,True,STATIC_IMPORT_PATH
+apps/api/app/modules/alerts/service/alert_service.py,app.modules.alerts.service.alert_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/api_keys/controller/api_key_controller.py,app.modules.api_keys.controller.api_key_controller,True,STATIC_IMPORT_PATH
+apps/api/app/modules/api_keys/dto/api_key_dto.py,app.modules.api_keys.dto.api_key_dto,True,STATIC_IMPORT_PATH
+apps/api/app/modules/api_keys/service/api_key_service.py,app.modules.api_keys.service.api_key_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/audit/controller/audit_controller.py,app.modules.audit.controller.audit_controller,True,STATIC_IMPORT_PATH
+apps/api/app/modules/audit/dto/audit_dto.py,app.modules.audit.dto.audit_dto,True,STATIC_IMPORT_PATH
+apps/api/app/modules/audit/interfaces/repository_interface.py,app.modules.audit.interfaces.repository_interface,True,STATIC_IMPORT_PATH
+apps/api/app/modules/audit/repository/audit_repository.py,app.modules.audit.repository.audit_repository,True,STATIC_IMPORT_PATH
+apps/api/app/modules/audit/service/audit_service.py,app.modules.audit.service.audit_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/auth/__init__.py,app.modules.auth,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/auth/account_deletion_service.py,app.modules.auth.account_deletion_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/auth/invitation_service.py,app.modules.auth.invitation_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/auth/invitations_router.py,app.modules.auth.invitations_router,True,STATIC_IMPORT_PATH
+apps/api/app/modules/auth/oauth_revocation.py,app.modules.auth.oauth_revocation,True,STATIC_IMPORT_PATH
+apps/api/app/modules/auth/password_reset_service.py,app.modules.auth.password_reset_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/auth/router.py,app.modules.auth.router,True,STATIC_IMPORT_PATH
+apps/api/app/modules/auth/schemas.py,app.modules.auth.schemas,True,STATIC_IMPORT_PATH
+apps/api/app/modules/auth/service.py,app.modules.auth.service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/autonomous_loop/__init__.py,app.modules.autonomous_loop,True,STATIC_IMPORT_PATH
+apps/api/app/modules/autonomous_loop/audit_service.py,app.modules.autonomous_loop.audit_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/autonomous_loop/automation_policy.py,app.modules.autonomous_loop.automation_policy,True,STATIC_IMPORT_PATH
+apps/api/app/modules/autonomous_loop/dead_letter_service.py,app.modules.autonomous_loop.dead_letter_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/autonomous_loop/dto.py,app.modules.autonomous_loop.dto,True,STATIC_IMPORT_PATH
+apps/api/app/modules/autonomous_loop/emergency_pause.py,app.modules.autonomous_loop.emergency_pause,True,STATIC_IMPORT_PATH
+apps/api/app/modules/autonomous_loop/event_store.py,app.modules.autonomous_loop.event_store,True,STATIC_IMPORT_PATH
+apps/api/app/modules/autonomous_loop/guard_chain.py,app.modules.autonomous_loop.guard_chain,True,STATIC_IMPORT_PATH
+apps/api/app/modules/autonomous_loop/loop_protection.py,app.modules.autonomous_loop.loop_protection,True,STATIC_IMPORT_PATH
+apps/api/app/modules/autonomous_loop/metrics.py,app.modules.autonomous_loop.metrics,True,STATIC_IMPORT_PATH
+apps/api/app/modules/autonomous_loop/models.py,app.modules.autonomous_loop.models,True,STATIC_IMPORT_PATH
+apps/api/app/modules/autonomous_loop/orchestrator.py,app.modules.autonomous_loop.orchestrator,True,STATIC_IMPORT_PATH
+apps/api/app/modules/autonomous_loop/phase2_agent_contracts.py,app.modules.autonomous_loop.phase2_agent_contracts,True,STATIC_IMPORT_PATH
+apps/api/app/modules/autonomous_loop/phase2_governance.py,app.modules.autonomous_loop.phase2_governance,True,STATIC_IMPORT_PATH
+apps/api/app/modules/autonomous_loop/phase2_telemetry.py,app.modules.autonomous_loop.phase2_telemetry,True,STATIC_IMPORT_PATH
+apps/api/app/modules/autonomous_loop/phase2b_agents.py,app.modules.autonomous_loop.phase2b_agents,True,STATIC_IMPORT_PATH
+apps/api/app/modules/autonomous_loop/phase2b_approval_queue.py,app.modules.autonomous_loop.phase2b_approval_queue,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/autonomous_loop/phase2b_pilot_engine.py,app.modules.autonomous_loop.phase2b_pilot_engine,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/autonomous_loop/phase2c3a_readiness.py,app.modules.autonomous_loop.phase2c3a_readiness,True,STATIC_IMPORT_PATH
+apps/api/app/modules/autonomous_loop/phase2c_comparison_engine.py,app.modules.autonomous_loop.phase2c_comparison_engine,True,STATIC_IMPORT_PATH
+apps/api/app/modules/autonomous_loop/phase2c_context_builder.py,app.modules.autonomous_loop.phase2c_context_builder,True,STATIC_IMPORT_PATH
+apps/api/app/modules/autonomous_loop/phase2c_durable_models.py,app.modules.autonomous_loop.phase2c_durable_models,True,STATIC_IMPORT_PATH
+apps/api/app/modules/autonomous_loop/phase2c_event_bridge.py,app.modules.autonomous_loop.phase2c_event_bridge,True,STATIC_IMPORT_PATH
+apps/api/app/modules/autonomous_loop/phase2c_pilot_repository.py,app.modules.autonomous_loop.phase2c_pilot_repository,True,STATIC_IMPORT_PATH
+apps/api/app/modules/autonomous_loop/phase2c_runtime.py,app.modules.autonomous_loop.phase2c_runtime,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/autonomous_loop/phase2c_tool_contracts.py,app.modules.autonomous_loop.phase2c_tool_contracts,True,STATIC_IMPORT_PATH
+apps/api/app/modules/autonomous_loop/router.py,app.modules.autonomous_loop.router,True,STATIC_IMPORT_PATH
+apps/api/app/modules/autonomous_loop/state_machine.py,app.modules.autonomous_loop.state_machine,True,STATIC_IMPORT_PATH
+apps/api/app/modules/autonomous_loop/taxonomies.py,app.modules.autonomous_loop.taxonomies,True,STATIC_IMPORT_PATH
+apps/api/app/modules/autonomous_loop/workers/__init__.py,app.modules.autonomous_loop.workers,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/autonomous_loop/workers/loop_tasks.py,app.modules.autonomous_loop.workers.loop_tasks,True,STATIC_IMPORT_PATH
+apps/api/app/modules/backup/service/backup_service.py,app.modules.backup.service.backup_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/billing/domain/money.py,app.modules.billing.domain.money,True,STATIC_IMPORT_PATH
+apps/api/app/modules/billing/dto/payment_dto.py,app.modules.billing.dto.payment_dto,True,STATIC_IMPORT_PATH
+apps/api/app/modules/billing/routers/admin_router.py,app.modules.billing.routers.admin_router,True,STATIC_IMPORT_PATH
+apps/api/app/modules/billing/routers/portal_router.py,app.modules.billing.routers.portal_router,True,STATIC_IMPORT_PATH
+apps/api/app/modules/billing/services/catalog_service.py,app.modules.billing.services.catalog_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/billing/services/cost_ledger_service.py,app.modules.billing.services.cost_ledger_service,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/billing/services/credit_service.py,app.modules.billing.services.credit_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/billing/services/entitlement_service.py,app.modules.billing.services.entitlement_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/billing/services/invoice_engine.py,app.modules.billing.services.invoice_engine,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/billing/services/payment_provider.py,app.modules.billing.services.payment_provider,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/billing/services/payment_state_machine.py,app.modules.billing.services.payment_state_machine,True,STATIC_IMPORT_PATH
+apps/api/app/modules/billing/services/razorpay_service.py,app.modules.billing.services.razorpay_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/billing/services/reconciliation_service.py,app.modules.billing.services.reconciliation_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/billing/services/subscription_engine.py,app.modules.billing.services.subscription_engine,True,STATIC_IMPORT_PATH
+apps/api/app/modules/billing/services/unit_economics_service.py,app.modules.billing.services.unit_economics_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/billing/services/usage_metering_service.py,app.modules.billing.services.usage_metering_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/billing/tasks.py,app.modules.billing.tasks,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/calendar/agent_matching/agent_matcher.py,app.modules.calendar.agent_matching.agent_matcher,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/calendar/auth/calendar_oauth_service.py,app.modules.calendar.auth.calendar_oauth_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/calendar/auth/token_refresh_service.py,app.modules.calendar.auth.token_refresh_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/calendar/availability/availability_engine.py,app.modules.calendar.availability.availability_engine,True,STATIC_IMPORT_PATH
+apps/api/app/modules/calendar/booking/booking_service.py,app.modules.calendar.booking.booking_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/calendar/booking_lock/lock_manager.py,app.modules.calendar.booking_lock.lock_manager,True,STATIC_IMPORT_PATH
+apps/api/app/modules/calendar/cancellation/cancellation_service.py,app.modules.calendar.cancellation.cancellation_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/calendar/conflict_resolution/conflict_service.py,app.modules.calendar.conflict_resolution.conflict_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/calendar/dto/calendar_schemas.py,app.modules.calendar.dto.calendar_schemas,True,STATIC_IMPORT_PATH
+apps/api/app/modules/calendar/events/calendar_events.py,app.modules.calendar.events.calendar_events,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/calendar/exceptions.py,app.modules.calendar.exceptions,True,STATIC_IMPORT_PATH
+apps/api/app/modules/calendar/no_show/no_show_service.py,app.modules.calendar.no_show.no_show_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/calendar/post_meeting/post_meeting_service.py,app.modules.calendar.post_meeting.post_meeting_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/calendar/preparation/preparation_brief_service.py,app.modules.calendar.preparation.preparation_brief_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/calendar/providers/calendar_provider_factory.py,app.modules.calendar.providers.calendar_provider_factory,True,STATIC_IMPORT_PATH
+apps/api/app/modules/calendar/providers/google_provider.py,app.modules.calendar.providers.google_provider,True,STATIC_IMPORT_PATH
+apps/api/app/modules/calendar/providers/microsoft_provider.py,app.modules.calendar.providers.microsoft_provider,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/calendar/providers/provider_interface.py,app.modules.calendar.providers.provider_interface,True,STATIC_IMPORT_PATH
+apps/api/app/modules/calendar/reminders/reminder_worker.py,app.modules.calendar.reminders.reminder_worker,True,STATIC_IMPORT_PATH
+apps/api/app/modules/calendar/rescheduling/rescheduling_service.py,app.modules.calendar.rescheduling.rescheduling_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/calendar/router.py,app.modules.calendar.router,True,STATIC_IMPORT_PATH
+apps/api/app/modules/calendar/service.py,app.modules.calendar.service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/calendar/slot_generation/slot_generator.py,app.modules.calendar.slot_generation.slot_generator,True,STATIC_IMPORT_PATH
+apps/api/app/modules/calendar/tests/test_calendar_engine.py,app.modules.calendar.tests.test_calendar_engine,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/calendar/tools/agent_tools.py,app.modules.calendar.tools.agent_tools,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/calendar/viewing/viewing_service.py,app.modules.calendar.viewing.viewing_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/calendar/workers/__init__.py,app.modules.calendar.workers,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/calendar/workers/calendar_tasks.py,app.modules.calendar.workers.calendar_tasks,True,STATIC_IMPORT_PATH
+apps/api/app/modules/command_center/__init__.py,app.modules.command_center,True,STATIC_IMPORT_PATH
+apps/api/app/modules/command_center/briefing_service.py,app.modules.command_center.briefing_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/command_center/dto.py,app.modules.command_center.dto,True,STATIC_IMPORT_PATH
+apps/api/app/modules/command_center/inventory_intelligence.py,app.modules.command_center.inventory_intelligence,True,STATIC_IMPORT_PATH
+apps/api/app/modules/command_center/priority_engine.py,app.modules.command_center.priority_engine,True,STATIC_IMPORT_PATH
+apps/api/app/modules/command_center/router.py,app.modules.command_center.router,True,STATIC_IMPORT_PATH
+apps/api/app/modules/command_center/service.py,app.modules.command_center.service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/communication/__init__.py,app.modules.communication,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/communication/automation_policy.py,app.modules.communication.automation_policy,True,STATIC_IMPORT_PATH
+apps/api/app/modules/communication/canonical_service.py,app.modules.communication.canonical_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/communication/channel_manager/__init__.py,app.modules.communication.channel_manager,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/communication/channel_manager/manager.py,app.modules.communication.channel_manager.manager,True,STATIC_IMPORT_PATH
+apps/api/app/modules/communication/channels/__init__.py,app.modules.communication.channels,True,STATIC_IMPORT_PATH
+apps/api/app/modules/communication/channels/enums.py,app.modules.communication.channels.enums,True,STATIC_IMPORT_PATH
+apps/api/app/modules/communication/channels/gate.py,app.modules.communication.channels.gate,True,STATIC_IMPORT_PATH
+apps/api/app/modules/communication/channels/status.py,app.modules.communication.channels.status,True,STATIC_IMPORT_PATH
+apps/api/app/modules/communication/conversation_router/__init__.py,app.modules.communication.conversation_router,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/communication/conversation_router/router.py,app.modules.communication.conversation_router.router,True,STATIC_IMPORT_PATH
+apps/api/app/modules/communication/delivery_engine/__init__.py,app.modules.communication.delivery_engine,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/communication/delivery_engine/engine.py,app.modules.communication.delivery_engine.engine,True,STATIC_IMPORT_PATH
+apps/api/app/modules/communication/delivery_engine/real_delivery_engine.py,app.modules.communication.delivery_engine.real_delivery_engine,True,STATIC_IMPORT_PATH
+apps/api/app/modules/communication/events/__init__.py,app.modules.communication.events,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/communication/events/comm_events.py,app.modules.communication.events.comm_events,True,STATIC_IMPORT_PATH
+apps/api/app/modules/communication/hub/__init__.py,app.modules.communication.hub,True,STATIC_IMPORT_PATH
+apps/api/app/modules/communication/hub/communication_hub.py,app.modules.communication.hub.communication_hub,True,STATIC_IMPORT_PATH
+apps/api/app/modules/communication/human_takeover/__init__.py,app.modules.communication.human_takeover,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/communication/human_takeover/takeover_service.py,app.modules.communication.human_takeover.takeover_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/communication/media_handler/__init__.py,app.modules.communication.media_handler,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/communication/media_handler/media_service.py,app.modules.communication.media_handler.media_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/communication/monitoring/__init__.py,app.modules.communication.monitoring,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/communication/monitoring/comm_monitor.py,app.modules.communication.monitoring.comm_monitor,True,STATIC_IMPORT_PATH
+apps/api/app/modules/communication/monitoring/delivery_metrics.py,app.modules.communication.monitoring.delivery_metrics,True,STATIC_IMPORT_PATH
+apps/api/app/modules/communication/normalizer/__init__.py,app.modules.communication.normalizer,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/communication/normalizer/message_normalizer.py,app.modules.communication.normalizer.message_normalizer,True,STATIC_IMPORT_PATH
+apps/api/app/modules/communication/presence/__init__.py,app.modules.communication.presence,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/communication/presence/presence_service.py,app.modules.communication.presence.presence_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/communication/provider_adapters/__init__.py,app.modules.communication.provider_adapters,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/communication/provider_adapters/base_provider.py,app.modules.communication.provider_adapters.base_provider,True,STATIC_IMPORT_PATH
+apps/api/app/modules/communication/provider_adapters/email_smtp_provider.py,app.modules.communication.provider_adapters.email_smtp_provider,True,STATIC_IMPORT_PATH
+apps/api/app/modules/communication/provider_adapters/sms_provider.py,app.modules.communication.provider_adapters.sms_provider,True,STATIC_IMPORT_PATH
+apps/api/app/modules/communication/provider_adapters/telegram_provider.py,app.modules.communication.provider_adapters.telegram_provider,True,STATIC_IMPORT_PATH
+apps/api/app/modules/communication/provider_adapters/webchat_provider.py,app.modules.communication.provider_adapters.webchat_provider,True,STATIC_IMPORT_PATH
+apps/api/app/modules/communication/provider_adapters/whatsapp_provider.py,app.modules.communication.provider_adapters.whatsapp_provider,True,STATIC_IMPORT_PATH
+apps/api/app/modules/communication/provider_config_service.py,app.modules.communication.provider_config_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/communication/retry_engine/__init__.py,app.modules.communication.retry_engine,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/communication/retry_engine/retry.py,app.modules.communication.retry_engine.retry,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/communication/router.py,app.modules.communication.router,True,STATIC_IMPORT_PATH
+apps/api/app/modules/communication/template_engine/__init__.py,app.modules.communication.template_engine,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/communication/template_engine/engine.py,app.modules.communication.template_engine.engine,True,STATIC_IMPORT_PATH
+apps/api/app/modules/communication/workers/__init__.py,app.modules.communication.workers,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/communication/workers/delivery_tasks.py,app.modules.communication.workers.delivery_tasks,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/compliance/service/compliance_service.py,app.modules.compliance.service.compliance_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/conversation_intelligence/__init__.py,app.modules.conversation_intelligence,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/conversation_intelligence/analytics_service.py,app.modules.conversation_intelligence.analytics_service,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/conversation_intelligence/appointment_detector.py,app.modules.conversation_intelligence.appointment_detector,True,STATIC_IMPORT_PATH
+apps/api/app/modules/conversation_intelligence/buying_signal_detector.py,app.modules.conversation_intelligence.buying_signal_detector,True,STATIC_IMPORT_PATH
+apps/api/app/modules/conversation_intelligence/dto.py,app.modules.conversation_intelligence.dto,True,STATIC_IMPORT_PATH
+apps/api/app/modules/conversation_intelligence/handoff_service.py,app.modules.conversation_intelligence.handoff_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/conversation_intelligence/intent_extractor.py,app.modules.conversation_intelligence.intent_extractor,True,STATIC_IMPORT_PATH
+apps/api/app/modules/conversation_intelligence/language_detector.py,app.modules.conversation_intelligence.language_detector,True,STATIC_IMPORT_PATH
+apps/api/app/modules/conversation_intelligence/metrics.py,app.modules.conversation_intelligence.metrics,True,STATIC_IMPORT_PATH
+apps/api/app/modules/conversation_intelligence/negotiation_detector.py,app.modules.conversation_intelligence.negotiation_detector,True,STATIC_IMPORT_PATH
+apps/api/app/modules/conversation_intelligence/objection_detector.py,app.modules.conversation_intelligence.objection_detector,True,STATIC_IMPORT_PATH
+apps/api/app/modules/conversation_intelligence/response_generator.py,app.modules.conversation_intelligence.response_generator,True,STATIC_IMPORT_PATH
+apps/api/app/modules/conversation_intelligence/router.py,app.modules.conversation_intelligence.router,True,STATIC_IMPORT_PATH
+apps/api/app/modules/conversation_intelligence/service.py,app.modules.conversation_intelligence.service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/conversation_intelligence/session_service.py,app.modules.conversation_intelligence.session_service,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/conversation_intelligence/taxonomies.py,app.modules.conversation_intelligence.taxonomies,True,STATIC_IMPORT_PATH
+apps/api/app/modules/conversation_intelligence/whatsapp_pipeline.py,app.modules.conversation_intelligence.whatsapp_pipeline,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/conversation_intelligence/workers/__init__.py,app.modules.conversation_intelligence.workers,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/conversation_intelligence/workers/response_tasks.py,app.modules.conversation_intelligence.workers.response_tasks,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/copilot/engine/copilot_agent.py,app.modules.copilot.engine.copilot_agent,True,STATIC_IMPORT_PATH
+apps/api/app/modules/copilot/knowledge/product_knowledge.py,app.modules.copilot.knowledge.product_knowledge,True,STATIC_IMPORT_PATH
+apps/api/app/modules/copilot/tools/tool_registry.py,app.modules.copilot.tools.tool_registry,True,STATIC_IMPORT_PATH
+apps/api/app/modules/crm/__init__.py,app.modules.crm,True,STATIC_IMPORT_PATH
+apps/api/app/modules/crm/controller/crm_controller.py,app.modules.crm.controller.crm_controller,True,STATIC_IMPORT_PATH
+apps/api/app/modules/crm/dto/crm_schemas.py,app.modules.crm.dto.crm_schemas,True,STATIC_IMPORT_PATH
+apps/api/app/modules/crm/services/crm_lead_service.py,app.modules.crm.services.crm_lead_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/crm/services/crm_pipeline_service.py,app.modules.crm.services.crm_pipeline_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/crm/services/crm_search_service.py,app.modules.crm.services.crm_search_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/crm/services/crm_timeline_service.py,app.modules.crm.services.crm_timeline_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/crm/services/customer_360_service.py,app.modules.crm.services.customer_360_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/crm_intelligence/anomaly_detection/anomaly_engine.py,app.modules.crm_intelligence.anomaly_detection.anomaly_engine,True,STATIC_IMPORT_PATH
+apps/api/app/modules/crm_intelligence/daily_brief/brief_service.py,app.modules.crm_intelligence.daily_brief.brief_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/crm_intelligence/dto/intelligence_schemas.py,app.modules.crm_intelligence.dto.intelligence_schemas,True,STATIC_IMPORT_PATH
+apps/api/app/modules/crm_intelligence/feature_store/feature_aggregator.py,app.modules.crm_intelligence.feature_store.feature_aggregator,True,STATIC_IMPORT_PATH
+apps/api/app/modules/crm_intelligence/insight_engine/insight_service.py,app.modules.crm_intelligence.insight_engine.insight_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/crm_intelligence/lead_health/lead_health_engine.py,app.modules.crm_intelligence.lead_health.lead_health_engine,True,STATIC_IMPORT_PATH
+apps/api/app/modules/crm_intelligence/next_best_action/nba_engine.py,app.modules.crm_intelligence.next_best_action.nba_engine,True,STATIC_IMPORT_PATH
+apps/api/app/modules/crm_intelligence/pipeline_health/pipeline_engine.py,app.modules.crm_intelligence.pipeline_health.pipeline_engine,True,STATIC_IMPORT_PATH
+apps/api/app/modules/crm_intelligence/router.py,app.modules.crm_intelligence.router,True,STATIC_IMPORT_PATH
+apps/api/app/modules/crm_intelligence/service.py,app.modules.crm_intelligence.service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/crm_intelligence/sla_monitoring/sla_engine.py,app.modules.crm_intelligence.sla_monitoring.sla_engine,True,STATIC_IMPORT_PATH
+apps/api/app/modules/crm_intelligence/tests/test_crm_intelligence.py,app.modules.crm_intelligence.tests.test_crm_intelligence,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/crm_intelligence/tools/copilot_tools.py,app.modules.crm_intelligence.tools.copilot_tools,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/crm_intelligence/workers/intelligence_tasks.py,app.modules.crm_intelligence.workers.intelligence_tasks,True,STATIC_IMPORT_PATH
+apps/api/app/modules/crm_intelligence/workload_intelligence/workload_engine.py,app.modules.crm_intelligence.workload_intelligence.workload_engine,True,STATIC_IMPORT_PATH
+apps/api/app/modules/customer_intelligence/router.py,app.modules.customer_intelligence.router,True,STATIC_IMPORT_PATH
+apps/api/app/modules/customer_intelligence/schemas.py,app.modules.customer_intelligence.schemas,True,STATIC_IMPORT_PATH
+apps/api/app/modules/customer_intelligence/service.py,app.modules.customer_intelligence.service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/deals/__init__.py,app.modules.deals,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/deals/controller/__init__.py,app.modules.deals.controller,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/deals/controller/deal_controller.py,app.modules.deals.controller.deal_controller,True,STATIC_IMPORT_PATH
+apps/api/app/modules/deals/dto/__init__.py,app.modules.deals.dto,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/deals/dto/deal_schemas.py,app.modules.deals.dto.deal_schemas,True,STATIC_IMPORT_PATH
+apps/api/app/modules/deals/router.py,app.modules.deals.router,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/deals/services/__init__.py,app.modules.deals.services,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/deals/services/deal_service.py,app.modules.deals.services.deal_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/diagnostics/controller/diagnostics_controller.py,app.modules.diagnostics.controller.diagnostics_controller,True,STATIC_IMPORT_PATH
+apps/api/app/modules/diagnostics/integrity_checker.py,app.modules.diagnostics.integrity_checker,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/discovery/__init__.py,app.modules.discovery,True,STATIC_IMPORT_PATH
+apps/api/app/modules/discovery/connectors/base_provider.py,app.modules.discovery.connectors.base_provider,True,STATIC_IMPORT_PATH
+apps/api/app/modules/discovery/connectors/customer_api_provider.py,app.modules.discovery.connectors.customer_api_provider,True,STATIC_IMPORT_PATH
+apps/api/app/modules/discovery/connectors/google_provider.py,app.modules.discovery.connectors.google_provider,True,STATIC_IMPORT_PATH
+apps/api/app/modules/discovery/connectors/licensed_provider.py,app.modules.discovery.connectors.licensed_provider,True,STATIC_IMPORT_PATH
+apps/api/app/modules/discovery/connectors/meta_provider.py,app.modules.discovery.connectors.meta_provider,True,STATIC_IMPORT_PATH
+apps/api/app/modules/discovery/connectors/partner_provider.py,app.modules.discovery.connectors.partner_provider,True,STATIC_IMPORT_PATH
+apps/api/app/modules/discovery/connectors/provider_registry.py,app.modules.discovery.connectors.provider_registry,True,STATIC_IMPORT_PATH
+apps/api/app/modules/discovery/connectors/website_signal_provider.py,app.modules.discovery.connectors.website_signal_provider,True,STATIC_IMPORT_PATH
+apps/api/app/modules/discovery/dto/discovery_dto.py,app.modules.discovery.dto.discovery_dto,True,STATIC_IMPORT_PATH
+apps/api/app/modules/discovery/metrics/discovery_metrics.py,app.modules.discovery.metrics.discovery_metrics,True,STATIC_IMPORT_PATH
+apps/api/app/modules/discovery/router.py,app.modules.discovery.router,True,STATIC_IMPORT_PATH
+apps/api/app/modules/discovery/service/__init__.py,app.modules.discovery.service,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/discovery/service/discovery_ai_service.py,app.modules.discovery.service.discovery_ai_service,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/discovery/service/discovery_campaign_service.py,app.modules.discovery.service.discovery_campaign_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/discovery/service/discovery_candidate_service.py,app.modules.discovery.service.discovery_candidate_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/discovery/service/discovery_compliance_service.py,app.modules.discovery.service.discovery_compliance_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/discovery/service/discovery_duplicate_service.py,app.modules.discovery.service.discovery_duplicate_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/discovery/service/discovery_relevance_service.py,app.modules.discovery.service.discovery_relevance_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/discovery/service/discovery_run_service.py,app.modules.discovery.service.discovery_run_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/discovery/service/discovery_source_service.py,app.modules.discovery.service.discovery_source_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/discovery/service/evidence_signal_service.py,app.modules.discovery.service.evidence_signal_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/discovery/service/property_matching_service.py,app.modules.discovery.service.property_matching_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/discovery/workers/discovery_tasks.py,app.modules.discovery.workers.discovery_tasks,True,STATIC_IMPORT_PATH
+apps/api/app/modules/enrichment/__init__.py,app.modules.enrichment,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/enrichment/cache/__init__.py,app.modules.enrichment.cache,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/enrichment/cache/enrichment_cache.py,app.modules.enrichment.cache.enrichment_cache,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/enrichment/classifiers/__init__.py,app.modules.enrichment.classifiers,True,STATIC_IMPORT_PATH
+apps/api/app/modules/enrichment/classifiers/budget_classifier.py,app.modules.enrichment.classifiers.budget_classifier,True,STATIC_IMPORT_PATH
+apps/api/app/modules/enrichment/classifiers/intent_classifier.py,app.modules.enrichment.classifiers.intent_classifier,True,STATIC_IMPORT_PATH
+apps/api/app/modules/enrichment/classifiers/quality_classifier.py,app.modules.enrichment.classifiers.quality_classifier,True,STATIC_IMPORT_PATH
+apps/api/app/modules/enrichment/confidence/__init__.py,app.modules.enrichment.confidence,True,STATIC_IMPORT_PATH
+apps/api/app/modules/enrichment/confidence/provenance_manager.py,app.modules.enrichment.confidence.provenance_manager,True,STATIC_IMPORT_PATH
+apps/api/app/modules/enrichment/confidence/scoring_engine.py,app.modules.enrichment.confidence.scoring_engine,True,STATIC_IMPORT_PATH
+apps/api/app/modules/enrichment/events/__init__.py,app.modules.enrichment.events,True,STATIC_IMPORT_PATH
+apps/api/app/modules/enrichment/events/enrichment_events.py,app.modules.enrichment.events.enrichment_events,True,STATIC_IMPORT_PATH
+apps/api/app/modules/enrichment/events/event_publisher.py,app.modules.enrichment.events.event_publisher,True,STATIC_IMPORT_PATH
+apps/api/app/modules/enrichment/extractors/__init__.py,app.modules.enrichment.extractors,True,STATIC_IMPORT_PATH
+apps/api/app/modules/enrichment/extractors/base_extractor.py,app.modules.enrichment.extractors.base_extractor,True,STATIC_IMPORT_PATH
+apps/api/app/modules/enrichment/extractors/dictionary_extractor.py,app.modules.enrichment.extractors.dictionary_extractor,True,STATIC_IMPORT_PATH
+apps/api/app/modules/enrichment/extractors/llm_extractor.py,app.modules.enrichment.extractors.llm_extractor,True,STATIC_IMPORT_PATH
+apps/api/app/modules/enrichment/extractors/regex_extractor.py,app.modules.enrichment.extractors.regex_extractor,True,STATIC_IMPORT_PATH
+apps/api/app/modules/enrichment/extractors/rule_extractor.py,app.modules.enrichment.extractors.rule_extractor,True,STATIC_IMPORT_PATH
+apps/api/app/modules/enrichment/monitoring/__init__.py,app.modules.enrichment.monitoring,True,STATIC_IMPORT_PATH
+apps/api/app/modules/enrichment/monitoring/enrichment_metrics.py,app.modules.enrichment.monitoring.enrichment_metrics,True,STATIC_IMPORT_PATH
+apps/api/app/modules/enrichment/normalizers/__init__.py,app.modules.enrichment.normalizers,True,STATIC_IMPORT_PATH
+apps/api/app/modules/enrichment/normalizers/currency_normalizer.py,app.modules.enrichment.normalizers.currency_normalizer,True,STATIC_IMPORT_PATH
+apps/api/app/modules/enrichment/normalizers/location_normalizer.py,app.modules.enrichment.normalizers.location_normalizer,True,STATIC_IMPORT_PATH
+apps/api/app/modules/enrichment/normalizers/phone_normalizer.py,app.modules.enrichment.normalizers.phone_normalizer,True,STATIC_IMPORT_PATH
+apps/api/app/modules/enrichment/normalizers/property_normalizer.py,app.modules.enrichment.normalizers.property_normalizer,True,STATIC_IMPORT_PATH
+apps/api/app/modules/enrichment/providers/__init__.py,app.modules.enrichment.providers,True,STATIC_IMPORT_PATH
+apps/api/app/modules/enrichment/providers/base_provider.py,app.modules.enrichment.providers.base_provider,True,STATIC_IMPORT_PATH
+apps/api/app/modules/enrichment/providers/email_verify_provider.py,app.modules.enrichment.providers.email_verify_provider,True,STATIC_IMPORT_PATH
+apps/api/app/modules/enrichment/providers/geo_ip_provider.py,app.modules.enrichment.providers.geo_ip_provider,True,STATIC_IMPORT_PATH
+apps/api/app/modules/enrichment/providers/phone_lookup_provider.py,app.modules.enrichment.providers.phone_lookup_provider,True,STATIC_IMPORT_PATH
+apps/api/app/modules/enrichment/router.py,app.modules.enrichment.router,True,STATIC_IMPORT_PATH
+apps/api/app/modules/enrichment/service.py,app.modules.enrichment.service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/enrichment/validators/__init__.py,app.modules.enrichment.validators,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/enrichment/validators/enrichment_validator.py,app.modules.enrichment.validators.enrichment_validator,True,STATIC_IMPORT_PATH
+apps/api/app/modules/enrichment/workers/__init__.py,app.modules.enrichment.workers,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/enrichment/workers/enrichment_tasks.py,app.modules.enrichment.workers.enrichment_tasks,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/event_history/controller/event_history_controller.py,app.modules.event_history.controller.event_history_controller,True,STATIC_IMPORT_PATH
+apps/api/app/modules/event_history/service/event_history_service.py,app.modules.event_history.service.event_history_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/feature_flags/controller/feature_flag_controller.py,app.modules.feature_flags.controller.feature_flag_controller,True,STATIC_IMPORT_PATH
+apps/api/app/modules/feature_flags/dto/feature_flag_dto.py,app.modules.feature_flags.dto.feature_flag_dto,True,STATIC_IMPORT_PATH
+apps/api/app/modules/feature_flags/service/feature_flag_service.py,app.modules.feature_flags.service.feature_flag_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/follow_up/ai_reengagement/reengagement_service.py,app.modules.follow_up.ai_reengagement.reengagement_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/follow_up/briefing/briefing_service.py,app.modules.follow_up.briefing.briefing_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/follow_up/channel_selection/channel_selector.py,app.modules.follow_up.channel_selection.channel_selector,True,STATIC_IMPORT_PATH
+apps/api/app/modules/follow_up/commitment_service.py,app.modules.follow_up.commitment_service,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/follow_up/consent/consent_manager.py,app.modules.follow_up.consent.consent_manager,True,STATIC_IMPORT_PATH
+apps/api/app/modules/follow_up/content_strategy/strategy_engine.py,app.modules.follow_up.content_strategy.strategy_engine,True,STATIC_IMPORT_PATH
+apps/api/app/modules/follow_up/dashboard.py,app.modules.follow_up.dashboard,True,STATIC_IMPORT_PATH
+apps/api/app/modules/follow_up/dto/follow_up_schemas.py,app.modules.follow_up.dto.follow_up_schemas,True,STATIC_IMPORT_PATH
+apps/api/app/modules/follow_up/escalation/escalation_service.py,app.modules.follow_up.escalation.escalation_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/follow_up/fatigue/fatigue_detector.py,app.modules.follow_up.fatigue.fatigue_detector,True,STATIC_IMPORT_PATH
+apps/api/app/modules/follow_up/idempotency/idempotency_service.py,app.modules.follow_up.idempotency.idempotency_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/follow_up/lifecycle/lifecycle_manager.py,app.modules.follow_up.lifecycle.lifecycle_manager,True,STATIC_IMPORT_PATH
+apps/api/app/modules/follow_up/message_generation/grounded_generator.py,app.modules.follow_up.message_generation.grounded_generator,True,STATIC_IMPORT_PATH
+apps/api/app/modules/follow_up/next_best_action/nba_calculator.py,app.modules.follow_up.next_best_action.nba_calculator,True,STATIC_IMPORT_PATH
+apps/api/app/modules/follow_up/reengagement_eligibility.py,app.modules.follow_up.reengagement_eligibility,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/follow_up/router.py,app.modules.follow_up.router,True,STATIC_IMPORT_PATH
+apps/api/app/modules/follow_up/rules/rule_engine.py,app.modules.follow_up.rules.rule_engine,True,STATIC_IMPORT_PATH
+apps/api/app/modules/follow_up/sequence/sequence_engine.py,app.modules.follow_up.sequence.sequence_engine,True,STATIC_IMPORT_PATH
+apps/api/app/modules/follow_up/service.py,app.modules.follow_up.service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/follow_up/sla/sla_service.py,app.modules.follow_up.sla.sla_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/follow_up/stale_lead_service.py,app.modules.follow_up.stale_lead_service,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/follow_up/suppression/suppression_engine.py,app.modules.follow_up.suppression.suppression_engine,True,STATIC_IMPORT_PATH
+apps/api/app/modules/follow_up/tasks.py,app.modules.follow_up.tasks,True,STATIC_IMPORT_PATH
+apps/api/app/modules/follow_up/tests/test_follow_up_engine.py,app.modules.follow_up.tests.test_follow_up_engine,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/follow_up/timing/timing_engine.py,app.modules.follow_up.timing.timing_engine,True,STATIC_IMPORT_PATH
+apps/api/app/modules/follow_up/work_item_service.py,app.modules.follow_up.work_item_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/global_/addresses/address_service.py,app.modules.global_.addresses.address_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/global_/ai_context/__init__.py,app.modules.global_.ai_context,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/global_/ai_context/global_context_builder.py,app.modules.global_.ai_context.global_context_builder,True,STATIC_IMPORT_PATH
+apps/api/app/modules/global_/analytics/cross_country_analytics.py,app.modules.global_.analytics.cross_country_analytics,True,STATIC_IMPORT_PATH
+apps/api/app/modules/global_/configuration/__init__.py,app.modules.global_.configuration,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/global_/configuration/hierarchy_resolver.py,app.modules.global_.configuration.hierarchy_resolver,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/global_/consent/__init__.py,app.modules.global_.consent,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/global_/consent/consent_service.py,app.modules.global_.consent.consent_service,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/global_/countries/__init__.py,app.modules.global_.countries,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/global_/countries/service.py,app.modules.global_.countries.service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/global_/currencies/__init__.py,app.modules.global_.currencies,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/global_/currencies/exchange_rate_service.py,app.modules.global_.currencies.exchange_rate_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/global_/currencies/money.py,app.modules.global_.currencies.money,True,STATIC_IMPORT_PATH
+apps/api/app/modules/global_/data_residency/__init__.py,app.modules.global_.data_residency,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/global_/data_residency/region_router.py,app.modules.global_.data_residency.region_router,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/global_/events/domain_events.py,app.modules.global_.events.domain_events,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/global_/feature_flags/__init__.py,app.modules.global_.feature_flags,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/global_/feature_flags/market_flag_service.py,app.modules.global_.feature_flags.market_flag_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/global_/identity/cross_country_identity.py,app.modules.global_.identity.cross_country_identity,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/global_/lead_sources/__init__.py,app.modules.global_.lead_sources,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/global_/lead_sources/adapters/__init__.py,app.modules.global_.lead_sources.adapters,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/global_/lead_sources/lead_source_registry.py,app.modules.global_.lead_sources.lead_source_registry,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/global_/localization/__init__.py,app.modules.global_.localization,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/global_/localization/translation_service.py,app.modules.global_.localization.translation_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/global_/markets/__init__.py,app.modules.global_.markets,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/global_/markets/service.py,app.modules.global_.markets.service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/global_/monitoring/__init__.py,app.modules.global_.monitoring,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/global_/monitoring/market_health_service.py,app.modules.global_.monitoring.market_health_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/global_/phone/__init__.py,app.modules.global_.phone,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/global_/phone/phone_service.py,app.modules.global_.phone.phone_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/global_/pipelines/__init__.py,app.modules.global_.pipelines,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/global_/pipelines/regional_pipeline_service.py,app.modules.global_.pipelines.regional_pipeline_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/global_/policies/__init__.py,app.modules.global_.policies,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/global_/policies/policy_service.py,app.modules.global_.policies.policy_service,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/global_/property_schema/__init__.py,app.modules.global_.property_schema,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/global_/property_schema/schema_registry.py,app.modules.global_.property_schema.schema_registry,True,STATIC_IMPORT_PATH
+apps/api/app/modules/global_/providers/__init__.py,app.modules.global_.providers,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/global_/providers/adapters/__init__.py,app.modules.global_.providers.adapters,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/global_/providers/adapters/base.py,app.modules.global_.providers.adapters.base,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/global_/providers/adapters/email/__init__.py,app.modules.global_.providers.adapters.email,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/global_/providers/adapters/fx/__init__.py,app.modules.global_.providers.adapters.fx,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/global_/providers/adapters/payment/__init__.py,app.modules.global_.providers.adapters.payment,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/global_/providers/adapters/sms/__init__.py,app.modules.global_.providers.adapters.sms,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/global_/providers/adapters/whatsapp/__init__.py,app.modules.global_.providers.adapters.whatsapp,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/global_/providers/provider_registry.py,app.modules.global_.providers.provider_registry,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/global_/router.py,app.modules.global_.router,True,STATIC_IMPORT_PATH
+apps/api/app/modules/global_/tax/tax_fee_service.py,app.modules.global_.tax.tax_fee_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/global_/tests/__init__.py,app.modules.global_.tests,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/global_/timezones/__init__.py,app.modules.global_.timezones,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/global_/timezones/holiday_engine.py,app.modules.global_.timezones.holiday_engine,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/global_/timezones/timezone_service.py,app.modules.global_.timezones.timezone_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/health/controller/health_controller.py,app.modules.health.controller.health_controller,True,STATIC_IMPORT_PATH
+apps/api/app/modules/health/service/health_service.py,app.modules.health.service.health_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/identity_resolution/__init__.py,app.modules.identity_resolution,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/identity_resolution/cache/__init__.py,app.modules.identity_resolution.cache,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/identity_resolution/cache/identity_cache.py,app.modules.identity_resolution.cache.identity_cache,True,STATIC_IMPORT_PATH
+apps/api/app/modules/identity_resolution/candidate_search/__init__.py,app.modules.identity_resolution.candidate_search,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/identity_resolution/candidate_search/candidate_finder.py,app.modules.identity_resolution.candidate_search.candidate_finder,True,STATIC_IMPORT_PATH
+apps/api/app/modules/identity_resolution/confidence/__init__.py,app.modules.identity_resolution.confidence,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/identity_resolution/confidence/confidence_engine.py,app.modules.identity_resolution.confidence.confidence_engine,True,STATIC_IMPORT_PATH
+apps/api/app/modules/identity_resolution/decision_engine/__init__.py,app.modules.identity_resolution.decision_engine,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/identity_resolution/decision_engine/decision_engine.py,app.modules.identity_resolution.decision_engine.decision_engine,True,STATIC_IMPORT_PATH
+apps/api/app/modules/identity_resolution/events/__init__.py,app.modules.identity_resolution.events,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/identity_resolution/events/event_publisher.py,app.modules.identity_resolution.events.event_publisher,True,STATIC_IMPORT_PATH
+apps/api/app/modules/identity_resolution/events/identity_events.py,app.modules.identity_resolution.events.identity_events,True,STATIC_IMPORT_PATH
+apps/api/app/modules/identity_resolution/identity_graph/__init__.py,app.modules.identity_resolution.identity_graph,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/identity_resolution/identity_graph/identity_graph.py,app.modules.identity_resolution.identity_graph.identity_graph,True,STATIC_IMPORT_PATH
+apps/api/app/modules/identity_resolution/manual_review/__init__.py,app.modules.identity_resolution.manual_review,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/identity_resolution/manual_review/review_service.py,app.modules.identity_resolution.manual_review.review_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/identity_resolution/matching_rules/__init__.py,app.modules.identity_resolution.matching_rules,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/identity_resolution/matching_rules/rule_engine.py,app.modules.identity_resolution.matching_rules.rule_engine,True,STATIC_IMPORT_PATH
+apps/api/app/modules/identity_resolution/merge_engine/__init__.py,app.modules.identity_resolution.merge_engine,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/identity_resolution/merge_engine/merge_executor.py,app.modules.identity_resolution.merge_engine.merge_executor,True,STATIC_IMPORT_PATH
+apps/api/app/modules/identity_resolution/merge_engine/merge_reverter.py,app.modules.identity_resolution.merge_engine.merge_reverter,True,STATIC_IMPORT_PATH
+apps/api/app/modules/identity_resolution/merge_engine/merge_simulator.py,app.modules.identity_resolution.merge_engine.merge_simulator,True,STATIC_IMPORT_PATH
+apps/api/app/modules/identity_resolution/router.py,app.modules.identity_resolution.router,True,STATIC_IMPORT_PATH
+apps/api/app/modules/identity_resolution/service.py,app.modules.identity_resolution.service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/identity_resolution/similarity_engine/__init__.py,app.modules.identity_resolution.similarity_engine,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/identity_resolution/similarity_engine/base_algorithm.py,app.modules.identity_resolution.similarity_engine.base_algorithm,True,STATIC_IMPORT_PATH
+apps/api/app/modules/identity_resolution/similarity_engine/exact_matcher.py,app.modules.identity_resolution.similarity_engine.exact_matcher,True,STATIC_IMPORT_PATH
+apps/api/app/modules/identity_resolution/similarity_engine/fuzzy_matcher.py,app.modules.identity_resolution.similarity_engine.fuzzy_matcher,True,STATIC_IMPORT_PATH
+apps/api/app/modules/identity_resolution/similarity_engine/phonetic_matcher.py,app.modules.identity_resolution.similarity_engine.phonetic_matcher,True,STATIC_IMPORT_PATH
+apps/api/app/modules/identity_resolution/similarity_engine/similarity_engine.py,app.modules.identity_resolution.similarity_engine.similarity_engine,True,STATIC_IMPORT_PATH
+apps/api/app/modules/identity_resolution/similarity_engine/token_matcher.py,app.modules.identity_resolution.similarity_engine.token_matcher,True,STATIC_IMPORT_PATH
+apps/api/app/modules/identity_resolution/workers/__init__.py,app.modules.identity_resolution.workers,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/identity_resolution/workers/identity_tasks.py,app.modules.identity_resolution.workers.identity_tasks,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/incident/controller/incident_controller.py,app.modules.incident.controller.incident_controller,True,STATIC_IMPORT_PATH
+apps/api/app/modules/incident/service/incident_service.py,app.modules.incident.service.incident_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/indexing/adapters/document_adapters.py,app.modules.indexing.adapters.document_adapters,True,STATIC_IMPORT_PATH
+apps/api/app/modules/indexing/service/indexing_service.py,app.modules.indexing.service.indexing_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ingestion/connectors/base_connector.py,app.modules.ingestion.connectors.base_connector,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ingestion/connectors/connector_factory.py,app.modules.ingestion.connectors.connector_factory,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ingestion/connectors/connectors.py,app.modules.ingestion.connectors.connectors,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ingestion/connectors/messaging_connector.py,app.modules.ingestion.connectors.messaging_connector,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ingestion/connectors/website_connector.py,app.modules.ingestion.connectors.website_connector,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ingestion/controller/ingestion_controller.py,app.modules.ingestion.controller.ingestion_controller,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ingestion/dto/canonical_lead_dto.py,app.modules.ingestion.dto.canonical_lead_dto,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ingestion/pipeline/ingestion_pipeline.py,app.modules.ingestion.pipeline.ingestion_pipeline,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ingestion/service/batch_importer_service.py,app.modules.ingestion.service.batch_importer_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/ingestion/service/dlq_service.py,app.modules.ingestion.service.dlq_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/integrations/controller/integration_controller.py,app.modules.integrations.controller.integration_controller,True,STATIC_IMPORT_PATH
+apps/api/app/modules/integrations/interfaces/provider_interface.py,app.modules.integrations.interfaces.provider_interface,True,STATIC_IMPORT_PATH
+apps/api/app/modules/integrations/service/integration_service.py,app.modules.integrations.service.integration_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/intelligence/__init__.py,app.modules.intelligence,True,STATIC_IMPORT_PATH
+apps/api/app/modules/intelligence/adaptive_policy_service.py,app.modules.intelligence.adaptive_policy_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/intelligence/dto.py,app.modules.intelligence.dto,True,STATIC_IMPORT_PATH
+apps/api/app/modules/intelligence/outcome_recorder.py,app.modules.intelligence.outcome_recorder,True,STATIC_IMPORT_PATH
+apps/api/app/modules/intelligence/periodic.py,app.modules.intelligence.periodic,True,STATIC_IMPORT_PATH
+apps/api/app/modules/intelligence/revenue_leakage_service.py,app.modules.intelligence.revenue_leakage_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/intelligence/router.py,app.modules.intelligence.router,True,STATIC_IMPORT_PATH
+apps/api/app/modules/intelligence/service.py,app.modules.intelligence.service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/intelligence/tasks.py,app.modules.intelligence.tasks,True,STATIC_IMPORT_PATH
+apps/api/app/modules/inventory/__init__.py,app.modules.inventory,True,STATIC_IMPORT_PATH
+apps/api/app/modules/inventory/router.py,app.modules.inventory.router,True,STATIC_IMPORT_PATH
+apps/api/app/modules/inventory/service.py,app.modules.inventory.service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/knowledge/__init__.py,app.modules.knowledge,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/knowledge/citations/__init__.py,app.modules.knowledge.citations,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/knowledge/citations/citation_service.py,app.modules.knowledge.citations.citation_service,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/knowledge/deletion/__init__.py,app.modules.knowledge.deletion,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/knowledge/deletion/deletion_service.py,app.modules.knowledge.deletion.deletion_service,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/knowledge/dto/__init__.py,app.modules.knowledge.dto,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/knowledge/dto/knowledge_dto.py,app.modules.knowledge.dto.knowledge_dto,True,STATIC_IMPORT_PATH
+apps/api/app/modules/knowledge/evaluation/__init__.py,app.modules.knowledge.evaluation,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/knowledge/evaluation/evaluation_runner.py,app.modules.knowledge.evaluation.evaluation_runner,True,STATIC_IMPORT_PATH
+apps/api/app/modules/knowledge/events/__init__.py,app.modules.knowledge.events,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/knowledge/events/knowledge_events.py,app.modules.knowledge.events.knowledge_events,True,STATIC_IMPORT_PATH
+apps/api/app/modules/knowledge/extraction/__init__.py,app.modules.knowledge.extraction,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/knowledge/extraction/fact_extraction_service.py,app.modules.knowledge.extraction.fact_extraction_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/knowledge/feedback/__init__.py,app.modules.knowledge.feedback,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/knowledge/feedback/feedback_service.py,app.modules.knowledge.feedback.feedback_service,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/knowledge/freshness/__init__.py,app.modules.knowledge.freshness,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/knowledge/freshness/freshness_policy_service.py,app.modules.knowledge.freshness.freshness_policy_service,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/knowledge/grounding/__init__.py,app.modules.knowledge.grounding,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/knowledge/grounding/grounding_validator.py,app.modules.knowledge.grounding.grounding_validator,True,STATIC_IMPORT_PATH
+apps/api/app/modules/knowledge/grounding/pii_filter.py,app.modules.knowledge.grounding.pii_filter,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/knowledge/indexing/__init__.py,app.modules.knowledge.indexing,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/knowledge/indexing/knowledge_index_service.py,app.modules.knowledge.indexing.knowledge_index_service,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/knowledge/ingestion/__init__.py,app.modules.knowledge.ingestion,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/knowledge/ingestion/document_upload_validation.py,app.modules.knowledge.ingestion.document_upload_validation,True,STATIC_IMPORT_PATH
+apps/api/app/modules/knowledge/ingestion/knowledge_ingestion_service.py,app.modules.knowledge.ingestion.knowledge_ingestion_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/knowledge/ingestion/storage_service.py,app.modules.knowledge.ingestion.storage_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/knowledge/monitoring/knowledge_monitoring_service.py,app.modules.knowledge.monitoring.knowledge_monitoring_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/knowledge/parsing/__init__.py,app.modules.knowledge.parsing,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/knowledge/parsing/chunking_service.py,app.modules.knowledge.parsing.chunking_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/knowledge/parsing/document_parsing_service.py,app.modules.knowledge.parsing.document_parsing_service,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/knowledge/providers/__init__.py,app.modules.knowledge.providers,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/knowledge/providers/document_parser.py,app.modules.knowledge.providers.document_parser,True,STATIC_IMPORT_PATH
+apps/api/app/modules/knowledge/providers/embedding_provider.py,app.modules.knowledge.providers.embedding_provider,True,STATIC_IMPORT_PATH
+apps/api/app/modules/knowledge/providers/ocr_provider.py,app.modules.knowledge.providers.ocr_provider,True,STATIC_IMPORT_PATH
+apps/api/app/modules/knowledge/providers/provider_registry.py,app.modules.knowledge.providers.provider_registry,True,STATIC_IMPORT_PATH
+apps/api/app/modules/knowledge/providers/reranker_provider.py,app.modules.knowledge.providers.reranker_provider,True,STATIC_IMPORT_PATH
+apps/api/app/modules/knowledge/providers/vector_store_provider.py,app.modules.knowledge.providers.vector_store_provider,True,STATIC_IMPORT_PATH
+apps/api/app/modules/knowledge/retrieval/__init__.py,app.modules.knowledge.retrieval,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/knowledge/retrieval/context_builder.py,app.modules.knowledge.retrieval.context_builder,True,STATIC_IMPORT_PATH
+apps/api/app/modules/knowledge/retrieval/freshness_service.py,app.modules.knowledge.retrieval.freshness_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/knowledge/retrieval/hybrid_search_service.py,app.modules.knowledge.retrieval.hybrid_search_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/knowledge/retrieval/permission_service.py,app.modules.knowledge.retrieval.permission_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/knowledge/retrieval/query_engine.py,app.modules.knowledge.retrieval.query_engine,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/knowledge/tests/__init__.py,app.modules.knowledge.tests,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/knowledge/tests/test_knowledge_engine.py,app.modules.knowledge.tests.test_knowledge_engine,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/knowledge/workers/__init__.py,app.modules.knowledge.workers,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/knowledge/workers/knowledge_tasks.py,app.modules.knowledge.workers.knowledge_tasks,True,STATIC_IMPORT_PATH
+apps/api/app/modules/lead_acquisition/__init__.py,app.modules.lead_acquisition,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/lead_acquisition/connectors/__init__.py,app.modules.lead_acquisition.connectors,True,STATIC_IMPORT_PATH
+apps/api/app/modules/lead_acquisition/connectors/google_connector.py,app.modules.lead_acquisition.connectors.google_connector,True,STATIC_IMPORT_PATH
+apps/api/app/modules/lead_acquisition/connectors/indiamart_connector.py,app.modules.lead_acquisition.connectors.indiamart_connector,True,STATIC_IMPORT_PATH
+apps/api/app/modules/lead_acquisition/connectors/meta_connector.py,app.modules.lead_acquisition.connectors.meta_connector,True,STATIC_IMPORT_PATH
+apps/api/app/modules/lead_acquisition/connectors/ninety_nine_acres_connector.py,app.modules.lead_acquisition.connectors.ninety_nine_acres_connector,True,STATIC_IMPORT_PATH
+apps/api/app/modules/lead_acquisition/controller/__init__.py,app.modules.lead_acquisition.controller,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/lead_acquisition/controller/acquisition_controller.py,app.modules.lead_acquisition.controller.acquisition_controller,True,STATIC_IMPORT_PATH
+apps/api/app/modules/lead_acquisition/controller/public_capture_controller.py,app.modules.lead_acquisition.controller.public_capture_controller,True,STATIC_IMPORT_PATH
+apps/api/app/modules/lead_acquisition/dto/__init__.py,app.modules.lead_acquisition.dto,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/lead_acquisition/dto/acquisition_dto.py,app.modules.lead_acquisition.dto.acquisition_dto,True,STATIC_IMPORT_PATH
+apps/api/app/modules/lead_acquisition/metrics/__init__.py,app.modules.lead_acquisition.metrics,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/lead_acquisition/metrics/acquisition_metrics.py,app.modules.lead_acquisition.metrics.acquisition_metrics,True,STATIC_IMPORT_PATH
+apps/api/app/modules/lead_acquisition/security/public_guard.py,app.modules.lead_acquisition.security.public_guard,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/lead_acquisition/services/__init__.py,app.modules.lead_acquisition.services,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/lead_acquisition/services/acquisition_event_service.py,app.modules.lead_acquisition.services.acquisition_event_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/lead_acquisition/services/acquisition_quality_service.py,app.modules.lead_acquisition.services.acquisition_quality_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/lead_acquisition/services/ai_extraction_service.py,app.modules.lead_acquisition.services.ai_extraction_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/lead_acquisition/services/assignment_service.py,app.modules.lead_acquisition.services.assignment_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/lead_acquisition/services/lead_campaign_service.py,app.modules.lead_acquisition.services.lead_campaign_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/lead_acquisition/services/lead_source_service.py,app.modules.lead_acquisition.services.lead_source_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/lead_acquisition/services/normalization_service.py,app.modules.lead_acquisition.services.normalization_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/lead_acquisition/services/property_reference_service.py,app.modules.lead_acquisition.services.property_reference_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/lead_acquisition/services/prospect_service.py,app.modules.lead_acquisition.services.prospect_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/lead_acquisition/services/universal_intake_service.py,app.modules.lead_acquisition.services.universal_intake_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/lead_acquisition/tasks/__init__.py,app.modules.lead_acquisition.tasks,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/lead_acquisition/tasks/acquisition_tasks.py,app.modules.lead_acquisition.tasks.acquisition_tasks,True,STATIC_IMPORT_PATH
+apps/api/app/modules/lead_intelligence/__init__.py,app.modules.lead_intelligence,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/lead_intelligence/confidence_engine/confidence_calculator.py,app.modules.lead_intelligence.confidence_engine.confidence_calculator,True,STATIC_IMPORT_PATH
+apps/api/app/modules/lead_intelligence/conversion_engine/conversion_predictor.py,app.modules.lead_intelligence.conversion_engine.conversion_predictor,True,STATIC_IMPORT_PATH
+apps/api/app/modules/lead_intelligence/events/__init__.py,app.modules.lead_intelligence.events,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/lead_intelligence/events/event_publisher.py,app.modules.lead_intelligence.events.event_publisher,True,STATIC_IMPORT_PATH
+apps/api/app/modules/lead_intelligence/events/intelligence_events.py,app.modules.lead_intelligence.events.intelligence_events,True,STATIC_IMPORT_PATH
+apps/api/app/modules/lead_intelligence/feature_engine/feature_extractor.py,app.modules.lead_intelligence.feature_engine.feature_extractor,True,STATIC_IMPORT_PATH
+apps/api/app/modules/lead_intelligence/intent_engine/intent_calculator.py,app.modules.lead_intelligence.intent_engine.intent_calculator,True,STATIC_IMPORT_PATH
+apps/api/app/modules/lead_intelligence/ml_engine/__init__.py,app.modules.lead_intelligence.ml_engine,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/lead_intelligence/ml_engine/base_model.py,app.modules.lead_intelligence.ml_engine.base_model,True,STATIC_IMPORT_PATH
+apps/api/app/modules/lead_intelligence/ml_engine/hybrid_model.py,app.modules.lead_intelligence.ml_engine.hybrid_model,True,STATIC_IMPORT_PATH
+apps/api/app/modules/lead_intelligence/ml_engine/model_registry.py,app.modules.lead_intelligence.ml_engine.model_registry,True,STATIC_IMPORT_PATH
+apps/api/app/modules/lead_intelligence/monitoring/intelligence_metrics.py,app.modules.lead_intelligence.monitoring.intelligence_metrics,True,STATIC_IMPORT_PATH
+apps/api/app/modules/lead_intelligence/priority_engine/priority_calculator.py,app.modules.lead_intelligence.priority_engine.priority_calculator,True,STATIC_IMPORT_PATH
+apps/api/app/modules/lead_intelligence/recommendation_engine/action_recommender.py,app.modules.lead_intelligence.recommendation_engine.action_recommender,True,STATIC_IMPORT_PATH
+apps/api/app/modules/lead_intelligence/revenue_engine/revenue_calculator.py,app.modules.lead_intelligence.revenue_engine.revenue_calculator,True,STATIC_IMPORT_PATH
+apps/api/app/modules/lead_intelligence/router.py,app.modules.lead_intelligence.router,True,STATIC_IMPORT_PATH
+apps/api/app/modules/lead_intelligence/rules_engine/rule_evaluator.py,app.modules.lead_intelligence.rules_engine.rule_evaluator,True,STATIC_IMPORT_PATH
+apps/api/app/modules/lead_intelligence/service.py,app.modules.lead_intelligence.service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/lead_intelligence/urgency_engine/urgency_calculator.py,app.modules.lead_intelligence.urgency_engine.urgency_calculator,True,STATIC_IMPORT_PATH
+apps/api/app/modules/lead_intelligence/workers/scoring_tasks.py,app.modules.lead_intelligence.workers.scoring_tasks,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/lead_qualification/__init__.py,app.modules.lead_qualification,True,STATIC_IMPORT_PATH
+apps/api/app/modules/lead_qualification/conversation_engine.py,app.modules.lead_qualification.conversation_engine,True,STATIC_IMPORT_PATH
+apps/api/app/modules/lead_qualification/dto.py,app.modules.lead_qualification.dto,True,STATIC_IMPORT_PATH
+apps/api/app/modules/lead_qualification/extractor.py,app.modules.lead_qualification.extractor,True,STATIC_IMPORT_PATH
+apps/api/app/modules/lead_qualification/fact_repository.py,app.modules.lead_qualification.fact_repository,True,STATIC_IMPORT_PATH
+apps/api/app/modules/lead_qualification/metrics.py,app.modules.lead_qualification.metrics,True,STATIC_IMPORT_PATH
+apps/api/app/modules/lead_qualification/policy_engine.py,app.modules.lead_qualification.policy_engine,True,STATIC_IMPORT_PATH
+apps/api/app/modules/lead_qualification/router.py,app.modules.lead_qualification.router,True,STATIC_IMPORT_PATH
+apps/api/app/modules/lead_qualification/service.py,app.modules.lead_qualification.service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/lead_qualification/tasks.py,app.modules.lead_qualification.tasks,True,STATIC_IMPORT_PATH
+apps/api/app/modules/lead_qualification/taxonomies.py,app.modules.lead_qualification.taxonomies,True,STATIC_IMPORT_PATH
+apps/api/app/modules/leads/__init__.py,app.modules.leads,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/leads/constants/lead_constants.py,app.modules.leads.constants.lead_constants,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/leads/controller/lead_controller.py,app.modules.leads.controller.lead_controller,True,STATIC_IMPORT_PATH
+apps/api/app/modules/leads/dto/lead_dto.py,app.modules.leads.dto.lead_dto,True,STATIC_IMPORT_PATH
+apps/api/app/modules/leads/interfaces/repository_interface.py,app.modules.leads.interfaces.repository_interface,True,STATIC_IMPORT_PATH
+apps/api/app/modules/leads/interfaces/service_interface.py,app.modules.leads.interfaces.service_interface,True,STATIC_IMPORT_PATH
+apps/api/app/modules/leads/mapper/lead_mapper.py,app.modules.leads.mapper.lead_mapper,True,STATIC_IMPORT_PATH
+apps/api/app/modules/leads/repository/lead_repository.py,app.modules.leads.repository.lead_repository,True,STATIC_IMPORT_PATH
+apps/api/app/modules/leads/router.py,app.modules.leads.router,True,STATIC_IMPORT_PATH
+apps/api/app/modules/leads/service/__init__.py,app.modules.leads.service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/leads/service/lead_service.py,app.modules.leads.service.lead_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/leads/service/legacy_service.py,app.modules.leads.service.legacy_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/logging/json_logger.py,app.modules.logging.json_logger,True,STATIC_IMPORT_PATH
+apps/api/app/modules/marketing/__init__.py,app.modules.marketing,True,STATIC_IMPORT_PATH
+apps/api/app/modules/marketing/router.py,app.modules.marketing.router,True,STATIC_IMPORT_PATH
+apps/api/app/modules/marketing/service.py,app.modules.marketing.service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/matching_intelligence/__init__.py,app.modules.matching_intelligence,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/matching_intelligence/service.py,app.modules.matching_intelligence.service,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/memory/contradiction/contradiction_engine.py,app.modules.memory.contradiction.contradiction_engine,True,STATIC_IMPORT_PATH
+apps/api/app/modules/memory/decay/decay_manager.py,app.modules.memory.decay.decay_manager,True,STATIC_IMPORT_PATH
+apps/api/app/modules/memory/dto/memory_schemas.py,app.modules.memory.dto.memory_schemas,True,STATIC_IMPORT_PATH
+apps/api/app/modules/memory/extraction/memory_extractor.py,app.modules.memory.extraction.memory_extractor,True,STATIC_IMPORT_PATH
+apps/api/app/modules/memory/privacy/privacy_manager.py,app.modules.memory.privacy.privacy_manager,True,STATIC_IMPORT_PATH
+apps/api/app/modules/memory/provenance/provenance_tracker.py,app.modules.memory.provenance.provenance_tracker,True,STATIC_IMPORT_PATH
+apps/api/app/modules/memory/retrieval/memory_retriever.py,app.modules.memory.retrieval.memory_retriever,True,STATIC_IMPORT_PATH
+apps/api/app/modules/memory/router.py,app.modules.memory.router,True,STATIC_IMPORT_PATH
+apps/api/app/modules/memory/service.py,app.modules.memory.service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/memory/tests/test_memory_engine.py,app.modules.memory.tests.test_memory_engine,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/memory/workers/memory_tasks.py,app.modules.memory.workers.memory_tasks,True,STATIC_IMPORT_PATH
+apps/api/app/modules/metrics/metrics_controller.py,app.modules.metrics.metrics_controller,True,STATIC_IMPORT_PATH
+apps/api/app/modules/metrics/prometheus_collector.py,app.modules.metrics.prometheus_collector,True,STATIC_IMPORT_PATH
+apps/api/app/modules/notifications/channels/notification_channels.py,app.modules.notifications.channels.notification_channels,True,STATIC_IMPORT_PATH
+apps/api/app/modules/notifications/controller/notification_controller.py,app.modules.notifications.controller.notification_controller,True,STATIC_IMPORT_PATH
+apps/api/app/modules/notifications/dto/notification_dto.py,app.modules.notifications.dto.notification_dto,True,STATIC_IMPORT_PATH
+apps/api/app/modules/notifications/service/notification_service.py,app.modules.notifications.service.notification_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/observability/__init__.py,app.modules.observability,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/observability/ai_evaluator.py,app.modules.observability.ai_evaluator,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/observability/benchmark.py,app.modules.observability.benchmark,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/observability/health_aggregator.py,app.modules.observability.health_aggregator,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/observability/incident_manager.py,app.modules.observability.incident_manager,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/observability/slo_manager.py,app.modules.observability.slo_manager,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/onboarding/__init__.py,app.modules.onboarding,True,STATIC_IMPORT_PATH
+apps/api/app/modules/onboarding/activation_service.py,app.modules.onboarding.activation_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/onboarding/csv_import_service.py,app.modules.onboarding.csv_import_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/onboarding/demo_service.py,app.modules.onboarding.demo_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/onboarding/dto.py,app.modules.onboarding.dto,True,STATIC_IMPORT_PATH
+apps/api/app/modules/onboarding/onboarding_service.py,app.modules.onboarding.onboarding_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/onboarding/router.py,app.modules.onboarding.router,True,STATIC_IMPORT_PATH
+apps/api/app/modules/portal/__init__.py,app.modules.portal,True,STATIC_IMPORT_PATH
+apps/api/app/modules/portal/dependencies.py,app.modules.portal.dependencies,True,STATIC_IMPORT_PATH
+apps/api/app/modules/portal/dto/portal_schemas.py,app.modules.portal.dto.portal_schemas,True,STATIC_IMPORT_PATH
+apps/api/app/modules/portal/router.py,app.modules.portal.router,True,STATIC_IMPORT_PATH
+apps/api/app/modules/portal/service.py,app.modules.portal.service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/predictive/calibration/calibration_engine.py,app.modules.predictive.calibration.calibration_engine,True,STATIC_IMPORT_PATH
+apps/api/app/modules/predictive/close_date/close_date_service.py,app.modules.predictive.close_date.close_date_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/predictive/conversion/conversion_service.py,app.modules.predictive.conversion.conversion_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/predictive/crm_intelligence/__init__.py,app.modules.predictive.crm_intelligence,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/predictive/crm_intelligence/crm_prediction_service.py,app.modules.predictive.crm_intelligence.crm_prediction_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/predictive/demand/demand_forecast_service.py,app.modules.predictive.demand.demand_forecast_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/predictive/drift/drift_monitor.py,app.modules.predictive.drift.drift_monitor,True,STATIC_IMPORT_PATH
+apps/api/app/modules/predictive/dto/predictive_schemas.py,app.modules.predictive.dto.predictive_schemas,True,STATIC_IMPORT_PATH
+apps/api/app/modules/predictive/explainability/shap_explainer.py,app.modules.predictive.explainability.shap_explainer,True,STATIC_IMPORT_PATH
+apps/api/app/modules/predictive/features/predictive_feature_store.py,app.modules.predictive.features.predictive_feature_store,True,STATIC_IMPORT_PATH
+apps/api/app/modules/predictive/model_registry/model_registry_service.py,app.modules.predictive.model_registry.model_registry_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/predictive/models/base_model.py,app.modules.predictive.models.base_model,True,STATIC_IMPORT_PATH
+apps/api/app/modules/predictive/models/calibrated_conversion_model.py,app.modules.predictive.models.calibrated_conversion_model,True,STATIC_IMPORT_PATH
+apps/api/app/modules/predictive/nba/__init__.py,app.modules.predictive.nba,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/predictive/nba/next_best_action.py,app.modules.predictive.nba.next_best_action,True,STATIC_IMPORT_PATH
+apps/api/app/modules/predictive/outcomes/outcome_tracker.py,app.modules.predictive.outcomes.outcome_tracker,True,STATIC_IMPORT_PATH
+apps/api/app/modules/predictive/propensity/__init__.py,app.modules.predictive.propensity,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/predictive/propensity/propensity_engine.py,app.modules.predictive.propensity.propensity_engine,True,STATIC_IMPORT_PATH
+apps/api/app/modules/predictive/revenue/revenue_forecast_service.py,app.modules.predictive.revenue.revenue_forecast_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/predictive/router.py,app.modules.predictive.router,True,STATIC_IMPORT_PATH
+apps/api/app/modules/predictive/scenarios/scenario_simulator.py,app.modules.predictive.scenarios.scenario_simulator,True,STATIC_IMPORT_PATH
+apps/api/app/modules/predictive/service.py,app.modules.predictive.service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/predictive/targets/__init__.py,app.modules.predictive.targets,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/predictive/targets/data_sufficiency_auditor.py,app.modules.predictive.targets.data_sufficiency_auditor,True,STATIC_IMPORT_PATH
+apps/api/app/modules/predictive/targets/target_definitions.py,app.modules.predictive.targets.target_definitions,True,STATIC_IMPORT_PATH
+apps/api/app/modules/predictive/tests/test_predictive_engine.py,app.modules.predictive.tests.test_predictive_engine,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/predictive/workers/predictive_tasks.py,app.modules.predictive.workers.predictive_tasks,True,STATIC_IMPORT_PATH
+apps/api/app/modules/properties/service.py,app.modules.properties.service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/property_intelligence/router.py,app.modules.property_intelligence.router,True,STATIC_IMPORT_PATH
+apps/api/app/modules/property_intelligence/schemas.py,app.modules.property_intelligence.schemas,True,STATIC_IMPORT_PATH
+apps/api/app/modules/property_intelligence/service.py,app.modules.property_intelligence.service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/property_recommendation/__init__.py,app.modules.property_recommendation,True,STATIC_IMPORT_PATH
+apps/api/app/modules/property_recommendation/candidate_retriever.py,app.modules.property_recommendation.candidate_retriever,True,STATIC_IMPORT_PATH
+apps/api/app/modules/property_recommendation/compatibility_scorer.py,app.modules.property_recommendation.compatibility_scorer,True,STATIC_IMPORT_PATH
+apps/api/app/modules/property_recommendation/currency_converter.py,app.modules.property_recommendation.currency_converter,True,STATIC_IMPORT_PATH
+apps/api/app/modules/property_recommendation/dto.py,app.modules.property_recommendation.dto,True,STATIC_IMPORT_PATH
+apps/api/app/modules/property_recommendation/explanation_engine.py,app.modules.property_recommendation.explanation_engine,True,STATIC_IMPORT_PATH
+apps/api/app/modules/property_recommendation/hard_filter.py,app.modules.property_recommendation.hard_filter,True,STATIC_IMPORT_PATH
+apps/api/app/modules/property_recommendation/matching_service.py,app.modules.property_recommendation.matching_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/property_recommendation/metrics.py,app.modules.property_recommendation.metrics,True,STATIC_IMPORT_PATH
+apps/api/app/modules/property_recommendation/ranking_engine.py,app.modules.property_recommendation.ranking_engine,True,STATIC_IMPORT_PATH
+apps/api/app/modules/property_recommendation/recommendation_cache.py,app.modules.property_recommendation.recommendation_cache,True,STATIC_IMPORT_PATH
+apps/api/app/modules/property_recommendation/requirement_normalizer.py,app.modules.property_recommendation.requirement_normalizer,True,STATIC_IMPORT_PATH
+apps/api/app/modules/property_recommendation/router.py,app.modules.property_recommendation.router,True,STATIC_IMPORT_PATH
+apps/api/app/modules/property_recommendation/semantic_matcher.py,app.modules.property_recommendation.semantic_matcher,True,STATIC_IMPORT_PATH
+apps/api/app/modules/property_recommendation/service.py,app.modules.property_recommendation.service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/property_recommendation/tasks.py,app.modules.property_recommendation.tasks,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/prospect_intelligence/__init__.py,app.modules.prospect_intelligence,True,STATIC_IMPORT_PATH
+apps/api/app/modules/prospect_intelligence/dto/prospect_intelligence_dto.py,app.modules.prospect_intelligence.dto.prospect_intelligence_dto,True,STATIC_IMPORT_PATH
+apps/api/app/modules/prospect_intelligence/metrics/prospect_metrics.py,app.modules.prospect_intelligence.metrics.prospect_metrics,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/prospect_intelligence/router.py,app.modules.prospect_intelligence.router,True,STATIC_IMPORT_PATH
+apps/api/app/modules/prospect_intelligence/services/__init__.py,app.modules.prospect_intelligence.services,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/prospect_intelligence/services/conflict_detector.py,app.modules.prospect_intelligence.services.conflict_detector,True,STATIC_IMPORT_PATH
+apps/api/app/modules/prospect_intelligence/services/missing_info_engine.py,app.modules.prospect_intelligence.services.missing_info_engine,True,STATIC_IMPORT_PATH
+apps/api/app/modules/prospect_intelligence/services/prospect_ai_extractor.py,app.modules.prospect_intelligence.services.prospect_ai_extractor,True,STATIC_IMPORT_PATH
+apps/api/app/modules/prospect_intelligence/services/prospect_intelligence_service.py,app.modules.prospect_intelligence.services.prospect_intelligence_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/prospect_intelligence/services/prospect_relevance_engine.py,app.modules.prospect_intelligence.services.prospect_relevance_engine,True,STATIC_IMPORT_PATH
+apps/api/app/modules/prospect_intelligence/services/sales_brief_generator.py,app.modules.prospect_intelligence.services.sales_brief_generator,True,STATIC_IMPORT_PATH
+apps/api/app/modules/prospect_intelligence/services/tenant_property_matcher.py,app.modules.prospect_intelligence.services.tenant_property_matcher,True,STATIC_IMPORT_PATH
+apps/api/app/modules/prospect_intelligence/workers/prospect_tasks.py,app.modules.prospect_intelligence.workers.prospect_tasks,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/recommendation/buyer_profile/profile_builder.py,app.modules.recommendation.buyer_profile.profile_builder,True,STATIC_IMPORT_PATH
+apps/api/app/modules/recommendation/candidate_retrieval/retrieval_service.py,app.modules.recommendation.candidate_retrieval.retrieval_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/recommendation/constraint_engine/hard_constraints.py,app.modules.recommendation.constraint_engine.hard_constraints,True,STATIC_IMPORT_PATH
+apps/api/app/modules/recommendation/demand_intelligence/demand_analyzer.py,app.modules.recommendation.demand_intelligence.demand_analyzer,True,STATIC_IMPORT_PATH
+apps/api/app/modules/recommendation/dto/recommendation_schemas.py,app.modules.recommendation.dto.recommendation_schemas,True,STATIC_IMPORT_PATH
+apps/api/app/modules/recommendation/explanation/explanation_builder.py,app.modules.recommendation.explanation.explanation_builder,True,STATIC_IMPORT_PATH
+apps/api/app/modules/recommendation/feedback/feedback_processor.py,app.modules.recommendation.feedback.feedback_processor,True,STATIC_IMPORT_PATH
+apps/api/app/modules/recommendation/ranking/diversity_reranker.py,app.modules.recommendation.ranking.diversity_reranker,True,STATIC_IMPORT_PATH
+apps/api/app/modules/recommendation/reverse_matching/property_to_lead_matcher.py,app.modules.recommendation.reverse_matching.property_to_lead_matcher,True,STATIC_IMPORT_PATH
+apps/api/app/modules/recommendation/router.py,app.modules.recommendation.router,True,STATIC_IMPORT_PATH
+apps/api/app/modules/recommendation/scoring/FX_converter.py,app.modules.recommendation.scoring.FX_converter,True,STATIC_IMPORT_PATH
+apps/api/app/modules/recommendation/scoring/compatibility_scorer.py,app.modules.recommendation.scoring.compatibility_scorer,True,STATIC_IMPORT_PATH
+apps/api/app/modules/recommendation/service.py,app.modules.recommendation.service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/recovery/service/disaster_recovery_service.py,app.modules.recovery.service.disaster_recovery_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/reliability/circuit_breaker.py,app.modules.reliability.circuit_breaker,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/revenue_autopilot/__init__.py,app.modules.revenue_autopilot,True,STATIC_IMPORT_PATH
+apps/api/app/modules/revenue_autopilot/action_handler.py,app.modules.revenue_autopilot.action_handler,True,STATIC_IMPORT_PATH
+apps/api/app/modules/revenue_autopilot/dto.py,app.modules.revenue_autopilot.dto,True,STATIC_IMPORT_PATH
+apps/api/app/modules/revenue_autopilot/engine.py,app.modules.revenue_autopilot.engine,True,STATIC_IMPORT_PATH
+apps/api/app/modules/revenue_autopilot/outreach_generator.py,app.modules.revenue_autopilot.outreach_generator,True,STATIC_IMPORT_PATH
+apps/api/app/modules/revenue_autopilot/router.py,app.modules.revenue_autopilot.router,True,STATIC_IMPORT_PATH
+apps/api/app/modules/revenue_autopilot/tasks.py,app.modules.revenue_autopilot.tasks,True,STATIC_IMPORT_PATH
+apps/api/app/modules/revenue_intelligence/__init__.py,app.modules.revenue_intelligence,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/revenue_intelligence/dto.py,app.modules.revenue_intelligence.dto,True,STATIC_IMPORT_PATH
+apps/api/app/modules/revenue_intelligence/dto_b09.py,app.modules.revenue_intelligence.dto_b09,True,STATIC_IMPORT_PATH
+apps/api/app/modules/revenue_intelligence/router.py,app.modules.revenue_intelligence.router,True,STATIC_IMPORT_PATH
+apps/api/app/modules/revenue_intelligence/router_b09.py,app.modules.revenue_intelligence.router_b09,True,STATIC_IMPORT_PATH
+apps/api/app/modules/revenue_intelligence/service.py,app.modules.revenue_intelligence.service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/revenue_intelligence/service_b09.py,app.modules.revenue_intelligence.service_b09,True,STATIC_IMPORT_PATH
+apps/api/app/modules/sales_action/__init__.py,app.modules.sales_action,True,STATIC_IMPORT_PATH
+apps/api/app/modules/sales_action/action_executor.py,app.modules.sales_action.action_executor,True,STATIC_IMPORT_PATH
+apps/api/app/modules/sales_action/dto.py,app.modules.sales_action.dto,True,STATIC_IMPORT_PATH
+apps/api/app/modules/sales_action/guards/__init__.py,app.modules.sales_action.guards,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/sales_action/guards/consent_guard.py,app.modules.sales_action.guards.consent_guard,True,STATIC_IMPORT_PATH
+apps/api/app/modules/sales_action/guards/fatigue_guard.py,app.modules.sales_action.guards.fatigue_guard,True,STATIC_IMPORT_PATH
+apps/api/app/modules/sales_action/guards/human_approval_guard.py,app.modules.sales_action.guards.human_approval_guard,True,STATIC_IMPORT_PATH
+apps/api/app/modules/sales_action/guards/quiet_hours_guard.py,app.modules.sales_action.guards.quiet_hours_guard,True,STATIC_IMPORT_PATH
+apps/api/app/modules/sales_action/message_generator.py,app.modules.sales_action.message_generator,True,STATIC_IMPORT_PATH
+apps/api/app/modules/sales_action/metrics.py,app.modules.sales_action.metrics,True,STATIC_IMPORT_PATH
+apps/api/app/modules/sales_action/policy_engine.py,app.modules.sales_action.policy_engine,True,STATIC_IMPORT_PATH
+apps/api/app/modules/sales_action/router.py,app.modules.sales_action.router,True,STATIC_IMPORT_PATH
+apps/api/app/modules/sales_action/service.py,app.modules.sales_action.service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/sales_action/tasks.py,app.modules.sales_action.tasks,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/sales_action/taxonomies.py,app.modules.sales_action.taxonomies,True,STATIC_IMPORT_PATH
+apps/api/app/modules/sales_pipeline/__init__.py,app.modules.sales_pipeline,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/sales_pipeline/dto.py,app.modules.sales_pipeline.dto,True,STATIC_IMPORT_PATH
+apps/api/app/modules/sales_pipeline/router.py,app.modules.sales_pipeline.router,True,STATIC_IMPORT_PATH
+apps/api/app/modules/sales_pipeline/service.py,app.modules.sales_pipeline.service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/saved_searches/controller/saved_search_controller.py,app.modules.saved_searches.controller.saved_search_controller,True,STATIC_IMPORT_PATH
+apps/api/app/modules/saved_searches/service/saved_search_service.py,app.modules.saved_searches.service.saved_search_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/search/controller/search_controller.py,app.modules.search.controller.search_controller,True,STATIC_IMPORT_PATH
+apps/api/app/modules/search/dto/search_dto.py,app.modules.search.dto.search_dto,True,STATIC_IMPORT_PATH
+apps/api/app/modules/search/interfaces/provider_interface.py,app.modules.search.interfaces.provider_interface,True,STATIC_IMPORT_PATH
+apps/api/app/modules/search/providers/search_providers.py,app.modules.search.providers.search_providers,True,STATIC_IMPORT_PATH
+apps/api/app/modules/search/ranking/ranking_engine.py,app.modules.search.ranking.ranking_engine,True,STATIC_IMPORT_PATH
+apps/api/app/modules/search/service/search_service.py,app.modules.search.service.search_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/search_history/controller/search_history_controller.py,app.modules.search_history.controller.search_history_controller,True,STATIC_IMPORT_PATH
+apps/api/app/modules/search_history/service/search_history_service.py,app.modules.search_history.service.search_history_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/secrets/service/secrets_manager.py,app.modules.secrets.service.secrets_manager,True,STATIC_IMPORT_PATH
+apps/api/app/modules/security/__init__.py,app.modules.security,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/security/ai_governance.py,app.modules.security.ai_governance,True,STATIC_IMPORT_PATH
+apps/api/app/modules/security/controller/security_controller.py,app.modules.security.controller.security_controller,True,STATIC_IMPORT_PATH
+apps/api/app/modules/security/data_governance.py,app.modules.security.data_governance,True,STATIC_IMPORT_PATH
+apps/api/app/modules/security/retention_service.py,app.modules.security.retention_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/security/router.py,app.modules.security.router,True,STATIC_IMPORT_PATH
+apps/api/app/modules/security/security_event_service.py,app.modules.security.security_event_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/security/services/crypto_service.py,app.modules.security.services.crypto_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/security/services/file_security.py,app.modules.security.services.file_security,True,STATIC_IMPORT_PATH
+apps/api/app/modules/security/services/malware_scanner.py,app.modules.security.services.malware_scanner,True,STATIC_IMPORT_PATH
+apps/api/app/modules/security/services/office_archive.py,app.modules.security.services.office_archive,True,STATIC_IMPORT_PATH
+apps/api/app/modules/security/services/password_security.py,app.modules.security.services.password_security,True,STATIC_IMPORT_PATH
+apps/api/app/modules/security/services/token_security.py,app.modules.security.services.token_security,True,STATIC_IMPORT_PATH
+apps/api/app/modules/security/tests/test_document_boundaries.py,app.modules.security.tests.test_document_boundaries,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/security/tests/test_local_clamav_engine.py,app.modules.security.tests.test_local_clamav_engine,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/settings/controller/settings_controller.py,app.modules.settings.controller.settings_controller,True,STATIC_IMPORT_PATH
+apps/api/app/modules/settings/dto/settings_dto.py,app.modules.settings.dto.settings_dto,True,STATIC_IMPORT_PATH
+apps/api/app/modules/settings/service/settings_service.py,app.modules.settings.service.settings_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/system_health/controller/health_controller.py,app.modules.system_health.controller.health_controller,True,STATIC_IMPORT_PATH
+apps/api/app/modules/system_health/service/health_service.py,app.modules.system_health.service.health_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/telemetry/controller/telemetry_controller.py,app.modules.telemetry.controller.telemetry_controller,True,STATIC_IMPORT_PATH
+apps/api/app/modules/timeline/controller/timeline_controller.py,app.modules.timeline.controller.timeline_controller,True,STATIC_IMPORT_PATH
+apps/api/app/modules/timeline/dto/timeline_dto.py,app.modules.timeline.dto.timeline_dto,True,STATIC_IMPORT_PATH
+apps/api/app/modules/timeline/service/timeline_service.py,app.modules.timeline.service.timeline_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/tracing/tracer.py,app.modules.tracing.tracer,True,STATIC_IMPORT_PATH
+apps/api/app/modules/webhooks/controller/webhook_controller.py,app.modules.webhooks.controller.webhook_controller,True,STATIC_IMPORT_PATH
+apps/api/app/modules/webhooks/dto/webhook_dto.py,app.modules.webhooks.dto.webhook_dto,True,STATIC_IMPORT_PATH
+apps/api/app/modules/webhooks/service/webhook_service.py,app.modules.webhooks.service.webhook_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/workflow/actions/action_registry.py,app.modules.workflow.actions.action_registry,True,STATIC_IMPORT_PATH
+apps/api/app/modules/workflow/ai/ai_decision_engine.py,app.modules.workflow.ai.ai_decision_engine,True,STATIC_IMPORT_PATH
+apps/api/app/modules/workflow/approvals/approval_service.py,app.modules.workflow.approvals.approval_service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/workflow/dag/dag_validator.py,app.modules.workflow.dag.dag_validator,True,STATIC_IMPORT_PATH
+apps/api/app/modules/workflow/dto/workflow_schemas.py,app.modules.workflow.dto.workflow_schemas,True,STATIC_IMPORT_PATH
+apps/api/app/modules/workflow/execution/workflow_engine.py,app.modules.workflow.execution.workflow_engine,True,STATIC_IMPORT_PATH
+apps/api/app/modules/workflow/expressions/expression_evaluator.py,app.modules.workflow.expressions.expression_evaluator,True,STATIC_IMPORT_PATH
+apps/api/app/modules/workflow/router.py,app.modules.workflow.router,True,STATIC_IMPORT_PATH
+apps/api/app/modules/workflow/service.py,app.modules.workflow.service,True,STATIC_IMPORT_PATH
+apps/api/app/modules/workflow/simulation/workflow_simulator.py,app.modules.workflow.simulation.workflow_simulator,True,STATIC_IMPORT_PATH
+apps/api/app/modules/workflow/tests/test_workflow_engine.py,app.modules.workflow.tests.test_workflow_engine,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/modules/workflow/waits/wait_manager.py,app.modules.workflow.waits.wait_manager,True,STATIC_IMPORT_PATH
+apps/api/app/modules/workflow/workers/workflow_tasks.py,app.modules.workflow.workers.workflow_tasks,True,STATIC_IMPORT_PATH
+apps/api/app/presentation/api/health.py,app.presentation.api.health,True,STATIC_IMPORT_PATH
+apps/api/app/presentation/api/v1/bi.py,app.presentation.api.v1.bi,True,STATIC_IMPORT_PATH
+apps/api/app/presentation/api/v1/communication.py,app.presentation.api.v1.communication,True,STATIC_IMPORT_PATH
+apps/api/app/presentation/api/v1/compliance.py,app.presentation.api.v1.compliance,True,STATIC_IMPORT_PATH
+apps/api/app/presentation/api/v1/copilot.py,app.presentation.api.v1.copilot,True,STATIC_IMPORT_PATH
+apps/api/app/presentation/api/v1/crm_enterprise.py,app.presentation.api.v1.crm_enterprise,True,STATIC_IMPORT_PATH
+apps/api/app/presentation/api/v1/crm_services_router.py,app.presentation.api.v1.crm_services_router,True,STATIC_IMPORT_PATH
+apps/api/app/presentation/api/v1/customer_success.py,app.presentation.api.v1.customer_success,True,STATIC_IMPORT_PATH
+apps/api/app/presentation/api/v1/developer.py,app.presentation.api.v1.developer,True,STATIC_IMPORT_PATH
+apps/api/app/presentation/api/v1/integrations.py,app.presentation.api.v1.integrations,True,STATIC_IMPORT_PATH
+apps/api/app/presentation/api/v1/internationalization.py,app.presentation.api.v1.internationalization,True,STATIC_IMPORT_PATH
+apps/api/app/presentation/api/v1/knowledge.py,app.presentation.api.v1.knowledge,True,STATIC_IMPORT_PATH
+apps/api/app/presentation/api/v1/leads.py,app.presentation.api.v1.leads,True,STATIC_IMPORT_PATH
+apps/api/app/presentation/api/v1/marketplace.py,app.presentation.api.v1.marketplace,True,STATIC_IMPORT_PATH
+apps/api/app/presentation/api/v1/mobile.py,app.presentation.api.v1.mobile,True,STATIC_IMPORT_PATH
+apps/api/app/presentation/api/v1/performance.py,app.presentation.api.v1.performance,True,STATIC_IMPORT_PATH
+apps/api/app/presentation/api/v1/plugins.py,app.presentation.api.v1.plugins,True,STATIC_IMPORT_PATH
+apps/api/app/presentation/api/v1/portal.py,app.presentation.api.v1.portal,True,STATIC_IMPORT_PATH
+apps/api/app/presentation/api/v1/predictive.py,app.presentation.api.v1.predictive,True,STATIC_IMPORT_PATH
+apps/api/app/presentation/api/v1/properties.py,app.presentation.api.v1.properties,True,STATIC_IMPORT_PATH
+apps/api/app/presentation/api/v1/scaling_benchmarks.py,app.presentation.api.v1.scaling_benchmarks,True,STATIC_IMPORT_PATH
+apps/api/app/presentation/api/v1/storage.py,app.presentation.api.v1.storage,True,STATIC_IMPORT_PATH
+apps/api/app/presentation/api/v1/super_admin.py,app.presentation.api.v1.super_admin,True,STATIC_IMPORT_PATH
+apps/api/app/presentation/api/v1/transactions.py,app.presentation.api.v1.transactions,True,STATIC_IMPORT_PATH
+apps/api/app/presentation/api/v1/workflows.py,app.presentation.api.v1.workflows,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/routers/__init__.py,app.routers,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/routers/admin.py,app.routers.admin,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/routers/auth.py,app.routers.auth,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/routers/billing.py,app.routers.billing,True,STATIC_IMPORT_PATH
+apps/api/app/routers/brokers.py,app.routers.brokers,True,STATIC_IMPORT_PATH
+apps/api/app/routers/conversations.py,app.routers.conversations,True,STATIC_IMPORT_PATH
+apps/api/app/routers/crm.py,app.routers.crm,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/routers/follow_ups.py,app.routers.follow_ups,True,STATIC_IMPORT_PATH
+apps/api/app/routers/leads.py,app.routers.leads,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/routers/scoring.py,app.routers.scoring,True,STATIC_IMPORT_PATH
+apps/api/app/routers/whatsapp.py,app.routers.whatsapp,True,STATIC_IMPORT_PATH
+apps/api/app/schemas/__init__.py,app.schemas,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/schemas/billing.py,app.schemas.billing,True,STATIC_IMPORT_PATH
+apps/api/app/schemas/broker.py,app.schemas.broker,True,STATIC_IMPORT_PATH
+apps/api/app/schemas/conversation.py,app.schemas.conversation,True,STATIC_IMPORT_PATH
+apps/api/app/schemas/follow_up.py,app.schemas.follow_up,True,STATIC_IMPORT_PATH
+apps/api/app/schemas/lead.py,app.schemas.lead,True,STATIC_IMPORT_PATH
+apps/api/app/schemas/schemas.py,app.schemas.schemas,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/schemas/score.py,app.schemas.score,True,STATIC_IMPORT_PATH
+apps/api/app/schemas/subscription.py,app.schemas.subscription,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/services/ai_orchestrator.py,app.services.ai_orchestrator,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/services/ai_service.py,app.services.ai_service,True,STATIC_IMPORT_PATH
+apps/api/app/services/audit_service.py,app.services.audit_service,True,STATIC_IMPORT_PATH
+apps/api/app/services/broker_performance_service.py,app.services.broker_performance_service,True,STATIC_IMPORT_PATH
+apps/api/app/services/commission_service.py,app.services.commission_service,True,STATIC_IMPORT_PATH
+apps/api/app/services/conversation_service.py,app.services.conversation_service,True,STATIC_IMPORT_PATH
+apps/api/app/services/copilot_orchestrator.py,app.services.copilot_orchestrator,True,STATIC_IMPORT_PATH
+apps/api/app/services/crm_services.py,app.services.crm_services,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/services/customer_portal_service.py,app.services.customer_portal_service,True,STATIC_IMPORT_PATH
+apps/api/app/services/deal_ai_risk_service.py,app.services.deal_ai_risk_service,True,STATIC_IMPORT_PATH
+apps/api/app/services/deal_workflow_engine.py,app.services.deal_workflow_engine,True,STATIC_IMPORT_PATH
+apps/api/app/services/duplicate_detection_service.py,app.services.duplicate_detection_service,True,STATIC_IMPORT_PATH
+apps/api/app/services/enterprise_quota_service.py,app.services.enterprise_quota_service,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/services/followup_service.py,app.services.followup_service,True,STATIC_IMPORT_PATH
+apps/api/app/services/global_ai_prompt_builder.py,app.services.global_ai_prompt_builder,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/services/global_currency_service.py,app.services.global_currency_service,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/services/lead_routing_service.py,app.services.lead_routing_service,True,STATIC_IMPORT_PATH
+apps/api/app/services/lead_scorer.py,app.services.lead_scorer,True,STATIC_IMPORT_PATH
+apps/api/app/services/mobile_sync_service.py,app.services.mobile_sync_service,True,STATIC_IMPORT_PATH
+apps/api/app/services/predictive_analytics_service.py,app.services.predictive_analytics_service,True,STATIC_IMPORT_PATH
+apps/api/app/services/property_ai_valuation_service.py,app.services.property_ai_valuation_service,True,STATIC_IMPORT_PATH
+apps/api/app/services/property_matcher_service.py,app.services.property_matcher_service,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/services/razorpay_service.py,app.services.razorpay_service,True,STATIC_IMPORT_PATH
+apps/api/app/services/rbac_service.py,app.services.rbac_service,True,STATIC_IMPORT_PATH
+apps/api/app/services/tableau_bi_service.py,app.services.tableau_bi_service,True,STATIC_IMPORT_PATH
+apps/api/app/services/whatsapp_service.py,app.services.whatsapp_service,True,STATIC_IMPORT_PATH
+apps/api/app/services/workflow_ai_generator.py,app.services.workflow_ai_generator,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/services/workflow_execution_engine.py,app.services.workflow_execution_engine,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/tasks/__init__.py,app.tasks,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/tasks/celery_worker.py,app.tasks.celery_worker,False,POSSIBLY_UNREACHABLE; dynamic imports not excluded
+apps/api/app/tasks/domain_event_tasks.py,app.tasks.domain_event_tasks,True,STATIC_IMPORT_PATH
+apps/api/app/tasks/followup_tasks.py,app.tasks.followup_tasks,True,STATIC_IMPORT_PATH
+apps/api/app/tasks/onboarding_tasks.py,app.tasks.onboarding_tasks,True,STATIC_IMPORT_PATH
+apps/api/app/tasks/queue_workers.py,app.tasks.queue_workers,True,STATIC_IMPORT_PATH

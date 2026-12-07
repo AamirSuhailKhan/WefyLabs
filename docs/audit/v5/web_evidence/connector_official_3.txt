@@ -1,0 +1,289 @@
+Choose Google Calendar API scopes  |  Google for Developers (https://developers.google.com/workspace/calendar/api/auth)
+citeturn55search0 [wordlim: 200] Crawled: 2 months ago; # Choose Google Calendar API scopes Stay organized with collections Save and categorize content based on your preferences. ... An authorization scope is an OAuth 2.0 URI string that contains the Google Workspace app name, what kind of data it accesses, and the level of access. ... `https://www.googleapis.com/auth/calendar.addons.current.event.read`  | See the events you open in Google Calendar.
+
+# Choose Google Calendar API scopes Stay organized with collections Save and categorize content based on your preferences.
+
+This document contains Google Calendar API-specific authorization and authentication information. Before reading this document, be sure to read the Google Workspace's general authentication and authorization information at Learn about authentication and authorization.
+
+## Configure OAuth 2.0 for authorization
+
+Configure the OAuth consent screen and choose scopes to define what information is displayed to users and app reviewers, and register your app so that you can publish it later.
+
+## Calendar API scopes
+
+To define the level of access granted to your app, you need to identify and declare authorization scopes. An authorization scope is an OAuth 2.0 URI string that contains the Google Workspace app name, what kind of data it accesses, and the level of access. Scopes are your app's requests to work with Google Workspace data, including users' Google Account data.
+
+When your app is installed, a user is asked to validate the scopes used by the app. Generally, you should choose the most narrowly focused scope possible and avoid requesting scopes that your app doesn't require. Users more readily grant access to limited, clearly described scopes.
+
+If your public application uses scopes that permit access to certain user data, it must complete a verification process. If you see unverified app on the screen when testing your application, you must submit a verification request to remove it. Find out more about unverified apps and get answers to frequently asked questions about app verification in the Help Center.
+
+The Calendar API supports the following scopes:
+
+Scope  | Meaning
+--- | ---
+`https://www.googleapis.com/auth/calendar`  | See, edit, share, and permanently delete all the calendars you can access using Google Calendar.
+`https://www.googleapis.com/auth/calendar.readonly`  | See and download any calendar you can access using your Calendar.
+`https://www.googleapis.com/auth/calendar.freebusy`  | View your availability in your calendars.
+`https://www.googleapis.com/auth/calendar.events`  | View and edit events on all your calendars.
+`https://www.googleapis.com/auth/calendar.events.readonly`  | View events on all your calendars.
+`https://www.googleapis.com/auth/calendar.settings.readonly`  | View your Calendar settings.
+`https://www.googleapis.com/auth/calendar.addons.execute`  | Run as a Calendar add-on.
+`https://www.googleapis.com/auth/calendar.addons.current.event.read`  | See the events you open in Google Calendar.
+`https://www.googleapis.com/auth/calendar.addons.current.event.write`  | Edit the events you open in Google Calendar.
+`https://www.googleapis.com/auth/calendar.events.owned`  | See, create, change, and delete events on Google calendars you own.
+`https://www.googleapis.com/auth/calendar.events.owned.readonly`  | See the events on Google calendars you own.
+`https://www.googleapis.com/auth/calendar.events.freebusy`  | See the availability on Google calendars you have access to.
+`https://www.googleapis.com/auth/calendar.app.created`  | Make secondary Google calendars, and see, create, change, and delete events on them.
+`https://www.googleapis.com/auth/calendar.calendarlist`  | See, add, and remove Google calendars you're subscribed to.
+`https://www.googleapis.com/auth/calendar.calendarlist.readonly`  | See the list of Google calendars you're subscribed to.
+`https://www.googleapis.com/auth/calendar.calendars`  | See and change the properties of Google calendars you have access to, and create secondary calendars.
+`https://www.googleapis.com/auth/calendar.calendars.readonly`  | See the title, description, default time zone, and other properties of Google calendars you have access to.
+`https://www.googleapis.com/auth/calendar.acls`  | See and change the sharing permissions of Google calendars you own.
+`https://www.googleapis.com/auth/calendar.acls.readonly`  | See the sharing permissions of Google calendars you own.
+`https://www.googleapis.com/auth/calendar.events.public.readonly`  | See the events on public calendars.--------------------------------------------------------------------------------
+Events: insert  |  Google Calendar  |  Google for Developers (https://developers.google.com/workspace/calendar/api/v3/reference/events/insert?authuser=19)
+citeturn55search1 [wordlim: 200] Crawled: 4 months ago; This request requires authorization with at least one of the following scopes:
+
+Scope ... `https://www.googleapis.com/auth/calendar.events` ... For more information, see the authentication and authorization page. ... For adding Google Drive file attachments use the same format as in `alternateLink` property of the `Files` resource in the Drive API. ... To set or change this property, you need to specify `eventLabelVersion=1` in the parameters of the insert, import, update, and patch methods.
+### Authorization
+
+This request requires authorization with at least one of the following scopes:
+
+Scope
+---
+`https://www.googleapis.com/auth/calendar`
+`https://www.googleapis.com/auth/calendar.events`
+`https://www.googleapis.com/auth/calendar.app.created`
+`https://www.googleapis.com/auth/calendar.events.owned`
+
+For more information, see the authentication and authorization page.
+
+### Request body
+
+In the request body, supply an Events resource with the following properties:
+
+Property name  | Value  | Description  | Notes
+--- | --- | --- | ---
+Required Properties
+`end`  | `nested object`  | The (exclusive) end time of the event. For a recurring event, this is the end time of the first instance.  | 
+`start`  | `nested object`  | The (inclusive) start time of the event. For a recurring event, this is the start time of the first instance.  | 
+Optional Properties
+`anyoneCanAddSelf`  | `boolean`  | Whether anyone can invite themselves to the event (deprecated). Optional. The default is False.  | writable
+
+  * `"anniversary"` - An anniversary other than birthday. Always has a `contact`.
+  * `"birthday"` - A birthday event. This is the default value.
+  * `"custom"` - A special date whose label is further specified in the `customTypeName` field. Always has a `contact`.
+  * `"other"` - A special date which does not fall into the other categories, and does not have a custom label. Always has a `contact`.
+  * `"self"` - Calendar owner's own birthday. Cannot have a `contact`.
+The Calendar API only supports creating events with the type `"birthday"`. The type cannot be changed after the event is created.  | writable
+`colorId`  | `string`  | The color of the event. This is an ID referring to an entry in the `event` section of the colors definition (see the colors endpoint). Optional.  | writable
+`conferenceData`  | `nested object`  | The conference-related information, such as details of a Google Meet conference. To create new conference details use the `createRequest` field. To persist your changes, remember to set the `conferenceDataVersion` request parameter to `1` for all event modification requests. Warning: Reusing Google Meet conference data across different events can cause access issues and expose meeting details to unintended users. To help ensure meeting privacy, always generate a unique conference for each event by using the `createRequest` field.  | writable
+`description`  | `string`  | Description of the event. Can contain HTML. Optional.  | writable
+`end.date`  | `date`  | The date, in the format "yyyy-mm-dd", if this is an all-day event.  | writable
+`end.dateTime`  | `datetime`  | The time, as a combined date-time value (formatted according to RFC3339). A time zone offset is required unless a time zone is explicitly specified in `timeZone`.  | writable
+`end.timeZone`  | `string`  | The time zone in which the time is specified. (Formatted as an IANA Time Zone Database name, e.g. "Europe/Zurich".) For recurring events this field is required and specifies the time zone in which the recurrence is expanded. For single events this field is optional and indicates a custom time zone for the event start/end.  | writable
+`eventLabelId`  | `string`  | The ID of the event label assigned to the event. Optional. This refers to the ID of an entry in the `labelProperties.eventLabels` property of the calendar (see the Calendars.get endpoint.) This property supersedes the index-based `colorId` property. To set or change this property, you need to specify `eventLabelVersion=1` in the parameters of the insert, import, update, and patch methods. Setting an empty string, or not setting this field at all, will remove the existing label from the event.  | writable
+`eventType`  | `string`  | Specific type of the event. This cannot be modified after the event is created. Possible values are:
+
+  * characters allowed in the ID are those used in base32hex encoding, i.e. lowercase letters a-v and digits 0-9, see section 3.1.2 in RFC2938
+  * the length of the ID must be between 5 and 1024 characters
+  * the ID must be unique per calendar
+Due to the globally distributed nature of the system, we cannot guarantee that ID collisions will be detected at event creation time. To minimize the risk of collisions we recommend using an established UUID algorithm such as one described in RFC4122. If you do not specify an ID, it will be automatically generated by the server. Note that the `icalUID` and the `id` are not identical and only one of them should be supplied at event creation time. One difference in their semantics is that in recurring events, all occurrences of one event have different `id`s while they all share the same `icalUID`s.  | writable
+`location`  | `string`  | Geographic location of the event as free-form text. Optional.  | writable
+`originalStartTime.date`  | `date`  | The date, in the format "yyyy-mm-dd", if this is an all-day event.  | writable
+  * "`opaque`" - Default value. The event does block time on the calendar. This is equivalent to setting Show me as to Busy in the Calendar UI.
+  * "`transparent`" - The event does not block time on the calendar. This is equivalent to setting Show me as to Available in the Calendar UI.
+ | writable
+`visibility`  | `string`  | Visibility of the event. Optional. Possible values are:
+
+  * "`default`" - Uses the default visibility for events on the calendar. This is the default value.
+  * "`public`" - The event is public and event details are visible to all readers of the calendar.
+  * "`private`" - The event is private and only event attendees may view event details.
+  * "`confidential`" - The event is private. This value is provided for compatibility reasons.
+Note on recurring events: Changing the visibility of a single instance of a recurring event can affect all instances of the series. If the new setting is more restrictive (e.g. from public to private), it is applied to all instances. If the new setting is less restrictive (e.g. from private to public), the change is ignored. --------------------------------------------------------------------------------
+Meta Lead Ads to CRM: Webhooks, Retrieval | MAJ Leads (https://www.majleads.com/blog/meta-lead-ads-to-crm-webhooks-lead-retrieval-lead-in-under-a-minute)
+citeturn55search2 [wordlim: 200] Published: 3 days ago; Crawled: yesterday; Bulk read and full lead and ad data  | ads_management, leads_retrieval, pages_show_list, pages_read_engagement, pages_manage_ads  | Page access token ... It needs the Advertiser role or higher on the Page, allows one test lead per form until you delete it, and the tool does not work for apps in developer mode. ... A business subscribes its Facebook or Instagram Page to lead webhooks through its own Business Manager, and a per-client Page access token lets MAJ Leads retrieve each lead. ...   * Meta for Developers: Lead Ads guide
+## What breaks in a Meta lead ads integration?
+
+  * An expired or replaced token. Meta says lifetimes can change without warning. Leads stop arriving and nothing errors in your CRM. Check for silence, not only for errors.
+  * A changed role or access setting. Retrieval needs the right Page and ad account access, and Leads Access Manager can restrict it.
+  * An app in Development mode. It cannot retrieve leads at all.
+  * A missing field. Disclaimer checkbox answers sit outside field_data, and custom field IDs change the keys you read.
+  * Rate limits. Meta gives the limit for a Page as 200 multiplied by 24 and by the number of leads created in the past 90 days, per 24 hours. A quiet Page has a low ceiling for a bulk read.
+  * Test leads that are not real. Meta's testing tool creates organic test leads with dummy data, one per form until you delete it.
+
+## How do you test lead ads delivery before spending on ads?
+
+Rule. The Testing and Troubleshooting page describes Meta's Lead Ads Testing Tool. --------------------------------------------------------------------------------
+Facebook leads to file app - Technical documentation_Marigold.docx (https://getstarted.meetmarigold.com/engage/EN/Content/Technical_Documents/Facebook%20leads%20to%20file%20app%20-%20Technical%20documentation.pdf)
+citeturn55search12 [wordlim: 200]   v. leads_retrieval ...   https://developers.facebook.com/docs/marketing-api/guides/lead-ads/retrieving ... If you have leads access manager enabled in your Facebook this affects how you retrieve leads with the graph API and you will need to set the pages settings up correctly, so the user linked to the token you created has the correct permissions to access the leads.
+We will only import leads who gave their opt-in consent and will target them according to the GDPR guidelines in our CRM platform. Facebook requires these permissions to read leads and form data as described in the Facebook help page:  
+  https://developers.facebook.com/docs/marketing-api/guides/lead-ads/retrieving
+
+  c. Screen recording  
+  If you need to submit a screen recording of the app ask you Marigold contact, we can provide this video to you.
+
+!Note: if your leads are in different organizations you might need to apply for advanced access permissions during the app review. https://developers.facebook.com/docs/graph-api/overview/access-levels/
+
+## 3.3 Leads Access Manager
+
+If you have leads access manager enabled in your Facebook this affects how you retrieve leads with the graph API and you will need to set the pages settings up correctly, so the user linked to the token you created has the correct permissions to access the leads.
+
+!Note: if the leads access manager is enabled and not setup correctly you will only receive test leads from the graph API or an empty data result.
+
+The leads access manager can be found at business manager -> settings -> integrations -> lead access -> There you can select the specific page -> and assign the correct user to access leads.
+
+More information: https://www.facebook.com/business/help/1440176552713521?id=735435806665862
+
+## 3.4 Instagram
+
+Instagram is supported by the app but requires some additional setup.
+
+Configuration table--------------------------------------------------------------------------------
+Permissions Reference for Meta Technologies APIs (https://hattasimae.online/?_=%2Fdocs%2Fpermissions%2Freference%235zAtP5u4ZU%2Fbs9epEK83o%2F03dymJ4S8C0LnK4h%2BvKg%3D%3D)
+citeturn55search3 [wordlim: 200] Crawled: last month; ` Ads Management Standard Access ` ... ` pages_show_list `  | The leads_retrieval permission allows your app to retrieve and read all information captured by a lead ads form associated with an ad created in Ads Manager or the Marketing API.
+## L
+
+Permission  | Description and allowed usage  | What to include in App Review submission
+--- | --- | ---
+` leads_retrieval `
+Dependencies
+` Ads Management Standard Access `
+` ads_management `
+` ads_read `
+` business_management `
+` pages_manage_ads `
+` pages_read_engagement `
+` pages_show_list `  | The leads_retrieval permission allows your app to retrieve and read all information captured by a lead ads form associated with an ad created in Ads Manager or the Marketing API. The allowed usage for this permission is to contact people who completed your lead ad form requesting more information. This permission can also be used by advertiser authorized CRM platforms to pull the lead data on behalf of the advertisers. Allowed Usage
+
+  * Reach out to the people who followed up your lead ad form requesting more information. For example, an auto dealer reaching out to a potential customer (lead) that responded to their ad with quotes for a car.
+  * For advertiser authorized CRM platforms to pull the lead data on behalf of the advertisers. --------------------------------------------------------------------------------
+Facebook Lead Ads API: Retrieve Leads and Sync a CRM | Adeli API (https://www.tryadeli.com/blog/facebook-lead-ads-api)
+citeturn55search4 [wordlim: 200] Published: last week; Crawled: today; # Facebook Lead Ads API: Retrieve Leads and Sync a CRM ... It's written for developers at platforms that run lead ads for their customers, such as real estate or home services software. ... Meta's retrieval guide gives three reasons: the lead came from organic reach rather than an ad, it was submitted from an ad preview, or the person requesting the leads doesn't have advertiser access on the ad account.
+
+Run it on a schedule per customer form and upsert by lead `id`, the same way as the backfill above. The same API key creates the campaigns that drive the leads and publishes the posts they promote. Pricing is per customer profile, so it follows how you bill.
+
+## Frequently asked questions
+
+How long does Facebook keep lead ads data?
+
+Meta's Business Help Center says lead data is available to download for 90 days after someone submits the form. After that it can't be downloaded, so a CRM sync has to pick leads up well inside that window.
+
+Why do some leads have no ad_id or campaign?
+
+Meta's retrieval guide gives three reasons: the lead came from organic reach rather than an ad, it was submitted from an ad preview, or the person requesting the leads doesn't have advertiser access on the ad account. Test leads from Meta's testing tool are organic, so they never carry an ad ID.
+
+How do I create a test lead for my integration?
+
+Use Meta's Lead Ads Testing Tool or POST to the form's test_leads edge with a Page access token. Each form can hold one test lead at a time, so delete it before creating another. The testing tool doesn't work while your app is in development mode.
+
+What is the rate limit for retrieving leads?
+
+Meta allows 200 times 24 times the number of leads the Page created in the past 90 days, per 24 hours. A Page with 50 recent leads gets 240,000 calls a day, so the limit rarely binds unless you poll every form constantly.--------------------------------------------------------------------------------
+Facebook Lead Ads API: Webhooks & Lead Retrieval Guide (https://leadsync.me/blog/meta-lead-gen-api-guide/)
+citeturn55search5 [wordlim: 200] Published: 4 months ago; Crawled: yesterday; # Facebook Lead Ads API: A Developer's Guide ...   * Leadgen webhooks need five permissions (leads_retrieval, pages_manage_metadata, pages_show_list, pages_read_engagement, ads_management) and your app must pass Meta App Review. ... One thing that surprises most developers on their first build: the webhook does not contain the lead. ... You’ll also need a Page access token for the Pages you’re pulling leads from. ...     curl -G "https://graph.facebook.com/v25.0/{ad-id}/leads" \
+
+Facebook Ads 8 min read
+
+# Facebook Lead Ads API: A Developer's Guide
+
+Luke Moulton Updated September 15, 2026 · Published July 10, 2026
+
+Reviewed and updated September 15, 2026
+
+## Key Takeaways
+
+  * The Facebook Lead Ads API is part of Meta’s Graph and Marketing APIs. Webhooks push a `leadgen_id` to your endpoint in real time, then you fetch the actual lead data with a second call.
+  * Leadgen webhooks need five permissions (leads_retrieval, pages_manage_metadata, pages_show_list, pages_read_engagement, ads_management) and your app must pass Meta App Review.
+  * Meta only keeps lead data for 90 days, so automating retrieval is not optional. Anything older is gone.
+  * Graph API v25.0 is current (released February 2026). v20.0, which many older guides still reference, stops working on 24 September 2026.
+  * Don’t want to build or maintain any of this? LeadSync sends Facebook leads to email, SMS, Slack, 30+ CRMs, or your own webhook URL.
+
+We’d love you to use LeadSync to send your Facebook leads wherever they need to go. --------------------------------------------------------------------------------
+How can I ensure the integration of all types of leads into my CRM system? – Bayut HelpCentre (https://support.bayut.com/hc/en-us/articles/16704796429330-How-can-I-ensure-the-integration-of-all-types-of-leads-into-my-CRM-system)
+citeturn55search6 [wordlim: 200] Published: 2.8 years ago; Crawled: today; # How can I ensure the integration of all types of leads into my CRM system? ... By utilising our leads API, you'll be able to receive the following leads directly into your CRM:
+
+# How can I ensure the integration of all types of leads into my CRM system?
+
+January 30, 2024 10:59
+
+By utilising our leads API, you'll be able to receive the following leads directly into your CRM:
+
+  1. Call logs
+  2. Phone views
+  3. Email leads
+  4. SMS clicks
+  5. WhatsApp views 
+  6. WhatsApp leads--------------------------------------------------------------------------------
+catalogue-of-api-solutions/solutions/leads/leads-retrieval-set-up-checker.md at main · facebookincubator/catalogue-of-api-solutions · GitHub (https://github.com/facebookincubator/catalogue-of-api-solutions/blob/main/solutions/leads/leads-retrieval-set-up-checker.md)
+citeturn55search7 [wordlim: 200] Crawled: yesterday; Solution overview: A checker to evaluate the end-to-end workflow of setting up leads retrieval, creating lead ads and retrieving leads. ... App API  | Read and write changes to developer apps. ... Retrieve leads (bulk read): the `leads` edge lives on the ad (ad group) and form nodes, not the ad set — use `<AD_ID>/leads` or `<FORM_ID>/leads` (form-level returns more, since a form is reused across ads).
+--------------------------------------------------------------------------------
+Conversion Leads - Quick Setup.pptx (https://d3m889aznlr23d.cloudfront.net/img/events/458376167/assets/f53b2f76.conversionleads-quicksetup.pdf)
+citeturn55search13 [wordlim: 200] Published: 4 months ago; Retrieve leads at the Page or Ads Manager level ... By default, Page admins have access to download leads ... Save the leadgen_id field for use in sending CRM events to Facebook
+--------------------------------------------------------------------------------
+Campaign set up for lead generation forms (https://about.fb.com/ltam/wp-content/uploads/sites/14/2023/11/LeadGenerationGuide.pdf)
+citeturn55search14 [wordlim: 200] CRM Integration for lead retrieval  
+Sync the leads you generate through Meta directly to your CRM to access them seamlessly and follow up quickly. ... Instant forms vs instant forms + ads that click to Messenger, lead gen (destination optimization)
+--------------------------------------------------------------------------------
+How to connect Meta lead ads to Kredoo, step by step - Kredoo Blog (https://blog.kredoo.in/connect-meta-ads-to-kredoo/)
+citeturn55search8 [wordlim: 200] Published: last month; Crawled: 2 weeks ago; Meta App ID  | developers.facebook.com → your app → App settings → Basic. ... Access token  | business.facebook.com → Settings → Users → System users → Generate new token. ... Blank falls back to your WhatsApp token, which almost certainly does not carry `leads_retrieval`, and every lead then fails to fetch with no visible cause. ... `leads_retrieval` is not under "Manage everything on your Page", and it is not under "Create & manage ads" either.
+--------------------------------------------------------------------------------
+Meta Marketing API - Lead Ads (Facebook Lead Ads) — OpenAPI & Docs | APIs.io (https://apis.io/apis/facebook-lead-ads/graph-api/)
+citeturn55search9 [wordlim: 200] Crawled: 3 days ago; Authentication uses Page access tokens with leads_retrieval, pages_show_list, and pages_manage_ads permissions. ... 🔗 Retrieving Leads https://developers.facebook.com/docs/marketing-api/guides/lead-ads/retrieving 🔗 Webhooks https://developers.facebook.com/documentation/ads-commerce/marketing-api/guides/lead-ads/quickstart/webhooks-integration 🔗 APIsJSON https://artifacts.apis.io/facebook-lead-ads/apis.yml
+--------------------------------------------------------------------------------
+How to connect Facebook Lead Ads to your CRM — Ragenaizer Knowledge Base (https://ragenaizer.com/KnowledgeBase/crm/Facebook-Leads-Setup-Guide.html)
+citeturn55search10 [wordlim: 200] Published: 6 months ago; Crawled: last week; We need this because `leads_retrieval` requires the SU to be able to manage page-level lead access. ... Lead Ads Testing Tool  | Meta's free tool at developers.facebook.com/tools/lead-ads-testing that lets you fire test submissions at any of your Lead Forms without paying for an ad.
+--------------------------------------------------------------------------------
+meta_lead_connector/FACEBOOK_SETUP_GUIDE.md at main · naharansh/meta_lead_connector · GitHub (https://github.com/naharansh/meta_lead_connector/blob/main/FACEBOOK_SETUP_GUIDE.md)
+citeturn55search11 [wordlim: 200] Crawled: last week; This error means the Page Access Token being used does not have the required permissions to access Facebook Lead Gen APIs, or the user is not an Admin of the page. ...   * A Facebook Developer Account ...     * `leads_retrieval` — read leads from lead forms
+--------------------------------------------------------------------------------
+Lead_Capture_Users_Guide_v1.1_Editions.pdf (https://appexchange.salesforce.com/partners/servlet/servlet.FileDownload?file=00P4V00000wVG7XUAW)
+citeturn55search15 [wordlim: 200] To view leads captured from a Facebook Lead Ad campaign, go to the Leads tab in your Salesforce org.
+--------------------------------------------------------------------------------
+Convertr 
+Connected Apps 
+ 
+Facebook App Creation (https://support.convertrmedia.com/hc/en-us/article_attachments/360017918897)
+citeturn55search16 [wordlim: 200] Published: 5 months ago; You can now utilise the app to retrieve leads from Facebook Lead Ads. ... Use the Leads Access Manager to customize which people, CRM or partner
+--------------------------------------------------------------------------------
+Facebook Lead Ads Trigger - Can't Get List (https://www.reddit.com/r/n8n/comments/1pf1xn2/facebook_lead_ads_trigger_cant_get_list/)
+citeturn55reddit17 [wordlim: 200] Published: 11 months ago; Refer to https://developers.facebook.com/docs/apps/review/login permissions#manage pages, https://developers.facebook.com/docs/apps/review/feature#reference PAGES\_ACCESS and https://developers.facebook.com/docs/apps/review/feature#page public metadata access for details. ... For anyone interested in a detailed solution: I have created a PR to fix the issue with the n8n "Facebook Lead Ads Trigger" missing the "pages\_read\_engagement" permission. ... had that problem too, now it's suddenly gone but when I try to test my app with the lead tool it shows that I am still missing permissions and apps isn't in the leads center ...
+--------------------------------------------------------------------------------
+PSA: Facebook Lead Ads Partial Outage July 2024 (missing leads via automations / webhooks / Leads Center) (https://www.reddit.com/r/FacebookAds/comments/1e9ihg0)
+citeturn55reddit18 [wordlim: 200] Published: 2.3 years ago; Crawled: 2.3 years ago; However, directly downloading the leads via CSV from your ad will work fine and consistently retrieve all leads. ... I've seen a lot of questions and discussions around this issue so figured a detailed thread explaining the situation would be useful to anyone affected, which is essentially anyone running Facebook Lead Ads and also uses Leads Center or an automation / integration / CRM to access those leads. ... Facebook is aware of the issue and is actively working on a fix, per this bug report thread on their developer forum: ... https://developers.facebook.com/support/bugs/1130587701359392/
+--------------------------------------------------------------------------------
+Meta had a Leads Retrieval outage on May 13 and didn't tell a single advertiser. I lost $5k and spent 9 hours fixing a problem that wasn't mine. (https://www.reddit.com/r/facebook/comments/1tcnpcb/meta_had_a_leads_retrieval_outage_on_may_13_and/)
+citeturn55reddit19 [wordlim: 200] Published: 5 months ago; On May 13, 2026, Meta's Leads Retrieval service went down around 1:20 AM UTC. ... * Restored default Lead Access permissions on my Page ... If you ran Facebook Lead Ads on May 13 and your leads stopped flowing - **it wasn't you.
+--------------------------------------------------------------------------------
+Facebook API | App Verification Without UI (https://www.reddit.com/r/webdev/comments/1cfoc8b)
+citeturn55reddit20 [wordlim: 200] Published: 2.5 years ago; Crawled: 2.5 years ago; According to Facebook documentation, I need to provide a video of the flow (which is no problem) and access (user & password) so the reviewer can complete the entire flow (here lies the problem). ... * pages\_manage\_ads (required for leads\_retrieval) ... For webhooks (https://developers.facebook.com/ads/blog/post/v2/2018/07/02/lead-ads-retrieval/)
+--------------------------------------------------------------------------------
+Facebook API | App Verification Without UI (https://www.reddit.com/r/FacebookAds/comments/1cfocum)
+citeturn55reddit21 [wordlim: 200] Published: 2.5 years ago; Crawled: 2.5 years ago; According to Facebook documentation, I need to provide a video of the flow (which is no problem) and access (user & password) so the reviewer can complete the entire flow (here lies the problem). ... * pages\_manage\_ads (required for leads\_retrieval) ... For webhooks (https://developers.facebook.com/ads/blog/post/v2/2018/07/02/lead-ads-retrieval/)
+--------------------------------------------------------------------------------
+Meta Leads Center is broken, Leads information only available on Ads Manager (https://www.reddit.com/r/PPC/comments/1e0p0zu)
+citeturn55reddit22 [wordlim: 200] Published: 2.3 years ago; Crawled: 1.2 years ago;       *\^ screenshot of thread attached for those who don't have access to the Meta Developers portal* ... ** If your CRM or integration tool supports automated polling for Facebook Lead Ads in case there are issues with real-time alerts (like we do at Privyr: URL), then you won't need to manually import, though affected leads may arrive a few hours late. ... In our data, we see about 20-25% of leads being affected (we process over a million leads from Facebook Lead Ads per week for our customers, so the trends were pretty clear). ...       If a system relies solely on the webhooks to trigger retrieval of leads, then the leads will be missing indefinitely as long as this issue prevents the webhooks from sending.
+--------------------------------------------------------------------------------
+customised leads access (https://www.reddit.com/r/FacebookAds/comments/13qkhz2)
+citeturn55reddit23 [wordlim: 200] Published: 3.5 years ago; Essentially its saying i dont have the level of access needed to download leads from our ads yet I am an admin on the page and there is literally no one else on this account. ... Go to business settings, then integrations, then lead ads.
+--------------------------------------------------------------------------------
+Need help about get all leads with Meta API (https://www.reddit.com/r/metaads/comments/1x6dsej/need_help_about_get_all_leads_with_meta_api/)
+citeturn55reddit24 [wordlim: 200] Published: 3 weeks ago; I created an app on developers.facebook.com to fetch the data and transfer it to my own CRM database using a Node.js server. ... We use Fyrestone CRM, it has Meta Leads built in so you just click a button to connect to your account, then they come straight through to the leeads section. ... 1 app is still in development mode. in dev mode you only get test webhooks, real leads never fire. you need the app switched to live, which means advanced access for leads\_retrieval and pages\_manage\_metadata through app review, plus business verification ... subscribed\_fields=leadgen using that page’s access token. with 15 businesses that’s 15 subscriptions
+--------------------------------------------------------------------------------
+Meta Lead Ads Testing Tool stuck on "Pending" - webhook works but real test lead is not delivered (https://www.reddit.com/r/facebookadsexperts/comments/1wuqx03/meta_lead_ads_testing_tool_stuck_on_pending/)
+citeturn55reddit25 [wordlim: 200] Published: last month; Crawled: last month; • Facebook Page: Less Now ... Lead Access Manager ... • Required lead permissions are present, including leads\_retrieval ... Why would the Lead Ads Testing Tool remain Pending and not send the real leadgen webhook, even though the Page subscription and webhook verification are working correctly?
+--------------------------------------------------------------------------------
+Can't access client leads on FB pages using New Page Experience (https://www.reddit.com/r/PPC/comments/pctqdo)
+citeturn55reddit26 [wordlim: 200] Published: 5.2 years ago; Our agency is having issues for clients that we run FB Lead Gen ads for that revolve around Facebook's New Page Experience. ... In Ads Manager, we can't access leads because "only a page admin can access leads", but our client's have already A) given us full "Facebook Access" in both their business manager and on their page.
+--------------------------------------------------------------------------------
+Lead Gen for Client (https://www.reddit.com/r/FacebookAds/comments/14q67vk)
+citeturn55reddit27 [wordlim: 200] Published: 3.3 years ago; Crawled: 3.3 years ago; Hey, so I've been running ads for my clients after taking access of their ad account. ... Try Business Manager settings > integrations > lead access > restore default access ...     well, try this one: https://business.facebook.com/latest/leads\_center or search leads center on the left menu bar.
+--------------------------------------------------------------------------------
+Does anybody know how to fix CRM App Leads Access to a Facebook Page? (https://www.reddit.com/r/FacebookAds/comments/1df54bt)
+citeturn55reddit28 [wordlim: 200] Published: 2.4 years ago; Crawled: 1.9 years ago; Does anybody know how to fix CRM App Leads Access to a Facebook Page?
+
+I use the FB Lead Ads Testing Tool to check for permissions and to run lead form tests.
+--------------------------------------------------------------------------------
+How to Create Events in Google Calendar API using OAuth2.0 - YouTube (https://www.youtube.com/watch?v=c2b2yUNWFzI)
+citeturn55youtube29 [wordlim: 200] Published: 4.9 years ago; # How to Create Events in Google Calendar API using OAuth2.0 ... We will start by creating a new Project in Google Developers console. Then we will configure out project for OAuth consent screen, enable Calendar API, add scopes for sign-in, and creating credentials like the api secret and the api key. ... API Authentication using #JWT:    • NodeJS API Authentication (JWT's)
+

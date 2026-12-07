@@ -1,0 +1,41 @@
+{
+  "finalization_date": "2026-11-08",
+  "research_snapshot_date": "2026-11-07",
+  "scope": "Artifact integrity only; not customer/legal/provider/production validation",
+  "successful": true,
+  "failures": [],
+  "matrix_row_counts": {
+    "feature_truth_matrix.csv": 93,
+    "feature_opportunity_matrix.csv": 111,
+    "competitor_feature_matrix.csv": 33,
+    "complaint_register.csv": 33,
+    "complaints.csv": 8,
+    "country_directory.csv": 249,
+    "country_market_atlas.csv": 25,
+    "market_model.csv": 75,
+    "wtp_hypotheses.csv": 150,
+    "geo_unit_economics.csv": 90,
+    "top30_issues_final.csv": 30,
+    "secondary_issues.csv": 2
+  },
+  "A_to_AF_sections": 32,
+  "findings": 12,
+  "tracked_changed_paths": [
+    ".vscode/settings.json"
+  ],
+  "application_fixes_performed": false,
+  "stage32": "AWAITING_SCOPED_APPROVAL",
+  "audit_code_lint": "Pinned Ruff0.17.3: all checks passed; audit_code_lint.log. Application lint baseline remains separate and failing.",
+  "temporary_dependency_cleanup": "NOT REMOVED: automatic approval review rejected recursive deletion as blocked by policy",
+  "temporary_dependency_directory_exists": true,
+  "contract_checks": {
+    "scope": "PROPOSED CONTRACTS/RESEARCH PROTOTYPE ONLY; not application or provider protection",
+    "tests_run": 9,
+    "failures": 0,
+    "errors": 0,
+    "successful": true,
+    "named_event_variants": 21,
+    "live_model_or_provider_calls": 0
+  },
+  "audit_helper_checks": "5 safety +3 route/dependency helper tests passed on final verification; source tool output retained in conversation"
+}

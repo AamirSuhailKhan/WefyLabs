@@ -1,0 +1,264 @@
+Residential Property Transactions by Non-Households 2025 - Central Statistics Office (https://www.cso.ie/en/releasesandpublications/ep/p-rptnh/residentialpropertytransactionsbynon-households2025/)
+citeturn49search0 [wordlim: 200] Published: 4 months ago; Crawled: 3 weeks ago; The Central Statistics Office (CSO) has today (01 July 2026) published Residential Property Transactions by Non-Households 2025. ... The standard classification of industrial activity in Ireland is NACE, which is a statistical classification of economic activities developed in the European Community. ... Real Estate (L)  | -21.7  | 167.4  | 45.3  | 471.3  | 281.1  | 506.2  | 681.0 ... https://data.cso.ie/table/HPA11
+
+# Residential Property Transactions by Non-Households 2025
+
+## Residential Property Transactions by Non-Households 2025
+
+## The total value of residential properties purchased by non-household entities in 2025 was €5.1 billion
+
+Online ISSN: 2990-8671
+
+CSO statistical release, 01 July 2026, 11am
+
+### Key Findings
+
+  * In 2025, non-household entities purchased 12,857 dwellings at market prices with a total value of €5.1 billion, an increase of 1.3% on the 12,696 purchases made in 2024.
+
+  * Non-household entities in the combined sectors of Public Administration/Education/Human Health & Social Work purchased 6,865 residential dwellings with a total value of €2.6 billion in 2025, which was more than what was purchased by any other NACE sector.
+
+  * Non-household entities in the Construction sector sold 16,322 residential dwellings in 2025 with a value of €7.2 billion, which was more than what was sold by any other NACE sector.
+
+  * Irish registered companies and institutions accounted for €5.0 billion (97.3%) of the total €5.1 billion spent by non-households on residential dwelling purchases in 2025.
+
+#### Purchases
+
+In 2025, non-household entities purchased 12,857 dwellings at market prices, an increase of 1.3% on the 12,696 purchases made by this group in 2024. The total value of the purchases by non-household entities in 2025 was €5.1 billion, a rise of 1.8% on the 2024 value of €5.0 billion.
+
+Irish registered companies and institutions accounted for €5.0 billion (97.3%) of the €5.1 billion spent on purchases of residential dwellings by non-household entities in 2025. The remaining €136.3 million were purchases of residential property made by non-household entities with a registered address outside Ireland.
+
+Non-household entities belonging to the combined NACE sectors of Public Administration/Education/Human Health & Social Work purchased residential dwellings with a total value of €2.6 billion in 2025, which was more than was purchased by any other NACE sector. The Construction sector was the second largest buyer, with a total value of dwelling purchases of €949.0 million. More details on what these NACE sectors include can be found in the section entitled Non-Household NACE Breakdown.
+
+Of the 12,857 purchases of residential dwellings by non-households in 2025, 6,070 were purchases of houses, of which 2,984 (49.2%) were new houses. The remaining house purchases were of existing houses, of which there were 3,086 (50.8%) in 2025. Of the 6,787 apartments purchased by non-households in 2025, 4,672 (68.8%) were purchases of new apartments. The remaining apartment purchases were of existing apartments, of which there were 2,115 (31.2%) in 2025.
+
+#### Sales
+
+In 2025, non-household entities sold 23,874 dwellings at market prices, an increase of 14.6% on the 20,841 sales made by them in 2024. The total value of the sales by non-household entities in 2025 was €10.3 billion, up 14.3% on the 2024 value of €9.0 billion.
+
+Non-household entities in the Construction sector sold 16,322 residential properties with a total value of €7.2 billion in 2025, up 19.6% on the total value of sales made by this sector in 2024. Non-household entities in the Construction sector accounted for 68.4% of the total volume of sales by non-households in 2025.
+Table 4A - Volume of Non-Household Market Sales Filed with Revenue by NACE Sector, 2019-2025
+
+Download CSV
+
+Search:[Input: ]
+
+NACE Section  | 2019  | 2020  | 2021  | 2022  | 2023  | 2024  | 2025
+--- | --- | --- | --- | --- | --- | --- | ---
+
+NACE Section  | 2019  | 2020  | 2021  | 2022  | 2023  | 2024  | 2025
+--- | --- | --- | --- | --- | --- | --- | ---
+Real Estate (L)  | 1,562  | 1,548  | 1,357  | 2,600  | 1,365  | 2,054  | 2,208
+Public/Education/Health (O/P/Q)  | 325  | 432  | 331  | 196  | 255  | 251  | 258
+Other  | 1,509  | 897  | 1,020  | 1,023  | 1,088  | 1,440  | 1,383
+Financial & Insurance (K)  | 7,176  | 5,471  | 4,861  | 4,278  | 3,239  | 3,362  | 3,472
+Extra-Territorial (U)  | 307  | 212  | 194  | 540  | 215  | 232  | 231
+Construction (F)  | 8,047  | 8,321  | 9,505  | 12,034  | 12,899  | 13,502  | 16,322
+All NACE Economic Sector  | 18,926  | 16,881  | 17,268  | 20,671  | 19,061  | 20,841  | 23,874
+
+Net flows can be established to show the overall direction of the flow of dwellings (in value terms) across each NACE sector by subtracting the value of purchases (See Table 2) from the value of sales (See Table 4). For example, the net value flow in Table 5 represents the overall transfer of money for each NACE sector in the residential property market. A positive figure indicates that the value of sales was higher than the value of purchases. A negative figure indicates that the value of purchases was higher than the value of sales. In 2025, there was a net flow of €6.3 billion into the Construction sector (NACE sector F), up from a net flow of €5.5 billion into the sector in 2024. At the opposite end of the scale, there was a net flow of €2.5 billion out of the grouped sector of Public Administration/Education/Health (NACE sectors O, P, Q) in 2025, while in 2024 there was a similar net flow of €2.5 billion out of the sector. The total of €5.2 billion for 2025 indicates that there was a net flow of €5.2 billion into the non-household sector from the household sector (See Table 5).
+
+--------------------------------------------------------------------------------
+Rapport 
+Inventarisatie ongebonden 
+makelaars 
+Min (https://www.tweedekamer.nl/downloads/document?id=2026D21730)
+citeturn49search12 [wordlim: 200] Published: 5 months ago; Dat komt allereerst doordat er geen duidelijkheid is over het totaal aantal makelaars (niet ... Sinds in ieder geval 2023 spreekt Bolddata van 15.893 makelaars (op basis van KvK en CBS).12 ... Desgevraagd geeft Vastgoed Nederland aan vanaf 2028 VastgoedCert niet meer te ... 12 Zie: https://companydata.com/nl/bedrijven/nederland/makelaars/
+2.3 Als aandeel van alle individuele makelaars 
+Met de huidige beschikbare cijfers is het niet mogelijk om in te schatten hoeveel individuele 
+ongebonden (koop)makelaars er zijn. 
+Dat komt allereerst doordat er geen duidelijkheid is over het totaal aantal makelaars (niet 
+alleen koop) dat in Nederland überhaupt actief is. Veel van de gesproken respondenten gaan 
+uit van het getal 11.000 individuele makelaars. Dit lijkt een verouderd cijfer, afkomstig van een 
+onderzoek door data- en adressenleverancier Bolddata uit 2021 op basis van KvK-registraties.11 
+Sinds in ieder geval 2023 spreekt Bolddata van 15.893 makelaars (op basis van KvK en CBS).12 
+Geïnterviewde respondenten geven aan dat deze totaalaantallen een vertekend beeld geven. 
+Onder de KvK-registraties vallen ook taxateurs en er zouden ook andere vastgoedprofessionals 
+toe gerekend worden, waaronder bijvoorbeeld woningstylisten die de presentatie van 
+aangeboden woningen verzorgen. Alsmede zouden er inactieve makelaars worden meegeteld 
+in de KvK-cijfers. --------------------------------------------------------------------------------
+Makelaars in Nederland: lijst van 17.463 bedrijven (2026) (https://companydata.com/nl/bedrijven/nederland/makelaars/)
+citeturn49search1 [wordlim: 200] Published: yesterday; Crawled: today; Nederland telt 17.463 makelaars, één op de 221 Nederlandse bedrijven. De meeste zijn klein: bijna alle hebben één tot vier medewerkers, en slechts 60 bedrijven hebben 50 of meer werknemers. ... Filter op regio, plaats, aantal werknemers, omzet, rechtsvorm of oprichtingsjaar, of zoek een bedrijf op naam. ... | Netherlands  | Berg en Dal  | Postweg 11  | Gelderland  | 6561 KJ  | N/A  | 2025  | €4.111.196.072  | 1.042  | Corporation  | 76  | 96881402 ... De gegevens komen uit de Kamer van Koophandel (KvK), via de KvK API.
+
+# Lijst van makelaars in Nederland
+
+Laatst bijgewerkt 6 november 2026
+
+Nederland telt 17.463 makelaars, één op de 221 Nederlandse bedrijven. De meeste zijn klein: bijna alle hebben één tot vier medewerkers, en slechts 60 bedrijven hebben 50 of meer werknemers. Eén op de vier makelaarskantoren is gevestigd in Amsterdam, Den Haag, Rotterdam, Utrecht en Eindhoven. Hieronder vind je de grootste makelaarskantoren in Nederland, de plaatsen waar ze geconcentreerd zijn, hoeveel er dit jaar zijn gestart en welke de oudste zijn. De volledige lijst met adressen, telefoonnummers en e-mail staat in ons KvK-adressenbestand of is op te halen via de KvK API.
+
+17.463 bedrijven geïndexeerd · Gegevens geteld op 6 november 2026
+
+Bedrijven17.463 1 op221 Nederlandse bedrijven Plaatsen366 Grootste plaatsAmsterdam 1.890 Eenmanszaken26%Werknemers1-4 (93%)Omzet< €100K (58%)E-mail59%Telefoon50%Website61%
+
+## Een live voorbeeld van de lijst
+
+Een live overzicht van alle 17.463 makelaarskantoren, gesorteerd op omzet. Filter op regio, plaats, aantal werknemers, omzet, rechtsvorm of oprichtingsjaar, of zoek een bedrijf op naam.
+
+Toont 25 van 17.463 bedrijven
+
+[Select]
+
+ | Bedrijfsnaam  | Land  | Plaats  | Adres  | Provincie  | Postcode  | Website  | Oprichtingsjaar  | Jaaromzet  | Werknemers  | Rechtsvorm  | Bedrijven in de groep  | Registratienummer
+--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+1  | Hgm Vastgoed B.V.  | Netherlands  | Berg en Dal  | Postweg 11  | Gelderland  | 6561 KJ  | N/A  | 2025  | €4.111.196.072  | 1.042  | Corporation  | 76  | 96881402
+2  | Plus Vestigingspunten B.V.  | Netherlands  | Utrecht  | Archimedeslaan 21  | Utrecht  | 3584 BA  | N/A  | 2025  | €3.677.142.324  | 2  | Corporation  | 137  | 99168286
+## Hoeveel makelaars zijn er in Nederland?
+
+Makelaars en makelaarskantoren in Nederland
+
+17.463
+
+6 november 2026
+
+In onze data staan 17.463 makelaars en makelaarskantoren in Nederland (6 november 2026). Dat is één op de 221 Nederlandse bedrijven. Dit jaar komen er ongeveer 4 nieuwe bedrijven per werkdag bij in het register (927 tot nu toe in 2026).
+
+Kopieer dit feit
+
+Structuur
+
+Bedrijven met één vestiging
+    15.143 87%
+Hoofdkantoren
+    1.621
+Nevenvestigingen
+    699
+
+Register
+
+11.396 van de 17.463 zijn bv's en nv's (65%); 4.585 zijn eenmanszaken. De gegevens komen uit de Kamer van Koophandel (KvK), via de KvK API.
+
+## Eenmanszaak of bv: hoe ze georganiseerd zijn
+
+Eén op de vier Nederlandse makelaarskantoren werkt als eenmanszaak, tegenover 45% van alle Nederlandse bedrijven. Twee op de drie makelaarskantoren zijn bv's en nv's.
+
+  * Eenmanszaken 4.585 26%
+  * Personenvennootschappen (vof, cv, maatschap)1.176 7%
+  * Bv's en nv's 11.396 65%
+  * Geen of andere rechtsvorm 306 2%
+
+Eén vestiging
+    87%
+--------------------------------------------------------------------------------
+Landlords The Rental Sector in Ireland 2024 - Central Statistics Office (https://www.cso.ie/en/releasesandpublications/fp/fp-trsi/therentalsectorinireland2024/landlords/)
+citeturn49search2 [wordlim: 200] Published: 2 days ago; Crawled: 2 days ago; Open in Excel: The Rental Sector in Ireland 2024 - Table 3.5 (XLS 8KB) ... Prior analysis undertaken by the CSO on residential property transactions related to the non-household sector have shown purchases and sales by and from non-household entities to have increased in recent years. The analysis in this section details ownership of residential property by non-household enterprises using data from Local Property Tax (LPT) returns and the Central Business Register (CBR) (Refer to Background Notes). ... In 2024, the number of properties owned by companies who operated in the 'Real Estate Agencies' category was 37,238.
+
+### Non-Household Owners
+
+Prior analysis undertaken by the CSO on residential property transactions related to the non-household sector have shown purchases and sales by and from non-household entities to have increased in recent years. The analysis in this section details ownership of residential property by non-household enterprises using data from Local Property Tax (LPT) returns and the Central Business Register (CBR) (Refer to Background Notes).
+
+There were 9,042 non-household owners of private rental properties in 2024. Looking at landlord size, the majority of companies held a relatively small number of properties, with 60% in the 1 to 2 tenancies category, 31% in the 3 to 20 tenancies, and 9% of non-household owners holding 21 or more tenancies (See Figure 3.9).
+
+null
+
+ | 1-2 tenancies  | 3-20 tenancies  | 21+ tenancies
+Non-Household Owners  | 60  | 31  | 9
+
+### Economic Activity of Non-Household Owners
+
+Looking more closely at the economic sector of non-household owners, the Management of Real Estate on a Fee or Contract Basis was the top NACE classification in 2024, followed by 'Renting & Operating of Own or Leased Real Estate and Real Estate Agencies (See Figure 3.10).
+
+null
+
+ | L6832 Management of real estate on a fee or contract basis  | L6820 Renting and operating of own or leased real estate  | L6831 Real estate agencies  | F4110 Development of building projects  | K6420 Activities of holding companies
+2024  | 1786  | 789  | 597  | 491  | 446
+
+### Non-Household Owners - Number of Properties by Detailed Economic Sector
+
+Next, the number of properties of non-household owners were analysed. In 2024, the number of properties owned by companies who operated in the 'Real Estate Agencies' category was 37,238. The numbers of properties owned by companies who operated in the classifications Management of Real Estate on a Fee or Contract Basis and Renting and Operating of Own or Leased Real Estate were second and third highest at 29,433 and 12,678 respectively (See Figure 3.11).
+
+When breaking down the number of properties of non-household owners by the number of properties they have, it can be seen that non-household owners with 20 or more properties account for a larger number of properties across all key NACE classifications. The number of properties of non-household owners by three sizes of owners can be found, along with the data for the graph below, in the PxStat table TRS20.
+
+null
+
+ | L6831 Real estate agencies  | L6832 Management of real estate on a fee or contract basis  | L6820 Renting and operating of own or leased real estate  | F4110 Development of building projects  | F4120 Construction of residential and non-residential buildings
+2024  | 37238  | 29433  | 12678  | 4708  | 2866--------------------------------------------------------------------------------
+Business Register - Dataset - PSB Data Catalogue (https://datacatalogue.gov.ie/dataset/business-register)
+citeturn49search3 [wordlim: 200] Crawled: 3 weeks ago; Dataset of all Active Enterprises in Ireland for a given reference year ... Full breakdown of businesses that were deemed active in the reference year, including county, activity sector, employees, persons engaged ... Primary Identifier  | Enterprise Number
+--------------------------------------------------------------------------------
+Większy profesjonalizm w obrocie nieruchomościami - Ministerstwo Rozwoju i Technologii - Portal Gov.pl (https://www.gov.pl/web/rozwoj-technologia/wiekszy-profesjonalizm-w-obrocie-nieruchomosciami2)
+citeturn49search4 [wordlim: 200] Published: 2 months ago; Crawled: last month; 
+
+## Większy profesjonalizm w obrocie nieruchomościami
+
+04.09.2026
+
+Do uzgodnień międzyresortowych oraz konsultacji publicznych został skierowany projekt ustawy porządkujący rynek pośredników w obrocie nieruchomościami. Główne cele proponowanych rozwiązań to zwiększenie przejrzystości usług pośrednictwa, wzmocnienie ochrony klientów oraz poprawa bezpieczeństwa obrotu na rynku nieruchomości.
+
+Image: Makieta domku na tle mapy geodezyjnej
+
+Projekt ustawy o zmianie ustawy o gospodarce nieruchomościami w obszarze pośrednictwa w obrocie nieruchomościami stanowi odpowiedź na sygnały napływające z rynku oraz wynikające z doświadczeń osób korzystających z usług pośredników. 
+
+### Wyższe standardy usług
+
+Najważniejsze rozwiązania przewidziane w projekcie:
+
+  * ustawowe doprecyzowanie podstawowych obowiązków pośrednika w obrocie nieruchomościami, w tym obowiązek każdorazowej weryfikacji stanu prawnego i faktycznego nieruchomości;
+  * wprowadzenie zakazu pobierania wynagrodzenia od obu stron tej samej transakcji;
+  * uporządkowanie zasad publikacji ofert nieruchomości (zakaz publikowania ogłoszeń przed zawarciem umowy z właścicielem nieruchomości oraz obowiązek wyraźnego oznaczania, że ogłoszenie pochodzi od pośrednika);
+  * rozszerzenie kompetencji kontrolnych Inspekcji Handlowej wobec podmiotów świadczących usługi pośrednictwa.
+
+Inspekcja Handlowa będzie mogła kontrolować m.in.: czy pośrednicy rzetelnie informują klientów o zakresie usług, dbają o przejrzystość umów, wykonują minimalny zakres czynności określony w ustawie, nie pobierają wynagrodzenia od obu stron tej samej transakcji oraz nie uzależniają prezentacji nieruchomości od wcześniejszego podpisania umowy pośrednictwa.--------------------------------------------------------------------------------
+EU countries by persons employed in real estate activities (2024) (https://invokely.ai/rankings/persons-employed-real-estate/eu-countries)
+citeturn49search5 [wordlim: 200] Published: last month; Crawled: 2 weeks ago; Germany had the highest persons employed in real estate activities of 27 EU countries in 2024, at 755,302. ... 1  | Germany  | 755,302  | +17.5% ... 2  | France  | 310,100  | -2.8% ... 4  | Spain  | 270,184  | +2.1%
+--------------------------------------------------------------------------------
+Irish Residential Market Update Q4 2025 (https://hub.sherryfitz.ie/media/structured_content/file_link/IRISH_RESIDENTIAL_MARKET_Q1_2026.pdf)
+citeturn49search13 [wordlim: 200] Published: 5 months ago; Source: CSO ... turnaround, rising 10.9% in 2025 compared to a decline of 4.2% ... This was followed by Real Estate Activities which increased by 4.9% while Financial
+--------------------------------------------------------------------------------
+Economic Sectors by Region County Incomes and GDP 2024 - Central Statistics Office (https://www.cso.ie/en/releasesandpublications/ep/p-cirgdp/countyincomesandgdp2024/economicsectorsbyregion/)
+citeturn49search6 [wordlim: 200] Published: 9 months ago; Crawled: 3 weeks ago; # County Incomes and GDP 2024 ... Online ISSN: 2009-5945
+
+CSO statistical release, 04 February 2026, 11am ... Description  | Agriculture  | Industry including Manufacturing  | Construction  | Distribution, Transport, Hotels & Restaurants  | Information & Communication  | Financial & Insurance Activities  | Real Estate Activities  | Professional, Admin & Support Services  | Public Admin, Education & Health  | Arts, Entertainment & Other Services
+--------------------------------------------------------------------------------
+Emerging Trends in Real Estate: Europe 2026 (https://knowledge.uli.org/-/media/files/emerging-trends/2026/emerging-trends-in-real-estate-europe-2026.pdf?hash=147190EA27067AE8CF7306E7AB232D62&rev=130785ec51f8487b94e00bd79fb27265)
+citeturn49search14 [wordlim: 200] Published: last year; Map of Europe with country labels and orange transaction-volume numbers matching the table’s “Displayed on map Q4 2024–Q3 2025 (€bn)” values: UK 60, Germany 40, France 24, Spain 16, Netherlands 13, Sweden 13, Italy 10, Denmark 7, Norway 5, Poland 5, Switzerland 5, Austria 3, Belgium 3, Czech Republic 3, Ireland 3, Finland 2, Portugal 2, Romania 1, Slovakia 1.
+--------------------------------------------------------------------------------
+Integrale visie op de woningmarkt | Tweede Kamer der Staten-Generaal (https://www.tweedekamer.nl/kamerstukken/brieven_regering/detail?did=2026D21729&id=2026Z09613)
+citeturn49search7 [wordlim: 200] Published: 5 months ago; Crawled: today; totale aantal makelaarskantoren in Nederland ligt hoger, namelijk tussen de 18% en ... Het onderzoek toont ten slotte aan dat de schattingen van het aantal makelaars uiteenlopen ... Op 8 april 2025 heeft mijn ambtsvoorganger tijdens het vragenuur aan het lid de Hoop
+--------------------------------------------------------------------------------
+The Socio-Economic (https://www.clarecoco.ie/sites/default/files/2025-01/the-socio-economic-profile-of-clare-2022-55193.pdf)
+citeturn49search15 [wordlim: 200] Published: 8 months ago; Active Enterprises, Employment and Persons Engaged in 2021 compared to 2019 ... 6304 ... 12.5% ... Real Estate Activities (L) ... Source: CSO
+--------------------------------------------------------------------------------
+Les chiffres clés de la promotion immobilière | FPI France (https://www.fpifrance.fr/articles/les-chiffres-cles-de-la-promotion-immobiliere)
+citeturn49search8 [wordlim: 200] Published: 2 months ago; Crawled: today;   * La profession compte 22 650 actifs en 2025 dont 93,5% de salariés en CDI et une majorité de femmes (50,5%).
+--------------------------------------------------------------------------------
+Aantal ongebonden makelaars heeft beperkt marktaandeel - Vastgoed Nederland (https://www.vastgoednederland.nl/nieuws/aantal-ongebonden-makelaars-heeft-beperkt-marktaandeel)
+citeturn49search9 [wordlim: 200] Published: 5 months ago; Crawled: 2 months ago; Ongebonden makelaarskantoren vormen bijna een vijfde van de markt, maar zijn bij een relatief klein deel van de woningtransacties betrokken. ... Volgens RIGO bestaat er geen betrouwbaar overzicht van het totale aantal individuele makelaars in Nederland. ... Op basis van transacties waren ongebonden makelaars in 2024 betrokken bij minimaal 4 en maximaal 10 procent van alle woningverkopen. ... Uit het onderzoek blijkt verder dat makelaars vooral ongebonden blijven omdat zij de meerwaarde van aansluiting bij een brancheorganisatie onvoldoende vinden opwegen tegen de kosten en tijdsinvestering.
+--------------------------------------------------------------------------------
+Onderzoeksdata, rapporten en analyses | KVK (https://www.kvk.nl/cijfers-en-trends/)
+citeturn49search10 [wordlim: 200] Crawled: today; Krijg toegang tot actuele data over het Nederlandse bedrijfsleven: datasets, rapporten en tools voor onderzoek en analyse. Bekijk cijfers over het aantal bedrijven, starters, stoppers en faillissementen. ... Met de KVK Bedrijventeller zie je makkelijk en snel hoeveel bedrijven er in een bepaalde branche en gebied actief zijn.
+--------------------------------------------------------------------------------
+2025 Brokerage Study | PROPSTAT (https://propstat.org/2025-brokerage-study/)
+citeturn49search11 [wordlim: 200] Crawled: last month; The 2025 Brokerage Study analyses the real estate brokerage market across major European economies including Germany, Italy, France, Spain and UK. ... The brokerage study brings together real estate agents from across all of Europe, offering a comprehensive picture of current market conditions, professional challenges, and emerging opportunities within the industry.
+--------------------------------------------------------------------------------
+-VGE_THEORIE_V6_2024.indb (https://www.platformvoorvastgoed.nl/wp-content/uploads/2024/09/LR-VIG-VGE_THEORIE_BW_V6-100PAG.pdf)
+citeturn49search16 [wordlim: 200] Published: 2.2 years ago; Deze organisaties hebben een aantal doelen: ... assisteren van de aangesloten bedrijven met de inrichting ... Nederland zijn ruim 6000 makelaars en bemiddelaars op de ... makelaars in de makelaarsbranche een meerderheid hebben. ... Standaard Bedrijfsindeling (SBI) om ondernemingen in te delen
+--------------------------------------------------------------------------------
+KVK Bedrijvendynamiek jaaroverzicht 2025 (https://production-site-nl.kvk.bloomreach.cloud/binaries/content/assets/kvkwebsite-nl/categorie/onderzoeken/kvk-jaaruitgave-bedrijvendynamiek-2025.pdf)
+citeturn49search17 [wordlim: 200] Published: 9 months ago; Nevenvestigingen van bedrijven ... In de tabel hierna staat een overzicht van de standen op 1 januari 2026 per sector en het verhoudingsgetal van het aantal nevenvestigingen.
+
+16 | KVK Bedrijvendynamiek jaaroverzicht 2025
+--------------------------------------------------------------------------------
+The total value of residential properties purchased by non-household entities in 2024 was €5.0 billion (https://www.reddit.com/r/ireland/comments/1loxttv/the_total_value_of_residential_properties/)
+citeturn49reddit18 [wordlim: 200] Published: 1.4 years ago; * In 2024, non-household entities purchased 12,696 dwellings at market prices with a total value of €5.0 billion, an increase of 4.1% on the 12,201 purchases made in 2023. ... * Irish registered companies and institutions accounted for €4.8 billion (95.1%) of the total €5.0 billion spent by non-households on residential dwelling purchases in 2024. ...             The Finance and Insurance and Real Estate NACE sectors sold more than they purchased as well. ... CSO dabbling in a bit of click bait. ...         Or...you place significant tax on anything beyond primary residence, thereby alleviating speculation, allowing young people to buy homes instead of perpetually renting, reducing the number of Airbnb and such properties that sit idle 9 months of the year, etc. ...   The risk/return on property is unmatched at the moment. 10% tax-free appreciation plus a ~5% cash return per annum. ...     They should be building house for better value than just buying from the market like this
+--------------------------------------------------------------------------------
+Average weekly earnings up 3.1% in the 12 months to Q4 2025 (https://www.reddit.com/r/ireland/comments/1rddb8o/average_weekly_earnings_up_31_in_the_12_months_to/)
+citeturn49reddit19 [wordlim: 200] Published: 8 months ago; * The highest averages for hourly total labour costs in Q4 2025 were €59.53 in Information & Communication, €49.52 in Education, and €49.41 in Financial, Insurance & Real Estate Activities.
+* The Public Administration & Defence sector had the highest job vacancy rate at 5.7% in Q4 2025, followed by 2.5% in the Professional, Scientific & Technical Activities sector. ...   https://www.cso.ie/en/releasesandpublications/ep/p-cpi/consumerpriceindexdecember2025/
+--------------------------------------------------------------------------------
+Planning permissions jump by 60% in second quarter - CSO (https://www.reddit.com/r/irishpolitics/comments/1wiw3l1/planning_permissions_jump_by_60_in_second_quarter/)
+citeturn49reddit20 [wordlim: 200] Published: last month; Many of those permission requests could be speculative to increase the value of property. ... Now, the data on these are somewhat corrupted by the government's Development Contributions Waiver Scheme which had a deadline in 2024 which resulted in a huge spike in commencements, and then a lull in 2025. The numbers below are the total number of residential units commenced each year since 2017 (source CSO's HSM13 dataset).
+--------------------------------------------------------------------------------
+UK Government Plans Mandatory Licensing and Qualifications for Property Agents – What You Need to Know (https://www.reddit.com/r/bedfordshire/comments/1wu1s1b/uk_government_plans_mandatory_licensing_and/)
+citeturn49reddit21 [wordlim: 200] Published: last month; The proposals would affect estate agents, letting agents and property managers and would introduce mandatory licensing and appropriate qualification requirements for people operating within the sector. ... * What will obtaining and maintaining an agent's licence involve?
+--------------------------------------------------------------------------------
+Who bought new homes in Ireland in 2024? (https://www.reddit.com/r/irishpolitics/comments/1lz4sh5)
+citeturn49reddit22 [wordlim: 200] Published: 1.3 years ago; Crawled: 1.3 years ago; CSO records 17,607 new dwelling transactions in 2024. ... Sectors L and K (Real Estate/Financial & Insurance) combined accounted for 966 purchases. ... https://www.rte.ie/news/leinster/2025/0714/1523375-portlaoise-homes-electricity/
+--------------------------------------------------------------------------------
+Number of employees increased by 355,332 between 2019 and 2024, with non-Irish nationals contributing 61% of the growth (https://www.reddit.com/r/ireland/comments/1thi8op/number_of_employees_increased_by_355332_between/)
+citeturn49reddit23 [wordlim: 200] Published: 5 months ago; * Total employment (employees and self-employed) was 2.8 million in Q4 2025, of which the main sectors were Human Health & Social Work Activities (0.39 million or 13.9%) and Industry (excluding Construction) (0.35 million or 12.5%). ... US-owned enterprises accounted for nearly 60% of total employee earnings recorded in the Information & Communication sector (59.1%) and almost one quarter of earnings in the Financial, Insurance & Real Estate Activities sector (24.1%). ... * As a contribution from the enterprise economy to broader social sustainability in Ireland, in 2025, individuals who were employed reported higher overall life satisfaction (mean score of 7.7 out of 10, with 10 representing ‘Completely satisfied’) than those who were unemployed (mean score of 6.8 out of 10), with your risk of poverty being far higher if unemployed (29.3%) than if employed (5.7%). ... Thats a 46% increase as per the CSO. ... 140k+ more Irish people employed over a 5 year period.
+--------------------------------------------------------------------------------
+KVK: zzp-populatie groeit in 2025 nog nét (https://www.reddit.com/r/FreelanceNL/comments/1qdqw10/kvk_zzppopulatie_groeit_in_2025_nog_n%C3%A9t/)
+citeturn49reddit24 [wordlim: 200] Published: 9 months ago; Ondanks 13% minder starters en 19% meer stoppers, groeit het aantal zzp’ers gelukkig nog steeds met 1%. ... Ook de totale bedrijvenpopulatie in Nederland staat onder druk. ... KVK laat een lichte groei zien in registraties, maar CBS-data (arbeidsmarktpositie) laat zien dat het aantal mensen dat daadwerkelijk als zzp werkt in 2025 t/m Q3 met \~85.000 is gedaald.
+--------------------------------------------------------------------------------
+Average weekly earnings up 3.9% in second quarter (https://www.reddit.com/r/irishpolitics/comments/1vxzcr7/average_weekly_earnings_up_39_in_second_quarter/)
+citeturn49reddit25 [wordlim: 200] Published: 2 months ago; > * Average weekly earnings were €1,046.88 in Quarter 2 (Q2) 2026, up 3.9% from €1,007.58 in Q2 2025. ... > * The highest sectoral averages for hourly total labour costs in Q2 2026 were €61.40 in Information & Communication, €53.79 in Financial, Insurance & Real Estate Activities, and €49.51 in Education.
+

@@ -1,0 +1,6 @@
+Internal Error ()
+citeturn41view0 [wordlim: 200] Source: open({"ref_id":"https://ai.google.dev/gemini-api/docs/pricing.md","lineno":null}); 
+Failed to fetch https://ai.google.dev/gemini-api/docs/pricing.md: (400) Unsupported content-type: text/markdown--------------------------------------------------------------------------------
+Internal Error ()
+citeturn41view1 [wordlim: 200] Source: find({"ref_id":"turn40search0","pattern":"Gemini 3.6 Flash"}); 
+Failed to fetch https://ai.google.dev/gemini-api/docs/pricing.md: (400) Unsupported content-type: text/markdown

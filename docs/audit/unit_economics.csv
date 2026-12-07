@@ -1,0 +1,4 @@
+tier,monthly_price_inr,monthly_price_usd,included_agents,included_active_leads,cogs_hosting_usd,cogs_whatsapp_usd,cogs_llm_usd,cogs_sms_email_usd,cogs_payment_fee_usd,total_cogs_usd,gross_profit_usd,gross_margin_pct,estimated_churn_pct,ltv_inr,cac_inr,ltv_cac_ratio
+Starter (Solo / 2 Agents),4999,60.0,2,500,8.0,4.0,2.5,1.5,1.2,17.2,42.8,71.3,6.0,83316,4000,20.8
+Pro (Boutique Agency / 3-10 Agents) [CORE WEDGE],9999,120.0,10,2000,15.0,12.0,6.0,3.0,2.4,38.4,81.6,68.0,4.0,249975,7500,33.3
+Scale (Brokerage / 11-25 Agents),19999,240.0,25,6000,28.0,24.0,14.0,6.0,4.8,76.8,163.2,68.0,3.0,666633,15000,44.4

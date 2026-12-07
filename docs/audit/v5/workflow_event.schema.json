@@ -1,0 +1,951 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:wefylabs:proposed:workflow-event:1",
+  "title": "PROPOSED NOT IMPLEMENTED Workflow Event v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "event_id",
+    "organization_id",
+    "person_id",
+    "event_type",
+    "actor_id",
+    "actor_type",
+    "occurred_at",
+    "ingested_at",
+    "source",
+    "source_record_id",
+    "evidence_tier",
+    "evidence_ref",
+    "idempotency_key",
+    "synthetic",
+    "payload"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "event_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "organization_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "person_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "event_type": {
+      "type": "string"
+    },
+    "actor_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "actor_type": {
+      "enum": [
+        "HUMAN",
+        "SYSTEM",
+        "PROVIDER"
+      ]
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "ingested_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "source_record_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "evidence_tier": {
+      "enum": [
+        "UNVERIFIED",
+        "SELF_REPORTED",
+        "PROVIDER",
+        "INDEPENDENT",
+        "DOCUMENT_VERIFIED"
+      ]
+    },
+    "evidence_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "idempotency_key": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "synthetic": {
+      "type": "boolean"
+    },
+    "payload": {
+      "type": "object"
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "event_type": {
+          "const": "lead_received"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source_record_id",
+            "consent_provenance_ref"
+          ],
+          "properties": {
+            "source_record_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "consent_provenance_ref": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          }
+        }
+      },
+      "required": [
+        "event_type",
+        "payload"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "event_type": {
+          "const": "lead_assigned"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "assigned_agent_id",
+            "assignment_reason"
+          ],
+          "properties": {
+            "assigned_agent_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "assignment_reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          }
+        }
+      },
+      "required": [
+        "event_type",
+        "payload"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "event_type": {
+          "const": "first_contact_attempted"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "action_id",
+            "channel",
+            "approval_id"
+          ],
+          "properties": {
+            "action_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "channel": {
+              "enum": [
+                "WHATSAPP",
+                "SMS",
+                "EMAIL",
+                "VOICE"
+              ]
+            },
+            "approval_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          }
+        }
+      },
+      "required": [
+        "event_type",
+        "payload"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "event_type": {
+          "const": "first_contact_confirmed"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "provider_message_id",
+            "delivered_at",
+            "provider_account_id"
+          ],
+          "properties": {
+            "provider_message_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "delivered_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "provider_account_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          }
+        }
+      },
+      "required": [
+        "event_type",
+        "payload"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "event_type": {
+          "const": "buyer_qualified"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "requirements_version",
+            "confirmation_status",
+            "unknown_fields"
+          ],
+          "properties": {
+            "requirements_version": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "confirmation_status": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "unknown_fields": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              },
+              "uniqueItems": true
+            }
+          }
+        }
+      },
+      "required": [
+        "event_type",
+        "payload"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "event_type": {
+          "const": "valid_property_matched"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "property_id",
+            "requirements_version",
+            "inventory_version",
+            "fx_ref"
+          ],
+          "properties": {
+            "property_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "requirements_version": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "inventory_version": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "fx_ref": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          }
+        }
+      },
+      "required": [
+        "event_type",
+        "payload"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "event_type": {
+          "const": "visit_booked"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "visit_id",
+            "slot_id",
+            "property_id",
+            "hold_version"
+          ],
+          "properties": {
+            "visit_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "slot_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "property_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "hold_version": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      },
+      "required": [
+        "event_type",
+        "payload"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "event_type": {
+          "const": "visit_confirmed"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "visit_id",
+            "buyer_confirmation_ref",
+            "slot_version"
+          ],
+          "properties": {
+            "visit_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "buyer_confirmation_ref": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "slot_version": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      },
+      "required": [
+        "event_type",
+        "payload"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "event_type": {
+          "const": "visit_attended"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "visit_id",
+            "attendance_ref",
+            "evidence_tier",
+            "verification_actor"
+          ],
+          "properties": {
+            "visit_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "attendance_ref": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "evidence_tier": {
+              "enum": [
+                "SELF_REPORTED",
+                "PROVIDER",
+                "INDEPENDENT",
+                "DOCUMENT_VERIFIED"
+              ]
+            },
+            "verification_actor": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          }
+        }
+      },
+      "required": [
+        "event_type",
+        "payload"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "event_type": {
+          "const": "visit_no_show"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "visit_id",
+            "evidence_ref",
+            "observation_cutoff"
+          ],
+          "properties": {
+            "visit_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "evidence_ref": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "observation_cutoff": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        }
+      },
+      "required": [
+        "event_type",
+        "payload"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "event_type": {
+          "const": "offer_sent"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "offer_id",
+            "approval_id",
+            "receipt_ref"
+          ],
+          "properties": {
+            "offer_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "approval_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "receipt_ref": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          }
+        }
+      },
+      "required": [
+        "event_type",
+        "payload"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "event_type": {
+          "const": "booking_verified"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "booking_id",
+            "verification_ref",
+            "amount_minor",
+            "currency"
+          ],
+          "properties": {
+            "booking_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "verification_ref": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "amount_minor": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "currency": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$",
+              "description": "Additionally validate against versioned ISO4217 allowlist; pattern alone insufficient"
+            }
+          }
+        }
+      },
+      "required": [
+        "event_type",
+        "payload"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "event_type": {
+          "const": "brokerage_due"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "commission_id",
+            "contract_ref",
+            "amount_minor",
+            "currency"
+          ],
+          "properties": {
+            "commission_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "contract_ref": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "amount_minor": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "currency": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$",
+              "description": "Additionally validate against versioned ISO4217 allowlist; pattern alone insufficient"
+            }
+          }
+        }
+      },
+      "required": [
+        "event_type",
+        "payload"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "event_type": {
+          "const": "brokerage_received"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "commission_id",
+            "cash_receipt_ref",
+            "amount_minor",
+            "currency",
+            "reconciliation_status"
+          ],
+          "properties": {
+            "commission_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "cash_receipt_ref": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "amount_minor": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "currency": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$",
+              "description": "Additionally validate against versioned ISO4217 allowlist; pattern alone insufficient"
+            },
+            "reconciliation_status": {
+              "enum": [
+                "UNRECONCILED",
+                "MATCHED",
+                "PARTIAL",
+                "DISPUTED"
+              ]
+            }
+          }
+        }
+      },
+      "required": [
+        "event_type",
+        "payload"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "event_type": {
+          "const": "lead_lost"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "reason_code",
+            "evidence_ref"
+          ],
+          "properties": {
+            "reason_code": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "evidence_ref": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          }
+        }
+      },
+      "required": [
+        "event_type",
+        "payload"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "event_type": {
+          "const": "lead_reactivated"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "prior_lost_event_id",
+            "current_consent_ref",
+            "reactivation_reason"
+          ],
+          "properties": {
+            "prior_lost_event_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "current_consent_ref": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "reactivation_reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          }
+        }
+      },
+      "required": [
+        "event_type",
+        "payload"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "event_type": {
+          "const": "opt_out_recorded"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "channel_scope",
+            "purpose_scope",
+            "request_ref",
+            "effective_at"
+          ],
+          "properties": {
+            "channel_scope": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "purpose_scope": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "request_ref": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "effective_at": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        }
+      },
+      "required": [
+        "event_type",
+        "payload"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "event_type": {
+          "const": "human_override"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "action_id",
+            "original_decision_ref",
+            "override_reason",
+            "actor_role"
+          ],
+          "properties": {
+            "action_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "original_decision_ref": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "override_reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "actor_role": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          }
+        }
+      },
+      "required": [
+        "event_type",
+        "payload"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "event_type": {
+          "const": "provider_accepted"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "action_id",
+            "provider_account_id",
+            "provider_message_id",
+            "accepted_at"
+          ],
+          "properties": {
+            "action_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "provider_account_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "provider_message_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "accepted_at": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        }
+      },
+      "required": [
+        "event_type",
+        "payload"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "event_type": {
+          "const": "human_reply_received"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "conversation_id",
+            "message_id",
+            "received_at",
+            "identity_verification"
+          ],
+          "properties": {
+            "conversation_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "message_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "received_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "identity_verification": {
+              "enum": [
+                "UNVERIFIED",
+                "MATCHED_SOURCE",
+                "HUMAN_VERIFIED"
+              ]
+            }
+          }
+        }
+      },
+      "required": [
+        "event_type",
+        "payload"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "event_type": {
+          "const": "cash_refunded"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "commission_id",
+            "cash_receipt_ref",
+            "amount_minor",
+            "currency"
+          ],
+          "properties": {
+            "commission_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "cash_receipt_ref": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "amount_minor": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "currency": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$",
+              "description": "Additionally validate against versioned ISO4217 allowlist; pattern alone insufficient"
+            }
+          }
+        }
+      },
+      "required": [
+        "event_type",
+        "payload"
+      ]
+    }
+  ]
+}

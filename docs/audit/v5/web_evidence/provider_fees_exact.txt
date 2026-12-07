@@ -1,0 +1,309 @@
+WhatsApp Business Platform Pricing | WhatsApp API Pricing (https://business.whatsapp.com/products/platform-pricing ; rewritten summary of https://whatsappbusiness.com/products/platform-pricing/)
+citeturn42view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://business.whatsapp.com/products/platform-pricing","lineno":null}); Redirected to URL: https://whatsappbusiness.com/products/platform-pricing/; Total lines: 258
+L0: 【0†Image: Meta】
+L1: 
+L2:   * Products
+L3: 
+L4: Products
+L5: ## Products
+L6: 
+L7: Business Platform
+L8: 
+L9: Business Platform
+L10: 
+L11: Business Platform
+L12: 
+L13: * * *
+L14: 
+L15:     * 【1†Overview】
+L16:     * 【2†Features】
+L17:     * 【3†Pricing】
+L18:     * 【4†WhatsApp Flows】
+L19: 
+L20: Message categories:
+L21: 
+L22: Message categories: Message categories:
+L23:     * 【5†Marketing messages】
+L24:     * 【6†Authentication messages】
+L25:     * 【7†Utility messages】
+L26:     * 【8†Service messages】
+L27: 
+L28: Business App
+L29: 
+L30: Business App
+L31: 
+L32: Business App
+L33: 
+L34: * * *
+L35: 
+L36:     * 【9†Overview】
+L37:     * 【10†Features】
+L38:     * 【11†How to get started】
+L39:     * 【12†Meta Business Agent】
+L40:     * 【13†Meta One】
+L41: Ads that click to WhatsApp
+L42: 
+L43: Ads that click to WhatsApp
+L44: 
+L45: Ads that click to WhatsApp
+L46: 
+L47: * * *
+L48: 
+L49:     * 【14†Overview】
+L50:     * 【15†How to create an ad】
+L51:     * 【16†Ads in Status and Channels】
+L52: 
+L53:   * Resources
+L54: 
+L55: Resources
+--------------------------------------------------------------------------------
+Payment Gateway Charges - Simple & Transparent Pricing (https://razorpay.com/pricing/)
+citeturn42view1 [wordlim: 200] Crawled: today; Content type: text/html; Source: find({"ref_id":"turn39view1","pattern":"2%"}); Total lines: 622
+L172: # 2%【84†Image†cdn.razorpay.com】0% fee
+L173: 
+L174: (down from 2%)
+L175: 
+L176: Free payment gateway for first 90 days
+L177: 
+L178: 【85†Sign up†accounts.razorpay.com】
+L179: 
+L180: Accepting over ₹5L/month?Get in touch
+L181: 
+L182: 【86†Image: people accepting payments】
+L395: We initially used Razorpay along with other service providers. Our customers trusted and paid through Razorpay way more than other payment gateways and so we switched over fully to Razorpay it's been a great journey so far we want to expand across india and we are confident Razorpay will be the partner that helps our business blossom.
+L396: 
+L397: 【85†Sign Up†accounts.razorpay.com】
+L398: ## FAQs
+L399: 
+L400: What are payment processing charges?
+L401: 
+L402: ### What are payment processing charges?
+L403: 
+L404: Payment gateway charges refer to the cost which is charged to facilitate online payment via the payment gateway (ex: Razorpay) on the website or app.
+L405: Payment gateway charges are calculated as a percentage of an online payment amount and vary according to the type of online payment methods used by the customer.
+L406: 
+L407: What does Razorpay's 2% + GST pricing include?
+L408: ### What does Razorpay's 2% + GST pricing include?
+L409: Razorpay's pricing reflects the true cost of reliable, scalable payment infrastructure—not just transaction processing. The rate is designed to maximise realised revenue while keeping pricing predictable and transparent.
+L410: The 2% fee includes:
+L411: • High payment reliability built for scale, with high success rates
+L412: • Intelligent routing and retries to reduce failed transactions
+L413: • Strong uptime and platform stability
+L414: • No setup fees, annual maintenance charges, or hidden costs
+L415: Rather than optimising for a lower headline rate, Razorpay focuses on helping businesses complete more payments successfully and operate without unexpected fees as volumes grow.
+L416: Does Razorpay charge Annual Maintenance Charges (AMC) or setup fees?
+L417: ### Does Razorpay charge Annual Maintenance Charges (AMC) or setup fees?
+L418: 
+L419: There are zero setup fees and zero Annual Maintenance Charges (AMC). The commercial model is strictly pay-as-you-go, you pay only the 2% transaction fee on successful payments. Unlike legacy providers that mandate upfront capital or fixed annual maintenance fees (ranges between ₹4,999 - ₹9,999), this Razorpay's pricing ensures costs remain proportional to transaction volume, preventing liability during lean periods.
+L420: Are there any hidden charges with Razorpay Payment Gateway?
+L421: ### Are there any hidden charges with Razorpay Payment Gateway?
+L422: 
+L423: No, we believe in complete transparency. There are no hidden fees for standard usage.
+L424: • Setup: ₹0
+L425: • Maintenance: ₹0
+L426: • Integration Support: ₹0
+L427: Optional value-added services, such as Instant Settlements, have clearly defined pricing that applies only when enabled.
+L428: 
+L429: Are the payment gateway charges deducted on a per transaction basis?
+L430: ### Are the payment gateway charges deducted on a per transaction basis?
+L431: 
+L432: Yes. The transaction fee and applicable GST are automatically deducted from the customer's payment at the source. The remaining amount is settled directly to your registered bank account according to your settlement cycle (typically T+1 or Instant).
+L433: 
+L434: Is there a transaction fee for standard UPI payments on Razorpay Payment Gateway?
+L436: No, there is Zero MDR (Merchant Discount Rate) on standard bank-to-bank UPI transactions. This means when a customer pays you directly from their bank account using any UPI app (Google Pay, PhonePe, Paytm, etc.), merchants are not charged a transaction fee by the bank. However, a standard platform or technology fee of 2% will be applied which is for the dashboard, reporting tools, and the secure infrastructure provided by the Payment Gateway.
+L437: 
+L438: Will I be charged if my customer uses a RuPay Debit Card?
+L445: What looks cheaper at first can become costly once fixed fees and operational impact are considered.
+L446: Payment gateways with lower headline pricing often add annual maintenance or setup charges that increase total spend as volumes grow. Razorpay keeps pricing simple and predictable, so businesses only pay for what they process—nothing extra to unlock scale.
+L447: Example: ₹3 lakh in monthly payment volume (annual comparison)
+L448: Razorpay (@ 2% transaction fee)
+L449: ₹3,00,000 × 2% = ₹6,000 per month
+L450: ₹6,000 × 12 = ₹72,000 per year
+L451: No annual maintenance or setup fees
+--------------------------------------------------------------------------------
+Payment Gateway Charges - Simple & Transparent Pricing (https://razorpay.com/pricing/)
+citeturn42view2 [wordlim: 200] Crawled: today; Content type: text/html; Source: find({"ref_id":"turn39view1","pattern":"18%"}); Total lines: 622
+L49: 【14†International Payments Accept payments from across the globe】【15†International Bank Transfers Accept USD, GBP, EUR in your global account】
+L50: 
+L51: BUILT FOR GLOBAL BUSINESSES
+L52: 
+L53: 【16†Accept Payments from India NEW Seamless INR collections via UPI & cards】
+L54: 
+L55: Payment aggregation services provided by Razorpay Payments Private Limited, An RBI Authorised Payment Aggregator
+L56: 
+L57: 【17†Image】Explore Banking Suite【18†Engage】【19†Pricing】【20†Image】Resources【21†Image】Partners【22†Startups】【23†Image】Support
+L72: 【25†Current Account Supercharged for businesses】【32†Escrow+ Account NEW Escrow account for digital-first businesses】【33†Forex/FDI Transfers NEW Expert-led service to bring foreign currency】【34†Bank Account Verification NEW Instantly verify Bank Account, UPI ID or IFSC】【35†Tax Payments Pay your business taxes in under 30 seconds】
+L73: 
+L74: 
+L75: 
+L76: 【36†Corporate Cards Streamline your business expenses】
+L77: 
+L78: Digital Lending
+L79: 
+L80: 【37†Razorpay Capital Get money for your business needs】
+L81: 
+L82: START YOUR BUSINESS
+L83: 【38†Company Registration NEW Simplify your business incorporation journey】
+L84: 
+L85: Business Banking+ is operated under RZPX Private Limited where the banking services are provided by scheduled commercial banks.
+L86: 
+L87: Digital Lending is operated under Razorpay Tech Solutions Private Limited, a Lending Service Provider to Regulated Entities authorised by RBI.
+L88: 
+L89: 【39†Image】Explore Payments Suite【18†Engage】【19†Pricing】【20†Image】Resources【21†Image】Partners【22†Startups】【23†Image】Support
+L90: 
+L91: 【24†Log In†dashboard.razorpay.com】
+L92: [Button: Payroll]
+L93: 
+L94: PAYROLL
+L95: 
+L96: 【27†For Startups & SMEs】 【40†For Enterprises NEW】
+L97: 
+L98: 【17†Image】Explore Banking Suite【39†Image】Explore Payments Suite【18†Engage】【19†Pricing】【20†Image】Resources【21†Image】Partners【22†Startups】【23†Image】Support
+L99: 
+L100: 【24†Log In†dashboard.razorpay.com】
+L101: 
+L102: 【18†Engage】
+L103: 
+L104: [Button: Partners]
+L105: 
+L106: Partners
+L107: 
+L108: 【41†Partner Program】 【42†RazorpayX Partners】
+L109: 
+L110: 【17†Image】Explore Banking Suite【39†Image】Explore Payments Suite【18†Engage】【19†Pricing】【20†Image】Resources【22†Startups】【23†Image】Support
+L111: 【24†Log In†dashboard.razorpay.com】
+L112: 
+L113: 【22†Startups】
+L114: 
+L115: [Button: Resources]
+L116: 
+L117: Resources
+L118: 
+L119: AWARENESS
+L120: 
+L121: 【43†Blog Know about the nitty gritty of Payments, Banking & more!】 【44†Learn Learn about Business Management, Freelance & more!】 【45†Events Learn more about Startups, Products, Sales and Funding】 【46†White papers From data-driven fintech insights to best practices around handling payments】 【47†Customer Stories 50,00,000+ businesses powering payments with Razorpay】
+L122: 
+L123: DEVELOPERS
+L124: 【48†Developer Docs Get started with SDKs here】 【49†Integrations 30+ platforms that Razorpay supports】 【50†API Reference Official references for the Razorpay APIs】 【51†API Playground】 【52†Onboarding APIs】
+L125: 
+L126: SOLUTIONS
+L127: 【53†SaaS Multi-channel, Multi-mode Payments Experience】 【54†E-commerce Seamlessly accept, manage and disburse money!】 【55†Education Facilitate learning & growth for your students & customers】 【56†BFSI Solve unique challenges across lending, wealth management, and insurance sectors】 【57†Freelance Accept both domestic & international payments from your clients and cutomers!】
+L128: 
+L129: FREE TOOLS
+L130: 【58†GST Calculator The easiest way for businesses to calculate their GST】 【59†GST Number Search The easiest way for businesses to view their GST Details】 【60†GST Search by PAN The easiest way for businesses to view their PAN Details】 【61†ROI Calculator NEW Easily assess the returns on your investments in one minute】 【62†CAGR Calculator NEW Accurately Calculate the Compounded Growth for your Business or Investment】 【63†EBITDA Calculator NEW Instantly Calculate Your Business’s Performance】 【64†Business Directory NEW Instantly Access Information on 2M+ Companies: Directors, Financials & GST Filings】
+L131: 【17†Image】Explore Banking Suite【39†Image】Explore Payments Suite【18†Engage】【19†Pricing】【21†Image】Partners【22†Startups】【23†Image】Support
+L132: 
+L133: 【24†Log In†dashboard.razorpay.com】
+L134: 
+L135: 【19†Pricing】
+L136: 
+L137: 【65†Image: Support】
+L138: 
+L139: Support
+L140: 
+L141: RAISE A TICKET
+L142: 
+L143: 【66†Payments】 【67†Banking+】 【68†Payroll】 【69†POS】 【70†Digital Lending】
+L144: 
+L145: OTHERS
+L146: 
+L147: 【71†Knowledgebase】 【72†Chargeback Guides】 【73†Settlement Guides】
+L148: 【17†Image】Explore Banking Suite【39†Image】Explore Payments Suite【18†Engage】【19†Pricing】【20†Image】Resources【21†Image】Partners【22†Startups】
+L149: 
+L150: 【24†Log In†dashboard.razorpay.com】
+L151: 
+L152: 【18†Engage】【19†Pricing】【20†Image】Resources【21†Image】Partners【22†Startups】【23†Image】Support
+L153: 
+L154: 【24†Log In†dashboard.razorpay.com】
+L155: 
+L156: 【74†Image: India flag navigation icon】
+L157: 
+L158: 【75†India IN】【76†Malaysia MY†curlec.com】【77†Singapore SG】【78†US US】
+L159: 
+L160: 【79†Log In†accounts.razorpay.com】【80†Sign up†accounts.razorpay.com】
+L161: If you are a funded startup【81†Image】connect with us for a custom plan.
+L162: 
+L163: Funded startup?
+L164: 
+L165: Get special pricing.
+L166: 
+L167: 【82†Talk to us†razorpay.typeform.com】
+L168: 
+L169: 【82†Get a custom plan†razorpay.typeform.com】
+L170: 
+L171: 【83†Image: people accepting payments】
+L172: # 2%【84†Image†cdn.razorpay.com】0% fee
+L173: 
+L174: (down from 2%)
+L175: 
+L176: Free payment gateway for first 90 days
+L177: 
+L178: 【85†Sign up†accounts.razorpay.com】
+L179: 
+L180: Accepting over ₹5L/month?Get in touch
+L181: 
+L182: 【86†Image: people accepting payments】
+L183: ## Custom Pricing Tailored to Your Startup
+L184: 
+L185: Our experts craft a tailored pricing plan to fit your startup's needs.
+L186: 
+L187: 【87†Get a Custom Plan†razorpay.typeform.com】
+L188: 
+L189: Payment Gateway
+L190: 
+L191: International Payments
+L192: 
+L193: Optimizer
+L194: 
+L195: Razorpay POS
+L196: 
+L197: Subscriptions
+L198: 
+L199: TokenHQ + 5 4 Others QR Codes + 5 4 Others TokenHQ + 5 4 Others Smart Collect + 5 4 Others Routes + 5 4 Others Instant Refund + 5 4 Others Magic Checkout + 5 4 Others
+L200: 
+L201: Debit & Credit Cards
+--------------------------------------------------------------------------------
+Pricing | Render (https://render.com/pricing)
+citeturn42view3 [wordlim: 200] Crawled: today; Content type: text/html; Source: find({"ref_id":"turn39view2","pattern":"$7"}); Total lines: 177
+L16: Managed data
+L17: 
+L18:     * 【7†Shared filesystems Early Access Share persistent files across sandboxes】
+L19:     * 【8†Postgres DBs Run enterprise-grade DBs at scale】
+L20:     * 【9†Key Value stores Provision Redis-compatible datastores】
+L21:     * 【10†Persistent disks Preserve filesystem changes for services】
+L22: 
+L23: Ship faster
+L24: 
+L25:     * 【11†Native runtimes】
+L26:     * 【12†Full-stack PR previews】
+L27:     * 【13†Zero-downtime deploys】
+L28:     * 【14†Infrastructure-as-code】
+L29: 
+L30: Scale and secure
+L31:     * 【15†Automatic private networking】
+L32:     * 【16†Load-based autoscaling】
+L33:     * 【17†DDoS protection】
+L34:     * 【18†HIPAA applications】
+L35: 
+L36:   * Use cases
+L37: 
+L38:     * 【19†Render + Coding Agents】
+L39: 
+L40: By company
+L41: 
+L42:     * 【20†Startups】
+L43:     * 【21†HIPAA Compliance】
+L44: 
+L45: Customers
+L46: 
+L47:     * 【22†How OpenAI’s DX team builds breakout apps on Render】
+L48:     * 【23†All customer stories →】
+L49: 
+L50: Migrate
+L51: 
+L52:     * 【24†Migration Credits】
+L53:     * 【25†Heroku Migration Guide】
+L54:     * 【26†Railway Migration Guide】
+L55: 
+L56:   * Build
+

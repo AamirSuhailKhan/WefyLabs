@@ -1,0 +1,340 @@
+CRM Suggestions / Please Help : r/RealEstateTechnology (https://www.reddit.com/r/RealEstateTechnology/comments/1hxdr2a/crm_suggestions_please_help/)
+citeturn35view0 [wordlim: 200] Crawled: 3 weeks ago; Content type: text/html; Source: open({"ref_id":"https://www.reddit.com/r/RealEstateTechnology/comments/1hxdr2a/crm_suggestions_please_help/","lineno":null}); Total lines: 484
+L0: 【0†Skip to main content】
+L1: 
+L2: Open menu Open navigation Go to Reddit Home
+L3: 
+L4: [Input: Search Reddit]
+L5: 
+L6: 【1†Log In】 Log in to Reddit
+L7: 
+L8: Expand user menu Open settings menu
+L9: 
+L10: 【2†Go to RealEstateTechnology】
+L11: 
+L12: 【2†r/RealEstateTechnology】
+L13: 
+L14: • 2y ago
+L15: 
+L16: 【3†u/Puzzled_Standard_671】
+L17: # CRM Suggestions / Please Help
+L18: 
+L19: I have recently left Compass RE and moved back to KW, and part of that process is trying to find a new CRM solution. Compass had a relatively easy and user-friendly system; one of the biggest benefits was the high-quality property alerts, with analytics, I could configure for my buyers.
+L20: I am trying to use Lofty (Chime), but the program has issues/bugs. The platform has so much potential, but all of the features seemed to be built eight-tenths of the way to completion. The support team rarely responds to our emails, and the initial contacts that got us onto the platform have no answers for us other than to contact support.
+L21: 
+L22: Can anyone suggest a CRM system that is good at:
+L23:   1. Just managing our clients well, their contact information, important dates, and ability to group/segment/tag them accordingly.
+L24: 
+L25:   2. A solution for daily property alerts for my buyers. It can be part of the same CRM solution, or it could be a standalone and separate solution/product.
+L26: 
+L27: 【4†Share】
+L28: 
+L29: Sort by:
+L30: 
+L31: Best
+L32: 
+L33: Open comment sort options
+L34: 
+L35: * Best
+L36: 
+L37: * Top
+L38: 
+L39: * New
+L40: 
+L41: * Controversial
+L42: 
+L43: * Old
+L44: 
+L45: * Q&A
+L46: # Comments Section
+L47: 
+L48: 【5†lurkeymagoo】
+L49: 
+L50: •
+L51: 
+L52: 【6†2y ago】
+L53: 
+L54: Have also heard this about lofty!
+L55: 
+L56: Have you talked to one of the more established companies yet? Cinc, Market Leader, Ylopo etc
+L57: 
+L58: 【3†Puzzled_Standard_671】
+L59: 
+L60: •
+L61: 
+L62: 【7†2y ago】
+L63: 
+L64: We had spoken with Cinc around the same time as Lofty, but Lofty won us over during those discussions. We hadn't talked with anyone else. What do you use, do you have any suggestions?
+L65: 
+L66: 【8†Ask_Me_CRE】
+L67: 
+L68: •
+L69: 
+L70: 【9†2y ago】
+--------------------------------------------------------------------------------
+Has anyone used Lofty/Chime? The pitch was good and would knock down some costs to an all in one. Would love to hear experience whether good or bad. : r/realtors (https://www.reddit.com/r/realtors/comments/1choo62/ ; rewritten summary of https://www.reddit.com/r/realtors/comments/1choo62/has_anyone_used_loftychime_the_pitch_was_good_and/)
+citeturn35view1 [wordlim: 200] Crawled: today; Content type: text/html; Source: find({"ref_id":"turn31view1","pattern":"support"}); Redirected to URL: https://www.reddit.com/r/realtors/comments/1choo62/has_anyone_used_loftychime_the_pitch_was_good_and/; Total lines: 625
+L147: Support is horrible. Facebook group is horrible / unhelpful because the moderators dictate whose questions or posts ar viewable.
+L148: 
+L149: 【3†powderline】
+L150: 
+L151: •
+L152: 
+L153: 【29†2y ago】
+L154: 
+L155: Thanks. Decided not to give it a go. I wound up going with AgentFire for a web site and hyperlocal sites instead. So far so good... I'm pleased with the service.
+L156: 
+L157: 【27†Ok-Excuse471】
+L158: 
+L159: •
+L160: 
+L161: 【30†2y ago】
+L162: That was who I was weighing chime against. Kind of forgot all about them. If you don't mind, can you let me know how it's going in 6 months or so after you've had time to do break it in?
+L163: 
+L164: 【3†powderline】
+L165: 
+L166: •
+L167: 
+L168: 【31†2y ago】
+L169: 
+L170: Sure. I’ve been dragging my feet on filling out the forms. I hate the details…. I got a bunch of recommendations for them, and I’ve been very happy with the consultative approach.
+L171: 
+L172: 【32†Key_Objective5522】
+L173: 
+L174: •
+L175: 
+L176: 【33†2y ago】
+L177: They require a one-year contract, but it has numerous bugs and glitches. As a client, you constantly need to report issues for them to address, and often, if a problem is too complex, they may not prioritize fixing it. Despite paying for the service, I recognized these frustrations with Lofty after just a few months and wanted to exit the contract. However, I was charged for the full year.
+L178: Therefore, I recommend choosing a provider that offers a month-to-month contract, allowing you to cancel if you're dissatisfied.
+L179: 【3†powderline】
+L180: 
+L181: •
+L182: 
+L183: 【34†2y ago】
+L184: 
+L185: Agree. Thanks!
+L186: 
+L187: 【35†RunningwithmarmotS】
+L188: 
+L189: •
+L190: 
+L191: 【36†3y ago】
+L192: 
+L193: Lofty is very marketing oriented, and is doing some great things with AI, and will be launching more this year. It also has a lot of smart integrations should you need/adopt ancillary products to further automate your business.
+L194: In truth, all of the solutions here are good, if they overlap well with how you run your operation. CRM software has collectively become really sophisticated in a short time. The key is to find the best fit for you, and if you have a team/staff, how it can make them more efficient.
+L195: 
+L196: 【3†powderline】
+L197: 
+L198: •
+L199: 
+L200: 【37†3y ago】
+L201: 
+L202: Thanks! Do you use it?
+L203: 
+L204: 【35†RunningwithmarmotS】
+L205: 
+L206: •
+L207: 
+L208: 【38†3y ago】
+L209: 
+L210: I don’t. But I’m in a position to be very familiar with a lot of technology in the industry
+L211: 
+L212: 【39†officlyhonester】
+L213: 
+L214: •
+L215: 
+L216: 【40†2y ago】
+L217: I have Lofty and use it every day. It's very good, but the support is incompetent most of the time.
+L218: 
+L219: 【41†kiwi_ylopo】
+L220: 
+L221: •
+L222: 
+L223: 【42†1y ago】
+L224: If you're considering Lofty (formerly Chime), it's worth noting that while it offers a comprehensive all-in-one CRM solution with features like AI-powered tools, IDX websites, and marketing automation, 【43†Ylopo.com†ylopo.com】 specializes in advanced digital marketing strategies. Ylopo focuses on dynamic ads, remarketing, and AI-driven lead engagement, integrating seamlessly with various CRMs, including Chime. 【44†Real Geeks+3SourceForge+3Slashdot+3†sourceforge.net】【45†Ylopo†www.ylopo.com】
+L225: Ultimately, the choice depends on your specific needs—whether you're looking for an all-in-one CRM solution or a platform that excels in digital marketing and lead generation.
+L226: 
+L227: [deleted]
+L228: 
+L229: •
+L230: 
+L231: 【46†3y ago】
+L232: 
+L233: Comment removed by moderator
+L234: 
+L235: 【3†powderline】
+L236: 
+L237: •
+L238: 
+L239: 【47†3y ago】
+L240: 
+L241: Good to know. Thanks! No idea why I’d get downvoted for this post. 😂
+L242: # More posts you may like
+L243: 
+L244: Related posts
+L245: 
+L246:   * 【48†Anything out there like Luck be a Landlord?】
+L247: 
+L248: 【49†r/AndroidGaming】 •
+L249: 
+L250: 【48†Anything out there like Luck be a Landlord?】
+L251: 
+L252: upvote · comments
+L253: 
+L254: * * *
+L255: 
+L256:   * 【50†Anyone investing in Lofty properties? Is it worth it?】
+L257: 
+L258: 【51†r/algorand】 •
+L259: 
+L260: 【50†Anyone investing in Lofty properties? Is it worth it?】
+L261: 
+L262: upvotes · comments
+L263: 
+L264: * * *
+L265: 
+L266:   * 【52†Anyone looking for a good all in one streamer?】
+L267: 
+L268: 【53†r/BudgetAudiophile】 •
+L269: 
+L270: 【52†Anyone looking for a good all in one streamer?】
+L271: upvote · comments
+L272: 
+L273: * * *
+L274: 
+L275:   * 【54†Top 3 Christmas Candles?】
+L276: 
+L277: 【55†r/bathandbodyworks】 •
+L278: 
+L279: 【54†Top 3 Christmas Candles?】
+L280: 
+L281: upvotes · comments
+L282: 
+L283: * * *
+L284: 
+L285:   * 【56†Chime CRM】
+L286: 
+L287: 【2†r/realtors】 •
+L288: 
+L289: 【56†Chime CRM】
+L290: 
+L291: upvotes · comments
+L292: 
+L293: * * *
+L294: 
+L295:   * 【57†U-Channel vs. Clips: Which Do You Prefer for Shower Glass Installation?】
+L296: 
+L297: 【58†r/AusRenovation】 •
+L298: 
+L299: 【57†U-Channel vs. Clips: Which Do You Prefer for Shower Glass Installation?】
+L300: 
+L301: upvote · comments
+L302: 
+L303: * * *
+L304: 
+L305:   * 【59†Those of you who use Chime/Lofty】
+L306: 
+L307: 【2†r/realtors】 •
+L308: 【59†Those of you who use Chime/Lofty】
+L309: 
+L310: upvotes · comments
+L311: 
+L312: * * *
+L313: 
+L314:   * 【60†I was looking at Lofty.ai for a long time, and today I pulled the trigger】
+L315: 
+L316: 【61†r/AlgorandOfficial】 •
+L317: 
+L318: 【60†I was looking at Lofty.ai for a long time, and today I pulled the trigger】
+L319: 
+L320: upvotes · comments
+L321: 
+L322: * * *
+L323: 
+L324:   * 【62†Who uses LOFTY?】
+L325: 
+L326: 【2†r/realtors】 •
+L327: 
+L328: 【62†Who uses LOFTY?】
+L329: 
+L330: upvotes · comments
+L331: 
+L332: * * *
+L602:   * 【108†Home】
+L603:   * 【109†Popular】
+L604:   * 【110†News】
+L605:   * 【111†Explore】
+L606:   * 【112†Best of Reddit】
+L607:   * 【113†Best of Reddit in Portuguese】
+L608:   * 【114†Best of Reddit in German】
+L609:   * 【115†Reddit Rules†www.redditinc.com】
+L610:   * 【116†Privacy Policy】
+L611:   * 【117†User Agreement†www.redditinc.com】
+L612:   * 【118†Accessibility†support.reddithelp.com】
+L613:   * 【119†Reddit, Inc. © 2026. All rights reserved.†redditinc.com】
+L614: 
+L615: 【120†Image†i.redd.it】
+L616: 
+L617: Join the most real place on the internet
+L618: 
+L619: Continue with Phone Number
+L620: 
+L621: Continue with Email
+--------------------------------------------------------------------------------
+Do you use a lead management tool and what don’t you like about it : r/RealEstateTechnology (https://www.reddit.com/r/RealEstateTechnology/comments/1u7rak8/do_you_use_a_lead_management_tool_and_what_dont/)
+citeturn35view2 [wordlim: 200] Crawled: today; Content type: text/html; Source: find({"ref_id":"turn31view0","pattern":"robotic"}); Total lines: 643
+L106: 【19†5mo ago】
+L107: 
+L108: $1/year
+L109: 
+L110: 【20†Forsaken-Courage-156】
+L111: 
+L112: •
+L113: 
+L114: 【21†5mo ago】
+L115: 
+L116: The follow through angle is real but what killed me was manual data entry, 20 minutes gone per lead. Price wise anything over $80/month better handle CRM, follow up sequences, and skip tracing in one spot or I'm not touching it
+L117: 
+L118: 【22†rastize】
+L119: 
+L120: •
+L121: 
+L122: 【23†5mo ago】
+L123: the manual entry problem is real and honestly one of the easier things to actually fix. most people don't realize how much of that can just be automated depending on where the leads are coming from. 20 minutes per lead adds up to a scary number when you run the math on a month
+L124: 
+L125: 【24†Afraid-Prior-3697】
+L126: 
+L127: •
+L128: 
+L129: 【25†5mo ago】
+L130: The dealbreaker for most agents I know is speed-to-lead and de-duping. Follow Up Boss nails the workflow but you pay for add-ons; Lofty/kvCORE bundle the dialer and IDX but the automations feel robotic out of the box and you have to rewrite every drip. If someone built the "perfect" one it'd do: instant two-way text on new lead, smart dedupe across sources, automations you can actually edit without a CS call, and honest per-seat pricing instead of "book a demo." I'd pay $50-80/seat for that.
+L131: 
+L132: 【22†rastize】
+L133: •
+L134: 
+L135: 【26†5mo ago】
+L136: 
+L137: the "automations you can actually edit without a CS call" part is so real. most platforms make you feel like you need a certification just to change a follow up sequence. and the per seat pricing thing is wild, you end up paying for features you never touch just because they're bundled in
+L138: 
+L139: 【24†Afraid-Prior-3697】
+L140: 
+L141: •
+L142: 
+L143: 【27†4mo ago】
+L144: Exactly, the per-seat model punishes you for growing. You bring on a junior or a transaction coordinator who only needs to log notes, and suddenly that's another full seat at $60+. Usage- or contact-based pricing would make way more sense, but almost nobody does it because per-seat is more predictable revenue for them. And the "need a certification to edit a drip" thing is kind of by design too, if it were easy to change yourself you wouldn't need their paid onboarding.
+L145: 
+L146: [deleted]
+L147: 
+L148: •
+L149: 
+L150: 【28†4mo ago】
+L151: Comment removed by moderator
+L152: 
+L153: 【24†Afraid-Prior-3697】
+L154: 
+L155: •
+L156: 
+L157: 【29†4mo ago】
+L158: A lot of CRMs technically have automations, but once you want to change the actual flow — lead source rules, timing, text/email copy, routing, tags, stop conditions, duplicate handling, etc. — it’s either buried, limited, or you need their team to configure it. What I’d want is simple admin-level editing.
+L159: Example: new Zillow lead comes in → instant text goes out → if no reply after 5 minutes, create a call task → if the lead already exists, update the existing record instead of making a duplicate → if they reply, stop the drip and notify the agent. Agents should be able to edit that themselves without paying for a setup package or waiting on support.
+

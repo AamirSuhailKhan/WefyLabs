@@ -1,0 +1,153 @@
+{
+  "timestamp": "2026-11-08T18:34:23.239Z",
+  "checks": [
+    {
+      "name": "Page Load",
+      "status": "PASS",
+      "detail": "http://127.0.0.1:3000 loaded with networkidle"
+    },
+    {
+      "name": "Metadata Title",
+      "status": "PASS",
+      "detail": "WefyLabs — Make every next move count"
+    },
+    {
+      "name": "Navigation Links",
+      "status": "PASS",
+      "detail": "Found 4 links (Platform, How it works, Who it is for, Pricing)"
+    },
+    {
+      "name": "Region Switcher Preserved",
+      "status": "PASS",
+      "detail": "India/INR region toggle active"
+    },
+    {
+      "name": "Auth Route Invariants",
+      "status": "PASS",
+      "detail": "Login (/login) and Register (/register) intact"
+    },
+    {
+      "name": "Hero Heading",
+      "status": "PASS",
+      "detail": "Every dealhas a nextforward.✳"
+    },
+    {
+      "name": "Screenshot Desktop Full Page",
+      "status": "PASS",
+      "detail": "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state\\docs\\audit\\screenshots\\01_desktop_fullpage_1440.png"
+    },
+    {
+      "name": "Workflow Stage 1 Interaction",
+      "status": "PASS",
+      "detail": "Stage tab 1 clicked and active"
+    },
+    {
+      "name": "Workflow Stage 2 Interaction",
+      "status": "PASS",
+      "detail": "Stage tab 2 clicked and active"
+    },
+    {
+      "name": "Workflow Stage 3 Interaction",
+      "status": "PASS",
+      "detail": "Stage tab 3 clicked and active"
+    },
+    {
+      "name": "Workflow Stage 4 Interaction",
+      "status": "PASS",
+      "detail": "Stage tab 4 clicked and active"
+    },
+    {
+      "name": "FAQ Accordion Interaction",
+      "status": "PASS",
+      "detail": "First FAQ toggled open successfully with native details element"
+    },
+    {
+      "name": "Pricing Section Visibility",
+      "status": "PASS",
+      "detail": "GlobalPricing mounted inside .pm-pricing container"
+    },
+    {
+      "name": "Quote Dialog Trigger",
+      "status": "PASS",
+      "detail": "Modal dialog opened and captured with form inputs"
+    },
+    {
+      "name": "Quote Dialog Close",
+      "status": "PASS",
+      "detail": "Dialog closed cleanly"
+    },
+    {
+      "name": "Dark Cinematic Section",
+      "status": "PASS",
+      "detail": "Scrolled into view and rendered with high contrast styling (.pm-trust)"
+    },
+    {
+      "name": "Footer Section",
+      "status": "PASS",
+      "detail": "Rendered with WefyLabs branding, regulatory and product navigation links"
+    },
+    {
+      "name": "Tablet Viewport Screenshot",
+      "status": "PASS",
+      "detail": "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state\\docs\\audit\\screenshots\\06_tablet_768x1024.png"
+    },
+    {
+      "name": "Mobile Hero Screenshot",
+      "status": "PASS",
+      "detail": "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state\\docs\\audit\\screenshots\\07_mobile_375x812_hero.png"
+    },
+    {
+      "name": "Mobile Navigation Interaction",
+      "status": "PASS",
+      "detail": "Drawer opened, verified region + auth links, captured"
+    },
+    {
+      "name": "Mobile Menu Close",
+      "status": "PASS",
+      "detail": "Closed cleanly: true"
+    },
+    {
+      "name": "Reduced Motion Compliance",
+      "status": "PASS",
+      "detail": "Page renders cleanly with reduced-motion styling overrides active"
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "01_desktop_fullpage_1440.png",
+      "viewport": "1440x900"
+    },
+    {
+      "name": "02_stage_workflow_interactive.png",
+      "action": "Stages 01-04 Verified"
+    },
+    {
+      "name": "03_faq_expanded.png",
+      "action": "FAQ Accordion Expanded"
+    },
+    {
+      "name": "04_quote_dialog_open.png",
+      "action": "Quote Dialog Open"
+    },
+    {
+      "name": "05_dark_cinematic_section.png",
+      "section": "Dark Cinematic Trust"
+    },
+    {
+      "name": "06_tablet_768x1024.png",
+      "viewport": "768x1024"
+    },
+    {
+      "name": "07_mobile_375x812_hero.png",
+      "viewport": "375x812"
+    },
+    {
+      "name": "08_mobile_menu_open.png",
+      "action": "Mobile Navigation Menu Drawer"
+    },
+    {
+      "name": "09_reduced_motion_desktop.png",
+      "mode": "reducedMotion: reduce"
+    }
+  ]
+}

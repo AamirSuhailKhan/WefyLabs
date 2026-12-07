@@ -1,0 +1,94 @@
+SellDo Reviews 2026: Details, Pricing, & Features | G2 (https://www.g2.com/products/selldo/reviews)
+citeturn25search0 [wordlim: 200] Crawled: 3 weeks ago; --- title: SellDo Reviews meta_title: 'SellDo Reviews 2026: Details, Pricing, & Features | G2' meta_description: Filter 129 reviews by the users' company size, role or industry to find out how SellDo works for a business like yours. aggregate_rating: rating_value: 4.8 review_count: 129 scale: '5' date_modified: '2026-09-28' parent_category: name: Real Estate url: https://www.g2.com/categories/real-estate --- ... "Like & Dislike about Sell Do"
+--------------------------------------------------------------------------------
+I've realized it's just as expensive, if not more, to re-engage your current database rather than just create new leads.  I have over 120,000+ old leads in my FUB for instance.  Email marketing, texting or even hiring a cold caller is expensive. I could add $1m+ revenue a year if properly engaged. (https://www.reddit.com/r/RealEstateTechnology/comments/1rc6yir/ive_realized_its_just_as_expensive_if_not_more_to/)
+citeturn25reddit12 [wordlim: 200] Published: 8 months ago; I run a call center that dials for real estate teams, best case about 1% of those old leads can become your clients but it would take a gargantuan effort and a big overhaul of your follow up systems and accountability. ... With technology now days you do not have to go the expensive route. ... You could just use something like the follow up boss MCP server and not have to use any of those other programs ... It's segmenting that 120,000 by actual behavior patterns (time since last contact, property ownership timeline, life-event signals) so your agents know exactly which 300-600 to focus on.
+--------------------------------------------------------------------------------
+CRM Suggestions / Please Help (https://www.reddit.com/r/RealEstateTechnology/comments/1hxdr2a)
+citeturn25reddit13 [wordlim: 200] Published: 1.8 years ago; Crawled: last year; Compass had a relatively easy and user-friendly system; one of the biggest benefits was the high-quality property alerts, with analytics, I could configure for my buyers.
+
+I am trying to use Lofty (Chime), but the program has issues/bugs. ... The support team rarely responds to our emails, and the initial contacts that got us onto the platform have no answers for us other than to contact support.
+--------------------------------------------------------------------------------
+Do you use a lead management tool and what don’t you like about it (https://www.reddit.com/r/RealEstateTechnology/comments/1u7rak8/do_you_use_a_lead_management_tool_and_what_dont/)
+citeturn25reddit14 [wordlim: 200] Published: 4 months ago; Follow Up Boss nails the workflow but you pay for add-ons; Lofty/kvCORE bundle the dialer and IDX but the automations feel robotic out of the box and you have to rewrite every drip. ...   the "automations you can actually edit without a CS call" part is so real. most platforms make you feel like you need a certification just to change a follow up sequence. and the per seat pricing thing is wild, you end up paying for features you never touch just because they're bundled in
+--------------------------------------------------------------------------------
+What are some of your favorite AI tools that you have been using? (https://www.reddit.com/r/RealEstateTechnology/comments/1qqizc1/what_are_some_of_your_favorite_ai_tools_that_you/)
+citeturn25reddit15 [wordlim: 200] Published: 9 months ago; It seems rechat and follow up boss are the big ones, but they seem expensive and more about brokers than individual agents.
+--------------------------------------------------------------------------------
+Follow up boss reviews (https://www.reddit.com/r/RealEstateTechnology/comments/1ke98bt/follow_up_boss_reviews/)
+citeturn25reddit16 [wordlim: 200] Published: 1.5 years ago; Looking to sign up for follow up boss. ... I like that it’s real estate specific. ... It is pretty expensive however.
+--------------------------------------------------------------------------------
+CRM Recommendations (https://www.reddit.com/r/RealEstateTechnology/comments/1ef8nko/crm_recommendations/)
+citeturn25reddit17 [wordlim: 200] Published: 2.3 years ago; I’ve been using lofty for just under a year now. ... If they don't have deal tracking / if they aren't a Real Estate CRM, then you have to do extra work to figure that out.
+The other thing that matters to me with any software is after-sale support.
+--------------------------------------------------------------------------------
+CRMs (https://www.reddit.com/r/RealEstateTechnology/comments/1ap09ta)
+citeturn25reddit18 [wordlim: 200] Published: 2.7 years ago; Crawled: 2.7 years ago; Any recommendations/ones to avoid as an estate agent? ... I would stay away from large/expensive (i.e. kvcore) 
+A good starting point is Follow up boss.
+--------------------------------------------------------------------------------
+What’s the best CRM for lead management in real estate right now? (https://www.reddit.com/r/RealEstateTechnology/comments/1pv5zx1/whats_the_best_crm_for_lead_management_in_real/)
+citeturn25reddit19 [wordlim: 200] Published: 10 months ago; For a small real estate office, **Follow Up Boss** is the easiest all-around option — built specifically for real estate, great lead tracking, and scales well as your database grows. ... From my experience, the CRM part isn’t really the hard part for most small real estate teams  it’s the way data gets into the CRM and stays organized once you start piling on leads, property info, and follow-ups.
+--------------------------------------------------------------------------------
+If you had a $1000 monthly budget, how would you leverage technology for lead capture/conversion? (https://www.reddit.com/r/RealEstateTechnology/comments/1s5y8v1/if_you_had_a_1000_monthly_budget_how_would_you/)
+citeturn25reddit20 [wordlim: 200] Published: 7 months ago;     honestly both but the system problem is bigger than people admit. the software is usually fine, most CRMs can do what you need. the issue is nobody sets it up properly so it just sits there as an expensive contact list. ... What sector of real estate are you in? ... Follow Up Boss can be good for email followup and basic automation texts.
+--------------------------------------------------------------------------------
+Has anyone used Lofty/Chime?  The pitch was good and would knock down some costs to an all in one.  Would love to hear experience whether good or bad. (https://www.reddit.com/r/realtors/comments/1choo62)
+citeturn25reddit21 [wordlim: 200] Published: 2.5 years ago; Crawled: 2.5 years ago; Lofty is very marketing oriented, and is doing some great things with AI, and will be launching more this year. ... But I’m in a position to be very familiar with a lot of technology in the industry ... It's very good, but the support is incompetent most of the time.
+--------------------------------------------------------------------------------
+Best CRM(s) for Realtors / Real Estate Agents, in 2026? (https://www.reddit.com/r/RealEstateTechnology/comments/1wjajkf/best_crms_for_realtors_real_estate_agents_in_2026/)
+citeturn25reddit22 [wordlim: 200] Published: last month; For a solo agent, Follow Up Boss is still the safe default if you want real estate specific lead routing.
+--------------------------------------------------------------------------------
+Get started with G2 review syndication (https://documentation.g2.com/partners/docs/get-started-with-g2-review-syndication/)
+citeturn25search1 [wordlim: 200] Published: 3.3 years ago; Crawled: last month; This endpoint enables you to retrieve reviews for a specific product by G2 ID. ... `filter[nps_score][]`  | integer  | A comma-separated list (e.g, `3,4,5`) of review ratings.
+--------------------------------------------------------------------------------
+[Removed] (https://www.reddit.com/r/RealEstateTechnology/comments/1ugbvvb/removed/)
+citeturn25reddit23 [wordlim: 200] Published: 4 months ago; Disclosure: I work at Lofty (all-in-one RE CRM + IDX).
+--------------------------------------------------------------------------------
+Sell.Do Review – Pros, Cons & Features 2026 (https://softwarefinder.com/sales-tools/sell-do/reviews)
+citeturn25search2 [wordlim: 200] Crawled: last month; Total 24 reviews ... 2 ... Using Sell.Do is not a hassle and it seems purpose built for the real estate industry. ... Image: Sell.Do
+--------------------------------------------------------------------------------
+Sell.Do Software Reviews, Demo & Pricing - 2026 (https://www.softwareadvice.com/crm/selldo-profile/)
+citeturn25search3 [wordlim: 200] Crawled: 2 months ago; # Sell.Do Review ... Image: 2 ... ## Sell.Do User Reviews
+--------------------------------------------------------------------------------
+Lofty - Apps on Google Play (https://play.google.com/store/apps/details?hl=en_CA&id=com.renren.estate.android)
+citeturn25search4 [wordlim: 200] Crawled: last month; email Support email info@lofty.com
+--------------------------------------------------------------------------------
+Lofty – Real (https://support.therealbrokerage.com/hc/en-us/articles/5600210539543-Lofty)
+citeturn25search5 [wordlim: 200] Published: 2 months ago; Crawled: last month; Lofty CRM is a customer management tool ideal for real estate professionals. ... Reach out to realsupport@lofty.com to get started!
+--------------------------------------------------------------------------------
+Follow Up Boss Pricing 2026: Is It Worth It? - Tomba Blog (https://tomba.io/blog/follow-up-boss-pricing-reviews-pros-and-cons)
+citeturn25search6 [wordlim: 200] Published: 2 months ago; Crawled: last week; # Follow Up Boss Pricing 2026: Reviews, Pros, Cons, Real Cost ... First, Follow Up Boss is not the expensive option — it is the transparent one.
+--------------------------------------------------------------------------------
+G2 API: Software Reviews, Ratings & Product Search Scraper | Scrappa (https://scrappa.co/apis/g2-api)
+citeturn25search7 [wordlim: 200] Crawled: last week;             "url": "https://www.g2.com/products/slack/reviews/slack-review-13886619", ... Collect the newest reviews with what users like best, dislike and which problems the product solves, for sentiment and feature analysis.
+--------------------------------------------------------------------------------
+Lofty launches ‘CIPA Defense Program,’ sues ‘serial litigant’ (https://www.realestatenews.com/2026/07/13/lofty-launches-cipa-defense-program-sues-serial-litigant)
+citeturn25search8 [wordlim: 200] Published: 3 months ago; Crawled: last month; Proptech firm Lofty is putting its money where its mouth is when it comes to compliance with a law that is being used to target real estate brokerages: the California Invasion of Privacy Act (CIPA). ... On July 9, the company rolled out the Lofty CIPA Defense Program, which offers Lofty customers a review and written assessment of a demand letter; a formal legal "substantive" response to the claimant defending the customer; legal support and coordination to defend the customer if a formal complaint is filed; and ongoing case updates so customers don't have to manage the process themselves. ... If Lofty's analytics tools are deemed illegal under CIPA, Lofty would have to significantly re-architecture its platform, requiring "months of staff resources, procurement of new technology, and implementation cost across [the Lofty] platform," the complaint noted.
+--------------------------------------------------------------------------------
+‎Lofty Real Estate Platform App - App Store (https://apps.apple.com/us/app/lofty-real-estate-platform/id1066013148)
+citeturn25search9 [wordlim: 200] Crawled: last month; Chime support has repeatedly ignored attempts to make this right and has had the balls to keep billing me for a product I am unable to use as advertised. ... My Firm started working with Lofty a couple of years ago, but I recently made the switch back and the end of February and it has been a game changer for me. ... I would recommend this to any Real Estate Agent.
+--------------------------------------------------------------------------------
+Off-Market — Issue No. 002 (https://www.linkedin.com/pulse/off-market-issue-002-r-donald-mangiarelli-fsvec)
+citeturn25search10 [wordlim: 200] Published: 5 months ago; Crawled: 2 months ago; The most expensive software in real estate isn't BoldTrail's enterprise tier. ... There it is. $58 a month for Follow Up Boss, or $69, or $49 for Wise Agent, or $499 for Lofty Core.
+--------------------------------------------------------------------------------
+Follow Up Boss Pricing 2026: What Agents Pay & Is It Worth It (https://realestaterankiq.com/follow-up-boss-pricing-what-agents-pay-now-and-is-it-still-worth-it/)
+citeturn25search11 [wordlim: 200] Published: 5 months ago; Crawled: last month; ## Is Follow Up Boss Worth the Price for Small Real Estate Teams? ... ## Why Do Some Real Estate Agents Say Follow Up Boss Is Too Expensive?
+--------------------------------------------------------------------------------
+Advocacy, Influitive, and G2 (https://sell.g2.com/hubfs/Sell%20Microsite%20Files/Impact%20Of%20Advocate%20Marketing%20eBook.pdf)
+citeturn25search24 [wordlim: 200] Published: 7.3 years ago; G2 is the largest B2B review site, and it leverages more than 270,000* user reviews to drive better purchasing decisions. ... It includes sections titled “What do you like best?”, “What do you dislike?”, “Recommendations to others considering the product”, and “What business problems are you solving?
+--------------------------------------------------------------------------------
+August 2024 State of Software - FINAL (https://sell.g2.com/hubfs/state-of-software-august-2024.pdf?hsLang=en)
+citeturn25search25 [wordlim: 200] Crawled: 5 months ago; Product growth ... <td>Text to Speech</td> ... However, users also mentioned content creation as a challenge, representing the #1 pain point for users when it came to things they ‘dislike.’” ... Source: G2 data, July 1, 2023 to June 30, 2024.
+--------------------------------------------------------------------------------
+G2-University-G2-Profiles (https://learn.g2.com/hubfs/sites/G2U/downloads/G2-University-G2-Profiles.pdf)
+citeturn25search26 [wordlim: 200] Published: 6.4 years ago; #Competitor-G2-Reviews 10 Add a topic G2 Review Bot APP 9:01 AM Acme Inc. has received a new 7/10 review #My-G2-Reviews What do you like best? ... What do you dislike?
+--------------------------------------------------------------------------------
+Epique Case Study-Final (https://go.lofty.com/hubfs/Lofty%20Case%20Study_Epique.pdf?hsCtaAttrib=173272851734)
+citeturn25search27 [wordlim: 200] Published: 2.3 years ago; Purple testimonial panel with a banner reading “From Epique Realty CEO & Co Founder Josh Miller” over a team photo, followed by three quoted testimonial paragraphs about Lofty being a game-changer, AI’s impact on workflow and business growth, and Lofty’s Smart Plans, IDX templates, and website design support.
+--------------------------------------------------------------------------------
+7 COMPETITIVE INTELLIGENCE (https://sell.g2.com/hubfs/Sell%20Microsite%20Files/Asset_eBook_7WaystoFuel.pdf)
+citeturn25search28 [wordlim: 200] Published: 8.8 years ago; What do customers like and dislike about them? ... Read reviews to identify what’s important to those buyers, so your marketing and sales teams can prepare a targeted approach to reach out to them. ... Cloud event management software company etouches uses G2 Crowd to research the competition and identify what users think about product features, direction and pain points.
+--------------------------------------------------------------------------------
+Main Demand Side Platforms: (https://www.theseus.fi/bitstream/10024/124782/1/Afanasyeva_Evgenia.pdf)
+citeturn25search29 [wordlim: 200] Published: 1.4 years ago; (G2 Crowd 2016) The questions were asked: "what do you ... and "what do you dislike?".
+

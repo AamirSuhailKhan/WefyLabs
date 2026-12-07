@@ -1,0 +1,391 @@
+Plans and Pricing | Follow Up Boss (https://www.followupboss.com/pricing)
+citeturn15view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://www.followupboss.com/pricing","lineno":null}); Total lines: 850
+L0: 【0†MyMeta Logo】
+L1: 
+L2: 【1†Image†cdn.prod.website-files.com】
+L3: 
+L4: FUB helps you
+L5: 
+L6: 【2†Get organized】【3†Engage with your leads】【4†Coach your team】
+L7: 
+L8: 【5†Image†cdn.prod.website-files.com】
+L9: 
+L10: How we’re different
+L11: 
+L12: 【6†Open OS】【7†250+ integrations】【8†Better support, easy migration】
+L13: 
+L14: See FUB in action
+L15: 
+L16: Watch our 10-minute
+L17: demo video.
+L18: 
+L19: 【9†Launch team demo】【9†Launch solo agent demo】
+L20: 
+L21: 【10†Image: Follow Up Boss product demo video†cdn.prod.website-files.com】
+L22: 
+L23: 【1†Image†cdn.prod.website-files.com】
+L24: 
+L25: FUB serves
+L26: 【11†Team leads & admins】【12†Agents on teams】【13†ISAs】【14†Solo agents】
+L27: 
+L28: 【15†Image†cdn.prod.website-files.com】
+L29: 
+L30: Customer results
+L31: 
+L32: featured
+L33: #1 RE/MAX team in the
+L34: world, $1B in sales
+L35: 
+L36: 【16†See more customer stories】
+L37: 
+L38: 【17†Image: Smiling real estate agent with the RE/MAX logo†cdn.prod.website-files.com】
+L39: 
+L40: Write your success
+L41: story with FUB
+L42: 
+L43: 【18†FREE TRIAL†app.followupboss.com】
+L44: 
+L45: 【1†Image†cdn.prod.website-files.com】
+L46: 
+L47: Learn FUB
+L48: 
+L49: 【7†Daily training】【19†Help docs†help.followupboss.com】
+L50: 
+L51: 【1†Image†cdn.prod.website-files.com】
+L52: 
+L53: How we’re different
+L54: 
+L55: 【8†Guided onboarding】【7†Expert directory (coming soon)】
+L56: 
+L57: 【20†Image†cdn.prod.website-files.com】
+L58: 
+L59: Discover
+L60: 【21†Conversion Summit】【7†Webinars】【22†Team OS Podcast†www.realestateteamos.com】
+L61: 
+L62: 【23†Image†cdn.prod.website-files.com】
+L63: 
+L64: Connect
+L65: 
+L66: 【7†FUB private Facebook group】【7†Blog】
+L67: # Simple pricing, free trial, no contracts
+L68: 
+L69: Every plan includes 7-day-a-week phone and email support.
+L70: 
+L71: Monthly
+L72: 
+L73: Yearly
+L74: 
+L75: Get 2 months free
+L76: 
+L77: Grow
+L78: 
+L79: Add calling for $39/user
+L80: 
+L81: $69
+L82: 
+L83: month/per user
+L84: + tax, where applicable
+L85: 
+L86: Everything agents and small teams need to get organized and engage with leads.
+L87: 
+L88: 【18†start free trial†app.followupboss.com】
+L89: 
+L90: Features:
+L91: 
+L92:   * Connect any lead source and website
+L93: 
+L94:   * Customize lead distribution
+L95: 
+L96:   * Organize leads with Smart Lists
+L97: 
+L98:   * Automate follow up with Action Plans
+L99:   * Call, text and email directly from FUB
+L100: 
+L101:   * Sync your calendar & email
+L102: 
+L103:   * Report on agent & lead source performance
+L104: 
+L105:   * Mobile app
+L106: 
+L107:   * AI features are included Some use data from the FUB Calling feature, which is a paid add-on for the Grow plan. We recommend adding Calling for better AI results.
+L108: 
+L109: 【24†View all features】
+L110: 
+L111: Most Popular
+L112: 
+L113: Pro
+L114: 
+L115: Additional users $49/month
+L116: 
+L117: $499
+L118: 
+L119: month/includes 10 users
+L120: + tax, where applicable
+L121: Sales, collaboration and coaching tools for growing teams ready to take more market share.
+L122: 
+L123: 【18†start free trial†app.followupboss.com】
+L124: 
+L125: Features:
+L126: 
+L127: Everything in Grow, plus:
+L128: 
+L129:   * Unlimited calling & texting for all users
+L130: 
+L131:   * Team inboxes
+L132: 
+L133:   * Call reporting
+L134: 
+L135:   * Enhanced support & training
+L136: 
+L137:   * Personalized onboarding
+L138: 
+L139:   * AI features like smart summaries, smart messages, suggested tasks, and predictive lead prioritization
+L140: 
+L141: 【24†View all features】
+L142: 
+L143: Platform
+L144: 
+L145: Additional users $20/month
+L146: 
+L147: $1000
+L148: month/includes 30 users
+L149: + tax, where applicable
+L150: 
+L151: Advanced team management and priority support for large teams.
+L152: 
+L153: 【18†start free trial†app.followupboss.com】
+L154: 
+L155: Features:
+L156: 
+L157: Everything in Pro, plus:
+L158: 
+L159:   * Teams within teams
+L160: 
+L161:   * Enhanced onboarding
+L162: 
+L163:   * Priority support
+L164: 
+L165:   * AI features like smart summaries, smart messages, suggested tasks, and predictive lead prioritization
+L166: 
+L167: 【24†View all features】
+L168: 
+L169: Grow
+L170: 
+L171: Add calling for $33/user
+L172: 
+L173: $58
+L174: 
+L175: month/per user
+L176: + tax, where applicable
+L177: Billed annually, includes 2 months free
+L178: 
+L179: Everything agents and small teams need to get organized and engage with leads.
+--------------------------------------------------------------------------------
+Zoho CRM Pricing and Editions - Free for 3 users (https://www.zoho.com/crm/zohocrm-pricing.html)
+citeturn15view1 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://www.zoho.com/crm/zohocrm-pricing.html","lineno":null}); Total lines: 373
+L0: X
+L1: 
+L2: ## Team Users: A Quick Overview
+L3: 
+L4: ### Organization vs. Team levels in Zoho CRM
+L5: 
+L6: ### Org modules
+L7: 
+L8: contain data closely tied to your sales processes. The users who work on these modules are org users, and they have full-scale CRM access. This license is ideal for sales reps, sales managers, presales teams, and central CRM admins.
+L9: 
+L10: Note: Any mention of just "users" in Zoho CRM refers to this type of user.
+L11: ### Team modules
+L12: 
+L13: contain niche data particular to specific teams that support the sales process at various stages. The users who work on these modules are team users. Outside of their team modules, they only have partial access to CRM data and functionality. This license is ideal for all non-sales users, like marketing, support, legal, finance, and others.
+L14: 
+L15: The following table provides a short overview of what team users can (and cannot) do in both types of modules
+L16: ### Organization modules
+L17: 
+L18: What team users can do What team users cannot do
+L19: 
+L20: What team users can do
+L21: 
+L22:   * View and add notes, tags, attachments to records in up to 10 org modules
+L23:   * Get view-only access to Zoho integration tabs
+L24:   * View and create public custom views
+L25:   * Interact with other users in Feeds
+L26:   * Access Zoho CRM mobile apps
+L27: 
+L28: What team users cannot do
+L29:   * Own records or have any admin-level permissions
+L30:   * Access or work with Reports and Dashboards
+L31:   * Initiate calls/meetings
+L32:   * Create or manage automation
+L33:   * Access AI/Zia features
+L34:   * Access Google/Microsoft integrations
+L35: ### Team modules
+L36: 
+L37: What team users can do What team users cannot do
+L38: 
+L39: What team users can do
+L40: 
+L41:   * Own and perform all operations on team module records
+L42:   * Customize team modules and manage automations
+L43:   * Associate webforms
+L44:   * Send emails, mass emails, and use mail merge
+L45:   * Manage custom views
+L46: 
+L47: What team users cannot do
+L48: 
+L49:   * Build and access reports and dashboards based on team modules
+L50:   * Build custom functions, widgets, and access Sandbox
+L51: Note: These features are available within team modules, but can only be accessed by fully licensed users
+L52: ### Want to try team users?
+L53: 
+L54:   * If you are a new user, you can 【0†sign up for a free trial of Zoho CRM】 and add team users from the Setup page.
+L55:   * If you are an existing customer, or you're making your first purchase, you can buy team user licenses from the Add-ons page of the Zoho Store.
+L56: 
+L57: Note: Teamspaces, team modules, and team users are available only in the new CRM For Everyone UI. If you are an existing customer, please ensure you have switched to the new UI before trying team users.
+L58: For a more detailed overview of team users and their permissions, 【1†check this guide.】
+L59: 
+L60:  Monthly Annually
+L61: 
+L62: save up to 34%
+L63: 
+L64:   * CRM
+L65:   * CX Platform
+L66: 
+L67: Annually Save up to 34% with yearly plans Monthly
+L68: 
+L69:   * CRM
+L70:   * CX Platform
+L71: 
+L72: USD INR EUR GBP JPY SGD AUD AED SAR MXN ZAR NGN KES EGP CAD
+L73: 
+L74: [Select]
+L75: 
+L76: Standard Beginner-friendly/user/month
+L77: 
+L78: 【2†START FREE TRIAL】
+L79: 
+L80: Standard
+L81: 
+L82: Features List Features List
+L83: 
+L84: All the essentials:
+L85:   * Workflows & assignment rules Automate your day-to-day activities with workflows.
+L86:   * AI agents Build and deploy AI agents to automate sales activities.
+L87:   * Cadences Automate multichannel lead follow-up sequences.
+L88:   * Reports & dashboards Build custom reports and dashboards to view your business performance.
+L89:   * Sales forecasting Set your team for long-term success with achievable goals and keep track of business performance.
+--------------------------------------------------------------------------------
+CRM Pricing Plans | Affordable CRM Software Costs | Pipedrive (https://www.pipedrive.com/en/pricing)
+citeturn15view2 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://www.pipedrive.com/en/pricing","lineno":null}); Total lines: 320
+L0: 【0†Skip to main content】
+L1: 
+L2:   * Features
+L3: 
+L4: 【1†Pipeline management】【2†Lead management】【3†Sales automation】【4†Email sync and tracking】【5†Reporting and analytics】【6†Meeting intelligence】【7†Pipedrive MCP】【8†Pipedrive AI】【9†LeadBooster】【10†Projects】【11†Integrations and Marketplace】【12†Mobile CRM app】【13†WhatsApp Business integration】【14†Email marketing】【15†Security and permissions management】
+L5: 
+L6:   * Why Pipedrive
+L7: 【16†HubSpot】【17†Salesforce】【18†Monday.com】【19†See all comparisons】【20†Tiffany Largie】【21†AI Bees】【22†Big Dog Solar】【23†See all case studies】【24†Real estate】【25†Travel agency】【26†Information technology】【27†See all industries】【28†Contact managers】【29†Lead managers】【30†Designers】【31†See all roles】
+L8: 
+L9:   * Resources
+L10: 【32†About us】【33†Jobs】【34†Newsroom】【35†Partner】【36†Status†status.pipedrive.com】【37†Contact support†support.pipedrive.com】【38†Onboarding】【39†Knowledge base†support.pipedrive.com】【40†Blog】【41†Learn†learn.pipedrive.com】【42†CRM Hub】【43†Developers†developers.pipedrive.com】【44†Downloadable】
+L11: 
+L12:   * 【45†Contact sales】
+L13: 
+L14:   * 【46†Pricing】
+L15: 
+L16: [Input: Search Pipedrive]
+L17: 
+L18: All categories Marketplace apps Blog Knowledge Base Academy
+L19: 
+L20: All results: 0
+L21: 
+L22: No results found.
+L23: 【46†English】【47†Čeština】【48†Deutsch】【49†Eesti】【50†Español】【51†Français】【52†Magyar】【53†Bahasa Indonesia】【54†Italiano】【55†Japanese (日本語)】【56†Korean (한국어)】【57†Latviešu valoda】【58†Nederlands】【59†Norsk】【60†Polski】【61†Português (BR)】【62†Română】【63†Русский】【64†Suomi】【65†Svenska】【66†ภาษาไทย】【67†Türkçe】【68†Українська】【69†Chinese (繁體中文)】
+L24: 
+L25: 【70†Log in†app.pipedrive.com】Try it free
+L26: # Plans built to help you close more deals, faster
+L27: 
+L28: Free 14-day trial. No commitment – you can make changes anytime.
+L29: 
+L30: Billed monthly[Input]Billed annually(Save up to 42%)
+L31: 
+L32: Lite
+L33: 
+L34: Focus on selling and let meeting intelligence handle the admin
+L35: 
+L36: €14
+L37: 
+L38: One payment of € 168 per seat/year
+L39: 
+L40: Per seat per month, billed annually
+L41: 
+L42: Try it free
+L43: 
+L44: Free 14-day trial. No credit card required.
+L45: 
+L46: Key features
+L47: 
+L48: View and manage leads, deals, contacts, calendar events and more in one place.
+L49: 
+L50: Lead, calendar and pipeline management
+L51: Generate reports using text input or choose from pre-written prompts
+L52: 
+L53: AI-powered report creation
+L54: 
+L55: Easily import data from a spreadsheet or CRM. Integrate with 500+ apps, including Zapier, Zoom and Lemlist.
+L56: 
+L57: 500+ integrations
+L58: 
+L59: Get a brief before every meeting, a transcript of every call and ready-to-approve CRM updates afterward with Pipedrive Nova, our built-in meeting intelligence tool.
+L60: 
+L61: Meeting intelligence
+L62: 
+L63: New
+L64: 
+L65: See all features
+L66: 
+L67: Growth
+L68: 
+L69: Automate emails and follow-ups so you can focus on closing
+L70: 
+L71: €39
+L72: One payment of € 468 per seat/year
+L73: 
+L74: Per seat per month, billed annually
+L75: 
+L76: Try it free
+L77: 
+L78: Free 14-day trial. No credit card required.
+L79: 
+L80: Lite plan +
+L81: 
+L82: Fully sync Gmail, Outlook or your company email. Send bulk emails and track opens and link clicks in real time.
+L83: 
+L84: Full email sync with tracking
+L85: 
+L86: Automate repetitive tasks and complex workflows. Create sequences of personalized emails and follow-ups to nurture deals over time.
+L87: 
+L88: Automations and nurturing sequences
+L89: Sell and track products billed as subscriptions or installments, and anticipate revenue with built-in forecasts.
+L90: 
+L91: Subscriptions and forecast reports
+L92: 
+L93: Let customers pick a meeting time that works for you both, and view a full history of interactions in the contacts timeline.
+L94: 
+L95: Meeting scheduler and contacts timeline
+L96: 
+L97: See all features
+L98: 
+L99: MOST POPULAR
+L100: 
+L101: Premium
+L102: 
+L103: Drive success from lead to close with full-cycle sales tools
+L104: 
+L105: €59
+L106: 
+L107: One payment of € 708 per seat/year
+L108: 
+L109: Per seat per month, billed annually
+L110: 
+L111: Try it free
+

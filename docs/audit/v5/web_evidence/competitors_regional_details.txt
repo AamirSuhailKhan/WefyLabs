@@ -1,0 +1,376 @@
+Dubai's Longest-Running Real Estate CRM Since 2012 | PropSpace (https://www.propspace.com/)
+citeturn38view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: find({"ref_id":"turn18view0","pattern":"portal"}); Total lines: 591
+No matching text found for "portal"--------------------------------------------------------------------------------
+Property Agent Software | Real Estate Agency Software UK | Reapit (https://www.reapit.com/)
+citeturn38view1 [wordlim: 200] Crawled: today; Content type: text/html; Source: find({"ref_id":"turn18view1","pattern":"integrations"}); Total lines: 464
+L116: ### From move in to move out, keep your tenants happy
+L117: 
+L118: Keep things simple for your property agents and tenants. Manage important tasks and due dates, and streamline renewals for effective tenancy management - all within one easy to use real estate software platform.
+L119: 
+L120: 【27†Property Management】
+L121: 
+L122: 【28†Image†cdn.prod.website-files.com】
+L123: 
+L124: ## AI and automation
+L125: ### Smarter work, powered by AI.
+L126: 
+L127: Reapit’s AI and automation help agents move faster, work smarter, and stay ahead. By matching applicants instantly, listing properties faster, automating communications and payments, unlocking powerful insights and more. Stay tuned for what you can do next with Reapit AI.
+L128: 
+L129: 【29†Reapit AI】
+L130: 
+L131: 【30†Image†cdn.prod.website-files.com】
+L132: 
+L133: ## INTEGRATIONS
+L134: ### Integrated with all the PropTech you’ll ever need
+L135: 
+L136: Ready-to-use apps that integrate at the click of a button. Automate more tasks and work exactly how you want to.
+L137: 
+L138: 【31†Integrations Hub】
+L139: 
+L140: 【32†Image†cdn.prod.website-files.com】
+L141: 
+L142: 【4†Request a demo】
+L143: 
+L144: ## ESTATE AND LETTINGS AGENCY SOFTWARE
+L145: ### Run your entire estate agency on a single platform
+L146: 
+L147: 【23†Sales CRM Close more sales than ever before Sell more, faster. Match the right buyers and properties, streamline your sales progression and close more deals.】
+L148: 
+L149: 【25†Lettings CRM Speedy lettings progression Win landlords, fill properties and progress tenancies. Match, track and report to improve your conversion rates.】
+L150: 【27†Property Management Happy tenants, happy landlords Make life easier for your agents, landlords and tenants. Automate administration and communication.】
+L151: 
+L152: 【33†Bookings Turn portal leads into quality viewings Crush your admin time and fill rentals faster. Vet portal enquiries without lifting a finger, and let renters book viewings straight into your diary.】
+L153: 
+L154: 【34†Mobile Everything you need on the go Manage essential tasks when your out of the office, reducing the admin you come back to.】
+L155: 【35†Client Accounts Manage monies with full compliance Receive your fee payments on time. Quickly and easily manage rent runs and landlord payments.】
+L156: 
+L157: 【36†Datawarehouse Big decisions need big data Analyse your agency's core activities. Interrogate your data using your preferred business intelligence tool – and confidently plan for success.】
+L158: 【31†Integrations Integrated apps from leading providers All the PropTech you'll ever need. Get everything done in one place, with single sign-on for a super-smooth, secure user experience.】
+L159: 
+L160: 【4†Request a demo】
+L161: 
+L162: 【37†Image†cdn.prod.website-files.com】
+L163: 
+L164: 15k+
+L165: 
+L166: estate agency branches worldwide
+L167: 
+L168: 【38†Image†cdn.prod.website-files.com】
+L169: 
+L170: 78k+
+L171: 
+L172: SALES AND LETTINGS AGENTS
+L173: 
+L174: 【39†Image†cdn.prod.website-files.com】
+L175: 
+L176: 1m+
+L177: 
+L178: properties under management
+L179: 
+L180: 【40†Image†cdn.prod.website-files.com】
+L181: 
+L182: 25+
+L183: YEARS SUPPORTING AGENCIES LIKE YOURS
+L184: ## TIME-SAVING TOOLS FOR ESTATE AND LETTINGS AGENTS
+L185: 
+L186: ### Features you’ll love
+L187: 
+L188: #### Mobile
+L189: 
+L190: Get things done wherever you are.
+L191: 
+L192: #### Reporting
+L193: 
+L194: Make confident decisions for your agency.
+L195: 
+L196: #### Power organiser
+L197: 
+L198: Your top priorities on a customisable dashboard.
+L199: 
+L200: #### AI property descriptions
+L201: 
+L202: Automatically generate property descriptions
+L203: 
+L204: 【41†Image†cdn.prod.website-files.com】
+L205: 
+L206: ##### Everything you need on the go
+L207: 
+L208: Access core features like your diary when you’re on the road.
+L209: ##### Your entire database in your pocket
+L210: 
+L379: 【77†Image†cdn.prod.website-files.com】
+L380: 
+L381: 【78†Image†cdn.prod.website-files.com】
+L382: 
+L383: 【4†Request a demo】【79†Subscribe】
+L384: 
+L385:   * ## Platform
+L386: 
+L387:     * ### Reapit Platform
+L388: 
+L389:       * 【80†Platform overview】
+L390:       * 【81†What's new】
+L391:       * 【23†Sales CRM】
+L392:       * 【25†Letting CRM】
+L393:       * 【33†Bookings】
+L394:       * 【27†Property Management】
+L395:       * 【35†Client Accounts】
+L396:       * 【36†DataWarehouse】
+L397:       * 【31†Integrations】
+L398:     * ### INFRASTRUCTURE
+L399: 
+L400:       * 【82†Technology】
+L401:       * 【83†Security】
+L402:   * ## Solutions
+--------------------------------------------------------------------------------
+Alto: The Last CRM You’ll Ever Need | Alto Software (https://www.altosoftware.co.uk/)
+citeturn38view2 [wordlim: 200] Crawled: today; Content type: text/html; Source: find({"ref_id":"turn18view2","pattern":"appointments"}); Total lines: 445
+No matching text found for "appointments"--------------------------------------------------------------------------------
+Property CRM & ERP for Builders and Brokers | Buildesk (https://buildesk.in/)
+citeturn38view3 [wordlim: 200] Crawled: today; Content type: text/html; Source: find({"ref_id":"turn16view2","pattern":"site visits"}); Total lines: 824
+L141: ## End-to-end real estate management software.
+L142: Designed to manage your business easily.
+L143: 
+L144: Buildesk brings your sales, post-sales, construction and finance teams onto one platform, so nothing falls through the cracks between the first enquiry and the final handover.
+L145: 
+L146: Step 1
+L147: 
+L148: ### Capture leads
+L149: 
+L150: From portals, ads, your website and walk-ins.
+L151: 
+L152: Step 2
+L153: 
+L154: ### Book site visits
+L155: 
+L156: Scheduled, reminded and tracked.
+L157: 
+L158: Step 3
+L159: 
+L160: ### Close bookings
+L161: 
+L162: Inventory updates the moment you sell.
+L163: 
+L164: Step 4
+L434: ### Manage your pre-sales.
+L435: 
+L436: Capture, nurture and convert leads faster with Buildesk's intelligent real estate CRM. Smart lead tracking, automated follow-ups and performance analytics simplify your entire sales journey.
+L437: 
+L438:   * Leads from every source in one pipeline
+L439:   * Automated follow-ups and reminders
+L440:   * Real-time performance analytics
+L441: 【1†Learn more →】
+L442: 
+L443: ＋
+L444: 
+L445: 12 new leadsSince this morning
+L446: 
+L447: Pre-Sales · Analytics
+L448: 
+L449: This monthLead performance
+L450: 
+L451: ▲ 18% conversions
+L452: 
+L453: New leads1,284▲ 12%
+L454: 
+L455: Site visits342▲ 8%
+L456: Bookings58▲ 15%
+L457: 
+L458: Leads vs site visits Leads Visits
+L459: 
+L460: Week 4412 leads
+L461: 
+L462: Wk 1 Wk 2 Wk 3 Wk 4
+L463: 
+L464: Lead funnel
+L465: 
+L466: New 1,284
+L467: 
+L468: Contacted 962
+L469: 
+L470: Site visit 342
+L471: 
+L472: Booked 58
+L473: 
+L474: 02 · Channel Partners
+L475: ### Empower your channel partners.
+L476: 
+L477: Give your channel partners the tools to drive more sales. A dedicated mobile app lets them register leads, book site visits, track commissions and stay in sync with your team.
+L478: 
+L479:   * Lead registration from the CP app
+L480:   * Site visits booked in a tap
+L481:   * Transparent commission tracking
+L482: 【4†Learn more →】
+L483: 
+L484: ₹
+L485: 
+L486: Commission releasedPartner · Unit 0907
+L487: 
+L488: Channel Partners
+L489: 
+L490: This quarterPartner leaderboard
+L491: 
+L492: 42 active partners
+L493: 
+L494: Bookings by partner
+L495: 
+L496: Skyline Realty 18
+L497: 
+L498: Prime Homes 14
+L499: Urban Nest 11
+L500: 
+L501: Key Advisors 8
+L502: 
+L503: Metro Brokers 6
+L504: 
+L505: Leads registered
+L506: 
+L507: Jan Mar May Jul
+L508: 
+L509: 03 · Post-Sales
+L510: ### Simplify your post-sales.
+L511: 
+L512: Streamline everything after the booking with automated agreements, payment tracking, demand letters and handover workflows, for a smooth and transparent customer experience.
+L513: 
+L514:   * Demand letters and receipts, automated
+L515:   * Live collection tracking for every unit
+L516:   * Agreement to handover in one flow
+L517: 【7†Learn more →】
+L518: 
+L519: ✓
+L520: 
+L521: Payment receivedUnit 1204 · Demand 3
+L522: 
+L523: Post-Sales · Collections
+L524: 
+L525: Tower A & BDemand vs collection
+L526: 
+L527: 92% collected on time
+L667: Buildesk is a real estate CRM for India and an end-to-end proptech solution for brokers, consultants, builders and property managers. It brings your sales pipeline, bookings, payments and the entire customer lifecycle into one centralized system.
+L668: 
+L669: 02 Who is Buildesk built for?
+L670: 
+L671: Builders and developers, brokers and channel partners, mandate and sole-selling firms, consultants, property managers and real estate marketing agencies all use Buildesk to run their business from one place.
+L672: 03 Is Buildesk made for the Indian real estate market?
+L673: 
+L674: Yes. Buildesk is built specifically for the Indian real estate market and is trusted by 750+ real estate businesses across India.
+L675: 
+L676: 04 What products are part of the Buildesk platform?
+L677: 
+L678: The platform includes Buildesk CRM and ERP, Post Sales, the Customer App, the Channel Partner App, Construction and Project Management, Procurement, Snagdesk, Call Log Sync and the SIM-based Auto-Dialer, all working together.
+L679: 
+L680: 05 How does Buildesk help my business grow?
+L681: Buildesk helps you improve profits with data-driven decisions, optimise workflows that boost efficiency by 25% across departments, avoid risky projects and streamline your day-to-day operations.
+L682: 
+L683: 01 How does Buildesk manage my leads?
+L684: 
+L685: Leads from property portals, ads, your website and walk-ins land in one pipeline. They can be assigned instantly, followed up automatically and tracked from the first call to the final booking.
+L686: 
+L687: 02 Can I track site visits in Buildesk?
+L688: Yes. Site visits are scheduled, reminded and tracked against each lead, so your team always knows who is visiting, when, and what happens next.
+L689: 
+L690: 03 How do channel partners work with Buildesk?
+L691: 
+L692: Channel partners get a dedicated mobile app to register leads, book site visits and track their commissions, all in sync with your sales team.
+L693: 
+L694: 04 Does Buildesk sync calls with the CRM?
+L695: Yes. Call Log Sync records every call to the CRM automatically, and the SIM-based Auto-Dialer lets your team dial leads straight from their own SIM.
+L696: 
+L697: 05 Can I see sales performance in real time?
+L698: 
+L699: Yes. Live dashboards and analytics show leads, site visits, bookings and collections, so you can spot what is working and act quickly.
+L700: 
+L701: 01 What does Buildesk Post Sales cover?
+L702: It covers everything after the booking: agreements, payment tracking, demand letters, receipts and handover, for a smooth and transparent experience.
+L703: 
+L704: 02 Can demand letters and receipts be automated?
+L705: 
+L706: Yes. Demands and receipts are generated automatically against each unit, and collections are tracked live, so nothing is missed.
+L707: 
+L708: 03 What is the Buildesk Customer App?
+L709: 
+L710: It is a mobile app for your homebuyers, giving them 24/7 access to their payments, documents, construction updates and support.
+L711: 04 Can buyers see construction progress?
+L712: 
+L713: Yes. Construction updates are shared with buyers through the Customer App, while your team tracks milestones, DPRs and site progress in real time.
+L714: 
+L715: 05 Does Buildesk handle construction and procurement too?
+L716: 
+L717: Yes. Construction and Project Management, Procurement and Snagdesk sit on the same platform, from purchase orders and materials to logging snags before handover.
+L718: 
+L719: 01 What does Buildesk integrate with?
+L720: Buildesk connects your lead sources, such as property portals, ads and your website, and your communication channels, such as WhatsApp, email, SMS and calls, so everything flows into one place.
+L721: 
+L722: 02 Can I manage multiple projects in Buildesk?
+L723: 
+L724: Yes. Builders can take control of multiple projects with full visibility into every stage of the business, across every project.
+L725: 
+L726: 03 Is Buildesk web-based or a mobile app?
+L727: Both. Buildesk is web-based software for your teams, with mobile apps for channel partners, customers and walk-in reception.
+L728: 
+L729: 04 How much does Buildesk cost?
+L730: 
+L731: Pricing depends on your business, projects and team size. Book a free demo and our team will share a plan that fits your needs.
+L732: 
+L733: 05 How do I get started with Buildesk?
+L734: 
+L735: Book a free demo. Our team will walk you through Buildesk on your own projects and help you get set up.
+L736: 
+L737: Can Buildesk handle all our projects?
+L738: 
+L739: Still have questions?
+L740: Our team will walk you through Buildesk on your own projects.
+L741: 
+L742: 【8†Talk to our team】
+L743: 
+L744: 【24†Image: home】
+L745: 
+L746: Buildesk is an all-in-one real estate automation platform that streamlines sales, site visits, bookings, and post-sales processes—boosting efficiency and visibility across your business.
+L747: ## Products
+L748: 
+L749: 【25†CRM For Developers】
+L750: 【1†CRM For Channel Partner】
+L751: 【4†Channel Partner App】
+L752: 【26†Post Sales】
+L753: 【10†Reception App】
+L754: 【13†Call Log Sync】
+L755: 【14†Sim Based Auto Dialer】
+L756: 【5†Mandate & Sole Sellers】
+L757: 【11†Procurement Management】
+L758: 
+L759: ## Buildesk CRM & ERP
+L760: 
+L761: 【15†About Us】
+L762: 【2†ERP Real Estate】
+L763: 【1†CRM Real Estate】
+L764: 【27†Privacy Policy】
+L765: ## Office Address
+L766: 
+L767: HQ – Navi Mumbai
+L768: 
+L769: Akshar Business Park, Z1-89, Sector 25, Turbhe, Navi Mumbai, Maharashtra, 400703
+L770: 
+L771: Delhi / NCR
+L772: 
+L773: Office No.330, Tower-3, Techzone 4, Greater Noida, 201009
+L774: 
+L775: Bengaluru
+L776: 
+L777: 2nd Floor, 80 Feet Road, Barleyz Junction, Bengaluru, 560095
+L778: 
+L779: Copyright © & Powered by Cravingcode Technologies Pvt Ltd
+L780: 
+L781: Increase Your Sales With Us!!
+L782: 
+L783: [Input: Full Name]
+L784: 
+L785: [Input: Mobile Number]
+L786: 
+L787: [Input: Your City]
+L788: 
+L789: [Select]
+L790: 
+L791: [Button: Book a Free Demo]
+L792: 
+L793: [Button: X ]
+

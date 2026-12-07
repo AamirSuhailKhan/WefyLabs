@@ -1,0 +1,11 @@
+# One permissioned first-market experiment
+
+**Nateeja:** first 50 account slots are selection criteria, not invented companies/leads. India, one founder-reachable city, one CP brokerage workflow; founder access still UNKNOWN. No outreach sent. [50-account design](first50_account_design.csv), [channels](GTM_channel_hypotheses.csv), [sales materials](sales_materials.md), [pilot terms](pilot_agreement_outline.md), [15 graded pitches](positioning_pack.csv).
+
+First channel hypothesis: permissioned warm owner introductions, then association-approved research and one integrator referral trial. Actual CAC, quality and decision cycle unmeasured. Track founder labor and refusals; no cold WhatsApp, scraping, spoofing or fabricated contacts. A lawful cold email option needs actual local/channel assessment, not a generic B2B exemption.
+
+Weekly founder dashboard: decision-maker conversations, observed recent workflows, qualified written offers, actual paid deposits, activated cohorts, first independently verified value, teams repeating weekly, support hours, accepted renewal decision, actual cash received, CAC and contribution. A “conversation” is not SQL by itself; define budget/problem/authority/permission qualification. Visitors/downloads are secondary. Case studies require customer permission, baseline/denominator/evidence, missingness and explicit leading-vs-cash distinctions.
+
+Brand/website should explain one scoped job, show labelled synthetic workflow and honest current readiness, pricing cap and export/stop. Search-intent content can document visit-follow-up evidence, not invented local dominance. No polished animation project before deposits and safety. Buyer/investor messaging differs; current audit defects are not a public guarantee of security.
+
+Partner trial proposed: one authorized CRM implementer, three permissioned introductions, explicit fee only on paid activated/retained accounts, no exclusivity, customer owns source records and access; referral share/setup labor/support/tax in COGS before agreement. Percentage/contract not yet fixed. Never authorize reseller arbitrary sends or source use. Founder owns escalation, training and scope; stop if support destroys contribution. A partner management platform is not needed for one test.

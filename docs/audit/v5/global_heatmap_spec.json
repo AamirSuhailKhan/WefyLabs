@@ -1,0 +1,8 @@
+{
+  "status": "SPECIFICATION_ONLY",
+  "join_key": "ISO alpha2",
+  "coverage_field": "country_directory.coverage",
+  "value_field": null,
+  "unknown_color": "#9ca3af",
+  "rule": "No opportunity/market-size colors until comparable denominators, rights and WTP exist; coverage is not market attractiveness"
+}

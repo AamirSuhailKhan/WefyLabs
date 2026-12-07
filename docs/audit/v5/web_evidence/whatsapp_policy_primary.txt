@@ -1,0 +1,243 @@
+Business Policy | WhatsApp for Business (https://business.whatsapp.com/policy ; rewritten summary of https://whatsappbusiness.com/policy/)
+citeturn7view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://business.whatsapp.com/policy","lineno":null}); Redirected to URL: https://whatsappbusiness.com/policy/; Total lines: 455
+L0: 【0†Image: Meta】
+L1: 
+L2:   * Products
+L3: 
+L4: Products
+L5: ## Products
+L6: 
+L7: Business Platform
+L8: 
+L9: Business Platform
+L10: 
+L11: Business Platform
+L12: 
+L13: * * *
+L14: 
+L15:     * 【1†Overview】
+L16:     * 【2†Features】
+L17:     * 【3†Pricing】
+L18:     * 【4†WhatsApp Flows】
+L19: 
+L20: Message categories:
+L21: 
+L22: Message categories: Message categories:
+L23:     * 【5†Marketing messages】
+L24:     * 【6†Authentication messages】
+L25:     * 【7†Utility messages】
+L26:     * 【8†Service messages】
+L27: 
+L28: Business App
+L29: 
+L30: Business App
+L31: 
+L32: Business App
+L33: 
+L34: * * *
+L35: 
+L36:     * 【9†Overview】
+L37:     * 【10†Features】
+L38:     * 【11†How to get started】
+L39:     * 【12†Meta Business Agent】
+L40:     * 【13†Meta One】
+L41: Ads that click to WhatsApp
+L42: 
+L43: Ads that click to WhatsApp
+L44: 
+L45: Ads that click to WhatsApp
+L46: 
+L47: * * *
+L48: 
+L49:     * 【14†Overview】
+L50:     * 【15†How to create an ad】
+L51:     * 【16†Ads in Status and Channels】
+L52: 
+L53:   * Resources
+L54: 
+L55: Resources
+L56: ## Resources
+L57: 
+L58:     * 【17†Resource Library】
+L59:     * 【18†Blog】
+L60:     * 【19†Success Stories】
+L61:     * 【20†FAQs】
+L62: 
+L63:   * Developers
+L64: 
+L65: Developers
+L66: 
+L67: ## Developers
+L68: 
+L69: Platform
+L70: 
+L71: Platform
+L72: 
+L73: Platform
+L74: 
+L75: * * *
+L76: 
+L77:     * 【21†Developer Hub】
+L78:     * 【22†Get Started†developers.facebook.com】
+L79: 
+L80: Developer Links
+L81: 
+L82: Developer Links
+L83: 
+L84: Developer Links
+L85: 
+L86: * * *
+L87: 
+L88:     * 【23†Community†developers.facebook.com】
+L89:     * 【24†Developer Support†developers.facebook.com】
+L90:     * 【25†API Status†status.fb.com】
+L91: 
+L92:   * Partners
+L93: 
+L94: Partners
+L95: ## Partners
+L96: 
+L97:     * 【26†Become a Partner】
+L98:     * 【27†Find a Partner†business.facebook.com】
+L99: 
+L100: 【28†Get started】
+L101: 
+L102: 【9†Download app】
+L103: 
+L104: # WhatsApp Business Messaging Policy
+L105: 
+L106: Last updated: September 23, 2026
+L107: ## Overview
+L108: 
+L109: WhatsApp for Business, enables rich, conversational experiences between businesses and WhatsApp users. Creating valuable experiences for users relies on the compliance of businesses with the WhatsApp Business Messaging Policy below. By using our products, businesses agree to this WhatsApp Business Messaging Policy, the 【29†WhatsApp Messaging Guidelines†www.whatsapp.com】, the 【30†WhatsApp Brand Guidelines†www.meta.com】, and the 【31†WhatsApp Intellectual Property Policy†www.whatsapp.com】.
+L110: This WhatsApp Business Messaging Policy defines what is and isn’t allowed when using WhatsApp for Business. If content or actions violate our terms or policies, we may limit or remove your access to our services.
+L111: 
+L112: This policy, along with the policies and guidelines referenced above, govern your use of the WhatsApp for Business services including those listed below:
+L113:   * 【32†The WhatsApp Business App】
+L114:   * 【33†The WhatsApp Business Platform】
+L115:   * Other WhatsApp for Business offerings or features that we may provide to you in the future.
+L116: ### 1. Create a Quality Experience
+L117:   * Follow any guidelines and instructions in 【34†technical and product documentation†developers.facebook.com】.
+L118:   * Maintain a WhatsApp Business profile with customer support contact information and one or more of the following: email address, website address, and/or telephone number. Keep all information accurate and up-to-date. You must not impersonate another business or otherwise mislead customers as to the nature of your business.
+L119:   * Do not impersonate another business or otherwise mislead customers as to the nature of your business.
+L120:     * You may not use WhatsApp for Business to impersonate another business or entity, misrepresent your affiliation with a business or entity or otherwise mislead customers as to the nature of your business or activity on our products.
+L121: We may consider your account to be violating this Business Messaging Policy, the 【29†WhatsApp Messaging Guidelines†www.whatsapp.com】, our 【35†terms of service†www.whatsapp.com】 if you pretend to take on someone else’s name, brand, or speak in the voice of another business or entity without permission.
+L122:   * You may only contact people on WhatsApp if: (a) they have given you their mobile phone number or username; and (b) you have received opt-in permission from the recipient confirming that they wish to receive subsequent messages or calls from you.
+L123:     * You are solely responsible for determining the method of opt-in, that you have obtained opt-in in a manner that complies with laws applicable to your communications, and that you have otherwise provided notices and obtained permissions that are required under applicable law. To help ensure a strong user experience, review the best practices suggested 【36†below】.
+L124:   * You must respect all requests (either on or off WhatsApp) by a person to block, discontinue, or otherwise opt out of communications from you via WhatsApp, including removing that person from your contacts list. Do not confuse, deceive, defraud, mislead, spam, or surprise people with your communications.
+L125:   * If you believe a WhatsApp account is infringing your intellectual property rights, please 【31†consult this page†www.whatsapp.com】.
+L126: ### 2. WhatsApp Business Platform Specific Terms
+L127:   * You may only initiate conversations using an approved Message Template (as defined in our 【37†documentation†developers.facebook.com】). Any Message Template must comply with our terms and these policies, and only be used for its designated purpose. We have the right to review, approve, pause and reject any Message Template at any time.
+L128:   * You may reply to a user message without use of a Message Template as long as it’s within the 24-hour 【38†customer service window†developers.facebook.com】, which opens and resets with each user message. Outside the 24-hour customer service window, you may only send messages via approved Message Templates.
+L129:   * Messages are priced according to our 【37†pricing policy†developers.facebook.com】.
+L130:   * You may use automation when responding during the 24-hour window, but must also have available prompt, clear, and direct escalation paths. These escalation paths include:
+L131:     * In-Chat Human Agent transfer
+L132:     * Phone number
+L133:     * Email
+L134:     * Web support (on the business website)
+L135:     * In-store visits (ex: visit retail store, bank branch), or
+L136:     * Support form
+L137: ### 3. Protect Data and Comply with Law
+L138:   * You are responsible for and must secure all necessary notices, permissions, and consents to collect, use, and share people’s content and information, including maintaining a published privacy policy, and otherwise complying with applicable law.
+L139:   * Don’t use any data obtained from us about a person you message within WhatsApp, other than the content of message threads, for any purpose other than as reasonably necessary to support messaging with that person.
+L140:   * Don’t share or ask people to share full length individual payment card numbers, financial account numbers, personal ID card numbers, or other sensitive identifiers.
+L141:   * Don’t use WhatsApp for telemedicine or to send or request any health related information, if applicable regulations prohibit distribution of such information to systems that do not meet heightened requirements to handle health related information.
+L142:   * You must ensure – through technical and organizational measures – that messages are gated per legal age, geographic requirements, and comply with all applicable local laws, required or established industry codes, guidelines, licenses, age, privacy and safety country and regulatory requirements.
+L143:   * You may not forward or otherwise share information from a customer chat with any other customer.
+L144: ### 4. Prohibited Organizations and Restrictions on Use
+L145:   * We prohibit organizations and/or individuals who have been deemed to be engaged in terrorist or organized criminal activity from using WhatsApp for Business.
+L146:   * We prohibit the use of WhatsApp for Business to facilitate or organize criminal activity, including exploiting or causing physical, financial, or other harm to people, businesses, or animals.
+L147:   * We prohibit the use of WhatsApp for Business for operating, buying, selling, promoting, or otherwise facilitating the exchange of illegal products or services.
+L148:   * We prohibit use of WhatsApp for Business for buying, selling, promoting, or otherwise facilitating the exchange of certain regulated or restricted goods and services listed below, as determined in our sole discretion. Please refer to Section 5 【39†Further Guidance on Regulated Verticals】 for limited exceptions, subject to specific requirements, for promoting specific regulated or restricted goods and services (“Regulated Verticals”).
+L149:     * Firearms
+L150:     * Alcohol and tobacco
+L151:     * Drugs, whether prescription, recreational, or otherwise
+L152:     * Medical and healthcare products
+L153:     * Endangered species (wildlife and plants)
+L154:     * Live non-endangered animals excluding livestock
+L155:     * Hazardous goods and materials
+L156:     * Real, virtual, or fake currency, including ICOs and binary options
+L157:     * Body parts or fluids
+L158:     * Business models, goods, items, or services that we determine may be or are fraudulent, misleading, offensive, or deceptive, or may be or are exploitative, inappropriate, or exert undue pressure on targeted groups
+L159:     * Real Money Gambling and Gaming (Online Gambling and Gaming is a subset of Real Money Gambling and Gaming. See Section 5 and Section 6 for limited exceptions.)
+L160:     * Adult products and services
+L161:     * Dating services
+L162:     * Multi-level marketing
+L163:     * Payday loans, paycheck advances, peer-to-peer lending, debt collection, and bail bonds
+L164: These prohibitions apply irrespective of the global or local licenses, registrations, or other approvals your business may hold.
+L165:   * Organizations must not wrongfully discriminate or suggest a preference for or against people because of a personal characteristic, included but not limited to, race, ethnicity, color, national origin, citizenship, religion, age, sex, sexual orientation, gender identity, family status, marital status, disability, or medical or genetic condition. Organizations must comply with all applicable laws prohibiting discrimination.
+L166:   * Messages must not contain offensive content, for example sexually explicit materials or nudity, determined at our sole discretion.
+L167:   * Organizations that primarily publish news content must be registered as a 【40†News Page†www.facebook.com】 through Facebook.
+L168:   * If you use Catalogs, or provide any other commerce experiences to sell or otherwise facilitate the exchange of goods or services prohibited by the 【41†Meta Commerce Policy†www.facebook.com】, then we may prohibit you from using some or all of WhatsApp for Business.
+L169: ### 5. Further Guidance on Regulated Verticals
+L170: 
+--------------------------------------------------------------------------------
+Guidelines on transparency obligations for providers and deployers of certain AI systems | Shaping Europe’s digital future (https://digital-strategy.ec.europa.eu/en/policies/guidelines-ai-transparency-obligations)
+citeturn7view1 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://digital-strategy.ec.europa.eu/en/policies/guidelines-ai-transparency-obligations","lineno":null}); Total lines: 66
+L0: Search[Input]
+L1: 
+L2: Search
+L3: # Guidelines on transparency obligations for providers and deployers of certain AI systems
+L4: 
+L5: These guidelines help providers and deployers of AI systems and competent authorities in ensuring compliance with the transparency obligations under Article 50 of the AI Act.
+L6: The guidelines clarify these obligations, providing legal certainty about the scope and complementing the 【0†Code of Practice on Transparency of AI-generated Content】. The guidelines were developed with input provided by Member States, the AI Board and other stakeholders through a public consultation.
+L7: 
+L8: 【1†Download the Guidelines on transparency obligations for providers and deployers of AI systems】
+L9: ## Transparency obligations for AI providers and deployers
+L10: 
+L11: The rapid development of generative and interactive AI systems is making it increasingly difficult to distinguish AI interactions and AI-generated content from human-created and authentic content. Individuals are also increasingly being exposed to emotion recognition and biometric categorisation without their knowledge. This is raising new risks of misinformation and manipulation at scale, fraud, impersonation, and consumer deception.
+L12: 【2†Article 50 of the AI Act†ai-act-service-desk.ec.europa.eu】 applies from 2 August 2026. It sets out transparency obligations for providers and deployers of certain AI systems, including generative and interactive AI systems and deepfakes.
+L13: 
+L14: Providers must:
+L15: 
+L16:   * Design AI systems in a way that ensures individuals are explicitly informed whenever they interact with an AI system directly
+L17:   * Add machine-readable marks to enable the detection of AI-generated or manipulated content
+L18: Deployers of AI systems must inform individuals when they are exposed to:
+L19: 
+L20:   * Emotion recognition and biometric categorisation tools
+L21:   * Deepfakes
+L22:   * Text publications on matters of public interest without human review or editorial control
+L23: These obligations are intended to foster trust and integrity in the information ecosystem. People should know when they are interacting with AI or exposed to AI-generated content. This will help them make informed decisions, calibrate their trust and reliance on AI and avoid mis information or deception.
+L24: The 【3†National market surveillance authorities】, the 【4†AI Office】 (for systems under its supervision), and the 【5†European Data Protection Supervisor†www.edps.europa.eu】 (when EU institutions are providers/deployers) are responsible for enforcing these rules.
+L25: ## Content of the guidelines
+L26: The guidelines clarify the notion of ‘providers and deployers of AI systems’ setting clear expectations regarding which transparency obligations apply to each stakeholder along the value chain. They provide definitions of certain concepts and outline exemptions and diverse, practical examples of what is in and out of scope.
+L27: These include definitions of directly interactive AI systems, synthetic content, deepfakes, AI-generated text on matters of public interest and examples of exceptions, such as standard editing.
+L28: The guidelines also explain how compliance with the transparency obligations of the AI Act may be demonstrated, including through adherence to the 【0†Code of Practice on Transparency of AI-generated Content】. Providers and deployers of generative AI systems that decide not to adhere to the code will have to demonstrate compliance with obligations for marking and labelling of AI-generated content through alternative equivalently adequate means. For the other transparency obligations (e.g.
+L29: regarding AI systems interacting with individuals), providers and deployers can determine adequate measures themselves, while taking into account the guidelines.
+L30: #### Quick Links
+L31: 
+L32: 【6†Quick Facts: Transparency rules for AI systems】
+L33: 
+L34: 【7†Questions & answers - Transparency obligations under Article 50 of the AI Act】
+L35: 
+L36: 【0†Code of Practice on Transparency of AI-generated Content】
+L37: 
+L38: 【8†Questions & answers - Signing code of on Transparency of AI-generated Content】
+L39: 
+L40: 【9†Code of Practice on General-Purpose AI (GPAI)】
+L41: ##### Last update
+L42: 
+L43: 6 August 2026
+L44: 
+L45: 【10†Print as PDF】
+L46: 
+L47: 【11†Shaping Europe’s digital future】
+L48: 
+L49: This site is managed by:
+L50: Directorate-General for Communications Networks, Content and Technology
+L51: 
+L52: About us
+L53: 
+L54:   * 【12†Privacy statement】
+L55:   * 【13†Copyright notice】
+L56:   * 【14†About Directorate-General CONNECT†ec.europa.eu】
+L57:   * 【15†Language Policy】
+L58: 
+L59:   * 【16†Contact us†commission.europa.eu】
+L60:   * 【17†Report an IT vulnerability†commission.europa.eu】
+L61:   * 【18†Languages on our websites†commission.europa.eu】
+L62:   * 【19†Cookies†commission.europa.eu】
+L63:   * 【20†Privacy policy†commission.europa.eu】
+L64:   * 【21†Legal notice†commission.europa.eu】
+L65:   * 【22†Accessibility】
+

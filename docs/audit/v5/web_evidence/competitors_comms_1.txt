@@ -1,0 +1,432 @@
+Wati Pricing | WhatsApp Business API (https://www.wati.io/pricing/)
+citeturn20view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://www.wati.io/pricing/","lineno":null}); Total lines: 367
+L0: 【0†iframe†www.googletagmanager.com】
+L1: 
+L2: 【1†Help Center†support.wati.io】
+L3: 
+L4: 【2†Partners】
+L5: 
+L6: 【2†Partner with Us】【3†Value Added Reseller Partner】【4†Tech Partner】【5†Become an Affiliate】
+L7: 
+L8: English
+L9: 
+L10: 【6†English】【7†Português】【8†Español】【9†Bahasa Indonesia】【10†繁體中文】【11†简体中文】【12†عربي】
+L11: 
+L12: 【13†Log in†live.wati.io】
+L13: 
+L14: 【14†Solutions】
+L15: ###### By team
+L16: 
+L17: 【15†Wati for Marketing Acquire and engage leads, personalise campaigns at scale】【16†Wati for Sales Nurture leads, build pipeline and close deals】【17†Wati for Support AI-powered query resolution and automation】
+L18: 
+L19: ###### By industry
+L20: 
+L21: 【18†eLearning】【19†E-commerce】【20†Marketing agencies】【21†Healthcare】
+L22: 
+L23: Customer stories See how teams like yours grow on Wati
+L24: 
+L25: 【22†Vedantu】【23†Habuild】【24†Pro Mujer】【25†Bowaba】【26†Blacklyf】【27†ENI Networks】
+L26: 
+L27: 【28†All customer stories →】
+L28: 
+L29: 【29†Product】
+L30: ###### Capture leads
+L31: 
+L32: 【30†Click to WhatsApp ads】【31†Instagram automation】【32†TikTok DMs and ads New】【33†WhatsApp chat button】
+L33: 
+L34: ###### Convert and sell
+L35: 
+L36: 【34†Wati AI】【35†No-code chatbot】【36†WhatsApp automation】【37†WhatsApp broadcast】【38†WhatsApp catalog】
+L37: 
+L38: ###### Serve and retain
+L39: 
+L40: 【39†Team inbox】【40†AI support agent】【41†WhatsApp calling】【42†Custom notifications】
+L41: ###### Scale with Wati
+L42: 
+L43: 【43†WhatsApp Business API】【44†WhatsApp Coexistence】【45†Integrations library】【46†API and MCP for developers】
+L44: 
+L45: 【47†Channels】
+L46: 
+L47: 【47†All channels】
+L48: 
+L49: 【48†Integrations】
+L50: 
+L51: 【49†Woo】【45†+ more】
+L52: 
+L53: 【50†Astra】
+L54: 
+L55: 【51†Resources】
+L56: 
+L57: ###### Learn
+L58: 
+L59: 【52†Blog】【53†Watipedia】【54†Wati Academy】【55†Chatbot library】【56†WhatsApp templates】
+L60: 
+L61: ###### Free tools
+L62: 
+L63: No sign-up needed
+L64: 
+L65: 【57†WhatsApp link generator】【58†WhatsApp QR code】【33†WhatsApp chat button】
+L66: 
+L67: 【59†API pricing calculator】【60†Broadcast score calculator】
+L68: ###### Customers
+L69: 
+L70: 【28†Customer stories】【61†Wati vs AiSensy】【62†Wati vs Interakt】
+L71: 
+L72: [Button: API]
+L73: ###### Build with Wati
+L74: 
+L75: 【46†API Hub →】
+L76: 
+L77: 【63†WhatsApp API Send and receive via API】【64†WhatsApp Messaging Send messages from your code】【65†WhatsApp Broadcast Message many contacts at once】【66†WhatsApp Chatbot API Run chatbots through the API】【67†WhatsApp Webhooks Real-time message events】
+L78: 【68†MCP Server New Connect AI tools to Wati】【69†Instagram API Handle DMs and comments】【70†WhatsApp Flows Collect details in chat】【71†WhatsApp Calling Add voice calls to your app】【72†WhatsApp Groups API Manage groups from code】
+L79: 
+L80: For developers
+L81: 
+L82:     curl -X POST \
+L83:       "$WATI_API/api/v1/sendSessionMessage/{waId}?messageText=Your%20order%20has%20shipped" \
+L84:       -H "Authorization: Bearer $TOKEN"
+--------------------------------------------------------------------------------
+WhatsApp Business API Pricing | Best WhatsApp Solution Provider | Interakt Pricing (https://www.interakt.shop/pricing ; rewritten summary of https://www.interakt.shop/pricing/)
+citeturn20view1 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://www.interakt.shop/pricing","lineno":null}); Redirected to URL: https://www.interakt.shop/pricing/; Total lines: 1814
+L0: 【0†iframe†www.googletagmanager.com】
+L1: 
+L2: 【1†Introducing Shopify Voice AI Agent.】 【1†Learn More】
+L3: 
+L4: 【1†Introducing Shopify Voice AI Agent Learn More →】
+L5: 
+L6:   * Products
+L7: 
+L8: Close Products Open Products
+L9: 
+L10:     * 【2†SOLO Your AI Business Team】
+L11: 
+L12:     * 【3†AI Agents Conversational AI for WhatsApp】
+L13: 
+L14:     * 【4†Marketing Hub Your Ultimate Campaign Suite】
+L15: 
+L16:     * 【5†Support Hub All-in-One Customer Platform】
+L17: 
+L18:     * 【6†Sales CRM Boost Sales with WhatsApp CRM】
+L19: 
+L20:     * 【7†MyCallGenie Your AI Call Receptionist】
+L21: 
+L22:   * Solutions
+L23: Close Solutions Open Solutions
+L24: 
+L25: By Channels
+L26: 
+L27: 【8†Image】
+L28: 
+L29: WhatsApp
+L30: 
+L31: 【9†Image】
+L32: 
+L33: Instagram
+L34: 
+L35: 【10†Image】
+L36: 
+L37: RCS
+L38: 
+L39: 【11†Image】
+L40: 
+L41: Voice New
+L42: 
+L43: 【12†WhatsApp Voice Calling New】 【13†No Code Chatbot Builder】 【14†WhatsApp Business API】 【15†WhatsApp Forms】 【16†Click to WhatsApp Ads】 【17†WhatsApp Marketing】 【18†WhatsApp Automation】 【6†WhatsApp CRM】 【19†WhatsApp Commerce】 【20†WhatsApp Chat Widget】 【21†WhatsApp Notification Library】
+L44: 
+L45: 【22†Instagram Automation】
+L46: 
+L47: 【23†RCS Campaigns】 【24†Rich Messaging】
+L48: 
+L49: 【7†MyCallGenie】
+L50: 
+L51: By Industry
+L52: 【25†B2B Sales】 【26†Travel and Tourism】 【27†Restaurants & Food Business】 【28†Spas and Salons】 【29†Health & Wellness Brands】 【30†Beauty & Cosmetics Brands】 【31†Edutech】 【32†Automotive Industry】 【33†Home Decor & Furnishing】 【34†Marketing Agency】 【35†Real Estate】 【36†Freelancer & Consultant Sales】 【37†Banking & Finance】
+L53: 
+L54: 【38†Image】
+L55: 
+L56:   * 【39†Integrations】
+L57: 
+L58:   * 【40†Pricing】
+L59: 
+L60:   * 【41†Partnerships】
+L61: 
+L62:   * Resources
+L63: 
+L64: Close Resources Open Resources
+L65: 
+L66:     * 【42†Blogs】
+L67: 
+L68:     * 【43†Case Studies】
+L69:     * 【44†Resource Center】
+L70: 
+L71:     * 【45†FAQs】
+L72: 
+L73: 【46†Demo】
+L74: 
+L75: 【47†Login†app.interakt.ai】
+L76: 
+L77: 【48†Start Free Trial】
+L78: 
+L79:   * Products
+L80: 
+L81: Close Products Open Products
+L82: 
+L83:     * 【2†SOLO Your AI Business Team】
+L84: 
+L85:     * 【3†AI Agents Conversational AI for WhatsApp】
+L86: 
+L87:     * 【4†Marketing Hub Your Ultimate Campaign Suite】
+L88: 
+L89:     * 【5†Support Hub All-in-One Customer Platform】
+L90: 
+L91:     * 【6†Sales CRM Boost Sales with WhatsApp CRM】
+L92: 
+L93:     * 【7†MyCallGenie Your AI Call Receptionist】
+L94: 
+L95:   * Solutions
+L96: 
+L97: Close Solutions Open Solutions
+L98: 
+L99: By Channels
+L100: 【8†Image】
+L101: 
+L102: WhatsApp
+L103: 
+L104: 【12†WhatsApp Voice Calling New】 【13†No Code Chatbot Builder】 【14†WhatsApp Business API】 【15†WhatsApp Forms】 【16†Click to WhatsApp Ads】 【17†WhatsApp Marketing】 【18†WhatsApp Automation】 【6†WhatsApp CRM】 【19†WhatsApp Commerce】 【20†WhatsApp Chat Widget】 【21†WhatsApp Notification Library】
+L105: 
+L106: 【9†Image】
+L107: 
+L108: Instagram
+L109: 
+L110: 【22†Instagram Automation】
+L111: 
+L112: 【10†Image】
+L113: 
+L114: RCS
+L115: 
+L116: 【23†RCS Campaigns】 【24†Rich Messaging】
+L117: 
+L118: 【11†Image】
+L119: 
+L120: Voice
+L121: 
+L122: New
+L123: 
+L124: 【7†MyCallGenie】
+L125: 
+L126: By Industry
+--------------------------------------------------------------------------------
+WhatsApp Messaging Pricing | Twilio (https://www.twilio.com/en-us/whatsapp/pricing)
+citeturn20view2 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://www.twilio.com/en-us/whatsapp/pricing","lineno":null}); Total lines: 5372
+L0: 【0†iframe†www.googletagmanager.com】
+L1: 
+L2: English
+L3: 
+L4: Support
+L5: 
+L6:   * 【1†Help Center†help.twilio.com】
+L7:   * 【2†Support Plans】
+L8:   * 【3†Partner Solutions】
+L9: 
+L10: Login
+L11: 
+L12: Products
+L13: 
+L14:   * 【4†Twilio Platform】 Next gen
+L15: 
+L16: Built for engagement in the agentic era. Twilio connects communication channels, customer context, and AI on one flexible platform.
+L17: 
+L18: 【5†Conversations】
+L19: 
+L20:   * 【6†Conversation Memory】 New
+L21: 
+L22: Build a persistent memory of customer interactions
+L23: 
+L24:   * 【7†Conversation Orchestrator】 New
+L25: Keep conversations connected across channels
+L26: 
+L27:   * 【8†Conversation Intelligence】
+L28: 
+L29: Extract context from real-time conversations
+L30: 
+L31:   * 【9†Conversation Relay】
+L32: 
+L33: Build advanced voice AI for natural conversations 【10†Try the demo】
+L34: 
+L35:   * 【5†Conversations】
+L36: 
+L37: 【11†Communications】
+L38: 
+L39:   * 【12†Messaging】
+L40: 
+L41:   * 【13†SMS】
+L42: 
+L43:   * 【14†WhatsApp】
+L44: 
+L45:   * 【15†RCS】
+L46: 
+L47:   * 【16†Voice】
+L48: 
+L49:   * 【17†SIP Trunking】
+L50: 
+L51:   * 【18†Email】
+L52: 
+L53:   * 【19†SMTP Service】
+L54: 
+L55:   * 【20†Phone Numbers】
+L56: 
+L57:   * 【21†Toll-free】
+L58: 
+L59:   * 【22†10DLC】
+L60: 
+L61:   * 【23†Short Codes】
+L62:   * 【24†Video API】
+L63: 
+L64:   * 【25†Flex】
+L65: 
+L66:   * 【11†Communications】
+L67: 
+L68: 【26†Authentication】
+L69: 
+L70:   * 【27†Verify】
+L71: 
+L72:   * 【28†Lookup】
+L73: 
+L74:   * 【26†Authentication】
+L75: 
+L76: 【29†Customer Data】
+L77: 
+L78:   * 【30†Connections】
+L79: 
+L80:   * 【31†Warehouses】
+L81: 
+L82:   * 【32†Protocols】
+L83: 
+L84:   * 【33†Unify】
+L85: 
+L86:   * 【34†Engage】
+L87: 
+L88:   * 【35†Audiences】
+L89: 
+L90:   * 【36†Journeys】
+L91: 
+L92:   * 【29†Customer Data】
+L93: 
+L94: 【37†See all products】
+L95: 
+L96: See Twilio’s 【38†latest innovations】 and 【39†integrations】
+L97: 
+L98: Solutions
+L99: 
+L100: Use Cases
+L101: 
+L102:   * 【40†Verification and identity】
+L103: 
+L104:   * 【41†Fraud prevention】
+L105:   * 【42†Alerts and notifications】
+L106: 
+L107:   * 【43†Appointment reminders】
+L108: 
+L109:   * 【44†Lead alerts】
+L110: 
+L111:   * 【45†Mass texting】
+L112: 
+L113:   * 【46†Marketing and promotions】
+L114: 
+L115:   * 【47†SMS marketing】
+L116: 
+L117:   * 【48†Cross-sell and upsell】
+L118: 
+L119:   * 【49†Optimize ad spend】
+L120: 
+L121:   * 【50†Support and sales】
+L122: 
+L123:   * 【51†Voice AI】
+L124: 
+L125:   * 【52†AI agent productivity】 | 【53†Try the demo】
+L126: 
+L127:   * 【54†IVR】
+L128: 
+L129:   * 【55†Contact center】
+L130: 
+L131:   * 【56†Customer data management】
+L132: 
+L133: Teams
+L134: 
+L135:   * 【57†Developers】
+L136: 
+L137:   * 【58†Data Engineering】
+L138: 
+L139:   * 【59†Marketing】
+L140: 
+L141:   * 【60†Product】
+L142:   * 【61†Customer Experience】
+L143: 
+L144: Industry
+L145: 
+L146:   * 【62†Financial services】
+L147: 
+L148:   * 【63†Healthcare】
+L149: 
+L150:   * 【64†Retail】
+L151: 
+L152:   * 【65†Nonprofit】
+L153: 
+L154:   * 【66†Hospitality】
+L155: 
+L156:   * 【67†Public sector】
+L157: 
+L158:   * 【68†Education】
+L159: 
+L160:   * 【69†Tech】
+L161: 
+L162: Company Size
+L163: 
+L164:   * 【70†Enterprise】
+L165: 
+L166:   * 【71†Startup】
+L167: 
+L168: 【72†See all solutions】
+L169: 
+L170: Why Twilio
+L171: 
+L172: Overview
+L173: 
+L174:   * 【73†Why Twilio】
+L175: 
+L176: We help you build amazing experiences with contextual data, the right communication channels, and AI to scale personalization and increase efficiency.
+L177:   * 【74†Customer stories†customers.twilio.com】
+L178: 
+L179: Differentiators
+L180: 
+L181:   * 【4†One platform】
+L182: 
+L183:   * 【75†Privacy and security】
+L184: 
+L185:   * 【76†Built for builders】
+L186: 
+L187:   * 【70†Enterprise scale】
+L188: 
+L189:   * 【11†Extensible by design】
+L190: 
+L191:   * 【29†Real-time customer data】
+L192: 
+L193:   * 【77†Artificial intelligence】
+L194: 
+L195:   * 【78†Infrastructure】
+L196: 
+L197: Company
+L198: 
+L199:   * 【79†About us】
+L200: 
+L201:   * 【80†Values】
+L202: 
+L203:   * 【81†Diversity】
+L204: 
+L205:   * 【82†Careers】
+L206: 
+L207:   * 【83†Twilio.org†www.twilio.org】
+L208: 
+L209:   * 【84†Investor relations†investors.twilio.com】
+L210: 
+

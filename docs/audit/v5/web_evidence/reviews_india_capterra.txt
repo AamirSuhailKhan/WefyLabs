@@ -1,0 +1,362 @@
+Internal Error ()
+citeturn37view0 [wordlim: 200] Source: open({"ref_id":"https://www.capterra.com/p/151826/Sell-Do/reviews/","lineno":null}); 
+Failed to fetch https://www.capterra.com/p/151826/Sell-Do/reviews/: (400) Unsupported content-type: text/markdown--------------------------------------------------------------------------------
+LeadSquared Sales CRM Reviews 2026: Details, Pricing, & Features | G2 (https://www.g2.com/products/leadsquared-sales-crm/reviews)
+citeturn37view1 [wordlim: 200] Crawled: today; Content type: text/html; Source: find({"ref_id":"turn31view2","pattern":"6/4/2026"}); Total lines: 764
+L448: Updated 10/17/2026
+L449: 
+L450: Originally submitted 12/7/2025
+L451: 
+L452: "Flexible Sales CRM for Custom Workflows and Agent-Level Tracking"
+L453: 
+L454: 4/5
+L455: 
+L456: What do you like best about LeadSquared Sales CRM?
+L457: I continue to appreciate the flexibility of LeadSquared Sales CRM, especially the ability to create custom conditions for daily follow-up activities and agent-level tracking. Being able to define specific criteria and store relevant data helps organize sales workflows and monitor team activities more effectively. This adaptability makes it useful for managing changing business requirements. Review collected by and hosted on G2.com.
+L458: 
+L459: What do you dislike about LeadSquared Sales CRM?
+L460: The initial setup and configuration could be more intuitive, particularly for users who are new to the platform. Some features require time to understand before they can be used efficiently. A simpler interface, clearer setup guidance, and easier customization would improve the onboarding experience. Review collected by and hosted on G2.com.
+L461: 
+L462: What problems is LeadSquared Sales CRM solving and how is that benefiting you?
+L463: LeadSquared Sales CRM solves agent daily activity problems. It's adaptable and flexible, allowing me to add conditions for daily tasks and store data. Review collected by and hosted on G2.com.
+L464: 
+L465: Show More
+L466: 
+L467: Validated Reviewer Source: Organic
+L468: 
+L469: 【15†Image: Akash G.】
+L470: 
+L471: AG
+L472: 
+L473: Akash G.
+L474: 
+L475: Co-founder
+L476: 
+L477: Small-Business (50 or fewer emp.)
+L478: 
+L479: 6/4/2026
+L480: 
+L481: "₹1.5 lakhs gone. Zero ethics. Stay far away from LeadSquared."
+L482: 
+L483: 0/5
+L484: 
+L485: What do you like best about LeadSquared Sales CRM?
+L486: The product is capable of doing heavy workflows Review collected by and hosted on G2.com.
+L487: 
+L488: What do you dislike about LeadSquared Sales CRM?
+L489: 
+L490: We paid them ₹1.5 lakhs. Roughly ₹50-60k as implementation fee and the rest for a 6-month license. What we got back was a masterclass in how NOT to run a B2B business.
+L491: The software feels like it was built a decade ago and forgotten. A task that should take one click takes ten. The UI is bloated, the UX is ancient, and every basic action feels like dragging a brick uphill. Want to make a small change to your own flow? You don't get to. You raise an email request. Every. Single. Time.
+L492: Their onboarding team set up our flow, gave us "training," and then disappeared into a ticketing system. The training was unusable. The setup was incomplete. The product was unworkable for our team.
+L493: 
+L494: So we did the fair thing. We asked for a refund of only the unused license period and proactively offered to forfeit the entire implementation fee because their team had put in hours. We weren't trying to squeeze them.
+L495: 
+L496: We were trying to part ways cleanly.
+L497: 
+L498: Their response? A flat no.
+L499: They knew our setup was incomplete. They knew we would never use the product. They knew we were offering them the implementation fee for free. And they still chose to pocket six months of license money for software we will never log into.
+L500: 
+L501: That is not a pricing decision. That is a character decision.
+L502: In B2B, your word is your product. CRM especially once you commit, switching is brutal. You are not just buying software, you are buying a partner. LeadSquared showed us exactly what kind of partner they are the moment money was on the table and good faith was tested.
+L503: 
+L504: Choose a CRM you can trust. LeadSquared is categorically not that.
+L505: 
+L506: I will never recommend them. I will actively warn every founder I meet. Review collected by and hosted on G2.com.
+L507: What problems is LeadSquared Sales CRM solving and how is that benefiting you?
+L508: 
+L509: Nothing Review collected by and hosted on G2.com.
+L510: 
+L511: Show More
+L512: 
+L513: Validated Reviewer Source: Organic
+L514: 
+L515: 【15†Image: Dinesh Reddy V.】
+L516: 
+L517: DV
+L518: 
+L519: Dinesh Reddy V.
+L520: 
+L521: Executive Data analyst
+L522: 
+L523: Mid-Market (51-1000 emp.)
+L524: 
+L525: 3/13/2026
+L526: 
+L527: "LeadSquared Sales CRM: Powerful Lead Automation and Pipeline Visibility"
+L528: 
+L529: 4/5
+L530: 
+L531: What do you like best about LeadSquared Sales CRM?
+--------------------------------------------------------------------------------
+LeadSquared Sales CRM Reviews 2026: Details, Pricing, & Features | G2 (https://www.g2.com/products/leadsquared-sales-crm/reviews)
+citeturn37view2 [wordlim: 200] Crawled: today; Content type: text/html; Source: find({"ref_id":"turn31view2","pattern":"mobile app"}); Total lines: 764
+L8: LeadSquared Sales CRM is our core sales execution product, built to support inside sales, call center, and field sales teams in managing leads, tracking pipeline activity, and closing deals from a single platform. It functions as the central hub that our other modules — marketing, mobile, service — connect into. We cover several areas of the sales process.
+L9: Our lead management handles capturing leads from various sources, qualifying and scoring them automatically, and routing them to the appropriate rep or team based on configurable rules. We give sales reps a "Smart Views" interface intended to show them a prioritized list of just their own tasks and leads, rather than a cluttered general view.
+L10: Our opportunity management lets teams track deals with higher revenue potential separately from standard leads, including mapping multiple opportunities tied to the same account. We've built in communication tools including click-to-call dialing with call logging, and messaging via email, WhatsApp, and SMS, with the ability to send bulk campaigns or automated replies and track engagement on individual messages.
+L11: Our no-code workflow builder lets admins configure sales processes — approvals, follow-up sequences, notifications — without needing developer involvement, and we support multiple concurrent sales processes for organizations running several product lines or teams. For field-based reps, our CRM includes the mobile app functionality we described above (territory management, GPS tracking, beat planning).
+L12: Our reporting and dashboards cover call volume and connect rates, conversation tracking (opens/clicks on emails and messages), revenue by rep or region, and sales closure against targets, with role-based access so different teams see relevant views. We integrate with third-party tools spanning WhatsApp Business API, analytics platforms, telephony providers, payment gateways, and meeting schedulers.
+L13: We typically price this product on a per-user, per-month basis, and we publish a separate pricing page for specific tiers. We market this product broadly across industries including education, financial services, healthcare, real estate, and automotive, and cite customers from various NBFCs and educational institutions in our case studies.
+L14: * * *
+L15: 
+L16: Seller
+L17: 
+L18: 【1†LeadSquared】
+L19: 
+L20: Discussions
+L21: 
+L22: 【2†LeadSquared Sales CRM Community】
+L23: 
+L24: Languages Supported
+L25: 
+L26: English, Hindi, Indonesian, Portuguese, Spanish, Vietnamese
+L27: 
+L28: Solution Type
+L29: 
+L30: All-in-One
+L31: 
+L32: Overview by
+L33: 
+L34: Shibani Roy (Brand Marketing at LeadSquared)
+L35: 
+L36: Show More
+L37: ## Pricing
+L38: 
+L39: Pricing provided by LeadSquared Sales CRM.
+L40: 
+L41: ### PRO
+L42: 
+L43: $50.00
+L44: 
+L45: 1 user/month Per Year
+L46: 
+L47: ### SUPER
+L48: 
+L49: $100.00
+L50: 
+L51: 1 user/month Per Year
+L52: 
+L53: 【3†View More Pricing Information】
+L54: 
+L55: ## Top-Rated Alternatives
+L56: 
+L57: 【4†Salesforce Sales Cloud 4.4/5(27,588)】
+L58: 
+L59: 【5†Freshsales 4.5/5(1,244)】
+L60: 
+L61: 【6†Zoho CRM 4.1/5(2,959)】
+L62: 
+L63: 【7†View All Alternatives】
+L64: ## User Insights
+L65: 
+L66: Average based on 303 real user reviews.
+L67: 
+L68: Implementation Time
+L69: 
+L70: 1 month
+L71: 
+L72: Perceived Cost
+L73: 
+L74: $$$$$
+L75: 
+L76: Typical contract price
+L77: 
+L78: $0k - $0k
+L79: 
+L80: 【8†Sign in to view】
+L81: 
+L82: Per Year
+L83: 
+L84: 【8†Log in to unlock pricing and user insights】
+L85: 
+L86: ## LeadSquared Sales CRM Integrations
+L87: 
+L88: (14)
+L89: 
+L90: What do users say about integrations?
+L91: 
+L92: Integration information sourced from real user reviews.
+L93: 
+L94: 【9†Show More Integrations】
+L95: 
+L96: ## LeadSquared Sales CRM Reviews FAQs
+L97: 
+L98: Generated using AI
+L99: 
+L100: Last updated: Nov 04, 2026
+L101: ### What is LeadSquared Sales CRM, and what problem is it built to solve?
+L102: 
+L103: LeadSquared Sales CRM is an AI-powered platform that brings sales, marketing, field, and service teams together to automate workflows. It is built to address sales challenges in high-volume, fast-moving businesses that work across multiple channels and teams.
+L104: 
+L105: ### What languages does LeadSquared Sales CRM support?
+L106: 
+L107: LeadSquared Sales CRM supports 6 languages: English, Hindi, Indonesian, Portuguese, Spanish, and Vietnamese.
+L108: ### What company sizes and industries is LeadSquared Sales CRM the best fit for?
+L109: 
+L110: Positive experiences cluster around mid-market and enterprise teams, with education-related organizations especially well represented. Other prominent industries include financial services and information technology.
+L595: LeadSquared Sales CRM helps me get leads from various sources, aligns them with automations and workflows, and pushes them to teams for calling, leading to revenue conversion. It's easy to navigate, making me more efficient and closing gaps, with good support helping resolve issues quickly. Review collected by and hosted on G2.com.
+L596: 
+L597: Show More
+L598: 
+L599: Validated Reviewer Incentivized Source: Organic
+L600: 
+L601: 【15†Image: Aniket V.】
+L602: 
+L603: AV
+L604: 
+L605: Aniket V.
+L606: 
+L607: Senior Business Development Manager
+L608: 
+L609: Enterprise (> 1000 emp.)
+L610: 
+L611: 5/5/2026
+L612: "Complex Analytics Made Simple, Some Mobile Hiccups"
+L613: 
+L614: 5/5
+L615: 
+L616: What do you like best about LeadSquared Sales CRM?
+L617: 
+L618: I really like LeadSquared Sales CRM for its simplicity combined with complex analytics. It provides real-time data that helps me understand what's going on in sales and track employee activity. I appreciate the option to customize stages of the leads, which makes it a great choice for CRM. The initial setup was also very easy. Review collected by and hosted on G2.com.
+L619: What do you dislike about LeadSquared Sales CRM?
+L620: 
+L621: There were some glitches while working on the mobile app, and sometimes it takes time to upload data in the CRM. When uploading a record through the mobile app, sometimes it would double update the same record or sometimes miss out on the record, so you need to check double every time while working through the mobile phone. Review collected by and hosted on G2.com.
+L622: 
+L623: What problems is LeadSquared Sales CRM solving and how is that benefiting you?
+L624: I use LeadSquared Sales CRM for managing large chunks of leads and tracking sales in real-time. It simplifies CRM tasks with its simplicity, complex analytics, and customizable lead stages. Review collected by and hosted on G2.com.
+L625: 
+L626: Show More
+L627: 
+L628: Validated Reviewer Incentivized Source: G2 invite
+L629: ## Questions about LeadSquared Sales CRM? Ask real users or explore answers from the community
+L630: 
+L631: Get practical answers, real workflows, and honest pros and cons from the G2 community or share your insights.
+L632: 
+L633: Ask about LeadSquared Sales CRM
+L634: 
+L635: 【15†Image: Rajat s.】
+L636: 
+L637: RS
+L638: 
+L639: Rajat shrivastava
+L640: 
+L641: •
+L642: 
+L643: Last activity about 4 years ago
+L644: 
+L645: can you add call software into it.
+L646: 
+L647: 1 Upvote
+L648: 
+L649: 1
+L650: 
+L651: 【17†Join the conversation】
+L652: 
+L653: GU
+L654: 
+L655: Guest User
+L656: 
+L657: •
+L658: 
+L659: Last activity 11 months ago
+L660: 
+L661: What is LeadSquared Sales + Mobile CRM used for?
+L662: 
+L663: 0 Upvotes
+L664: 
+L665: 3
+L666: 【18†Join the conversation】
+L667: 
+L668: 【2†View all Discussions】
+L669: ## Pricing Options
+L670: 
+L671: Pricing provided by LeadSquared Sales CRM.
+L672: 
+L673: ### PRO
+L674: 
+L675: $50.00
+L676: 
+L677: 1 user/month Per Year
+L678: 
+L679: ### SUPER
+L680: 
+L681: $100.00
+L682: 
+L683: 1 user/month Per Year
+L684: ### LITE
+L685: 
+L686: $15.00
+L687: 
+L688: 1 user/month Per Year
+L689: 
+L690: 【3†View More Pricing Information】
+L691: 
+L692: LeadSquared Sales CRM Comparisons
+L693: 
+L694: 【19†Image: Product Avatar Image†images.g2crowd.com】
+L695: 
+L696: Freshsales
+L697: 
+L698: 4.5/5(1,244)
+L699: 
+L700: 【20†Compare Now】
+L701: 
+L702: 【21†Image: Product Avatar Image†images.g2crowd.com】
+L703: 
+L704: Salesforce Sales Cloud
+L705: 
+L706: 4.4/5(27,588)
+L707: 
+L708: 【22†Compare Now】
+L709: 
+L710: 【23†Image: Product Avatar Image†images.g2crowd.com】
+L711: 
+L712: HubSpot Sales Hub
+L713: 
+L714: 4.4/5(14,388)
+L715: 
+L716: 【24†Compare Now】
+L717: 
+L718: #####
+L719: ##### LeadSquared Sales CRM Features
+L720: 
+L721: Sales Force Automation
+L722: 
+L723: Contact & Account Management
+L724: 
+L725: Opportunity & Pipeline Mgmt.
+L726: 
+L727: Task / Activity Management
+L728: 
+L729: Marketing Automation
+L730: 
+L731: Email Marketing
+L732: 
+L733: Campaign Management
+L734: 
+L735: Lead Management
+L736: 
+L737: Customer Support
+L738: 
+L739: Case Management
+L740: 
+L741: Customer Support Portal
+L742: 
+L743: Knowledge Base
+L744: 
+L745: Mobile & Social
+L746: 
+L747: Mobile User Support
+L748: 
+L749: 【25†View More Features】
+L750: 
+L751: ##### Categories on G2
+L752: 
+L753: 【26†CRM】【27†Lead Scoring】【28†Sales Performance Management】
+L754: 
+L755: 【29†Lead Capture】【30†Field Sales】
+L756: 
+L757: Show More Show Less
+L758: ##### Explore More
+L759: 
+L760: 【31†What are the best owned media platforms that support newsletters, blogs and digital products in one place?】【32†What is the best construction management software for general contractors managing multi-site projects?】【33†What are the top-rated corporate tax platforms for finance teams handling provision and compliance in one system?】
+

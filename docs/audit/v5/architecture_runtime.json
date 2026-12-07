@@ -1,0 +1,794 @@
+{
+  "fastapi_installed": "0.139.2",
+  "head": "1179b24e2ea2613fcfe72837b809bbd1c41879a6",
+  "mounted_method_paths": 1069,
+  "generations": {
+    "L1 legacy/entrypoint": 35,
+    "L2 infrastructure/presentation": 170,
+    "L3 modular": 864
+  },
+  "auth_dependency_candidates_absent": 134,
+  "tenant_dependency_candidates_absent": 138,
+  "warning": "dependency-name heuristics are review candidates, not demonstrated auth bypasses",
+  "duplicate_method_paths": [
+    {
+      "method": "GET",
+      "path": "/api/v1/health/ready",
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/health/deep",
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/health",
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/integrations/providers",
+      "count": 2
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/recommendations/compare",
+      "count": 2
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/recommendations/simulate",
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/recommendations/properties/{property_id}/matching-leads",
+      "count": 2
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/recommendations/configuration",
+      "count": 2
+    }
+  ],
+  "celery_includes": [
+    "app.tasks.followup_tasks",
+    "app.tasks.queue_workers",
+    "app.tasks.domain_event_tasks",
+    "app.modules.knowledge.workers.knowledge_tasks",
+    "app.modules.calendar.workers.calendar_tasks",
+    "app.modules.crm_intelligence.workers.intelligence_tasks",
+    "app.modules.predictive.workers.predictive_tasks",
+    "app.modules.workflow.workers.workflow_tasks",
+    "app.modules.memory.workers.memory_tasks",
+    "app.modules.autonomous_loop.workers.loop_tasks",
+    "app.modules.revenue_autopilot.tasks",
+    "app.modules.follow_up.tasks",
+    "app.modules.intelligence.tasks",
+    "app.tasks.onboarding_tasks"
+  ],
+  "task_count_including_celery_builtins": 68,
+  "queues": [
+    "lead_queue",
+    "notification_queue",
+    "email_queue",
+    "whatsapp_queue",
+    "analytics_queue",
+    "webhook_queue",
+    "export_queue",
+    "import_queue",
+    "ai_queue",
+    "retry_queue",
+    "dead_letter_queue",
+    "knowledge-ingestion",
+    "knowledge-parser",
+    "knowledge-ocr",
+    "knowledge-extraction",
+    "knowledge-chunking",
+    "knowledge-embedding",
+    "knowledge-indexing",
+    "knowledge-reindex",
+    "knowledge-deletion",
+    "knowledge-evaluation",
+    "knowledge-retry",
+    "knowledge-dead-letter",
+    "calendar-sync",
+    "reminders",
+    "booking",
+    "calendar-conflict",
+    "meeting-preparation",
+    "no-show-prediction",
+    "crm-intelligence-processing",
+    "lead-health",
+    "sla-monitoring",
+    "pipeline-analysis",
+    "agent-analysis",
+    "anomaly-detection",
+    "daily-brief",
+    "prediction",
+    "forecast",
+    "drift-monitoring",
+    "batch-prediction",
+    "outcome-processing",
+    "workflow-trigger",
+    "workflow-execution",
+    "workflow-actions",
+    "workflow-timers",
+    "workflow-approvals",
+    "memory-decay",
+    "memory-retention",
+    "sales-loop-orchestration",
+    "sales-loop-retry",
+    "pilot-snapshot"
+  ],
+  "task_routes": {
+    "app.tasks.queue_workers.process_lead_event": {
+      "queue": "lead_queue"
+    },
+    "app.tasks.queue_workers.process_webhook_event": {
+      "queue": "webhook_queue"
+    },
+    "app.tasks.queue_workers.process_ai_qualification": {
+      "queue": "ai_queue"
+    },
+    "app.tasks.queue_workers.process_email_dispatch": {
+      "queue": "email_queue"
+    },
+    "app.tasks.queue_workers.process_whatsapp_dispatch": {
+      "queue": "whatsapp_queue"
+    },
+    "app.tasks.queue_workers.process_analytics_event": {
+      "queue": "analytics_queue"
+    },
+    "app.modules.knowledge.workers.knowledge_tasks.process_document": {
+      "queue": "knowledge-parser"
+    },
+    "app.modules.knowledge.workers.knowledge_tasks.run_ocr": {
+      "queue": "knowledge-ocr"
+    },
+    "app.modules.knowledge.workers.knowledge_tasks.extract_facts": {
+      "queue": "knowledge-extraction"
+    },
+    "app.modules.knowledge.workers.knowledge_tasks.chunk_document_task": {
+      "queue": "knowledge-chunking"
+    },
+    "app.modules.knowledge.workers.knowledge_tasks.generate_embeddings": {
+      "queue": "knowledge-embedding"
+    },
+    "app.modules.knowledge.workers.knowledge_tasks.index_document": {
+      "queue": "knowledge-indexing"
+    },
+    "app.modules.knowledge.workers.knowledge_tasks.reindex_document": {
+      "queue": "knowledge-reindex"
+    },
+    "app.modules.knowledge.workers.knowledge_tasks.delete_document_knowledge": {
+      "queue": "knowledge-deletion"
+    },
+    "app.modules.knowledge.workers.knowledge_tasks.run_evaluation": {
+      "queue": "knowledge-evaluation"
+    },
+    "app.modules.knowledge.workers.knowledge_tasks.expire_stale_knowledge": {
+      "queue": "knowledge-indexing"
+    },
+    "app.modules.calendar.workers.calendar_tasks.process_due_reminders_task": {
+      "queue": "reminders"
+    },
+    "app.modules.calendar.workers.calendar_tasks.cleanup_expired_holds_task": {
+      "queue": "booking"
+    },
+    "app.modules.calendar.workers.calendar_tasks.reconcile_calendar_conflicts_task": {
+      "queue": "calendar-conflict"
+    },
+    "app.modules.calendar.workers.calendar_tasks.generate_meeting_prep_brief_task": {
+      "queue": "meeting-preparation"
+    },
+    "app.modules.calendar.workers.calendar_tasks.evaluate_no_show_risk_task": {
+      "queue": "no-show-prediction"
+    },
+    "app.modules.crm_intelligence.workers.intelligence_tasks.evaluate_lead_health_and_decay_task": {
+      "queue": "lead-health"
+    },
+    "app.modules.crm_intelligence.workers.intelligence_tasks.monitor_sla_breaches_task": {
+      "queue": "sla-monitoring"
+    },
+    "app.modules.crm_intelligence.workers.intelligence_tasks.evaluate_pipeline_stagnation_task": {
+      "queue": "pipeline-analysis"
+    },
+    "app.modules.crm_intelligence.workers.intelligence_tasks.calculate_agent_workload_task": {
+      "queue": "agent-analysis"
+    },
+    "app.modules.crm_intelligence.workers.intelligence_tasks.detect_crm_anomalies_task": {
+      "queue": "anomaly-detection"
+    },
+    "app.modules.crm_intelligence.workers.intelligence_tasks.generate_daily_briefs_task": {
+      "queue": "daily-brief"
+    },
+    "app.modules.predictive.workers.predictive_tasks.refresh_active_lead_predictions": {
+      "queue": "prediction"
+    },
+    "app.modules.predictive.workers.predictive_tasks.recalculate_pipeline_revenue_forecasts": {
+      "queue": "forecast"
+    },
+    "app.modules.predictive.workers.predictive_tasks.monitor_prediction_drift": {
+      "queue": "drift-monitoring"
+    },
+    "app.modules.workflow.workers.workflow_tasks.process_due_workflow_waits_task": {
+      "queue": "workflow-timers"
+    },
+    "app.modules.workflow.workers.workflow_tasks.dispatch_workflow_trigger_task": {
+      "queue": "workflow-trigger"
+    },
+    "app.modules.memory.workers.memory_tasks.evaluate_memory_decay_task": {
+      "queue": "memory-decay"
+    },
+    "app.tasks.followup_tasks.evaluate_followups": {
+      "queue": "lead_queue"
+    },
+    "app.tasks.followup_tasks.escalate_stale_lead": {
+      "queue": "lead_queue"
+    },
+    "app.tasks.followup_tasks.process_followup_rule": {
+      "queue": "lead_queue"
+    },
+    "app.tasks.followup_tasks.send_daily_briefing": {
+      "queue": "daily-brief"
+    },
+    "follow_up.dispatch_due_executions": {
+      "queue": "lead_queue"
+    },
+    "intelligence.run_nightly_learning_cycle": {
+      "queue": "analytics_queue"
+    },
+    "intelligence.run_data_quality_scan": {
+      "queue": "analytics_queue"
+    },
+    "intelligence.advance_policy_rollouts": {
+      "queue": "analytics_queue"
+    },
+    "autonomous_loop.generate_daily_pilot_snapshots": {
+      "queue": "pilot-snapshot"
+    }
+  },
+  "beat": {
+    "dispatch-domain-event-outbox": {
+      "task": "domain_events.dispatch_outbox",
+      "schedule": "10.0"
+    },
+    "check-hourly-followups": {
+      "task": "app.tasks.followup_tasks.check_and_schedule_followups",
+      "schedule": "<crontab: 0 * * * * (m/h/dM/MY/d)>"
+    },
+    "evaluate-followups-periodic": {
+      "task": "app.tasks.followup_tasks.evaluate_followups",
+      "schedule": "<crontab: */5 * * * * (m/h/dM/MY/d)>"
+    },
+    "escalate-stale-leads-periodic": {
+      "task": "app.tasks.followup_tasks.escalate_stale_lead",
+      "schedule": "<crontab: */10 * * * * (m/h/dM/MY/d)>"
+    },
+    "send-daily-followup-briefing": {
+      "task": "app.tasks.followup_tasks.send_daily_briefing",
+      "schedule": "<crontab: 0 7 * * * (m/h/dM/MY/d)>"
+    },
+    "expire-stale-knowledge": {
+      "task": "app.modules.knowledge.workers.knowledge_tasks.expire_stale_knowledge",
+      "schedule": "<crontab: 0 */6 * * * (m/h/dM/MY/d)>"
+    },
+    "dispatch-due-calendar-reminders": {
+      "task": "app.modules.calendar.workers.calendar_tasks.process_due_reminders_task",
+      "schedule": "<crontab: */5 * * * * (m/h/dM/MY/d)>"
+    },
+    "cleanup-expired-booking-holds": {
+      "task": "app.modules.calendar.workers.calendar_tasks.cleanup_expired_holds_task",
+      "schedule": "<crontab: */5 * * * * (m/h/dM/MY/d)>"
+    },
+    "reconcile-calendar-conflicts": {
+      "task": "app.modules.calendar.workers.calendar_tasks.reconcile_calendar_conflicts_task",
+      "schedule": "<crontab: */15 * * * * (m/h/dM/MY/d)>"
+    },
+    "monitor-sla-breaches": {
+      "task": "app.modules.crm_intelligence.workers.intelligence_tasks.monitor_sla_breaches_task",
+      "schedule": "<crontab: */2 * * * * (m/h/dM/MY/d)>"
+    },
+    "evaluate-lead-health-and-decay": {
+      "task": "app.modules.crm_intelligence.workers.intelligence_tasks.evaluate_lead_health_and_decay_task",
+      "schedule": "<crontab: */10 * * * * (m/h/dM/MY/d)>"
+    },
+    "calculate-agent-workload": {
+      "task": "app.modules.crm_intelligence.workers.intelligence_tasks.calculate_agent_workload_task",
+      "schedule": "<crontab: */15 * * * * (m/h/dM/MY/d)>"
+    },
+    "evaluate-pipeline-stagnation": {
+      "task": "app.modules.crm_intelligence.workers.intelligence_tasks.evaluate_pipeline_stagnation_task",
+      "schedule": "<crontab: */30 * * * * (m/h/dM/MY/d)>"
+    },
+    "detect-crm-anomalies": {
+      "task": "app.modules.crm_intelligence.workers.intelligence_tasks.detect_crm_anomalies_task",
+      "schedule": "<crontab: 0 * * * * (m/h/dM/MY/d)>"
+    },
+    "generate-daily-briefs": {
+      "task": "app.modules.crm_intelligence.workers.intelligence_tasks.generate_daily_briefs_task",
+      "schedule": "<crontab: 0 7 * * * (m/h/dM/MY/d)>"
+    },
+    "refresh-active-lead-predictions": {
+      "task": "app.modules.predictive.workers.predictive_tasks.refresh_active_lead_predictions",
+      "schedule": "<crontab: */15 * * * * (m/h/dM/MY/d)>"
+    },
+    "recalculate-pipeline-revenue-forecasts": {
+      "task": "app.modules.predictive.workers.predictive_tasks.recalculate_pipeline_revenue_forecasts",
+      "schedule": "<crontab: */30 * * * * (m/h/dM/MY/d)>"
+    },
+    "monitor-prediction-drift": {
+      "task": "app.modules.predictive.workers.predictive_tasks.monitor_prediction_drift",
+      "schedule": "<crontab: 0 * * * * (m/h/dM/MY/d)>"
+    },
+    "process-due-workflow-waits": {
+      "task": "app.modules.workflow.workers.workflow_tasks.process_due_workflow_waits_task",
+      "schedule": "<crontab: * * * * * (m/h/dM/MY/d)>"
+    },
+    "evaluate-memory-decay": {
+      "task": "app.modules.memory.workers.memory_tasks.evaluate_memory_decay_task",
+      "schedule": "<crontab: 0 3 * * * (m/h/dM/MY/d)>"
+    },
+    "autonomous-loop-inactive-lead-scan": {
+      "task": "autonomous_loop.evaluate_inactive_leads",
+      "schedule": "<crontab: */5 * * * * (m/h/dM/MY/d)>"
+    },
+    "autonomous-loop-retry-failed": {
+      "task": "autonomous_loop.retry_failed_events",
+      "schedule": "<crontab: */2 * * * * (m/h/dM/MY/d)>"
+    },
+    "scan-revenue-opportunities": {
+      "task": "app.modules.revenue_autopilot.tasks.scan_all_tenants_revenue_opportunities_task",
+      "schedule": "<crontab: */10 * * * * (m/h/dM/MY/d)>"
+    },
+    "expire-stale-revenue-opportunities": {
+      "task": "app.modules.revenue_autopilot.tasks.expire_stale_opportunities_task",
+      "schedule": "<crontab: 0 * * * * (m/h/dM/MY/d)>"
+    },
+    "dispatch-due-followup-executions": {
+      "task": "follow_up.dispatch_due_executions",
+      "schedule": "<crontab: */5 * * * * (m/h/dM/MY/d)>"
+    },
+    "nightly-revenue-learning-cycle": {
+      "task": "intelligence.run_nightly_learning_cycle",
+      "schedule": "<crontab: 0 2 * * * (m/h/dM/MY/d)>"
+    },
+    "daily-data-quality-scan": {
+      "task": "intelligence.run_data_quality_scan",
+      "schedule": "<crontab: 0 3 * * * (m/h/dM/MY/d)>"
+    },
+    "advance-policy-rollouts": {
+      "task": "intelligence.advance_policy_rollouts",
+      "schedule": "<crontab: 30 * * * * (m/h/dM/MY/d)>"
+    },
+    "generate-daily-pilot-snapshots": {
+      "task": "autonomous_loop.generate_daily_pilot_snapshots",
+      "schedule": "<crontab: 30 0 * * * (m/h/dM/MY/d)>"
+    }
+  },
+  "orm_table_count": 410,
+  "orm_tables": [
+    "action_executions",
+    "activities",
+    "adaptive_policy_rollouts",
+    "agent_configurations",
+    "agent_daily_briefs",
+    "agent_memories",
+    "agent_sessions",
+    "agent_workload_snapshots",
+    "ai_action_authorizations",
+    "ai_action_outcomes",
+    "ai_contribution_records",
+    "ai_request_records",
+    "alert_history",
+    "alert_rules",
+    "anomaly_events",
+    "api_keys",
+    "attribution_results",
+    "attribution_touchpoints",
+    "audit_logs",
+    "availability_rules",
+    "background_jobs",
+    "backup_jobs",
+    "benchmark_definitions",
+    "benchmark_snapshots",
+    "billing_accounts",
+    "billing_adjustments",
+    "billing_customers",
+    "billing_periods",
+    "booking_intents",
+    "booking_reconciliation_tasks",
+    "brokers",
+    "buyer_constraints",
+    "buyer_preference_evidences",
+    "buyer_preferences",
+    "buyer_profiles",
+    "calendar_accounts",
+    "calendar_conflicts",
+    "calendar_connections",
+    "calendar_events",
+    "call_detail_records",
+    "campaign_approvals",
+    "campaign_audit_logs",
+    "campaign_events",
+    "campaign_listing_links",
+    "campaign_property_links",
+    "canonical_invoice_lines",
+    "canonical_invoices",
+    "canonical_subscriptions",
+    "capacity_forecasts",
+    "channel_messages",
+    "channel_partners",
+    "command_center_dismissals",
+    "commitments",
+    "communication_consents",
+    "compliance_audit_reports",
+    "compliance_policies",
+    "confidence_scores",
+    "connector_configs",
+    "consent_records",
+    "contact_fatigues",
+    "contacts",
+    "conversation_channel_links",
+    "conversation_controls",
+    "conversation_memory_facts",
+    "conversation_states",
+    "conversation_summaries",
+    "conversations",
+    "copilot_conversations",
+    "copilot_messages",
+    "cost_events",
+    "countries",
+    "country_configuration_versions",
+    "cp_commissions",
+    "cp_project_agreements",
+    "credit_balances",
+    "credit_ledger_entries",
+    "credit_notes",
+    "crm_operational_actions",
+    "currencies",
+    "custom_fields",
+    "customer_health_records",
+    "customer_payment_proofs",
+    "customer_portal_invites",
+    "customer_support_requests",
+    "customer_transaction_acknowledgements",
+    "data_quality_issues",
+    "data_residency_policies",
+    "deal_approval_requests",
+    "deal_bookings",
+    "deal_closings",
+    "deal_commercial_audit_logs",
+    "deal_commissions",
+    "deal_documents",
+    "deal_milestones",
+    "deal_offers",
+    "deal_payment_schedules",
+    "deal_post_sales",
+    "deal_reservations",
+    "deal_stage_history",
+    "deal_transactions",
+    "deals",
+    "decision_records",
+    "delivery_status_records",
+    "demand_prediction_snapshots",
+    "demo_sessions",
+    "departments",
+    "developer_api_keys",
+    "disaster_recovery_plans",
+    "discovery_campaigns",
+    "discovery_candidates",
+    "discovery_evidence",
+    "discovery_runs",
+    "discovery_signals",
+    "discovery_sources",
+    "drift_alert_records",
+    "duplicate_candidates",
+    "enrichment_histories",
+    "enrichment_providers",
+    "enrichment_sources",
+    "entitlement_consumptions",
+    "entitlement_grants",
+    "escalations",
+    "event_history",
+    "exchange_rate_snapshots",
+    "exchange_rates",
+    "experiment_assignments",
+    "experiment_conversions",
+    "experiment_variants",
+    "experiments",
+    "feature_flags",
+    "feature_vectors",
+    "follow_up_attributions",
+    "follow_up_automation_events",
+    "follow_up_decisions",
+    "follow_up_enrollments",
+    "follow_up_executions",
+    "follow_up_policies",
+    "follow_up_rules",
+    "follow_up_sequence_steps",
+    "follow_up_sequences",
+    "follow_ups",
+    "forecast_scenario_records",
+    "forecast_snapshot_records",
+    "forecast_snapshots_v2",
+    "funnel_transition_records",
+    "health_check_results",
+    "holiday_calendars",
+    "holidays",
+    "identities",
+    "identity_aliases",
+    "identity_conflicts",
+    "identity_histories",
+    "identity_links",
+    "inbound_queue",
+    "incidents",
+    "ingestion_logs",
+    "insight_dismissals",
+    "insight_records",
+    "integration_credentials",
+    "integrations",
+    "intelligence_snapshots",
+    "inventory_availability_snapshots",
+    "knowledge_chunks",
+    "knowledge_citations",
+    "knowledge_collection_documents",
+    "knowledge_collections",
+    "knowledge_conflicts",
+    "knowledge_deletion_jobs",
+    "knowledge_document_versions",
+    "knowledge_documents",
+    "knowledge_embeddings",
+    "knowledge_evaluations",
+    "knowledge_facts",
+    "knowledge_feedback",
+    "knowledge_freshness_policies",
+    "knowledge_indexes",
+    "knowledge_permissions",
+    "knowledge_processing_jobs",
+    "knowledge_providers",
+    "knowledge_queries",
+    "knowledge_retrievals",
+    "knowledge_sources",
+    "knowledge_verifications",
+    "lead_acquisition_events",
+    "lead_automation_states",
+    "lead_campaigns",
+    "lead_enrichments",
+    "lead_health_snapshots",
+    "lead_import_batches",
+    "lead_import_items",
+    "lead_intelligence_profiles",
+    "lead_notes",
+    "lead_predictions",
+    "lead_property_interests",
+    "lead_prospects",
+    "lead_recommendations",
+    "lead_risks",
+    "lead_sources",
+    "lead_tag_assignments",
+    "lead_tags",
+    "leads",
+    "learning_events",
+    "listing_distributions",
+    "llm_usage",
+    "manager_daily_briefs",
+    "manual_reviews",
+    "market_configurations",
+    "market_feature_flags",
+    "market_rollouts",
+    "marketing_assets",
+    "marketing_campaigns",
+    "marketing_landing_pages",
+    "marketplace_installations",
+    "marketplace_items",
+    "markets",
+    "meeting_holds",
+    "meeting_outcomes",
+    "meeting_preparation_briefs",
+    "meeting_reminders",
+    "meetings",
+    "memory_audit_logs",
+    "memory_deletion_requests",
+    "memory_evidence",
+    "memory_objections",
+    "memory_property_feedback",
+    "memory_records",
+    "memory_retention_policies",
+    "memory_versions",
+    "merge_histories",
+    "merge_operations",
+    "message_attachments",
+    "message_templates",
+    "metric_definitions",
+    "metric_snapshots",
+    "ml_model_versions",
+    "negotiation_rounds",
+    "next_best_actions",
+    "no_show_predictions",
+    "notification_preferences",
+    "notifications",
+    "objection_records",
+    "omnichannel_conversations",
+    "onboarding_states",
+    "opportunity_health_snapshots",
+    "opportunity_stage_history",
+    "organization_invitations",
+    "organization_learning_profiles",
+    "organization_members",
+    "organizations",
+    "original_payloads",
+    "outbound_queue",
+    "outbox_events",
+    "outcome_events",
+    "password_history",
+    "password_reset_tokens",
+    "payment_audit_logs",
+    "payment_orders",
+    "payment_refunds",
+    "payment_transactions",
+    "payment_webhook_events",
+    "performance_profiles",
+    "pilot_action_records",
+    "pilot_approval_items",
+    "pilot_audit_events",
+    "pilot_cohort_guards",
+    "pilot_evidence_records",
+    "pilot_human_decisions",
+    "pilot_metric_snapshots",
+    "pilot_observations",
+    "pilot_stage_transitions",
+    "pilot_tenants",
+    "pipeline_health_snapshots",
+    "pipeline_stage_configs",
+    "pipeline_stages",
+    "plan_entitlements",
+    "plan_versions",
+    "plans",
+    "policy_audit_logs",
+    "policy_registry_entries",
+    "prediction_calibration_records",
+    "prediction_drift_records",
+    "prediction_explanations",
+    "prediction_feature_definitions",
+    "prediction_histories",
+    "prediction_inference_records",
+    "prediction_model_versions",
+    "prediction_models",
+    "prediction_outcome_records",
+    "prediction_training_datasets",
+    "presence_records",
+    "price_book_entries",
+    "project_buildings",
+    "project_floors",
+    "project_launches",
+    "project_media",
+    "project_phases",
+    "project_price_books",
+    "project_unit_status_logs",
+    "project_units",
+    "prompt_versions",
+    "property_data_conflicts",
+    "property_feature_vectors",
+    "property_fields",
+    "property_listing_publications",
+    "property_listings",
+    "property_media",
+    "property_payment_transactions",
+    "property_price_history",
+    "property_schemas",
+    "property_shortlists",
+    "prospect_intelligence_history",
+    "prospect_intelligence_profiles",
+    "provider_configurations",
+    "provider_credentials",
+    "provider_health",
+    "qualification_audit_events",
+    "qualification_conflicts",
+    "qualification_facts",
+    "qualification_profiles",
+    "qualification_requirement_policies",
+    "qualification_snapshots",
+    "raw_communication_events",
+    "rbac_permissions",
+    "rbac_role_permissions",
+    "rbac_roles",
+    "real_estate_developers",
+    "real_estate_projects",
+    "recommendation_business_rules",
+    "recommendation_comparisons",
+    "recommendation_configurations",
+    "recommendation_experiments",
+    "recommendation_explanations",
+    "recommendation_features",
+    "recommendation_feedback",
+    "recommendation_histories",
+    "recommendation_items",
+    "recommendation_model_versions",
+    "recommendation_quality_snapshots",
+    "recommendation_scores",
+    "recommendation_simulations",
+    "recommendations",
+    "regional_pipeline_stages",
+    "regional_pipelines",
+    "revenue_anomalies",
+    "revenue_events",
+    "revenue_feedback_logs",
+    "revenue_forecasts",
+    "revenue_funnel_snapshots",
+    "revenue_leakage_events",
+    "revenue_leakage_events_v2",
+    "revenue_leakage_records",
+    "revenue_opportunities",
+    "revenue_reconciliation_records",
+    "sales_cycle_prediction_snapshots",
+    "sales_insights",
+    "sales_loop_audit_entries",
+    "sales_loop_dead_letters",
+    "sales_loop_events",
+    "sales_outcome_edges",
+    "sales_pipelines",
+    "saved_searches",
+    "scheduling_meetings",
+    "scores",
+    "scoring_rules",
+    "search_history",
+    "search_index_metadata",
+    "search_rankings",
+    "settings",
+    "similarity_scores",
+    "site_visit_outcomes",
+    "site_visits",
+    "sla_breaches",
+    "sla_instances",
+    "sla_policies",
+    "source_attributions",
+    "subscription_items",
+    "subscriptions",
+    "support_tickets",
+    "system_health_snapshots",
+    "tasks",
+    "template_variables",
+    "tenant_activations",
+    "timeline_events",
+    "token_blacklist",
+    "tool_executions",
+    "tracking_links",
+    "translations",
+    "typing_events",
+    "unified_conversations",
+    "unified_messages",
+    "unit_economics_records",
+    "unit_economics_snapshots",
+    "unit_holds",
+    "usage_aggregates",
+    "usage_events",
+    "usage_meters",
+    "users",
+    "viewings",
+    "webhook_deliveries",
+    "webhook_event_claims",
+    "webhook_subscriptions",
+    "workflow_approvals",
+    "workflow_definitions",
+    "workflow_execution_locks",
+    "workflow_instances",
+    "workflow_node_executions",
+    "workflow_templates",
+    "workflow_versions",
+    "workflow_wait_states",
+    "workspaces"
+  ],
+  "alembic_heads": [
+    "0058_explicit_schema_defaults"
+  ],
+  "alembic_bases": [
+    "001_initial_schema",
+    "a5c9f1e78b2d"
+  ],
+  "migration_count": 51,
+  "fresh_postgres_bootstrap": "NOT RUN: Docker unavailable; no existing DB used",
+  "model_migration_parity": "UNKNOWN: requires fresh local PostgreSQL"
+}

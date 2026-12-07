@@ -1,0 +1,350 @@
+Plans & Pricing | Zapier | Zapier (https://zapier.com/pricing)
+citeturn19view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://zapier.com/pricing","lineno":null}); Total lines: 914
+L0: 【0†Skip to content】
+L1: 
+L2:   * Products
+L3: 
+L4: Zapier Automation Platform
+L5: 
+L6: No-code automation across 9,000+ apps
+L7: 
+L8: Most Popular
+L9: 
+L10:     * 【1†Zap workflows Do-it-yourself automation for workflows】
+L11:     * 【2†Zapier MCP Add Zapier to your AI chat】
+L12:     * 【3†Zapier SDK Install Zapier to your AI coding agent】
+L13:     * 【4†Tables Store data your Zap workflows can read and update】
+L14: 
+L15: Capabilities
+L16:     * 【5†App integrations Explore 9,000+ app connections】
+L17:     * 【6†AI automation 🪄Cutting-edge AI to upgrade your workflows】
+L18:     * 【7†Security Enterprise-grade security】
+L19: 
+L20:     * 【8†Explore templates】
+L21:     * 【9†Explore use cases】
+L22:     * 【10†Join Zapier Early Access】
+L23:     * 【11†Industry comparisons】
+L24: 
+L25: More Products
+L26:     * 【12†Forms Capture inputs that trigger workflows】
+L27:     * 【13†Canvas Plan and map your workflows with AI】
+L28:     * 【14†Agents Create your own AI assistants for any task】
+L29:     * 【15†Chatbots Answer customer questions with AI chatbots】
+L30: 
+L31:   * Solutions
+L32: 
+L33: Solutions
+L34: 
+L35: How Zapier can help you automate your work across teams
+L36: 
+L37: By team
+L38:     * 【16†RevOps Drive revenue through automation】
+L39:     * 【17†Marketing Multiply campaign effectiveness and ROI】
+L40:     * 【18†IT Better manage systems with automation】
+L41:     * 【19†HR Empower your HR team with AI automation】
+L42:     * 【20†Sales Close more deals】
+L43:     * 【21†Customer Support Elevate customer satisfaction】
+L44:     * 【22†Leaders Streamline decision-making processes】
+L45:     * 【23†Executive Assistants Eliminate repetitive admin tasks】
+L46: 
+L47: By app
+L48:     * 【24†NetSuite】
+L49:     * 【25†Salesforce】
+L50:     * 【26†HubSpot】
+L51:     * 【27†Slack】
+L52:     * 【28†ChatGPT (OpenAI)】
+L53:     * 【29†Microsoft Dynamics CRM】
+L54:     * 【30†Microsoft Teams】
+L55:     * 【31†Zendesk】
+L56:     * 【32†Jira Software Cloud】
+L57:     * 【5†View all apps】
+L58: 
+L59: By use case
+L60:     * 【33†Lead management Automate your way to more conversions】
+L61:     * 【34†Sales pipeline Automate handoffs and streamline sales】
+L62:     * 【35†Marketing campaigns Boost your marketing campaign's impact】
+L63:     * 【36†Customer support Quickly route tickets and responses】
+L64:     * 【37†Data management Connect app data for more insights】
+L65:     * 【38†Project management Deliver projects seamlessly】
+L66:     * 【39†Tickets and incidents Resolve issues and incidents faster】
+L67:     * 【8†Explore templates】
+L68:     * 【9†Explore use cases】
+L69:     * 【10†Join Zapier Early Access】
+L70:     * 【11†Industry comparisons】
+L71: 
+L72: 【40†Automation you can govern See how Zapier helps you manage, secure, and scale automation across your organization.】
+L73: 
+L74: Zapier for
+L75: 
+L76:     * 【41†Startups】
+L77:     * 【42†Small and medium businesses】
+L78:     * 【43†Enterprise】
+L79: 
+L80:   * Resources
+L81: 
+L82: Resources
+L83: 
+L84: Educational resources to move your work forward
+L85: 
+L86: Get inspired
+L87:     * 【44†5 things to automate today Popular workflows to save time】
+L88:     * 【45†Create custom chatbots Build an AI chatbot in minutes】
+L89:     * 【46†Guides Go deep with dedicated guidance】
+L90:     * 【47†Webinars Join live or watch on demand】
+L91:     * 【48†Customer stories See how businesses grow with Zapier】
+L92:     * 【49†Blog Read all about apps and automation】
+L93: 
+L94: How to use Zapier
+L95:     * 【50†Zapier quick-start guide Automate with confidence】
+L96:     * 【51†Webhooks and Zapier Connect your favorite apps with Zapier’s webhooks】
+L97:     * 【52†Zapier Academy Build AI skills to transform work†academy.zapier.com】
+L98:     * 【53†Help Center Find answers to your questions†help.zapier.com】
+L99:     * 【54†Zapier Support Get help and find support options】
+L100:     * 【55†Hire a Zapier Solution Partner Find a consultant to help you do more】
+L101: 
+L102: AI & Zapier
+L103:     * 【56†AI orchestration at work Your guide to intelligent systems】
+L104:     * 【57†Zapier Copilot A personalized automation assistant】
+L105:     * 【58†Zapier's AI tools An AI tool for every need】
+L106:     * 【59†How to use Zapier MCP Connect AI to thousands of apps—code-free】
+L107: 
+--------------------------------------------------------------------------------
+Pricing & Subscription Packages | Make (https://www.make.com/en/pricing ; rewritten summary of https://www.make.com/pricing)
+citeturn19view1 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://www.make.com/en/pricing","lineno":null}); Redirected to URL: https://www.make.com/pricing; Total lines: 152
+L0: Pricing
+L1: 
+L2: # Plans that grow with you
+L3: 
+L4: Whether you're new to automation or using it to run your entire business, there's a plan for you.
+L5: 
+L6: ## Looking for
+L7: something else?
+L8: 
+L9: Consider alternative paths with Make, such as our tailored plan for smaller business teams.
+L10: 
+L11: 【0†Image†cdn.prod.website-files.com】
+L12: 
+L13: 【1†Image†cdn.prod.website-files.com】
+L14: 
+L15: 【2†Image†cdn.prod.website-files.com】
+L16: 
+L17: 【3†Image†cdn.prod.website-files.com】
+L18: 
+L19: +2
+L20: 
+L21: ### Date
+L22: 
+L23: ### ·
+L24: 
+L25: ### Duration
+L26: ### Start-up Plan
+L27: 
+L28: Under 20 employees? Check if you qualify for our Start-up Plan and get 50% off Business.
+L29: 
+L30: 【4†Start-up Plan】
+L31: 
+L32: Learn more
+L33: 
+L34: 【5†Image†cdn.prod.website-files.com】
+L35: 
+L36: FAQ
+L37: 
+L38: ## Quick answers on credits, billing, and how our plans work.
+L39: ### What are credits?
+L40: 
+L41: As of August 27, credits are the billing unit in Make. Each action your scenario performs consumes a certain number of credits - most actions consume 1 credit, while some advanced features leveraging Make's AI Provider may use more. 【6†Learn more†help.make.com】
+L42: ### What is a scenario?
+L43: 
+L44: A scenario is an automated workflow that you build using Make. It defines how different apps communicate and work together in ways they wouldn't normally be able to.
+L45: 
+L46: Typically, a scenario processes data—it triggers when it receives data from one app (for example, when you add a new row to a Google Sheet), transforms the data however you need, and then sends the data to another app (for example, Airtable).
+L47: ### What are credits and how many do I need?
+L48: 
+L49: Every time a module in a scenario performs an action, it consumes credits. For example, when your scenario reads a record from Pipedrive, writes a row into a Google Sheet, or posts a tweet, each counts as one credit.
+L50: 
+L51: More examples that count as credits:
+L52:   * read data from an app or webhook
+L53:   * search for data in an app
+L54:   * create data in an app
+L55:   * update data in an app
+L56:   * delete data from an app
+L57:   * transform data using the built-in tools
+L58:   * aggregate a row of data into an array or text
+L59:   * iterate a row of data
+L60: 
+L61: Depending on the complexity of the process you’re automating, your scenario can perform anywhere from two credits to thousands of credits in a single run.
+L62: Don’t worry about using up all your credits before the end of the month or year. You can always buy extra credits or upgrade to a higher tier plan.
+L63: 
+L64: Note: There are a few exceptions of modules when Make doesn’t count the credits:
+L65: 
+L66:   * Error handler modules (Rollback, Break, Resume, Commit, Ignore) - no credits counted
+L67:   * Router module - no credits counted
+L68: ### What happens if I run out of credits?
+L69: 
+L70: Your scenarios won't continue to run, until credits are added again. Incoming webhooks will be queued up to the amount of webhook queue storage you have available and will then be processed once your scenarios resume with added credits. Scenarios that poll for data will also search for records since the last time they ran successfully.
+L71: There are several options if you run out of credits before the next billing cycle: You can upgrade your subscription before the end of the term, purchase extra credits in bundles of 1,000 or 10,000 at the fixed price defined in your subscription or activate the Extra credits auto-purchasing feature and automatically purchase 10,000 credits before your credits run out (Core, Pro, and Teams plan only).
+L72: ### What are the available payment methods for Make?
+L73: 
+L74: Make supports a range of cards, wallets and flexible payment options. 【7†Read more†help.make.com】.
+--------------------------------------------------------------------------------
+AI-Powered Customer & Employee Service Software | Freshworks (https://www.freshworks.com/crm/sales/pricing/ ; rewritten summary of https://www.freshworks.com/)
+citeturn19view2 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://www.freshworks.com/crm/sales/pricing/","lineno":null}); Redirected to URL: https://www.freshworks.com/; Total lines: 559
+L0: 【0†Skip to main content】
+L1: 
+L2: 【1†Lead the next era of IT | Join us Nov. 12 | Register now】
+L3: 
+L4: English
+L5: 
+L6: 【2†Contact Sales】【3†Login†login.freshworks.com】
+L7: 
+L8: 【0†Skip to main content】
+L9: 
+L10:   * Products
+L11: 
+L12:   * AI Platform
+L13: 
+L14:   * Resources
+L15: 
+L16:   * 【4†Pricing】
+L17: 
+L18: * 【5†Start for free】
+L19: 
+L20: 【6†Get a demo】
+L21: 
+L22:   * Products
+L23: 
+L24:   * 【7†AI Platform】
+L25:   * Resources
+L26: 
+L27:   * 【6†Demo】
+L28:   * 【4†Pricing】
+L29:   * Languages
+L30: 
+L31:   * 【2†Contact Sales】
+L32:   * 【3†Login†login.freshworks.com】
+L33:   * 【5†Try it free】
+L34: 
+L35: 【8†Image†px.ads.linkedin.com】
+L36: 
+L37: 【9†Image】
+L38: # Turn operational complexity into coordinated action
+L39: 
+L40: Built for agile enterprises, Freshworks runs employee service and customer support on AI-powered workflows, so teams move faster with less friction.
+L41: 
+L42: 【6†Get a demo】【5†Start for free】
+L43: ## Trusted by 74,000+ businesses worldwide
+L44: 
+L45: 【10†Image: DHL Logo †dam.freshworks.com】
+L46: 
+L47: 【11†Image: Databricks Logo †dam.freshworks.com】
+L48: 
+L49: 【12†Image: Amex Global Business Travel Logo†dam.freshworks.com】
+L50: 
+L51: 【13†Image: McLaren Logo†dam.freshworks.com】
+L52: 
+L53: 【14†Image: Ingram Logo†dam.freshworks.com】
+L54: 
+L55: 【15†Image: Forbes Logo†dam.freshworks.com】
+L56: 
+L57: 【16†Image: Ringcentral Logo†dam.freshworks.com】
+L58: 
+L59: 【17†Image: Pepsico Logo†dam.freshworks.com】
+L60: 
+L61: 【18†Image: New Balance†dam.freshworks.com】
+L62: 【19†Image: TaylorMade Logo†dam.freshworks.com】
+L63: 
+L64: 【10†Image: DHL Logo †dam.freshworks.com】
+L65: 
+L66: 【11†Image: Databricks Logo †dam.freshworks.com】
+L67: 
+L68: 【12†Image: Amex Global Business Travel Logo†dam.freshworks.com】
+L69: 
+L70: 【13†Image: McLaren Logo†dam.freshworks.com】
+L71: 
+L72: 【14†Image: Ingram Logo†dam.freshworks.com】
+L73: 
+L74: 【15†Image: Forbes Logo†dam.freshworks.com】
+L75: 
+L76: 【16†Image: Ringcentral Logo†dam.freshworks.com】
+L77: 
+L78: 【17†Image: Pepsico Logo†dam.freshworks.com】
+L79: 
+L80: 【18†Image: New Balance†dam.freshworks.com】
+L81: 【19†Image: TaylorMade Logo†dam.freshworks.com】
+L82: 
+L83: 【10†Image: DHL Logo †dam.freshworks.com】
+L84: 
+L85: 【11†Image: Databricks Logo †dam.freshworks.com】
+L86: ## Unified platform for
+L87: 
+L88: IT & employee service
+L89: 
+L90: 【20†Image】Frictionless service[Button: Always on operations][Button: End-to-end asset visibility][Button: Enterprise service delivery]
+L91: 
+L92: ### Always-on support, on-time resolutions
+L93: 
+L94: Deliver a seamless AI-powered support experience, so employees get the right help to resolve their queries faster.
+L95: 
+L96: 77%faster resolution
+L97: 
+L98: 【21†Image: Always-on support, on-time resolutions】
+L99: 
+L100: 77%faster resolution
+L101: 
+L102: ###
+L103: 
+L104: *【22†Freshservice Benchmark Report 2025】
+L105: ### Fewer outages, less downtime
+L106: 
+L107: Keep critical services running, so teams stay ahead of issues and resolve them with minimal impact on the business.
+L108: 
+L109: 8%faster average resolution through better asset visibility
+L110: 
+L111: 8%faster average resolution through better asset visibility
+L112: 
+L113: ###
+L114: 
+L115: *【22†Freshservice Benchmark Report 2025】
+L116: ### Lower costs, minimum risks
+L117: 
+L118: Get a clear view of assets and how they connect, so you can optimize costs, stay compliant, and manage changes with confidence.
+L119: 
+L120: 96%Resolution SLA rate
+L121: 
+L122: 96%Resolution SLA rate
+L123: 
+L124: ###
+L125: 
+L126: *【22†Freshservice Benchmark Report 2025】
+L127: 
+L128: ### Multiple teams, shared platform
+L129: 
+L130: Enable business teams like HR, Finance, and Legal to deliver a consistent, seamless experience to every employee.
+L131: 
+L132: 4000+hours saved across IT and business
+L133: 
+L134: 4000+hours saved across IT and business
+L135: ###
+L136: 
+L137: *【23†Amerisure case study】
+L138: 
+L139: 【24†Image】Resolve with AI[Button: Unify customer service][Button: Empower agents][Button: Act with foresight]
+L140: 
+L141: ### AI that works from day one
+L142: 
+L143:   * OOTB AI Agents across verticals
+L144: 
+L145:   * 50+ prebuilt workflows and automations
+L146: 
+L147:   * Self-learning AI Agents
+L148: 
+L149: Up to 80%resolution rates
+L150: 
+L151: Up to 80%resolution rates
+L152: 
+L153: ###
+L154: 
+L155: Answer questions, execute actions, and provide support around the clock.
+L156: 
+L157: *Customer Service Benchmark Report
+

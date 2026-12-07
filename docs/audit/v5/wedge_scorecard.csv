@@ -1,0 +1,9 @@
+WTP,code_fit_1_5,decision,defensible_workflow_hypothesis_1_5,low_migration_friction_1_5,provenance_label,short_proof_time_1_5,wedge
+UNKNOWN,2,DEFER: high migration/parity burden before observed buyer value,1,1,ASSUMPTION,1,Full CRM replacement
+UNKNOWN,3,"PROVISIONAL CHOICE: one supervised workflow, independent attendance evidence",3,4,ASSUMPTION,4,Lead/missed-visit recovery companion
+UNKNOWN,2,"DEFER: incumbent parity, channel/legal/cost/quality dependencies",2,3,ASSUMPTION,3,24/7 speed-to-lead AI ISA
+UNKNOWN,2,VERIFY: authoritative feeds/rights unavailable; fix existing correctness first,3,2,ASSUMPTION,2,Inventory-truth and FX matching
+UNKNOWN,3,MERGE into chosen companion; do not sell calibrated prediction,3,4,ASSUMPTION,4,Visit attendance/no-show workflow
+UNKNOWN,2,"VERIFY: economic buyer, evidence and disputes need field validation",3,2,ASSUMPTION,2,CP attribution/commission ledger
+UNKNOWN,1,DEFER: legal/FX/support and advice risk,2,1,ASSUMPTION,1,Cross-border investor concierge
+UNKNOWN,3,MERGE proof layer; standalone demand unknown,3,3,ASSUMPTION,3,Closed-loop outcome/holdout overlay

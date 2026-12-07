@@ -1,0 +1,385 @@
+Internal Error ()
+citeturn29view0 [wordlim: 200] Source: open({"ref_id":"https://www.reddit.com/r/RealEstateTechnology/comments/1hxdr2a/","lineno":null}); 
+Failed to fetch https://www.reddit.com/r/RealEstateTechnology/comments/1hxdr2a/: TimeoutError--------------------------------------------------------------------------------
+Follow up boss reviews : r/RealEstateTechnology (https://www.reddit.com/r/RealEstateTechnology/comments/1ke98bt/follow_up_boss_reviews/)
+citeturn29view1 [wordlim: 200] Crawled: 2 weeks ago; Content type: text/html; Source: open({"ref_id":"https://www.reddit.com/r/RealEstateTechnology/comments/1ke98bt/follow_up_boss_reviews/","lineno":null}); Total lines: 625
+L0: 【0†Skip to main content】
+L1: 
+L2: Open menu Open navigation Go to Reddit Home
+L3: 
+L4: [Input: Search Reddit]
+L5: 
+L6: 【1†Log In】 Log in to Reddit
+L7: 
+L8: Expand user menu Open settings menu
+L9: 
+L10: 【2†Go to RealEstateTechnology】
+L11: 
+L12: 【2†r/RealEstateTechnology】
+L13: 
+L14: • 1y ago
+L15: 
+L16: 【3†u/One_Ratio_109】
+L17: # Follow up boss reviews
+L18: 
+L19: Looking to sign up for follow up boss. Many good reviews but a few have said it is lacking systems others have. Would love the opinion of others on follow up boss and also what other systems are out there that people feel are better options. Thank you
+L20: 
+L21: 【4†Share】
+L22: 
+L23: Sort by:
+L24: 
+L25: Best
+L26: 
+L27: Open comment sort options
+L28: 
+L29: * Best
+L30: 
+L31: * Top
+L32: 
+L33: * New
+L34: 
+L35: * Controversial
+L36: 
+L37: * Old
+L38: 
+L39: * Q&A
+L40: 
+L41: 【5†True-Swimmer-6505】
+L42: 
+L43: •
+L44: 
+L45: 【6†1y ago】
+L46: I did a lot of research on CRMs but I ultimately chose Follow Up Boss because they have a "First to Claim" option when a lead comes in.
+L47: 
+L48: I funnel leads to my agents and whoever clicks it first gets it.
+L49: 
+L50: It's really the only reason I got FUB.
+L51: Then, I did more research and realized it's probably the best CRM out there for real estate agents. They also have great customer service. They usually have live interactive webinars every M-F too. You can set up automatic drip campaigns. Very user friendly. I like it.
+L52: 
+L53: 【7†Repulsive_Rule_3984】
+L54: 
+L55: •
+L56: 
+L57: 【8†1y ago】
+L58: 
+L59: FUB or Lofty are the best
+L60: 
+L61: 【5†True-Swimmer-6505】
+L62: 
+L63: •
+L64: 
+L65: 【9†1y ago】
+L66: 
+L67: Yep I use FUB. I haven't tried Lofty but hear a lot about it.
+L68: 
+L69: 【10†More replies】
+L70: 
+L71: 【11†WillingnessIcy8904】
+L72: 
+L73: •
+L74: 
+L75: 【12†1mo ago】
+L76: What great customer support, Bro I sent a email on their customer support 3 days ago now reply, waiting on the call for 10 mins no one answered.
+L77: 
+L78: I am trying to log in into free trial account still issue idk what's wrong?
+L79: 
+L80: [deleted]
+L81: 
+L82: •
+L83: 
+L84: 【13†1y ago】
+L85: 
+L86: Comment removed by moderator
+L87: 
+L88: 【5†True-Swimmer-6505】
+L89: 
+L90: •
+L91: 
+L92: 【14†1y ago】
+L93: 
+L94: Yep this is my big problem. I'm SWIMMING in thousands of leads, but the conversion rate is low.
+L95: 
+L96: It's been dropping as time goes on too. I'd say we're at about a 1% close rate now. Sad.
+L97: If it were me, it'd be higher. But I'm spraying my agents with leads and they are burning them, not even calling them, just wasting them.
+L98: 
+L99: 【15†WorldlyBread9113】
+L100: 
+L101: •
+L102: 
+L103: 【16†1y ago】
+L104: 
+L105: I'm so over posts from people that really work for the company and are trying to stealth promote their own product. Yeah, just looked at pricing. $150/mo for up to 500 contacts, up to 3,000 is $500 a month.... All these companies targeting agents are scum, imo. Zero evidence of an ROI.
+L106: 
+L107: 【7†Repulsive_Rule_3984】
+L108: 
+L109: •
+L110: 
+L111: 【17†1y ago】
+L112: I assume you sell no homes and are on reddit to much. Get a hold of me and I will tell you which top teams in your market use fello and call them. Not a hard sale pal
+L113: 
+L114: 【18†more reply】 【18†more reply】 【19†More replies】 【20†More replies】 【21†More replies】
+L115: 
+L116: 【22†lrod1988】
+L117: 
+L118: •
+L119: 
+L120: 【23†1y ago】
+L121: 
+L122: I use it. I love it. It offers everything I need. I like that it’s real estate specific.
+L123: 
+L124: 【24†kiamori】
+L125: 
+L126: •
+L127: 
+L128: 【25†1y ago】
+L129: 
+L130: What functionality are you actually going to use is the real question?
+L131: Most agents use a lead capture, listing notification system, marketing tools and a drip campaign. Most of the IDX providers all have these core functions.
+L132: 
+L133: You dont need to spend more than $70/month for this.
+L134: 
+L135: Decent list of pretty much every major IDX vendor in the US is here: 【26†https://MLSGrid.com/vendors†mlsgrid.com】
+L136: 
+L137: 【15†WorldlyBread9113】
+L138: 
+L139: •
+L140: 
+L141: 【27†1y ago】
+L142: 
+L143: Have you used the CRM provided by your IDX provider? They're all geared to sell you their own ad-on services and tend to suck.
+L144: My broker provides BoldTrail (Formerly KVCore), and it's kind of crap but kind of okay if you use their awful IDX website. While I can "connect" my email and calendar, I can't interact with them in KvCore???
+L145: FUB is one stop for all things. Calls, calendar, email, mesages (from FB, Insta, text, etc.) in one screen. No going back and forth between 20 different things to manage stuff - that's huge and most CRM's do not cover all those things and the ones that do cost 3-5X that price point and are more enterprise offerings.
+L146: 
+L147: If you only have 1 lead here, 1 there then sure... but otherwise, the time you spend managing and probably missing leads with your broker or IDX provided CRMs is costing you a lot more.
+L148: 【24†kiamori】
+L149: 
+L150: •
+L151: 
+L152: 【28†1y ago】
+L153: 
+L154: CRM is free with AfterNorth(REC Platform), you get IDX, listing notifications, lead capture, email, calendar, marketing tools, drip, blogging, newsletters, tracking, history, etc... all from one system. I know solo top performing agents pulling over 15 leads a day on this platform during peak season.
+L155: 
+L156: 【15†WorldlyBread9113】
+L157: 
+L158: •
+L159: 
+L160: 【29†1y ago】
+L161: Unless you are with an awful broker, that set up is standard, and if you use the tools well, you can totally get leads with them - it doesn't mean they're the best. Most of those system are also very closed and want you to buy their proprietary ad ons. FUB hooks up to everything - and I bet that isn't the case with your broker's CRM. It's not with mine. $60/month is worth it to me for it to let me have one stop shopping for everything, one app, and not still have to track things in other places.
+--------------------------------------------------------------------------------
+SellDo Reviews 2026: Details, Pricing, & Features | G2 (https://www.g2.com/products/selldo/reviews)
+citeturn29view2 [wordlim: 200] Crawled: last week; Content type: text/html; Source: open({"ref_id":"https://www.g2.com/products/selldo/reviews","lineno":null}); Total lines: 607
+L0: --- title: SellDo Reviews meta_title: 'SellDo Reviews 2026: Details, Pricing, & Features | G2' meta_description: Filter 129 reviews by the users' company size, role or industry to find out how SellDo works for a business like yours. aggregate_rating: rating_value: 4.8 review_count: 129 scale: '5' date_modified: '2026-10-23' parent_category: name: Real Estate url: https://www.g2.com/categories/real-estate ---
+L1: 
+L2: # SellDo Reviews & Product Details
+L3: 
+L4: Claimed
+L5: ###### Profile Status
+L6: 
+L7: This profile is currently managed by SellDo but has limited features.
+L8: Are you part of the SellDo team? 【0†Upgrade your plan†sell.g2.com】 to enhance your branding and engage with visitors to your profile!
+L9: Sell.Do is an end-to-end real estate CRM that empowers real estate businesses to automate their marketing & sales cycle, optimize operations, and attain maximum ROI. The unique software solution has been built exclusively by real estate experts and industry veterans to enhance the overall client relationship experience of the real estate ecosystem.
+L10: With Sell.Do, real estate builders, developers, agents, and brokers can effectively manage sales & marketing cycles, lead management, inventory management, digital payments, channel partner management, performance management, reports & dashboards, and analytics. Such customers of Sell.Do have witnessed increased sales, improved customer retention, informed decision making, and unmatched productivity among the teams.
+L11: Since its inception in 2011, Sell.Do has contributed to the growth of more than 1000 real estate companies. In just over a decade, Sell.Do has bagged six awards and recognitions, making it one of the best real estate CRM software in India. Sell.Do’s Ask Jarvis feature uses advanced AI sentiment analysis to instantly interpret buyer intent — helping sales teams decide the right moment to engage, pause, or follow up.
+L12: With AI Calling, Sell.Do eliminates the need for temporary calling staff by managing thousands of buyer conversations round the clock, ensuring every inquiry gets answered without delay or fatigue. Plus, with native in-built WhatsApp, teams can connect, nurture, and convert leads seamlessly within the same platform — no integrations needed.
+L13: * * *
+L14: 
+L15: Seller
+L16: 
+L17: 【1†Sell.Do】
+L18: 
+L19: Discussions
+L20: 
+L21: 【2†SellDo Community】
+L22: 
+L23: Languages Supported
+L24: 
+L25: English
+L26: 
+L27: Solution Type
+L28: 
+L29: Best-of-Breed
+L30: 
+L31: Overview by
+L32: 
+L33: Ketan Sabnis
+L34: 
+L35: Show More
+L36: ## Value at a Glance
+L37: 
+L38: Averages based on real user reviews.
+L39: 
+L40: ### Time to Implement
+L41: 
+L42: 1 month
+L43: 
+L44: ### Return on Investment
+L45: 
+L46: 10 months
+L47: 
+L48: 【3†View More Pricing Information】
+L49: 
+L50: ## Top-Rated Alternatives
+L51: 
+L52: 【4†BoomTown 4.7/5(588)】
+L53: 
+L54: 【5†BoldTrail 4.5/5(1,561)】
+L55: 
+L56: 【6†REsimpli 4.8/5(415)】
+L57: 
+L58: 【7†View All Alternatives】
+L59: 
+L60: ## User Insights
+L61: 
+L62: Average based on 129 real user reviews.
+L63: 
+L64: Implementation Time
+L65: 
+L66: 1 month
+L67: 
+L68: Perceived Cost
+L69: 
+L70: $$$$$
+L71: 
+L72: 【8†Log in to unlock pricing and user insights】
+L73: 
+L74: ### SellDo Reviews (129)
+L75: 
+L76: Reviews
+L77: ### SellDo Reviews (129)
+L78: 
+L79: 4.8
+L80: 
+L81: 129 reviews
+L82: 
+L83: [Input]
+L84: 
+L85: 119
+L86: 
+L87: [Input]
+L88: 
+L89: 6
+L90: 
+L91: [Input]
+L92: 
+L93: 3
+L94: 
+L95: [Input]
+L96: 
+L97: 0
+L98: 
+L99: [Input]
+L100: 
+L101: 1
+L102: #### What do users say?
+L103: 
+L104: Generated using AI from real user reviews
+L105: 
+L106: Users consistently praise the user-friendly interface and efficient lead management capabilities of SellDo, which streamline real estate operations and enhance productivity. The platform's quick setup and responsive customer support further contribute to a positive experience. However, some users note limitations in customization options, which may not fully meet specific business needs.
+L107: #### Pros & Cons
+L108: 
+L109: Generated from real user reviews
+L110: 
+L111: [Input] Ease of Use (3)[Input] User Interface (2)[Input] Reporting (2)[Input] Customer Support (2)[Input] All-in-one Solution (1)[Input] Learning Difficulty (2)[Input] Update Issues (1)[Input] Learning Curve (1) 【9†View All Pros and Cons】
+L112: 
+L113: [Input: Search reviews]
+L114: 
+L115: [Select]
+L116: 
+L117: View Filters
+L118: ##### Filter Reviews
+L119: 
+L120: [Input]
+L121: 
+L122: Company Size
+L123: 
+L124: [Input]
+L125: 
+L126: Small Business (50 or fewer emp.) (76)
+L127: 
+L128: [Input]
+L129: 
+L130: Mid-Market (51-1000 emp.) (52)
+L131: 
+L132: [Input]
+L133: 
+L134: Enterprise ( >1000 emp.) (1)
+L135: 
+L136: User Role
+L137: 
+L138: [Input]
+L139: 
+L140: User (46)
+L141: 
+L142: [Input]
+L143: 
+L144: Administrator (81)
+L145: 
+L146: [Input]
+L147: 
+L148: (1)
+L149: 
+L150: Category
+L151: 
+L152: [Input]
+L153: 
+L154: Real Estate CRM (129)
+L155: 
+L156: Industry
+L157: 
+L158: [Input]
+L159: 
+L160: Real Estate (108)
+L161: 
+L162: [Input]
+L163: 
+L164: Construction (9)
+L165: 
+L166: [Input]
+L167: 
+L168: Commercial Real Estate (6)
+L169: 
+L170: [Input]
+L171: 
+L172: Education Management (3)
+L173: 
+L174: [Input]
+L175: 
+L176: Marketing and Advertising (2)
+L177: 
+L178: [Input]
+L179: 
+L180: Other (1)
+L181: 
+L182: Region
+L183: 
+L184: [Input]
+L185: Asia (129)
+L186: 
+L187: 【10†Clear Results】
+L188: 
+L189: View Results
+L190: 
+L191: G2 reviews are authentic and verified.
+L192: 
+L193: 【11†Here's how.】
+L194: 
+L195: We strive to keep our reviews authentic.
+L196: G2 reviews are an important part of the buying process, and we understand the value they provide to both our customers and buyers. To ensure the value is retained, it's important to make certain that reviews are authentic and trustworthy, which is why G2 requires verified methods to write a review and validates the reviewer's identity before approving.
+L197: G2 validates the reviewers identity with our moderation process that prevents inauthentic reviews, and we strive to collect reviews in a responsible and ethical manner.
+L198: 【12†Read more†legal.g2.com】
+L199: 
+L200: 【13†Image: Soumen K.】
+L201: 
+L202: SK
+L203: 
+L204: Soumen K.
+L205: 
+L206: Sr. Manager IT &amp; ERP
+L207: 
+L208: Real Estate
+L209: 
+L210: Mid-Market (51-1000 emp.)
+L211: 
+L212: 7/22/2025
+L213: 
+

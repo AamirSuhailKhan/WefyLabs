@@ -1,0 +1,4 @@
+﻿option,currency,incremental_subscription_assumption,setup_hours_assumption,support_or_coordination_hours_assumption,labor_INR_per_hour_assumption,incremental_recurring_before_transport_infra,setup_labor,excluded_unknowns,status
+Current CRM + coordinator,INR,0,2,12,300,3600,600,Existing CRM cost; actual BSP/Meta/API fees; infra; tax; retries; refunds; reliability and privacy burden,HYPOTHETICAL not quotes; alternatives not equivalent capabilities
+Current CRM + Make/Zapier + BSP,INR,2500,8,6,300,4300,2400,Existing CRM cost; actual BSP/Meta/API fees; infra; tax; retries; refunds; reliability and privacy burden,HYPOTHETICAL not quotes; alternatives not equivalent capabilities
+WefyLabs companion hypothesis,INR,4999,5,4,300,6199,1500,Existing CRM cost; actual BSP/Meta/API fees; infra; tax; retries; refunds; reliability and privacy burden,HYPOTHETICAL not quotes; alternatives not equivalent capabilities

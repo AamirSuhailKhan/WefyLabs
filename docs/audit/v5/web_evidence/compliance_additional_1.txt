@@ -1,0 +1,356 @@
+Avoid sending spam | ACMA (https://www.acma.gov.au/avoid-sending-spam)
+citeturn57search0 [wordlim: 200] Published: 1.9 years ago; Crawled: today; # Avoid sending spam ... The ACMA has developed a guide to help industry comply with the law and meet consumer expectations regarding the use of consumer consent to conduct telemarketing and e-marketing. ... You cannot send an electronic message to ask for consent, because this is a marketing message. ... Under the Spam Act, every commercial message must contain an 'unsubscribe' option that: ... Tip: Remember that if you are using an alphanumeric message header in SMS, these are generally not capable of receiving return messages. ... To stop receiving messages from us, simply reply to this email with 'unsubscribe' in the subject line.
+
+# Avoid sending spam
+
+If you send or have someone else send your marketing emails or messages, you need to know about spam laws.
+
+The Spam Act 2003 and the Spam Regulations set out your responsibilities under Australian law.
+
+## Guide to consumer consent
+
+The ACMA has developed a guide to help industry comply with the law and meet consumer expectations regarding the use of consumer consent to conduct telemarketing and e-marketing.
+
+## How to comply
+
+If you plan to send marketing messages or emails, you must first have consent from the person who will receive them.
+
+Even if someone else is sending out your marketing messages for you, you must still have consent from each person who will receive your messages.
+
+After you get consent, you must ensure your message:
+
+  * identifies you as the sender
+  * contains your contact details
+  * makes it easy to unsubscribe
+
+
+## Get consent
+
+There are two types of consent:
+
+  * express
+  * inferred
+
+### Express consent
+
+A person who gives express consent knows and accepts that they will receive marketing emails or messages from you. This is best practice when it comes to consent.
+
+People can give express consent by one of the following:
+
+  * filling in a form
+  * ticking a box on a website
+  * over the phone
+  * face to face
+
+You cannot send an electronic message to ask for consent, because this is a marketing message.
+
+Keep a record when a person gives express consent, including who gave the consent, when and how.
+
+Under the Spam Act, it's up to you to prove that you have a person's consent.
+
+### Inferred consent
+
+In some circumstances, you may infer that you have consent to send marketing messages if the recipient has knowingly and directly given their address and it is reasonable to believe they would expect to receive marketing from your business.
+
+This is usually when a person has a provable, ongoing relationship with your business, and the marketing is directly related to that relationship.
+
+This information must remain correct for at least 30 days after you send the message.
+
+## Make it easy to unsubscribe
+
+You need to make it easy for people to unsubscribe from your electronic mailing lists.
+
+Under the Spam Act, every commercial message must contain an 'unsubscribe' option that:
+
+  * presents unsubscribe instructions clearly
+  * honours a request to unsubscribe within 5 working days
+  * does not require the payment of a fee
+  * does not cost more than the usual amount for using the address (such as a standard text charge)
+  * is functional for at least 30 days after you sent the message
+  * does not require the person to give extra personal information or log in to, or create, an account to unsubscribe from marketing messages. 
+
+Tip: Remember that if you are using an alphanumeric message header in SMS, these are generally not capable of receiving return messages.
+
+### Unsubscribe examples that are clearly worded
+
+Email:
+
+To stop receiving messages from us, simply reply to this email with 'unsubscribe' in the subject line.
+
+If you no longer wish to receive these messages, please click the 'unsubscribe' button below.
+
+SMS:
+
+Reply STOP
+
+Unsub: (1800-number)
+
+## Other actions that may break the spam rules
+
+Under the Spam Act, you cannot:
+
+  * use or supply a list that has been created with address-harvesting software
+  * use or supply address-harvesting software
+
+It is also against the spam rules to:
+
+  * help, guide or work with another person to break the spam rules
+  * encourage another person to break the spam rules
+  * be directly or indirectly, knowingly concerned with breaking the spam rules
+
+If a business breaks the rules, we can take enforcement action. Read more about actions we take.
+
+## Ask for or provide information
+
+If you or someone else breaks the spam rules, you can tell us.
+
+If you do break the spam rules, telling us may help to fix the issue quickly. We review all cases individually, but it may be resolved without further action.
+
+We value all information because it helps identify trends and spot serious or ongoing issues.--------------------------------------------------------------------------------
+Dealing with spam | ACMA (https://www.acma.gov.au/dealing-with-spam)
+citeturn57search1 [wordlim: 200] Published: 1.2 years ago; Crawled: today;   * use the unsubscribe facility (such as a link, or instruction to reply STOP) if you no longer want to receive marketing messages from an organisation ... An email or SMS seeking to influence your vote or opinion is rarely covered by these rules – they do not need your consent to send it, and do not need to include an unsubscribe. ...   * forward email spam to report@submit.spam.acma.gov.au. ... When you forward email or SMS spam to us, the ACMA will collect the phone number or email address the report was forwarded from, along with any personal information contained in the message (for example, your name, other contact details or opinions).
+
+## Get spam smart
+
+### Avoiding or reducing spam
+
+Do: 
+
+  * make informed choices about giving your consent:
+    * be wary of competitions – promotions or gift card lotteries (online or in-person) are often designed to obtain your personal information and you may be agreeing to be contacted
+    * look out for pre-checked boxes when you buy products or sign up for services – untick them if you can
+    * check the terms and conditions to see if you are agreeing to receive marketing
+    * check you understand who you are giving consent to and for how long – is it one company, or does it include ‘third parties’ or ‘affiliates’ (which could be anyone)?
+    * check how long the consent lasts – do you really want to give consent for long periods?
+    * check how you can unsubscribe in future if you want to
+  * use the unsubscribe facility (such as a link, or instruction to reply STOP) if you no longer want to receive marketing messages from an organisation
+  * block the sender if they continue to send you unwanted marketing messages, using your email filters or your phone settings 
+--------------------------------------------------------------------------------
+Spam-Frequently-Asked-Questions - dia.govt.nz (https://www.dia.govt.nz/spam-frequently-asked-questions)
+citeturn57search2 [wordlim: 200] Crawled: 3.9 years ago; If you have any questions not covered by the answers below please contact us at info@antispam.govt.nz ... If a message markets or promotes goods or services it is irrelevant that the goods or services are free, the message will still be considered spam if you do not have the consent of the recipient. ... For example, a sentence such as “Please reply by return email with ‘unsubscribe’ in the subject line if you do not wish to be contacted again’ should meet the requirements of the Act (providing the request was actioned within five days, and met the above criteria). ... ### Regarding emails with a New Zealand link – does the email address strictly have to be .nz?
+
+# Frequently asked questions
+
+The answers below are based on the questions we have received to date. To help you find what you are looking for, these have been grouped into sections:
+
+  * Consent
+  * Unsubscribe
+  * Legislation
+  * Email a friend
+  * TXT messages
+  * General
+
+If you have any questions not covered by the answers below please contact us at info@antispam.govt.nz
+
+## Consent
+
+### Can I establish consent by emailing my existing customer database asking them to unsubscribe if they don't wish to receive messages?
+
+A commercial electronic message may only be sent if the recipient has consented to receive it. If you don’t think that the recipient has consented then the “click here to unsubscribe” type of email cannot establish consent for future purposes. 
+
+Many recipients may treat such a message as spam and may not respond or even open it. There is no real relationship when the communication is one-sided and the recipient's silence should not be taken as consent.
+--------------------------------------------------------------------------------
+Spam-Common-Questions-About-Spam-Complaints - dia.govt.nz (https://www.dia.govt.nz/Spam-Common-Questions-About-Spam-Complaints)
+citeturn57search3 [wordlim: 200] Crawled: last month; In New Zealand, spam is defined by the Unsolicited Electronic Messages Act 2007.  The Act prohibits the sending of unsolicited email, instant messages such as TXT and fax messages that are commercial in nature. ... If you receive unsolicited commercial electronic messages and you don’t believe the sender had any consent to contact you, or if you cannot unsubscribe, or are unable to readily contact the sender of the message, then please make a complaint.
+
+# Common questions about spam complaints
+
+## What is spam?
+
+Spam is the generic name for communications sent to you without your permission. 
+
+In New Zealand, spam is defined by the Unsolicited Electronic Messages Act 2007.  The Act prohibits the sending of unsolicited email, instant messages such as TXT and fax messages that are commercial in nature. 
+
+The Act does not include postal mail, phone calls or pop-up advertisements.
+
+Find out more about spam
+
+## When should I make a spam complaint?
+
+Commercial electronic messages must only be sent when you have given express consent, inferred consent, or deemed consent. They must include a functional unsubscribe facility and accurate sender information so you, the recipient, can contact the sender of the message.
+
+If you receive unsolicited commercial electronic messages and you don’t believe the sender had any consent to contact you, or if you cannot unsubscribe, or are unable to readily contact the sender of the message, then please make a complaint.
+--------------------------------------------------------------------------------
+Email and SMS unsubscribe rules (https://www.acma.gov.au/sites/default/files/2024-05/Fact%20sheet%20-%20email%20and%20SMS%20unsubscribe%20rules.pdf)
+citeturn57search12 [wordlim: 200] Published: 2.4 years ago; Email and SMS unsubscribe rules ... Australia’s spam laws are set out in the Spam Act 2003. ... Have the consent of each person who will be sent a message ... Find out more about the spam rules, including consent and unsubscribe, at  
+acma.gov.au/avoid-sending-spam
+Email and SMS unsubscribe rules  
+Are you sending the right message?  
+Fact sheet
+
+Australian Government | acma | Australian Communications and Media Authority
+
+Marketing email and SMS can help you reach potential customers.  
+But, you must unsubscribe people from marketing when they ask.
+
+The rules
+
+The spam laws apply to commercial electronic messages, such as SMS and email marketing. If your message offers, advertises or promotes a product or service, it must comply with spam laws. Sometimes, this might be just one part of the message, but it is still commercial.
+
+Marketing messages must generally include a way for the recipient to unsubscribe or opt-out of being sent more messages.
+
+Australia’s spam laws are set out in the Spam Act 2003.
+
+How to get it right
+
+1. Have the consent of each person who will be sent a message  
+This includes if another business is sending messages on your behalf. You must be able to produce the evidence of consent if asked by the ACMA.
+
+2. Include a way to unsubscribe  
+Commercial messages must generally include an unsubscribe, ‘opt-out’ or ‘stop’ option that:  
+> has clear instructions on how to unsubscribe  
+> is actioned within 5 working days  
+> does not charge a fee  
+> does not cost more than usual for the recipient to send (for example, the cost of sending an SMS)  
+> works for at least 30 days after the message was sent  
+> does not require the person to create or log in to an account, or provide additional personal information.
+
+3. Review your processes regularly and check your outsourced providers are following the rules  
+Don’t assume your processes are correct or your third-party providers are doing the right thing. Your business is liable, and you cannot outsource your risk. Make sure you have good oversight and quality assurance in place.
+
+Find out more about the spam rules, including consent and unsubscribe, at  
+acma.gov.au/avoid-sending-spam--------------------------------------------------------------------------------
+Spam-Three-Steps - dia.govt.nz (https://www.dia.govt.nz/Spam-Three-Steps)
+citeturn57search4 [wordlim: 200] Crawled: 1.3 years ago; Follow the steps below to ensure you are not sending spam: ... The Guidance can be found on Digital.govt.nz at the following link – Guidance for Public-facing Email Sign-up Forms and Confirmation Messages (Digital.govt.nz). ... Commercial messages must contain a functioning unsubscribe facility, allowing people to stop receiving messages and revoke their consent. ... It could be as simple as a line in your message saying, ‘If you do not wish to receive future messages, send a reply with UNSUBSCRIBE in the subject line’.
+
+# Three steps to ensure you are not spamming
+
+Follow the steps below to ensure you are not sending spam:
+
+  * Step one - Consent
+  * Step two - Identify
+  * Step three - Unsubscribe
+
+## Step one - Consent
+
+Commercial messages must be sent only when you have express consent, inferred consent, or deemed consent.
+
+### Express consent
+
+Express consent is a direct indication from the person you wish to contact that it is okay to send the message(s).
+
+Express consent can be gained in a variety of ways such as:
+
+  * Filling in a form
+  * Ticking a box on a website
+  * A phone or face-to-face conversation.
+
+Businesses should keep a record of all instances where consent is given, including who gave the consent and how. Under the Act it is up to the sender to prove that consent exists. 
+
+### Double opt-in
+
+To ensure that consent is provided by an account owner and not by a third party or a “friend”, it is advisable to verify each subscribe request through a two-step process known as “double opt-in”. --------------------------------------------------------------------------------
+Spam compliance alerts | ACMA (https://www.acma.gov.au/spam-compliance-alerts)
+citeturn57search5 [wordlim: 200] Published: 6.8 years ago; Crawled: today; We’ve sent you an alert because someone has made a complaint that your business is not following Australia’s spam laws. ... Check your consent to send messages
+
+You can only send commercial messages (such as email or SMS) after you have permission from the person you’re sending them to. ... You must make sure that each message: ...   * explains how to unsubscribe
+--------------------------------------------------------------------------------
+Details (https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPL2/%21ut/p/z0/04_Sj9CPykssy0xPLMnMz0vMAfIjo8ziPR1dzTwMgw2MDMOcTA3MjH39TE29jY0MQsz1g1Pz9L30o_ArAppiVOTr7JuuH1WQWJKhm5mXlq8fEeAS4GOkX5DtHg4A45XaIQ%21%21/)
+citeturn57search6 [wordlim: 200] Crawled: today; ### The Implementing Regulation of the Personal Data Protection Law ... Without prejudice to the Telecommunication and Information Technology Act or any other related laws, before Processing Personal Data for Direct Marketing purposes, the Controller shall abide by to the following:
+--------------------------------------------------------------------------------
+Developing
+ 
+and
+ 
+Elaboration
+Guideline
+ 
+Policy (https://sdaia.gov.sa/Documents/PrivacyPolicyGuideline.pdf)
+citeturn57search13 [wordlim: 200] Published: 2.2 years ago; [We will not disclose your Personal Data to any third party for direct marketing ... In accordance with the Personal Data Protection Law, the legal basis on which we rely
+--------------------------------------------------------------------------------
+Index: 
+First: 
+The Implementing Regulation of the (https://sdaia.gov.sa/en/SDAIA/about/Documents/ImplementingRegulation.pdf)
+citeturn57search14 [wordlim: 200] Published: 2.2 years ago; other related laws, before Processing Personal Data for Direct Marketing purposes,
+--------------------------------------------------------------------------------
+Spam-NZ-Spam-Law - dia.govt.nz (https://www.dia.govt.nz/Spam-NZ-Spam-Law)
+citeturn57search7 [wordlim: 200] Crawled: 3.5 years ago; # New Zealand spam law
+
+Te Tari Taiwhenua Department of Internal Affairs (DIA) is responsible for enforcing the Unsolicited Electronic Messages Act 2007, which defines spam as 'unsolicited commercial electronic messages'.
+
+The Act came into force on September 5th, 2007, and covers email, fax, instant messaging, mobile/smart phone text (TXT) and image-based messages of a commercial nature. ...   * require commercial electronic messages to include accurate information about the person who authorised the sending of the message and a functional unsubscribe facility to enable the recipient to instruct the sender that no further messages are to be sent to the recipient
+--------------------------------------------------------------------------------
+Spam-About-Nuisance-Spam - dia.govt.nz (https://www.dia.govt.nz/Spam-About-Nuisance-Spam)
+citeturn57search8 [wordlim: 200] Crawled: 3.9 years ago; Nuisance spam is unsolicited commercial email, instant messages such as TXT, or fax messages sent from a legitimate source but reported for allegedly breaching the Unsolicited Electronic Messages Act 2007. ... In order to investigate a complaint, we must first assess whether the message includes a New Zealand link and whether the message is commercial. ...   * Step one - Consent ...   * Step three - Unsubscribe
+--------------------------------------------------------------------------------
+Consent expectations for businesses using direct marketing | ACMA (https://www.acma.gov.au/articles/2024-06/consent-expectations-businesses-using-direct-marketing)
+citeturn57search9 [wordlim: 200] Published: 2.4 years ago; Crawled: today; The ACMA has today released a Statement of Expectations on the use of consumer consent to provide guidance to businesses that undertake email, SMS, and telephone marketing. ... Over the last 18 months businesses have paid more than $15 million in spam and telemarketing penalties and the ACMA has just announced a compliance focus on misleading marketing messages in 2024–25.
+--------------------------------------------------------------------------------
+Personal Data Protection Law (https://sdaia.gov.sa/en/SDAIA/about/Documents/Personal%20Data%20English%20V2-23April2023-%20Reviewed-.pdf)
+citeturn57search15 [wordlim: 200] Published: 2.2 years ago; With the exception of Sensitive Data, Personal Data may be processed for marketing
+--------------------------------------------------------------------------------
+Details (https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter/details/PDPLCP/%21ut/p/z1/04_Sj9CPykssy0xPLMnMz0vMAfIjo8ziPR1dzTwMgw2MDMOcTA3MjH39TE29jY0MQsz1w9EUhIZZAhUEGvl6OXoaGwQY60cRo98AB3A0IKTfi5ACoA-MinydfdP1owoSSzJ0M_PS8vUjAlwCfJwDgLZH4dVvYYyhANODYAV4fBCcWKRfkBsaUeWTFuyp66gIABC_KT0%21/dz/d5/L0lHSkovd0RNQU5rQUVnQSEhLzROVkUvZW4%21/)
+citeturn57search10 [wordlim: 200] Crawled: last month; In all circumstances, even with an individual’s consent, you may not process sensitive data for marketing purposes (as per Art. 26 of the PDPL). ... You must have in place data protection policies and procedures that regulate how personal data is used within your organization.
+--------------------------------------------------------------------------------
+Promoting your business by email or text messages | business.gov.au (https://business.gov.au/marketing-and-advertising/promoting-your-business-by-email-or-text-messages)
+citeturn57search11 [wordlim: 200] Published: 4 months ago; Crawled: yesterday; The Spam Act 2003 sets out the rules for sending electronic commercial messages. ... If you break the rules, customers can report you to the Australian Communications and Media Authority (ACMA). ... When you get express consent, you also need to keep a record of who gave permission, when and how. ...   * Keep your unsubscribe option functional for at least 30 days after you send a message. ...   * Email — Unsubscribe: if you no longer want to get messages from us, simply reply to this email with the word "unsubscribe" in the subject line. ... Or give a link to a website where the person can easily click a button to remove themselves from a mailing list.
+--------------------------------------------------------------------------------
+CamScanner 08-17-2023 17.18 (https://www.odpc.go.ke/wp-content/uploads/2024/02/ODPC-COMPLAINT-NO.-830-OF-2023-DETERMINATION.pdf)
+citeturn57search16 [wordlim: 200] Crawled: 11 months ago; Regulation 17 (1) of the Data Protection (General) Regulations, 2021 states that, “In communicating with a data subject on direct marketing, a data controller or data processor shall include a statement which is prominently displayed, or otherwise draws the attention of the data subject to the fact that the data subject may make an opt out request.”
+--------------------------------------------------------------------------------
+OFFICIAL
+
+Relevant legislative provisions
+
+*Commer (https://www.acma.gov.au/sites/default/files/2026-04/Investigation%20Report%20-%20Latitude.pdf)
+citeturn57search17 [wordlim: 200] Published: 6 months ago; Crawled: 6 months ago; Under subsection 18(1) of the Spam Act, a person must not send, or cause to be sent, a CEM that has an Australian link and is not a DCEM unless the message includes a statement to the effect that the recipient may use an electronic address set out in the message to send an unsubscribe message to the individual or organisation who authorised the sending of the first mentioned message (subparagraph 18(1)(c)(i)). ... There is no requirement to have consent or provide an unsubscribe for these types of messages under the Spam Act. ... ACMA Investigation report
+--------------------------------------------------------------------------------
+Australian Communications and Media Authority (https://en.wikipedia.org/wiki/Australian_Communications_and_Media_Authority)
+citeturn57search18 [wordlim: 200] Crawled: yesterday; ACMA operates Australia's Do Not Call Register, which is a scheme to reduce unsolicited telemarketing calls and marketing faxes to individuals who have indicated they do not want to receive such calls by registering their private and domestic telephone (including mobile) and fax numbers on the Register. ... ACMA is responsible for enforcing the Spam Act 2003 which prohibits the sending of unsolicited commercial electronic messages with an Australian link. ... Anyone who sends commercial email, SMS, or instant messages must ensure that the message is sent with consent, contains sender identification and contact information and includes a functional unsubscribe facility.
+--------------------------------------------------------------------------------
+i’m being spammed by the department of internal affairs lol (https://www.reddit.com/r/newzealand/comments/1s98u22/im_being_spammed_by_the_department_of_internal/)
+citeturn57reddit19 [wordlim: 200] Published: 7 months ago; Crawled: 7 months ago; UPDATE: if you also have 7726 spamming auto-reply responses, you can report it to info@antispam.govt.nz specifying the network operator you're with, and what make & model of mobile phone you are using. ... And if you're on an iPhone 14 or later, just tap "Report Spam" - it goes to the 7726 database.
+--------------------------------------------------------------------------------
+Shining a Spotlight on some annoying business practices (https://www.reddit.com/r/newzealand/comments/18zhk6n)
+citeturn57reddit20 [wordlim: 200] Published: 2.8 years ago; Crawled: 2.8 years ago;   However I have had only two e-mail addresses used by third parties (spammers) originating from any NZ and reputable international business, in both cases the actual site had been compromised by malware etc. and the address was not sold by the retailer. ...           I just don't give an email address to any site like free wifi log in these day ...       For example, I can't even report text spam to DIA via 7726. ...       Yeah, I don't want to have to top up my phone a minimum of $5 just so I can reply to one text message to unsubscribe
+--------------------------------------------------------------------------------
+Can we make it illegal already for companies to add you to their email spam list just because you purchased something from them? (https://www.reddit.com/r/newzealand/comments/1pmybwl/can_we_make_it_illegal_already_for_companies_to/)
+citeturn57reddit21 [wordlim: 200] Published: 10 months ago;             But even if we suppose he's ok under the privacy act, he's breaching the law on "unsolicited commercial electronic messages" if he doesn't first obtain their consent.
+            https://www.dia.govt.nz/Spam-NZ-Spam-Law-for-Businesses#2 ...   The New Zealand Unsolicited Electronic Messages Act 2007 is very clear that this is a breach of New Zealand law. ... I've seen some companies online claim you are unsubscribing from their "email" list but they are actually contacting you on their "marketing" list (a list that you can't unsubscribe from while checking out ... https://www.dia.govt.nz/Spam-Report-Spam
+--------------------------------------------------------------------------------
+What avenues can I used to get a company to delete my info (https://www.reddit.com/r/LegalAdviceNZ/comments/1lxkc1q/what_avenues_can_i_used_to_get_a_company_to/)
+citeturn57reddit22 [wordlim: 200] Published: 1.3 years ago; I brought a product from an online retailer in NZ, they're based here. ... Principle 10 is probably the main principle at play here - if they've not obtained your consent to use your email address for marketing, or if they've refused to acknowledge your revocation of that consent, then they're using your personal information for purposes other than which it was collected. ... Go to this website URL and paste on the unsubscribe page and it will tell you what the email marketing tool they’re using is ... Report it as spam and then your mail provider will start to treat all mail from them as spam and they will have deliverability issues. Non functional unsubsribe links is something that you can report to the DIA.
+--------------------------------------------------------------------------------
+Report spam (https://www.reddit.com/r/newzealand/comments/zeidtn)
+citeturn57reddit23 [wordlim: 200] Published: 3.9 years ago; Crawled: 3.9 years ago; complaint@spam.govt.nz ... Be sure you unsubscribe from both email channel permissions and any specific topic preferences.
+--------------------------------------------------------------------------------
+Heads up on a new text scam (https://www.reddit.com/r/newzealand/comments/1stza0p/heads_up_on_a_new_text_scam/)
+citeturn57reddit24 [wordlim: 200] Published: 6 months ago;   Reported to DNC.org.nz ...   Forward the text to DIA on 7726 (SPAM)
+--------------------------------------------------------------------------------
+Direct marketing (https://en.wikipedia.org/wiki/Direct_marketing)
+citeturn57search25 [wordlim: 200] Crawled: 2 weeks ago; The prevalence of direct marketing and the unwelcome nature of some communications has led to regulations and laws such as the CAN-SPAM Act, requiring that consumers in the United States be allowed to opt-out. ... Consumers have expressed concerns about the privacy and environmental implications of direct marketing. ... Direct marketing via television (commonly referred to as DRTV) has two basic forms: long form (usually half-hour or hour-long segments that explain a product in detail and are commonly referred to as infomercials) and short form, which refers to typical 30-second or 60-second commercials that ask viewers for an immediate response (typically to call a phone number on screen or go to a website).
+--------------------------------------------------------------------------------
+PSA: If you get a spam or scam text on your phone in NZ, please don't *just* delete report to the Ministry of Internal Affairs! (https://www.reddit.com/r/newzealand/comments/1s3ozd4/psa_if_you_get_a_spam_or_scam_text_on_your_phone/)
+citeturn57reddit26 [wordlim: 200] Published: 7 months ago; You can copy/paste the whole message to 7726 (SPAM, for those of us who still remember the T9 method of converting letters to numbers) and then follow up with a text containing the number it came from. ...   I think the point is that the government can get the domains the scammers use deregistered since they're pretending to be NZ govt sites. ...   Just forward the text to the above number and it will reply asking from the number it was sent from. ... Here’s the DIA page for the service: URL
+--------------------------------------------------------------------------------
+Privacy law (https://en.wikipedia.org/wiki/Privacy_law)
+citeturn57search27 [wordlim: 200] Crawled: last month; The Kingdom of Saudi Arabia enacted the Personal Data Protection Law (PDPL) by Royal Decree No. ... The PDPL is the first comprehensive data protection law in Saudi Arabia and is enforced by the Saudi Authority for Data and Artificial Intelligence (SDAIA) until the National Data Management Office (NDMO) assumes long-term oversight.
+--------------------------------------------------------------------------------
+How to stop Real Estate companies bombarding me? (https://www.reddit.com/r/newzealand/comments/1wyjhc5/how_to_stop_real_estate_companies_bombarding_me/)
+citeturn57reddit28 [wordlim: 200] Published: last month; As above, I have been constantly receiving emails from multiple Real Estate companies, and even though I click all the unsubscribe options, I continue to receive them. ... Sign their email address up to every mailing list you can find. ... https://www.dia.govt.nz/Information-about-unsubscribing
+--------------------------------------------------------------------------------
+Kiwi businesses are alarmingly cavalier with personal information (https://www.reddit.com/r/newzealand/comments/1r39t62/kiwi_businesses_are_alarmingly_cavalier_with/)
+citeturn57reddit29 [wordlim: 200] Published: 8 months ago; * I got signed up to a mailing list for a Kiwi cook on social media after asking for a link to a recipe, but the unsubscribe button on their emails doesn't work as it's stuck in 'preview mode.' ...       So when you organisation sent our letters or email to people did you do it on your own computers/printers or did you send and email/mail provider the list of addresses, names and content?
+--------------------------------------------------------------------------------
+Unsolicited Kogan Spam (https://www.reddit.com/r/australia/comments/1g96e6q)
+citeturn57reddit30 [wordlim: 200] Published: 2.0 years ago; Crawled: 2.0 years ago; I get a flurry of spam because they have an allowance of 5 days before they are legally required to stop sending them. ... Lately I haven't visited the site and yet the SMS spams have started.
+
+Previously I have forwarded these spams to ACMA which has resulted in no change to their behaviour. ... Make sure you follow the unsubscribe link in the email, scroll down a little bit and press the link to ‘unsubscribe from ALL…’ ...   spam has started again albeit by txt and not email this time.
+--------------------------------------------------------------------------------
+Tip: you can report REAs to ACMA if they are breaching spam laws (https://www.reddit.com/r/AusProperty/comments/13r1249)
+citeturn57reddit31 [wordlim: 200] Published: 3.5 years ago; Crawled: 3.4 years ago; Unfortunately I've had multiple experiences now where, despite emailing the REAs to be removed from such lists and clicking the 'unsubscribe' button on their emails, I am still being contacted by REAs without consent.
+
+I wanted to flag that you can report any email / phone / text spam to the Australian Communications and Media Authority (ACMA) and they will take action if needed. You can make multiple reports at once and can choose to remain anonymous if you feel more comfortable doing that (it just means that ACMA may not be able to request that the company stops spamming you as they can't pass on your details). ... I honestly doubt they’d do anything about it though, because Australia really holds no accountability to REA. ... So if email from @rea1.com comes, then it’ll automatically send a “i unsubscribed to this listing and you keep sending it” etc back to a bunch of the people who work at that agency.
+--------------------------------------------------------------------------------
+Can't create an account without opting in to marketing? (https://www.reddit.com/r/KFCAustralia/comments/1witoxo/cant_create_an_account_without_opting_in_to/)
+citeturn57reddit32 [wordlim: 200] Published: last month; Bundled consent like this is *normally* considered invalid by the OAIC, and marketing as a result of involuntary consent is prohibited by the ACMA.. ... Then you just go to your email and unsubscribe.
+--------------------------------------------------------------------------------
+Opt-out (https://en.wikipedia.org/wiki/Opt-out)
+citeturn57search33 [wordlim: 200] Crawled: last week; Australia has a national Do Not Call Register. The Australian Communications and Media Authority (ACMA) is responsible for the register under the Do Not Call Register Act 2006. ... While 95% of all commercial e-mails from reputable bulk emailers with an unsubscribe feature indeed work in this manner, unscrupulous senders and spammers can also include a link that purports to unsubscribe a recipient; clicking the link or button confirms to the originator that the e-mail address used was a valid one, opening the door for further unsolicited e-mail. ... The consumer's name is added to a "delete" file which is made available to direct-mail marketers.
+--------------------------------------------------------------------------------
+Saudi Authority for Data and Artificial Intelligence (https://en.wikipedia.org/wiki/Saudi_Authority_for_Data_and_Artificial_Intelligence)
+citeturn57search34 [wordlim: 200] Crawled: last week; Since 14 September 2023, SDAIA has been the competent authority responsible for enforcing the Personal Data Protection Law (PDPL), Saudi Arabia's first comprehensive data protection law. ... In the transitional period set out in the PDPL Implementing Regulations, SDAIA exercises direct supervisory authority; long-term oversight is expected to migrate to the National Data Management Office within SDAIA's organisational structure.
+--------------------------------------------------------------------------------
+CAN-SPAM Act of 2003 (https://en.wikipedia.org/wiki/CAN-SPAM_Act_of_2003)
+citeturn57search35 [wordlim: 200] Crawled: yesterday; The three basic types of compliance defined in the CAN-SPAM Act—unsubscribe, content, and sending behavior — are as follows: ... * A message cannot be sent without an unsubscribe option. ... * Using various email accounts obtained by falsifying account registration information, in order to send multiple spam emails.
+

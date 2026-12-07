@@ -1,0 +1,348 @@
+{
+  "status": "PROPOSED; NOT IMPLEMENTED",
+  "envelope": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "PROPOSED WorkflowEvent v1; not an implemented API",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "schema_version",
+      "event_id",
+      "event_type",
+      "organization_id",
+      "person_id",
+      "actor",
+      "occurred_at",
+      "ingested_at",
+      "source",
+      "evidence_tier",
+      "evidence_ref",
+      "idempotency_key",
+      "synthetic",
+      "payload"
+    ],
+    "properties": {
+      "schema_version": {
+        "const": "1.0"
+      },
+      "event_id": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "event_type": {
+        "enum": [
+          "lead_received",
+          "lead_assigned",
+          "first_contact_attempted",
+          "first_contact_confirmed",
+          "buyer_qualified",
+          "valid_property_matched",
+          "visit_booked",
+          "visit_confirmed",
+          "visit_attended",
+          "visit_no_show",
+          "offer_sent",
+          "booking_verified",
+          "brokerage_due",
+          "brokerage_received",
+          "lead_lost",
+          "lead_reactivated",
+          "opt_out_recorded",
+          "human_override"
+        ]
+      },
+      "organization_id": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "person_id": {
+        "type": "string",
+        "description": "tenant-scoped canonical pseudonymous ID"
+      },
+      "lead_id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "actor": {
+        "type": "object",
+        "required": [
+          "id",
+          "role"
+        ]
+      },
+      "occurred_at": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "ingested_at": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "source": {
+        "type": "string"
+      },
+      "evidence_tier": {
+        "enum": [
+          "PROVIDER_VERIFIED",
+          "AGENT_CHECKIN_VERIFIED",
+          "BUYER_CONFIRMED",
+          "MANAGER_ATTESTED"
+        ]
+      },
+      "evidence_ref": {
+        "type": "string"
+      },
+      "idempotency_key": {
+        "type": "string",
+        "minLength": 16
+      },
+      "synthetic": {
+        "type": "boolean"
+      },
+      "experiment_id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "assignment": {
+        "enum": [
+          "TREATMENT",
+          "HOLDOUT",
+          "NOT_ENROLLED"
+        ]
+      },
+      "payload": {
+        "type": "object"
+      }
+    }
+  },
+  "storage_proposal": "workflow_evidence_events (new versioned append-only contract; no migration created)",
+  "idempotency_proposal": "unique organization_id + source + source_event_id/event_type + version; signed receipt dedup",
+  "events": [
+    {
+      "name": "lead_received",
+      "actor": "source connector",
+      "existing_model_candidates": "Lead / intake outbox",
+      "required_payload": [
+        "source_record_id",
+        "consent_provenance_ref"
+      ],
+      "current_exact_event_contract": "UNKNOWN/PARTIAL; related domain exists, exact emission/evidence semantics unverified",
+      "financial_invariant": "amount_minor integer with explicit currency; never sum mixed currencies without dated approved conversion"
+    },
+    {
+      "name": "lead_assigned",
+      "actor": "manager/routing service",
+      "existing_model_candidates": "Lead / assignment history",
+      "required_payload": [
+        "assigned_agent_id",
+        "assignment_reason"
+      ],
+      "current_exact_event_contract": "UNKNOWN/PARTIAL; related domain exists, exact emission/evidence semantics unverified",
+      "financial_invariant": "amount_minor integer with explicit currency; never sum mixed currencies without dated approved conversion"
+    },
+    {
+      "name": "first_contact_attempted",
+      "actor": "approved execution worker",
+      "existing_model_candidates": "ChannelMessage / SalesAction",
+      "required_payload": [
+        "action_id",
+        "channel",
+        "approval_id"
+      ],
+      "current_exact_event_contract": "UNKNOWN/PARTIAL; related domain exists, exact emission/evidence semantics unverified",
+      "financial_invariant": "amount_minor integer with explicit currency; never sum mixed currencies without dated approved conversion"
+    },
+    {
+      "name": "first_contact_confirmed",
+      "actor": "signed provider receipt",
+      "existing_model_candidates": "ChannelMessage / receipt history",
+      "required_payload": [
+        "provider_message_id",
+        "delivered_at",
+        "provider_account_id"
+      ],
+      "current_exact_event_contract": "UNKNOWN/PARTIAL; related domain exists, exact emission/evidence semantics unverified",
+      "financial_invariant": "amount_minor integer with explicit currency; never sum mixed currencies without dated approved conversion"
+    },
+    {
+      "name": "buyer_qualified",
+      "actor": "human or schema-validated extractor",
+      "existing_model_candidates": "Lead / prospect requirements",
+      "required_payload": [
+        "requirements_version",
+        "confirmation_status",
+        "unknown_fields"
+      ],
+      "current_exact_event_contract": "UNKNOWN/PARTIAL; related domain exists, exact emission/evidence semantics unverified",
+      "financial_invariant": "amount_minor integer with explicit currency; never sum mixed currencies without dated approved conversion"
+    },
+    {
+      "name": "valid_property_matched",
+      "actor": "deterministic match service",
+      "existing_model_candidates": "Recommendation / PropertyListing",
+      "required_payload": [
+        "property_id",
+        "requirements_version",
+        "inventory_version",
+        "fx_ref"
+      ],
+      "current_exact_event_contract": "UNKNOWN/PARTIAL; related domain exists, exact emission/evidence semantics unverified",
+      "financial_invariant": "amount_minor integer with explicit currency; never sum mixed currencies without dated approved conversion"
+    },
+    {
+      "name": "visit_booked",
+      "actor": "authorized scheduling actor",
+      "existing_model_candidates": "SiteVisit / Meeting / hold",
+      "required_payload": [
+        "visit_id",
+        "slot_id",
+        "property_id",
+        "hold_version"
+      ],
+      "current_exact_event_contract": "UNKNOWN/PARTIAL; related domain exists, exact emission/evidence semantics unverified",
+      "financial_invariant": "amount_minor integer with explicit currency; never sum mixed currencies without dated approved conversion"
+    },
+    {
+      "name": "visit_confirmed",
+      "actor": "authenticated buyer",
+      "existing_model_candidates": "SiteVisit / buyer confirmation",
+      "required_payload": [
+        "visit_id",
+        "buyer_confirmation_ref",
+        "slot_version"
+      ],
+      "current_exact_event_contract": "UNKNOWN/PARTIAL; related domain exists, exact emission/evidence semantics unverified",
+      "financial_invariant": "amount_minor integer with explicit currency; never sum mixed currencies without dated approved conversion"
+    },
+    {
+      "name": "visit_attended",
+      "actor": "authenticated buyer or independent verifier",
+      "existing_model_candidates": "SiteVisit / outcome",
+      "required_payload": [
+        "visit_id",
+        "attendance_ref",
+        "evidence_tier",
+        "verification_actor"
+      ],
+      "current_exact_event_contract": "UNKNOWN/PARTIAL; related domain exists, exact emission/evidence semantics unverified",
+      "financial_invariant": "amount_minor integer with explicit currency; never sum mixed currencies without dated approved conversion"
+    },
+    {
+      "name": "visit_no_show",
+      "actor": "authorized verifier/manager",
+      "existing_model_candidates": "SiteVisit / outcome",
+      "required_payload": [
+        "visit_id",
+        "evidence_ref",
+        "observation_cutoff"
+      ],
+      "current_exact_event_contract": "UNKNOWN/PARTIAL; related domain exists, exact emission/evidence semantics unverified",
+      "financial_invariant": "amount_minor integer with explicit currency; never sum mixed currencies without dated approved conversion"
+    },
+    {
+      "name": "offer_sent",
+      "actor": "approved agent",
+      "existing_model_candidates": "Deal / offer / ChannelMessage",
+      "required_payload": [
+        "offer_id",
+        "approval_id",
+        "receipt_ref"
+      ],
+      "current_exact_event_contract": "UNKNOWN/PARTIAL; related domain exists, exact emission/evidence semantics unverified",
+      "financial_invariant": "amount_minor integer with explicit currency; never sum mixed currencies without dated approved conversion"
+    },
+    {
+      "name": "booking_verified",
+      "actor": "authorized booking reviewer",
+      "existing_model_candidates": "DealBooking / RevenueEvent",
+      "required_payload": [
+        "booking_id",
+        "verification_ref",
+        "amount_minor",
+        "currency"
+      ],
+      "current_exact_event_contract": "UNKNOWN/PARTIAL; related domain exists, exact emission/evidence semantics unverified",
+      "financial_invariant": "amount_minor integer with explicit currency; never sum mixed currencies without dated approved conversion"
+    },
+    {
+      "name": "brokerage_due",
+      "actor": "authorized finance actor",
+      "existing_model_candidates": "Commission / due ledger",
+      "required_payload": [
+        "commission_id",
+        "contract_ref",
+        "amount_minor",
+        "currency"
+      ],
+      "current_exact_event_contract": "UNKNOWN/PARTIAL; related domain exists, exact emission/evidence semantics unverified",
+      "financial_invariant": "amount_minor integer with explicit currency; never sum mixed currencies without dated approved conversion"
+    },
+    {
+      "name": "brokerage_received",
+      "actor": "finance reconciler",
+      "existing_model_candidates": "Commission settlement / payment evidence",
+      "required_payload": [
+        "commission_id",
+        "cash_receipt_ref",
+        "amount_minor",
+        "currency",
+        "reconciliation_status"
+      ],
+      "current_exact_event_contract": "UNKNOWN/PARTIAL; related domain exists, exact emission/evidence semantics unverified",
+      "financial_invariant": "amount_minor integer with explicit currency; never sum mixed currencies without dated approved conversion"
+    },
+    {
+      "name": "lead_lost",
+      "actor": "authorized agent/manager",
+      "existing_model_candidates": "Lead / stage history",
+      "required_payload": [
+        "reason_code",
+        "evidence_ref"
+      ],
+      "current_exact_event_contract": "UNKNOWN/PARTIAL; related domain exists, exact emission/evidence semantics unverified",
+      "financial_invariant": "amount_minor integer with explicit currency; never sum mixed currencies without dated approved conversion"
+    },
+    {
+      "name": "lead_reactivated",
+      "actor": "authorized agent",
+      "existing_model_candidates": "Lead / stage history",
+      "required_payload": [
+        "prior_lost_event_id",
+        "current_consent_ref",
+        "reactivation_reason"
+      ],
+      "current_exact_event_contract": "UNKNOWN/PARTIAL; related domain exists, exact emission/evidence semantics unverified",
+      "financial_invariant": "amount_minor integer with explicit currency; never sum mixed currencies without dated approved conversion"
+    },
+    {
+      "name": "opt_out_recorded",
+      "actor": "authenticated buyer or signed inbound",
+      "existing_model_candidates": "CommunicationConsent / suppression",
+      "required_payload": [
+        "channel_scope",
+        "purpose_scope",
+        "request_ref",
+        "effective_at"
+      ],
+      "current_exact_event_contract": "UNKNOWN/PARTIAL; related domain exists, exact emission/evidence semantics unverified",
+      "financial_invariant": "amount_minor integer with explicit currency; never sum mixed currencies without dated approved conversion"
+    },
+    {
+      "name": "human_override",
+      "actor": "permissioned human",
+      "existing_model_candidates": "AI action audit / override",
+      "required_payload": [
+        "action_id",
+        "original_decision_ref",
+        "override_reason",
+        "actor_role"
+      ],
+      "current_exact_event_contract": "UNKNOWN/PARTIAL; related domain exists, exact emission/evidence semantics unverified",
+      "financial_invariant": "amount_minor integer with explicit currency; never sum mixed currencies without dated approved conversion"
+    }
+  ]
+}

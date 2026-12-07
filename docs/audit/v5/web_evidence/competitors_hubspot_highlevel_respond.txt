@@ -1,0 +1,447 @@
+Sales Software Pricing | HubSpot (https://www.hubspot.com/pricing/sales)
+citeturn14view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://www.hubspot.com/pricing/sales","lineno":null}); Total lines: 841
+L0:   * English
+L1: 
+L2:     * 【0†English】
+L3:     * 【1†Deutsch†www.hubspot.de】
+L4:     * 【2†Español†www.hubspot.es】
+L5:     * 【3†Português†br.hubspot.com】
+L6:     * 【4†Français†www.hubspot.fr】
+L7:     * 【5†日本語†www.hubspot.jp】
+L8:   * 【6†Customer Support†help.hubspot.com】
+L9: 
+L10:   * 【7†Contact Sales†offers.hubspot.com】
+L11: 
+L12:   * [Input: Search HubSpot]
+L13: 
+L14:   * 【8†Log in†app.hubspot.com】
+L15: 
+L16:   * About
+L17: 
+L18:     * 【9†About Us】
+L19:     * 【10†Careers】
+L20:     * 【11†Contact Us】
+L21:     * 【12†Investor Relations†ir.hubspot.com】
+L22:     * 【13†Management Team】
+L23: 
+L24: Back
+L25:   * [Input: Search HubSpot]
+L26: 
+L27:   * Products
+L28: 
+L29:     * ### Marketing Hub
+L30: 
+L31: Marketing automation software
+L32: 
+L33: 【14†Free and premium plans】
+L34: 
+L35:     * ### Sales Hub
+L36: 
+L37: Sales software
+L38: 
+L39: 【15†Free and premium plans】
+L40: 
+L41:     * ### Service Hub
+L42: 
+L43: Customer service software
+L44: 
+L45: 【16†Free and premium plans】
+L46: 
+L47:     * ### Content Hub
+L48: 
+L49: Content marketing software
+L50: 
+L51: 【17†Free and premium plans】
+L52: 
+L53:     * ### Data Hub
+L54: 
+L55: Data management software
+L56: 
+L57: 【18†Free and premium plans】
+L58: 
+L59:     * ### Revenue Hub
+L60: 
+L61: CPQ, billing, and payments software
+L62: 【19†Free and premium plans】
+L63: 
+L64:     * ### Smart CRM
+L65: 
+L66: AI-powered, flexible CRM software
+L67: 
+L68: 【20†Learn more】
+L69: 
+L70:     * ### Agent Hub
+L71: 
+L72: Your central home for building and managing AI agents across the platform
+L73: 
+L74: 【21†Learn more】
+L75: 
+L76:     * ### Small Business Bundle
+L77: 
+L78: The Starter edition of each product, built for startups and small businesses
+L79: 
+L80: 【22†Learn more】
+L81: 
+L82:     * ### AEO (Beta)
+L83: 
+L84: Answer engine optimization tools that track and improve your brand's visibility in AI results
+L85: 
+L86: 【23†Learn more】
+L87: 
+L88:     * ### HubSpot Marketplace
+L89: Connect your favorite apps to HubSpot
+L90: 
+L91: 【24†See all integrations†ecosystem.hubspot.com】
+L92: 
+L93:   * Solutions
+L94: 
+L95:     * By Use Case
+L96:     * By Team Size
+L97:     * Why HubSpot?
+L98: 
+L99:     * ## Marketing
+L100: 
+L101:       * ### 【25†Generate leads】
+L102: 
+L103: Convert visitors into contacts for your database.
+L104: 
+L105:       * ### 【26†Automate marketing】
+L106: 
+L107: Create campaigns with automation and AI.
+L108: 
+L109:     * ## Sales
+L110: 
+L111:       * ### 【27†Build pipeline】
+L112: 
+L113: Generate a pipeline of high-quality prospects.
+L114: 
+L115:       * ### 【28†Close deals】
+L116: Streamline your process and close more deals faster.
+L117: 
+L118:     * ## Customer Service
+L119: 
+L120:       * ### 【29†Scale support】
+L121: 
+L122: Support customers at scale with AI and a help desk.
+L123: 
+L124:       * ### 【30†Drive retention】
+L125: 
+L126: Identify opportunities to improve customer health.
+L127: 
+L128:     *     * ## Content
+L129: 
+L130:       * ### 【31†Create content】
+L131: 
+L132: Easily craft content for your audience, with help from AI.
+L133: 
+L134:       * ### 【32†Manage content】
+L135: 
+L136: Organize, update, and distribute content in one place.
+L137: 
+L138:     * ## Startups & Small Businesses
+L139:       * ### 【33†Find and reach customers】
+L140: 
+L141: Generate leads through content, AI, and automation.
+L142: 
+L143:       * ### 【34†Grow sales and get paid】
+L144: 
+L145: Prospect smarter and automate payments.
+L146: 
+L147:       * ### 【35†Organize customer data】
+L148: 
+L149: Unify your team and data on one platform.
+L150: 
+L151:     * ## Artificial Intelligence
+L152: 
+L153:       * ### 【36†Resolve customer queries 24/7】
+L154: 
+L155: Scale customer service with an AI customer agent.
+L156: 
+L157:       * ### 【37†Automate sales prospecting】
+L158: 
+L159: Identify and engage high-value leads with an AI prospecting agent.
+--------------------------------------------------------------------------------
+HighLevel Pricing (https://www.gohighlevel.com/pricing)
+citeturn14view1 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://www.gohighlevel.com/pricing","lineno":null}); Total lines: 418
+L0: # Learn more about our
+L1: # Enterprise Plan
+L2: 
+L3:   * Dedicated Customer Success Manager and Account Manager
+L4: 
+L5:   * Custom development opportunities
+L6: 
+L7:   * Dedicated slack channel
+L8: 
+L9:   * Premium Support included with purchase
+L10: 
+L11:   * Increase API Limit by request
+L12: 
+L13:   * Dedicated Customer Success
+L14: 
+L15:   * Manager and Account Manager
+L16: 
+L17:   * Custom development opportunities
+L18: 
+L19:   * Dedicated slack channel
+L20: 
+L21:   * Premium Support included with purchase
+L22: 
+L23:   * Increase API Limit by request
+L24: 
+L25:   * Quarterly Business Reviews
+L26: 
+L27:   * Enterprise reporting
+L28:   * White Label Mobile App included in purchase
+L29: 
+L30:   * HIPAA compliance included in purchase
+L31: 
+L32:   * Full feature set of HighLevel highest available platform subscription plan
+L33: 
+L34:   * Quarterly Business Reviews
+L35: 
+L36:   * Enterprise reporting
+L37: 
+L38:   * White Label Mobile App included in purchase
+L39: 
+L40:   * HIPAA compliance included in purchase
+L41: 
+L42:   * Full feature set of HighLevel highest available platform subscription plan
+L43: 
+L44: 【0†Learn More About Enterprise Plan†api.leadconnectorhq.com】
+L45: 【1†Image: HighLevel†images.leadconnectorhq.com】
+L46: 
+L47:   * 【2†Login to App†app.gohighlevel.com】
+L48: # Start with a FREE 14-day trial on any plan below!
+L49: 
+L50: Unlimited contacts, unlimited Users. Scale your business without a tax on growth.
+L51: 
+L52: 【3†Monthly】
+L53: 
+L54: 【3†Save with annual】
+L55: 
+L56: Starter
+L57: 
+L58: ## $97 /Month
+L59: 
+L60: ## $970 /Year
+L61: 
+L62: For one business or a few clients
+L63: 
+L64: Chat and phone support
+L65: 
+L66: Workflow Builder
+L67: 
+L68: Campaign Builder
+L69: 
+L70: 2 way SMS
+L71: 
+L72: 2 way Email
+L73: 
+L74: App Marketplace for Agency & Sub-accounts
+L75: 
+L76: All Core Features
+L77: 
+L78: Start Your Trial
+L79: 
+L80: Experience it for 14 Days FREE
+L81: 
+L82: MOST POPULAR
+L83: 
+L84: Founder
+L85: 
+L86: ## $497 /Month
+L87: ## $2970 /Year
+L88: 
+L89: Perfect for founders, agencies, consultants, and service providers looking to scale
+L90: 
+L91: Everything in Unlimited, plus:
+L92: 
+L93: SaaS mode with unlimited reselling
+L94: 
+L95: HighLevel Partner Network Coming soon
+L96: 
+L97: Ready-made industry solutions
+L98: 
+L99: Project management
+L100: 
+L101: Meeting rooms
+L102: 
+L103: Events
+L104: 
+L105: Exclusive access to features and discounts
+L106: 
+L107: Start Your Trial
+L108: 
+L109: Experience it for 14 Days FREE
+L110: 
+L111: Unlimited
+L112: 
+L113: ## $297 /Month
+L114: ## $4970 /Year
+L115: 
+L116: For agencies managing unlimited clients
+L117: 
+L118: Everything in Starter Plan and...
+L119: 
+L120: White-label desktop app
+L121: 
+L122: Basic API access
+L123: 
+L124: Pass-through billing for usage and add-ons
+L125: 
+L126: Start Your Trial
+L127: 
+L128: Experience it for 14 Days FREE
+L129: 
+L130: Enterprise plan
+L131: 
+L132: Speak with Our Enterprise Team
+L133: 
+L134: 【4†Image†images.leadconnectorhq.com】
+L135: 
+L136: Designed for high volume businesses & agencies, our Enterprise plan is custom tailored to each business in order to maximize margins and deliver the best of what HighLevel has to offer.
+L137: View Details
+L138: 
+L139: Features
+L140: ## Core features
+L141: 
+L142:   * Conversation AI*
+L143: 
+L144:   * Voice AI*
+L145: 
+L146:   * Content AI
+L147: 
+L148:   * Funnel AI
+L149: 
+L150:   * Reviews AI*
+L151: 
+L152:   * Website & Funnel Builder
+L153: 
+L154:   * Domain Management
+L155: 
+L156:   * CRM & Pipelines
+L157: 
+L158:   * Custom Dashboards & Reporting
+L159: 
+L160:   * Email + SMS Marketing*
+L161: 
+L162:   * Inbound & outbound calling*
+L163: 
+L164:   * Unified Conversations
+L165: 
+L166:   * Social Media Management
+L167: 
+L168:   * Workflow Automation
+L169: 
+L170:   * Forms, Surveys & Quizzes
+L171: 
+L172:   * Booking Calendars
+L173: 
+L174:   * Ad Manager
+L175: 
+L176:   * Online Reputation Management
+L177: 
+L178:   * Prospecting tool
+L179: 
+L180:   * Payments & Invoicing
+--------------------------------------------------------------------------------
+Pricing | Plans Built to Scale Your Business (https://respond.io/pricing)
+citeturn14view2 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://respond.io/pricing","lineno":null}); Total lines: 543
+L0:   * 【0†English】
+L1:   * 【1†Spanish】
+L2:   * 【2†Arabic】
+L3:   * 【3†Chinese (Simplified)】
+L4:   * 【4†Chinese (Traditional)】
+L5:   * 【5†French】
+L6:   * 【6†German】
+L7:   * 【7†Bahasa Indonesia】
+L8:   * 【8†Italian】
+L9:   * 【9†Portuguese】
+L10:   * 【10†Russian】
+L11:   * 【11†Thai】
+L12:   * 【12†Vietnamese】
+L13: 
+L14: 【13†Start Free Trial†app.respond.io】
+L15: 
+L16:   1. Capture Leads
+L17: 
+L18:   2. 【14†Capture from Ads】
+L19:   3. 【15†Capture from Social】
+L20:   4. 【16†Capture from Website】
+L21:   5. 【17†Capture from Offline】
+L22: 
+L23:   1. Convert Leads
+L24:   2. 【18†AI Agents ✨】
+L25:   3. 【19†Team Inbox】
+L26:   4. 【20†Qualify Leads】
+L27:   5. 【21†Route Leads】
+L28:   6. 【22†Book Appointments】
+L29: 
+L30:   1. Retain Customers
+L31: 
+L32:   2. 【23†Conversational Support】
+L33:   3. 【24†Promotions and Newsletters】
+L34:   4. 【25†Renewal Reminders】
+L35:   5. 【26†CSAT or NPS Surveys】
+L36: 
+L37:   1. Scale with Respond.io
+L38: 
+L39:   2. 【27†What is respond.io?】
+L40:   3. 【28†Success Stories】
+L41:   4. 【29†Mobile App】
+L42:   5. 【30†WhatsApp Business Calling API】
+L43:   6. 【31†Channels and Integrations】
+L44: 
+L45:   1. Support
+L46:   2. 【32†Contact Us We’re here to help with 24/7 human and AI support】
+L47:   3. 【33†Help Center Handy step-by-step guides to configure and use respond.io】
+L48: 
+L49:   1. Learn
+L50: 
+L51:   2. 【34†Video Guides Master business messaging from industry experts to build customer connections】
+L52:   3. 【35†Blog Get all the practical tips to grow your business on messaging】
+L53:   4. 【36†Developer Hub Guides and documentation to help you start working with respond.io†developers.respond.io】
+L54: 
+L55:   1. Tools
+L56:   2. 【37†WhatsApp Pricing Calculator Calculate your WhatsApp Business Messaging and Calling costs】
+L57:   3. 【38†WhatsApp Link Generator Create a WhatsApp Link instantly】
+L58:   4. 【39†WhatsApp QR Generator Create a WhatsApp QR code】
+L59: 
+L60: 【40†Image: Partners†assets1-proxy.respond.io】
+L61: 
+L62: Partners
+L63: 
+L64: Join a growing network of partners with commissions for referrals
+L65: 
+L66: 【41†Explore Our Partner Program】
+L67: 
+L68: Product Industries Resources【0†Pricing】【42†Why Us】
+L69: 
+L70: 【43†Login†app.respond.io】【44†Talk to Sales】
+L71: 
+L72: Retail
+L73: 
+L74: Education
+L75: 
+L76: Healthcare
+L77: Professional Services
+L78: 
+L79: Automotive
+L80: 
+L81: Travel
+L82: 
+L83: 【45†Overview】 【46†Electronics】 【47†Fashion & Apparel】 【48†Furniture】 【49†Jewelry and Watches】
+L84: 
+L85: 【50†Image: How Lamarsa Coffee Used Chat Commerce to Boost Sales Across 6 Countries by 50%†assets1-proxy.respond.io】How Lamarsa Coffee Used Chat Commerce to Boost Sales Across 6 Countries by 50%【51†Read Customer Story】
+L86: 
+L87: 【52†Overview】 【53†Academic Tutoring】 【54†Afterschool Activities】 【55†Sport & Fitness】
+L88: 【56†Image: How Sport Center Los Naranjos Gained 20% More Conversions from Sales Inquiries†assets1-proxy.respond.io】How Sport Center Los Naranjos Gained 20% More Conversions from Sales Inquiries【57†Read Customer Story】
+L89: 
+L90: 【58†Overview】 【59†Beauty Center】 【60†Dental Clinic】 【61†Medical Clinic】
+L91: 
+L92: 【62†Image: Praga Medica Recovers 70% More Global Leads with WhatsApp + respond.io†assets1-proxy.respond.io】Praga Medica Recovers 70% More Global Leads with WhatsApp + respond.io【63†Read Customer Story】
+L93: 【64†Overview】 【65†Home Cleaning & Maid Services】 【66†Photography & Videography】
+L94: 
+L95: 【67†Image: How Sleek Gained 3x More Qualified Leads over WhatsApp†assets1-proxy.respond.io】How Sleek Gained 3x More Qualified Leads over WhatsApp【68†Read Customer Story】
+L96: 
+

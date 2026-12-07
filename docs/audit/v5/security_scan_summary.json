@@ -1,0 +1,49 @@
+{
+  "advisories": [
+    {
+      "name": "npm_audit",
+      "command": [
+        "npm.cmd",
+        "audit",
+        "--json"
+      ],
+      "exit_code": 1,
+      "details": {
+        "info": 0,
+        "low": 0,
+        "moderate": 6,
+        "high": 0,
+        "critical": 0,
+        "total": 6
+      },
+      "scope": "lockfile advisories, not demonstrated exploitation"
+    },
+    {
+      "name": "pip_audit",
+      "command": [
+        "uv",
+        "tool",
+        "run",
+        "pip-audit",
+        "--no-deps",
+        "--disable-pip",
+        "--progress-spinner",
+        "off",
+        "--format",
+        "json",
+        "-r",
+        "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state\\apps\\api\\requirements.lock.txt"
+      ],
+      "exit_code": 0,
+      "details": {
+        "dependencies": 99,
+        "packages_with_advisories": 0,
+        "advisory_matches": 0
+      },
+      "scope": "lockfile advisories, not demonstrated exploitation"
+    }
+  ],
+  "secret_candidates": 4,
+  "history_scan_exit_code": 0,
+  "secret_scan_limit": "Pattern-only; no proof of full history/credential absence"
+}

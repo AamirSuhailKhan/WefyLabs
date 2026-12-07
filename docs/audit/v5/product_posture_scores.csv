@@ -1,0 +1,6 @@
+﻿posture,implementation,price,onboarding,adoption,reversibility,proof_time,margin,integration,unweighted_score,basis
+Full CRM replacement,1,1,1,1,1,2,2,1,25.0,ASSUMPTION 1poor–5favorable; no customer measurement
+Existing CRM companion,4,3,4,4,5,4,3,4,77.5,ASSUMPTION 1poor–5favorable; no customer measurement
+Standalone visit workflow,4,4,3,3,4,4,3,4,72.5,ASSUMPTION 1poor–5favorable; no customer measurement
+Enterprise API/white label,2,2,2,3,3,2,3,2,47.5,ASSUMPTION 1poor–5favorable; no customer measurement
+Service+software hybrid,3,3,4,4,4,3,2,3,65.0,ASSUMPTION 1poor–5favorable; no customer measurement

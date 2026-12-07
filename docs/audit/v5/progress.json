@@ -1,0 +1,334 @@
+{
+  "1": {
+    "stage": 1,
+    "status": "COMPLETE_WITH_LIMITATIONS",
+    "artifact": "docs/audit/v5/01_architecture_map.md",
+    "limitations": [
+      "PostgreSQL bootstrap and model parity require unavailable Docker",
+      "Auth absence and dead-code flags are candidates, not proven defects"
+    ],
+    "updated_utc": "2026-11-07T09:21:57.251147+00:00"
+  },
+  "2": {
+    "stage": 2,
+    "status": "COMPLETE_WITH_LIMITATIONS",
+    "artifact": "docs/audit/v5/02_feature_truth_matrix.md",
+    "limitations": [
+      "Per-feature runtime, UI binding and test assertion quality require subsequent tracing"
+    ],
+    "updated_utc": "2026-11-07T09:23:19.913983+00:00"
+  },
+  "3": {
+    "stage": 3,
+    "status": "COMPLETE_WITH_LIMITATIONS",
+    "artifact": "docs/audit/v5/03_value_chain_trace.md",
+    "limitations": [
+      "Six failure traces are source-level contracts; local regressions and global path coverage pending"
+    ],
+    "updated_utc": "2026-11-07T09:24:40.916075+00:00"
+  },
+  "4": {
+    "stage": 4,
+    "status": "COMPLETE_WITH_LIMITATIONS",
+    "artifact": "docs/audit/v5/04_deep_dive_inspections.md",
+    "limitations": [
+      "Ownership hypotheses awaiting Stage 5 tests",
+      "PostgreSQL races and live providers unverified"
+    ],
+    "updated_utc": "2026-11-07T09:28:11.981247+00:00"
+  },
+  "5": {
+    "stage": 5,
+    "status": "COMPLETE_WITH_LIMITATIONS",
+    "artifact": "docs/audit/v5/05_security_and_tenancy.md",
+    "limitations": [
+      "Not exhaustive authorization proof for all routes, jobs, caches, vector search or files",
+      "Secret candidates unvalidated",
+      "Dependency advisory reachability untested"
+    ],
+    "updated_utc": "2026-11-07T09:33:17.307452+00:00"
+  },
+  "0": {
+    "stage": 0,
+    "status": "COMPLETE_WITH_LIMITATIONS",
+    "artifact": "docs/audit/v5_stage0/00_snapshot_and_environment.md",
+    "limitations": [
+      "Docker/production runtime unverified"
+    ],
+    "updated_utc": "2026-11-07T09:40:58.845593+00:00"
+  },
+  "6": {
+    "stage": 6,
+    "status": "COMPLETE_WITH_LIMITATIONS",
+    "artifact": "docs/audit/v5/06_test_reality.md",
+    "limitations": [
+      "SQLite/Python 3.14 Windows baseline is not PostgreSQL/Python 3.11 Linux proof",
+      "Single run cannot establish flakiness or exhaustive security coverage"
+    ],
+    "updated_utc": "2026-11-07T13:27:27.723594+00:00"
+  },
+  "7": {
+    "stage": 7,
+    "status": "COMPLETE_WITH_LIMITATIONS",
+    "artifact": "docs/audit/v5/07_gap_register_and_tech_debt.md",
+    "limitations": [
+      "Effort/customer economics are unvalidated assumptions",
+      "Verification tasks are not proven defects"
+    ],
+    "updated_utc": "2026-11-07T13:27:28.173932+00:00"
+  },
+  "8": {
+    "stage": 8,
+    "status": "COMPLETE_WITH_LIMITATIONS",
+    "artifact": "docs/audit/v5/08_compliance_in_code.md",
+    "limitations": [
+      "Legal applicability/effective-clause reconciliation not signed off",
+      "No global compliance certification",
+      "Selected technical tests do not cover all send/retention paths"
+    ],
+    "updated_utc": "2026-11-07T13:31:20.011163+00:00"
+  },
+  "9": {
+    "stage": 9,
+    "status": "COMPLETE_WITH_LIMITATIONS",
+    "artifact": "docs/audit/v5/09_competitors_and_weaknesses.md",
+    "limitations": [
+      "No competitor trial/independent performance benchmark",
+      "Customer reports sparse/identity and frequency unverified",
+      "Dynamic/quote pricing and country rights remain unknown"
+    ],
+    "updated_utc": "2026-11-07T13:38:44.070221+00:00"
+  },
+  "10": {
+    "stage": 10,
+    "status": "COMPLETE_WITH_LIMITATIONS",
+    "artifact": "docs/audit/v5/10_segments_wedges_and_switching.md",
+    "limitations": [
+      "All segment/wedge scores are explicit assumptions",
+      "Buyer WTP and founder reach unverified",
+      "Provisional country/wedge subject to global stages"
+    ],
+    "updated_utc": "2026-11-07T13:40:50.238984+00:00"
+  },
+  "11": {
+    "stage": 11,
+    "status": "COMPLETE_WITH_LIMITATIONS",
+    "artifact": "docs/audit/v5/11_paid_mvp_spec.md",
+    "limitations": [
+      "Conditional proposed design, not implemented/validated MVP",
+      "Pilot WTP, cohort size and legal/provider permissions unverified"
+    ],
+    "updated_utc": "2026-11-07T13:43:31.434820+00:00"
+  },
+  "12": {
+    "stage": 12,
+    "status": "COMPLETE_WITH_LIMITATIONS",
+    "artifact": "docs/audit/v5/12_pricing_and_unit_economics.md",
+    "limitations": [
+      "No active contracts/catalog/customer cost or WTP evidence",
+      "Most model inputs explicit assumptions",
+      "Provider/FX/tax/account terms unverified"
+    ],
+    "updated_utc": "2026-11-07T13:48:51.236855+00:00"
+  },
+  "13": {
+    "stage": 13,
+    "status": "COMPLETE_WITH_LIMITATIONS",
+    "artifact": "docs/audit/v5/13_roadmap_and_issues.md",
+    "limitations": [
+      "Estimates and schedule are proposed; no application changes or issue creation",
+      "Buyer/provider/legal dependencies unverified"
+    ],
+    "updated_utc": "2026-11-07T14:14:35.130878+00:00"
+  },
+  "14": {
+    "stage": 14,
+    "status": "COMPLETE_WITH_LIMITATIONS",
+    "artifact": "docs/audit/v5/14_redteam_and_founder_decision.md",
+    "limitations": [
+      "No buyer experiment conducted",
+      "Verdict provisional until stages 15\u201331"
+    ],
+    "updated_utc": "2026-11-07T14:14:35.137034+00:00"
+  },
+  "15": {
+    "stage": 15,
+    "status": "COMPLETE_WITH_LIMITATIONS",
+    "artifact": "docs/audit/v5/15_global_market_atlas.md",
+    "limitations": [
+      "25 profiles remain incomplete; no claim of 20 decision-grade studies",
+      "Full ISO OBP export and active eligible-firm counts not verified"
+    ],
+    "updated_utc": "2026-11-07T14:14:35.165177+00:00"
+  },
+  "16": {
+    "stage": 16,
+    "status": "COMPLETE_WITH_LIMITATIONS",
+    "artifact": "docs/audit/v5/16_global_TAM_SAM_SOM_WTP.md",
+    "limitations": [
+      "Actual TAM/SAM/SOM and WTP not estimable",
+      "Scenarios are hypothetical and capacity inputs unvalidated"
+    ],
+    "updated_utc": "2026-11-07T14:14:35.172724+00:00"
+  },
+  "17": {
+    "stage": 17,
+    "status": "COMPLETE_WITH_LIMITATIONS",
+    "artifact": "docs/audit/v5/17_global_jobs_and_research.md",
+    "limitations": [
+      "No observed buyer journeys or volumes",
+      "Ranking driven by explicit assumptions; founder reach unknown"
+    ],
+    "updated_utc": "2026-11-07T14:14:35.206234+00:00"
+  },
+  "18": {
+    "stage": 18,
+    "status": "COMPLETE_WITH_LIMITATIONS",
+    "artifact": "docs/audit/v5/18_global_competitor_benchmark.md",
+    "limitations": [
+      "No competitor trial; feature-level capability remains vendor claimed/unknown",
+      "Full API/contract/onboarding and reliability quality not independently verified"
+    ],
+    "updated_utc": "2026-11-07T14:14:35.226539+00:00"
+  },
+  "19": {
+    "stage": 19,
+    "status": "COMPLETE_WITH_LIMITATIONS",
+    "artifact": "docs/audit/v5/19_competitor_claims_and_reviews.md",
+    "limitations": [
+      "Sparse convenience sample; no prevalence or independent reviewer identity proof",
+      "No head-to-head test conducted"
+    ],
+    "updated_utc": "2026-11-07T14:14:35.233890+00:00"
+  },
+  "20": {
+    "stage": 20,
+    "status": "COMPLETE_WITH_LIMITATIONS",
+    "artifact": "docs/audit/v5/20_global_integrations_feasibility.md",
+    "limitations": [
+      "Many region-specific portal terms/access remain unknown",
+      "No connector/provider live test or commercial approval"
+    ],
+    "updated_utc": "2026-11-07T14:14:35.240101+00:00"
+  },
+  "21": {
+    "stage": 21,
+    "status": "COMPLETE_WITH_LIMITATIONS",
+    "artifact": "docs/audit/v5/21_white_space_and_innovation.md",
+    "limitations": [
+      "Opportunity benefits/economics untested; PRDs proposed",
+      "No claim of unique inventions or shipped new capabilities"
+    ],
+    "updated_utc": "2026-11-07T14:14:35.267472+00:00"
+  },
+  "22": {
+    "stage": 22,
+    "status": "COMPLETE_WITH_LIMITATIONS",
+    "artifact": "docs/audit/v5/22_ai_agent_and_evaluation.md",
+    "limitations": [
+      "108 fixtures created, zero LLM/provider evaluations",
+      "Language review and actual task quality/cost unverified"
+    ],
+    "updated_utc": "2026-11-07T14:14:35.279033+00:00"
+  },
+  "23": {
+    "stage": 23,
+    "status": "COMPLETE_WITH_LIMITATIONS",
+    "artifact": "docs/audit/v5/23_data_trust_and_revenue_proof.md",
+    "limitations": [
+      "Schema and DB/API proposal not implemented",
+      "Full runtime transition, ownership and evidence validation pending"
+    ],
+    "updated_utc": "2026-11-07T14:14:35.287242+00:00"
+  },
+  "24": {
+    "stage": 24,
+    "status": "COMPLETE_WITH_LIMITATIONS",
+    "artifact": "docs/audit/v5/24_world_class_product_ux.md",
+    "limitations": [
+      "Proposed UX not implemented or observed",
+      "Accessibility/mobile/RTL task checks not run"
+    ],
+    "updated_utc": "2026-11-07T14:14:35.297122+00:00"
+  },
+  "25": {
+    "stage": 25,
+    "status": "COMPLETE_WITH_LIMITATIONS",
+    "artifact": "docs/audit/v5/25_localized_monetization.md",
+    "limitations": [
+      "All geo offers/FX/labor/most costs hypothetical",
+      "Actual merchant rails/taxes/account fees not verified"
+    ],
+    "updated_utc": "2026-11-07T14:14:35.304439+00:00"
+  },
+  "26": {
+    "stage": 26,
+    "status": "COMPLETE_WITH_LIMITATIONS",
+    "artifact": "docs/audit/v5/26_global_compliance_gates.md",
+    "limitations": [
+      "Primary research incomplete; no legal sign-off in any jurisdiction",
+      "Proposed fail-closed config not implemented; all rollout gates RED"
+    ],
+    "updated_utc": "2026-11-07T14:14:35.312649+00:00"
+  },
+  "27": {
+    "stage": 27,
+    "status": "COMPLETE_WITH_LIMITATIONS",
+    "artifact": "docs/audit/v5/27_migration_switching_and_moat.md",
+    "limitations": [
+      "No actual migration or incumbent customer switch",
+      "Defensibility and posture economics unvalidated"
+    ],
+    "updated_utc": "2026-11-07T14:14:35.325361+00:00"
+  },
+  "28": {
+    "stage": 28,
+    "status": "COMPLETE_WITH_LIMITATIONS",
+    "artifact": "docs/audit/v5/28_global_go_to_market.md",
+    "limitations": [
+      "No actual prospect identities, outreach, pilot or payment",
+      "Founder distribution/CAC and commercial proof unknown"
+    ],
+    "updated_utc": "2026-11-07T14:14:35.336754+00:00"
+  },
+  "29": {
+    "stage": 29,
+    "status": "COMPLETE_WITH_LIMITATIONS",
+    "artifact": "docs/audit/v5/29_scalability_sre_and_finops.md",
+    "limitations": [
+      "Production/PG/Redis/load/restore/chaos not verified",
+      "SLOs and runbooks proposed, no advertised SLA"
+    ],
+    "updated_utc": "2026-11-07T14:14:35.344418+00:00"
+  },
+  "30": {
+    "stage": 30,
+    "status": "COMPLETE_WITH_LIMITATIONS",
+    "artifact": "docs/audit/v5/30_expansion_capital_and_scenarios.md",
+    "limitations": [
+      "Financials all hypothetical; actual company cash/tax/funnel unknown",
+      "No country legally/commercially launch-ready; no actual renewal"
+    ],
+    "updated_utc": "2026-11-07T14:14:35.377694+00:00"
+  },
+  "31": {
+    "stage": 31,
+    "status": "COMPLETE_WITH_LIMITATIONS",
+    "artifact": "docs/audit/v5/31_final_decision_and_blueprint.md",
+    "limitations": [
+      "Commercial/customer/provider/legal evidence unavailable; market research depth incomplete",
+      "Actual TAM/WTP/cost/ROI unknown; all forward scenarios hypothetical",
+      "Stage32 application fixes await scoped approval; release blocked"
+    ],
+    "updated_utc": "2026-11-07T18:32:33.779436+00:00"
+  },
+  "32": {
+    "stage": 32,
+    "status": "AWAITING_SCOPED_APPROVAL",
+    "artifact": "docs/audit/v5/github_issues.md",
+    "limitations": [
+      "No approved issue list; no application modification or deploy authorization"
+    ],
+    "updated_date": "2026-11-07"
+  }
+}
