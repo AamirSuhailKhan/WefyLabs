@@ -57,3 +57,5 @@
 /docs/launch/evidence/pinned-consent-default-*.json -text whitespace=cr-at-eol
 /docs/launch/evidence/pinned-consent-default-*.xml -text whitespace=cr-at-eol
 /scripts/research/v6_runtime/check_consent_default.py -text whitespace=cr-at-eol
+/docs/launch/evidence/recovery-committed-consent-*.json -text whitespace=cr-at-eol
+/scripts/research/v6_runtime/review_consent_default.py -text whitespace=cr-at-eol

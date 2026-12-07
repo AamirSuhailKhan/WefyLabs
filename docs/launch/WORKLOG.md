@@ -861,3 +861,12 @@ Stage114 first repaired actual-root production Next build/server browser passes2
 
 
 7 December stage127: omitted legacy decision ORM default changed OPTED_IN toPENDING after actualimage/PG/guard reproduction (GRANTEDtrue), with rollback0rows.5focused regressions pass after6baseline failure entries;875fullV6pass0failures/errors/skips atf51e226d/source unchanged/owned cleanup. Pinned91methods+116subtests/108pins/1381hashes and independent review pass. CatalogstatusNOTNULL/server_defaultNULL; no DDL/migration/data rewrite.2pre-existing modelF401findings unchanged; newtest/probeRuffFpass. Shippingimage2c82predates fix; rebuild/runtimeprobe pending. Historical grants/other defaults and wider release gates OPEN. L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED.
+
+
+7December stage127 committed4ca5c52 (30owned files;4962tracked-file credential scan0/30selected-private0). Stage128 builds committed repair imageaa23b113d9060885dd277d6ea40859c27ef3ed9244d5a41af3177de53827054e;1146Git blob identities verified/owned context removed. Isolated readonly/network-none shipping probe passes1142packaged hashes/99production pins/no mismatches and owned container removal. Actual entrypoint HTTP checks running; omitted-decision runtime probe stillpending. No new source change.
+
+
+7December stage128 actual defaultentrypoint9HTTP conditions pass onnewimageaa23, realPGRedisready; independent image+runtime review pass. Same retained fixture/defaultprobe nowstoresPENDING, effectivepermissionfalse/statusUNKNOWN; rollback0selected rows and no commit/provider/worker. Independent unchanged-probe old/new image comparison and owner/container/network/private Temp absence review pass. Fresh committed4ca5c52 frontendNext15.5.29/APIaa23 pair nowrunning39605, expected42+11not yet inferred. Source code unchanged;875V6/native91proof remains current.
+
+
+7 December stage128: repaired APIimageaa23 from4ca5c52 verified1146Git blobs/1142packaged hashes/99production pins, actualentrypoint9HTTP and independent image/runtime review. Same rolledback probe nowPENDING/UNKNOWN/permissionfalse/0rows vs oldOPTED_IN/GRANTEDtrue, unchanged childcode/comparison/cleanup review pass. Fresh committed Next15.5.29/APIaa23 pair42browser+11SQL/273unchangedGitfiles/22freshpins/independentreview/owned cleanup/3inspected captures pass.875V6/native91+116subtests remain current. Broader default/history/schema, fullbackend, approvedworker/Linuxshipping/recovery/operator/business/rights OPEN. L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED.

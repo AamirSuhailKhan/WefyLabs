@@ -1,0 +1,70 @@
+{
+  "successful": true,
+  "runtime_observations": {
+    "run_id": "1b1d1f9e5b28445ca24131d7848299ca",
+    "image_id": "sha256:aa23b113d9060885dd277d6ea40859c27ef3ed9244d5a41af3177de53827054e",
+    "api_container_name": "wefylabs-v6-preview-api-1b1d1f9e5b28",
+    "runtime": "Actual image CMD/entrypoint; existing owned synthetic DB/Redis; no schema writes requested.",
+    "container_created": true,
+    "configuration_checks": {
+      "internal_network": true,
+      "only_owned_members": true,
+      "network_owner": true,
+      "api_only_owned_network": true,
+      "readonly_root": true,
+      "nonroot": true,
+      "only_tmpfs_no_host_mounts": true,
+      "default_image_command": true
+    },
+    "internal_network_verified": true,
+    "only_owned_network_members": true,
+    "api_uses_only_internal_network": true,
+    "api_has_no_published_port": true,
+    "read_only_root": true,
+    "nonroot_user": "appuser",
+    "no_host_mounts": true,
+    "default_image_command": [
+      "/app/entrypoint.sh"
+    ],
+    "loopback_relay_binding": true,
+    "relay_fixed_target": "api:8000",
+    "relay_has_application_credentials": false,
+    "relay_networks": [
+      "bridge",
+      "wefylabs-v6-preview-net-1b1d1f9e5b28"
+    ],
+    "readiness": {
+      "status": "ready",
+      "database": "ok",
+      "cache": "ok",
+      "checks": {
+        "database": "ok",
+        "redis": "ok"
+      },
+      "version": "1.0.0"
+    }
+  },
+  "image_id": "sha256:aa23b113d9060885dd277d6ea40859c27ef3ed9244d5a41af3177de53827054e",
+  "source_commit": "4ca5c52aa0d3c52ac2964e4c3476f07696782668",
+  "fixture_journey": "recovery-committed-journey-20261206",
+  "checker_sha256": "a74dda98904156549bed88ae1e9efb93561888b6322e63b8bc0b60d94321e802",
+  "probe_code_sha256": "baf5ef7b0bb19f32233943cde08c2a05ee35e53fdadabc7d556a6eca01c32b68",
+  "probe": {
+    "stored_omitted_decision": "PENDING",
+    "effective_permission": false,
+    "effective_status": "UNKNOWN",
+    "selected_rows_before": 0,
+    "selected_rows_after_rollback": 0,
+    "no_commit_performed": true,
+    "successful": true,
+    "scope": "Actual ORM/PG/consent guard, selected existing synthetic lead, uncommitted row rolled back; no API/send/worker or legal consent assertion."
+  },
+  "runtime_cleanup": {
+    "relay_container_removed": true,
+    "api_container_removed": true,
+    "owned_network_removed": true,
+    "private_temp_removed": true,
+    "existing_services_preserved": true,
+    "successful": true
+  }
+}

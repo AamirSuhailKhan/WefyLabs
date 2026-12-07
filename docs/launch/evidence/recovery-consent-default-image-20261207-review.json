@@ -1,0 +1,24 @@
+{
+  "successful": true,
+  "checks": {
+    "baseline_implicit_grant_reproduced": true,
+    "new_implicit_decision_denied": true,
+    "same_selected_retained_fixture": true,
+    "same_probe_code": true,
+    "new_committed_image": true,
+    "both_transactions_rollback_without_retained_rows": true,
+    "actual_runtime_config_and_readiness": true,
+    "both_owned_runtime_cleanups": true,
+    "0_container_absent": true,
+    "0_network_absent": true,
+    "1_container_absent": true,
+    "1_network_absent": true
+  },
+  "artifact_sha256": {
+    "recovery-consent-default-image-20261207.json": "6385610dd01572739e93468cd208007c2079041bc1a88cf2622e859483cf1981",
+    "recovery-consent-default-baseline-20261207.json": "2927013ced3f9111ca6a1556a3b5b2c9a8a60fc307902c0e142687969059a777",
+    "recovery-shipping-consent-build-20261207.json": "c5206bd4237d16a51a396f72bc33c5d90a1c5e23657447e46c3b7e6ed8fcd333"
+  },
+  "checker_sha256": "d9ae103bd68913ce97ef32ad0f00dbde90b114aa2c5c5eab4eb79736696ffd8a",
+  "scope": "Selected actual old/new image ORM/PG/guard default probe and rollback/cleanup review; no historical-row consent validation, legal rights or release certificate."
+}
