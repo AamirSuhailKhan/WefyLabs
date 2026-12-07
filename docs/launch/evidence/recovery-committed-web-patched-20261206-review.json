@@ -1,0 +1,20 @@
+{
+  "successful": true,
+  "source_commit": "20464a7f3b4e771ce8e4fe08c08c45f304a6e6f3",
+  "checks": {
+    "completed": true,
+    "all_exported_blobs_match": true,
+    "manifest_digest": true,
+    "four_successful_owned_checks": true,
+    "direct_lock_pins_match": true,
+    "source_bytes_unchanged": true,
+    "no_source_references_and_owned_temp_absent": true,
+    "public_registry_only_lockfile": true,
+    "current_checker": true
+  },
+  "committed_files": 273,
+  "mismatched_paths": [],
+  "metadata_sha256": "70b3c7806085cfff2eff6b1ed999213b52dfd0dad66d2b546d17d4d3a51d6eb1",
+  "checker_sha256": "a73ba487810189b9cc349dd29c573a9cb648512bbba299be161543ee4d3054d9",
+  "scope": "Independent raw Git blob/metadata/source/pin/normal cleanup review; Windows build only, no browser/API/Linux image/provider or release acceptance."
+}

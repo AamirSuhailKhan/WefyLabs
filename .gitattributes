@@ -45,3 +45,9 @@
 /scripts/research/v6_runtime/review_committed_web.py -text whitespace=cr-at-eol
 /scripts/research/v6_runtime/check_committed_web_audit.py -text whitespace=cr-at-eol
 /scripts/research/v6_runtime/prepare_next_patch.py -text whitespace=cr-at-eol
+
+# Preserve fresh committed frontend/API journey identities.
+/docs/launch/evidence/recovery-committed-journey-*.json -text whitespace=cr-at-eol
+/scripts/research/v6_runtime/run_committed_recovery_workflows.py -text whitespace=cr-at-eol
+/scripts/research/v6_runtime/check_committed_recovery_workflows.mjs -text whitespace=cr-at-eol
+/scripts/research/v6_runtime/review_committed_recovery_workflows.py -text whitespace=cr-at-eol

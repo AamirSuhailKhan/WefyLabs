@@ -1,0 +1,43 @@
+{
+  "successful": true,
+  "checks": {
+    "completed_parent": true,
+    "committed_source_mode": true,
+    "all_committed_blobs_match": true,
+    "only_declared_generated_or_dotenv_omissions": true,
+    "frozen_source_unchanged": true,
+    "fresh_next_patch_and_direct_lock_pins": true,
+    "actual_case_count": true,
+    "no_api_reply_mocks": true,
+    "browser_runtime_and_external_requests": true,
+    "read_only_postconditions": true,
+    "same_verified_local_candidate": true,
+    "actual_runtime_configuration": true,
+    "actual_readiness": true,
+    "paired_retained_fixture": true,
+    "seeded_visit_not_booking": true,
+    "owned_install_build_browser_cleanup": true,
+    "owned_source_absent": true,
+    "owned_runtime_cleanup": true,
+    "current_run_committed_recovery_workflows.py": true,
+    "current_check_committed_recovery_workflows.mjs": true,
+    "current_preview_journey_fixture.py": true,
+    "current_preview_api_runtime.py": true,
+    "current_sql_auditor": true,
+    "current_containers_absent": true,
+    "current_networks_absent": true
+  },
+  "frontend_git_commit": "20464a7f3b4e771ce8e4fe08c08c45f304a6e6f3",
+  "committed_files": 273,
+  "mismatched_paths": [],
+  "artifact_sha256": {
+    "recovery-committed-journey-20261206-invocation.json": "dcc49ead92abd65883b4ade7df9d89f9844597881d2df29c8a3ac77d8389ac38",
+    "recovery-committed-journey-20261206.json": "0b24c7860f0e93bc43758beb2ee5e95dd54a9e84066b1abd66315109a21b5e90",
+    "recovery-shipping-booking-build-20261206.json": "cddf7b9f68462a197a6b74463ff20a33d4c318283ef2c3cf6894f7f486708caa",
+    "recovery-committed-journey-20261206-desktop.png": "b71a3a77be3ab3046348ecc9898f09f778abefc7e129c25ab5e6873da6100a22",
+    "recovery-committed-journey-20261206-mobile.png": "d71edcb3d2ef79f85209dcefe9d204ec874aee8f2a6e11fd75c15e9b738154a0",
+    "recovery-committed-journey-20261206-logout.png": "82c44b04b195aea817754fdb8032e17be9cd0e840740da4588ce6c79af32aa07"
+  },
+  "checker_sha256": "7867fee2f79a780f8bcf9c8e3449e460efafa728f55372ff3940620c9520f649",
+  "scope": "Fresh committed Windows Next15.5.29 frontend/real API/DB/browser selected workflow and cleanup. Seeded simulated past visit is not booking; synthetic records retained. No Linux shipping/worker/provider/operator/business or release certificate."
+}
