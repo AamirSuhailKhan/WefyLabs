@@ -51,3 +51,9 @@
 /scripts/research/v6_runtime/run_committed_recovery_workflows.py -text whitespace=cr-at-eol
 /scripts/research/v6_runtime/check_committed_recovery_workflows.mjs -text whitespace=cr-at-eol
 /scripts/research/v6_runtime/review_committed_recovery_workflows.py -text whitespace=cr-at-eol
+
+# Preserve selected consent-default semantic probes and pinned verification.
+/docs/launch/evidence/recovery-consent-default-*.json -text whitespace=cr-at-eol
+/docs/launch/evidence/pinned-consent-default-*.json -text whitespace=cr-at-eol
+/docs/launch/evidence/pinned-consent-default-*.xml -text whitespace=cr-at-eol
+/scripts/research/v6_runtime/check_consent_default.py -text whitespace=cr-at-eol

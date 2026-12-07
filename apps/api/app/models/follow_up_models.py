@@ -178,7 +178,8 @@ class CommunicationConsent(Base, TimestampMixin):
     organization_id: Mapped[str] = mapped_column(String(36), nullable=False, index=True)
     channel: Mapped[str] = mapped_column(String(30), nullable=False) # WHATSAPP | SMS | EMAIL | TELEGRAM
     purpose: Mapped[str] = mapped_column(String(50), default="MARKETING_AND_FOLLOWUP", nullable=False)
-    status: Mapped[str] = mapped_column(String(30), default="OPTED_IN", nullable=False) # OPTED_IN | OPTED_OUT | PENDING | EXPIRED
+    # A new row is not an opt-in decision. Grants must be recorded explicitly.
+    status: Mapped[str] = mapped_column(String(30), default="PENDING", nullable=False) # PENDING | OPTED_IN | OPTED_OUT | EXPIRED
     source: Mapped[str] = mapped_column(String(50), default="WEBSITE_INQUIRY", nullable=False)
     consent_timestamp: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
     withdrawn_timestamp: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)

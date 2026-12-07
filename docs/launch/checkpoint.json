@@ -2,11 +2,11 @@
   "base_sha": "1179b24e2ea2613fcfe72837b809bbd1c41879a6",
   "branch": "launch/v6-hardening",
   "release": "L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED",
-  "current_task": "Finalize stage126 verified committed patched frontend and real journey proof; then isolated omitted-consent-decision probe.",
-  "next_command": "Finish stage126 owned private/secret/rawbyte/protected-user checks and commit only verified committed frontend controller/driver/reviewer + proof/docs. check_consent_default.py remains prepared untracked/excluded; then run it with --build-label recovery-shipping-booking-build-20261206 --journey-label recovery-committed-journey-20261206 --label recovery-consent-default-baseline-20261207. It checks a suspected omitted-decision ORM default on an existing labelled synthetic lead inside a transaction that always rolls back; no grant persists and no send/worker action. If reproduced, bounded fail-closed default repair and PG regressions next; no source edits before the ongoing completed-proof commit. Current fullbackend/approvedworker/Linuxshipping/schema/default/recovery/operator/business/rights remain OPEN.",
+  "current_task": "Finalize stage127 consent client-default repair proof and commit; then new shipping API candidate/runtime probe.",
+  "next_command": "Owned stage127 scans/rawbytes/protecteduser check/commit; then build_shipping_image.py --label recovery-shipping-consent-build-20261207 --max-seconds1800, isolated probe/review, actual defaultentrypoint HTTP readiness and check_consent_default.py --build-label recovery-shipping-consent-build-20261207 --journey-label recovery-committed-journey-20261206 --label recovery-consent-default-image-20261207. Expected PENDING/permissionfalse/rollback0 must be measured, not inferred. Current oldimage2c82 baseline OPTED_IN GRANTEDtrue retained. Then full current backend/remaining defaults/schema/approvedworker/Linuxshipping/recovery/operator/business/rights gates remain OPEN. No source edits during checks; preserve userpredev and all unrelated edits.",
   "authorization": "V6 local implementation adopted by user; external actions excluded",
   "local_database": "Owned pinned PostgreSQL/Redis;0062;413models/414tables.24Novemberread-only audit retains490differences and6105column-default metadata entries; all semantic/migration decisions OPEN, vector reflection unrecognized. No replacement/reset/DDL or demo processes.",
-  "last_verified": "7 December stage126: committed20464a7/fresh Next15.5.29 frontend273Git blobs/build/typecheck149specs/22pins and actual42browser+11SQL/independent reviews/unchanged source/owned cleanup/3inspected captures pass. Latest prod npm audit0known advisories; old workspace modules untouched. Completed870V6 source543b6cbc0failures/errors/skips and cleanup, same source rechecked7December. NativeAPI-test1380bytes unchanged; Linuxfrontend/current fullbackend/approvedworker/schema/default/recovery/operator/business/rights remain OPEN. See COMMITTED_RECOVERY_JOURNEY_CONTRACT.md. L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED.",
+  "last_verified": "7 December stage127: omitted legacy decision ORM default changed OPTED_IN toPENDING after actualimage/PG/guard reproduction (GRANTEDtrue), with rollback0rows.5focused regressions pass after6baseline failure entries;875fullV6pass0failures/errors/skips atf51e226d/source unchanged/owned cleanup. Pinned91methods+116subtests/108pins/1381hashes and independent review pass. CatalogstatusNOTNULL/server_defaultNULL; no DDL/migration/data rewrite.2pre-existing modelF401findings unchanged; newtest/probeRuffFpass. Shippingimage2c82predates fix; rebuild/runtimeprobe pending. Historical grants/other defaults and wider release gates OPEN. L0 RED; L1 BLOCKED; L2 EXTERNAL_BLOCKED.",
   "running_checks": [],
   "latest_complete_backend": {
     "label": "pinned-backend-20261130",
@@ -51,12 +51,12 @@
   "overall_source_sha256": "ea188ca2766c4a0429be4eb1483a41251705cf142644673f3c80122cae150df0",
   "future_uncommitted_scope": [],
   "latest_complete_v6": {
-    "label": "recovery-next-patch-full-20261206",
-    "source_sha256": "543b6cbc33bcd3b56565bfad6f742316df9c4861e4ddfde28684b63293a98a58",
-    "tests_run": 870,
+    "label": "recovery-consent-default-full-20261207",
+    "source_sha256": "f51e226de5294db1a7e17997b17338573407348897b84059c5ad0098055f9332",
+    "tests_run": 875,
     "failures": 0,
     "errors": 0,
     "skipped": 0,
-    "status": "COMPLETED source unchanged/owned cleanup; same source rechecked7December; not full backend"
+    "status": "COMPLETED source unchanged and owned cleanup; not full backend"
   }
 }

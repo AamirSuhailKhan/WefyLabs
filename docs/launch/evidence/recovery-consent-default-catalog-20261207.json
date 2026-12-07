@@ -1,0 +1,13 @@
+{
+  "successful": true,
+  "database_container_id": "14ac60fad1fdbb0ce559af887306a3d7bab04cb5982f02d9f2b139c565b224b1",
+  "query_mode": "BEGIN READ ONLY; ROLLBACK",
+  "column": {
+    "table": "communication_consents",
+    "column": "status",
+    "data_type": "character varying",
+    "nullable": "NO",
+    "server_default": null
+  },
+  "scope": "Owned lab selected catalog column only; no schema or data changes; no semantic review of all columns."
+}

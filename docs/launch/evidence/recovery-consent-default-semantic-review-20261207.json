@@ -1,0 +1,24 @@
+{
+  "table": "communication_consents",
+  "column": "status",
+  "model": "app.models.follow_up_models.CommunicationConsent",
+  "default_kind": "SQLAlchemy client default",
+  "previous_default": "OPTED_IN",
+  "new_default": "PENDING",
+  "decision": "An omitted decision cannot mint permission; require an explicit stored grant.",
+  "scope": "New ORM/client-default insert behavior only; no reinterpretation or update of existing legacy grants.",
+  "owned_lab_catalog": {
+    "nullable": false,
+    "server_default": null,
+    "evidence": "recovery-consent-default-catalog-20261207.json"
+  },
+  "reproduction": "recovery-consent-default-baseline-20261207.json",
+  "focused_baseline": "recovery-consent-default-focused-baseline-20261207.json",
+  "focused_corrected": "recovery-consent-default-focused-20261207.json",
+  "full_v6": "recovery-consent-default-full-20261207.json",
+  "migrations_or_existing_data_writes": "NONE",
+  "historical_implicit_grant_provenance": "UNVERIFIED",
+  "other_consent_source_timestamp_and_global_defaults": "OPEN; no all-6105-default semantic approval",
+  "shipping_image_reverification": "PENDING;2c82containsolddefault",
+  "current_model_sha256": "628060914d3624a067222dcc8ed5268ecbc59ff98e8c315d04b2a9b5fa1a6647"
+}

@@ -1,0 +1,50 @@
+{
+  "successful_scoped_comparison": true,
+  "reports": {
+    "baseline": {
+      "source_sha256": "2f4b06209adc71e786f7384d269c3779ebbd0ef86061f6f68cac3bc4961dcc80",
+      "exit_code": 1,
+      "findings": [
+        {
+          "code": "F401",
+          "message": "`sqlalchemy.dialects.postgresql.UUID` imported but unused",
+          "location": {
+            "column": 44,
+            "row": 15
+          }
+        },
+        {
+          "code": "F401",
+          "message": "`app.models.base_mixins.SoftDeleteMixin` imported but unused",
+          "location": {
+            "column": 52,
+            "row": 18
+          }
+        }
+      ]
+    },
+    "current": {
+      "source_sha256": "628060914d3624a067222dcc8ed5268ecbc59ff98e8c315d04b2a9b5fa1a6647",
+      "exit_code": 1,
+      "findings": [
+        {
+          "code": "F401",
+          "message": "`sqlalchemy.dialects.postgresql.UUID` imported but unused",
+          "location": {
+            "column": 44,
+            "row": 15
+          }
+        },
+        {
+          "code": "F401",
+          "message": "`app.models.base_mixins.SoftDeleteMixin` imported but unused",
+          "location": {
+            "column": 52,
+            "row": 18
+          }
+        }
+      ]
+    }
+  },
+  "scope": "Ruff F comparison only: two existing unused imports unchanged; no whole-module lint pass asserted."
+}
