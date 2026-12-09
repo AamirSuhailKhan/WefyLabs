@@ -24,6 +24,33 @@ optional_security = HTTPBearer(auto_error=False)
 # Falls back to in-memory gracefully when Redis is unavailable.
 from app.common.redis.rate_limiter import check_rate_limit, clear_rate_limits  # noqa: E402
 
+SAFE_TENANT_ROLES = {"OWNER", "ADMIN", "MANAGER", "AGENT", "VIEWER"}
+
+
+def _normalize_tenant_role(raw_role: object) -> str:
+    """Return a safe tenant role.
+
+    Missing/blank roles are treated as AGENT for backward compatibility.
+    Unknown roles fail closed instead of silently becoming privileged.
+    """
+    if raw_role is None:
+        return "AGENT"
+
+    role = str(raw_role).strip().upper()
+    if not role:
+        return "AGENT"
+
+    if role not in SAFE_TENANT_ROLES:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail={
+                "code": "INVALID_ORGANIZATION_ROLE",
+                "message": "The organization membership role is invalid.",
+            },
+        )
+
+    return role
+
 
 async def check_auth_rate_limit(request: Request) -> None:
     """Enforces distributed rate limiting for auth endpoints.
@@ -195,6 +222,7 @@ class TenantContext:
         ctx = cls(
             organization_id=str(organization_id),
             broker_id=broker_id,
+            role="AGENT",
             is_background=True
         )
         current_tenant_ctx.set(ctx)
@@ -205,6 +233,7 @@ class TenantContext:
         """Constructs a tenant context for internal system operations."""
         ctx = cls(
             organization_id=str(organization_id),
+            role="AGENT",
             is_background=True
         )
         current_tenant_ctx.set(ctx)
@@ -230,16 +259,22 @@ async def get_current_tenant(
 ) -> TenantContext:
     """Resolve tenant context server-side and validate any workspace selection.
 
-    A client header can select among memberships but never grants access by
-    itself. Single-membership users remain backward compatible; users in more
-    than one organization must select an organization explicitly.
+    Security rule:
+    - Client headers select only among server-side memberships.
+    - Missing membership is forbidden.
+    - Multiple memberships require explicit selection.
+    - Role never defaults to ADMIN.
     """
     result = await db.execute(
         select(OrganizationMember.organization_id, OrganizationMember.role).where(
             OrganizationMember.broker_id == current_broker.id
         )
     )
-    memberships = {str(row[0]): (row[1] or "AGENT").upper() for row in result.all()}
+
+    memberships: dict[str, str] = {}
+    for org_id, role in result.all():
+        memberships[str(org_id)] = _normalize_tenant_role(role)
+
     organization_ids = list(memberships.keys())
 
     if not organization_ids:
@@ -262,7 +297,8 @@ async def get_current_tenant(
                     "message": "The organization context must be a valid UUID.",
                 },
             ) from exc
-        if selected_organization_id not in organization_ids:
+
+        if selected_organization_id not in memberships:
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN,
                 detail={
@@ -270,12 +306,12 @@ async def get_current_tenant(
                     "message": "You do not belong to the selected organization.",
                 },
             )
-        selected_role = memberships.get(selected_organization_id, "AGENT")
+
         ctx = TenantContext(
             organization_id=selected_organization_id,
             broker_id=current_broker.id,
             user_id=str(current_broker.id),
-            role=selected_role,
+            role=memberships[selected_organization_id],
         )
         current_tenant_ctx.set(ctx)
         return ctx
@@ -290,12 +326,11 @@ async def get_current_tenant(
         )
 
     selected_org_id = organization_ids[0]
-    selected_role = memberships.get(selected_org_id, "AGENT")
     ctx = TenantContext(
         organization_id=selected_org_id,
         broker_id=current_broker.id,
         user_id=str(current_broker.id),
-        role=selected_role,
+        role=memberships[selected_org_id],
     )
     current_tenant_ctx.set(ctx)
     return ctx
@@ -311,44 +346,50 @@ async def get_optional_tenant(
     """Resolves optional tenant context if valid credentials exist, otherwise returns None."""
     if not current_broker:
         return None
-    try:
-        result = await db.execute(
-            select(OrganizationMember.organization_id, OrganizationMember.role).where(
-                OrganizationMember.broker_id == current_broker.id
-            )
+
+    result = await db.execute(
+        select(OrganizationMember.organization_id, OrganizationMember.role).where(
+            OrganizationMember.broker_id == current_broker.id
         )
-        memberships = {str(row[0]): (row[1] or "AGENT").upper() for row in result.all()}
-        organization_ids = list(memberships.keys())
-        if not organization_ids:
+    )
+
+    memberships: dict[str, str] = {}
+    for org_id, role in result.all():
+        memberships[str(org_id)] = _normalize_tenant_role(role)
+
+    if not memberships:
+        return None
+
+    if requested_organization_id:
+        try:
+            selected_org = str(uuid.UUID(requested_organization_id))
+        except ValueError:
             return None
 
-        if requested_organization_id:
-            try:
-                selected_org = str(uuid.UUID(requested_organization_id))
-                if selected_org in memberships:
-                    ctx = TenantContext(
-                        organization_id=selected_org,
-                        broker_id=current_broker.id,
-                        user_id=str(current_broker.id),
-                        role=memberships[selected_org],
-                    )
-                    current_tenant_ctx.set(ctx)
-                    return ctx
-            except ValueError:
-                pass
-        if len(organization_ids) == 1:
-            selected_org = organization_ids[0]
-            ctx = TenantContext(
-                organization_id=selected_org,
-                broker_id=current_broker.id,
-                user_id=str(current_broker.id),
-                role=memberships[selected_org],
-            )
-            current_tenant_ctx.set(ctx)
-            return ctx
+        if selected_org not in memberships:
+            return None
+
+        ctx = TenantContext(
+            organization_id=selected_org,
+            broker_id=current_broker.id,
+            user_id=str(current_broker.id),
+            role=memberships[selected_org],
+        )
+        current_tenant_ctx.set(ctx)
+        return ctx
+
+    if len(memberships) != 1:
         return None
-    except Exception:
-        return None
+
+    selected_org = next(iter(memberships.keys()))
+    ctx = TenantContext(
+        organization_id=selected_org,
+        broker_id=current_broker.id,
+        user_id=str(current_broker.id),
+        role=memberships[selected_org],
+    )
+    current_tenant_ctx.set(ctx)
+    return ctx
 
 
 async def require_active_subscription(

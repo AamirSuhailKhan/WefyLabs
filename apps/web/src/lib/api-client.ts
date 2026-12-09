@@ -13,8 +13,17 @@ import { isRecoveryPreview } from './application-profile';
 
 export const getApiBase = (): string => {
   let base = process.env.NEXT_PUBLIC_API_URL ? process.env.NEXT_PUBLIC_API_URL.replace(/\/$/, '') : '';
+  const deployedRecoveryPreview =
+    process.env.NODE_ENV === 'production' &&
+    process.env.NEXT_PUBLIC_APPLICATION_PROFILE === 'recovery_preview';
+
   if (typeof window !== 'undefined') {
     if (!base) {
+      if (deployedRecoveryPreview) {
+        throw new Error(
+          'NEXT_PUBLIC_API_URL is not configured for the deployed Recovery preview. Set it to the FastAPI origin ending in /api/v1.'
+        );
+      }
       return `${window.location.origin}/api/v1`;
     }
     // Harmonize localhost and 127.0.0.1 to avoid cross-site cookie restrictions
@@ -25,6 +34,13 @@ export const getApiBase = (): string => {
     }
     return base;
   }
+
+  if (!base && deployedRecoveryPreview) {
+    throw new Error(
+      'NEXT_PUBLIC_API_URL is required for production Recovery preview builds.'
+    );
+  }
+
   return base || 'http://localhost:8000/api/v1';
 };
 

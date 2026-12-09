@@ -1,73 +1,96 @@
 """
-BeetleLabs Distributed Redis Rate Limiter
-==========================================
-Replaces the in-memory rate limiter with a Redis-backed sliding-window counter
-that is shared across all Kubernetes replicas.
+WefyLabs Distributed Redis Rate Limiter
+======================================
 
-Falls back to in-memory safely when Redis is unavailable so a Redis outage
-does not take down authentication — it degrades to per-process limiting instead.
-
-Key design:
-- Uses Redis INCR + EXPIRE (atomic sliding window)
-- TTL-based per-key expiry — no manual cleanup needed
-- Fail-open on Redis errors (log warning, allow request)
-- Pluggable: same interface as old in-memory limiter
+Redis-backed rate limiting shared across replicas, with an in-memory fallback.
+When Redis is unavailable, the service remains available but rate limiting is
+per-process only. The fallback state is observable through helper functions so
+health/readiness endpoints or diagnostics can mark the service degraded.
 """
 from __future__ import annotations
 
 import logging
 import time
 from collections import defaultdict
+from enum import Enum
 from typing import Dict, List, Optional
+
+from fastapi import HTTPException, Request, status
 
 logger = logging.getLogger("beetlelabs.rate_limiter")
 
-# ─── Redis Client (module-level singleton) ─────────────────────────────────────
-
 _redis_client = None
-_redis_unavailable = False  # Circuit breaker: stop re-trying on every request
+_redis_unavailable = False
+_last_redis_warning_at = 0.0
+_REDIS_WARNING_INTERVAL_SECONDS = 60.0
+
+
+def _warn_redis_fallback(message: str, exc: Exception | None = None) -> None:
+    """Throttle Redis outage warnings so auth routes do not flood logs."""
+    global _last_redis_warning_at
+    now = time.time()
+    if now - _last_redis_warning_at >= _REDIS_WARNING_INTERVAL_SECONDS:
+        _last_redis_warning_at = now
+        if exc is not None:
+            logger.warning("%s: %s", message, exc)
+        else:
+            logger.warning("%s", message)
+
+
+def is_rate_limiter_degraded() -> bool:
+    """True when Redis-backed distributed limiting is unavailable."""
+    return bool(_redis_unavailable)
+
+
+def get_rate_limiter_status() -> dict[str, object]:
+    """Small diagnostics payload for health/ops endpoints."""
+    return {
+        "backend": "memory" if _redis_unavailable else "redis",
+        "distributed": not _redis_unavailable,
+        "degraded": _redis_unavailable,
+    }
 
 
 def _get_redis():
-    """Returns a synchronous redis client (thread-safe, connection-pooled)."""
+    """Returns a synchronous redis client, or None when fallback is active."""
     global _redis_client, _redis_unavailable
+
     if _redis_unavailable:
         return None
+
     if _redis_client is not None:
         return _redis_client
+
     try:
         import redis
         from app.config import settings
+
         _redis_client = redis.from_url(
             settings.REDIS_URL,
-            socket_timeout=0.5,          # 500ms timeout — fast fail
+            socket_timeout=0.5,
             socket_connect_timeout=0.5,
             decode_responses=True,
         )
         _redis_client.ping()
-        logger.info("[RateLimiter] Redis connection established — distributed rate limiting active")
+        logger.info("[RateLimiter] Redis connection established; distributed rate limiting active")
         return _redis_client
     except Exception as exc:
-        logger.warning(
-            f"[RateLimiter] Redis unavailable — falling back to in-memory rate limiting: {exc}"
-        )
         _redis_unavailable = True
+        _warn_redis_fallback(
+            "[RateLimiter] Redis unavailable; falling back to per-process in-memory rate limiting",
+            exc,
+        )
         return None
 
 
-# ─── In-memory fallback ────────────────────────────────────────────────────────
-
 _fallback_store: Dict[str, List[float]] = defaultdict(list)
-
-_FALLBACK_WINDOW = 60.0
-_FALLBACK_MAX = 5
 
 
 def _check_inmemory(key: str, limit: int, window: float) -> bool:
-    """Returns True if the request is allowed, False if rate-limited."""
     now = time.time()
     timestamps = [ts for ts in _fallback_store[key] if now - ts < window]
     if len(timestamps) >= limit:
+        _fallback_store[key] = timestamps
         return False
     timestamps.append(now)
     _fallback_store[key] = timestamps
@@ -75,14 +98,13 @@ def _check_inmemory(key: str, limit: int, window: float) -> bool:
 
 
 def clear_rate_limits() -> None:
-    """Resets in-memory fallback store. Used in tests."""
+    """Resets fallback store and Redis circuit-breaker. Used in tests."""
     _fallback_store.clear()
-    global _redis_client, _redis_unavailable
+    global _redis_client, _redis_unavailable, _last_redis_warning_at
     _redis_client = None
     _redis_unavailable = False
+    _last_redis_warning_at = 0.0
 
-
-# ─── Public API ────────────────────────────────────────────────────────────────
 
 def check_rate_limit(
     identifier: str,
@@ -91,45 +113,29 @@ def check_rate_limit(
     limit: int = 5,
     window_seconds: int = 60,
 ) -> bool:
-    """
-    Check and increment rate limit counter for the given identifier.
-
-    Returns:
-        True  — request is within the allowed rate, proceed
-        False — rate limit exceeded, deny the request
-
-    Args:
-        identifier:     Unique key per subject (e.g. client IP, broker_id)
-        prefix:         Redis key prefix to namespace different rate limit types
-        limit:          Max requests allowed in `window_seconds`
-        window_seconds: Sliding window duration in seconds
-    """
+    """Check and increment a rate limit counter."""
     r = _get_redis()
+    key = f"{prefix}:{identifier}"
 
     if r is not None:
-        # Redis sliding window using INCR + EXPIRE
-        key = f"{prefix}:{identifier}"
         try:
             pipeline = r.pipeline()
             pipeline.incr(key)
             pipeline.expire(key, window_seconds)
-            results = pipeline.execute()
-            count = results[0]
+            count = pipeline.execute()[0]
             return count <= limit
         except Exception as exc:
-            logger.warning(
-                f"[RateLimiter] Redis error during rate check for '{key}': {exc}. "
-                "Falling back to in-memory."
+            global _redis_unavailable
+            _redis_unavailable = True
+            _warn_redis_fallback(
+                f"[RateLimiter] Redis error during rate check for '{key}'; falling back to per-process memory",
+                exc,
             )
-            # Fall through to in-memory on transient Redis errors
-            return _check_inmemory(f"{prefix}:{identifier}", limit, float(window_seconds))
-    else:
-        # Redis unavailable — use in-memory fallback
-        return _check_inmemory(f"{prefix}:{identifier}", limit, float(window_seconds))
+
+    return _check_inmemory(key, limit, float(window_seconds))
 
 
 def get_remaining(identifier: str, *, prefix: str = "rl:auth", limit: int = 5) -> Optional[int]:
-    """Returns remaining request count for headers (best-effort, returns None on error)."""
     r = _get_redis()
     if r is None:
         return None
@@ -143,27 +149,22 @@ def get_remaining(identifier: str, *, prefix: str = "rl:auth", limit: int = 5) -
         return None
 
 
-# ─── Multi-Tier Enterprise Rate Limiter (Part 17) ─────────────────────────────
-from enum import Enum
-from fastapi import Request, HTTPException, status
-
-
 class RateLimitTier(str, Enum):
-    PUBLIC = "PUBLIC"              # Anonymous traffic, landing page queries: 30 req/min
-    AUTHENTICATED = "AUTHENTICATED" # Standard user CRM interaction: 120 req/min
-    AI_EXPENSIVE = "AI_EXPENSIVE"   # Heavy LLM inference, predictive models: 20 req/min
-    ADMIN = "ADMIN"                # Super-admin and settings operations: 60 req/min
-    WEBHOOK = "WEBHOOK"            # Meta/Google inbound webhooks: 300 req/min
-    BACKGROUND = "BACKGROUND"      # Internal background tasks: 600 req/min
+    PUBLIC = "PUBLIC"
+    AUTHENTICATED = "AUTHENTICATED"
+    AI_EXPENSIVE = "AI_EXPENSIVE"
+    ADMIN = "ADMIN"
+    WEBHOOK = "WEBHOOK"
+    BACKGROUND = "BACKGROUND"
 
 
 TIER_LIMITS: Dict[RateLimitTier, tuple[int, int]] = {
-    RateLimitTier.PUBLIC: (30, 60),           # 30 req / 60s
-    RateLimitTier.AUTHENTICATED: (120, 60),   # 120 req / 60s
-    RateLimitTier.AI_EXPENSIVE: (20, 60),     # 20 req / 60s
-    RateLimitTier.ADMIN: (60, 60),            # 60 req / 60s
-    RateLimitTier.WEBHOOK: (300, 60),         # 300 req / 60s
-    RateLimitTier.BACKGROUND: (600, 60),      # 600 req / 60s
+    RateLimitTier.PUBLIC: (30, 60),
+    RateLimitTier.AUTHENTICATED: (120, 60),
+    RateLimitTier.AI_EXPENSIVE: (20, 60),
+    RateLimitTier.ADMIN: (60, 60),
+    RateLimitTier.WEBHOOK: (300, 60),
+    RateLimitTier.BACKGROUND: (600, 60),
 }
 
 
@@ -172,46 +173,41 @@ def check_tiered_rate_limit(
     identifier: str,
     tenant_id: Optional[str] = None
 ) -> tuple[bool, int, int]:
-    """
-    Checks rate limit for a specific tier.
-    Keys are tenant-scoped: wefylabs:{tenant}:{tier}:{identifier}
-    Returns: (allowed: bool, current_count: int, limit: int)
-    """
     limit, window = TIER_LIMITS.get(tier, (60, 60))
     org = tenant_id if tenant_id else "global"
     prefix = f"wefylabs:{org}:rl:{tier.value.lower()}"
-
-    r = _get_redis()
     key = f"{prefix}:{identifier}"
 
+    r = _get_redis()
     if r is not None:
         try:
             pipeline = r.pipeline()
             pipeline.incr(key)
             pipeline.expire(key, window)
-            results = pipeline.execute()
-            count = results[0]
-            return (count <= limit, count, limit)
+            count = pipeline.execute()[0]
+            return count <= limit, count, limit
         except Exception as exc:
-            logger.warning(f"[TieredRateLimiter] Redis error: {exc}. Using fallback.")
+            global _redis_unavailable
+            _redis_unavailable = True
+            _warn_redis_fallback("[TieredRateLimiter] Redis error; using per-process fallback", exc)
 
-    # In-memory fallback
     now = time.time()
     timestamps = [ts for ts in _fallback_store[key] if now - ts < window]
     count = len(timestamps) + 1
     if len(timestamps) >= limit:
-        return (False, count, limit)
+        _fallback_store[key] = timestamps
+        return False, count, limit
+
     timestamps.append(now)
     _fallback_store[key] = timestamps
-    return (True, count, limit)
+    return True, count, limit
 
 
 def enforce_rate_limit(tier: RateLimitTier):
-    """
-    FastAPI dependency factory enforcing tiered rate limits on routes.
-    """
+    """FastAPI dependency factory enforcing tiered rate limits."""
     async def dependency(request: Request):
         from app.config import settings
+
         if settings.ENV in ("testing", "test"):
             return
 
@@ -235,5 +231,5 @@ def enforce_rate_limit(tier: RateLimitTier):
                 detail=f"Rate limit exceeded for tier '{tier.value}'. Maximum {limit} requests per minute.",
                 headers={"Retry-After": "60"}
             )
-    return dependency
 
+    return dependency

@@ -2,9 +2,9 @@ name: WefyLabs DevSecOps Enterprise CI/CD Pipeline
 
 on:
   push:
-    branches: [ main, staging ]
+    branches: [ main, staging, launch/v6-hardening ]
   pull_request:
-    branches: [ main ]
+    branches: [ main, staging, launch/v6-hardening ]
 
 jobs:
   devsecops-pipeline:
@@ -58,9 +58,9 @@ jobs:
         run: |
           .audit-tools/bin/bandit -r apps/api/app -ll -ii -x apps/api/app/tests,apps/api/tests
 
-      - name: Dependency Vulnerability Audit (safety)
+      - name: Dependency Vulnerability Audit (Safety)
         run: |
-          .audit-tools/bin/safety check -r apps/api/requirements.lock.txt --short-output || .audit-tools/bin/safety check -r apps/api/requirements.lock.txt --json > safety-report.json
+          .audit-tools/bin/safety check -r apps/api/requirements.lock.txt --short-output
 
       - name: Execute Enterprise Automated Test Suite
         working-directory: apps/api

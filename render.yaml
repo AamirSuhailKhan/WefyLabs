@@ -14,32 +14,56 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: "3.11.18"
+
       - key: ENV
         value: production
       - key: APPLICATION_PROFILE
         value: recovery_preview
       - key: LIVE_EXTERNAL_ACTIONS_ENABLED
         value: "false"
+
       - key: AUTO_CREATE_SCHEMA_ON_STARTUP
         value: "false"
       - key: RUN_MIGRATIONS_ON_STARTUP
         value: "false"
+
       - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_DIRECT_URL
         sync: false
       - key: REDIS_URL
         sync: false
+
       # Provisioned signing keys must be supplied deliberately; never rotate implicitly.
       - key: SECRET_KEY
         sync: false
       - key: SUPABASE_JWT_SECRET
         sync: false
+
       - key: CORS_ORIGINS
         sync: false
       - key: FRONTEND_URL
         sync: false
+
+      # Frontend build must also define NEXT_PUBLIC_API_URL=<this API origin>/api/v1.
+      # Render API itself does not use this variable, but declaring the contract here
+      # prevents ops drift across Vercel/Render configuration.
+      - key: NEXT_PUBLIC_API_URL
+        sync: false
+      - key: NEXT_PUBLIC_APPLICATION_PROFILE
+        value: recovery_preview
+
       # Supply reviewed platform-specific proxy trust; no assumed private ranges.
       - key: TRUSTED_PROXY_IPS
         sync: false
+
+      # Storage must be made explicit before real document/media uploads are enabled.
+      # Keep unset in Recovery preview if upload routes remain outside accepted scope.
+      - key: STORAGE_BACKEND
+        sync: false
+      - key: STORAGE_BUCKET_URL
+        sync: false
+
       - key: WORKERS
         value: "1"
       - key: DATABASE_POOL_SIZE
