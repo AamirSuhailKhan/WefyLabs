@@ -77,11 +77,13 @@ async def test_local_knowledge_paths_cannot_escape_root(tmp_path):
 
 def test_unknown_and_test_storage_fail_closed_in_production(monkeypatch):
     with pytest.raises(ValueError): get_storage_provider("misspelled-provider")
-    monkeypatch.setattr(settings, "ENV", "production")
-    monkeypatch.setattr(settings, "ALLOW_LOCAL_STORAGE_IN_PROD", False)
-    with pytest.raises(ValueError): get_storage_provider("mock")
-    with pytest.raises(ValueError): get_storage_provider("local")
-    with pytest.raises(RuntimeError): ObjectStorageService(backend="test")
+    for env_name in ("production", "staging"):
+        monkeypatch.setattr(settings, "ENV", env_name)
+        monkeypatch.setattr(settings, "ALLOW_LOCAL_STORAGE_IN_PROD", False)
+        with pytest.raises(ValueError): get_storage_provider("mock")
+        with pytest.raises(ValueError): get_storage_provider("local")
+        with pytest.raises(RuntimeError): ObjectStorageService(backend="local")
+        with pytest.raises(RuntimeError): ObjectStorageService(backend="test")
 
 
 @pytest.mark.asyncio

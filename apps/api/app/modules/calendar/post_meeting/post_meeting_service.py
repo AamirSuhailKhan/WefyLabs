@@ -177,7 +177,8 @@ class PostMeetingIntelligenceService:
         if dto.outcome_category != "NO_SHOW":
             try:
                 from app.modules.revenue_autopilot.tasks import process_site_visit_completed_task
-                process_site_visit_completed_task.delay(str(meeting.id))
+                from app.tasks.guards import safe_delay
+                safe_delay(process_site_visit_completed_task, str(meeting.id))
             except Exception as exc:
                 logger.debug(f"[POST_MEETING] Celery task dispatch skipped: {exc}")
 

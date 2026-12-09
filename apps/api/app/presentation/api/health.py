@@ -54,6 +54,7 @@ async def readiness_check():
     import redis.asyncio as aioredis
     from sqlalchemy import text
     from app.database import AsyncSessionLocal
+    from app.common.redis.rate_limiter import get_rate_limiter_status, is_rate_limiter_degraded
 
     async def _check_db() -> bool:
         try:
@@ -80,17 +81,21 @@ async def readiness_check():
     db_ok, redis_ok = await asyncio.gather(bounded(_check_db), bounded(_check_redis))
 
     is_ready = db_ok and redis_ok
+    rate_limiter_status = get_rate_limiter_status()
+    degraded = (not is_ready) or is_rate_limiter_degraded()
     status_code = status.HTTP_200_OK if is_ready else status.HTTP_503_SERVICE_UNAVAILABLE
 
     return JSONResponse(
         status_code=status_code,
         content={
             "status": "ready" if is_ready else "not_ready",
+            "degraded": degraded,
             "database": "ok" if db_ok else "error",
             "cache": "ok" if redis_ok else "error",
             "checks": {
                 "database": "ok" if db_ok else "failed",
                 "redis": "ok" if redis_ok else "failed",
+                "rate_limiter": rate_limiter_status,
             },
             "version": settings.VERSION,
         },
@@ -106,6 +111,7 @@ async def startup_check():
     """
     from sqlalchemy import text
     from app.database import AsyncSessionLocal
+    from app.common.redis.rate_limiter import get_rate_limiter_status, is_rate_limiter_degraded
     import redis.asyncio as aioredis
 
     db_ready = False
@@ -157,6 +163,7 @@ async def dependency_health_registry():
     """
     from sqlalchemy import text
     from app.database import AsyncSessionLocal
+    from app.common.redis.rate_limiter import get_rate_limiter_status, is_rate_limiter_degraded
     import redis.asyncio as aioredis
 
     t0 = time.perf_counter()
@@ -222,6 +229,7 @@ async def deep_health_check():
     import redis.asyncio as aioredis
     from sqlalchemy import text, select, func
     from app.database import AsyncSessionLocal
+    from app.common.redis.rate_limiter import get_rate_limiter_status, is_rate_limiter_degraded
     from app.infrastructure.security.secops import get_security_event_metrics
 
     db_ok = False
@@ -286,10 +294,14 @@ async def deep_health_check():
     smtp_configured = bool(settings.SMTP_HOST and settings.SMTP_PASSWORD)
 
     all_ok = db_ok and redis_ok
-    system_status = "healthy" if all_ok else ("degraded" if db_ok else "unhealthy")
+    from app.common.redis.rate_limiter import get_rate_limiter_status, is_rate_limiter_degraded
+    rate_limiter_status = get_rate_limiter_status()
+    degraded = (not all_ok) or is_rate_limiter_degraded()
+    system_status = "healthy" if (all_ok and not degraded) else ("degraded" if db_ok else "unhealthy")
 
     report = {
         "status": system_status,
+        "degraded": degraded,
         "service": settings.PROJECT_NAME,
         "version": settings.VERSION,
         "environment": settings.ENV,
@@ -303,6 +315,7 @@ async def deep_health_check():
                 "status": "ok" if redis_ok else "error",
                 "latency_ms": redis_latency_ms,
             },
+            "rate_limiter": rate_limiter_status,
             "gemini": {
                 "status": "configured" if gemini_configured else "not_configured",
                 "provider": "google-gemini",

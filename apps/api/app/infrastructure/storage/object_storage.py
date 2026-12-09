@@ -256,12 +256,12 @@ class ObjectStorageService:
             else backend
         ).lower()
 
-        is_prod = getattr(settings, "ENV", "").lower() in ("production", "prod")
+        is_prod = getattr(settings, "ENV", "").lower() in ("production", "prod", "staging")
         allow_local = getattr(settings, "ALLOW_LOCAL_STORAGE_IN_PROD", False)
 
         if is_prod and backend_name == "local" and not allow_local:
             raise RuntimeError(
-                "STORAGE_BACKEND cannot be 'local' in production! Ephemeral container filesystem "
+                "STORAGE_BACKEND cannot be 'local' in production/staging! Ephemeral container filesystem "
                 "will lose customer documents on redeploy. Configure 's3' or set ALLOW_LOCAL_STORAGE_IN_PROD=true."
             )
 
