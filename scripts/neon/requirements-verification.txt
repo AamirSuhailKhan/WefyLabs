@@ -1,0 +1,2 @@
+# Local process ownership/resource checks; not an application runtime dependency.
+psutil==7.2.2

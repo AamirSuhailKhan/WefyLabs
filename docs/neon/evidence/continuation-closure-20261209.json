@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-09",
+  "scope": "Continuation closure: new read-only catalog and restricted-login proof. Earlier broad tests remain at identical application bytes. Hosted access/schema contract/release remain open.",
+  "checks": {
+    "application_manifest_matches": true,
+    "same_application_source_as_catalog": true,
+    "restricted_role_probe_passed": true,
+    "role_private_container_cleanup": true,
+    "role_tool_hash_matches": true,
+    "catalog_read_only": true,
+    "catalog_zero_missing_mapped_objects": true,
+    "owned_services_only": true,
+    "credential_shape_scan_clean": true,
+    "git_diff_check": true
+  },
+  "api_files": 1146,
+  "api_mismatches": [],
+  "role_child_checks": 17,
+  "role_preservation_checks": 2,
+  "files_scanned": 89,
+  "findings": [],
+  "unreadable": [],
+  "owned_running_services": [
+    "wefylabs-v6-pg-79917495",
+    "wefylabs-v6-redis-79917495"
+  ],
+  "successful": true,
+  "document_links_checked": 89,
+  "missing_document_links": []
+}

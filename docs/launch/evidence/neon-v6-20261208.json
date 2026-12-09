@@ -1,0 +1,17 @@
+{
+  "commit_sha": "da43e76cb371213d88e83906c00be1f6c317ed38",
+  "source_sha256": "e6655d3c9ab7e88aabbf0930ad20d78b8a2efc94731e6dbca318b4d930bae48c",
+  "run_at_utc": "2026-12-08T11:58:04.565923+00:00",
+  "tests_run": 877,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "successful": true,
+  "child_successful": true,
+  "execution_status": "COMPLETED",
+  "database_backend": "postgresql",
+  "scope": "Current source at child start; real local synthetic rows/HTTP where named and pure helpers; no production/provider calls",
+  "parent_metadata_file": "neon-v6-20261208-invocation.json",
+  "child_result_received": true,
+  "launcher_exit_code": 0
+}

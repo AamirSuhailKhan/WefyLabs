@@ -10,10 +10,12 @@ from __future__ import annotations
 import logging
 import json
 import os
+import re
+import ssl
 from pathlib import Path
 from typing import Annotated, List, Union, Optional, Literal
 from dotenv import load_dotenv
-from pydantic import ValidationError, field_validator, model_validator
+from pydantic import Field, ValidationError, field_validator, model_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 logger = logging.getLogger("beetlelabs.config")
@@ -24,8 +26,16 @@ REPO_ROOT = API_DIR.parent.parent
 
 # Support explicit environment file override via ENV_FILE
 env_file_override = os.getenv("ENV_FILE")
-if env_file_override and Path(env_file_override).exists():
-    load_dotenv(Path(env_file_override), override=True)
+if env_file_override:
+    if Path(env_file_override).is_file():
+        load_dotenv(Path(env_file_override), override=True)
+    elif not os.getenv("DATABASE_URL"):
+        raise RuntimeError(
+            "Explicit ENV_FILE is missing and DATABASE_URL is not supplied; "
+            "refusing default environment fallback"
+        )
+    # Explicitly injected settings may be used without a file. Never fall back
+    # to another environment's credentials when an override was requested.
 else:
     # Explicitly load .env files with repo root taking canonical precedence
     if (REPO_ROOT / ".env").exists():
@@ -42,7 +52,99 @@ DEFAULT_SECRET_KEY = "beetlelabs_super_secret_jwt_key_2026_change_in_prod"
 DEFAULT_SUPABASE_SECRET = "supabase_jwt_secret_placeholder_32b_dev"
 
 
+def normalize_database_url(value: str) -> str:
+    """Normalize the driver without interpolating credentials into diagnostics."""
+    from sqlalchemy.engine import make_url
+    try:
+        url = make_url(value)
+        if url.drivername in {'postgres', 'postgresql'}:
+            url = url.set(drivername='postgresql+asyncpg')
+        if url.drivername not in {'postgresql+asyncpg', 'sqlite+aiosqlite'}:
+            raise ValueError
+        if url.drivername == 'postgresql+asyncpg' and (not url.host or not url.database):
+            raise ValueError
+        _ = url.port
+        return url.render_as_string(hide_password=False)
+    except Exception:
+        raise ValueError('Database URL must use PostgreSQL/asyncpg or SQLite/aiosqlite with a valid target') from None
+
+
+def database_connection_options(raw_url: str, *, connect_timeout: float = 10,
+        command_timeout: float | None = 20, statement_timeout: int | None = 20000,
+        application_name: str = 'wefylabs-api', schema: str | None = None):
+    """Adapt libpq URL TLS options to asyncpg; retain verified certificate checks.
+
+    asyncpg 0.31 has no channel_binding argument. Fail closed on an explicit
+    requirement; operators may explicitly choose verify-full as Neon documents.
+    Protocol prepared statement caches keep their driver defaults.
+    """
+    from sqlalchemy.engine import make_url
+    url = make_url(normalize_database_url(raw_url))
+    if schema and not re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*', schema):
+        raise ValueError('DB_SCHEMA must be a simple SQL identifier')
+    if url.drivername == 'sqlite+aiosqlite':
+        return url, {'check_same_thread': False}
+    query = dict(url.query)
+    if any(isinstance(value, tuple) for value in query.values()):
+        raise ValueError('Repeated database connection options are not supported')
+    if 'channel_binding' in query:
+        raise ValueError('asyncpg does not support channel_binding; explicitly use sslmode=verify-full without channel_binding')
+    supported = {'ssl', 'sslmode', 'sslrootcert', 'prepared_statement_cache_size'}
+    if set(query) - supported:
+        raise ValueError('Unsupported database URL option; use the documented connection settings')
+    if 'ssl' in query and 'sslmode' in query:
+        raise ValueError('Choose exactly one of ssl or sslmode')
+    mode = query.pop('sslmode', query.pop('ssl', None))
+    rootcert = query.pop('sslrootcert', None)
+    host = (url.host or '').lower()
+    neon = host.endswith('.neon.tech')
+    transaction_pooler = neon and '-pooler' in host.split('.')[0]
+    options = {'timeout': connect_timeout, 'command_timeout': command_timeout}
+    if mode in {'require', 'verify-ca', 'verify-full'} or (neon and mode is None):
+        try:
+            options['ssl'] = ssl.create_default_context(cafile=rootcert)
+        except (OSError, ssl.SSLError):
+            raise ValueError('Cannot load database TLS root certificates') from None
+    elif mode == 'disable' and not neon and not rootcert:
+        options['ssl'] = False
+    elif mode is not None or rootcert:
+        raise ValueError('Database TLS must use require or verify-full; Neon cannot disable TLS')
+    if 'prepared_statement_cache_size' in query:
+        try:
+            if int(query['prepared_statement_cache_size']) < 0:
+                raise ValueError
+        except ValueError:
+            raise ValueError('prepared_statement_cache_size must be a nonnegative integer') from None
+    server = {'application_name': application_name}
+    if schema and not transaction_pooler:
+        server['search_path'] = f'{schema}, public'
+    if statement_timeout is not None and not transaction_pooler:
+        server['statement_timeout'] = str(statement_timeout)
+    options['server_settings'] = server
+    return url.set(query=query), options
+
+
+def migration_database_url(explicit: str | None = None, fallback: str | None = None) -> str:
+    """Explicit Alembic target wins; prefer a direct endpoint for session DDL."""
+    from sqlalchemy.engine import make_url
+    raw = (explicit or os.getenv('ALEMBIC_DATABASE_URL') or os.getenv('DATABASE_DIRECT_URL')
+           or os.getenv('DATABASE_URL') or fallback)
+    if not raw:
+        raise ValueError('A direct database URL is required for migrations')
+    normalized = normalize_database_url(raw)
+    host = (make_url(normalized).host or '').lower()
+    if host.endswith('.neon.tech') and '-pooler' in host.split('.')[0]:
+        raise ValueError('Migrations require a direct Neon endpoint; configure DATABASE_DIRECT_URL')
+    return normalized
+
+
 class EnterpriseSettings(BaseSettings):
+    def __repr_args__(self):
+        # Debug/exception representations must not expose DB, Redis, signing or
+        # provider credentials. Explicit internal field access remains unchanged.
+        for name in ('PROJECT_NAME', 'VERSION', 'ENV', 'APPLICATION_PROFILE'):
+            yield name, getattr(self, name, None)
+
     PROJECT_NAME: str = "WefyLabs API"
     VERSION: str = "1.0.0"
     API_V1_STR: str = "/api/v1"
@@ -54,6 +156,17 @@ class EnterpriseSettings(BaseSettings):
 
     # Database & Cache
     DATABASE_URL: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/leadscore"
+    DATABASE_DIRECT_URL: Optional[str] = None
+    DATABASE_POOL_SIZE: Optional[int] = Field(default=None, ge=1, le=100)
+    DATABASE_MAX_OVERFLOW: Optional[int] = Field(default=None, ge=0, le=100)
+    DATABASE_POOL_TIMEOUT: float = Field(default=30, gt=0, le=300)
+    DATABASE_POOL_RECYCLE: int = Field(default=1800, ge=1, le=86400)
+    DATABASE_CONNECT_TIMEOUT: float = Field(default=10, gt=0, le=120)
+    DATABASE_COMMAND_TIMEOUT: float = Field(default=20, gt=0, le=600)
+    DATABASE_STATEMENT_TIMEOUT: int = Field(default=20000, ge=1, le=600000)
+    DATABASE_MIGRATION_STATEMENT_TIMEOUT: int = Field(default=900000, ge=1, le=3600000)
+    DATABASE_MIGRATION_LOCK_TIMEOUT: int = Field(default=5000, ge=1, le=60000)
+    DATABASE_USE_NULLPOOL: bool = False
     DB_SCHEMA: Optional[str] = None
     REDIS_URL: str = "redis://localhost:6379/0"
 
@@ -239,11 +352,19 @@ class EnterpriseSettings(BaseSettings):
         "https://*.beetlelabs.ai"
     ]
 
-    @field_validator("DATABASE_URL", mode="before")
-    def ensure_asyncpg_dialect(cls, v: str) -> str:
-        if isinstance(v, str) and v.startswith("postgresql://") and not v.startswith("postgresql+asyncpg://"):
-            return v.replace("postgresql://", "postgresql+asyncpg://", 1)
-        return v
+    @field_validator("DATABASE_URL", "DATABASE_DIRECT_URL", mode="before")
+    def ensure_asyncpg_dialect(cls, v: str, info) -> str:
+        if info.field_name == 'DATABASE_DIRECT_URL' and not v:
+            return None
+        normalized = normalize_database_url(v)
+        database_connection_options(normalized)
+        return normalized
+
+    @field_validator('DB_SCHEMA')
+    def validate_database_schema(cls, value):
+        if value and not re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*', value):
+            raise ValueError('DB_SCHEMA must be a simple SQL identifier')
+        return value or None
 
     @field_validator("CORS_ORIGINS", "SUPER_ADMIN_EMAILS", mode="before")
     def parse_comma_separated_values(cls, v: Union[str, List[str]]) -> Union[List[str], str]:
@@ -361,6 +482,8 @@ class EnterpriseSettings(BaseSettings):
                 errors.append("SUPABASE_JWT_SECRET must be non-placeholder and at least 32 characters!")
             
             # 2. Database
+            if not explicitly_configured('DATABASE_URL'):
+                errors.append('DATABASE_URL must be explicitly configured in deployed environments.')
             if self.DATABASE_URL.startswith("sqlite"):
                 errors.append("SQLite is not allowed in production! Configure PostgreSQL with pgvector.")
 
@@ -447,6 +570,7 @@ class EnterpriseSettings(BaseSettings):
             )
         ),
         env_file_encoding="utf-8",
+        hide_input_in_errors=True,
         case_sensitive=True,
         extra="ignore"
     )

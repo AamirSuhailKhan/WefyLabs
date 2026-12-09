@@ -1,0 +1,22 @@
+{
+  "scope": "Final local synthetic closure; not production authorization",
+  "api_manifest_files": 1146,
+  "api_mismatches": [],
+  "backend_source_unchanged": true,
+  "backend_cleanup_verified": true,
+  "chrome_successful": true,
+  "chrome_cleanup_verified": true,
+  "public_browser_contains_jwt_shape": false,
+  "whitespace_check_exit": 0,
+  "compose_no_env_resolution_exit": 0,
+  "new_file_scan_successful": true,
+  "acceptance_criteria": 23,
+  "acceptance_counts": {
+    "PASS": 19,
+    "BLOCKED": 2,
+    "FAIL": 2
+  },
+  "successful": true,
+  "whitespace_probe_with_autocrlf_disabled_exit": 2,
+  "whitespace_probe_limit": "Disabling repository autocrlf treated normal CRLF endings as trailing whitespace. Actual repository configuration is authoritative; no source rewritten."
+}

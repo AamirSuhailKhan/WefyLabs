@@ -55,6 +55,11 @@ async def seed():
                 password_hash=hash_password(payload['password']),is_demo=True,
                 onboarding_status='AUTHENTICATED_NOT_ONBOARDED',subscription_status='trial'))
         await db.flush()
+        if payload.get('export_allowance',0):
+            from app.models.billing_models import EntitlementGrant
+            db.add(EntitlementGrant(organization_id=orgs[0],entitlement_key='exports',
+                limit_value=payload['export_allowance'],valid_from=datetime.now(UTC)-timedelta(minutes=1),
+                valid_to=datetime.now(UTC)+timedelta(hours=1),source='SYNTHETIC_LOCAL_AUDIT_NOT_BILLING'))
         # Match the canonical email-account Broker/User identity pairing.
         for index,actor in enumerate(actors):
             db.add(User(id=actor,email=payload['emails'][index],name='Synthetic browser operator '+str(index+1),
@@ -102,7 +107,21 @@ except Exception as error:
 '''
 
 
-def seed_journey_fixture(runtime,on_allocated=None,*,past_visit=False):
+EXPIRED_BEARER = r'''
+import json,sys,uuid,jwt
+from datetime import datetime,timedelta,timezone
+from urllib.parse import urlsplit
+from app.config import settings
+assert settings.APPLICATION_PROFILE=='recovery_preview' and not settings.LIVE_EXTERNAL_ACTIONS_ENABLED
+assert urlsplit(settings.DATABASE_URL).hostname=='postgres'
+actor=str(uuid.UUID(json.load(sys.stdin)['actor_id']))
+now=datetime.now(timezone.utc)
+print(jwt.encode({'sub':actor,'iat':now-timedelta(minutes=2),'exp':now-timedelta(minutes=1),
+    'jti':str(uuid.uuid4()),'auth_version':0},settings.SUPABASE_JWT_SECRET,algorithm='HS256'))
+'''
+
+
+def seed_journey_fixture(runtime,on_allocated=None,*,past_visit=False,export_allowance=0):
     if runtime.observed.get('readiness',{}).get('status')!='ready':
         raise RuntimeError('Owned actual API readiness must pass before provisioning fixture')
     current=json.loads(docker('inspect',runtime.name))[0]
@@ -115,6 +134,8 @@ def seed_journey_fixture(runtime,on_allocated=None,*,past_visit=False):
              'lead_names':['Synthetic owned contact A','Synthetic assigned contact B','Synthetic foreign contact C'],
              'password':secrets.token_urlsafe(32)}
     payload['past_visit_ids']=[str(uuid.uuid4())] if past_visit else []
+    if type(export_allowance) is not int or not 0<=export_allowance<=3:raise ValueError('Bounded synthetic export allowance required')
+    payload['export_allowance']=export_allowance
     payload['emails']=['synthetic-operator-'+actor.replace('-','')+'@example.com' for actor in payload['actor_ids']]
     if on_allocated is not None:
         on_allocated({key:payload[key] for key in ['run_id','org_ids','actor_ids','lead_ids','org_names','lead_names','past_visit_ids']})
@@ -131,4 +152,16 @@ def seed_journey_fixture(runtime,on_allocated=None,*,past_visit=False):
         raise RuntimeError('Owned synthetic fixture seed failed; inspect its journal before retrying')
     public=json.loads(markers[0]);public['seed_checker_sha256']=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     public['seed_code_sha256']=hashlib.sha256(SEED.encode('utf-8')).hexdigest()
+    if export_allowance:
+        # Signature key stays in the owned API. Only an already-expired bearer
+        # for this synthetic actor enters the private, deleted-on-cleanup fixture.
+        expired=subprocess.run(['docker','exec','-i',runtime.name,'python','-c',EXPIRED_BEARER],
+            input=json.dumps({'actor_id':payload['actor_ids'][0]}),env=clean_environment(),
+            capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=30)
+        token=expired.stdout.strip()
+        if expired.returncode or len(token.split('.'))!=3 or '\n' in token:
+            raise RuntimeError('Could not provision the private expired synthetic session; values suppressed')
+        payload['expired_bearer']=token
+        private.write_text(json.dumps(payload,indent=2)+'\n',encoding='utf-8')
+        public['expired_synthetic_session_provisioned']=True
     return private,public

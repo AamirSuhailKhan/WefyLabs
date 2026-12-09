@@ -169,7 +169,7 @@ async def dependency_health_registry():
         db_ms = round((time.perf_counter() - t0) * 1000, 2)
     except Exception as exc:
         import logging
-        logging.getLogger("app.health").warning(f"[dependency_health_registry] Database check failed: {type(exc).__name__}: {exc}")
+        logging.getLogger("app.health").warning('[dependency_health_registry] Database check failed: %s', type(exc).__name__)
         db_ok = False
 
     t1 = time.perf_counter()

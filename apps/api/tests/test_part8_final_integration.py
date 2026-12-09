@@ -430,12 +430,14 @@ class TestPhaseMProductionConfig:
                 GOOGLE_CLIENT_SECRET="GOCSPX-secret",
             )
 
-    def test_settings_reject_missing_gemini_in_production(self):
-        """VERIFIED: Production config validator requires a real GEMINI_API_KEY."""
+    def test_disabled_provider_needs_no_gemini_key_in_recovery_preview(self):
+        """Disabled preview transports boot without vendor credentials."""
         from app.common.config.validated_settings import EnterpriseSettings
-        with pytest.raises((ValueError, Exception)):
-            EnterpriseSettings(
+        settings = EnterpriseSettings(
                 ENV="production",
+                APPLICATION_PROFILE="recovery_preview",
+                AI_EXTERNAL_GENERATION_ENABLED=False,
+                LIVE_EXTERNAL_ACTIONS_ENABLED=False,
                 DATABASE_URL="postgresql+asyncpg://user:pass@host/db",
                 SECRET_KEY="x" * 40,
                 SUPABASE_JWT_SECRET="x" * 35,
@@ -447,6 +449,10 @@ class TestPhaseMProductionConfig:
                 GOOGLE_CLIENT_ID="client_id.apps.googleusercontent.com",
                 GOOGLE_CLIENT_SECRET="GOCSPX-secret",
             )
+        assert settings.GEMINI_API_KEY is None
+        assert settings.APPLICATION_PROFILE == "recovery_preview"
+        assert not settings.AI_EXTERNAL_GENERATION_ENABLED
+        assert not settings.LIVE_EXTERNAL_ACTIONS_ENABLED
 
     def test_development_settings_load_without_error(self):
         """VERIFIED: Development settings load cleanly."""

@@ -1,0 +1,15 @@
+{
+  "label": "migrations",
+  "command": [
+    "python",
+    "scripts/audit/check_local_migrations.py"
+  ],
+  "cwd": "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state",
+  "started": "2026-12-07T14:15:12.605217+00:00",
+  "status": "FAIL",
+  "environment": "allowlisted OS variables + synthetic testing settings; inherited app keys removed",
+  "exit_code": 1,
+  "finished": "2026-12-07T14:15:13.480559+00:00",
+  "duration_seconds": 0.86,
+  "artifact": "migrations.log"
+}

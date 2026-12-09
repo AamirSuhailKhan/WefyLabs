@@ -22,6 +22,8 @@ from app.models.global_models import ConsentRecord
 from app.models.follow_up_models import CommunicationConsent
 from app.models.follow_up import FollowUp
 from app.models.outbox_models import OutboxEvent
+from app.models.communication_models import ChannelMessage,OutboundQueue
+from app.modules.autonomous_loop.phase2c_durable_models import PilotApprovalItem
 p=json.load(sys.stdin);f=p['fixture'];w=p['workflow']
 assert urlsplit(settings.DATABASE_URL).hostname=='postgres'
 assert settings.APPLICATION_PROFILE=='recovery_preview' and not settings.LIVE_EXTERNAL_ACTIONS_ENABLED
@@ -53,12 +55,28 @@ async def audit():
             ConsentRecord.lead_id==imported.id)) and not await db.scalar(select(func.count()).select_from(CommunicationConsent).where(
             CommunicationConsent.lead_id==str(imported.id)))
         checks['no_imported_followups']=not await db.scalar(select(func.count()).select_from(FollowUp).where(FollowUp.lead_id==imported.id))
+        checks['no_scoped_outbound_messages']=not await db.scalar(select(func.count()).select_from(ChannelMessage).where(
+            ChannelMessage.organization_id.in_(f['org_ids']),ChannelMessage.direction=='outbound'))
+        checks['no_scoped_dispatch_queue']=not await db.scalar(select(func.count()).select_from(OutboundQueue).where(
+            OutboundQueue.organization_id.in_(f['org_ids'])))
+        if w.get('draft_action_id'):
+            proposal=await db.scalar(select(PilotApprovalItem).where(PilotApprovalItem.approval_id==w['draft_action_id'],
+                PilotApprovalItem.organization_id==f['org_ids'][0],PilotApprovalItem.lead_id==f['lead_ids'][0]))
+            checks['internal_draft_remains_unapproved_and_cancelled_by_pause']=bool(proposal and not proposal.is_approved
+                and proposal.approval_status=='CANCELLED' and proposal.reviewed_by is None)
         events=list((await db.scalars(select(OutboxEvent).where(OutboxEvent.tenant_id==str(orgs[0]),
             OutboxEvent.event_type=='domain_event.dispatch'))).all())
         checks['single_observational_import_fact']=len(events)==1 and events[0].payload['event_type']=='LeadImported'
         visits=list((await db.scalars(select(SchedulingMeeting).where(SchedulingMeeting.organization_id.in_(f['org_ids'])))).all())
         checks['only_seeded_simulated_visit']=len(visits)==1 and visits[0].id==w['meeting_id'] and visits[0].calendar_sync_status=='SIMULATED'
         evidence=list((await db.scalars(select(VisitEvidence).where(VisitEvidence.meeting_id==w['meeting_id']))).all())
+        if w.get('buyer_evidence_ids'):
+            buyer=[row for row in evidence if row.source=='BUYER_LINK_SELF_REPORT']
+            checks['one_use_simulated_buyer_attendance_report']=len(evidence)==3 and len(buyer)==1 and (
+                set(row.id for row in buyer)==set(w['buyer_evidence_ids']) and
+                {row.kind for row in buyer}=={'BUYER_NOT_ATTENDED'} and
+                all(row.is_simulated and row.organization_id==orgs[0] for row in buyer))
+            evidence=[row for row in evidence if row.source=='HUMAN_AGENT']
         checks['two_retained_agent_reports_with_correction']=len(evidence)==2 and set(row.id for row in evidence)==set(w['evidence_ids']) and (
             all(row.source=='HUMAN_AGENT' and row.is_simulated and row.organization_id==orgs[0] for row in evidence) and
             sum(row.supersedes_id is not None for row in evidence)==1 and

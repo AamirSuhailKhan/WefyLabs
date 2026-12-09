@@ -18,14 +18,8 @@ To show current revision:
 import asyncio
 import os
 from logging.config import fileConfig
-from dotenv import load_dotenv
-
-# Ensure .env is loaded without overriding existing environment variables
-root_env = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.env"))
-load_dotenv(root_env, override=False)
-load_dotenv(os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.env")), override=False)
-load_dotenv(os.path.abspath(os.path.join(os.path.dirname(__file__), "../.env")), override=False)
-load_dotenv(override=False)
+# Central settings owns ENV_FILE/default dotenv precedence. Do not preload a
+# different environment's credentials before an explicit migration env file.
 
 from sqlalchemy import pool, text
 from sqlalchemy.engine import Connection
@@ -33,6 +27,7 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 from alembic import context
 
 from app.config import settings
+from app.common.config.validated_settings import database_connection_options, migration_database_url
 
 # Import Base and ALL 401 models so Alembic can detect complete schema changes.
 from app.database import Base
@@ -52,7 +47,7 @@ def run_migrations_offline() -> None:
     Used for generating SQL scripts without a live DB connection.
     """
     x_args = context.get_x_argument(as_dictionary=True)
-    raw_url = x_args.get("db_url") or os.environ.get("ALEMBIC_DATABASE_URL") or os.environ.get("DATABASE_URL") or settings.DATABASE_URL
+    raw_url = migration_database_url(x_args.get('db_url'), settings.DATABASE_URL)
     url = raw_url.replace("+asyncpg", "").replace("+aiosqlite", "")
     target_schema = config.attributes.get("target_schema") or os.getenv("ALEMBIC_SCHEMA")
     if target_schema and not __import__("re").fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", target_schema):
@@ -125,20 +120,26 @@ from sqlalchemy.ext.asyncio import create_async_engine
 async def run_async_migrations() -> None:
     """Creates async engine and runs migrations against live database."""
     x_args = context.get_x_argument(as_dictionary=True)
-    raw_url = x_args.get("db_url") or os.environ.get("ALEMBIC_DATABASE_URL") or os.environ.get("DATABASE_URL") or settings.DATABASE_URL
-    if "postgresql://" in raw_url and "+asyncpg" not in raw_url:
-        raw_url = raw_url.replace("postgresql://", "postgresql+asyncpg://")
+    raw_url = migration_database_url(x_args.get('db_url'), settings.DATABASE_URL)
+    url, connect_args = database_connection_options(raw_url,
+        connect_timeout=settings.DATABASE_CONNECT_TIMEOUT,
+        command_timeout=None, statement_timeout=settings.DATABASE_MIGRATION_STATEMENT_TIMEOUT,
+        application_name='wefylabs-migration')
+    if url.drivername == 'postgresql+asyncpg':
+        connect_args['server_settings']['lock_timeout'] = str(settings.DATABASE_MIGRATION_LOCK_TIMEOUT)
 
     connectable = create_async_engine(
-        raw_url,
+        url,
         poolclass=pool.NullPool,
+        connect_args=connect_args,
+        hide_parameters=True,
     )
-
-    async with connectable.connect() as connection:
-        await connection.run_sync(do_run_migrations)
-        await connection.commit()
-
-    await connectable.dispose()
+    try:
+        async with connectable.connect() as connection:
+            await connection.run_sync(do_run_migrations)
+            await connection.commit()
+    finally:
+        await connectable.dispose()
 
 
 def run_migrations_online() -> None:

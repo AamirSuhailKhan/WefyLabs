@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "source_before": {
+    "commit_sha": "da43e76cb371213d88e83906c00be1f6c317ed38",
+    "source_sha256": "e6655d3c9ab7e88aabbf0930ad20d78b8a2efc94731e6dbca318b4d930bae48c",
+    "run_at_utc": "2026-12-08T15:41:00.834567+00:00"
+  },
+  "scope": "New marked local clone; temporary login; final production-image ORM DML and negative privilege probes. No Neon, API/browser, tenant-RLS or production grant certification.",
+  "database": "neon_role_189b2261b8824b70b54c03ecd7d6c988",
+  "source_database": "neon_rehearsal_23ae8f23f4c64946a006c06039c3359b",
+  "image_id": "sha256:69b6f1cb175aee5e8acf5a968869506527c58e3e656c622a2f5f20ea327e13bb",
+  "production_source_files_verified": 1146,
+  "checks": {
+    "organization_count_preserved": true,
+    "revision_preserved": true
+  },
+  "child_exit_code": 0,
+  "child": {
+    "successful": true,
+    "checks": {
+      "unprivileged_role_flags": true,
+      "role_has_no_memberships": true,
+      "not_database_owner": true,
+      "no_permanent_schema_create": true,
+      "no_temporary_table_privilege": true,
+      "revision_readable": true,
+      "orm_insert_and_read": true,
+      "orm_update": true,
+      "orm_delete": true,
+      "probe_rows_absent_after_rollback": true,
+      "create_table_denied": true,
+      "create_schema_denied": true,
+      "alter_table_denied": true,
+      "temporary_table_denied": true,
+      "revision_update_denied": true,
+      "role_escalation_denied": true,
+      "credential_catalog_denied": true
+    }
+  },
+  "private_environment_removed": true,
+  "owned_container_removed": true,
+  "container_cleanup_error": null,
+  "temporary_role_removed": true,
+  "source_unchanged": true,
+  "tool_sha256": "d182f26ac3c6c1c9763880ccce4a194263f6f3b010378a2cef833117edd36a1e"
+}

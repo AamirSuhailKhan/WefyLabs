@@ -166,11 +166,18 @@ def freeze(destination,suite='sdk'):
         names+=subprocess.check_output(['git','ls-files','-z','apps/api/tests'],cwd=ROOT).decode().rstrip('\0').split('\0')
         names.append('apps/api/pyproject.toml')
     if suite=='backend':
+        # Include new regression sources read-only, without requiring staging.
+        extra=subprocess.check_output(['git','ls-files','--others','--exclude-standard',
+            'apps/api/tests'],cwd=ROOT,text=True).splitlines()
+        names += [name for name in extra if name.endswith('.py')]
         names+=subprocess.check_output(['git','ls-files','-z','apps/api/alembic'],cwd=ROOT).decode().rstrip('\0').split('\0')
         names+=['apps/api/alembic.ini','apps/api/Dockerfile.prod','apps/api/entrypoint.sh','apps/api/Procfile',
             'apps/api/scripts/init_db.py','apps/api/scripts/connection_budget.py',
             '.env.example','apps/api/.env.production.example','apps/web/.env.production.example',
             'render.yaml','.github/workflows/ci.yml']
+        names += ['apps/api/scripts/release_migration.py', 'scripts/neon/rehearse.py',
+                  'scripts/launch/local_services.py', 'scripts/launch/restore_drill.py',
+                  'scripts/launch/evidence_source.py']
     if suite in POSTGRES_SUITES:
         names+=['tests/audit/'+name for name in ['v6_fixtures.py','test_v6_unit_reservations.py',
             'test_v6_unit_creation_boundary.py','test_v6_unit_recorded_amounts.py','test_v6_import.py']]
@@ -194,7 +201,7 @@ def freeze(destination,suite='sdk'):
     return hashlib.sha256(json.dumps(manifest,sort_keys=True).encode()).hexdigest(),len(manifest)
 
 
-def child(suite_name):
+def child(suite_name,workers=0):
     import asyncio
     import importlib.metadata as metadata
     import platform
@@ -202,6 +209,15 @@ def child(suite_name):
     sys.path.insert(0,'/verification/source/scripts/launch')
     from safe_runtime import install_guard
     install_guard()
+    # xdist/other child interpreters do not inherit Python monkeypatches.
+    # Docker denies external networking too, but install before DNS in every
+    # inherited interpreter rather than relying on socket failures/timeouts.
+    guard=Path('/tmp/offline-python-guard')
+    guard.mkdir(exist_ok=True)
+    (guard/'sitecustomize.py').write_text(
+        "import sys\nsys.path.insert(0,'/verification/source/scripts/launch')\n"
+        "from safe_runtime import install_guard\ninstall_guard()\n",encoding='utf-8')
+    os.environ['PYTHONPATH']=str(guard)+os.pathsep+os.environ.get('PYTHONPATH','')
     source=Path('/verification/source')
     manifest=json.loads((source/'source-manifest.json').read_text(encoding='utf-8'))
     source_mismatches=[]
@@ -275,12 +291,15 @@ def child(suite_name):
             else SURFACE_PROFILE_TESTS if suite_name=='surface-postgres' else [])
         xml_path='/verification-results/checks.xml'
         arguments=['-q','-p','no:cacheprovider','--tb=short','--timeout=45','--junitxml='+xml_path]
+        if suite_name=='backend' and workers:
+            arguments+=['-n',str(workers),'--dist','loadfile']
         if suite_name=='sdk':arguments+=['-k','not test_complete_safe_live_inference_path_when_authorized']
         code=pytest.main([*arguments,*selection],plugins=[collection])
         suite=ET.parse(xml_path).getroot()
         rows=list(suite.iter('testsuite'))
         result['pytest']={key:sum(int(row.get(key,0)) for row in rows) for key in ['tests','failures','errors','skipped']}
         result['pytest']['exit_code']=int(code)
+        result['pytest']['workers']=workers
         result['pytest']['selected_collected_tests']=collection.collected
         result['pytest']['terminal_outcome_counts']=collection.outcomes
         result['pytest']['xml_test_count_includes_subtests']=True  # Legacy suite-count marker.
@@ -299,9 +318,12 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--child',action='store_true');parser.add_argument('--label',default='pinned-sdk-offline')
     parser.add_argument('--source-storage',choices=['bind','native-volume'],default='bind')
+    parser.add_argument('--workers',type=int,choices=[0,1,2],default=0,
+        help='Backend-only isolated pytest workers; 0 preserves serial execution')
     parser.add_argument('--suite',choices=['sdk','inventory','backend','unit-postgres','predictive-postgres','contact-postgres','global-postgres','import-postgres','followup-postgres','surface','surface-postgres'],default='sdk')
     args=parser.parse_args()
-    if args.child:return child(args.suite)
+    if args.workers and args.suite!='backend':parser.error('Workers apply only to the full backend suite')
+    if args.child:return child(args.suite,args.workers)
     if not args.label.replace('-','').replace('_','').isalnum():parser.error('Invalid label')
     OUT.mkdir(parents=True,exist_ok=True);target=OUT/(args.label+'.json')
     if any((OUT/(args.label+suffix)).exists() for suffix in ['.json','-invocation.json','.xml','-source-manifest.json','.log']):
@@ -350,14 +372,14 @@ def main():
         command=['create','--name',name,'--label','wefylabs.v6.workspace='+LABEL,
             '--label','wefylabs.v6.run='+run_id,'--network',network,'--no-healthcheck','--read-only','--memory',
             '1536m' if args.suite in {'backend','surface-postgres'} else '768m',
-            '--cpus','1','--pids-limit','128','--cap-drop','ALL','--security-opt','no-new-privileges',
+            '--cpus','2' if args.workers else '1','--pids-limit','128','--cap-drop','ALL','--security-opt','no-new-privileges',
             '--tmpfs','/tmp:rw,noexec,nosuid,size=128m','--mount',source_mount,
             '--mount',f'type=bind,source={results},target=/verification-results',
             '--workdir','/tmp','--entrypoint','python']
         for key in entries:command+=['--env',key]
         command+=['--env','ENV_FILE=/tmp/nonexistent-v6-empty.env',
             '--env','PYTHONPATH=/verification/source/apps/api:/verification/source/tests/audit',
-            IMAGE,'/verification/probe.py','--child','--suite',args.suite]
+            IMAGE,'/verification/probe.py','--child','--suite',args.suite,'--workers',str(args.workers)]
         invocation=OUT/(args.label+'-invocation.json')
         invocation.write_text(json.dumps({'execution_status':'STARTING','source_before':before,
             'suite':args.suite,'cached_dependency_image_id':IMAGE,'container_name':name,

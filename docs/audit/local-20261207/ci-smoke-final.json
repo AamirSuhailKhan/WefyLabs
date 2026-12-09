@@ -1,0 +1,28 @@
+{
+  "label": "ci-smoke-final",
+  "command": [
+    "python",
+    "scripts/audit/rehearse_ci_smoke.py",
+    "--label",
+    "ci-smoke-final-result"
+  ],
+  "cwd": "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state",
+  "started": "2026-12-07T14:30:44.810294+00:00",
+  "status": "PASS",
+  "environment": "allowlisted OS variables + synthetic testing settings; inherited app keys removed",
+  "exit_code": 0,
+  "parent_timed_out": false,
+  "interrupted": false,
+  "duration_seconds": 208.46,
+  "observed_process_count": 46,
+  "owned_process_cleanup_verified": true,
+  "surviving_owned_pids": [],
+  "resource_observations": {
+    "total_memory_mb": 7975,
+    "minimum_available_memory_mb": 1,
+    "peak_observed_tree_rss_mb": 58,
+    "basis": "Periodic process/system samples; correlation only, not a crash cause or benchmark"
+  },
+  "finished": "2026-12-07T14:34:13.268974+00:00",
+  "artifact": "ci-smoke-final.log"
+}

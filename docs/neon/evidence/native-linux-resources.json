@@ -1,0 +1,9 @@
+{
+  "scope": "Owned isolated native test container only",
+  "reason": "8 logical CPUs available; allow main asyncio and SQLite worker threads 2 CPUs during full suite",
+  "before_nano_cpus": 1000000000,
+  "after_nano_cpus": 2000000000,
+  "memory_limit_bytes": 1610612736,
+  "provider_network": "none",
+  "application_source_changed": false
+}

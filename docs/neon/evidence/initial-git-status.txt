@@ -1,0 +1,42 @@
+﻿ M .github/workflows/ci-cd.yml
+ M README.md
+ M apps/api/app/modules/follow_up/recovery_router.py
+ M apps/web/package-lock.json
+ M docs/launch/evidence/mounted-route-inventory.json
+ M package-lock.json
+ M package.json
+ M scripts/research/v6_runtime/build_shipping_image.py
+ M scripts/research/v6_runtime/check_actual_recovery_workflows.mjs
+ M scripts/research/v6_runtime/preview_journey_fixture.py
+ M scripts/research/v6_runtime/preview_workflow_audit.py
+ M scripts/research/v6_runtime/run_actual_recovery_workflows.py
+ M tests/audit/test_v6_recovery_read_models.py
+?? docs/audit/local-20261207/
+?? docs/launch/evidence/local-audit-baseline-backend-20261207-invocation.json
+?? docs/launch/evidence/local-audit-baseline-v6-20261207-child-source.json
+?? docs/launch/evidence/local-audit-baseline-v6-20261207-invocation.json
+?? docs/launch/evidence/local-audit-baseline-v6-20261207.json
+?? docs/launch/evidence/local-audit-baseline-web-20261207.json
+?? docs/launch/evidence/local-audit-chrome-extended-20261207-invocation.json
+?? docs/launch/evidence/local-audit-chrome-extended-20261207.json
+?? docs/launch/evidence/local-audit-chrome-workflows-baseline-20261207-desktop.png
+?? docs/launch/evidence/local-audit-chrome-workflows-baseline-20261207-invocation.json
+?? docs/launch/evidence/local-audit-chrome-workflows-baseline-20261207-logout.png
+?? docs/launch/evidence/local-audit-chrome-workflows-baseline-20261207-mobile.png
+?? docs/launch/evidence/local-audit-chrome-workflows-baseline-20261207.json
+?? docs/launch/evidence/local-audit-focused-results-20261207-child-source.json
+?? docs/launch/evidence/local-audit-focused-results-20261207-invocation.json
+?? docs/launch/evidence/local-audit-focused-results-20261207.json
+?? docs/launch/evidence/local-audit-secrets-20261207.json
+?? docs/launch/evidence/local-audit-working-image-20261207-source-manifest.json
+?? docs/launch/evidence/local-audit-working-image-20261207.json
+?? docs/neon/
+?? scratch/local-audit-dependencies-20261207/
+?? scratch/local-audit-tooling-20261207/
+?? scripts/audit/check_ci_contract.py
+?? scripts/audit/check_local_migrations.py
+?? scripts/audit/local_repository_audit.py
+?? scripts/audit/rehearse_ci_smoke.py
+?? scripts/audit/reproduce_results_date.py
+?? scripts/audit/test_command_dependencies.mjs
+?? scripts/research/v6_runtime/audit_recovery_controls.mjs

@@ -1,0 +1,13 @@
+{
+  "status": "INCOMPLETE_INTERRUPTED_DOCKER",
+  "completed_test_totals": null,
+  "prior_failure_marker_observed": true,
+  "owned_container_removed": true,
+  "container_error": null,
+  "owned_source_volume_removed": true,
+  "volume_error": null,
+  "source_copy_cleanup": "REMOVED",
+  "process_references": [],
+  "recovered_at_utc": "2026-12-08T06:48:18.291153+00:00",
+  "database_services_preserved": true
+}

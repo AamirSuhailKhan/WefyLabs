@@ -1,0 +1,22 @@
+{
+  "execution_status": "INCOMPLETE",
+  "source_before": {
+    "commit_sha": "da43e76cb371213d88e83906c00be1f6c317ed38",
+    "source_sha256": "0b4fd9d1dbb72e5d4d63fff9e2644480d2e2ddd11984b3bb034e61bc2c967fd4",
+    "run_at_utc": "2026-12-07T17:00:42.911021+00:00"
+  },
+  "suite": "backend",
+  "cached_dependency_image_id": "sha256:e79d0547913361538e3bbc9269f1bbcd855f9f7a93161cfb627b7dd8a998fb46",
+  "container_name": "wefylabs-v6-sdk-a1bb4199fc95",
+  "run_id": "a1bb4199fc954fe083fe2abf24918a59",
+  "workspace_label": "d970f47a235fb258",
+  "temporary_source_path": "C:\\Users\\aamir\\AppData\\Local\\Temp\\wefylabs-v6-sdk-m89mkeor",
+  "source_storage": "native-volume",
+  "source_volume": "wefylabs-v6-source-a1bb4199fc954fe083fe2abf24918a59",
+  "allowlisted_source_manifest_sha256": "ecc5fc676ee09cce8226ca75c30a611d4a7072e6b59ad877fc922aa23982b50f",
+  "allowlisted_source_file_count": 1441,
+  "harness_sha256": "488cf4241df3192eaa3f9049ca54ace40c2193e1484c6f1b2064b2158e1d8383",
+  "scope": "Owned synthetic verification only; no environment/credential values recorded",
+  "result_file": "neon-linux-native-full-20261207.json",
+  "owned_container_removed": true
+}

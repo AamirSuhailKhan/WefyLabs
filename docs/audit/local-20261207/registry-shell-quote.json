@@ -1,0 +1,33 @@
+{
+  "label": "registry-shell-quote",
+  "command": [
+    "npm.cmd",
+    "view",
+    "shell-quote@1.11.0",
+    "version",
+    "--json",
+    "--fetch-timeout=20000",
+    "--fetch-retries=0",
+    "--registry=https://registry.npmjs.org",
+    "--userconfig=C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state\\docs\\audit\\local-20261207\\npmrc.empty"
+  ],
+  "cwd": "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state",
+  "started": "2026-12-07T14:29:29.809811+00:00",
+  "status": "PASS",
+  "environment": "allowlisted OS variables + synthetic testing settings; inherited app keys removed",
+  "exit_code": 0,
+  "parent_timed_out": false,
+  "interrupted": false,
+  "duration_seconds": 2.15,
+  "observed_process_count": 5,
+  "owned_process_cleanup_verified": true,
+  "surviving_owned_pids": [],
+  "resource_observations": {
+    "total_memory_mb": 7975,
+    "minimum_available_memory_mb": 207,
+    "peak_observed_tree_rss_mb": 84,
+    "basis": "Periodic process/system samples; correlation only, not a crash cause or benchmark"
+  },
+  "finished": "2026-12-07T14:29:31.965123+00:00",
+  "artifact": "registry-shell-quote.log"
+}

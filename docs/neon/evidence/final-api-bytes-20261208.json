@@ -1,0 +1,7 @@
+{
+  "scope": "Every allowlisted current API byte versus final production image build source manifest",
+  "manifest": "docs/launch/evidence/neon-api-final-20261208-source-manifest.json",
+  "files": 1146,
+  "mismatches": [],
+  "successful": true
+}

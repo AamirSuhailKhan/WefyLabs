@@ -1,0 +1,22 @@
+{
+  "label": "baseline-v6",
+  "command": [
+    "python",
+    "scripts/launch/run_tests.py",
+    "--label",
+    "local-audit-baseline-v6-20261207",
+    "--pattern",
+    "test_v6_*.py",
+    "--postgres",
+    "--max-seconds",
+    "1800"
+  ],
+  "cwd": "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state",
+  "started": "2026-12-07T14:10:23.926047+00:00",
+  "status": "FAIL",
+  "environment": "allowlisted OS variables + synthetic testing settings; inherited app keys removed",
+  "exit_code": 1,
+  "finished": "2026-12-07T14:28:00.767821+00:00",
+  "duration_seconds": 1056.84,
+  "artifact": "baseline-v6.log"
+}

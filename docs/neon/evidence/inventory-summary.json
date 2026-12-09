@@ -1,0 +1,13 @@
+{
+  "scope": "Tracked and nonignored untracked Python under apps/api and scripts; AST call-site inventory including asyncpg fetch/copy/prepare and ORM mutations; not exhaustive semantic authorization certification",
+  "counts": {
+    "query/transaction": 11292,
+    "engine/session": 242,
+    "migration_files": 55,
+    "model_declarations": 413,
+    "raw driver": 215,
+    "native_test_files": 283
+  },
+  "parse_errors": [],
+  "dependency_call_sites": 11749
+}

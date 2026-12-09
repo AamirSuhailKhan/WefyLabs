@@ -1,0 +1,101 @@
+{
+  "indexes": [
+    {
+      "tablename": "lead_sources",
+      "indexdef": "CREATE INDEX ix_lead_sources_broker_id ON public.lead_sources USING btree (broker_id)"
+    },
+    {
+      "tablename": "lead_sources",
+      "indexdef": "CREATE INDEX ix_lead_sources_channel ON public.lead_sources USING btree (channel)"
+    },
+    {
+      "tablename": "lead_sources",
+      "indexdef": "CREATE INDEX ix_lead_sources_country_code ON public.lead_sources USING btree (country_code)"
+    },
+    {
+      "tablename": "lead_sources",
+      "indexdef": "CREATE INDEX ix_lead_sources_market_id ON public.lead_sources USING btree (market_id)"
+    },
+    {
+      "tablename": "lead_sources",
+      "indexdef": "CREATE INDEX ix_lead_sources_org_channel ON public.lead_sources USING btree (organization_id, channel)"
+    },
+    {
+      "tablename": "lead_sources",
+      "indexdef": "CREATE INDEX ix_lead_sources_org_status ON public.lead_sources USING btree (organization_id, status)"
+    },
+    {
+      "tablename": "lead_sources",
+      "indexdef": "CREATE INDEX ix_lead_sources_organization_id ON public.lead_sources USING btree (organization_id)"
+    },
+    {
+      "tablename": "lead_sources",
+      "indexdef": "CREATE INDEX ix_lead_sources_status ON public.lead_sources USING btree (status)"
+    },
+    {
+      "tablename": "lead_sources",
+      "indexdef": "CREATE UNIQUE INDEX ix_lead_sources_webhook_token ON public.lead_sources USING btree (webhook_url_token)"
+    },
+    {
+      "tablename": "lead_sources",
+      "indexdef": "CREATE UNIQUE INDEX lead_sources_pkey ON public.lead_sources USING btree (id)"
+    },
+    {
+      "tablename": "market_rollouts",
+      "indexdef": "CREATE INDEX ix_market_rollouts_market_id ON public.market_rollouts USING btree (market_id)"
+    },
+    {
+      "tablename": "market_rollouts",
+      "indexdef": "CREATE INDEX ix_market_rollouts_organization_id ON public.market_rollouts USING btree (organization_id)"
+    },
+    {
+      "tablename": "market_rollouts",
+      "indexdef": "CREATE INDEX ix_market_rollouts_rollout_status ON public.market_rollouts USING btree (rollout_status)"
+    },
+    {
+      "tablename": "market_rollouts",
+      "indexdef": "CREATE INDEX ix_rollout_org_status ON public.market_rollouts USING btree (organization_id, rollout_status)"
+    },
+    {
+      "tablename": "market_rollouts",
+      "indexdef": "CREATE UNIQUE INDEX market_rollouts_pkey ON public.market_rollouts USING btree (id)"
+    },
+    {
+      "tablename": "market_rollouts",
+      "indexdef": "CREATE UNIQUE INDEX uq_market_rollouts_org_market ON public.market_rollouts USING btree (organization_id, market_id)"
+    },
+    {
+      "tablename": "translations",
+      "indexdef": "CREATE INDEX ix_translation_lookup ON public.translations USING btree (namespace, locale, status)"
+    },
+    {
+      "tablename": "translations",
+      "indexdef": "CREATE INDEX ix_translations_locale ON public.translations USING btree (locale)"
+    },
+    {
+      "tablename": "translations",
+      "indexdef": "CREATE INDEX ix_translations_ns_locale ON public.translations USING btree (namespace, locale)"
+    },
+    {
+      "tablename": "translations",
+      "indexdef": "CREATE INDEX ix_translations_translation_key ON public.translations USING btree (translation_key)"
+    },
+    {
+      "tablename": "translations",
+      "indexdef": "CREATE UNIQUE INDEX translations_pkey ON public.translations USING btree (id)"
+    },
+    {
+      "tablename": "translations",
+      "indexdef": "CREATE UNIQUE INDEX uq_translations_ns_key_locale ON public.translations USING btree (namespace, translation_key, locale)"
+    }
+  ],
+  "database_bytes": 37788695,
+  "constraints_not_validated": [],
+  "invalid_indexes": [],
+  "role": {
+    "rolsuper": true,
+    "rolcreatedb": true,
+    "rolcreaterole": true,
+    "rolbypassrls": true
+  }
+}

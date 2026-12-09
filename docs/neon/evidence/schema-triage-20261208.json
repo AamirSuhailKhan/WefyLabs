@@ -1,0 +1,938 @@
+{
+  "scope": "Read-only current catalog triage. No applied DDL or default invocation; representation review does not approve business semantics.",
+  "catalog_evidence": "docs/launch/evidence/neon-schema-catalog-20261208.json",
+  "transaction_read_only": "on",
+  "missing_model_tables": [],
+  "missing_model_columns": [],
+  "structural_operations": 490,
+  "database_only_defaults": 543,
+  "combined_comparison_entries": 1033,
+  "database_only_client_default_kinds": {
+    "ScalarElementColumnDefault": 429,
+    "CALLABLE_NOT_EXECUTED": 114
+  },
+  "text_default_triage_counts": {
+    "REVIEWED_LITERAL_OR_CAST_REPRESENTATION": 22,
+    "TIME_EXPRESSION_REVIEW": 1
+  },
+  "text_default_triage": [
+    {
+      "table": "ai_request_records",
+      "column": "cost_status",
+      "type": "VARCHAR(32)",
+      "database_type": "VARCHAR(32)",
+      "database_nullable": false,
+      "model_nullable": false,
+      "database_server_default": "'UNKNOWN'::character varying",
+      "model_server_default": "UNKNOWN",
+      "model_client_default": {
+        "kind": "ScalarElementColumnDefault",
+        "value": "UNKNOWN"
+      },
+      "model_onupdate": null,
+      "database_identity": null,
+      "database_computed": null,
+      "review_classification": "TEXT_DIFFERENT_EQUIVALENCE_UNKNOWN",
+      "review_state": "OPEN",
+      "default_executed": false,
+      "triage": "REVIEWED_LITERAL_OR_CAST_REPRESENTATION",
+      "business_semantics_approved": false
+    },
+    {
+      "table": "ai_request_records",
+      "column": "usage_status",
+      "type": "VARCHAR(32)",
+      "database_type": "VARCHAR(32)",
+      "database_nullable": false,
+      "model_nullable": false,
+      "database_server_default": "'UNKNOWN'::character varying",
+      "model_server_default": "UNKNOWN",
+      "model_client_default": {
+        "kind": "ScalarElementColumnDefault",
+        "value": "UNKNOWN"
+      },
+      "model_onupdate": null,
+      "database_identity": null,
+      "database_computed": null,
+      "review_classification": "TEXT_DIFFERENT_EQUIVALENCE_UNKNOWN",
+      "review_state": "OPEN",
+      "default_executed": false,
+      "triage": "REVIEWED_LITERAL_OR_CAST_REPRESENTATION",
+      "business_semantics_approved": false
+    },
+    {
+      "table": "brokers",
+      "column": "subscription_status",
+      "type": "VARCHAR(20)",
+      "database_type": "VARCHAR(20)",
+      "database_nullable": false,
+      "model_nullable": false,
+      "database_server_default": "'trial'::character varying",
+      "model_server_default": "'trial'",
+      "model_client_default": {
+        "kind": "ScalarElementColumnDefault",
+        "value": "trial"
+      },
+      "model_onupdate": null,
+      "database_identity": null,
+      "database_computed": null,
+      "review_classification": "TEXT_DIFFERENT_EQUIVALENCE_UNKNOWN",
+      "review_state": "OPEN",
+      "default_executed": false,
+      "triage": "REVIEWED_LITERAL_OR_CAST_REPRESENTATION",
+      "business_semantics_approved": false
+    },
+    {
+      "table": "brokers",
+      "column": "onboarding_status",
+      "type": "VARCHAR(30)",
+      "database_type": "VARCHAR(30)",
+      "database_nullable": false,
+      "model_nullable": false,
+      "database_server_default": "'AUTHENTICATED_NOT_ONBOARDED'::character varying",
+      "model_server_default": "'AUTHENTICATED_NOT_ONBOARDED'",
+      "model_client_default": {
+        "kind": "ScalarElementColumnDefault",
+        "value": "AUTHENTICATED_NOT_ONBOARDED"
+      },
+      "model_onupdate": null,
+      "database_identity": null,
+      "database_computed": null,
+      "review_classification": "TEXT_DIFFERENT_EQUIVALENCE_UNKNOWN",
+      "review_state": "OPEN",
+      "default_executed": false,
+      "triage": "REVIEWED_LITERAL_OR_CAST_REPRESENTATION",
+      "business_semantics_approved": false
+    },
+    {
+      "table": "brokers",
+      "column": "trial_ends_at",
+      "type": "DATETIME",
+      "database_type": "TIMESTAMP",
+      "database_nullable": false,
+      "model_nullable": false,
+      "database_server_default": "(now() + '7 days'::interval)",
+      "model_server_default": "now() + interval '7 days'",
+      "model_client_default": {
+        "kind": "CALLABLE_NOT_EXECUTED",
+        "symbol": "app.models.broker.default_trial_ends_at"
+      },
+      "model_onupdate": null,
+      "database_identity": null,
+      "database_computed": null,
+      "review_classification": "TEXT_DIFFERENT_EQUIVALENCE_UNKNOWN",
+      "review_state": "OPEN",
+      "default_executed": false,
+      "triage": "TIME_EXPRESSION_REVIEW",
+      "business_semantics_approved": false
+    },
+    {
+      "table": "conversations",
+      "column": "message_type",
+      "type": "VARCHAR(20)",
+      "database_type": "VARCHAR(20)",
+      "database_nullable": false,
+      "model_nullable": false,
+      "database_server_default": "'text'::character varying",
+      "model_server_default": "'text'",
+      "model_client_default": {
+        "kind": "ScalarElementColumnDefault",
+        "value": "text"
+      },
+      "model_onupdate": null,
+      "database_identity": null,
+      "database_computed": null,
+      "review_classification": "TEXT_DIFFERENT_EQUIVALENCE_UNKNOWN",
+      "review_state": "OPEN",
+      "default_executed": false,
+      "triage": "REVIEWED_LITERAL_OR_CAST_REPRESENTATION",
+      "business_semantics_approved": false
+    },
+    {
+      "table": "cost_events",
+      "column": "cost_status",
+      "type": "VARCHAR(32)",
+      "database_type": "VARCHAR(32)",
+      "database_nullable": false,
+      "model_nullable": false,
+      "database_server_default": "'UNKNOWN'::character varying",
+      "model_server_default": "UNKNOWN",
+      "model_client_default": {
+        "kind": "ScalarElementColumnDefault",
+        "value": "UNKNOWN"
+      },
+      "model_onupdate": null,
+      "database_identity": null,
+      "database_computed": null,
+      "review_classification": "TEXT_DIFFERENT_EQUIVALENCE_UNKNOWN",
+      "review_state": "OPEN",
+      "default_executed": false,
+      "triage": "REVIEWED_LITERAL_OR_CAST_REPRESENTATION",
+      "business_semantics_approved": false
+    },
+    {
+      "table": "entitlement_reservations",
+      "column": "status",
+      "type": "VARCHAR(20)",
+      "database_type": "VARCHAR(20)",
+      "database_nullable": false,
+      "model_nullable": false,
+      "database_server_default": "'RESERVED'::character varying",
+      "model_server_default": "RESERVED",
+      "model_client_default": {
+        "kind": "ScalarElementColumnDefault",
+        "value": "RESERVED"
+      },
+      "model_onupdate": null,
+      "database_identity": null,
+      "database_computed": null,
+      "review_classification": "TEXT_DIFFERENT_EQUIVALENCE_UNKNOWN",
+      "review_state": "OPEN",
+      "default_executed": false,
+      "triage": "REVIEWED_LITERAL_OR_CAST_REPRESENTATION",
+      "business_semantics_approved": false
+    },
+    {
+      "table": "follow_ups",
+      "column": "status",
+      "type": "VARCHAR(20)",
+      "database_type": "VARCHAR(20)",
+      "database_nullable": false,
+      "model_nullable": false,
+      "database_server_default": "'scheduled'::character varying",
+      "model_server_default": "'scheduled'",
+      "model_client_default": {
+        "kind": "ScalarElementColumnDefault",
+        "value": "scheduled"
+      },
+      "model_onupdate": null,
+      "database_identity": null,
+      "database_computed": null,
+      "review_classification": "TEXT_DIFFERENT_EQUIVALENCE_UNKNOWN",
+      "review_state": "OPEN",
+      "default_executed": false,
+      "triage": "REVIEWED_LITERAL_OR_CAST_REPRESENTATION",
+      "business_semantics_approved": false
+    },
+    {
+      "table": "leads",
+      "column": "source",
+      "type": "VARCHAR(50)",
+      "database_type": "VARCHAR(50)",
+      "database_nullable": false,
+      "model_nullable": false,
+      "database_server_default": "'manual'::character varying",
+      "model_server_default": "'manual'",
+      "model_client_default": {
+        "kind": "ScalarElementColumnDefault",
+        "value": "manual"
+      },
+      "model_onupdate": null,
+      "database_identity": null,
+      "database_computed": null,
+      "review_classification": "TEXT_DIFFERENT_EQUIVALENCE_UNKNOWN",
+      "review_state": "OPEN",
+      "default_executed": false,
+      "triage": "REVIEWED_LITERAL_OR_CAST_REPRESENTATION",
+      "business_semantics_approved": false
+    },
+    {
+      "table": "leads",
+      "column": "score",
+      "type": "VARCHAR(20)",
+      "database_type": "VARCHAR(20)",
+      "database_nullable": false,
+      "model_nullable": false,
+      "database_server_default": "'pending'::character varying",
+      "model_server_default": "'pending'",
+      "model_client_default": {
+        "kind": "ScalarElementColumnDefault",
+        "value": "pending"
+      },
+      "model_onupdate": null,
+      "database_identity": null,
+      "database_computed": null,
+      "review_classification": "TEXT_DIFFERENT_EQUIVALENCE_UNKNOWN",
+      "review_state": "OPEN",
+      "default_executed": false,
+      "triage": "REVIEWED_LITERAL_OR_CAST_REPRESENTATION",
+      "business_semantics_approved": false
+    },
+    {
+      "table": "leads",
+      "column": "preferred_locations",
+      "type": "ARRAY",
+      "database_type": "ARRAY",
+      "database_nullable": false,
+      "model_nullable": false,
+      "database_server_default": "'{}'::character varying[]",
+      "model_server_default": "'{}'",
+      "model_client_default": {
+        "kind": "CALLABLE_NOT_EXECUTED",
+        "symbol": "builtins.list"
+      },
+      "model_onupdate": null,
+      "database_identity": null,
+      "database_computed": null,
+      "review_classification": "TEXT_DIFFERENT_EQUIVALENCE_UNKNOWN",
+      "review_state": "OPEN",
+      "default_executed": false,
+      "triage": "REVIEWED_LITERAL_OR_CAST_REPRESENTATION",
+      "business_semantics_approved": false
+    },
+    {
+      "table": "leads",
+      "column": "status",
+      "type": "VARCHAR(20)",
+      "database_type": "VARCHAR(20)",
+      "database_nullable": false,
+      "model_nullable": false,
+      "database_server_default": "'pending'::character varying",
+      "model_server_default": "'pending'",
+      "model_client_default": {
+        "kind": "ScalarElementColumnDefault",
+        "value": "pending"
+      },
+      "model_onupdate": null,
+      "database_identity": null,
+      "database_computed": null,
+      "review_classification": "TEXT_DIFFERENT_EQUIVALENCE_UNKNOWN",
+      "review_state": "OPEN",
+      "default_executed": false,
+      "triage": "REVIEWED_LITERAL_OR_CAST_REPRESENTATION",
+      "business_semantics_approved": false
+    },
+    {
+      "table": "leads",
+      "column": "pipeline_stage",
+      "type": "VARCHAR(100)",
+      "database_type": "VARCHAR(100)",
+      "database_nullable": false,
+      "model_nullable": false,
+      "database_server_default": "'new'::character varying",
+      "model_server_default": "'new'",
+      "model_client_default": {
+        "kind": "ScalarElementColumnDefault",
+        "value": "new"
+      },
+      "model_onupdate": null,
+      "database_identity": null,
+      "database_computed": null,
+      "review_classification": "TEXT_DIFFERENT_EQUIVALENCE_UNKNOWN",
+      "review_state": "OPEN",
+      "default_executed": false,
+      "triage": "REVIEWED_LITERAL_OR_CAST_REPRESENTATION",
+      "business_semantics_approved": false
+    },
+    {
+      "table": "leads",
+      "column": "country_confidence",
+      "type": "FLOAT",
+      "database_type": "DOUBLE PRECISION",
+      "database_nullable": false,
+      "model_nullable": false,
+      "database_server_default": "'0'::double precision",
+      "model_server_default": "0.0",
+      "model_client_default": {
+        "kind": "ScalarElementColumnDefault",
+        "value": "0.0"
+      },
+      "model_onupdate": null,
+      "database_identity": null,
+      "database_computed": null,
+      "review_classification": "TEXT_DIFFERENT_EQUIVALENCE_UNKNOWN",
+      "review_state": "OPEN",
+      "default_executed": false,
+      "triage": "REVIEWED_LITERAL_OR_CAST_REPRESENTATION",
+      "business_semantics_approved": false
+    },
+    {
+      "table": "leads",
+      "column": "notes",
+      "type": "JSONB",
+      "database_type": "JSONB",
+      "database_nullable": false,
+      "model_nullable": false,
+      "database_server_default": "'[]'::jsonb",
+      "model_server_default": "'[]'",
+      "model_client_default": {
+        "kind": "CALLABLE_NOT_EXECUTED",
+        "symbol": "builtins.list"
+      },
+      "model_onupdate": null,
+      "database_identity": null,
+      "database_computed": null,
+      "review_classification": "TEXT_DIFFERENT_EQUIVALENCE_UNKNOWN",
+      "review_state": "OPEN",
+      "default_executed": false,
+      "triage": "REVIEWED_LITERAL_OR_CAST_REPRESENTATION",
+      "business_semantics_approved": false
+    },
+    {
+      "table": "llm_usage",
+      "column": "cost_status",
+      "type": "VARCHAR(32)",
+      "database_type": "VARCHAR(32)",
+      "database_nullable": false,
+      "model_nullable": false,
+      "database_server_default": "'UNKNOWN'::character varying",
+      "model_server_default": "UNKNOWN",
+      "model_client_default": {
+        "kind": "ScalarElementColumnDefault",
+        "value": "UNKNOWN"
+      },
+      "model_onupdate": null,
+      "database_identity": null,
+      "database_computed": null,
+      "review_classification": "TEXT_DIFFERENT_EQUIVALENCE_UNKNOWN",
+      "review_state": "OPEN",
+      "default_executed": false,
+      "triage": "REVIEWED_LITERAL_OR_CAST_REPRESENTATION",
+      "business_semantics_approved": false
+    },
+    {
+      "table": "llm_usage",
+      "column": "usage_status",
+      "type": "VARCHAR(32)",
+      "database_type": "VARCHAR(32)",
+      "database_nullable": false,
+      "model_nullable": false,
+      "database_server_default": "'UNKNOWN'::character varying",
+      "model_server_default": "UNKNOWN",
+      "model_client_default": {
+        "kind": "ScalarElementColumnDefault",
+        "value": "UNKNOWN"
+      },
+      "model_onupdate": null,
+      "database_identity": null,
+      "database_computed": null,
+      "review_classification": "TEXT_DIFFERENT_EQUIVALENCE_UNKNOWN",
+      "review_state": "OPEN",
+      "default_executed": false,
+      "triage": "REVIEWED_LITERAL_OR_CAST_REPRESENTATION",
+      "business_semantics_approved": false
+    },
+    {
+      "table": "scheduling_meetings",
+      "column": "calendar_sync_status",
+      "type": "VARCHAR(40)",
+      "database_type": "VARCHAR(40)",
+      "database_nullable": false,
+      "model_nullable": false,
+      "database_server_default": "'UNKNOWN'::character varying",
+      "model_server_default": "UNKNOWN",
+      "model_client_default": {
+        "kind": "ScalarElementColumnDefault",
+        "value": "UNKNOWN"
+      },
+      "model_onupdate": null,
+      "database_identity": null,
+      "database_computed": null,
+      "review_classification": "TEXT_DIFFERENT_EQUIVALENCE_UNKNOWN",
+      "review_state": "OPEN",
+      "default_executed": false,
+      "triage": "REVIEWED_LITERAL_OR_CAST_REPRESENTATION",
+      "business_semantics_approved": false
+    },
+    {
+      "table": "scores",
+      "column": "extracted_data",
+      "type": "JSONB",
+      "database_type": "JSONB",
+      "database_nullable": false,
+      "model_nullable": false,
+      "database_server_default": "'{}'::jsonb",
+      "model_server_default": "'{}'",
+      "model_client_default": {
+        "kind": "CALLABLE_NOT_EXECUTED",
+        "symbol": "builtins.dict"
+      },
+      "model_onupdate": null,
+      "database_identity": null,
+      "database_computed": null,
+      "review_classification": "TEXT_DIFFERENT_EQUIVALENCE_UNKNOWN",
+      "review_state": "OPEN",
+      "default_executed": false,
+      "triage": "REVIEWED_LITERAL_OR_CAST_REPRESENTATION",
+      "business_semantics_approved": false
+    },
+    {
+      "table": "subscriptions",
+      "column": "currency",
+      "type": "VARCHAR(3)",
+      "database_type": "VARCHAR(3)",
+      "database_nullable": false,
+      "model_nullable": false,
+      "database_server_default": "'INR'::character varying",
+      "model_server_default": "'INR'",
+      "model_client_default": {
+        "kind": "ScalarElementColumnDefault",
+        "value": "INR"
+      },
+      "model_onupdate": null,
+      "database_identity": null,
+      "database_computed": null,
+      "review_classification": "TEXT_DIFFERENT_EQUIVALENCE_UNKNOWN",
+      "review_state": "OPEN",
+      "default_executed": false,
+      "triage": "REVIEWED_LITERAL_OR_CAST_REPRESENTATION",
+      "business_semantics_approved": false
+    },
+    {
+      "table": "subscriptions",
+      "column": "status",
+      "type": "VARCHAR(20)",
+      "database_type": "VARCHAR(20)",
+      "database_nullable": false,
+      "model_nullable": false,
+      "database_server_default": "'created'::character varying",
+      "model_server_default": "'created'",
+      "model_client_default": {
+        "kind": "ScalarElementColumnDefault",
+        "value": "created"
+      },
+      "model_onupdate": null,
+      "database_identity": null,
+      "database_computed": null,
+      "review_classification": "TEXT_DIFFERENT_EQUIVALENCE_UNKNOWN",
+      "review_state": "OPEN",
+      "default_executed": false,
+      "triage": "REVIEWED_LITERAL_OR_CAST_REPRESENTATION",
+      "business_semantics_approved": false
+    },
+    {
+      "table": "unit_economics_snapshots",
+      "column": "evidence_status",
+      "type": "VARCHAR(32)",
+      "database_type": "VARCHAR(32)",
+      "database_nullable": false,
+      "model_nullable": false,
+      "database_server_default": "'RECORDED_ONLY'::character varying",
+      "model_server_default": "RECORDED_ONLY",
+      "model_client_default": {
+        "kind": "ScalarElementColumnDefault",
+        "value": "RECORDED_ONLY"
+      },
+      "model_onupdate": null,
+      "database_identity": null,
+      "database_computed": null,
+      "review_classification": "TEXT_DIFFERENT_EQUIVALENCE_UNKNOWN",
+      "review_state": "OPEN",
+      "default_executed": false,
+      "triage": "REVIEWED_LITERAL_OR_CAST_REPRESENTATION",
+      "business_semantics_approved": false
+    }
+  ],
+  "legacy_columns_preserve": [
+    {
+      "schema": null,
+      "table": "commitments",
+      "column": "evidence",
+      "type": "JSONB",
+      "nullable": true,
+      "server_default": null
+    },
+    {
+      "schema": null,
+      "table": "commitments",
+      "column": "missed_at",
+      "type": "TIMESTAMP",
+      "nullable": true,
+      "server_default": null
+    },
+    {
+      "schema": null,
+      "table": "data_residency_policies",
+      "column": "country_id",
+      "type": "UUID",
+      "nullable": true,
+      "server_default": null
+    },
+    {
+      "schema": null,
+      "table": "data_residency_policies",
+      "column": "requires_encryption",
+      "type": "BOOLEAN",
+      "nullable": false,
+      "server_default": "true"
+    },
+    {
+      "schema": null,
+      "table": "data_residency_policies",
+      "column": "pii_fields",
+      "type": "ARRAY",
+      "nullable": true,
+      "server_default": null
+    },
+    {
+      "schema": null,
+      "table": "data_residency_policies",
+      "column": "retention_days",
+      "type": "INTEGER",
+      "nullable": true,
+      "server_default": null
+    },
+    {
+      "schema": null,
+      "table": "data_residency_policies",
+      "column": "policy_key",
+      "type": "VARCHAR(100)",
+      "nullable": false,
+      "server_default": null
+    },
+    {
+      "schema": null,
+      "table": "data_residency_policies",
+      "column": "is_active",
+      "type": "BOOLEAN",
+      "nullable": false,
+      "server_default": "true"
+    },
+    {
+      "schema": null,
+      "table": "holidays",
+      "column": "created_at",
+      "type": "TIMESTAMP",
+      "nullable": false,
+      "server_default": "now()"
+    },
+    {
+      "schema": null,
+      "table": "holidays",
+      "column": "is_public",
+      "type": "BOOLEAN",
+      "nullable": false,
+      "server_default": "true"
+    },
+    {
+      "schema": null,
+      "table": "holidays",
+      "column": "holiday_type",
+      "type": "VARCHAR(30)",
+      "nullable": true,
+      "server_default": null
+    },
+    {
+      "schema": null,
+      "table": "knowledge_embeddings",
+      "column": "embedding",
+      "type": "NULL",
+      "nullable": true,
+      "server_default": null
+    },
+    {
+      "schema": null,
+      "table": "leads",
+      "column": "version",
+      "type": "INTEGER",
+      "nullable": false,
+      "server_default": "1"
+    },
+    {
+      "schema": null,
+      "table": "leads",
+      "column": "deleted_by",
+      "type": "VARCHAR(36)",
+      "nullable": true,
+      "server_default": null
+    },
+    {
+      "schema": null,
+      "table": "market_configurations",
+      "column": "override_property_types",
+      "type": "ARRAY",
+      "nullable": true,
+      "server_default": null
+    },
+    {
+      "schema": null,
+      "table": "market_configurations",
+      "column": "override_currency_code",
+      "type": "VARCHAR(3)",
+      "nullable": true,
+      "server_default": null
+    },
+    {
+      "schema": null,
+      "table": "market_configurations",
+      "column": "override_lead_sources",
+      "type": "ARRAY",
+      "nullable": true,
+      "server_default": null
+    },
+    {
+      "schema": null,
+      "table": "market_configurations",
+      "column": "additional_config",
+      "type": "JSONB",
+      "nullable": true,
+      "server_default": null
+    },
+    {
+      "schema": null,
+      "table": "market_configurations",
+      "column": "override_timezone",
+      "type": "VARCHAR(100)",
+      "nullable": true,
+      "server_default": null
+    },
+    {
+      "schema": null,
+      "table": "market_feature_flags",
+      "column": "config_json",
+      "type": "JSONB",
+      "nullable": true,
+      "server_default": null
+    },
+    {
+      "schema": null,
+      "table": "markets",
+      "column": "metadata_json",
+      "type": "JSONB",
+      "nullable": true,
+      "server_default": null
+    },
+    {
+      "schema": null,
+      "table": "regional_pipeline_stages",
+      "column": "is_terminal",
+      "type": "BOOLEAN",
+      "nullable": false,
+      "server_default": "false"
+    },
+    {
+      "schema": null,
+      "table": "regional_pipeline_stages",
+      "column": "is_won",
+      "type": "BOOLEAN",
+      "nullable": false,
+      "server_default": "false"
+    },
+    {
+      "schema": null,
+      "table": "regional_pipelines",
+      "column": "slug",
+      "type": "VARCHAR(100)",
+      "nullable": false,
+      "server_default": null
+    },
+    {
+      "schema": null,
+      "table": "scheduling_meetings",
+      "column": "opportunity_id",
+      "type": "UUID",
+      "nullable": true,
+      "server_default": null
+    },
+    {
+      "schema": null,
+      "table": "translations",
+      "column": "is_active",
+      "type": "BOOLEAN",
+      "nullable": false,
+      "server_default": "true"
+    }
+  ],
+  "remaining_constraint_objects": [
+    {
+      "id": "DIFF-0102",
+      "operation": "remove_constraint",
+      "review_state": "OPEN",
+      "migration_authorized": false,
+      "candidate_related_ids": [],
+      "object": {
+        "name": "countries_iso_alpha2_key",
+        "table": "countries",
+        "columns": [
+          "iso_alpha2"
+        ],
+        "type": "UniqueConstraint",
+        "deferrable": null,
+        "initially": null,
+        "ondelete": null,
+        "onupdate": null,
+        "targets": []
+      },
+      "classification": "CONSTRAINT_PRESERVE_AND_REVIEW"
+    },
+    {
+      "id": "DIFF-0133",
+      "operation": "remove_fk",
+      "review_state": "OPEN",
+      "migration_authorized": false,
+      "candidate_related_ids": [],
+      "object": {
+        "name": "data_residency_policies_country_id_fkey",
+        "table": "data_residency_policies",
+        "columns": [
+          "country_id"
+        ],
+        "type": "ForeignKeyConstraint",
+        "deferrable": null,
+        "initially": null,
+        "ondelete": "CASCADE",
+        "onupdate": null,
+        "targets": [
+          "countries.id"
+        ]
+      },
+      "classification": "CONSTRAINT_PRESERVE_AND_REVIEW"
+    },
+    {
+      "id": "DIFF-0260",
+      "operation": "add_constraint",
+      "review_state": "OPEN",
+      "migration_authorized": false,
+      "candidate_related_ids": [],
+      "object": {
+        "name": null,
+        "table": "lead_sources",
+        "columns": [
+          "webhook_url_token"
+        ],
+        "type": "UniqueConstraint",
+        "deferrable": null,
+        "initially": null,
+        "ondelete": null,
+        "onupdate": null,
+        "targets": []
+      },
+      "classification": "CONSTRAINT_PRESERVE_AND_REVIEW"
+    },
+    {
+      "id": "DIFF-0280",
+      "operation": "remove_constraint",
+      "review_state": "OPEN",
+      "migration_authorized": false,
+      "candidate_related_ids": [],
+      "object": {
+        "name": "uq_market_rollouts_org_market",
+        "table": "market_rollouts",
+        "columns": [
+          "organization_id",
+          "market_id"
+        ],
+        "type": "UniqueConstraint",
+        "deferrable": null,
+        "initially": null,
+        "ondelete": null,
+        "onupdate": null,
+        "targets": []
+      },
+      "classification": "CONSTRAINT_PRESERVE_AND_REVIEW"
+    },
+    {
+      "id": "DIFF-0281",
+      "operation": "add_constraint",
+      "review_state": "OPEN",
+      "migration_authorized": false,
+      "candidate_related_ids": [],
+      "object": {
+        "name": "uq_market_rollout_org_market",
+        "table": "market_rollouts",
+        "columns": [
+          "organization_id",
+          "market_id"
+        ],
+        "type": "UniqueConstraint",
+        "deferrable": null,
+        "initially": null,
+        "ondelete": null,
+        "onupdate": null,
+        "targets": []
+      },
+      "classification": "CONSTRAINT_PRESERVE_AND_REVIEW"
+    },
+    {
+      "id": "DIFF-0289",
+      "operation": "remove_constraint",
+      "review_state": "OPEN",
+      "migration_authorized": false,
+      "candidate_related_ids": [],
+      "object": {
+        "name": "markets_slug_key",
+        "table": "markets",
+        "columns": [
+          "slug"
+        ],
+        "type": "UniqueConstraint",
+        "deferrable": null,
+        "initially": null,
+        "ondelete": null,
+        "onupdate": null,
+        "targets": []
+      },
+      "classification": "CONSTRAINT_PRESERVE_AND_REVIEW"
+    },
+    {
+      "id": "DIFF-0316",
+      "operation": "remove_constraint",
+      "review_state": "OPEN",
+      "migration_authorized": false,
+      "candidate_related_ids": [],
+      "object": {
+        "name": "outbox_events_event_id_key",
+        "table": "outbox_events",
+        "columns": [
+          "event_id"
+        ],
+        "type": "UniqueConstraint",
+        "deferrable": null,
+        "initially": null,
+        "ondelete": null,
+        "onupdate": null,
+        "targets": []
+      },
+      "classification": "CONSTRAINT_PRESERVE_AND_REVIEW"
+    },
+    {
+      "id": "DIFF-0478",
+      "operation": "remove_constraint",
+      "review_state": "OPEN",
+      "migration_authorized": false,
+      "candidate_related_ids": [],
+      "object": {
+        "name": "uq_translations_ns_key_locale",
+        "table": "translations",
+        "columns": [
+          "namespace",
+          "translation_key",
+          "locale"
+        ],
+        "type": "UniqueConstraint",
+        "deferrable": null,
+        "initially": null,
+        "ondelete": null,
+        "onupdate": null,
+        "targets": []
+      },
+      "classification": "CONSTRAINT_PRESERVE_AND_REVIEW"
+    },
+    {
+      "id": "DIFF-0480",
+      "operation": "add_constraint",
+      "review_state": "OPEN",
+      "migration_authorized": false,
+      "candidate_related_ids": [],
+      "object": {
+        "name": "uq_translation_key_locale",
+        "table": "translations",
+        "columns": [
+          "namespace",
+          "translation_key",
+          "locale"
+        ],
+        "type": "UniqueConstraint",
+        "deferrable": null,
+        "initially": null,
+        "ondelete": null,
+        "onupdate": null,
+        "targets": []
+      },
+      "classification": "CONSTRAINT_PRESERVE_AND_REVIEW"
+    }
+  ],
+  "source_sha256": "e6655d3c9ab7e88aabbf0930ad20d78b8a2efc94731e6dbca318b4d930bae48c",
+  "application_code_changed": false,
+  "schema_parity": "OPEN"
+}

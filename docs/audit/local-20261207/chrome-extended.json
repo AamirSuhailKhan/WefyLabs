@@ -1,0 +1,34 @@
+{
+  "label": "chrome-extended",
+  "command": [
+    "python",
+    "scripts/research/v6_runtime/run_actual_recovery_workflows.py",
+    "--label",
+    "local-audit-chrome-extended-20261207",
+    "--build-label",
+    "local-audit-working-image-20261207",
+    "--browser-channel",
+    "chrome",
+    "--headed",
+    "--extended"
+  ],
+  "cwd": "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state",
+  "started": "2026-12-07T14:34:37.589093+00:00",
+  "status": "FAIL",
+  "environment": "allowlisted OS variables + synthetic testing settings; inherited app keys removed",
+  "exit_code": 1,
+  "parent_timed_out": false,
+  "interrupted": false,
+  "duration_seconds": 265.87,
+  "observed_process_count": 64,
+  "owned_process_cleanup_verified": true,
+  "surviving_owned_pids": [],
+  "resource_observations": {
+    "total_memory_mb": 7975,
+    "minimum_available_memory_mb": 13,
+    "peak_observed_tree_rss_mb": 891,
+    "basis": "Periodic process/system samples; correlation only, not a crash cause or benchmark"
+  },
+  "finished": "2026-12-07T14:39:03.461804+00:00",
+  "artifact": "chrome-extended.log"
+}

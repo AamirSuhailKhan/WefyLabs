@@ -1,0 +1,5 @@
+{
+  "status": "INCOMPLETE_DRIVER_REPLACEMENT",
+  "reason": "Add inherited Python socket guard to pytest worker interpreters; Docker network none already blocked external connectivity. No partial totals inferred.",
+  "run_id": "2a1a143e3f4441739bd1e7e59d86f850"
+}

@@ -1,0 +1,39 @@
+# Optional Recovery preview runtime: existing Neon DB + local Redis, no local
+# PostgreSQL, worker or Beat service. Apply migrations separately before startup.
+name: wefylabs-neon-preview
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - '127.0.0.1:6379:6379'
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 10s
+      timeout: 3s
+      retries: 5
+  api:
+    build:
+      context: ./apps/api
+      dockerfile: Dockerfile.prod
+    env_file:
+      - .env.neon.local
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      APPLICATION_PROFILE: recovery_preview
+      LIVE_EXTERNAL_ACTIONS_ENABLED: 'false'
+      AI_EXTERNAL_GENERATION_ENABLED: 'false'
+      FOLLOWUP_HUB_DISPATCH_ENABLED: 'false'
+      AUTO_CREATE_SCHEMA_ON_STARTUP: 'false'
+      RUN_MIGRATIONS_ON_STARTUP: 'false'
+      WORKERS: '1'
+      DATABASE_DIRECT_URL: ''
+    ports:
+      - '127.0.0.1:8000:8000'
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD', 'python', '-c', "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/liveness', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

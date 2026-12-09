@@ -1,0 +1,11 @@
+[
+  {
+    "status": "HUMAN_REVIEW",
+    "action_type": "ASK_QUALIFICATION",
+    "automation_allowed": false,
+    "human_approval_required": true,
+    "blocked_reason": null,
+    "reason": "Required qualification information 'intent' is missing.",
+    "recommended_channel": "IN_APP"
+  }
+]

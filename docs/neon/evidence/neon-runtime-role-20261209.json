@@ -1,0 +1,12 @@
+{
+  "status": "FAIL",
+  "source_before": {
+    "commit_sha": "da43e76cb371213d88e83906c00be1f6c317ed38",
+    "source_sha256": "e6655d3c9ab7e88aabbf0930ad20d78b8a2efc94731e6dbca318b4d930bae48c",
+    "run_at_utc": "2026-12-09T07:06:12.100067+00:00"
+  },
+  "scope": "New marked local clone; temporary login; final production-image ORM DML and negative privilege probes. No Neon, API/browser, tenant-RLS or production grant certification.",
+  "error_type": "RuntimeError",
+  "source_unchanged": true,
+  "tool_sha256": "719aa99a0b0ea2bf66064ac270e9f709d87357825e2c7953137114020c1f87da"
+}

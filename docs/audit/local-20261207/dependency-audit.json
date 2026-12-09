@@ -1,0 +1,17 @@
+{
+  "label": "dependency-audit",
+  "command": [
+    "npm.cmd",
+    "audit",
+    "--json"
+  ],
+  "cwd": "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state\\apps\\web",
+  "started": "2026-12-07T14:12:51.095150+00:00",
+  "status": "BLOCKED",
+  "environment": "allowlisted OS variables + synthetic testing settings; inherited app keys removed",
+  "exit_code": 124,
+  "blocker": "command deadline",
+  "finished": "2026-12-07T14:14:51.230626+00:00",
+  "duration_seconds": 120.12,
+  "artifact": "dependency-audit.log"
+}

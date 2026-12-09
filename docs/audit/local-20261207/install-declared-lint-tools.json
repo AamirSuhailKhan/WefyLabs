@@ -1,0 +1,38 @@
+{
+  "label": "install-declared-lint-tools",
+  "command": [
+    "python",
+    "-m",
+    "pip",
+    "install",
+    "ruff==0.17.3",
+    "bandit==1.9.4",
+    "--target",
+    "scratch/local-audit-tooling-20261207",
+    "--disable-pip-version-check",
+    "--no-input",
+    "--timeout",
+    "20",
+    "--retries",
+    "0"
+  ],
+  "cwd": "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state",
+  "started": "2026-12-07T14:26:02.302154+00:00",
+  "status": "PASS",
+  "environment": "allowlisted OS variables + synthetic testing settings; inherited app keys removed",
+  "exit_code": 0,
+  "parent_timed_out": false,
+  "interrupted": false,
+  "duration_seconds": 15.3,
+  "observed_process_count": 2,
+  "owned_process_cleanup_verified": true,
+  "surviving_owned_pids": [],
+  "resource_observations": {
+    "total_memory_mb": 7975,
+    "minimum_available_memory_mb": 663,
+    "peak_observed_tree_rss_mb": 95,
+    "basis": "Periodic process/system samples; correlation only, not a crash cause or benchmark"
+  },
+  "finished": "2026-12-07T14:26:17.603529+00:00",
+  "artifact": "install-declared-lint-tools.log"
+}

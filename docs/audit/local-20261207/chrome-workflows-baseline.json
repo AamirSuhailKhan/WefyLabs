@@ -1,0 +1,21 @@
+{
+  "label": "chrome-workflows-baseline",
+  "command": [
+    "python",
+    "scripts/research/v6_runtime/run_actual_recovery_workflows.py",
+    "--label",
+    "local-audit-chrome-workflows-baseline-20261207",
+    "--build-label",
+    "recovery-shipping-consent-build-20261207",
+    "--browser-channel",
+    "chrome"
+  ],
+  "cwd": "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state",
+  "started": "2026-12-07T14:12:51.093628+00:00",
+  "status": "PASS",
+  "environment": "allowlisted OS variables + synthetic testing settings; inherited app keys removed",
+  "exit_code": 0,
+  "finished": "2026-12-07T14:18:46.853430+00:00",
+  "duration_seconds": 355.76,
+  "artifact": "chrome-workflows-baseline.log"
+}

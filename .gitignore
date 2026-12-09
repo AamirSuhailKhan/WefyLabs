@@ -50,3 +50,7 @@ scratch/master-*.env
 # Disposable V6 local-service credentials; never production configuration
 /docs/launch/runtime.local.json
 /docs/launch/demo.runtime.local.json
+
+# Disposable audit dependency installations and temporary package workspaces
+/scratch/local-audit-tooling-*/
+/scratch/local-audit-dependencies-*/

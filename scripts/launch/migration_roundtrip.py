@@ -92,7 +92,7 @@ async def verify_cost_evidence():
     finally:await connection.close()
 
 
-def child(database_name,case):
+def child(database_name,case,label=None):
     install_guard();sys.path.insert(0,str(ROOT/'apps/api'))
     runtime=json.loads((ROOT/'docs/launch/runtime.local.json').read_text(encoding='utf-8'))
     original=urlsplit(runtime['database_url']);target=urlsplit(os.environ['DATABASE_URL'])
@@ -109,6 +109,7 @@ def child(database_name,case):
     config.set_main_option('script_location',str(ROOT/'apps/api/alembic'))
     identity=source_identity()
     expected,prior,filename=CASES[case]
+    filename=label or filename
     command.upgrade(config,expected)
     fresh,head=asyncio.run(snapshot())
     if head!=expected or 'entitlement_reservations' not in fresh:
@@ -146,7 +147,7 @@ def child(database_name,case):
         'new_unknown_values_remain_null':case=='cost-evidence',
         'all_clone_table_counts_contents_and_head_preserved':True,
         'limits':['No production migration, populated application downgrade or offsite recovery proof.',
-                  'Clone retained for inspection; the existing493schema differences are a separate open gate.']}
+                  'Clone retained for inspection; schema/model parity is a separate reviewed gate, not measured by this probe.']}
     (OUT/(filename+'.json')).write_text(json.dumps(record,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(record,indent=2))
 
@@ -155,9 +156,15 @@ def main():
     sys.stdout.reconfigure(encoding='utf-8')
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--child',action='store_true');parser.add_argument('--database-name')
-    parser.add_argument('--case',choices=CASES,default='quota');args=parser.parse_args()
-    if args.child:child(args.database_name,args.case);return
+    parser.add_argument('--case',choices=CASES,default='quota')
+    parser.add_argument('--label',help='Fresh evidence label; previous artifacts are never overwritten')
+    args=parser.parse_args()
+    if args.label and not args.label.replace('-','').replace('_','').isalnum():parser.error('Invalid evidence label')
+    if args.child:child(args.database_name,args.case,args.label);return
     if args.database_name:parser.error('Parent always creates a new database; existing targets are refused.')
+    filename=args.label or CASES[args.case][2]
+    if any((OUT/(filename+suffix)).exists() for suffix in ('.json','.log')):
+        parser.error('Use a fresh --label; retain previous evidence')
     start();runtime=json.loads((ROOT/'docs/launch/runtime.local.json').read_text(encoding='utf-8'))
     source=urlsplit(runtime['database_url'])
     if source.hostname!='127.0.0.1' or source.path!='/wefylabs_v6':raise RuntimeError('Refuse unknown source runtime.')
@@ -174,9 +181,10 @@ def main():
         empty=Path(temp)/'empty.env';empty.write_text('',encoding='utf-8')
         env=dict(clean_environment(),ENV_FILE=str(empty),DATABASE_URL=urlunsplit(source._replace(path='/'+database_name)),
             REDIS_URL=runtime['redis_url'],DATABASE_USE_NULLPOOL='true',V6_MIGRATION_DB_TAG=tag)
-        filename=CASES[args.case][2]
+        command=[sys.executable,str(Path(__file__).resolve()),'--child','--database-name',database_name,'--case',args.case]
+        if args.label:command+=['--label',args.label]
         with (OUT/(filename+'.log')).open('w',encoding='utf-8') as log:
-            result=subprocess.run([sys.executable,str(Path(__file__).resolve()),'--child','--database-name',database_name,'--case',args.case],
+            result=subprocess.run(command,
                 cwd=ROOT/'apps/api',env=env,stdout=log,stderr=subprocess.STDOUT,timeout=600,check=False)
         if result.returncode:print('Migration probe failed; inspect its ignored local log.')
         else:print((OUT/(filename+'.json')).read_text(encoding='utf-8'))

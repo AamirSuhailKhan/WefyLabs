@@ -1,0 +1,15 @@
+{
+  "successful": true,
+  "run_id": "1dba851f5a08418386de6d8994a8699b",
+  "api_image": "sha256:aa23b113d9060885dd277d6ea40859c27ef3ed9244d5a41af3177de53827054e",
+  "recipe_sha256": "3b57eadd93533115173986be2190639c1e3755aec3f08fc2bd4f7d2f90e0ece3",
+  "scope": "Actual CI shell recipe with unique labelled local names, internal network, loopback port and immutable cached image substitutions. Not a GitHub runner execution.",
+  "bash_syntax_verified": true,
+  "exit_code": 0,
+  "readiness": {
+    "status": "ready",
+    "database": "ok",
+    "cache": "ok"
+  },
+  "owned_resource_cleanup": true
+}

@@ -46,6 +46,23 @@ class RecoveryReadTests(unittest.IsolatedAsyncioTestCase):
             response=await self.f.client.get(url)
             self.assertEqual(response.status_code,422,response.text)
 
+    async def test_maximum_valid_cohort_date_includes_its_last_microsecond(self):
+        self.own.created_at=datetime.max.replace(tzinfo=UTC)
+        await self.f.db.commit()
+        response=await self.f.client.get('/api/v1/recovery/results',
+            params={'start':'9999-12-31','end':'9999-12-31'})
+        self.assertEqual(response.status_code,200,response.text)
+        self.assertEqual(response.json()['contacts'],1)
+        self.assertEqual(response.json()['cohort_end'],'9999-12-31')
+        self.assertIsNone(response.json()['roi'])
+        self.assertNotIn('FOREIGN_PRIVATE',response.text)
+
+    async def test_cohort_rejects_reversed_and_excessive_ranges(self):
+        for start,end in [('2026-12-07','2026-12-06'),('2025-01-01','2026-01-03')]:
+            with self.subTest(start=start,end=end):
+                response=await self.f.client.get('/api/v1/recovery/results',params={'start':start,'end':end})
+                self.assertEqual(response.status_code,422,response.text)
+
     async def test_results_expose_denominators_and_unknown_evidence_without_inventing_roi(self):
         today=datetime.now(UTC).date().isoformat()
         response=await self.f.client.get('/api/v1/recovery/results',params={'start':today,'end':today})

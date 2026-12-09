@@ -230,8 +230,12 @@ async def cohort_results(db,tenant,start,end):
     org,tenant=await active_workspace(db,tenant)
     if end < start or (end-start).days > 366:
         raise HTTPException(422,'Choose a cohort window of at most367days, with end on or after start.')
+    # date.max is a valid inclusive input, but has no representable next day.
+    # PostgreSQL and the SQLite fixtures both store microsecond timestamps.
+    upper_bound=(Lead.created_at <= datetime.combine(end,time.max,UTC) if end == date.max
+        else Lead.created_at < datetime.combine(end+timedelta(days=1),time.min,UTC))
     scope=lead_scope(tenant)+[Lead.created_at >= datetime.combine(start,time.min,UTC),
-        Lead.created_at < datetime.combine(end+timedelta(days=1),time.min,UTC)]
+        upper_bound]
     cohort=select(Lead.id).where(*scope)
     all_msg_scope=[ChannelMessage.organization_id == tenant.organization_id,
         ChannelMessage.lead_id.in_(select(cast(Lead.id,String)).where(*scope))]

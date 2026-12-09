@@ -1,0 +1,42 @@
+{
+  "execution_status": "COMPLETED",
+  "source_before": {
+    "commit_sha": "da43e76cb371213d88e83906c00be1f6c317ed38",
+    "source_sha256": "e6655d3c9ab7e88aabbf0930ad20d78b8a2efc94731e6dbca318b4d930bae48c",
+    "run_at_utc": "2026-12-08T11:58:02.344188+00:00"
+  },
+  "run_id": "822abad97cae40ea8d40d0fbb1d2aff5",
+  "requested_pattern": "test_v6_*.py",
+  "database_requested": "postgresql",
+  "parent_deadline_seconds": 2400,
+  "temporary_workdir": "C:\\Users\\aamir\\AppData\\Local\\Temp\\wefylabs-v6-tests-g2l9t9j9",
+  "log_file": "neon-v6-20261208.log",
+  "child_result_file": "neon-v6-20261208.json",
+  "scope": "Current working source; identity recorded before child discovery. Pure helpers and real synthetic cases only; no inherited keys or external sockets.",
+  "exit_code": 0,
+  "parent_timed_out": false,
+  "interrupted": false,
+  "duration_seconds": 634.55,
+  "observed_process_count": 27,
+  "owned_process_cleanup_verified": true,
+  "surviving_owned_pids": [],
+  "resource_observations": {
+    "total_memory_mb": 7975,
+    "minimum_available_memory_mb": 179,
+    "peak_observed_tree_rss_mb": 618,
+    "basis": "Periodic process/system samples; correlation only, not a crash cause or benchmark"
+  },
+  "source_after": {
+    "commit_sha": "da43e76cb371213d88e83906c00be1f6c317ed38",
+    "source_sha256": "e6655d3c9ab7e88aabbf0930ad20d78b8a2efc94731e6dbca318b4d930bae48c",
+    "run_at_utc": "2026-12-08T12:08:40.793553+00:00"
+  },
+  "source_changed_during_attempt": false,
+  "exception_type": null,
+  "child_result_received": true,
+  "launcher_exit_code": 0,
+  "child_exit_code": 0,
+  "workdir_cleanup": "REMOVED",
+  "workdir_reference_pids": [],
+  "finished_at_utc": "2026-12-08T12:08:40.794022+00:00"
+}

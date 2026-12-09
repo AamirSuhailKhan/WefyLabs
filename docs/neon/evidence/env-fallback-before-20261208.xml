@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="2" time="0.846" timestamp="2026-12-08T13:00:21.163223+05:30" hostname="LAPTOP-MCIDT71B"><testcase classname="tests.test_neon_database" name="test_missing_explicit_env_file_never_loads_default_credentials" time="0.212"><failure message="AssertionError: Expected 'mock' to not have been called. Called 3 times.&#10;Calls: [call(WindowsPath('C:/Users/aamir/OneDrive/Desktop/crm real state/.env'), override=False),&#10; call(WindowsPath('C:/Users/aamir/OneDrive/Desktop/crm real state/apps/api/.env'), override=False),&#10; call(WindowsPath('C:/Users/aamir/AppData/Local/Temp/wefylabs-neon-check-nuaqzotv/.env'), override=False)].">..\..\..\..\OneDrive\Desktop\crm real state\apps\api\tests\test_neon_database.py:223: in test_missing_explicit_env_file_never_loads_default_credentials
+    loader.assert_not_called()
+..\..\Python\pythoncore-3.14-64\Lib\unittest\mock.py:947: in assert_not_called
+    raise AssertionError(msg)
+E   AssertionError: Expected 'mock' to not have been called. Called 3 times.
+E   Calls: [call(WindowsPath('C:/Users/aamir/OneDrive/Desktop/crm real state/.env'), override=False),
+E    call(WindowsPath('C:/Users/aamir/OneDrive/Desktop/crm real state/apps/api/.env'), override=False),
+E    call(WindowsPath('C:/Users/aamir/AppData/Local/Temp/wefylabs-neon-check-nuaqzotv/.env'), override=False)].</failure></testcase><testcase classname="tests.test_neon_database" name="test_missing_env_file_without_explicit_database_fails_closed" time="0.032"><failure message="Failed: DID NOT RAISE RuntimeError">..\..\..\..\OneDrive\Desktop\crm real state\apps\api\tests\test_neon_database.py:232: in test_missing_env_file_without_explicit_database_fails_closed
+    with pytest.raises(RuntimeError,match='ENV_FILE'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE RuntimeError</failure></testcase></testsuite></testsuites>

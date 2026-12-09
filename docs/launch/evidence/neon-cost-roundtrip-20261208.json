@@ -1,0 +1,20 @@
+{
+  "commit_sha": "da43e76cb371213d88e83906c00be1f6c317ed38",
+  "source_sha256": "486c06c4e838a5c3ba01e7704dbc77504a70bd18e568760feb4d3ef0688eb83c",
+  "run_at_utc": "2026-12-08T07:18:01.489167+00:00",
+  "successful": true,
+  "scope": "New marked local clone only; primary database never downgraded",
+  "clone_database": "v6_quota_roundtrip_59731bc1d98444d58e741ea0066368f4",
+  "fresh_table_count": 414,
+  "prior_table_count": 414,
+  "migration_head": "0062_unknown_cost_evidence",
+  "empty_roundtrip_verified": true,
+  "populated_downgrade_refused": true,
+  "legacy_values_preserved_with_unverified_provenance": true,
+  "new_unknown_values_remain_null": true,
+  "all_clone_table_counts_contents_and_head_preserved": true,
+  "limits": [
+    "No production migration, populated application downgrade or offsite recovery proof.",
+    "Clone retained for inspection; schema/model parity is a separate reviewed gate, not measured by this probe."
+  ]
+}

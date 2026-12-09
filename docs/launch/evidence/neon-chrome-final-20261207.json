@@ -1,0 +1,246 @@
+{
+  "successful": false,
+  "browser_identity": {
+    "channel": "chrome",
+    "product": "Chrome/158.0.8127.108",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "headless": true,
+    "platform": "win32"
+  },
+  "workflow_records": {
+    "batch_id": "6f697bf3-8205-5056-81aa-549b7915f936",
+    "imported_ids": [
+      "0f8aa5d0-df2c-41f6-8946-e6ed221027a7"
+    ],
+    "reversal_assessment": {
+      "batch_id": "6f697bf3-8205-5056-81aa-549b7915f936",
+      "lineage_status": "RECORDED_POSTIMAGE",
+      "lineage_version": "recovery-import-postimage-v1",
+      "recorded_imported_rows": 1,
+      "matched_rows": 1,
+      "changed_rows": 0,
+      "missing_rows": 0,
+      "scope": "ACTIVE_LEAD_COLUMNS_IN_SELECTED_WORKSPACE",
+      "related_record_observations": {
+        "version": "import-related-counts-v1",
+        "coverage": "PARTIAL_NAMED_TABLES",
+        "scope": "ACTIVE_IMPORTED_LEADS_IN_SELECTED_WORKSPACE",
+        "consistency": "ONE_STATEMENT_SNAPSHOT; NOT_A_WORKER_FENCE",
+        "causality": "ASSOCIATIONS_ONLY; NOT_PROOF_CREATED_BY_IMPORT",
+        "counts": {
+          "tasks": 0,
+          "activities": 1,
+          "legacy_followups": 0,
+          "followup_executions": 0,
+          "followup_enrollments": 0,
+          "channel_messages": 0,
+          "memory_records": 0,
+          "identity_links": 1,
+          "outbox_events": 2,
+          "outbox_unfinished_events": 2,
+          "linked_identities": 1,
+          "linked_identities_with_other_active_leads": 0
+        },
+        "unassessed": [
+          "PREEXISTING_ROW_MUTATIONS",
+          "UNLINKED_NOTIFICATIONS",
+          "BROKER_OR_EXTERNAL_QUEUES",
+          "IN_FLIGHT_PROVIDER_WORK",
+          "OTHER_TABLES_RETENTION_AND_COMPENSATION"
+        ]
+      },
+      "effect_review_status": "NOT_EVALUATED",
+      "reversal_status": "UNAVAILABLE",
+      "reason": "Row hashes do not evaluate contact activity, queued or in-flight work, consent, retention or compensation."
+    },
+    "meeting_id": "e015a34f-383a-410b-be06-3bfc548f215c",
+    "visit_basis": "SEEDED_PAST_SIMULATED_VISIT_NOT_BOOKING_EXECUTION",
+    "evidence_ids": [
+      "3905de03-e3cc-41d1-a2ca-919051ba9385",
+      "555a6a83-e70b-478e-b6a4-053a7ca6df3e"
+    ],
+    "agent_evidence_label_text": "Agent evidence type\nAgent reports attended\nAgent reports did not attend\nDisputed / needs investigation"
+  },
+  "checks": [
+    "branded_browser_identity_recorded",
+    "actual_password_login_accepted",
+    "actual_bearer_token_issued",
+    "real_login_hint_not_selected",
+    "no_private_queue_before_explicit_choice",
+    "only_current_memberships_listed",
+    "agent_workspace_real_queue_status",
+    "agent_response_is_current_scoped_record",
+    "agent_has_no_other_workspace_records",
+    "actual_agent_import_control_disabled",
+    "owner_workspace_real_queue_status",
+    "owner_response_is_current_scoped_record",
+    "owner_switch_removes_previous_records",
+    "real_multi_membership_requires_namespace",
+    "real_foreign_workspace_denied",
+    "real_foreign_contact_denied",
+    "actual_agent_import_denied",
+    "actual_unattested_import_rejected",
+    "actual_csv_preview_accepted",
+    "actual_csv_preview_balances",
+    "actual_unattested_ui_commit_disabled",
+    "actual_csv_commit_accepted",
+    "actual_csv_commit_balances_without_consent",
+    "actual_import_receipt_survives_queue_refresh",
+    "actual_identical_import_replay_no_new_ids",
+    "actual_changed_import_replay_conflicts",
+    "actual_invalid_import_rejected",
+    "actual_import_exactly_one_contact_added",
+    "actual_import_reversal_stays_unavailable",
+    "actual_preview_booking_control_unavailable",
+    "actual_preview_booking_explicit_503",
+    "actual_agent_evidence_recorded",
+    "actual_agent_evidence_not_independent",
+    "actual_agent_correction_recorded",
+    "actual_correction_retains_original",
+    "actual_foreign_visit_evidence_denied",
+    "actual_seeded_visits_not_real_attendance",
+    "queue_axe_no_detected_violations",
+    "queue_fits_320",
+    "queue_fits_375",
+    "queue_fits_768",
+    "queue_fits_1440"
+  ],
+  "check_count": 42,
+  "error": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('Your queue is empty', { exact: true }) to be visible\u001b[22m\n",
+  "api_calls": [
+    {
+      "path": "/api/v1/auth/login",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/workspaces",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/workspaces",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/queue",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/workspaces",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/queue",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/onboarding/import/preview",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/imports",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/queue",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/workspaces",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/visits",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/calendar/bookings/e015a34f-383a-410b-be06-3bfc548f215c/evidence",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/calendar/bookings/e015a34f-383a-410b-be06-3bfc548f215c/evidence",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/calendar/bookings/e015a34f-383a-410b-be06-3bfc548f215c/evidence",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/visits",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/calendar/bookings/e015a34f-383a-410b-be06-3bfc548f215c/evidence",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/calendar/bookings/e015a34f-383a-410b-be06-3bfc548f215c/evidence",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/visits",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/workspaces",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/queue",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/queue",
+      "method": "GET",
+      "status": 200
+    }
+  ],
+  "api_mocking_used": false,
+  "external_browser_page_requests": 0,
+  "page_error_count": 0,
+  "scope": "Incomplete actual local synthetic import/evidence/API/browser journey; no final acceptance inferred."
+}

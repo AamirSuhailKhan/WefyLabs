@@ -1,0 +1,15 @@
+{
+  "label": "migrations-retry",
+  "command": [
+    "python",
+    "scripts/audit/check_local_migrations.py"
+  ],
+  "cwd": "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state",
+  "started": "2026-12-07T14:15:44.690876+00:00",
+  "status": "PASS",
+  "environment": "allowlisted OS variables + synthetic testing settings; inherited app keys removed",
+  "exit_code": 0,
+  "finished": "2026-12-07T14:18:36.328731+00:00",
+  "duration_seconds": 171.63,
+  "artifact": "migrations-retry.log"
+}

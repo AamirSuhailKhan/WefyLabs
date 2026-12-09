@@ -1,0 +1,26 @@
+{
+  "label": "shell-quote-regression-before-install",
+  "command": [
+    "node",
+    "scripts/audit/test_command_dependencies.mjs"
+  ],
+  "cwd": "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state",
+  "started": "2026-12-07T14:31:52.282879+00:00",
+  "status": "FAIL",
+  "environment": "allowlisted OS variables + synthetic testing settings; inherited app keys removed",
+  "exit_code": 1,
+  "parent_timed_out": false,
+  "interrupted": false,
+  "duration_seconds": 1.36,
+  "observed_process_count": 2,
+  "owned_process_cleanup_verified": true,
+  "surviving_owned_pids": [],
+  "resource_observations": {
+    "total_memory_mb": 7975,
+    "minimum_available_memory_mb": 10,
+    "peak_observed_tree_rss_mb": 35,
+    "basis": "Periodic process/system samples; correlation only, not a crash cause or benchmark"
+  },
+  "finished": "2026-12-07T14:31:53.651558+00:00",
+  "artifact": "shell-quote-regression-before-install.log"
+}

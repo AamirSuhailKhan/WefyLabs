@@ -1,0 +1,15 @@
+{
+  "exit_code": 0,
+  "parent_timed_out": false,
+  "interrupted": false,
+  "duration_seconds": 156.39,
+  "observed_process_count": 6,
+  "owned_process_cleanup_verified": true,
+  "surviving_owned_pids": [],
+  "resource_observations": {
+    "total_memory_mb": 7975,
+    "minimum_available_memory_mb": 45,
+    "peak_observed_tree_rss_mb": 191,
+    "basis": "Periodic process/system samples; correlation only, not a crash cause or benchmark"
+  }
+}

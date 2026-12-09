@@ -1,0 +1,8 @@
+{
+  "started": "2026-12-07T14:15:52.038455+00:00",
+  "database": "v6_audit_009d1fb2e396414897f45aacb9179f14",
+  "host": "127.0.0.1",
+  "marker": "wefylabs-local-audit:d970f47a235fb258:v6_audit_009d1fb2e396414897f45aacb9179f14",
+  "scope": "New disposable synthetic clone only; retained for inspection; no primary DB downgrade",
+  "successful": false
+}

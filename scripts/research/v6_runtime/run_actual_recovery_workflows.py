@@ -22,18 +22,24 @@ from safe_runtime import clean_environment
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--label',required=True);parser.add_argument('--build-label',required=True);args=parser.parse_args()
+    parser.add_argument('--label',required=True);parser.add_argument('--build-label',required=True)
+    parser.add_argument('--browser-channel',choices=['chrome','msedge'],default='chrome')
+    parser.add_argument('--extended',action='store_true');parser.add_argument('--headed',action='store_true');args=parser.parse_args()
     for label in [args.label,args.build_label]:
         if not label.replace('-','').replace('_','').isalnum():parser.error('Invalid label')
     base=ROOT/'docs/launch/evidence';destination=base/(args.label+'-invocation.json')
     if list(base.glob(args.label+'*')):parser.error('Use fresh label; retain previous artifacts')
     build=json.loads((base/(args.build_label+'.json')).read_text(encoding='utf-8'))
-    if not build['successful'] or not build.get('committed_blob_bytes_verified'):parser.error('Successful blob-verified candidate required')
+    if not build['successful'] or not (build.get('committed_blob_bytes_verified') or
+        (build.get('working_copy_bytes_verified') and build.get('working_source_unchanged_during_build'))):
+        parser.error('Successful source-verified candidate required')
     folder=Path(tempfile.mkdtemp(prefix='wefylabs-v6-actual-journey-')).resolve();run_id=uuid.uuid4().hex
     marker={'workspace':str(ROOT.resolve()),'run_id':run_id};(folder/'owner.json').write_text(json.dumps(marker),encoding='utf-8')
     api_socket=socket.socket();api_socket.bind(('127.0.0.1',0));api_port=api_socket.getsockname()[1]
     web_socket=socket.socket();web_socket.bind(('127.0.0.1',0));web_port=web_socket.getsockname()[1]
-    origin='http://127.0.0.1:'+str(web_port)
+    # NextURL normalizes loopback IPs to localhost in middleware redirects.
+    # Use one canonical browser/storage origin; keep the actual listener on IP loopback.
+    origin='http://localhost:'+str(web_port)
     runtime=OwnedPreviewApi(build['image_id'],frontend_origin=origin,relay_port=api_port)
     record={'execution_status':'PREPARING','successful':False,'run_id':run_id,'temporary_workdir':str(folder),'image_id':build['image_id'],
             'source_commit':build['source_commit'],'runtime_observations':runtime.observed,
@@ -66,12 +72,15 @@ def main():
         api_socket.close();record['execution_status']='STARTING_ACTUAL_API';save()
         runtime.start();record['runtime_observations']=runtime.observed;save()
         def allocated(data):record['allocated_fixture_ids']=data;record['execution_status']='PROVISIONING_SYNTHETIC_FIXTURE';save()
-        private,public=seed_journey_fixture(runtime,on_allocated=allocated,past_visit=True)
+        private,public=seed_journey_fixture(runtime,on_allocated=allocated,past_visit=True,export_allowance=3 if args.extended else 0)
         record['synthetic_fixture']=public;record['execution_status']='RUNNING_ACTUAL_BROWSER';save()
         web_socket.close()
         with (base/(args.label+'-browser.log')).open('w',encoding='utf-8') as log:
             observed=run_owned([shutil.which('node'),str(driver),'--web',str(web),'--port',str(web_port),
-                '--fixture',str(private),'--profile',str(folder/'browser-profile'),'--output',str(base),'--label',args.label],
+                '--web-origin',origin,
+                '--fixture',str(private),'--profile',str(folder/'browser-profile'),'--output',str(base),'--label',args.label,
+                '--browser-channel',args.browser_channel,'--extended','1' if args.extended else '',
+                '--headed','1' if args.headed else ''],
                 cwd=ROOT,env=env,stdout=log,timeout_seconds=300)
         record['browser_process']=observed;outcomes.append(observed)
         result=json.loads((base/(args.label+'.json')).read_text(encoding='utf-8'))

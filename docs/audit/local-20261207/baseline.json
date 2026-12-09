@@ -1,0 +1,60 @@
+{
+  "id": "BASELINE-001",
+  "timestamp": "2026-12-07T14:10:08.402170+00:00",
+  "root": "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state",
+  "head": "da43e76cb371213d88e83906c00be1f6c317ed38",
+  "branch": "launch/v6-hardening",
+  "initial_status": "clean; verified before audit helper creation",
+  "pre_existing_changes": [],
+  "status_at_capture": "?? scripts/audit/local_repository_audit.py",
+  "diff": "",
+  "staged_diff": "",
+  "remotes": "origin\thttps://github.com/AamirSuhailKhan/BeetleLabs.git (fetch)\norigin\thttps://github.com/AamirSuhailKhan/BeetleLabs.git (push)",
+  "os": "Windows-11-10.0.26300-SP0",
+  "architecture": "AMD64",
+  "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "disk_free_bytes": 243708354560,
+  "locks": {
+    "apps/api/requirements-test.txt": "9146abcb75b5b816adb57e1798890dee80f4cbc031bcf75340147a4850ef4a35",
+    "apps/api/requirements.lock.txt": "d5f4097b878994697a9aa39cd613e0f81449dc5c2fbafaca0c9b727eaf669db1",
+    "apps/web/package-lock.json": "3c0555ab5808d2849400ebf7986e8d16334576d3a24afeae3c5c5357b389c40c",
+    "package-lock.json": "1d2921f87b2d14069b097fbc6b64197cfd85091827cd6a01014c86746f7f58a4"
+  },
+  "private_file_names": [
+    ".env",
+    ".env.pilot",
+    "apps\\api\\.env",
+    "apps\\web\\.env.local"
+  ],
+  "generated": [
+    "node_modules",
+    "apps/web/.next",
+    "apps/api/.venv",
+    "dist",
+    "__pycache__",
+    "scratch"
+  ],
+  "historical": [
+    "backups",
+    ".wefy-ultra-frontend-backup-20261109-142827",
+    "PHASE*",
+    "PART_*"
+  ],
+  "entrypoints": [
+    "apps/web/src/app/layout.tsx",
+    "apps/api/app/main.py",
+    "apps/api/entrypoint.sh"
+  ],
+  "configuration": [
+    "docker-compose.yml",
+    "apps/api/docker-compose.yml",
+    "turbo.json",
+    "apps/api/pyproject.toml"
+  ],
+  "ci": [
+    ".github/workflows/ci-cd.yml",
+    ".github/workflows/ci.yml",
+    ".github/workflows/launch-source-safety.yml"
+  ],
+  "invariants": "Local synthetic only; preserve recovery_preview, consent defaults, booking and worker/provider denial."
+}

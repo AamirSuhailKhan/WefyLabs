@@ -1,0 +1,8 @@
+{
+  "run_id": "000825670f9c4914b65e87d52e55d42e",
+  "state": "exited",
+  "exit_code": 255,
+  "oom_killed": false,
+  "completed_result_markers": 0,
+  "scope": "Recovered raw Docker log after interruption; no test totals inferred without final marker/XML"
+}

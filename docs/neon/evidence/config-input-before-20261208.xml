@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.483" timestamp="2026-12-08T12:52:08.943194+05:30" hostname="LAPTOP-MCIDT71B"><testcase classname="tests.test_neon_database" name="test_direct_settings_validation_hides_connection_input" time="0.076"><failure message="AssertionError: assert 'LOCAL_SECRET' not in '1 validatio.../value_error'&#10;  &#10;  'LOCAL_SECRET' is contained here:&#10;    tgres://u:LOCAL_SECRET@h/d?x=1', input_type=str]&#10;  ?           ++++++++++++&#10;        For further information visit https://errors.pydantic.dev/2.13/v/value_error">..\..\..\..\OneDrive\Desktop\crm real state\apps\api\tests\test_neon_database.py:201: in test_direct_settings_validation_hides_connection_input
+    assert 'LOCAL_SECRET' not in str(error.value)
+E   AssertionError: assert 'LOCAL_SECRET' not in '1 validatio.../value_error'
+E     
+E     'LOCAL_SECRET' is contained here:
+E       tgres://u:LOCAL_SECRET@h/d?x=1', input_type=str]
+E     ?           ++++++++++++
+E           For further information visit https://errors.pydantic.dev/2.13/v/value_error</failure></testcase></testsuite></testsuites>

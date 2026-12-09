@@ -1,0 +1,6 @@
+{
+  "status": "INCOMPLETE_REPLACED_BY_PARALLEL_RUN",
+  "container": "wefylabs-v6-sdk-a1bb4199fc95",
+  "run_id": "a1bb4199fc954fe083fe2abf24918a59",
+  "reason": "Frozen serial Linux full suite remains CPU-bound; rerun same full selection with two isolated pytest workers within existing memory cap. No partial totals inferred."
+}

@@ -1,0 +1,31 @@
+{
+  "label": "image-build-current",
+  "command": [
+    "python",
+    "scripts/research/v6_runtime/build_shipping_image.py",
+    "--working-tree",
+    "--label",
+    "local-audit-working-image-20261207",
+    "--max-seconds",
+    "600"
+  ],
+  "cwd": "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state",
+  "started": "2026-12-07T14:30:44.810282+00:00",
+  "status": "PASS",
+  "environment": "allowlisted OS variables + synthetic testing settings; inherited app keys removed",
+  "exit_code": 0,
+  "parent_timed_out": false,
+  "interrupted": false,
+  "duration_seconds": 100.97,
+  "observed_process_count": 14,
+  "owned_process_cleanup_verified": true,
+  "surviving_owned_pids": [],
+  "resource_observations": {
+    "total_memory_mb": 7975,
+    "minimum_available_memory_mb": 5,
+    "peak_observed_tree_rss_mb": 66,
+    "basis": "Periodic process/system samples; correlation only, not a crash cause or benchmark"
+  },
+  "finished": "2026-12-07T14:32:25.780435+00:00",
+  "artifact": "image-build-current.log"
+}

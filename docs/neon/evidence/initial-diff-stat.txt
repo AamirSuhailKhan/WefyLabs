@@ -1,0 +1,13 @@
+﻿ .github/workflows/ci-cd.yml                        | 67 ++++++++++++++++------
+ README.md                                          | 10 +++-
+ apps/api/app/modules/follow_up/recovery_router.py  |  6 +-
+ apps/web/package-lock.json                         |  6 +-
+ package-lock.json                                  |  6 +-
+ package.json                                       |  3 +
+ .../research/v6_runtime/build_shipping_image.py    | 22 ++++++-
+ .../v6_runtime/check_actual_recovery_workflows.mjs | 17 ++++--
+ .../research/v6_runtime/preview_journey_fixture.py |  9 ++-
+ .../research/v6_runtime/preview_workflow_audit.py  |  7 +++
+ .../v6_runtime/run_actual_recovery_workflows.py    | 14 +++--
+ tests/audit/test_v6_recovery_read_models.py        | 17 ++++++
+ 12 files changed, 145 insertions(+), 39 deletions(-)

@@ -4,29 +4,60 @@ import path from 'node:path';
 import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
 import {spawn} from 'node:child_process';
+import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
+import {auditRecoveryControls} from './audit_recovery_controls.mjs';
 const args=Object.fromEntries(Array.from({length:(process.argv.length-2)/2},(_,i)=>[process.argv[2+i*2],process.argv[3+i*2]]));
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../..');
 const require=createRequire(path.join(root,'apps/web/package.json')),{chromium}=require('playwright-core');
 const fixture=JSON.parse(await fs.readFile(args['--fixture'],'utf8'));
-const origin=`http://127.0.0.1:${args['--port']}`,output=args['--output'],label=args['--label'];
-const workflowRecords={};const checks=[],apiCalls=[],pageErrors=[];let server,context,result,external=0;
+const origin=args['--web-origin']||`http://127.0.0.1:${args['--port']}`,output=args['--output'],label=args['--label'];
+const browserOrigin=new URL(origin);
+assert.ok(['localhost','127.0.0.1'].includes(browserOrigin.hostname)&&browserOrigin.protocol==='http:'
+  &&browserOrigin.port===args['--port']&&browserOrigin.origin===origin,'Owned loopback browser origin required');
+const workflowRecords={};const checks=[],apiCalls=[],pageErrors=[],consoleEvents=[],networkFailures=[];let server,context,result,external=0,browserIdentity,extended,siblingPage;
+const channel=args['--browser-channel']||'chrome';
+assert.ok(['chrome','msedge'].includes(channel),'Only explicitly named branded browsers are supported');
 const check=(name,value)=>{assert.ok(value,name);checks.push(name);console.log('PASS '+name);};
 const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const routeGuard=route=>{if(new URL(route.request().url()).origin!==origin){external++;return route.abort();}return route.continue();};
+function safeConsoleSummary(text){
+  return text.replace(/\beyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\b/g,'[JWT_REDACTED]')
+    .replace(/Bearer\s+\S+/gi,'Bearer [REDACTED]')
+    .replace(/\b(?:access_token|password|secret|token)\s*[:=]\s*["']?[^\s,"']+/gi,'credential=[REDACTED]')
+    .replace(/https?:\/\/[^\s)]+/g,value=>{try{const url=new URL(value);return url.origin+url.pathname;}catch{return '[URL_REDACTED]';}})
+    .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g,'[EMAIL_REDACTED]').slice(0,500);
+}
+function observePage(page,{expectedAuthExpiry=false}={}){
+  page.on('pageerror',error=>pageErrors.push(String(error)));
+  page.on('console',message=>{
+    if(!['error','warning'].includes(message.type()))return;
+    const text=message.text();
+    const expiry=expectedAuthExpiry&&text.startsWith('Auth verification failed Error: Authentication token has expired.');
+    const expected=expiry||message.type()==='warning'||/status of (401|403|404|409|422|429|503)|ERR_INTERNET_DISCONNECTED|ERR_NETWORK_CHANGED|ERR_ABORTED/.test(text);
+    consoleEvents.push({level:message.type(),expected_negative_or_warning:expected,
+      ...(expiry?{expected_probe:'SIGNED_EXPIRED_SESSION'}:{}),
+      message_sha256:createHash('sha256').update(text).digest('hex'),
+      ...(!expected?{diagnostic:safeConsoleSummary(text)}:{})});
+  });
+  page.on('requestfailed',request=>networkFailures.push({path:new URL(request.url()).pathname,
+    method:request.method(),error_code:request.failure()?.errorText}));
+  page.on('response',response=>{const url=new URL(response.url());if(url.pathname.startsWith('/api/v1/'))apiCalls.push({path:url.pathname,method:response.request().method(),status:response.status()});});
+}
 async function deadline(promise,name,ms=20000){let timer;try{return await Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(name+' timed out')),ms);})]);}finally{clearTimeout(timer);}}
 async function until(test,ms=30000){const end=Date.now()+ms;while(Date.now()<end){if(await test())return;await pause(100);}throw new Error('Actual journey condition timed out');}
 try{
   server=spawn(process.execPath,[path.join(args['--web'],'node_modules/next/dist/bin/next'),'start','--hostname','127.0.0.1','--port',args['--port']],
     {cwd:args['--web'],env:process.env,stdio:'inherit',windowsHide:true});
   await until(async()=>{if(server.exitCode!==null)throw new Error('Owned frontend exited');try{return(await fetch(origin+'/login',{signal:AbortSignal.timeout(3000)})).ok;}catch{return false;}},60000);
-  let installed;for(const value of ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe','C:/Program Files/Microsoft/Edge/Application/msedge.exe']){try{await fs.access(value);installed=value;break;}catch{}}
-  assert.ok(installed,'Existing browser executable unavailable');
-  context=await chromium.launchPersistentContext(args['--profile'],{headless:true,executablePath:installed,
+  context=await chromium.launchPersistentContext(args['--profile'],{headless:!args['--headed'],channel,
     viewport:{width:1440,height:1000},reducedMotion:'reduce',serviceWorkers:'block',
     args:['--disable-background-networking','--disable-component-update','--no-first-run','--disable-sync']});
-  await context.route('**/*',route=>{const url=new URL(route.request().url());if(url.origin!==origin){external++;return route.abort();}return route.continue();});
-  const page=await context.newPage();page.on('pageerror',error=>pageErrors.push(String(error)));
-  page.on('response',response=>{const url=new URL(response.url());if(url.pathname.startsWith('/api/v1/'))apiCalls.push({path:url.pathname,method:response.request().method(),status:response.status()});});
+  await context.route('**/*',routeGuard);
+  const page=await context.newPage();observePage(page);
+  const cdp=await context.newCDPSession(page);const version=await cdp.send('Browser.getVersion');await cdp.detach();
+  browserIdentity={channel,product:version.product,user_agent:version.userAgent,headless:!args['--headed'],platform:process.platform};
+  check('branded_browser_identity_recorded',channel!=='chrome'||(/Chrome\//.test(version.product)&&!version.userAgent.includes('Edg/')));
   await page.goto(origin+'/login',{waitUntil:'networkidle'});
   await page.getByLabel('Email',{exact:true}).fill(fixture.emails[0]);
   await page.getByLabel('Password',{exact:true}).fill(fixture.password);
@@ -143,6 +174,29 @@ try{
   const report=await context.request.get(origin+'/api/v1/recovery/results?start='+date+'&end='+date,{headers});
   const metrics=await report.json();
   check('actual_seeded_visits_not_real_attendance',report.status()===200&&metrics.booked_visits===0&&metrics.simulation.booked_visits===1&&metrics.buyer_self_reported_attended_visits===0&&metrics.independently_verified_attendance===null&&metrics.provider_cost===null&&metrics.roi===null);
+  if(args['--extended']){
+    extended=await auditRecoveryControls({page,context,origin,fixture,headers,check,output,label,workflowRecords,observePage,routeGuard});
+    assert.ok(fixture.expired_bearer,'Private expired synthetic session required');
+    const expiredContext=await context.browser().newContext({serviceWorkers:'block'});
+    await expiredContext.route('**/*',routeGuard);
+    try{
+      const expiredPage=await expiredContext.newPage();observePage(expiredPage,{expectedAuthExpiry:true});
+      await expiredPage.goto(origin+'/visit-response',{waitUntil:'networkidle'});
+      await expiredPage.evaluate(({token,org})=>{
+        localStorage.setItem('wefylabs_token',token);localStorage.setItem('wefylabs_org_id',org);
+      },{token:fixture.expired_bearer,org:fixture.org_ids[0]});
+      const rejected=expiredPage.waitForResponse(response=>new URL(response.url()).pathname.startsWith('/api/v1/')&&response.status()===401);
+      await expiredPage.goto(origin+'/dashboard/recovery',{waitUntil:'networkidle'});
+      check('signed_expired_session_rejected_by_actual_api',(await rejected).status()===401);
+      await expiredPage.waitForFunction(()=>!localStorage.getItem('wefylabs_token')&&!localStorage.getItem('beetlelabs_token'));
+      check('expired_session_clears_private_state',await expiredPage.getByRole('heading',{name:fixture.lead_names[0],exact:true}).count()===0);
+      check('other_session_survives_expired_session_test',(await context.request.get(origin+'/api/v1/auth/me',{headers:auth})).status()===200);
+    }finally{await expiredContext.close();}
+    siblingPage=await context.newPage();observePage(siblingPage);
+    await siblingPage.goto(origin+'/dashboard/recovery',{waitUntil:'networkidle'});
+    await siblingPage.getByRole('heading',{name:fixture.lead_names[0],exact:true}).waitFor();
+    check('second_tab_preserves_current_workspace',await siblingPage.evaluate(id=>localStorage.getItem('wefylabs_org_id')===id,fixture.org_ids[0]));
+  }
   await page.screenshot({path:path.join(output,label+'-desktop.png'),fullPage:true,animations:'disabled'});
   await page.setViewportSize({width:375,height:1000});check('actual_mobile_fits',await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   await page.screenshot({path:path.join(output,label+'-mobile.png'),fullPage:true,animations:'disabled'});
@@ -154,13 +208,22 @@ try{
     &&!localStorage.getItem('wefylabs_org_id')&&!localStorage.getItem('beetlelabs_org_id')));
   const revoked=await context.request.get(origin+'/api/v1/auth/me',{headers:auth});
   check('actual_server_rejects_revoked_bearer',revoked.status()===401);
+  if(siblingPage){
+    await siblingPage.reload({waitUntil:'networkidle'});
+    check('logout_removes_other_tab_private_records',await siblingPage.getByRole('heading',{name:fixture.lead_names[0],exact:true}).count()===0
+      &&await siblingPage.evaluate(()=>!localStorage.getItem('wefylabs_token')&&!localStorage.getItem('wefylabs_org_id')));
+    await siblingPage.close();
+  }
   await page.screenshot({path:path.join(output,label+'-logout.png'),fullPage:true,animations:'disabled'});
   check('no_external_browser_page_requests',external===0);check('no_browser_runtime_errors',pageErrors.length===0);
-  result={successful:true,workflow_records:workflowRecords,checks,check_count:checks.length,api_calls:apiCalls,api_mocking_used:false,
+  check('no_unclassified_console_errors',consoleEvents.every(event=>event.expected_negative_or_warning));
+  result={successful:true,browser_identity:browserIdentity,extended,workflow_records:workflowRecords,checks,check_count:checks.length,api_calls:apiCalls,api_mocking_used:false,
+    console_events:consoleEvents,network_failures:networkFailures,
     external_browser_page_requests:external,page_error_count:pageErrors.length,
     screenshots:[label+'-desktop.png',label+'-mobile.png',label+'-logout.png'],
     scope:'Actual frozen production frontend, default image API and existing synthetic PG/Redis; real password/JWT, permissioned synthetic import/reconciliation/replay, explicit booking unavailability and agent evidence/corrections on a seeded past simulated visit. No API response mocks, worker task/provider/operator/business or release acceptance.'};
-}catch(error){result={successful:false,workflow_records:workflowRecords,checks,check_count:checks.length,error:String(error.message).slice(0,500),api_calls:apiCalls,
+}catch(error){result={successful:false,browser_identity:browserIdentity,extended,workflow_records:workflowRecords,checks,check_count:checks.length,error:String(error.message).slice(0,500),api_calls:apiCalls,
+  console_events:consoleEvents,network_failures:networkFailures,
   api_mocking_used:false,external_browser_page_requests:external,page_error_count:pageErrors.length,
   scope:'Incomplete actual local synthetic import/evidence/API/browser journey; no final acceptance inferred.'};console.log('FAIL '+result.error);}
 finally{try{if(context)await deadline(context.close(),'Browser close',10000);}catch(error){result={...result,successful:false,error:'Browser close failed'};}if(server)server.kill();}

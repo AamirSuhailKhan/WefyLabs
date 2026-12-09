@@ -1,0 +1,6 @@
+{
+  "scope": "Current API allowlisted working bytes versus final image build-context manifest; not a deployment",
+  "files_compared": 1146,
+  "mismatches": [],
+  "successful": true
+}

@@ -1,0 +1,17 @@
+{
+  "commit_sha": "da43e76cb371213d88e83906c00be1f6c317ed38",
+  "source_sha256": "8362f8c0718e1c6c38b18a5ac893c216f1d6f6999be356c59a50b2242c1c9ce1",
+  "run_at_utc": "2026-12-07T14:29:36.001738+00:00",
+  "tests_run": 8,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "successful": true,
+  "child_successful": true,
+  "execution_status": "COMPLETED",
+  "database_backend": "postgresql",
+  "scope": "Current source at child start; real local synthetic rows/HTTP where named and pure helpers; no production/provider calls",
+  "parent_metadata_file": "local-audit-focused-results-20261207-invocation.json",
+  "child_result_received": true,
+  "launcher_exit_code": 0
+}

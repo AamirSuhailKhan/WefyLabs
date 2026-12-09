@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="1" failures="0" skipped="0" tests="1" time="13.891" timestamp="2026-12-07T22:17:13.419935+05:30" hostname="LAPTOP-MCIDT71B"><testcase classname="" name="tests.test_master_document_parser_roundtrip" time="0.000"><error message="collection failure">ImportError while importing test module 'C:\Users\aamir\OneDrive\Desktop\crm real state\apps\api\tests\test_master_document_parser_roundtrip.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+..\..\Python\pythoncore-3.14-64\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\OneDrive\Desktop\crm real state\apps\api\tests\test_master_document_parser_roundtrip.py:4: in &lt;module&gt;
+    import docx
+E   ModuleNotFoundError: No module named 'docx'</error></testcase></testsuite></testsuites>

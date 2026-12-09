@@ -1,0 +1,17 @@
+{
+  "label": "baseline-web",
+  "command": [
+    "python",
+    "scripts/launch/run_web_checks.py",
+    "--label",
+    "local-audit-baseline-web-20261207"
+  ],
+  "cwd": "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state",
+  "started": "2026-12-07T14:10:23.901855+00:00",
+  "status": "PASS",
+  "environment": "allowlisted OS variables + synthetic testing settings; inherited app keys removed",
+  "exit_code": 0,
+  "finished": "2026-12-07T14:15:24.826164+00:00",
+  "duration_seconds": 300.92,
+  "artifact": "baseline-web.log"
+}

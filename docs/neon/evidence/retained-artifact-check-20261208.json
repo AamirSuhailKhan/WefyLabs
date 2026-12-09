@@ -1,0 +1,8 @@
+{
+  "scope": "Retained synthetic backup checksum and public browser-result token hygiene; no credential authenticity check",
+  "dump_present": true,
+  "dump_checksum_matches": true,
+  "dump_bytes": 1441115,
+  "browser_result_contains_jwt_shape": false,
+  "successful": true
+}

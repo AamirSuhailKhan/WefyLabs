@@ -11,6 +11,7 @@ All tests are designed to work with the existing settings singleton
 import os
 import re
 import pytest
+import yaml
 
 
 # ─── 1. Config Validation ─────────────────────────────────────────────────────
@@ -230,14 +231,17 @@ class TestCodeQuality:
         hardcoded = re.search(r'--forwarded-allow-ips\s+"?\*"?', content)
         assert hardcoded is None, "entrypoint.sh hardcodes --forwarded-allow-ips='*'"
 
-    def test_render_yaml_has_celery_beat(self):
-        """render.yaml must define a celery-beat worker service."""
+    def test_render_preview_excludes_live_workers_and_beat(self):
+        """The active preview blueprint must not provision background execution."""
         path = os.path.join(os.path.dirname(__file__), "..", "..", "..", "render.yaml")
-        if not os.path.exists(path):
-            pytest.skip("render.yaml not found")
         with open(path, encoding="utf-8") as f:
-            content = f.read()
-        assert "celery-beat" in content or "celery beat" in content
+            services = yaml.safe_load(f)['services']
+        assert [service['name'] for service in services] == ['wefylabs-api']
+        assert all(service['type'] == 'web' for service in services)
+        env = {item['key']: item.get('value') for item in services[0]['envVars']}
+        assert env['APPLICATION_PROFILE'] == 'recovery_preview'
+        assert str(env['LIVE_EXTERNAL_ACTIONS_ENABLED']).lower() == 'false'
+        assert services[0]['autoDeployTrigger'] == 'off'
 
     def test_render_yaml_cors_not_hardcoded(self):
         """render.yaml CORS_ORIGINS should be sync:false (env-configurable)."""

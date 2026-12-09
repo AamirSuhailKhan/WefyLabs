@@ -30,6 +30,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--label', required=True)
     parser.add_argument('--max-seconds', type=int, default=1800)
+    parser.add_argument('--working-tree', action='store_true',help='Snapshot current allowlisted files; explicitly not a committed artifact')
     args = parser.parse_args()
     if not args.label.replace('-', '').replace('_', '').isalnum():
         parser.error('Invalid label')
@@ -93,12 +94,28 @@ def main():
                 verified_blobs += 1
                 target.write_bytes(raw)
                 manifest[relative.as_posix()] = hashlib.sha256(raw).hexdigest()
+        if args.working_tree:
+            # Retain the verified archive as the base, then replace only its
+            # explicit non-secret API allowlist with actual current bytes.
+            changed=[]
+            for relative,previous_hash in list(manifest.items()):
+                original=ROOT/'apps/api'/relative
+                if not original.is_file() or original.is_symlink():raise ValueError('Working source member missing or nonregular')
+                raw=original.read_bytes()
+                if len(raw)>10_000_000:raise ValueError('Unexpected working source size')
+                digest=hashlib.sha256(raw).hexdigest()
+                if digest!=previous_hash:changed.append(relative)
+                (context/relative).write_bytes(raw);manifest[relative]=digest
+            result.update(source_kind='WORKING_TREE',working_copy_bytes_verified=True,
+                working_copy_changed_files=changed,
+                scope='Local production Dockerfile build from a frozen allowlisted working copy; base commit recorded, current byte manifest verified. Not a clean committed shipping artifact. No push/deploy/provider actions.')
+        else:result['source_kind']='COMMITTED_GIT_BLOBS'
         manifest_name = args.label + '-source-manifest.json'
         manifest_bytes = (json.dumps(manifest, sort_keys=True, indent=2) + '\n').encode('utf-8')
         (evidence / manifest_name).write_bytes(manifest_bytes)
         assert verified_blobs == len(blobs) == len(manifest)
         result.update(source_file_count=len(manifest), context_bytes=total,
-                      committed_blob_bytes_verified=True, verified_committed_blobs=verified_blobs,
+                      committed_blob_bytes_verified=not args.working_tree, verified_committed_blobs=verified_blobs,
                       source_manifest=manifest_name,
                       source_manifest_sha256=hashlib.sha256(manifest_bytes).hexdigest(),
                       environment_files_excluded=True)
@@ -129,6 +146,9 @@ def main():
             result.update(image_id=identity, image_labels_verified=verified,
                           configured_user=actual['Config']['User'], image_bytes=actual['Size'])
             result['successful'] = verified and actual['Config']['User'] == 'appuser'
+            if args.working_tree:
+                result['working_source_unchanged_during_build']=all(hashlib.sha256((ROOT/'apps/api'/name).read_bytes()).hexdigest()==digest for name,digest in manifest.items())
+                result['successful']=result['successful'] and result['working_source_unchanged_during_build']
     except subprocess.TimeoutExpired:
         result.update(build_status='DEADLINE_BUILD_COMPLETION_UNVERIFIED', error_type='TimeoutExpired')
     except Exception as error:

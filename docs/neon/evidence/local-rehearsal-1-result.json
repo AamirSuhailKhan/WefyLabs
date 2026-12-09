@@ -1,0 +1,6 @@
+{
+  "status": "FAIL",
+  "scope": "New owned local PostgreSQL16 clones only; no hosted database or existing database downgrade",
+  "source_database": "neon_rehearsal_a5e6dca40a0b4f559c85fddcf120cc26",
+  "error_type": "AttributeError"
+}

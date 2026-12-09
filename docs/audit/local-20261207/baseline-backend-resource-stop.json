@@ -1,0 +1,8 @@
+{
+  "timestamp": "2026-12-07T14:18:19.283181+00:00",
+  "action": "terminate owned pytest root; run_owned observer cleans its sampled children",
+  "pid": 152,
+  "created": 1796652650.3857193,
+  "reason": "8GB host; observer minimum available memory 5MB during simultaneous builds and suites",
+  "command_and_sandbox_verified": true
+}

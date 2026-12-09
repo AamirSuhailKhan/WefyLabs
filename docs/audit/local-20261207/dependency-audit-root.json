@@ -1,0 +1,31 @@
+{
+  "label": "dependency-audit-root",
+  "command": [
+    "npm.cmd",
+    "audit",
+    "--json",
+    "--fetch-timeout=20000",
+    "--fetch-retries=0",
+    "--registry=https://registry.npmjs.org",
+    "--userconfig=C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state\\docs\\audit\\local-20261207\\npmrc.empty"
+  ],
+  "cwd": "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state",
+  "started": "2026-12-07T14:24:56.298831+00:00",
+  "status": "FAIL",
+  "environment": "allowlisted OS variables + synthetic testing settings; inherited app keys removed",
+  "exit_code": 1,
+  "parent_timed_out": false,
+  "interrupted": false,
+  "duration_seconds": 4.54,
+  "observed_process_count": 5,
+  "owned_process_cleanup_verified": true,
+  "surviving_owned_pids": [],
+  "resource_observations": {
+    "total_memory_mb": 7975,
+    "minimum_available_memory_mb": 260,
+    "peak_observed_tree_rss_mb": 95,
+    "basis": "Periodic process/system samples; correlation only, not a crash cause or benchmark"
+  },
+  "finished": "2026-12-07T14:25:00.845878+00:00",
+  "artifact": "dependency-audit-root.log"
+}

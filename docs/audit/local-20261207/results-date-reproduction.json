@@ -1,0 +1,15 @@
+{
+  "label": "results-date-reproduction",
+  "command": [
+    "python",
+    "scripts/audit/reproduce_results_date.py"
+  ],
+  "cwd": "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state",
+  "started": "2026-12-07T14:12:41.911869+00:00",
+  "status": "FAIL",
+  "environment": "allowlisted OS variables + synthetic testing settings; inherited app keys removed",
+  "exit_code": 1,
+  "finished": "2026-12-07T14:13:17.596289+00:00",
+  "duration_seconds": 35.68,
+  "artifact": "results-date-reproduction.log"
+}

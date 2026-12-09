@@ -1,0 +1,21 @@
+{
+  "label": "baseline-backend",
+  "command": [
+    "python",
+    "scripts/launch/run_pytest.py",
+    "--label",
+    "local-audit-baseline-backend-20261207",
+    "--workers",
+    "2",
+    "--max-seconds",
+    "2400"
+  ],
+  "cwd": "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state",
+  "started": "2026-12-07T14:10:23.901958+00:00",
+  "status": "FAIL",
+  "environment": "allowlisted OS variables + synthetic testing settings; inherited app keys removed",
+  "exit_code": 15,
+  "finished": "2026-12-07T14:18:27.479323+00:00",
+  "duration_seconds": 483.58,
+  "artifact": "baseline-backend.log"
+}

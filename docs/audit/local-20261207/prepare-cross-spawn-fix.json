@@ -1,0 +1,35 @@
+{
+  "label": "prepare-cross-spawn-fix",
+  "command": [
+    "npm.cmd",
+    "update",
+    "cross-spawn",
+    "--package-lock-only",
+    "--ignore-scripts",
+    "--no-audit",
+    "--no-fund",
+    "--fetch-timeout=20000",
+    "--fetch-retries=0",
+    "--registry=https://registry.npmjs.org",
+    "--userconfig=C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state\\docs\\audit\\local-20261207\\npmrc.empty"
+  ],
+  "cwd": "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state\\scratch\\local-audit-dependencies-20261207",
+  "started": "2026-12-07T14:24:35.846691+00:00",
+  "status": "PASS",
+  "environment": "allowlisted OS variables + synthetic testing settings; inherited app keys removed",
+  "exit_code": 0,
+  "parent_timed_out": false,
+  "interrupted": false,
+  "duration_seconds": 4.41,
+  "observed_process_count": 5,
+  "owned_process_cleanup_verified": true,
+  "surviving_owned_pids": [],
+  "resource_observations": {
+    "total_memory_mb": 7975,
+    "minimum_available_memory_mb": 463,
+    "peak_observed_tree_rss_mb": 125,
+    "basis": "Periodic process/system samples; correlation only, not a crash cause or benchmark"
+  },
+  "finished": "2026-12-07T14:24:40.261568+00:00",
+  "artifact": "prepare-cross-spawn-fix.log"
+}

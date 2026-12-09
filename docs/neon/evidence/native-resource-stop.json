@@ -1,0 +1,9 @@
+{
+  "status": "INCOMPLETE_RESOURCE_STOP",
+  "reason": "Windows host reached very low available memory and full native suite progressed slowly; switch to pinned Linux frozen-source verification. No partial test totals inferred.",
+  "pid": 15724,
+  "birth_time": 1796662131.8635497,
+  "parent_pid": 31608,
+  "available_memory_mb": 92,
+  "time_unix": 1796662774.5412548
+}

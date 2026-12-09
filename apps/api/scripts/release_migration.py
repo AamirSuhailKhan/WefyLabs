@@ -22,14 +22,12 @@ API_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, ".."))
 if API_ROOT not in sys.path:
     sys.path.insert(0, API_ROOT)
 
-from dotenv import load_dotenv
-# Load environment files
-load_dotenv(os.path.join(API_ROOT, "../../.env"), override=False)
-load_dotenv(os.path.join(API_ROOT, ".env"), override=False)
+# Central settings owns explicit ENV_FILE and default dotenv precedence.
 
 import asyncpg
 from alembic.config import Config
 from alembic import command
+from app.common.config.validated_settings import database_connection_options, migration_database_url
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger("wefylabs.release_migration")
@@ -52,7 +50,7 @@ def sanitize_url(raw_url: str) -> str:
         if "@" in netloc:
             _, host = netloc.split("@", 1)
             netloc = f"***:***@{host}"
-        return urlunparse(p._replace(netloc=netloc))
+        return urlunparse(p._replace(netloc=netloc, query='', fragment=''))
     except Exception:
         return "[SANITIZED]"
 
@@ -70,14 +68,17 @@ def resolve_target_url(explicit_url: str = None) -> str:
         return explicit_url
     if os.environ.get("TARGET_DATABASE_URL"):
         return os.environ.get("TARGET_DATABASE_URL")
+    if os.environ.get('ALEMBIC_DATABASE_URL') or os.environ.get('DATABASE_DIRECT_URL'):
+        return os.environ.get('ALEMBIC_DATABASE_URL') or os.environ.get('DATABASE_DIRECT_URL')
     if os.environ.get("PGHOST") and os.environ.get("PGUSER") and os.environ.get("PGDATABASE"):
         user = os.environ.get("PGUSER")
         password = os.environ.get("PGPASSWORD", "")
         host = os.environ.get("PGHOST")
         port = os.environ.get("PGPORT", "5432")
         db = os.environ.get("PGDATABASE")
-        auth = f"{user}:{password}@" if password else f"{user}@"
-        return f"postgresql://{auth}{host}:{port}/{db}"
+        from sqlalchemy.engine import URL
+        return URL.create('postgresql', username=user, password=password or None,
+            host=host, port=int(port), database=db).render_as_string(hide_password=False)
     return os.environ.get("DATABASE_URL")
 
 
@@ -89,7 +90,9 @@ async def run_controlled_release(database_url: str = None, dry_run: bool = False
             "standard libpq env vars (PGHOST, PGUSER, PGPASSWORD, PGDATABASE), or --db-url."
         )
 
-    clean_url = raw_url.replace("+asyncpg", "").replace("+aiosqlite", "")
+    raw_url = migration_database_url(raw_url)
+    driver_url, connect_options = database_connection_options(raw_url, application_name='wefylabs-release')
+    clean_url = driver_url.set(drivername='postgresql', query={}).render_as_string(hide_password=False)
     sanitized = sanitize_url(raw_url)
     parsed = urlparse(clean_url)
 
@@ -113,9 +116,9 @@ async def run_controlled_release(database_url: str = None, dry_run: bool = False
     # Invariant Check: Verify repository Alembic DAG has exactly one head
     import subprocess
     cmd_heads = [sys.executable, "-m", "alembic", "-c", "alembic.ini", "heads"]
-    res_heads = subprocess.run(cmd_heads, cwd=API_ROOT, capture_output=True, text=True)
+    res_heads = subprocess.run(cmd_heads, cwd=API_ROOT, capture_output=True, text=True, timeout=60)
     if res_heads.returncode != 0:
-        raise RuntimeError(f"FATAL: Failed to query Alembic DAG heads:\n{res_heads.stderr}")
+        raise RuntimeError('FATAL: Failed to query Alembic DAG heads; exception values suppressed.')
     heads_list = [line.split()[0] for line in res_heads.stdout.strip().splitlines() if line.strip()]
     if len(heads_list) != 1:
         raise RuntimeError(f"FATAL: Multiple Alembic heads detected in codebase DAG: {heads_list}. Split-brain migration DAG!")
@@ -125,7 +128,7 @@ async def run_controlled_release(database_url: str = None, dry_run: bool = False
 
     # Step 1: Preflight connection and state inspection
     logger.info("[STEP 1/5] Inspecting current database state (read-only)...")
-    conn = await asyncpg.connect(clean_url)
+    conn = await asyncpg.connect(clean_url, **connect_options)
     try:
         current_db = await conn.fetchval("SELECT current_database()")
         server_ver = await conn.fetchval("SHOW server_version")
@@ -177,17 +180,17 @@ async def run_controlled_release(database_url: str = None, dry_run: bool = False
         "upgrade", "head"
     ]
     env_alembic = os.environ.copy()
-    env_alembic["DATABASE_URL"] = clean_url
-    env_alembic["ALEMBIC_DATABASE_URL"] = clean_url
-    res_mig = subprocess.run(cmd_alembic, cwd=API_ROOT, env=env_alembic, capture_output=True, text=True)
+    env_alembic["DATABASE_URL"] = raw_url
+    env_alembic["ALEMBIC_DATABASE_URL"] = raw_url
+    res_mig = subprocess.run(cmd_alembic, cwd=API_ROOT, env=env_alembic, capture_output=True, text=True, timeout=3600)
     if res_mig.returncode != 0:
-        logger.error(f"Alembic upgrade failed:\n{res_mig.stderr}\n{res_mig.stdout}")
-        raise RuntimeError(f"Alembic migration failed with exit code {res_mig.returncode}: {res_mig.stderr}")
+        logger.error('Alembic upgrade failed (exit %s); inspect restricted runner logs.', res_mig.returncode)
+        raise RuntimeError(f"Alembic migration failed with exit code {res_mig.returncode}")
     logger.info(f"[MIGRATION COMPLETE] Alembic output:\n{res_mig.stderr.strip() or res_mig.stdout.strip()}")
 
     # Step 3: Post-migration verification
     logger.info("[STEP 3/5] Verifying post-migration revision and schema integrity...")
-    conn = await asyncpg.connect(clean_url)
+    conn = await asyncpg.connect(clean_url, **connect_options)
     try:
         final_rev = await conn.fetchval("SELECT version_num FROM alembic_version")
         if final_rev != TARGET_HEAD:
@@ -230,7 +233,7 @@ async def run_controlled_release(database_url: str = None, dry_run: bool = False
         await conn.close()
 
     logger.info("[STEP 4/5] Smoke testing relational queries on migrated schema...")
-    conn = await asyncpg.connect(clean_url)
+    conn = await asyncpg.connect(clean_url, **connect_options)
     try:
         # Relational join smoke
         join_test = await conn.fetch("SELECT leads.id FROM leads JOIN source_attributions ON leads.id = source_attributions.lead_id LIMIT 1")
@@ -270,7 +273,7 @@ def main():
         print(json.dumps(result, indent=2))
         sys.exit(0)
     except Exception as exc:
-        logger.error(f"[FATAL MIGRATION FAILURE] {type(exc).__name__}: {exc}")
+        logger.error('[FATAL MIGRATION FAILURE] %s; target credentials and exception values suppressed.', type(exc).__name__)
         sys.exit(1)
 
 

@@ -2,8 +2,8 @@
 # =============================================================================
 # BeetleLabs Production Entrypoint
 # =============================================================================
-# Runs Alembic migrations first, then starts the Uvicorn server.
-# This ensures the schema is always up to date before the app handles requests.
+# Checks the schema revision read-only, then starts Uvicorn. A separate,
+# authorized release process applies migrations; API instances never run DDL.
 #
 # Used in:
 #   - Kubernetes Pod startup (replace CMD in Dockerfile.prod)
@@ -73,17 +73,18 @@ echo "[BeetleLabs] Checking database schema readiness against required head '${R
 
 CURRENT_REV=$(python -c "
 import sys, os
-from urllib.parse import urlparse
-from dotenv import load_dotenv
-load_dotenv('.env', override=False)
 try:
-    import asyncpg, asyncio
-    url = (os.environ.get('DATABASE_URL') or '').replace('+asyncpg', '')
+    import asyncio
+    from sqlalchemy import text
+    from app.database import engine
     async def get_rev():
-        conn = await asyncio.wait_for(asyncpg.connect(url), timeout=5.0)
-        rev = await conn.fetchval('SELECT version_num FROM alembic_version')
-        await conn.close()
-        return rev
+        try:
+            async with asyncio.timeout(10):
+                async with engine.connect() as conn:
+                    rows = (await conn.execute(text('SELECT version_num FROM alembic_version'))).scalars().all()
+                    return rows[0] if len(rows) == 1 else 'invalid_revision_count'
+        finally:
+            await engine.dispose()
     rev = asyncio.run(get_rev())
     print(rev or 'unknown')
 except Exception as e:

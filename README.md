@@ -2,6 +2,10 @@
 
 **WefyLabs** (formerly BeetleLabs) is an enterprise-grade AI lead qualification and revenue autopilot platform built specifically for real estate brokers and sales teams. Operating on `wefylabs.com`, it integrates AI lead scoring, instant multi-channel qualification, visual Kanban pipelines, automated CRM workflows, calendar site-visit scheduling, and proactive revenue opportunities.
 
+Current shipping boundary (7 December 2026): the deployed application is a restricted **supervised Recovery preview**. Registration/OAuth, generic CRM, billing, live communications, worker/Beat execution and appointment creation are outside its accepted scope. Booking deliberately returns `503 RECOVERY_BOOKING_UNAVAILABLE`. Import permission does not grant outreach consent. Simulated records, status and stored amounts do not establish real attendance or revenue.
+
+Use the current [Recovery application profile](docs/launch/RECOVERY_APPLICATION_PROFILE_CONTRACT.md), [actual workflow contract](docs/launch/ACTUAL_RECOVERY_WORKFLOWS_CONTRACT.md) and [local audit evidence](docs/audit/local-20261207/audit-ledger.md). Historical implementation descriptions below are not launch claims. L0 remains RED, L1 BLOCKED and L2 EXTERNAL_BLOCKED until their respective evidence and authorization gates are closed.
+
 ---
 
 ## 🛠 Tech Stack
@@ -22,7 +26,9 @@
 - [Node.js 18+ & pnpm](https://pnpm.io/)
 - [Python 3.11+](https://www.python.org/)
 
-### 2. One-Command Boot
+### 2. Historical broad development setup
+
+This setup describes the broad development profile, not the deployed Recovery preview. Do not start its worker/provider services for preview verification. The local audit uses isolated synthetic PostgreSQL/Redis and preview startup with live actions and startup DDL/migrations disabled; see the evidence and contracts above.
 
 1. **Clone the repository and set up environment variables**:
    ```bash
@@ -66,7 +72,7 @@ Once running, access the services locally:
 
 ## 🧪 Running the Test Suite
 
-LeadScore comes with a 100% passing automated test suite covering authentication, broker profiles, lead CRUD, 360dialog WhatsApp webhooks, AI qualification scoring, Celery follow-ups, and Razorpay billing:
+The backend suite covers authentication, broker profiles, leads, webhook handling, scoring, follow-ups and billing. A passing result applies only to its recorded source, dependencies, fixtures and command; historical counts are not current verification:
 
 ```bash
 cd apps/api

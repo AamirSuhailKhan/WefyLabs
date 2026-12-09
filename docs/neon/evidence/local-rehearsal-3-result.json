@@ -1,0 +1,24 @@
+{
+  "status": "FAIL",
+  "scope": "New owned local PostgreSQL16 clones only; no hosted database or existing database downgrade",
+  "source_database": "neon_rehearsal_0807ede7e3b5430ab1e534c99b936bc5",
+  "repository_heads": [
+    "0062_unknown_cost_evidence"
+  ],
+  "migration_count": 55,
+  "fresh_migration_seconds": 45.317,
+  "fresh_migration_to_head": true,
+  "schema_comparison": {
+    "count": 1033,
+    "kinds": {
+      "modify_default": 543,
+      "remove_constraint": 35,
+      "remove_index": 123,
+      "add_index": 302,
+      "remove_column": 26,
+      "remove_fk": 1,
+      "add_constraint": 3
+    }
+  },
+  "error_type": "DBAPIError"
+}

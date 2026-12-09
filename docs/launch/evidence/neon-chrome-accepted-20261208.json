@@ -1,0 +1,662 @@
+{
+  "successful": true,
+  "browser_identity": {
+    "channel": "chrome",
+    "product": "Chrome/158.0.8127.108",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "headless": true,
+    "platform": "win32"
+  },
+  "extended": {
+    "accessibility": [
+      {
+        "screen": "queue",
+        "violations": [],
+        "incomplete": [],
+        "passed_rules": 24
+      },
+      {
+        "screen": "detail",
+        "violations": [],
+        "incomplete": [],
+        "passed_rules": 22
+      },
+      {
+        "screen": "visits",
+        "violations": [],
+        "incomplete": [],
+        "passed_rules": 24
+      },
+      {
+        "screen": "results",
+        "violations": [],
+        "incomplete": [],
+        "passed_rules": 27
+      },
+      {
+        "screen": "invalid_guest_link",
+        "violations": [],
+        "incomplete": [],
+        "passed_rules": 16
+      }
+    ],
+    "responsive": [
+      {
+        "screen": "queue",
+        "width": 320,
+        "fits": true
+      },
+      {
+        "screen": "queue",
+        "width": 375,
+        "fits": true
+      },
+      {
+        "screen": "queue",
+        "width": 768,
+        "fits": true
+      },
+      {
+        "screen": "queue",
+        "width": 1440,
+        "fits": true
+      },
+      {
+        "screen": "detail",
+        "width": 320,
+        "fits": true
+      },
+      {
+        "screen": "detail",
+        "width": 375,
+        "fits": true
+      },
+      {
+        "screen": "detail",
+        "width": 768,
+        "fits": true
+      },
+      {
+        "screen": "detail",
+        "width": 1440,
+        "fits": true
+      },
+      {
+        "screen": "visits",
+        "width": 320,
+        "fits": true
+      },
+      {
+        "screen": "visits",
+        "width": 375,
+        "fits": true
+      },
+      {
+        "screen": "visits",
+        "width": 768,
+        "fits": true
+      },
+      {
+        "screen": "visits",
+        "width": 1440,
+        "fits": true
+      },
+      {
+        "screen": "results",
+        "width": 320,
+        "fits": true
+      },
+      {
+        "screen": "results",
+        "width": 375,
+        "fits": true
+      },
+      {
+        "screen": "results",
+        "width": 768,
+        "fits": true
+      },
+      {
+        "screen": "results",
+        "width": 1440,
+        "fits": true
+      },
+      {
+        "screen": "invalid_guest_link",
+        "width": 320,
+        "fits": true
+      },
+      {
+        "screen": "invalid_guest_link",
+        "width": 375,
+        "fits": true
+      },
+      {
+        "screen": "invalid_guest_link",
+        "width": 768,
+        "fits": true
+      },
+      {
+        "screen": "invalid_guest_link",
+        "width": 1440,
+        "fits": true
+      }
+    ],
+    "diagnostic_timings": [
+      {
+        "screen": "queue",
+        "elapsed_ms": 1073,
+        "basis": "Local navigation only; not production capacity"
+      },
+      {
+        "screen": "detail",
+        "elapsed_ms": 1220,
+        "basis": "Local navigation only; not production capacity"
+      },
+      {
+        "screen": "visits",
+        "elapsed_ms": 1357,
+        "basis": "Local navigation only; not production capacity"
+      },
+      {
+        "screen": "results",
+        "elapsed_ms": 1269,
+        "basis": "Local navigation only; not production capacity"
+      },
+      {
+        "screen": "return_visits",
+        "elapsed_ms": 1310,
+        "basis": "Local navigation only; not production capacity"
+      }
+    ],
+    "controls": [],
+    "axe_version": "4.14.0",
+    "limitations": [
+      "Automated axe and one keyboard focus path are not complete manual WCAG/assistive-device acceptance.",
+      "Network failure is browser offline mode; API success replies are never mocked.",
+      "Guest responses use a seeded past SIMULATED visit; this proves no real booking or independent physical attendance."
+    ]
+  },
+  "workflow_records": {
+    "batch_id": "a55d59c8-3844-56af-b6f6-79fe1a08f939",
+    "imported_ids": [
+      "95b16290-607b-4864-be0a-130afde6d3b9"
+    ],
+    "reversal_assessment": {
+      "batch_id": "a55d59c8-3844-56af-b6f6-79fe1a08f939",
+      "lineage_status": "RECORDED_POSTIMAGE",
+      "lineage_version": "recovery-import-postimage-v1",
+      "recorded_imported_rows": 1,
+      "matched_rows": 1,
+      "changed_rows": 0,
+      "missing_rows": 0,
+      "scope": "ACTIVE_LEAD_COLUMNS_IN_SELECTED_WORKSPACE",
+      "related_record_observations": {
+        "version": "import-related-counts-v1",
+        "coverage": "PARTIAL_NAMED_TABLES",
+        "scope": "ACTIVE_IMPORTED_LEADS_IN_SELECTED_WORKSPACE",
+        "consistency": "ONE_STATEMENT_SNAPSHOT; NOT_A_WORKER_FENCE",
+        "causality": "ASSOCIATIONS_ONLY; NOT_PROOF_CREATED_BY_IMPORT",
+        "counts": {
+          "tasks": 0,
+          "activities": 1,
+          "legacy_followups": 0,
+          "followup_executions": 0,
+          "followup_enrollments": 0,
+          "channel_messages": 0,
+          "memory_records": 0,
+          "identity_links": 1,
+          "outbox_events": 2,
+          "outbox_unfinished_events": 2,
+          "linked_identities": 1,
+          "linked_identities_with_other_active_leads": 0
+        },
+        "unassessed": [
+          "PREEXISTING_ROW_MUTATIONS",
+          "UNLINKED_NOTIFICATIONS",
+          "BROKER_OR_EXTERNAL_QUEUES",
+          "IN_FLIGHT_PROVIDER_WORK",
+          "OTHER_TABLES_RETENTION_AND_COMPENSATION"
+        ]
+      },
+      "effect_review_status": "NOT_EVALUATED",
+      "reversal_status": "UNAVAILABLE",
+      "reason": "Row hashes do not evaluate contact activity, queued or in-flight work, consent, retention or compensation."
+    },
+    "meeting_id": "2abac582-695f-4b9b-a608-bd490dc4d5ec",
+    "visit_basis": "SEEDED_PAST_SIMULATED_VISIT_NOT_BOOKING_EXECUTION",
+    "evidence_ids": [
+      "6905189c-33cc-45bd-8d1f-d6967e2b0681",
+      "0a973f15-732c-4a36-83c3-b708c0dcf356"
+    ],
+    "agent_evidence_label_text": "Agent evidence type\nAgent reports attended\nAgent reports did not attend\nDisputed / needs investigation",
+    "draft_action_id": "020a018a-df7d-4813-9eda-5730ce5051fc",
+    "past_confirmation_rejected": true,
+    "buyer_evidence_ids": [
+      "037f527a-2c26-4fc6-b7ab-0d1c561a2a06"
+    ]
+  },
+  "checks": [
+    "branded_browser_identity_recorded",
+    "actual_password_login_accepted",
+    "actual_bearer_token_issued",
+    "real_login_hint_not_selected",
+    "no_private_queue_before_explicit_choice",
+    "only_current_memberships_listed",
+    "agent_workspace_real_queue_status",
+    "agent_response_is_current_scoped_record",
+    "agent_has_no_other_workspace_records",
+    "actual_agent_import_control_disabled",
+    "owner_workspace_real_queue_status",
+    "owner_response_is_current_scoped_record",
+    "owner_switch_removes_previous_records",
+    "real_multi_membership_requires_namespace",
+    "real_foreign_workspace_denied",
+    "real_foreign_contact_denied",
+    "actual_agent_import_denied",
+    "actual_unattested_import_rejected",
+    "actual_csv_preview_accepted",
+    "actual_csv_preview_balances",
+    "actual_unattested_ui_commit_disabled",
+    "actual_csv_commit_accepted",
+    "actual_csv_commit_balances_without_consent",
+    "actual_import_receipt_survives_queue_refresh",
+    "actual_identical_import_replay_no_new_ids",
+    "actual_changed_import_replay_conflicts",
+    "actual_invalid_import_rejected",
+    "actual_import_exactly_one_contact_added",
+    "actual_import_reversal_stays_unavailable",
+    "actual_preview_booking_control_unavailable",
+    "actual_preview_booking_explicit_503",
+    "actual_agent_evidence_recorded",
+    "actual_agent_evidence_not_independent",
+    "actual_agent_correction_recorded",
+    "actual_correction_retains_original",
+    "actual_foreign_visit_evidence_denied",
+    "actual_seeded_visits_not_real_attendance",
+    "queue_axe_no_detected_violations",
+    "queue_fits_320",
+    "queue_fits_375",
+    "queue_fits_768",
+    "queue_fits_1440",
+    "queue_actual_empty_search_api",
+    "queue_actual_empty_search",
+    "queue_pagination_bounds",
+    "refresh_memberships_preserves_verified_namespace",
+    "keyboard_search_focus_visible",
+    "queue_offline_error_visible",
+    "queue_reconnect_restores_real_rows",
+    "invalid_import_commit_disabled",
+    "oversized_file_rejected_in_ui",
+    "detail_axe_no_detected_violations",
+    "detail_fits_320",
+    "detail_fits_375",
+    "detail_fits_768",
+    "detail_fits_1440",
+    "actual_internal_draft_requires_human_review",
+    "draft_does_not_grant_external_consent",
+    "actual_pause_accepted",
+    "actual_empty_inventory_matches",
+    "no_unapproved_execution_control",
+    "detail_reload_persists_session_scope",
+    "visits_axe_no_detected_violations",
+    "visits_fits_320",
+    "visits_fits_375",
+    "visits_fits_768",
+    "visits_fits_1440",
+    "visits_refresh_actual_record",
+    "past_visit_confirmation_link_rejected",
+    "past_visit_confirmation_error_visible",
+    "attendance_link_created_without_delivery",
+    "actual_guest_Buyer_attendance_link_accepted",
+    "guest_one_use_Buyer_attendance_link",
+    "used_guest_link_reload_fails_closed_Buyer_attendance_link",
+    "guest_reports_remain_simulated_self_reports",
+    "results_axe_no_detected_violations",
+    "results_fits_320",
+    "results_fits_375",
+    "results_fits_768",
+    "results_fits_1440",
+    "cohort_apply_actual_api",
+    "aggregate_export_0_truth_and_no_contact_pii",
+    "aggregate_export_1_truth_and_no_contact_pii",
+    "aggregate_export_2_truth_and_no_contact_pii",
+    "export_limit_error_visible",
+    "reversed_cohort_422",
+    "maximum_valid_cohort_date_no_overflow",
+    "preview_gates_/register",
+    "preview_gates_/dashboard/leads",
+    "preview_gates_/settings",
+    "preview_gates_/operations",
+    "root_redirects_to_preview",
+    "incomplete_buyer_link_fails_closed",
+    "invalid_guest_link_axe_no_detected_violations",
+    "invalid_guest_link_fits_320",
+    "invalid_guest_link_fits_375",
+    "invalid_guest_link_fits_768",
+    "invalid_guest_link_fits_1440",
+    "actual_mobile_fits",
+    "actual_logout_accepted",
+    "actual_logout_clears_private_context",
+    "actual_server_rejects_revoked_bearer",
+    "no_external_browser_page_requests",
+    "no_browser_runtime_errors"
+  ],
+  "check_count": 104,
+  "api_calls": [
+    {
+      "path": "/api/v1/auth/login",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/workspaces",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/workspaces",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/queue",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/workspaces",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/queue",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/onboarding/import/preview",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/imports",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/queue",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/workspaces",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/visits",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/calendar/bookings/2abac582-695f-4b9b-a608-bd490dc4d5ec/evidence",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/calendar/bookings/2abac582-695f-4b9b-a608-bd490dc4d5ec/evidence",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/calendar/bookings/2abac582-695f-4b9b-a608-bd490dc4d5ec/evidence",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/visits",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/calendar/bookings/2abac582-695f-4b9b-a608-bd490dc4d5ec/evidence",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/calendar/bookings/2abac582-695f-4b9b-a608-bd490dc4d5ec/evidence",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/visits",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/workspaces",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/queue",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/queue",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/queue",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/workspaces",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/queue",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/queue",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/onboarding/import/preview",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/workspaces",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/leads/771cc6cd-252e-4ba7-9b82-7011c44d35e9",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/leads/771cc6cd-252e-4ba7-9b82-7011c44d35e9/sales-actions/evaluate",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/leads/771cc6cd-252e-4ba7-9b82-7011c44d35e9",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/leads/771cc6cd-252e-4ba7-9b82-7011c44d35e9/follow-up/pause",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/leads/771cc6cd-252e-4ba7-9b82-7011c44d35e9",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/leads/771cc6cd-252e-4ba7-9b82-7011c44d35e9",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/leads/771cc6cd-252e-4ba7-9b82-7011c44d35e9/recommendations/generate",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/workspaces",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/leads/771cc6cd-252e-4ba7-9b82-7011c44d35e9",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/workspaces",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/visits",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/visits",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/calendar/bookings/2abac582-695f-4b9b-a608-bd490dc4d5ec/response-links",
+      "method": "POST",
+      "status": 409
+    },
+    {
+      "path": "/api/v1/calendar/bookings/2abac582-695f-4b9b-a608-bd490dc4d5ec/response-links",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/workspaces",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/results",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/results",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/results.csv",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/results.csv",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/results.csv",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/results.csv",
+      "method": "GET",
+      "status": 429
+    },
+    {
+      "path": "/api/v1/auth/me",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/workspaces",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/recovery/visits",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/logout",
+      "method": "POST",
+      "status": 200
+    }
+  ],
+  "api_mocking_used": false,
+  "external_browser_page_requests": 0,
+  "page_error_count": 0,
+  "screenshots": [
+    "neon-chrome-accepted-20261208-desktop.png",
+    "neon-chrome-accepted-20261208-mobile.png",
+    "neon-chrome-accepted-20261208-logout.png"
+  ],
+  "scope": "Actual frozen production frontend, default image API and existing synthetic PG/Redis; real password/JWT, permissioned synthetic import/reconciliation/replay, explicit booking unavailability and agent evidence/corrections on a seeded past simulated visit. No API response mocks, worker task/provider/operator/business or release acceptance."
+}

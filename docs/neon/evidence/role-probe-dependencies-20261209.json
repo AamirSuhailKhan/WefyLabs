@@ -1,0 +1,357 @@
+{
+  "scope": "Continuation addendum only; driver and embedded production-image probe SQL/ORM calls. Does not change historical11749 CSV count.",
+  "tool_sha256": "719aa99a0b0ea2bf66064ac270e9f709d87357825e2c7953137114020c1f87da",
+  "dependency_call_sites": 50,
+  "calls": [
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "driver.run",
+      "line": 124,
+      "operation": "asyncpg.connect",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    },
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "driver.run",
+      "line": 128,
+      "operation": "admin.fetchval",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    },
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "driver.run",
+      "line": 131,
+      "operation": "admin.execute",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    },
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "driver.run",
+      "line": 132,
+      "operation": "admin.execute",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    },
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "driver.run",
+      "line": 133,
+      "operation": "asyncpg.connect",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    },
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "driver.run",
+      "line": 134,
+      "operation": "admin.execute",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    },
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "driver.run",
+      "line": 136,
+      "operation": "admin.execute",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    },
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "driver.run",
+      "line": 137,
+      "operation": "admin.execute",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    },
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "driver.run",
+      "line": 138,
+      "operation": "clone.execute",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    },
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "driver.run",
+      "line": 139,
+      "operation": "admin.execute",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    },
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "driver.run",
+      "line": 140,
+      "operation": "clone.execute",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    },
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "driver.run",
+      "line": 141,
+      "operation": "clone.execute",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    },
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "driver.run",
+      "line": 142,
+      "operation": "clone.execute",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    },
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "driver.run",
+      "line": 143,
+      "operation": "clone.execute",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    },
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "driver.run",
+      "line": 144,
+      "operation": "clone.fetchval",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    },
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "driver.run",
+      "line": 169,
+      "operation": "clone.fetchval",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    },
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "driver.run",
+      "line": 170,
+      "operation": "clone.fetchval",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    },
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "driver.run",
+      "line": 176,
+      "operation": "admin.fetchval",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    },
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "driver.run",
+      "line": 179,
+      "operation": "admin.execute",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    },
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "driver.run",
+      "line": 181,
+      "operation": "clone.execute",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    },
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "driver.run",
+      "line": 182,
+      "operation": "clone.execute",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    },
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "driver.run",
+      "line": 183,
+      "operation": "clone.execute",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    },
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "driver.run",
+      "line": 184,
+      "operation": "admin.execute",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    },
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "driver.run",
+      "line": 185,
+      "operation": "admin.execute",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    },
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "driver.run",
+      "line": 186,
+      "operation": "admin.fetchval",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    },
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "driver.run",
+      "line": 187,
+      "operation": "clone.close",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    },
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "driver.run",
+      "line": 188,
+      "operation": "admin.close",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    },
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "embedded.PROBE.main",
+      "line": 44,
+      "operation": "engine.connect",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    },
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "embedded.PROBE.main",
+      "line": 45,
+      "operation": "connection.execute",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    },
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "embedded.PROBE.main",
+      "line": 47,
+      "operation": "connection.scalar",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    },
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "embedded.PROBE.main",
+      "line": 48,
+      "operation": "connection.scalar",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    },
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "embedded.PROBE.main",
+      "line": 49,
+      "operation": "connection.scalar",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    },
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "embedded.PROBE.main",
+      "line": 50,
+      "operation": "connection.scalar",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    },
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "embedded.PROBE.main",
+      "line": 51,
+      "operation": "connection.scalar",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    },
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "embedded.PROBE.main",
+      "line": 56,
+      "operation": "db.add",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    },
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "embedded.PROBE.main",
+      "line": 57,
+      "operation": "db.flush",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    },
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "embedded.PROBE.main",
+      "line": 58,
+      "operation": "db.expunge",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    },
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "embedded.PROBE.main",
+      "line": 59,
+      "operation": "db.get",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    },
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "embedded.PROBE.main",
+      "line": 62,
+      "operation": "db.flush",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    },
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "embedded.PROBE.main",
+      "line": 63,
+      "operation": "db.scalar",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    },
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "embedded.PROBE.main",
+      "line": 64,
+      "operation": "db.delete",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    },
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "embedded.PROBE.main",
+      "line": 65,
+      "operation": "db.flush",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    },
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "embedded.PROBE.main",
+      "line": 66,
+      "operation": "db.scalar",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    },
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "embedded.PROBE.main",
+      "line": 67,
+      "operation": "db.rollback",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    },
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "embedded.PROBE.main",
+      "line": 68,
+      "operation": "engine.connect",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    },
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "embedded.PROBE.main",
+      "line": 69,
+      "operation": "connection.scalar",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    },
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "embedded.PROBE.main",
+      "line": 80,
+      "operation": "engine.connect",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    },
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "embedded.PROBE.main",
+      "line": 82,
+      "operation": "connection.execute",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    },
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "embedded.PROBE.main",
+      "line": 88,
+      "operation": "connection.rollback",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    },
+    {
+      "path": "scripts/neon/verify_runtime_role.py",
+      "symbol": "embedded.PROBE.main",
+      "line": 92,
+      "operation": "engine.dispose",
+      "classification": "DISCOVERY_REQUIRES_PATH_SPECIFIC_REVIEW"
+    }
+  ]
+}

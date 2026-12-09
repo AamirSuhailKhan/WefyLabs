@@ -1,0 +1,7 @@
+{
+  "scope": "Validate every inventoried call against current AST path/symbol/operation and refresh source line numbers; not semantic or exhaustive coverage",
+  "rows": 11749,
+  "line_numbers_updated": 4,
+  "mismatches": [],
+  "successful": true
+}

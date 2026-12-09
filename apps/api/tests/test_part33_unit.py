@@ -7,7 +7,7 @@ Validates:
 - Environment variable matrix & classification compliance
 - Domain parameterization and absence of hardcoded unfinalized domains
 - Deployment manifests (Dockerfile.prod, render.yaml, Procfile)
-- Celery worker & Beat scheduler declarations
+- API-only Recovery preview blueprint and historical Procfile declarations
 - Alembic linear migration safety
 - Razorpay TEST mode enforcement and WhatsApp disabled state
 """
@@ -17,6 +17,7 @@ import os
 import re
 from pathlib import Path
 import pytest
+import yaml
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent.parent
 API_DIR = REPO_ROOT / "apps" / "api"
@@ -98,15 +99,20 @@ class TestDeploymentManifests:
         # Entrypoint executes uvicorn production server
         assert "uvicorn app.main:app" in ep_content, "entrypoint.sh must start uvicorn"
 
-    def test_render_yaml_defines_three_services(self):
+    def test_render_yaml_is_restricted_to_preview_api(self):
         render_path = REPO_ROOT / "render.yaml"
         assert render_path.exists(), "render.yaml must exist at repo root"
-        content = render_path.read_text(encoding="utf-8")
-
-        # Must declare api web service, celery worker, and celery beat
-        assert "wefylabs-api" in content or "beetlelabs-api" in content or "web" in content
-        assert "wefylabs-celery-worker" in content or "beetlelabs-celery-worker" in content or "worker" in content
-        assert "wefylabs-celery-beat" in content or "beetlelabs-celery-beat" in content or "beat" in content
+        services = yaml.safe_load(render_path.read_text(encoding='utf-8'))['services']
+        assert len(services) == 1
+        api = services[0]
+        assert api['name'] == 'wefylabs-api' and api['type'] == 'web'
+        assert api['startCommand'] == './entrypoint.sh'
+        env = {item['key']: item.get('value') for item in api['envVars']}
+        assert env['APPLICATION_PROFILE'] == 'recovery_preview'
+        assert str(env['WORKERS']) == '1'
+        for gate in ('LIVE_EXTERNAL_ACTIONS_ENABLED', 'AUTO_CREATE_SCHEMA_ON_STARTUP', 'RUN_MIGRATIONS_ON_STARTUP'):
+            assert str(env[gate]).lower() == 'false'
+        assert api['autoDeployTrigger'] == 'off'
 
     def test_procfile_defines_web_worker_and_beat(self):
         procfile_path = API_DIR / "Procfile"
