@@ -29,6 +29,9 @@ services:
 
       - key: DATABASE_URL
         sync: false
+      # Direct database endpoint for the dedicated release migration runner only.
+      # Do not expose this value to browser code. Prefer scoping it to migration/release jobs
+      # if the hosting platform supports separate job-level secrets.
       - key: DATABASE_DIRECT_URL
         sync: false
       - key: REDIS_URL

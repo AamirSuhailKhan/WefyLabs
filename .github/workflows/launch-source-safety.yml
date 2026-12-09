@@ -1,7 +1,10 @@
 name: Launch source safety
 
 on:
+  push:
+    branches: [ main, staging, launch/v6-hardening ]
   pull_request:
+    branches: [ main, staging, launch/v6-hardening ]
   workflow_dispatch:
 
 permissions:
@@ -12,13 +15,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+
       - name: Verify redacted scanner output
         run: python scripts/launch/test_secret_scan.py
+
       - name: Fail on credential-shaped values or unreadable tracked text
         run: python scripts/launch/scan_secrets.py --label ci-secret-shapes
+
       - name: Retain metadata-only scan evidence
         if: always()
         uses: actions/upload-artifact@v4

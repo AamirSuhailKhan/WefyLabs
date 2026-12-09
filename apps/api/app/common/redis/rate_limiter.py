@@ -25,14 +25,17 @@ _last_redis_warning_at = 0.0
 _REDIS_WARNING_INTERVAL_SECONDS = 60.0
 
 
-def _warn_redis_fallback(message: str, exc: Exception | None = None) -> None:
-    """Throttle Redis outage warnings so auth routes do not flood logs."""
+def _warn_redis_fallback(message: str, exc: Exception | None = None, prefix: str | None = None) -> None:
+    """Throttle Redis outage warnings so auth routes do not flood logs or leak credentials."""
     global _last_redis_warning_at
     now = time.time()
     if now - _last_redis_warning_at >= _REDIS_WARNING_INTERVAL_SECONDS:
         _last_redis_warning_at = now
-        if exc is not None:
-            logger.warning("%s: %s", message, exc)
+        exc_name = type(exc).__name__ if exc is not None else "unknown"
+        if prefix is not None:
+            logger.warning("%s (prefix=%s, %s)", message, prefix, exc_name)
+        elif exc is not None:
+            logger.warning("%s (%s)", message, exc_name)
         else:
             logger.warning("%s", message)
 
@@ -128,8 +131,9 @@ def check_rate_limit(
             global _redis_unavailable
             _redis_unavailable = True
             _warn_redis_fallback(
-                f"[RateLimiter] Redis error during rate check for '{key}'; falling back to per-process memory",
+                "[RateLimiter] Redis error during rate check; falling back to per-process memory",
                 exc,
+                prefix=prefix,
             )
 
     return _check_inmemory(key, limit, float(window_seconds))
@@ -189,7 +193,11 @@ def check_tiered_rate_limit(
         except Exception as exc:
             global _redis_unavailable
             _redis_unavailable = True
-            _warn_redis_fallback("[TieredRateLimiter] Redis error; using per-process fallback", exc)
+            _warn_redis_fallback(
+                "[TieredRateLimiter] Redis error; using per-process fallback",
+                exc,
+                prefix=prefix,
+            )
 
     now = time.time()
     timestamps = [ts for ts in _fallback_store[key] if now - ts < window]

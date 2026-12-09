@@ -11,22 +11,33 @@ import {
 import type { WorkflowDefinition, WorkflowDraft, WorkflowGraph, WorkflowRun } from './workflow-types';
 import { isRecoveryPreview } from './application-profile';
 
+const PRIMARY_TOKEN_KEY = 'wefylabs_token';
+const LEGACY_TOKEN_KEY = 'beetlelabs_token';
+const PRIMARY_ORG_KEY = 'wefylabs_org_id';
+const LEGACY_ORG_KEY = 'beetlelabs_org_id';
+
+function normalizeApiBase(raw: string): string {
+  return raw.replace(/\/$/, '');
+}
+
+function isBrowserProduction(): boolean {
+  return typeof window !== 'undefined'
+    && window.location.protocol === 'https:'
+    && !['localhost', '127.0.0.1'].includes(window.location.hostname);
+}
+
 export const getApiBase = (): string => {
-  let base = process.env.NEXT_PUBLIC_API_URL ? process.env.NEXT_PUBLIC_API_URL.replace(/\/$/, '') : '';
-  const deployedRecoveryPreview =
-    process.env.NODE_ENV === 'production' &&
-    process.env.NEXT_PUBLIC_APPLICATION_PROFILE === 'recovery_preview';
+  let base = process.env.NEXT_PUBLIC_API_URL ? normalizeApiBase(process.env.NEXT_PUBLIC_API_URL) : '';
 
   if (typeof window !== 'undefined') {
     if (!base) {
-      if (deployedRecoveryPreview) {
-        throw new Error(
-          'NEXT_PUBLIC_API_URL is not configured for the deployed Recovery preview. Set it to the FastAPI origin ending in /api/v1.'
-        );
+      if (isBrowserProduction()) {
+        throw new Error('NEXT_PUBLIC_API_URL is required for production frontend builds.');
       }
       return `${window.location.origin}/api/v1`;
     }
-    // Harmonize localhost and 127.0.0.1 to avoid cross-site cookie restrictions
+
+    // Harmonize localhost and 127.0.0.1 to avoid cross-site cookie restrictions in local development.
     if (window.location.hostname === '127.0.0.1' && base.includes('localhost')) {
       base = base.replace('localhost', '127.0.0.1');
     } else if (window.location.hostname === 'localhost' && base.includes('127.0.0.1')) {
@@ -35,27 +46,41 @@ export const getApiBase = (): string => {
     return base;
   }
 
-  if (!base && deployedRecoveryPreview) {
-    throw new Error(
-      'NEXT_PUBLIC_API_URL is required for production Recovery preview builds.'
-    );
+  if (!base && process.env.NODE_ENV === 'production') {
+    throw new Error('NEXT_PUBLIC_API_URL is required for production server builds.');
   }
 
   return base || 'http://localhost:8000/api/v1';
 };
 
-export const getToken = (): string => {
-  if (typeof window !== 'undefined') {
-    return localStorage.getItem('wefylabs_token') || localStorage.getItem('beetlelabs_token') || '';
+function migrateLegacyStorageValue(primaryKey: string, legacyKey: string): string {
+  if (typeof window === 'undefined') return '';
+  const primary = localStorage.getItem(primaryKey);
+  const legacy = localStorage.getItem(legacyKey);
+
+  if (primary) {
+    if (legacy) localStorage.removeItem(legacyKey);
+    return primary;
   }
+
+  if (legacy) {
+    localStorage.setItem(primaryKey, legacy);
+    localStorage.removeItem(legacyKey);
+    return legacy;
+  }
+
   return '';
+}
+
+export const getToken = (): string => {
+  return migrateLegacyStorageValue(PRIMARY_TOKEN_KEY, LEGACY_TOKEN_KEY);
 };
 
 export const setToken = (token: string): void => {
   if (typeof window !== 'undefined') {
     const previous = getToken();
-    localStorage.setItem('wefylabs_token', token);
-    localStorage.setItem('beetlelabs_token', token);
+    localStorage.setItem(PRIMARY_TOKEN_KEY, token);
+    localStorage.removeItem(LEGACY_TOKEN_KEY);
     if (previous !== token) {
       removeOrganizationId();
       window.dispatchEvent(new Event('wefylabs:auth_change'));
@@ -66,25 +91,22 @@ export const setToken = (token: string): void => {
 export const removeToken = (): void => {
   if (typeof window !== 'undefined') {
     const previous = getToken();
-    localStorage.removeItem('wefylabs_token');
-    localStorage.removeItem('beetlelabs_token');
+    localStorage.removeItem(PRIMARY_TOKEN_KEY);
+    localStorage.removeItem(LEGACY_TOKEN_KEY);
     removeOrganizationId();
     if (previous) window.dispatchEvent(new Event('wefylabs:auth_change'));
   }
 };
 
 export const getOrganizationId = (): string => {
-  if (typeof window !== 'undefined') {
-    return localStorage.getItem('wefylabs_org_id') || localStorage.getItem('beetlelabs_org_id') || '';
-  }
-  return '';
+  return migrateLegacyStorageValue(PRIMARY_ORG_KEY, LEGACY_ORG_KEY);
 };
 
 export const setOrganizationId = (orgId: string): void => {
   if (typeof window !== 'undefined') {
-    const prev = localStorage.getItem('wefylabs_org_id');
-    localStorage.setItem('wefylabs_org_id', orgId);
-    localStorage.setItem('beetlelabs_org_id', orgId);
+    const prev = getOrganizationId();
+    localStorage.setItem(PRIMARY_ORG_KEY, orgId);
+    localStorage.removeItem(LEGACY_ORG_KEY);
     if (prev !== orgId) {
       window.dispatchEvent(new CustomEvent('wefylabs:org_changed', { detail: { organizationId: orgId, previousOrganizationId: prev } }));
     }
@@ -94,8 +116,8 @@ export const setOrganizationId = (orgId: string): void => {
 export const removeOrganizationId = (): void => {
   if (typeof window !== 'undefined') {
     const previous = getOrganizationId();
-    localStorage.removeItem('wefylabs_org_id');
-    localStorage.removeItem('beetlelabs_org_id');
+    localStorage.removeItem(PRIMARY_ORG_KEY);
+    localStorage.removeItem(LEGACY_ORG_KEY);
     if (previous) window.dispatchEvent(new Event('wefylabs:org_changed'));
   }
 };
@@ -195,7 +217,7 @@ export function extractApiErrorMessage(errorText: string, status: number): strin
     case 429:
       return 'Rate limit exceeded. Please wait a moment before trying again.';
     case 500:
-      return 'Internal server error. The engineering team has been alerted.';
+      return 'Internal server error. Please retry or contact support if the issue continues.';
     case 503:
       return 'Service temporarily unavailable. Please retry in a few moments.';
     default:
@@ -240,7 +262,7 @@ export async function fetcher<T>(endpoint: string, options?: RequestInit): Promi
       } catch {}
       // Auto-clear stale/expired token on 401 so the user is redirected to login
       if (res.status === 401 && typeof window !== 'undefined') {
-        const storedToken = localStorage.getItem('wefylabs_token') || localStorage.getItem('beetlelabs_token');
+        const storedToken = getToken();
         if (storedToken && storedToken === token) {
           removeToken();
           // Only redirect if not already on auth pages

@@ -79,10 +79,10 @@ describe('getApiBase', () => {
       delete env.NEXT_PUBLIC_API_URL;
 
       const { getApiBase } = loadApiClient();
-      assert.throws(() => getApiBase(), /NEXT_PUBLIC_API_URL is required/);
+      assert.throws(() => getApiBase(), /NEXT_PUBLIC_API_URL is required for production server builds/);
 
-      const browserClient = loadApiClient({ location: { origin: 'https://app.wefylabs.com', hostname: 'app.wefylabs.com' } });
-      assert.throws(() => browserClient.getApiBase(), /NEXT_PUBLIC_API_URL is not configured/);
+      const browserClient = loadApiClient({ location: { protocol: 'https:', origin: 'https://app.wefylabs.com', hostname: 'app.wefylabs.com' } as any });
+      assert.throws(() => browserClient.getApiBase(), /NEXT_PUBLIC_API_URL is required for production frontend builds/);
     } finally {
       for (const key of Object.keys(env)) {
         if (!(key in previous)) delete env[key];

@@ -19,6 +19,73 @@ from app.models.organization import OrganizationMember
 security = HTTPBearer()
 optional_security = HTTPBearer(auto_error=False)
 
+
+def _configured_jwt_algorithms() -> list[str]:
+    """Return the explicitly accepted JWT algorithms.
+
+    Production should use a single configured algorithm. Tests/local defaults remain
+    HS256 to preserve the repository's current token issuer, which signs HS256.
+    """
+    raw = getattr(settings, "JWT_ACCEPTED_ALGORITHMS", None) or getattr(settings, "JWT_ALGORITHM", None) or "HS256"
+    if isinstance(raw, str):
+        algs = [part.strip() for part in raw.split(",") if part.strip()]
+    else:
+        algs = [str(part).strip() for part in raw if str(part).strip()]
+    allowed = {"HS256", "RS256"}
+    if not algs or any(alg not in allowed for alg in algs):
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Authentication token algorithm is not safely configured.",
+        )
+    if settings.ENV in ("production", "prod", "staging") and len(algs) != 1:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Deployed environments must configure exactly one JWT algorithm.",
+        )
+    return algs
+
+
+def _jwt_decode_options() -> dict:
+    options = {"verify_exp": True, "verify_iat": True}
+    audience = getattr(settings, "JWT_AUDIENCE", None) or getattr(settings, "SUPABASE_JWT_AUDIENCE", None)
+    options["verify_aud"] = bool(audience)
+    return options
+
+
+def _decode_auth_token(token: str) -> dict:
+    accepted_algs = _configured_jwt_algorithms()
+    try:
+        header = jwt.get_unverified_header(token)
+    except jwt.PyJWTError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Could not validate credentials",
+            headers={"WWW-Authenticate": "Bearer"},
+        ) from exc
+
+    token_alg = header.get("alg")
+    if token_alg not in accepted_algs:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Could not validate credentials",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+    kwargs = {
+        "key": settings.SUPABASE_JWT_SECRET,
+        "algorithms": accepted_algs,
+        "options": _jwt_decode_options(),
+    }
+
+    audience = getattr(settings, "JWT_AUDIENCE", None) or getattr(settings, "SUPABASE_JWT_AUDIENCE", None)
+    issuer = getattr(settings, "JWT_ISSUER", None) or getattr(settings, "SUPABASE_JWT_ISSUER", None)
+    if audience:
+        kwargs["audience"] = audience
+    if issuer:
+        kwargs["issuer"] = issuer
+
+    return jwt.decode(token, **kwargs)
+
 # ─── Distributed Redis-backed rate limiter ─────────────────────────────────────
 # Shared across all Kubernetes replicas via Redis atomic INCR+EXPIRE.
 # Falls back to in-memory gracefully when Redis is unavailable.
@@ -103,12 +170,7 @@ async def get_current_broker(
     )
 
     try:
-        payload = jwt.decode(
-            token,
-            settings.SUPABASE_JWT_SECRET,
-            algorithms=["HS256", "RS256"],
-            options={"verify_aud": False, "verify_exp": True, "verify_iat": True}
-        )
+        payload = _decode_auth_token(token)
         sub_identifier: str = payload.get("email") or payload.get("sub")
         if not sub_identifier:
             raise credentials_exception
@@ -164,13 +226,14 @@ async def get_optional_broker(
     credentials: Optional[HTTPAuthorizationCredentials] = Depends(optional_security),
     db: AsyncSession = Depends(get_db)
 ) -> Optional[Broker]:
-    """Returns authenticated Broker if valid credentials exist, otherwise None."""
+    """Return authenticated Broker only when no credentials are supplied or valid credentials exist.
+
+    A supplied invalid/revoked/expired token must not silently become anonymous.
+    That would let optional-auth routes treat a broken authenticated request as public.
+    """
     if not credentials:
         return None
-    try:
-        return await get_current_broker(credentials=credentials, db=db)
-    except HTTPException:
-        return None
+    return await get_current_broker(credentials=credentials, db=db)
 
 
 async def require_super_admin(
@@ -250,21 +313,12 @@ def clear_ambient_tenant() -> None:
     current_tenant_ctx.set(None)
 
 
-async def get_current_tenant(
-    current_broker: Broker = Depends(get_current_broker),
-    db: AsyncSession = Depends(get_db),
-    requested_organization_id: Optional[str] = Header(
-        default=None, alias="X-WefyLabs-Organization-Id"
-    ),
+async def _resolve_tenant_context(
+    current_broker: Broker,
+    db: AsyncSession,
+    requested_organization_id: Optional[str],
 ) -> TenantContext:
-    """Resolve tenant context server-side and validate any workspace selection.
-
-    Security rule:
-    - Client headers select only among server-side memberships.
-    - Missing membership is forbidden.
-    - Multiple memberships require explicit selection.
-    - Role never defaults to ADMIN.
-    """
+    """Resolve tenant context server-side and validate any workspace selection."""
     result = await db.execute(
         select(OrganizationMember.organization_id, OrganizationMember.role).where(
             OrganizationMember.broker_id == current_broker.id
@@ -336,6 +390,28 @@ async def get_current_tenant(
     return ctx
 
 
+async def get_current_tenant(
+    current_broker: Broker = Depends(get_current_broker),
+    db: AsyncSession = Depends(get_db),
+    requested_organization_id: Optional[str] = Header(
+        default=None, alias="X-WefyLabs-Organization-Id"
+    ),
+) -> TenantContext:
+    """Resolve tenant context server-side and validate any workspace selection.
+
+    Security rule:
+    - Client headers select only among server-side memberships.
+    - Missing membership is forbidden.
+    - Multiple memberships require explicit selection.
+    - Role never defaults to ADMIN.
+    """
+    return await _resolve_tenant_context(
+        current_broker=current_broker,
+        db=db,
+        requested_organization_id=requested_organization_id,
+    )
+
+
 async def get_optional_tenant(
     current_broker: Optional[Broker] = Depends(get_optional_broker),
     db: AsyncSession = Depends(get_db),
@@ -343,53 +419,19 @@ async def get_optional_tenant(
         default=None, alias="X-WefyLabs-Organization-Id"
     ),
 ) -> Optional[TenantContext]:
-    """Resolves optional tenant context if valid credentials exist, otherwise returns None."""
+    """Resolve optional tenant context.
+
+    No credentials -> None.
+    Valid credentials + invalid/missing tenant selection -> fail closed.
+    """
     if not current_broker:
         return None
 
-    result = await db.execute(
-        select(OrganizationMember.organization_id, OrganizationMember.role).where(
-            OrganizationMember.broker_id == current_broker.id
-        )
+    return await _resolve_tenant_context(
+        current_broker=current_broker,
+        db=db,
+        requested_organization_id=requested_organization_id,
     )
-
-    memberships: dict[str, str] = {}
-    for org_id, role in result.all():
-        memberships[str(org_id)] = _normalize_tenant_role(role)
-
-    if not memberships:
-        return None
-
-    if requested_organization_id:
-        try:
-            selected_org = str(uuid.UUID(requested_organization_id))
-        except ValueError:
-            return None
-
-        if selected_org not in memberships:
-            return None
-
-        ctx = TenantContext(
-            organization_id=selected_org,
-            broker_id=current_broker.id,
-            user_id=str(current_broker.id),
-            role=memberships[selected_org],
-        )
-        current_tenant_ctx.set(ctx)
-        return ctx
-
-    if len(memberships) != 1:
-        return None
-
-    selected_org = next(iter(memberships.keys()))
-    ctx = TenantContext(
-        organization_id=selected_org,
-        broker_id=current_broker.id,
-        user_id=str(current_broker.id),
-        role=memberships[selected_org],
-    )
-    current_tenant_ctx.set(ctx)
-    return ctx
 
 
 async def require_active_subscription(

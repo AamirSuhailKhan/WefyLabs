@@ -1,101 +1,125 @@
-# 🏠 WefyLabs — AI-Powered Lead Qualification Platform for Real Estate Brokers
+# WefyLabs
 
-**WefyLabs** (formerly BeetleLabs) is an enterprise-grade AI lead qualification and revenue autopilot platform built specifically for real estate brokers and sales teams. Operating on `wefylabs.com`, it integrates AI lead scoring, instant multi-channel qualification, visual Kanban pipelines, automated CRM workflows, calendar site-visit scheduling, and proactive revenue opportunities.
+WefyLabs is a supervised Recovery-preview application for real-estate broker lead recovery workflows.
 
-Current shipping boundary (7 December 2026): the deployed application is a restricted **supervised Recovery preview**. Registration/OAuth, generic CRM, billing, live communications, worker/Beat execution and appointment creation are outside its accepted scope. Booking deliberately returns `503 RECOVERY_BOOKING_UNAVAILABLE`. Import permission does not grant outreach consent. Simulated records, status and stored amounts do not establish real attendance or revenue.
+The current shipping boundary is intentionally narrow. This repository also contains broader CRM, automation, provider, billing and background-worker code, but those surfaces are not accepted as the deployed product.
 
-Use the current [Recovery application profile](docs/launch/RECOVERY_APPLICATION_PROFILE_CONTRACT.md), [actual workflow contract](docs/launch/ACTUAL_RECOVERY_WORKFLOWS_CONTRACT.md) and [local audit evidence](docs/audit/local-20261207/audit-ledger.md). Historical implementation descriptions below are not launch claims. L0 remains RED, L1 BLOCKED and L2 EXTERNAL_BLOCKED until their respective evidence and authorization gates are closed.
+## Current Shipping Boundary
 
----
+As of the `launch/v6-hardening` branch:
 
-## 🛠 Tech Stack
+- Deployed profile: `recovery_preview`
+- Provisioned login only
+- Explicit workspace selection
+- Recovery queue and lead/action review
+- Recovery import/replay checks
+- Visits and results surfaces
+- Booking intentionally unavailable as `503 RECOVERY_BOOKING_UNAVAILABLE`
+- Consent omission/default remains pending/unknown
+- Imported consent does not grant outreach permission
+- Worker, Celery Beat and live provider execution are blocked in preview
+- Simulated records and stored amounts are not proof of real attendance or revenue
 
-- **Backend**: FastAPI 0.115+, Python 3.11+, Async SQLAlchemy 2.0+, Alembic 1.13+, Pydantic 2.9+, Uvicorn 0.30+
-- **Database & Cache**: PostgreSQL 16, Redis 7
-- **Task Queue**: Celery 5.4+ with Celery Beat
-- **AI & Integrations**: OpenAI GPT-4o, 360dialog WhatsApp Business API, Razorpay Subscriptions SDK
-- **Frontend**: Next.js 14+ (App Router, TypeScript, Tailwind CSS, Framer Motion)
-- **Monorepo & CI/CD**: TurboRepo, pnpm, Docker, GitHub Actions, Railway, Vercel
+Current gate status remains:
 
----
+- L0: RED until engineering closure evidence is complete
+- L1: BLOCKED until hosted operator/pilot evidence is complete
+- L2: EXTERNAL_BLOCKED until legal, provider, commercial, production-data and production-cutover approvals exist
 
-## 🚀 Quick Start (Local Development)
+Do not treat local test success as public-launch approval.
 
-### 1. Prerequisites
-- [Docker & Docker Compose](https://docs.docker.com/get-docker/)
-- [Node.js 18+ & pnpm](https://pnpm.io/)
-- [Python 3.11+](https://www.python.org/)
+## Repository
 
-### 2. Historical broad development setup
+```bash
+git clone --branch launch/v6-hardening https://github.com/AamirSuhailKhan/WefyLabs.git
+cd WefyLabs
+```
 
-This setup describes the broad development profile, not the deployed Recovery preview. Do not start its worker/provider services for preview verification. The local audit uses isolated synthetic PostgreSQL/Redis and preview startup with live actions and startup DDL/migrations disabled; see the evidence and contracts above.
+## Stack
 
-1. **Clone the repository and set up environment variables**:
-   ```bash
-   git clone https://github.com/leadscore/leadscore-crm.git
-   cd leadscore-crm
-   cp .env.example .env
-   ```
+- Backend: FastAPI, Python 3.11, SQLAlchemy 2, Alembic
+- Database/cache: PostgreSQL 16 with pgvector, Redis 7
+- Frontend: Next.js 15, React 19, TypeScript
+- Background jobs: Celery code exists, but worker/Beat execution is blocked for Recovery preview
+- Deployment template: Render API template in `render.yaml`
+- Frontend deployment: use a verified Next.js hosting target with explicit `NEXT_PUBLIC_API_URL`
 
-2. **Install Node.js dependencies**:
-   ```bash
-   pnpm install
-   ```
-
-3. **Start all backend services (PostgreSQL, Redis, FastAPI, Celery Worker, Celery Beat)**:
-   ```bash
-   docker-compose up --build -d
-   ```
-
-4. **Run Database Migrations**:
-   ```bash
-   cd apps/api
-   poetry run alembic upgrade head
-   ```
-
-5. **Start Frontend & Local Servers**:
-   ```bash
-   pnpm dev
-   ```
-
----
-
-## 🌐 Endpoints & Interactive Docs
-
-Once running, access the services locally:
-
-- **Web Dashboard**: `http://localhost:3000`
-- **FastAPI OpenAPI Swagger Documentation**: `http://localhost:8000/docs`
-- **Health Check Endpoint**: `http://localhost:8000/health`
-
----
-
-## 🧪 Running the Test Suite
-
-The backend suite covers authentication, broker profiles, leads, webhook handling, scoring, follow-ups and billing. A passing result applies only to its recorded source, dependencies, fixtures and command; historical counts are not current verification:
+## Local Backend Checks
 
 ```bash
 cd apps/api
-poetry run pytest -v
+python -m pip install -r requirements.lock.txt -r requirements-test.txt
+python -m pytest -v --tb=short
 ```
 
----
+Use a disposable local PostgreSQL database for migration-from-zero checks. Never run destructive migration checks against production or valuable data.
 
-## 🚀 Production Deployment
+## Local Frontend Checks
 
-### 1. Deploy API (Railway)
-Make sure Railway CLI is installed (`npm i -g @railway/cli`) and run:
 ```bash
-./scripts/deploy-api.sh
+cd apps/web
+npm ci
+npm run test
+npm run typecheck
+npm run build
 ```
 
-### 2. Deploy Web Dashboard (Vercel)
-Make sure Vercel CLI is installed (`npm i -g vercel`) and run:
+Production frontend builds must set:
+
 ```bash
-./scripts/deploy-web.sh
+NEXT_PUBLIC_APPLICATION_PROFILE=recovery_preview
+NEXT_PUBLIC_API_URL=https://YOUR_API_HOST/api/v1
 ```
 
----
+or provide a verified same-origin API rewrite with `BACKEND_INTERNAL_URL`.
 
-## 📄 License
-Commercial / Proprietary — LeadScore Inc. All rights reserved.
+## Deployment Notes
+
+The Render blueprint is a Recovery-preview API template, not release approval.
+
+Required API secrets/config include:
+
+- `ENV=production`
+- `APPLICATION_PROFILE=recovery_preview`
+- `DATABASE_URL`
+- `DATABASE_DIRECT_URL` for release migration flows
+- `REDIS_URL`
+- `SECRET_KEY`
+- `SUPABASE_JWT_SECRET`
+- `CORS_ORIGINS`
+- `FRONTEND_URL`
+
+Startup migrations are disabled. Use the dedicated release migration runner against an authorised disposable or approved target:
+
+```bash
+cd apps/api
+python scripts/release_migration.py --dry-run
+```
+
+Run real migrations only after target identity, disposability/approval and rollback are verified.
+
+## Do Not Enable Without Separate Approval
+
+- public registration
+- OAuth in deployed Recovery preview
+- live WhatsApp/SMS/email sending
+- Celery workers and Beat
+- booking creation
+- billing/payment flows
+- production customer data migration
+- provider webhooks/callbacks
+- claims of realised revenue or verified attendance
+
+## Evidence
+
+Use the launch and audit evidence under:
+
+- `docs/launch/`
+- `docs/audit/`
+- `docs/neon/` if present
+
+Historical reports are useful evidence, but they are not proof for a later commit unless the same checks are rerun or authenticated for that exact source state.
+
+## License
+
+Commercial / Proprietary. All rights reserved.

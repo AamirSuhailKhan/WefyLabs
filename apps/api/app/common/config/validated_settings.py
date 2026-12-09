@@ -305,6 +305,10 @@ class EnterpriseSettings(BaseSettings):
     # Supabase Auth
     SUPABASE_URL: str = "https://placeholder.supabase.co"
     SUPABASE_JWT_SECRET: str = DEFAULT_SUPABASE_SECRET
+    JWT_ACCEPTED_ALGORITHMS: Optional[str] = None
+    JWT_ALGORITHM: Optional[str] = None
+    JWT_AUDIENCE: Optional[str] = None
+    JWT_ISSUER: Optional[str] = None
 
     # Google OAuth 2.0
     GOOGLE_CLIENT_ID: Optional[str] = None

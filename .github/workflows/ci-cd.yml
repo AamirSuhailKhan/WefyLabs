@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [ main, staging, launch/v6-hardening ]
 
+permissions:
+  contents: read
+
 jobs:
   devsecops-pipeline:
     name: Security Scan, Test, Build & Smoke
@@ -48,19 +51,47 @@ jobs:
       # Test the same locked runtime graph used by the production image.
       - name: Install locked runtime and verification dependencies
         run: |
+          set -euo pipefail
+          python -m pip install --upgrade pip
           python -m pip install -r apps/api/requirements.lock.txt -r apps/api/requirements-test.txt
           python -m pip check
           python -m venv .audit-tools
           .audit-tools/bin/python -m pip install bandit==1.9.4 safety
 
-      # ── Phase 0 P0.6: Bandit findings FAIL the pipeline (no '|| true').
       - name: DevSecOps Code Security Audit (Bandit)
         run: |
+          set -euo pipefail
           .audit-tools/bin/bandit -r apps/api/app -ll -ii -x apps/api/app/tests,apps/api/tests
 
       - name: Dependency Vulnerability Audit (Safety)
         run: |
+          set +e
           .audit-tools/bin/safety check -r apps/api/requirements.lock.txt --short-output
+          SAFETY_EXIT=$?
+          .audit-tools/bin/safety check -r apps/api/requirements.lock.txt --json > safety-report.json
+          JSON_EXIT=$?
+          set -e
+
+          if [ "$JSON_EXIT" -ne 0 ]; then
+            echo "Safety JSON report generation failed with exit code $JSON_EXIT"
+            exit "$JSON_EXIT"
+          fi
+
+          if [ "$SAFETY_EXIT" -ne 0 ]; then
+            echo "Dependency vulnerabilities detected by Safety. Failing CI."
+            exit "$SAFETY_EXIT"
+          fi
+
+          echo "Safety dependency audit passed."
+
+      - name: Upload Safety Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: safety-report
+          path: safety-report.json
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Execute Enterprise Automated Test Suite
         working-directory: apps/api
@@ -71,6 +102,7 @@ jobs:
           SECRET_KEY: test_super_secret_jwt_key_ci_environment_32chars
           SUPABASE_JWT_SECRET: supabase_jwt_secret_test_placeholder_for_ci_only
         run: |
+          set -euo pipefail
           python -m pytest -v --tb=short
 
       - name: Set up Docker Buildx
@@ -85,10 +117,6 @@ jobs:
           tags: wefylabs/api:${{ github.sha }}
           load: true
 
-      # ── Phase 0 P0.6: REAL smoke test. The previous step only echoed
-      # "Health smoke tests passed successfully." without launching anything.
-      # Here the production image is started with real PostgreSQL + Redis and
-      # the readiness endpoint must report all dependencies healthy.
       - name: Real Health & Readiness Smoke Test
         run: |
           set -euo pipefail
@@ -103,11 +131,13 @@ jobs:
             sleep 2
           done
           docker exec smoke-pg pg_isready -U postgres -d leadscore
+
           # Ephemeral CI keys are generated here, masked and never provider keys.
           SMOKE_SECRET=$(openssl rand -hex 48)
           SMOKE_JWT=$(openssl rand -hex 48)
           echo "::add-mask::$SMOKE_SECRET"
           echo "::add-mask::$SMOKE_JWT"
+
           # Only this fresh, runner-owned database is migrated. Normal API startup
           # keeps its read-only schema-head check and never performs startup DDL.
           docker run --rm --name smoke-migrate --network smoke-net --entrypoint python \
@@ -136,7 +166,7 @@ jobs:
             HTTP=$(curl --max-time 5 -s -o readiness.json -w "%{http_code}" http://127.0.0.1:8000/health/readiness || true)
             if [ "$HTTP" = "200" ]; then READY=1; break; fi
             if [ "$HTTP" = "503" ]; then
-              echo "Readiness returned 503 — dependencies not healthy:"
+              echo "Readiness returned 503:"
               cat readiness.json || true
             fi
             sleep 2
@@ -144,7 +174,7 @@ jobs:
 
           if [ "$READY" != "1" ]; then
             echo "━━ FAIL: API never became ready ━━"
-            docker logs smoke-api --tail 80 || true
+            docker logs smoke-api --tail 120 || true
             exit 1
           fi
 
@@ -157,7 +187,21 @@ jobs:
         if: failure()
         run: |
           docker logs smoke-api > api-smoke-logs.txt 2>&1 || true
-          echo "API smoke logs saved."
+          docker logs smoke-pg > pg-smoke-logs.txt 2>&1 || true
+          docker logs smoke-redis > redis-smoke-logs.txt 2>&1 || true
+
+      - name: Upload Smoke Artifacts on Failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-failure-logs
+          path: |
+            api-smoke-logs.txt
+            pg-smoke-logs.txt
+            redis-smoke-logs.txt
+            readiness.json
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Clean up runner-owned smoke services
         if: always()
