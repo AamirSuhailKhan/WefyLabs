@@ -24,6 +24,26 @@ _redis_unavailable = False
 _last_redis_warning_at = 0.0
 _REDIS_WARNING_INTERVAL_SECONDS = 60.0
 
+_ATOMIC_INCREMENT_WITH_EXPIRY = """
+local count = redis.call('INCR', KEYS[1])
+if count == 1 then
+    redis.call('EXPIRE', KEYS[1], ARGV[1])
+end
+return count
+"""
+
+
+def _increment_with_expiry(redis_client, key: str, window_seconds: int) -> int:
+    """Atomically increment a fixed-window counter and set its first expiry."""
+    return int(
+        redis_client.eval(
+            _ATOMIC_INCREMENT_WITH_EXPIRY,
+            1,
+            key,
+            int(window_seconds),
+        )
+    )
+
 
 def _warn_redis_fallback(message: str, exc: Exception | None = None, prefix: str | None = None) -> None:
     """Throttle Redis outage warnings so auth routes do not flood logs or leak credentials."""
@@ -122,10 +142,7 @@ def check_rate_limit(
 
     if r is not None:
         try:
-            pipeline = r.pipeline()
-            pipeline.incr(key)
-            pipeline.expire(key, window_seconds)
-            count = pipeline.execute()[0]
+            count = _increment_with_expiry(r, key, window_seconds)
             return count <= limit
         except Exception as exc:
             global _redis_unavailable
@@ -185,10 +202,7 @@ def check_tiered_rate_limit(
     r = _get_redis()
     if r is not None:
         try:
-            pipeline = r.pipeline()
-            pipeline.incr(key)
-            pipeline.expire(key, window)
-            count = pipeline.execute()[0]
+            count = _increment_with_expiry(r, key, window)
             return count <= limit, count, limit
         except Exception as exc:
             global _redis_unavailable

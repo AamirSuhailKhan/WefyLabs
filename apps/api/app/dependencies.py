@@ -23,15 +23,16 @@ optional_security = HTTPBearer(auto_error=False)
 def _configured_jwt_algorithms() -> list[str]:
     """Return the explicitly accepted JWT algorithms.
 
-    Production should use a single configured algorithm. Tests/local defaults remain
-    HS256 to preserve the repository's current token issuer, which signs HS256.
+    The current verifier uses a shared HMAC secret and therefore supports HS256
+    only. RS256 must not be accepted until a separate public-key or JWKS
+    verification path is implemented and tested.
     """
     raw = getattr(settings, "JWT_ACCEPTED_ALGORITHMS", None) or getattr(settings, "JWT_ALGORITHM", None) or "HS256"
     if isinstance(raw, str):
         algs = [part.strip() for part in raw.split(",") if part.strip()]
     else:
         algs = [str(part).strip() for part in raw if str(part).strip()]
-    allowed = {"HS256", "RS256"}
+    allowed = {"HS256"}
     if not algs or any(alg not in allowed for alg in algs):
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,

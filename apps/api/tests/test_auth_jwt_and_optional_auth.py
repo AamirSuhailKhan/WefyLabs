@@ -104,3 +104,54 @@ async def test_audience_is_verified_when_configured(monkeypatch, db: AsyncSessio
         await get_current_broker(credentials=creds, db=db)
 
     assert exc.value.status_code == 401
+
+
+def test_configured_jwt_algorithms_accepts_hs256(monkeypatch):
+    from app import dependencies
+
+    monkeypatch.setattr(dependencies.settings, "ENV", "production")
+    monkeypatch.setattr(
+        dependencies.settings,
+        "JWT_ACCEPTED_ALGORITHMS",
+        "HS256",
+        raising=False,
+    )
+
+    assert dependencies._configured_jwt_algorithms() == ["HS256"]
+
+
+def test_configured_jwt_algorithms_rejects_rs256_without_public_key_verifier(
+    monkeypatch,
+):
+    from app import dependencies
+
+    monkeypatch.setattr(dependencies.settings, "ENV", "production")
+    monkeypatch.setattr(
+        dependencies.settings,
+        "JWT_ACCEPTED_ALGORITHMS",
+        "RS256",
+        raising=False,
+    )
+
+    with pytest.raises(HTTPException) as exc_info:
+        dependencies._configured_jwt_algorithms()
+
+    assert exc_info.value.status_code == 500
+    assert "algorithm" in str(exc_info.value.detail).lower()
+
+
+def test_deployed_environment_rejects_multiple_jwt_algorithms(monkeypatch):
+    from app import dependencies
+
+    monkeypatch.setattr(dependencies.settings, "ENV", "staging")
+    monkeypatch.setattr(
+        dependencies.settings,
+        "JWT_ACCEPTED_ALGORITHMS",
+        "HS256,RS256",
+        raising=False,
+    )
+
+    with pytest.raises(HTTPException) as exc_info:
+        dependencies._configured_jwt_algorithms()
+
+    assert exc_info.value.status_code == 500

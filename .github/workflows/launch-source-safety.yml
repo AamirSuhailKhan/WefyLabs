@@ -2,9 +2,9 @@ name: Launch source safety
 
 on:
   push:
-    branches: [ main, staging, launch/v6-hardening ]
+    branches: [ main, staging, launch/v6-hardening, audit/v7-neon-fullstack-20261209 ]
   pull_request:
-    branches: [ main, staging, launch/v6-hardening ]
+    branches: [ main, staging, launch/v6-hardening, audit/v7-neon-fullstack-20261209 ]
   workflow_dispatch:
 
 permissions:
