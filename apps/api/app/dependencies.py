@@ -27,23 +27,48 @@ def _configured_jwt_algorithms() -> list[str]:
     only. RS256 must not be accepted until a separate public-key or JWKS
     verification path is implemented and tested.
     """
-    raw = getattr(settings, "JWT_ACCEPTED_ALGORITHMS", None) or getattr(settings, "JWT_ALGORITHM", None) or "HS256"
+    raw = (
+        getattr(settings, "JWT_ACCEPTED_ALGORITHMS", None)
+        or getattr(settings, "JWT_ALGORITHM", None)
+        or "HS256"
+    )
+
     if isinstance(raw, str):
-        algs = [part.strip() for part in raw.split(",") if part.strip()]
+        algorithms = [
+            algorithm.strip().upper()
+            for algorithm in raw.split(",")
+            if algorithm.strip()
+        ]
     else:
-        algs = [str(part).strip() for part in raw if str(part).strip()]
-    allowed = {"HS256"}
-    if not algs or any(alg not in allowed for alg in algs):
+        algorithms = [
+            str(algorithm).strip().upper()
+            for algorithm in raw
+            if str(algorithm).strip()
+        ]
+
+    allowed_algorithms = {"HS256"}
+
+    if not algorithms or any(
+        algorithm not in allowed_algorithms for algorithm in algorithms
+    ):
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail="Authentication token algorithm is not safely configured.",
+            detail=(
+                "Authentication token algorithm is not safely configured. "
+                "The current verifier supports HS256 only."
+            ),
         )
-    if settings.ENV in ("production", "prod", "staging") and len(algs) != 1:
+
+    if settings.ENV in ("production", "prod", "staging") and len(algorithms) != 1:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail="Deployed environments must configure exactly one JWT algorithm.",
+            detail=(
+                "Deployed environments must configure exactly one JWT "
+                "verification algorithm."
+            ),
         )
-    return algs
+
+    return algorithms
 
 
 def _jwt_decode_options() -> dict:
