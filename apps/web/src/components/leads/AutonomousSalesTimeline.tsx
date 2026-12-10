@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { type JSX, useState, useEffect, useCallback } from 'react';
 import {
   Activity,
   Zap,

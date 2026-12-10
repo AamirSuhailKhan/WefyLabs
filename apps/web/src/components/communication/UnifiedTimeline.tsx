@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { type JSX, useState } from 'react';
 import { MessageSquare, Mail, PhoneCall, FileText, Send, User, Paperclip, Play } from 'lucide-react';
 
 /**
