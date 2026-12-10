@@ -35,6 +35,9 @@ return count
 
 def _increment_with_expiry(redis_client, key: str, window_seconds: int) -> int:
     """Atomically increment a fixed-window counter and set its first expiry."""
+    if window_seconds <= 0:
+        raise ValueError("window_seconds must be greater than zero")
+
     return int(
         redis_client.eval(
             _ATOMIC_INCREMENT_WITH_EXPIRY,
@@ -226,32 +229,59 @@ def check_tiered_rate_limit(
 
 
 def enforce_rate_limit(tier: RateLimitTier):
-    """FastAPI dependency factory enforcing tiered rate limits."""
+    """Create a pre-authentication IP rate-limit dependency.
+
+    This dependency deliberately does not trust
+    X-WefyLabs-Organization-Id. That header is a workspace selector, not
+    proof of membership.
+
+    Authenticated tenant limits must be applied separately after the server has
+    resolved a validated TenantContext.
+    """
+
     async def dependency(request: Request):
         from app.config import settings
 
         if settings.ENV in ("testing", "test"):
             return
 
-        client_ip = request.client.host if request.client else "127.0.0.1"
-        tenant_header = request.headers.get("X-WefyLabs-Organization-Id")
+        client_ip = (
+            request.client.host
+            if request.client and request.client.host
+            else "unknown"
+        )
+
         allowed, count, limit = check_tiered_rate_limit(
             tier=tier,
             identifier=client_ip,
-            tenant_id=tenant_header
+            tenant_id=None,
         )
-        if not allowed:
-            from app.infrastructure.security.secops import record_security_event, SecurityEventType
-            record_security_event(
-                SecurityEventType.RATE_LIMIT,
-                tenant_id=tenant_header,
-                ip=client_ip,
-                details=f"Rate limit exceeded on {tier.value} tier ({count}/{limit})"
-            )
-            raise HTTPException(
-                status_code=status.HTTP_429_TOO_MANY_REQUESTS,
-                detail=f"Rate limit exceeded for tier '{tier.value}'. Maximum {limit} requests per minute.",
-                headers={"Retry-After": "60"}
-            )
+
+        if allowed:
+            return
+
+        from app.infrastructure.security.secops import (
+            SecurityEventType,
+            record_security_event,
+        )
+
+        record_security_event(
+            SecurityEventType.RATE_LIMIT,
+            tenant_id=None,
+            ip=client_ip,
+            details=(
+                f"Global IP rate limit exceeded on {tier.value} tier "
+                f"({count}/{limit})"
+            ),
+        )
+
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail=(
+                f"Rate limit exceeded for tier '{tier.value}'. "
+                f"Maximum {limit} requests per minute."
+            ),
+            headers={"Retry-After": "60"},
+        )
 
     return dependency

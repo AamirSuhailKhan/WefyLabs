@@ -135,9 +135,14 @@ class TestRedisBackedRateLimiter:
         mock_pipeline.expire = MagicMock(return_value=mock_pipeline)
         mock_pipeline.execute = pipeline_execute
 
+        def eval_script(_script, _numkeys, key, _window):
+            counters[key] = counters.get(key, 0) + 1
+            return counters[key]
+
         mock_redis = MagicMock()
         mock_redis.ping = MagicMock(return_value=True)
         mock_redis.pipeline = MagicMock(return_value=mock_pipeline)
+        mock_redis.eval = MagicMock(side_effect=eval_script)
         mock_redis.get = MagicMock(return_value=None)
 
         return mock_redis, counters
@@ -175,6 +180,7 @@ class TestRedisBackedRateLimiter:
         mock_pipeline.expire = MagicMock(return_value=mock_pipeline)
         mock_pipeline.execute = MagicMock(side_effect=Exception("Redis connection lost"))
         mock_redis.pipeline = MagicMock(return_value=mock_pipeline)
+        mock_redis.eval = MagicMock(side_effect=Exception("Redis connection lost"))
         mod._redis_client = mock_redis
         mod._redis_unavailable = False
 
