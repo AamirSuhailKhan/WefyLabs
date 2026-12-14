@@ -264,13 +264,19 @@ async def get_deal(
         total_invoiced = first_split.get("total_invoiced_amount", float(c.gross_commission) + float(vat_amount))
         statutory_disclaimer = first_split.get("statutory_disclaimer")
         provenance = "MANUAL_UNVERIFIED"
-        if first_split.get("settlement_provenance"):
-            provenance = first_split["settlement_provenance"]
-        elif c.payment_mode:
-            if "[" in c.payment_mode and "]" in c.payment_mode:
-                provenance = c.payment_mode.split("[")[1].split("]")[0]
-            elif "CONFIRMED" in c.payment_mode or "GATEWAY" in c.payment_mode or "WEBHOOK" in c.payment_mode:
-                provenance = "PROVIDER_CONFIRMED"
+        # Payment mode and client allocation metadata are not confirmation evidence.
+        if c.status == "PAID" and c.payment_reference:
+            receipts = [event for event in deal.commercial_audit
+                        if event.organization_id == deal.organization_id
+                        and event.resource_id == str(c.id)
+                        and event.event_type == "commission.settled"]
+            if receipts:
+                state = max(receipts, key=lambda event: event.created_at).new_state or {}
+                if (state.get("payment_reference") == c.payment_reference
+                        and state.get("status") == "PAID"
+                        and state.get("provenance") == "MANUAL_REVIEWED"
+                        and state.get("reviewed_by_id")):
+                    provenance = "MANUAL_REVIEWED"
 
         comm_data = {
             "id": str(c.id),
@@ -278,8 +284,8 @@ async def get_deal(
             "currency": c.currency,
             "commission_percentage": float(c.commission_percentage),
             "gross_commission": float(c.gross_commission),
-            "tax_deducted": float(c.tax_deducted) if c.tax_deducted else None,
-            "net_commission": float(c.net_commission) if c.net_commission else None,
+            "tax_deducted": float(c.tax_deducted) if c.tax_deducted is not None else None,
+            "net_commission": float(c.net_commission) if c.net_commission is not None else None,
             "tax_rule_id": tax_rule_id,
             "split_basis": split_basis,
             "vat_amount": vat_amount,
@@ -583,7 +589,7 @@ async def record_commission(
             "commission_id": str(comm.id),
             "gross_commission": float(comm.gross_commission),
             "tax_deducted": float(comm.tax_deducted) if comm.tax_deducted else 0.0,
-            "net_commission": float(comm.net_commission) if comm.net_commission else None,
+            "net_commission": float(comm.net_commission) if comm.net_commission is not None else None,
             "commission_splits": comm.commission_splits
         }
     except DealServiceError as e:
@@ -608,7 +614,8 @@ async def settle_commission(
             settled_amount=payload.settled_amount,
             payment_reference=payload.payment_reference,
             payment_mode=payload.payment_mode,
-            provenance=payload.provenance or "MANUAL_UNVERIFIED",
+            provenance=(payload.provenance or "MANUAL_UNVERIFIED")
+            if "provenance" in payload.model_fields_set else None,
             currency=payload.currency,
             settled_at=payload.settled_at,
             notes=payload.notes,
@@ -620,7 +627,7 @@ async def settle_commission(
             "commission_id": str(comm.id),
             "deal_id": deal_id,
             "commission_status": comm.status,
-            "settled_amount": float(comm.net_commission) if comm.net_commission else float(comm.gross_commission),
+            "settled_amount": float(comm.net_commission) if comm.net_commission is not None else float(comm.gross_commission),
             "payment_reference": comm.payment_reference,
             "payment_mode": comm.payment_mode,
             "provenance": getattr(comm, "_provenance", "MANUAL_UNVERIFIED"),

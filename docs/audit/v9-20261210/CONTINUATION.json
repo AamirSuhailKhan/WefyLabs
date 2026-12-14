@@ -1,0 +1,25 @@
+{
+  "client_date": "2026-12-10",
+  "stage": "LOCAL_PREPARATION_VERIFIED_WITH_LIMITS; HOSTED_NEON_ACCESS_BLOCKED",
+  "command_session": null,
+  "source_head": "d264e9bfa9c8a7fa3c8e50bf3e20d9b66ddae5e7",
+  "source_sha256": "37be10ccc7c52198df377ca44004acf6587b0d20b6bb048fc7cae4bb8116f53f",
+  "current_command": "No running task command; final source/cleanup evidence in closure.json",
+  "evidence": "backend-full-20261210.json",
+  "do_not_edit_application_or_tests_until_full_run_finishes": false,
+  "resolved_defect": "V9-NEON-001 locally verified; full backend FAILS unrelated V9-TEST-001 role fixture",
+  "next_steps": [
+    "Read EXECUTION_LEDGER.md and authenticate current source before resuming",
+    "Obtain authorized administrator secure disposable-Neon config/identity/usage-limit paths; never credentials in chat",
+    "Keep general audit deferred unless hosted prerequisite is verified or a separate local-only audit is authorized",
+    "Do not repeat completed local checks without source changes or a specific unresolved concern"
+  ],
+  "user_direction": "Continue Neon preparation; hosted access pending",
+  "source_unchanged": true,
+  "open_items": [
+    "HOSTED_NEON_ACCESS_BLOCKED",
+    "V9-TEST-001 financial role/test mismatch",
+    "V9-OBS-001 SQLite thread/loop cleanup observation",
+    "483 structural / 543 DB-only defaults / 23 textual-default contract reviews"
+  ]
+}

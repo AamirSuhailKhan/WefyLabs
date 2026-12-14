@@ -30,7 +30,6 @@ from app.common.middleware.correlation import CorrelationMiddleware
 from app.infrastructure.security.security_headers import SecurityHeadersMiddleware
 from app.infrastructure.monitoring.observability import ObservabilityTracingMiddleware, metrics_registry
 from app.infrastructure.middleware.request_tracing import RequestTracingMiddleware
-from app.infrastructure.middleware.idempotency import IdempotencyMiddleware
 from fastapi.responses import PlainTextResponse
 
 # ─── Domain Event Subscribers ─────────────────────────────────────────────────
@@ -217,7 +216,6 @@ app.add_middleware(CorrelationMiddleware)
 app.add_middleware(SecurityHeadersMiddleware)
 app.add_middleware(ObservabilityTracingMiddleware)
 app.add_middleware(RequestTracingMiddleware)
-app.add_middleware(IdempotencyMiddleware)
 
 # Configure CORS
 app.add_middleware(

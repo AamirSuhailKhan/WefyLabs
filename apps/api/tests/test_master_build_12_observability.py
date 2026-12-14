@@ -39,7 +39,7 @@ from app.modules.observability.health_aggregator import (
 )
 from app.modules.observability.benchmark import BenchmarkEngine, ChaosEngine
 from app.modules.logging.json_logger import (
-    set_trace_context, get_trace_context, configure_structured_logging, JSONFormatter
+    set_trace_context, get_trace_context, configure_structured_logging, JSONFormatter, trace_context_var
 )
 from app.modules.tracing.tracer import Tracer, Span, generate_trace_id, generate_span_id
 from app.modules.metrics.prometheus_collector import PrometheusMetricsCollector
@@ -49,6 +49,16 @@ from app.modules.reliability.circuit_breaker import CircuitBreaker, CircuitBreak
 # =============================================================================
 # MB12-OBS: Structured Logging
 # =============================================================================
+
+@pytest.fixture(autouse=True)
+def isolate_synthetic_trace_context():
+    """Do not attribute subsequent tests' HTTP requests to a synthetic workspace."""
+    token = trace_context_var.set(get_trace_context().copy())
+    try:
+        yield
+    finally:
+        trace_context_var.reset(token)
+
 
 class TestStructuredLogging:
     """MB12-OBS-001 through MB12-OBS-008"""

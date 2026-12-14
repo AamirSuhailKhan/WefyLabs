@@ -19,6 +19,7 @@ from __future__ import annotations
 import logging
 from dataclasses import dataclass
 from typing import List, Optional, Dict, Tuple
+from uuid import UUID
 
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, and_
@@ -58,7 +59,7 @@ class RegionalPipelineService:
 
     def __init__(self, db: AsyncSession):
         self._db = db
-        self._stage_cache: Dict[str, List[PipelineStageInfo]] = {}
+        self._stage_cache: Dict[Tuple[str, str, Optional[str]], List[PipelineStageInfo]] = {}
 
     async def get_default_pipeline(
         self,
@@ -67,11 +68,13 @@ class RegionalPipelineService:
     ) -> Optional[str]:
         """Return the default pipeline ID for a market/org."""
         from app.models.global_models import RegionalPipeline
+        # Current pipelines require organization ownership; no public templates exist.
+        if not organization_id:
+            return None
         conditions = [RegionalPipeline.is_default == True, RegionalPipeline.is_active == True]
-        if organization_id:
-            conditions.append(RegionalPipeline.organization_id == organization_id)
+        conditions.append(RegionalPipeline.organization_id == UUID(str(organization_id)))
         if market_id:
-            conditions.append(RegionalPipeline.market_id == market_id)
+            conditions.append(RegionalPipeline.market_id == UUID(str(market_id)))
 
         stmt = select(RegionalPipeline).where(and_(*conditions)).limit(1)
         result = await self._db.execute(stmt)
@@ -88,6 +91,8 @@ class RegionalPipelineService:
         Return all stages for a pipeline, ordered by sort_order.
         Falls back to default pipeline for market/org if pipeline_id not given.
         """
+        if not organization_id:
+            return []
         if not pipeline_id:
             pipeline_id = await self.get_default_pipeline(market_id, organization_id)
 
@@ -95,33 +100,38 @@ class RegionalPipelineService:
             logger.warning(f"[PipelineService] No pipeline found for market={market_id} org={organization_id}. Returning empty.")
             return []
 
-        # Check cache
-        if pipeline_id in self._stage_cache:
-            return self._stage_cache[pipeline_id]
+        cache_key = (str(pipeline_id), str(organization_id), str(market_id) if market_id else None)
+        if cache_key in self._stage_cache:
+            return self._stage_cache[cache_key]
 
-        from app.models.global_models import RegionalPipelineStage
+        from app.models.global_models import RegionalPipeline, RegionalPipelineStage
         stmt = (
             select(RegionalPipelineStage)
-            .where(RegionalPipelineStage.pipeline_id == pipeline_id)
-            .order_by(RegionalPipelineStage.sort_order)
+            .join(RegionalPipeline, RegionalPipeline.id == RegionalPipelineStage.pipeline_id)
+            .where(RegionalPipelineStage.pipeline_id == UUID(str(pipeline_id)),
+                   RegionalPipeline.organization_id == UUID(str(organization_id)),
+                   RegionalPipeline.is_active.is_(True))
+            .order_by(RegionalPipelineStage.order_index)
         )
+        if market_id:
+            stmt = stmt.where(RegionalPipeline.market_id == UUID(str(market_id)))
         result = await self._db.execute(stmt)
         rows = result.scalars().all()
 
         stages = [
             PipelineStageInfo(
                 stage_key=row.stage_key,
-                label=row.label,
-                sort_order=row.sort_order,
-                is_terminal=row.is_terminal,
-                is_won=row.is_won,
-                allowed_next_stages=row.allowed_next_stages or [],
+                label=row.stage_label,
+                sort_order=row.order_index,
+                is_terminal=row.is_terminal or row.is_won or row.stage_type in {"closed_won", "closed_lost"},
+                is_won=row.is_won or row.stage_type == "closed_won",
+                allowed_next_stages=list(row.allowed_next_stage_keys or []),
                 pipeline_id=str(row.pipeline_id),
             )
             for row in rows
         ]
 
-        self._stage_cache[pipeline_id] = stages
+        self._stage_cache[cache_key] = stages
         return stages
 
     async def validate_transition(
@@ -242,13 +252,20 @@ class RegionalPipelineService:
         stages = await self.get_pipeline_stages(pipeline_id, market_id, organization_id)
         return stages[0].stage_key if stages else None
 
-    async def seed_default_pipelines(self):
+    async def seed_default_pipelines(self, organization_id: Optional[str] = None):
         """
         Seed built-in market pipelines for India and UAE.
-        Called during market activation.
+        Called during market activation for an explicitly bound organization.
+        Only existing enabled market configurations are eligible; this does not
+        enable a country, market, provider or release gate.
         """
-        from app.models.global_models import RegionalPipeline, RegionalPipelineStage, Market
-        from sqlalchemy import select as sa_select
+        from app.models.global_models import (
+            Country, Market, MarketConfiguration, RegionalPipeline, RegionalPipelineStage,
+        )
+
+        if not organization_id:
+            raise ValueError("Pipeline seeding requires organization_id")
+        org_uuid = UUID(str(organization_id))
 
         india_stages = [
             {"stage_key": "new",          "label": "New",          "sort_order": 0, "is_terminal": False, "is_won": False, "allowed_next_stages": ["qualified", "disqualified"]},
@@ -278,14 +295,31 @@ class RegionalPipelineService:
         ]
 
         for country_iso, pipeline_name, slug, stage_defs in market_pipeline_map:
-            # Find the first active market for this country
+            # Templates are tenant-owned, never implicitly shared across tenants.
             market_stmt = (
-                sa_select(Market)
-                .join(sa_select(Market).where(Market.is_enabled == True))
+                select(Market)
+                .join(Country, Country.id == Market.country_id)
+                .join(MarketConfiguration, MarketConfiguration.market_id == Market.id)
+                .where(Country.iso_alpha2 == country_iso, Country.is_enabled.is_(True),
+                       Market.is_enabled.is_(True), MarketConfiguration.is_enabled.is_(True),
+                       MarketConfiguration.organization_id == org_uuid)
+                .order_by(Market.id)
                 .limit(1)
             )
-            # Skip seeding if market not found (will be seeded after market activation)
+            market = (await self._db.execute(market_stmt)).scalar_one_or_none()
+            if market is None:
+                continue
+            existing = await self._db.scalar(select(RegionalPipeline.id).where(
+                RegionalPipeline.organization_id == org_uuid,
+                RegionalPipeline.market_id == market.id,
+                RegionalPipeline.slug == slug,
+            ).limit(1))
+            if existing is not None:
+                continue
             pipeline = RegionalPipeline(
+                organization_id=org_uuid,
+                market_id=market.id,
+                country_id=market.country_id,
                 name=pipeline_name,
                 slug=slug,
                 is_default=True,
@@ -297,8 +331,14 @@ class RegionalPipelineService:
             for sd in stage_defs:
                 self._db.add(RegionalPipelineStage(
                     pipeline_id=pipeline.id,
-                    **sd,
+                    stage_key=sd["stage_key"],
+                    stage_label=sd["label"],
+                    order_index=sd["sort_order"],
+                    allowed_next_stage_keys=sd["allowed_next_stages"],
+                    is_terminal=sd["is_terminal"],
+                    is_won=sd["is_won"],
+                    stage_type="closed_won" if sd["is_won"] else "closed_lost" if sd["is_terminal"] else "open",
                 ))
 
         await self._db.flush()
-        logger.info("[PipelineService] Default India + UAE pipelines seeded.")
+        logger.info("[PipelineService] Eligible tenant market pipeline templates seeded.")

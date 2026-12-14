@@ -1,0 +1,18 @@
+{
+  "source": {
+    "commit_sha": "d264e9bfa9c8a7fa3c8e50bf3e20d9b66ddae5e7",
+    "source_sha256": "37be10ccc7c52198df377ca44004acf6587b0d20b6bb048fc7cae4bb8116f53f",
+    "run_at_utc": "2026-12-10T09:41:40.113047+00:00"
+  },
+  "task_code_manifest": {
+    "apps/api/app/common/config/validated_settings.py": "22c541d8f3e5a4f696a3bd7c5face02f3d3fcf8a902b9fe0a77c278b8c892ad8",
+    "apps/api/tests/test_neon_endpoint_boundaries.py": "18943b04e3f670e94db29b37ba2ea94c643245b4a00947179c6212c1378de71b",
+    "scripts/audit/v9_neon_runtime.py": "3ed138e1fd5dab74aa99a7eb80d834ec314898fb03044f40e796531f70c7f68f"
+  },
+  "changed_preexisting_paths": [
+    "apps/api/app/common/config/validated_settings.py"
+  ],
+  "missing_preexisting_paths": [],
+  "preservation_verified": true,
+  "full_backend_result": "FAIL (one financial role fixture); focused Neon checks pass; hosted blocked"
+}

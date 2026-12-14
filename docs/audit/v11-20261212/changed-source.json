@@ -1,0 +1,16 @@
+{
+  "apps/api/app/common/redis/distributed_lock.py": "233be5a65a88672bd86e548b486392c452ba862ccf27a3ebee74ecbe948b9a93",
+  "apps/api/app/modules/deals/controller/deal_controller.py": "7d4183d3c4e25029a1b8058cb16d38ad379746225e30c8a5feeb0e6ecbf312cb",
+  "apps/api/app/modules/deals/services/deal_service.py": "803fd5cadd83bad5c8ea69604a7580d025a5ff5af65b2b06a9fc50a10dbf8c1c",
+  "apps/api/tests/test_master_build_12_observability.py": "731fe9f9c31b024e9089998f925ffa05b3a26f79c85a7e1c2d32f2d2d0f2bca4",
+  "apps/api/tests/test_part18_deal_lifecycle.py": "d6c4a5266afe47f400b1bbe1f364739e0790a82edd01f8dc323d87f649284f6f",
+  "apps/api/tests/test_part18_security_isolation.py": "e08e5b76c84520e55ce95002ab5ae5edd95c0e5a50e2188f3443b1b0970e157b",
+  "apps/api/tests/test_phase9_3_financial_integrity.py": "d5fc9db48f5c799a22a579bc417e8f3d80c6de805880476dd3bb5bf9a2babd83",
+  "apps/api/tests/test_sprint1f_production_activation.py": "0dad7b0bdfbe78eccc716ce1e2e25354ed1a4b07c32247a53cc1c0d77cf75f08",
+  "scripts/audit/v11_replay_cost.py": "faeac62fa5f27e980834771e981ffca659715662a56043f6fa677735f09a56bc",
+  "scripts/audit/v11_restore_check.py": "7a78a4c31e4065d38c4a4bad5b17ecef3a1c29347cd020ab3d60caf160423159",
+  "scripts/audit/v11_sqlite_check.py": "8a9f777e92d1cc1ad815ec66eec9877b30d854df72d028fe0ea3547b10b11d53",
+  "scripts/research/v6_runtime/run_container_checks.py": "699d8bf1b80b98bacc18bc6b2db41966ffa928c2fbf8d82f6e901e3c96d02318",
+  "tests/audit/test_v11_redis.py": "ca464dc313f065aae81cc4beb44c84cbed64d11f754a49a54247d640a405439c",
+  "tests/audit/test_v11_settlement_postgres.py": "948a362b3823f24b5ee68aa910b5ee23f08c4e5434c50b14d71e33bddec23c29"
+}

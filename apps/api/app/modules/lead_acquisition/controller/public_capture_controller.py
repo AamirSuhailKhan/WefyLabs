@@ -151,7 +151,7 @@ async def public_capture_lead(
     # 4. Contact validation
     if not payload.validate_contact_present():
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail="At least one of phone or email is required."
         )
 
@@ -254,7 +254,7 @@ async def public_capture_lead_from_conversation(
 
     if not (payload.phone or payload.email):
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail="At least one of phone or email is required."
         )
 

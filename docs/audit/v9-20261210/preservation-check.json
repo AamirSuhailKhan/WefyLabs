@@ -1,0 +1,8 @@
+{
+  "preserved_file_count": 6135,
+  "changed_existing_paths": [
+    "apps/api/app/common/config/validated_settings.py"
+  ],
+  "missing_existing_paths": [],
+  "only_expected_normalizer_edit": true
+}

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="2" time="29.323" timestamp="2026-12-12T21:35:16.101414+05:30" hostname="LAPTOP-MCIDT71B"><testcase classname="tests.test_phase9_3_financial_integrity" name="test_phase9_3_unverified_manual_settlement_and_provenance_separation[Agent uploaded deposit slip screenshot]" time="8.443" /><testcase classname="tests.test_phase9_3_financial_integrity" name="test_phase9_3_unverified_manual_settlement_and_provenance_separation[Verified against direct bank credit statement]" time="6.108"><failure message="AssertionError: assert 'PAID' == 'RECORDED_UNVERIFIED'&#10;  &#10;  - RECORDED_UNVERIFIED&#10;  + PAID">..\..\..\..\OneDrive\Desktop\crm real state\apps\api\tests\test_phase9_3_financial_integrity.py:647: in test_phase9_3_unverified_manual_settlement_and_provenance_separation
+    assert settle_data["commission_status"] == "RECORDED_UNVERIFIED"
+E   AssertionError: assert 'PAID' == 'RECORDED_UNVERIFIED'
+E     
+E     - RECORDED_UNVERIFIED
+E     + PAID</failure></testcase></testsuite></testsuites>

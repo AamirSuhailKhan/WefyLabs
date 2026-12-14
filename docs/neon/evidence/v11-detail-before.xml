@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="3" time="66.744" timestamp="2026-12-12T21:33:23.887069+05:30" hostname="LAPTOP-MCIDT71B"><testcase classname="tests.test_phase9_3_financial_integrity" name="test_phase9_3_financial_lifecycle_and_reconciliation" time="17.401"><failure message="AssertionError: assert 'MANUAL_REVIEWED' == 'MANUAL_UNVERIFIED'&#10;  &#10;  - MANUAL_UNVERIFIED&#10;  + MANUAL_REVIEWED">..\..\..\..\OneDrive\Desktop\crm real state\apps\api\tests\test_phase9_3_financial_integrity.py:291: in test_phase9_3_financial_lifecycle_and_reconciliation
+    assert pending["provenance"] == "MANUAL_UNVERIFIED"
+E   AssertionError: assert 'MANUAL_REVIEWED' == 'MANUAL_UNVERIFIED'
+E     
+E     - MANUAL_UNVERIFIED
+E     + MANUAL_REVIEWED</failure></testcase><testcase classname="tests.test_phase9_3_financial_integrity" name="test_phase9_3_financial_guardrails_and_precision" time="8.181"><failure message="assert None == 0">..\..\..\..\OneDrive\Desktop\crm real state\apps\api\tests\test_phase9_3_financial_integrity.py:407: in test_phase9_3_financial_guardrails_and_precision
+    assert commission["net_commission"] == 0
+E   assert None == 0</failure></testcase><testcase classname="tests.test_part18_deal_lifecycle" name="test_record_commission_validates_deductions_and_replay" time="7.138"><failure message="Failed: DID NOT RAISE DealServiceError">..\..\..\..\OneDrive\Desktop\crm real state\apps\api\tests\test_part18_deal_lifecycle.py:516: in test_record_commission_validates_deductions_and_replay
+    with pytest.raises(DealServiceError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE DealServiceError</failure></testcase></testsuite></testsuites>

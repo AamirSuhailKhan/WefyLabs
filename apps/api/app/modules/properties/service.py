@@ -350,7 +350,7 @@ class PropertyService:
         """
         if new_price <= 0:
             raise HTTPException(
-                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
                 detail="New price must be greater than zero."
             )
 
@@ -361,7 +361,7 @@ class PropertyService:
 
         if abs(new_price - old_price) < 0.01:
             raise HTTPException(
-                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
                 detail="New price is the same as current price. No change recorded."
             )
 

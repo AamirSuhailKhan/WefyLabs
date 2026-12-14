@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="2" time="2.482" timestamp="2026-12-13T23:24:25.033810+05:30" hostname="LAPTOP-MCIDT71B"><testcase classname="OneDrive.Desktop.crm real state.tests.audit.test_v11_redis" name="test_fallback_owner_can_release_after_redis_recovers" time="0.045"><failure message="AssertionError: assert False&#10; +  where False = release('0bc2714b7b8e44738cdef251502891b6', '8a5e62da-e5c6-4484-a919-5972e3e54a25')&#10; +    where release = &lt;class 'app.common.redis.distributed_lock.RedisDistributedLock'&gt;.release&#10; +      where &lt;class 'app.common.redis.distributed_lock.RedisDistributedLock'&gt; = locks.RedisDistributedLock">..\..\..\..\OneDrive\Desktop\crm real state\tests\audit\test_v11_redis.py:28: in test_fallback_owner_can_release_after_redis_recovers
+    assert locks.RedisDistributedLock.release(key, token)
+E   AssertionError: assert False
+E    +  where False = release('0bc2714b7b8e44738cdef251502891b6', '8a5e62da-e5c6-4484-a919-5972e3e54a25')
+E    +    where release = &lt;class 'app.common.redis.distributed_lock.RedisDistributedLock'&gt;.release
+E    +      where &lt;class 'app.common.redis.distributed_lock.RedisDistributedLock'&gt; = locks.RedisDistributedLock</failure></testcase><testcase classname="OneDrive.Desktop.crm real state.tests.audit.test_v11_redis" name="test_connector_failure_is_closed_and_redacted" time="0.003"><failure message="ConnectionError: synthetic-connector-detail">..\..\..\..\OneDrive\Desktop\crm real state\tests\audit\test_v11_redis.py:39: in test_connector_failure_is_closed_and_redacted
+    assert locks.RedisDistributedLock.acquire("required", fail_closed=True) == (False, None)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\OneDrive\Desktop\crm real state\apps\api\app\common\redis\distributed_lock.py:59: in acquire
+    redis_client = _get_redis_sync()
+                   ^^^^^^^^^^^^^^^^^
+..\..\..\..\OneDrive\Desktop\crm real state\tests\audit\test_v11_redis.py:37: in unavailable
+    raise ConnectionError("synthetic-connector-detail")
+E   ConnectionError: synthetic-connector-detail</failure></testcase></testsuite></testsuites>

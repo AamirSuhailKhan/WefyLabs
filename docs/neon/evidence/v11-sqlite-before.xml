@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="3.222" timestamp="2026-12-12T12:43:11.267327+05:30" hostname="LAPTOP-MCIDT71B"><testcase classname="OneDrive.Desktop.crm real state.scripts.audit.v11_sqlite_check" name="test_sprint_database_closes_connections_before_loop_shutdown" time="2.016"><failure message="assert ([1925815047728] and [] == [1925815047728]&#10;  &#10;  Right contains one more item: 1925815047728&#10;  &#10;  Full diff:&#10;  + []&#10;  - [&#10;  -     1925815047728,&#10;  - ])">..\..\..\..\OneDrive\Desktop\crm real state\scripts\audit\v11_sqlite_check.py:19: in test_sprint_database_closes_connections_before_loop_shutdown
+    assert opened and sorted(closed) == sorted(opened)
+E   assert ([1925815047728] and [] == [1925815047728]
+E     
+E     Right contains one more item: 1925815047728
+E     
+E     Full diff:
+E     + []
+E     - [
+E     -     1925815047728,
+E     - ])</failure></testcase></testsuite></testsuites>

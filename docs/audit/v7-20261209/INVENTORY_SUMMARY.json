@@ -1,0 +1,41 @@
+{
+  "tracked_file_count": 6067,
+  "private_tracked_names_excluded": [],
+  "file_categories": {
+    "OTHER_REVIEW_REQUIRED": 405,
+    "CI": 3,
+    "DOCUMENT_OR_ARTIFACT": 3371,
+    "MIGRATION": 58,
+    "BACKEND": 1072,
+    "TEST": 441,
+    "FRONTEND": 199,
+    "TOOL": 518
+  },
+  "discovered_declaration_surfaces": 2381,
+  "surface_counts": {
+    "ci": 3,
+    "migration": 55,
+    "integration_class": 98,
+    "service_function": 679,
+    "api_route_declaration": 971,
+    "database_model": 413,
+    "job": 91,
+    "frontend_page": 62,
+    "frontend_route": 1,
+    "frontend_layout": 3,
+    "frontend_error": 1,
+    "frontend_not-found": 1,
+    "configuration": 3
+  },
+  "availability_counts": {
+    "UNKNOWN": 2381
+  },
+  "parse_failures": [],
+  "runtime_route_file": null,
+  "limits": [
+    "Static discovery is not exhaustive semantic feature verification.",
+    "Nested functions/import registrations and UI interactions require human tracing.",
+    "Every row stays NOT TESTED until individually attributed runtime evidence exists.",
+    "Dependency names do not certify permissions; generated/historical files are inventoried without activation."
+  ]
+}

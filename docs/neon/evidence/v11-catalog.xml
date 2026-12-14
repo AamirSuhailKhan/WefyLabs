@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="2.654" timestamp="2026-12-12T12:45:21.556848+05:30" hostname="LAPTOP-MCIDT71B"><testcase classname="OneDrive.Desktop.crm real state.scripts.audit.v11_restore_check" name="test_restored_catalog" time="1.743" /></testsuite></testsuites>

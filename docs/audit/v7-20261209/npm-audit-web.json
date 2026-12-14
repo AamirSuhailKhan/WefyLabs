@@ -1,0 +1,25 @@
+{
+  "command": [
+    "C:\\Program Files\\nodejs\\npm.cmd",
+    "audit",
+    "--json"
+  ],
+  "cwd": "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state\\apps\\web",
+  "status": "FAIL",
+  "started_at_utc": "2026-12-09T15:19:17.381479+00:00",
+  "scope": "Synthetic allowlisted environment; explicit empty ENV_FILE; no inherited application credentials",
+  "exit_code": 1,
+  "parent_timed_out": false,
+  "interrupted": false,
+  "duration_seconds": 174.093,
+  "observed_process_count": 5,
+  "owned_process_cleanup_verified": true,
+  "surviving_owned_pids": [],
+  "resource_observations": {
+    "total_memory_mb": 7975,
+    "minimum_available_memory_mb": 5,
+    "peak_observed_tree_rss_mb": 267,
+    "basis": "Periodic process/system samples; correlation only, not a crash cause or benchmark"
+  },
+  "finished_at_utc": "2026-12-09T15:22:11.474931+00:00"
+}

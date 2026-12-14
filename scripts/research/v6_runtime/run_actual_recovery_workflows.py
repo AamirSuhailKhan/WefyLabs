@@ -16,7 +16,7 @@ from preview_workflow_audit import audit_workflow
 sys.path.insert(0,str(ROOT/'scripts/launch'))
 from evidence_source import source_identity
 from owned_process import processes_using,run_owned
-from run_web_checks import snapshot_web,detach_modules
+from run_web_checks import snapshot_web,install_locked_web,verify_standalone
 from safe_runtime import clean_environment
 
 
@@ -50,9 +50,11 @@ def main():
                     'No API reply mocks, schema writes requested, data reset, worker/provider/account/deploy action. Imports and visit evidence are retained synthetic application writes. '
                     'Scoped synthetic fixture rows retained and labelled; not erasure/import reversal or release acceptance.'}
     def save():destination.write_text(json.dumps(record,indent=2)+'\n',encoding='utf-8')
-    save();modules=folder/'source/apps/web/node_modules';installed=(ROOT/'apps/web/node_modules').resolve();outcomes=[]
+    save();outcomes=[]
     try:
-        source=folder/'source';web,modules,installed=snapshot_web(source)
+        source=folder/'source';web,_,_=snapshot_web(source,link_modules=False)
+        with (base/(args.label+'-install.log')).open('w',encoding='utf-8') as log:
+            install_locked_web(web,log)
         record['frontend_source']=source_identity(source)
         names=json.loads((source/'.v6-source-files.json').read_text(encoding='utf-8'))
         hashes={name:hashlib.sha256((source/name).read_bytes()).hexdigest() for name in names
@@ -69,6 +71,7 @@ def main():
         record['frontend_build']=built;outcomes.append(built)
         if built['exit_code']!=0 or not built['owned_process_cleanup_verified']:
             raise RuntimeError('Actual journey frontend build failed or cleanup unverified')
+        verify_standalone(web,(base/(args.label+'-build.log')).read_text(encoding='utf-8'))
         api_socket.close();record['execution_status']='STARTING_ACTUAL_API';save()
         runtime.start();record['runtime_observations']=runtime.observed;save()
         def allocated(data):record['allocated_fixture_ids']=data;record['execution_status']='PROVISIONING_SYNTHETIC_FIXTURE';save()
@@ -101,7 +104,6 @@ def main():
         valid=(folder.parent==Path(tempfile.gettempdir()).resolve() and folder.name.startswith('wefylabs-v6-actual-journey-')
                and json.loads((folder/'owner.json').read_text(encoding='utf-8'))==marker)
         if safe and valid:
-            if os.path.lexists(modules):detach_modules(modules,installed)
             shutil.rmtree(folder);record['source_cleanup']='REMOVED' if not folder.exists() else 'RETAINED_REMOVAL_UNVERIFIED'
         else:record['source_cleanup']='RETAINED_PROCESS_OR_OWNERSHIP_UNVERIFIED'
         record['successful']=record['successful'] and record['runtime_cleanup']['successful'] and record['source_cleanup']=='REMOVED'

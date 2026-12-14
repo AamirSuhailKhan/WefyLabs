@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="29.852" timestamp="2026-12-13T13:43:01.118626+05:30" hostname="LAPTOP-MCIDT71B"><testcase classname="OneDrive.Desktop.crm real state.scripts.audit.v11_sqlite_check" name="test_part8_database_closes_connections_before_loop_shutdown" time="26.827"><failure message="assert ([2217498763248] and [] == [2217498763248]&#10;  &#10;  Right contains one more item: 2217498763248&#10;  &#10;  Full diff:&#10;  + []&#10;  - [&#10;  -     2217498763248,&#10;  - ])">..\..\..\..\OneDrive\Desktop\crm real state\scripts\audit\v11_sqlite_check.py:17: in test_part8_database_closes_connections_before_loop_shutdown
+    await assert_fixture_closes(test_db_engine.__wrapped__(), db_session)
+..\..\..\..\OneDrive\Desktop\crm real state\scripts\audit\v11_sqlite_check.py:29: in assert_fixture_closes
+    assert opened and sorted(closed) == sorted(opened)
+E   assert ([2217498763248] and [] == [2217498763248]
+E     
+E     Right contains one more item: 2217498763248
+E     
+E     Full diff:
+E     + []
+E     - [
+E     -     2217498763248,
+E     - ])</failure></testcase></testsuite></testsuites>

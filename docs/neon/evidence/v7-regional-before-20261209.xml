@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="6" skipped="0" tests="6" time="3.224" timestamp="2026-12-09T20:46:22.149021+05:30" hostname="LAPTOP-MCIDT71B"><testcase classname="tests.test_regional_schema_contracts" name="test_residency_uses_canonical_regions_and_retained_policy_controls" time="1.237"><failure message="TypeError: 'policy_key' is an invalid keyword argument for DataResidencyPolicy">..\..\..\..\OneDrive\Desktop\crm real state\apps\api\tests\test_regional_schema_contracts.py:56: in test_residency_uses_canonical_regions_and_retained_policy_controls
+    row = DataResidencyPolicy(
+&lt;string&gt;:4: in __init__
+    ???
+..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\state.py:596: in _initialize_instance
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\state.py:594: in _initialize_instance
+    manager.original_init(*mixed[1:], **kwargs)
+..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\decl_base.py:2179: in _declarative_constructor
+    raise TypeError(
+E   TypeError: 'policy_key' is an invalid keyword argument for DataResidencyPolicy</failure></testcase><testcase classname="tests.test_regional_schema_contracts" name="test_inactive_and_other_tenant_residency_policies_are_not_selected" time="0.042"><failure message="TypeError: 'policy_key' is an invalid keyword argument for DataResidencyPolicy">..\..\..\..\OneDrive\Desktop\crm real state\apps\api\tests\test_regional_schema_contracts.py:79: in test_inactive_and_other_tenant_residency_policies_are_not_selected
+    DataResidencyPolicy(organization_id=org_id, policy_key="inactive",
+&lt;string&gt;:4: in __init__
+    ???
+..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\state.py:596: in _initialize_instance
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\state.py:594: in _initialize_instance
+    manager.original_init(*mixed[1:], **kwargs)
+..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\decl_base.py:2179: in _declarative_constructor
+    raise TypeError(
+E   TypeError: 'policy_key' is an invalid keyword argument for DataResidencyPolicy</failure></testcase><testcase classname="tests.test_regional_schema_contracts" name="test_pipeline_order_labels_and_both_terminal_representations" time="0.041"><failure message="TypeError: 'slug' is an invalid keyword argument for RegionalPipeline">..\..\..\..\OneDrive\Desktop\crm real state\apps\api\tests\test_regional_schema_contracts.py:95: in test_pipeline_order_labels_and_both_terminal_representations
+    row = await pipeline(db, org_id)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\OneDrive\Desktop\crm real state\apps\api\tests\test_regional_schema_contracts.py:43: in pipeline
+    row = RegionalPipeline(
+&lt;string&gt;:4: in __init__
+    ???
+..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\state.py:596: in _initialize_instance
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\state.py:594: in _initialize_instance
+    manager.original_init(*mixed[1:], **kwargs)
+..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\decl_base.py:2179: in _declarative_constructor
+    raise TypeError(
+E   TypeError: 'slug' is an invalid keyword argument for RegionalPipeline</failure></testcase><testcase classname="tests.test_regional_schema_contracts" name="test_pipeline_scope_is_enforced_before_and_after_cache_population" time="0.042"><failure message="TypeError: 'slug' is an invalid keyword argument for RegionalPipeline">..\..\..\..\OneDrive\Desktop\crm real state\apps\api\tests\test_regional_schema_contracts.py:122: in test_pipeline_scope_is_enforced_before_and_after_cache_population
+    row = await pipeline(db, org_id)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\OneDrive\Desktop\crm real state\apps\api\tests\test_regional_schema_contracts.py:43: in pipeline
+    row = RegionalPipeline(
+&lt;string&gt;:4: in __init__
+    ???
+..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\state.py:596: in _initialize_instance
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\langhelpers.py:122: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\state.py:594: in _initialize_instance
+    manager.original_init(*mixed[1:], **kwargs)
+..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\decl_base.py:2179: in _declarative_constructor
+    raise TypeError(
+E   TypeError: 'slug' is an invalid keyword argument for RegionalPipeline</failure></testcase><testcase classname="tests.test_regional_schema_contracts" name="test_flag_config_persists_and_unbound_read_cannot_select_another_tenant" time="0.068"><failure message="sqlalchemy.exc.StatementError: (builtins.AttributeError) 'str' object has no attribute 'hex'&#10;[SQL: SELECT market_feature_flags.id, market_feature_flags.organization_id, market_feature_flags.market_id, market_feature_flags.flag_key, market_feature_flags.is_enabled, market_feature_flags.rollout_percentage, market_feature_flags.created_at, market_feature_flags.updated_at &#10;FROM market_feature_flags &#10;WHERE market_feature_flags.flag_key = ? AND market_feature_flags.market_id IS NULL AND market_feature_flags.organization_id = ?&#10; LIMIT ? OFFSET ?]&#10;[parameters: [{}]]">..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1817: in _execute_context
+    context = constructor(
+..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\default.py:1496: in _init_compiled
+    flattened_processors[key](compiled_params[key])
+..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\sql\sqltypes.py:3734: in process
+    value = value.hex
+            ^^^^^^^^^
+E   AttributeError: 'str' object has no attribute 'hex'
+
+The above exception was the direct cause of the following exception:
+..\..\..\..\OneDrive\Desktop\crm real state\apps\api\tests\test_regional_schema_contracts.py:140: in test_flag_config_persists_and_unbound_read_cannot_select_another_tenant
+    await service.set_flag("synthetic.contract", True, organization_id=str(org_id),
+..\..\..\..\OneDrive\Desktop\crm real state\apps\api\app\modules\global_\feature_flags\market_flag_service.py:164: in set_flag
+    result = await self._db.execute(stmt)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\ext\asyncio\session.py:448: in execute
+    result = await greenlet_spawn(
+..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\util\_concurrency_py3k.py:190: in greenlet_spawn
+    result = context.switch(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py:2373: in execute
+    return self._execute_internal(
+..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\session.py:2271: in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\orm\context.py:306: in orm_execute_statement
+    result = conn.execute(
+..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1421: in execute
+    return meth(
+..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\sql\elements.py:526: in _execute_on_connection
+    return connection._execute_clauseelement(
+..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1643: in _execute_clauseelement
+    ret = self._execute_context(
+..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1823: in _execute_context
+    self._handle_dbapi_exception(
+..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:2365: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\base.py:1817: in _execute_context
+    context = constructor(
+..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\engine\default.py:1496: in _init_compiled
+    flattened_processors[key](compiled_params[key])
+..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\sql\sqltypes.py:3734: in process
+    value = value.hex
+            ^^^^^^^^^
+E   sqlalchemy.exc.StatementError: (builtins.AttributeError) 'str' object has no attribute 'hex'
+E   [SQL: SELECT market_feature_flags.id, market_feature_flags.organization_id, market_feature_flags.market_id, market_feature_flags.flag_key, market_feature_flags.is_enabled, market_feature_flags.rollout_percentage, market_feature_flags.created_at, market_feature_flags.updated_at 
+E   FROM market_feature_flags 
+E   WHERE market_feature_flags.flag_key = ? AND market_feature_flags.market_id IS NULL AND market_feature_flags.organization_id = ?
+E    LIMIT ? OFFSET ?]
+E   [parameters: [{}]]</failure></testcase><testcase classname="tests.test_regional_schema_contracts" name="test_flag_rollout_cache_keeps_user_assignments_separate" time="0.045"><failure message="assert False is True">..\..\..\..\OneDrive\Desktop\crm real state\apps\api\tests\test_regional_schema_contracts.py:167: in test_flag_rollout_cache_keeps_user_assignments_separate
+    assert await service.is_enabled(flag.flag_key, organization_id=str(org_id), user_id=users[True]) is True
+E   assert False is True</failure></testcase></testsuite></testsuites>

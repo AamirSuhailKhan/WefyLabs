@@ -12,7 +12,7 @@ from decimal import Decimal
 from typing import Optional, List
 from sqlalchemy import (
     String, Boolean, Integer, Date, DateTime, ForeignKey,
-    JSON, Text, UniqueConstraint, Index, Numeric, func
+    JSON, Text, UniqueConstraint, Index, Numeric, func, true, false
 )
 from sqlalchemy.dialects.postgresql import UUID, JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -560,6 +560,10 @@ class DataResidencyPolicy(Base, TimestampMixin):
         UUID(as_uuid=True), ForeignKey("organizations.id", ondelete="CASCADE"),
         nullable=False, unique=True, index=True
     )
+    # Existing 0014 columns: keep policy identity and enforcement controls mapped.
+    policy_key: Mapped[str] = mapped_column(String(100), nullable=False)
+    requires_encryption: Mapped[bool] = mapped_column(Boolean, default=True, server_default=true(), nullable=False)
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True, server_default=true(), nullable=False)
     # india | middle-east | europe | north-america | apac
     primary_region: Mapped[str] = mapped_column(String(50), nullable=False)
     backup_region: Mapped[Optional[str]] = mapped_column(String(50), nullable=True)
@@ -595,6 +599,7 @@ class RegionalPipeline(Base, TimestampMixin):
         UUID(as_uuid=True), ForeignKey("countries.id", ondelete="SET NULL"), nullable=True, index=True
     )
     name: Mapped[str] = mapped_column(String(200), nullable=False)            # "UAE Standard Pipeline"
+    slug: Mapped[str] = mapped_column(String(100), nullable=False)
     version: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
     is_default: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
@@ -623,6 +628,9 @@ class RegionalPipelineStage(Base, TimestampMixin):
     forecast_weight: Mapped[Optional[float]] = mapped_column(Numeric(5, 2), nullable=True)
     # closed_won | closed_lost | open
     stage_type: Mapped[str] = mapped_column(String(20), default="open", nullable=False)
+    # 0053 added stage_type without translating the retained historical flags.
+    is_terminal: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false(), nullable=False)
+    is_won: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false(), nullable=False)
 
     pipeline: Mapped["RegionalPipeline"] = relationship("RegionalPipeline", back_populates="stages")
 
@@ -649,6 +657,7 @@ class MarketFeatureFlag(Base, TimestampMixin):
     flag_key: Mapped[str] = mapped_column(String(100), nullable=False, index=True)
     is_enabled: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     rollout_percentage: Mapped[int] = mapped_column(Integer, default=100, nullable=False)  # 0-100
+    config_json: Mapped[Optional[dict]] = mapped_column(JSONBType, nullable=True)
 
     __table_args__ = (
         UniqueConstraint("organization_id", "market_id", "flag_key", name="uq_market_flag", postgresql_nulls_not_distinct=True),

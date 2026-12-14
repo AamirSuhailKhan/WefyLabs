@@ -21,7 +21,7 @@ CHILD_CONTEXT=__name__=='__main__' and '--child' in sys.argv
 ROOT=Path('/verification/source') if CHILD_CONTEXT else Path(__file__).resolve().parents[3]
 if not CHILD_CONTEXT:
     sys.path.insert(0,str(ROOT/'scripts/launch'))
-    from evidence_source import source_identity
+    from evidence_source import source_identity, source_file_names
     from safe_runtime import clean_environment
     from local_services import LABEL
 
@@ -29,6 +29,24 @@ IMAGE='sha256:e79d0547913361538e3bbc9269f1bbcd855f9f7a93161cfb627b7dd8a998fb46'
 TESTS=['tests/test_master_sdk_lifecycle.py','tests/test_google_adapter_contract.py',
     '/verification/source/tests/audit/test_v6_model_transport.py',
     '/verification/source/tests/audit/test_v6_model_attempts.py']
+# Timeout triage retains the backend snapshot and per-test deadline.
+# This selection never substitutes for the backend suite.
+TIMEOUT_REGRESSIONS = [
+    'tests/test_part32_unit.py::TestHealthEndpointRegistration::test_liveness_route_registered',
+    'tests/test_part9_universal_lead_acquisition.py::test_lead_loss_prevention_on_downstream_failure',
+    'tests/test_openapi_calendar_contract.py::test_calendar_operation_ids_are_unique',
+    'tests/test_master_intake_authority.py::test_rejected_memory_write_cannot_change_canonical_currency_or_budget',
+    'tests/test_part33_1_command_center_fix.py::test_expired_trial_broker_can_access_command_center',
+    'tests/test_part8_final_integration.py::TestPhaseASystemStartup::test_api_v1_openapi_spec_loads',
+    'tests/test_part21_4_2_qualification_extraction.py::TestQualificationExtractionAPI::test_extract_endpoint_success',
+    'tests/test_tenant_matrix_security.py::test_proof_12_tenant_a_cannot_access_tenant_b_ai_memory',
+    'tests/test_part29_integration.py::test_integration_feedback_updates_interest_status',
+    'tests/test_phase9_3_financial_integrity.py::test_phase9_3_financial_guardrails_and_precision',
+    'tests/test_part33_1_command_center_fix.py::test_command_center_unauthenticated_returns_401',
+    'tests/test_performance_load.py::TestConcurrentLoadBenchmark::test_1000_concurrent_tax_and_currency_calculations',
+    'tests/test_performance_load.py::TestConcurrentLoadBenchmark::test_1000_concurrent_lead_normalization_and_phone_masking',
+    'tests/test_performance_load.py::TestConcurrentLoadBenchmark::test_1000_concurrent_mixed_workload_simulation',
+]
 INVENTORY_TESTS=['tests/'+name for name in ['test_part19_inventory.py','test_part19_ai_inventory.py',
     'test_part19_inventory_concurrency.py','test_part19_revenue_integration.py','test_part19_security.py',
     'test_master_build_03_property_intelligence.py','test_master_build_04_property_intelligence.py']]
@@ -154,7 +172,7 @@ def prepare_source_volume(workspace,run_id):
 
 
 def freeze(destination,suite='sdk'):
-    names=subprocess.check_output(['git','ls-files','-z','apps/api/app'],cwd=ROOT).decode().rstrip('\0').split('\0')
+    names=source_file_names('apps/api/app')
     names=[name for name in names if name.endswith('.py')]
     names+=['apps/api/app/core/domain/currency_reference_2026_09_17.json',
         'apps/api/requirements.txt','apps/api/requirements.lock.txt','apps/api/requirements-test.txt',
@@ -164,13 +182,11 @@ def freeze(destination,suite='sdk'):
         'scripts/launch/safe_runtime.py']
     if suite!='sdk':
         names+=subprocess.check_output(['git','ls-files','-z','apps/api/tests'],cwd=ROOT).decode().rstrip('\0').split('\0')
+        names += [name for name in source_file_names('apps/api/tests') if name.endswith('.py')]
         names.append('apps/api/pyproject.toml')
-    if suite=='backend':
-        # Include new regression sources read-only, without requiring staging.
-        extra=subprocess.check_output(['git','ls-files','--others','--exclude-standard',
-            'apps/api/tests'],cwd=ROOT,text=True).splitlines()
-        names += [name for name in extra if name.endswith('.py')]
+    if suite in {'backend','timeout-regressions'}:
         names+=subprocess.check_output(['git','ls-files','-z','apps/api/alembic'],cwd=ROOT).decode().rstrip('\0').split('\0')
+        names += [name for name in source_file_names('apps/api/alembic') if name.endswith('.py')]
         names+=['apps/api/alembic.ini','apps/api/Dockerfile.prod','apps/api/entrypoint.sh','apps/api/Procfile',
             'apps/api/scripts/init_db.py','apps/api/scripts/connection_budget.py',
             '.env.example','apps/api/.env.production.example','apps/web/.env.production.example',
@@ -192,7 +208,9 @@ def freeze(destination,suite='sdk'):
     manifest={}
     for name in sorted(set(names)):
         original=ROOT/name
-        if not original.is_file():
+        if (Path(name).is_absolute() or '..' in Path(name).parts
+                or not original.is_file() or original.is_symlink()
+                or not original.resolve().is_relative_to(ROOT.resolve())):
             raise RuntimeError('Required allowlisted source missing: '+name)
         target=destination/name;target.parent.mkdir(parents=True,exist_ok=True)
         shutil.copyfile(original,target)
@@ -201,7 +219,144 @@ def freeze(destination,suite='sdk'):
     return hashlib.sha256(json.dumps(manifest,sort_keys=True).encode()).hexdigest(),len(manifest)
 
 
-def child(suite_name,workers=0):
+# Record every focused phase and only slow/failed phases in full xdist runs.
+PHASE_PROBE = """
+import gc, json, os, resource, time
+from pathlib import Path
+import pytest
+
+_started = []
+_gc_start = {}
+_pauses = []
+_sqlite = {}
+_current = None
+
+def _collection(phase, info):
+    generation = info["generation"]
+    if phase == "start":
+        _gc_start[generation] = time.monotonic()
+    elif generation in _gc_start:
+        seconds = time.monotonic() - _gc_start.pop(generation)
+        if seconds >= 0.1:
+            _pauses.append([generation, round(seconds, 4), info["collected"]])
+
+def _connected(dbapi_connection, connection_record):
+    if "aiosqlite" in type(dbapi_connection).__module__:
+        _sqlite[id(dbapi_connection)] = _current
+
+def _closed(dbapi_connection, connection_record):
+    _sqlite.pop(id(dbapi_connection), None)
+
+def pytest_sessionstart(session):
+    if session.config.option.collectonly:
+        return
+    from sqlalchemy import event
+    from sqlalchemy.pool import Pool
+    event.listen(Pool, "connect", _connected)
+    event.listen(Pool, "close", _closed)
+    gc.callbacks.append(_collection)
+
+def pytest_sessionfinish(session):
+    if _collection not in gc.callbacks:
+        return
+    from sqlalchemy import event
+    from sqlalchemy.pool import Pool
+    gc.callbacks.remove(_collection)
+    event.remove(Pool, "connect", _connected)
+    event.remove(Pool, "close", _closed)
+    if _sqlite:
+        target = Path("/verification-results") / "sqlite-open.jsonl"
+        with target.open("a") as out:
+            out.write(json.dumps(dict(worker=os.getenv("PYTEST_XDIST_WORKER"),
+                batch=os.getenv("V11_BATCH"), opened_by=list(_sqlite.values()))) + chr(10))
+
+def pytest_collection_finish(session):
+    if session.config.option.collectonly and os.environ.get("V11_BATCH"):
+        Path("/tmp/collected.json").write_text(json.dumps([i.nodeid for i in session.items]))
+
+def pytest_runtest_logstart(nodeid, location):
+    global _current
+    _current = nodeid
+    if os.environ.get("V11_BATCH") and "PYTEST_XDIST_WORKER" not in os.environ:
+        _started.append(nodeid)
+
+def pytest_terminal_summary(terminalreporter):
+    if os.environ.get("V11_BATCH") and "PYTEST_XDIST_WORKER" not in os.environ:
+        counts = {k: len(v) for k, v in terminalreporter.stats.items()}
+        Path("/tmp/batch-summary.json").write_text(json.dumps([_started, counts]))
+
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_makereport(item, call):
+    outcome = yield
+    report = outcome.get_result()
+    pauses = _pauses[:]
+    _pauses.clear()
+    if os.environ.get("V11_SLOW_PHASES") == "1" and report.duration < 5 and not report.failed:
+        return
+    worker = os.environ.get("PYTEST_XDIST_WORKER", "serial")
+    usage = resource.getrusage(resource.RUSAGE_SELF)
+    row = dict(test=item.nodeid, phase=call.when, seconds=round(report.duration, 4),
+               batch=os.environ.get("V11_BATCH"),
+               end_monotonic=time.monotonic(), end_epoch=time.time(), process_cpu=time.process_time(),
+               gc_pauses=pauses, major_faults=usage.ru_majflt, minor_faults=usage.ru_minflt,
+               system_cpu=usage.ru_stime, sqlite_open=len(_sqlite),
+               peak_rss_kib=usage.ru_maxrss, involuntary_switches=usage.ru_nivcsw,
+               outcome=report.outcome)
+    with (Path("/verification-results") / ("phase-" + worker + ".jsonl")).open("a") as out:
+        out.write(json.dumps(row) + chr(10))
+"""
+
+
+def batch_files(nodeids, count):
+    """Keep module fixtures together and give microbenchmarks a fresh interpreter."""
+    files = sorted({node.split('::', 1)[0] for node in nodeids})
+    benchmark = 'tests/test_performance_load.py'
+    if benchmark not in files or len(files) < count + 1:
+        raise ValueError('Unexpected backend collection')
+    files.remove(benchmark)
+    return [[benchmark]] + [files[i::count] for i in range(count)]
+
+
+def run_batches(arguments, count, xml_path, collection, result):
+    """Run the discovered suite once, rejecting any missing or repeated node ID."""
+    from collections import Counter
+    import xml.etree.ElementTree as ET
+
+    env = dict(os.environ, V11_BATCH='discovery')
+    base = [sys.executable, '-m', 'pytest']
+    subprocess.run([*base, '--collect-only', '-q', '-p', 'no:cacheprovider',
+                    '-p', 'v11_phase_probe'], env=env, check=True, stdout=subprocess.DEVNULL)
+    expected = json.loads(Path('/tmp/collected.json').read_text())
+    groups = batch_files(expected, count)
+    merged = ET.Element('testsuites')
+    totals = Counter()
+    started = []
+    summary = Path('/tmp/batch-summary.json')
+    batch_xml = Path('/tmp/batch.xml')
+    options = [a for a in arguments if not a.startswith('--junitxml=')]
+    statuses = []
+    for index, files in enumerate(groups, 1):
+        summary.unlink(missing_ok=True)
+        batch_xml.unlink(missing_ok=True)
+        print(f'Backend batch {index}/{len(groups)} ({len(files)} files)', flush=True)
+        run = subprocess.run([*base, *options, '--junitxml='+str(batch_xml), *files],
+                             env=dict(env, V11_BATCH=str(index)), check=False)
+        ids, stats = json.loads(summary.read_text())
+        started.extend(ids)
+        totals.update(stats)
+        statuses.append(dict(batch=index, started=len(ids), exit_code=run.returncode))
+        merged.extend(ET.parse(batch_xml).getroot().findall('testsuite'))
+    ET.ElementTree(merged).write(xml_path, encoding='utf-8', xml_declaration=True)
+    collection.collected = len(expected)
+    collection.outcomes = dict(totals)
+    matches = Counter(expected) == Counter(started) and len(set(expected)) == len(expected)
+    result['batches'] = dict(runs=statuses, exact_node_coverage=matches,
+        missing=len(list((Counter(expected)-Counter(started)).elements())),
+        extra=len(list((Counter(started)-Counter(expected)).elements())))
+    return int(not matches or any(item['exit_code'] for item in statuses))
+
+
+def child(suite_name,workers=0,batches=1):
     import asyncio
     import importlib.metadata as metadata
     import platform
@@ -281,6 +436,8 @@ def child(suite_name,workers=0):
                 self.outcomes={key:len(value) for key,value in terminalreporter.stats.items()}
         collection=Collection()
         selection=(TESTS if suite_name=='sdk' else INVENTORY_TESTS if suite_name=='inventory'
+            else TIMEOUT_REGRESSIONS if suite_name=='timeout-regressions'
+            else ['tests/test_phase9_3_financial_integrity.py'] if suite_name=='settlement'
             else UNIT_POSTGRES_TESTS if suite_name=='unit-postgres'
             else PREDICTIVE_POSTGRES_TESTS if suite_name=='predictive-postgres'
             else CONTACT_POSTGRES_TESTS if suite_name=='contact-postgres'
@@ -291,10 +448,21 @@ def child(suite_name,workers=0):
             else SURFACE_PROFILE_TESTS if suite_name=='surface-postgres' else [])
         xml_path='/verification-results/checks.xml'
         arguments=['-q','-p','no:cacheprovider','--tb=short','--timeout=45','--junitxml='+xml_path]
-        if suite_name=='backend' and workers:
+        if suite_name in {'timeout-regressions','backend'}:
+            if suite_name=='backend':
+                os.environ['V11_SLOW_PHASES']='1'
+            (guard/'v11_phase_probe.py').write_text(PHASE_PROBE, encoding='utf-8')
+            sys.path.insert(0,str(guard))
+            arguments+=['--durations=20' if suite_name=='backend' else '--durations=0','-p','v11_phase_probe']
+        if suite_name in {'backend','timeout-regressions'} and workers:
             arguments+=['-n',str(workers),'--dist','loadfile']
         if suite_name=='sdk':arguments+=['-k','not test_complete_safe_live_inference_path_when_authorized']
-        code=pytest.main([*arguments,*selection],plugins=[collection])
+        code=(run_batches(arguments,batches,xml_path,collection,result) if batches>1 else
+              pytest.main([*arguments,*selection],plugins=[collection]))
+        if workers:
+            result['cgroup']={name:path.read_text().strip() for name in
+                ('memory.peak','memory.max','memory.events','memory.swap.peak','cpu.stat','cpu.max')
+                if (path:=Path('/sys/fs/cgroup')/name).is_file()}
         suite=ET.parse(xml_path).getroot()
         rows=list(suite.iter('testsuite'))
         result['pytest']={key:sum(int(row.get(key,0)) for row in rows) for key in ['tests','failures','errors','skipped']}
@@ -318,12 +486,16 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--child',action='store_true');parser.add_argument('--label',default='pinned-sdk-offline')
     parser.add_argument('--source-storage',choices=['bind','native-volume'],default='bind')
+    parser.add_argument('--batches',type=int,default=1,choices=range(1,13),
+                        help='Parallel backend file groups plus a separate benchmark group when >1')
     parser.add_argument('--workers',type=int,choices=[0,1,2],default=0,
-        help='Backend-only isolated pytest workers; 0 preserves serial execution')
-    parser.add_argument('--suite',choices=['sdk','inventory','backend','unit-postgres','predictive-postgres','contact-postgres','global-postgres','import-postgres','followup-postgres','surface','surface-postgres'],default='sdk')
+        help='Backend or timeout-regression isolated pytest workers; 0 preserves serial execution')
+    parser.add_argument('--suite',choices=['sdk','inventory','settlement','timeout-regressions','backend','unit-postgres','predictive-postgres','contact-postgres','global-postgres','import-postgres','followup-postgres','surface','surface-postgres'],default='sdk')
     args=parser.parse_args()
-    if args.workers and args.suite!='backend':parser.error('Workers apply only to the full backend suite')
-    if args.child:return child(args.suite,args.workers)
+    if args.workers and args.suite not in {'backend','timeout-regressions'}:parser.error('Workers require backend or timeout-regressions')
+    if args.batches>1 and (args.suite!='backend' or not args.workers):
+        parser.error('Batches require backend workers')
+    if args.child:return child(args.suite,args.workers,args.batches)
     if not args.label.replace('-','').replace('_','').isalnum():parser.error('Invalid label')
     OUT.mkdir(parents=True,exist_ok=True);target=OUT/(args.label+'.json')
     if any((OUT/(args.label+suffix)).exists() for suffix in ['.json','-invocation.json','.xml','-source-manifest.json','.log']):
@@ -371,7 +543,9 @@ def main():
             else f'type=bind,source={workspace},target=/verification,readonly')
         command=['create','--name',name,'--label','wefylabs.v6.workspace='+LABEL,
             '--label','wefylabs.v6.run='+run_id,'--network',network,'--no-healthcheck','--read-only','--memory',
-            '1536m' if args.suite in {'backend','surface-postgres'} else '768m',
+            # A second full application worker also holds its own ORM and route caches.
+            '2560m' if args.suite=='backend' and args.workers==2 else
+            '1536m' if args.suite in {'backend','surface-postgres','timeout-regressions'} else '768m',
             '--cpus','2' if args.workers else '1','--pids-limit','128','--cap-drop','ALL','--security-opt','no-new-privileges',
             '--tmpfs','/tmp:rw,noexec,nosuid,size=128m','--mount',source_mount,
             '--mount',f'type=bind,source={results},target=/verification-results',
@@ -379,10 +553,11 @@ def main():
         for key in entries:command+=['--env',key]
         command+=['--env','ENV_FILE=/tmp/nonexistent-v6-empty.env',
             '--env','PYTHONPATH=/verification/source/apps/api:/verification/source/tests/audit',
-            IMAGE,'/verification/probe.py','--child','--suite',args.suite,'--workers',str(args.workers)]
+            IMAGE,'/verification/probe.py','--child','--suite',args.suite,'--workers',str(args.workers),
+            '--batches',str(args.batches)]
         invocation=OUT/(args.label+'-invocation.json')
         invocation.write_text(json.dumps({'execution_status':'STARTING','source_before':before,
-            'suite':args.suite,'cached_dependency_image_id':IMAGE,'container_name':name,
+            'suite':args.suite,'batches':args.batches,'cached_dependency_image_id':IMAGE,'container_name':name,
             'run_id':run_id,'workspace_label':LABEL,'temporary_source_path':str(workspace),
             'source_storage':args.source_storage,'source_volume':source_volume,
             'allowlisted_source_manifest_sha256':digest,'allowlisted_source_file_count':count,
@@ -402,6 +577,15 @@ def main():
             if markers:result=json.loads(markers[-1].split('=',1)[1])
             else:failure='Child did not produce a result; inspect the retained local log'
             if process.returncode:failure=failure or 'Offline child checks failed'
+            if args.suite in {'timeout-regressions','backend'} and result:
+                open_sqlite=results/'sqlite-open.jsonl'
+                result['sqlite_unmatched_connects']=([json.loads(line) for line in open_sqlite.read_text().splitlines()]
+                    if open_sqlite.exists() else [])
+                profiles={p.stem:[json.loads(line) for line in p.read_text().splitlines()]
+                          for p in sorted(results.glob('phase-*.jsonl'))}
+                result['phase_profiles']=profiles
+                if args.suite=='timeout-regressions' and sum(map(len,profiles.values())) != len(TIMEOUT_REGRESSIONS)*3:
+                    failure=failure or 'Incomplete timeout phase profile'
             if (results/'checks.xml').is_file():
                 shutil.copyfile(results/'checks.xml',OUT/(args.label+'.xml'))
             elif result and result.get('pytest'):

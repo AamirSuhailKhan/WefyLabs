@@ -490,3 +490,36 @@ async def test_pipeline_summary_metrics(deal_session):
     assert summary["total_pipeline_value"] >= 3000000.0
     assert summary["deals_by_stage"].get(DealStage.OPPORTUNITY, 0) >= 1
     assert summary["deals_by_stage"].get(DealStage.NEGOTIATION, 0) >= 1
+
+
+@pytest.mark.asyncio
+async def test_record_commission_validates_deductions_and_replay(deal_session):
+    session, broker, org, lead = deal_session
+    service = DealService(session)
+    deal = await service.create_deal(lead, "Synthetic valuation", broker, org)
+    request = dict(deal_id=str(deal.id), organization_id=org, broker_id=broker,
+                   actor_id=broker, transaction_price=10000, currency="AED",
+                   commission_percentage=2, idempotency_key="synthetic-record")
+    for changes in ({"tax_deducted": -1}, {"tax_rate_percentage": -3},
+                    {"other_deductions": -1}, {"broker_split_percentage": 120},
+                    {"broker_split_percentage": 60, "agency_split_percentage": 70}):
+        with pytest.raises(DealServiceError):
+            await service.record_commission(**(request | changes))
+    for invalid in (
+        {"split_basis": "UNKNOWN"},
+        {"commission_splits": [{"split_pct": 100, "split_amount": 201}]},
+        {"commission_splits": [{"split_pct": 100, "split_amount": 200,
+                                "settlement_provenance": "PROVIDER_CONFIRMED"}]},
+        {"commission_splits": [{"split_pct": 99, "split_amount": 200}]},
+        {"commission_splits": [{"split_percentage": 100, "gross_amount": 200, "net_amount": -1}]},
+    ):
+        with pytest.raises(DealServiceError):
+            await service.record_commission(**(request | invalid))
+    receipt = await service.record_commission(**request)
+    assert (await service.record_commission(**request)).id == receipt.id
+    for changes in ({"transaction_price": 10001}, {"idempotency_key": "different"},
+                    {"tax_deducted": 1}, {"invoice_reference": "changed"}):
+        with pytest.raises(DealServiceError):
+            await service.record_commission(**(request | changes))
+    await session.refresh(receipt)
+    assert receipt.net_commission == Decimal("200")

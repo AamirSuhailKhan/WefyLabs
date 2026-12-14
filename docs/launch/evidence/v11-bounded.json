@@ -1,0 +1,1384 @@
+{
+  "run_at_utc": "2026-12-13T11:51:21.871163+00:00",
+  "source_before": {
+    "commit_sha": "d264e9bfa9c8a7fa3c8e50bf3e20d9b66ddae5e7",
+    "source_sha256": "beff01fac526767af351e371e3e6e5486790d2257de6630f3f9c6e740d64c091",
+    "run_at_utc": "2026-12-13T11:07:13.634342+00:00"
+  },
+  "source_after": {
+    "commit_sha": "d264e9bfa9c8a7fa3c8e50bf3e20d9b66ddae5e7",
+    "source_sha256": "075cf631d579db828b2ee8c91e72616dec583fbedea30df9fe2f8b1ef3514497",
+    "run_at_utc": "2026-12-13T11:51:21.868877+00:00"
+  },
+  "allowlisted_source_manifest_sha256": "26c2d38a388a9a8f020c109688de10d3c68e172894a8bb1b33e7733fc706173e",
+  "allowlisted_source_file_count": 1456,
+  "cached_dependency_image_id": "sha256:e79d0547913361538e3bbc9269f1bbcd855f9f7a93161cfb627b7dd8a998fb46",
+  "harness_sha256": "d4c43386b0a9e58c59208b84e71e8c05039b303c8d87e6e465f1934e50bc86eb",
+  "harness_unchanged": true,
+  "source_storage": "native-volume",
+  "source_fill_helper_removed": true,
+  "owned_source_volume_removed": true,
+  "result": {
+    "python": "3.11.18",
+    "locked_distributions": 108,
+    "frozen_source_files_verified": 1456,
+    "frozen_source_mismatches": [],
+    "frozen_harness_verified": true,
+    "versions": {
+      "aiofiles": "25.1.0",
+      "alembic": "1.20.1",
+      "amqp": "5.4.1",
+      "annotated-doc": "0.0.5",
+      "annotated-types": "0.8.0",
+      "anthropic": "2.3.0",
+      "anyio": "4.15.1",
+      "asyncpg": "0.32.0",
+      "billiard": "4.3.1",
+      "celery": "5.6.3",
+      "certifi": "2026.10.23",
+      "cffi": "2.1.1",
+      "charset-normalizer": "3.5.2",
+      "click": "8.5.0",
+      "click-didyoumean": "0.3.1",
+      "click-plugins": "1.1.1.2",
+      "click-repl": "0.4.1",
+      "cryptography": "50.0.2",
+      "distro": "1.9.0",
+      "dnspython": "2.9.1",
+      "docstring_parser": "0.18.0",
+      "email-validator": "2.3.0",
+      "et_xmlfile": "2.0.0",
+      "fastapi": "0.162.0",
+      "google-ai-generativelanguage": "0.6.15",
+      "google-api-core": "2.33.0",
+      "google-api-python-client": "2.201.0",
+      "google-auth": "2.62.0",
+      "google-auth-httplib2": "0.4.4",
+      "google-genai": "2.34.0",
+      "google-generativeai": "0.8.6",
+      "googleapis-common-protos": "1.75.0",
+      "greenlet": "3.5.6",
+      "grpcio": "1.85.1",
+      "grpcio-status": "1.71.2",
+      "h11": "0.16.0",
+      "httpcore": "1.0.9",
+      "httpcore2": "2.16.0",
+      "httplib2": "0.32.1",
+      "httptools": "0.9.0",
+      "httpx": "0.28.1",
+      "httpx2": "2.16.0",
+      "idna": "3.20",
+      "jiter": "0.18.0",
+      "kombu": "5.6.2",
+      "lxml": "6.1.3",
+      "Mako": "1.4.3",
+      "MarkupSafe": "3.0.4",
+      "openai": "3.42.0",
+      "openpyxl": "3.1.5",
+      "opentelemetry-api": "1.45.2",
+      "packaging": "26.3",
+      "pdfminer.six": "20260107",
+      "pgvector": "0.5.1",
+      "pillow": "13.0.0",
+      "prompt_toolkit": "3.0.53",
+      "proto-plus": "1.28.2",
+      "protobuf": "5.29.6",
+      "pyasn1": "0.6.5",
+      "pyasn1_modules": "0.4.2",
+      "pycparser": "3.12",
+      "pydantic": "2.14.2",
+      "pydantic-settings": "2.16.2",
+      "pydantic_core": "2.50.2",
+      "PyJWT": "2.15.1",
+      "pyparsing": "3.3.3",
+      "pytesseract": "0.3.13",
+      "python-dateutil": "2.9.0.post0",
+      "python-docx": "1.2.0",
+      "python-dotenv": "1.2.4",
+      "python-magic": "0.4.27",
+      "python-multipart": "0.0.32",
+      "PyYAML": "6.0.3",
+      "razorpay": "2.0.1",
+      "redis": "8.1.0",
+      "requests": "2.34.2",
+      "six": "1.17.0",
+      "sniffio": "1.3.1",
+      "SQLAlchemy": "2.1.6",
+      "starlette": "1.10.0",
+      "tenacity": "9.1.4",
+      "tqdm": "4.70.1",
+      "truststore": "0.10.5",
+      "typing-inspection": "0.4.4",
+      "typing_extensions": "4.16.0",
+      "tzdata": "2026.6",
+      "tzlocal": "5.4.5",
+      "uritemplate": "4.2.0",
+      "urllib3": "2.8.0",
+      "uvicorn": "0.54.0",
+      "uvloop": "0.23.0",
+      "vine": "5.1.0",
+      "watchfiles": "1.3.0",
+      "wcwidth": "0.9.4",
+      "websockets": "17.4",
+      "boto3": "1.43.123",
+      "botocore": "1.43.123",
+      "jmespath": "1.1.0",
+      "s3transfer": "0.19.3",
+      "pytest": "9.1.1",
+      "pytest-asyncio": "1.4.0",
+      "pytest-xdist": "3.8.0",
+      "pytest-timeout": "2.4.0",
+      "aiosqlite": "0.22.1",
+      "execnet": "2.1.2",
+      "iniconfig": "2.3.1",
+      "pluggy": "1.7.0",
+      "Pygments": "2.21.0"
+    },
+    "pin_mismatches": {},
+    "native_sdk_checks": [
+      "openai constructs with retries disabled and closes",
+      "anthropic constructs with retries disabled and closes",
+      "google constructs retry configuration and async chat interface and closes"
+    ],
+    "network": "Docker network none plus Python external socket/DNS denial",
+    "provider_requests": 0,
+    "provider_acceptance": "NOT VERIFIED",
+    "batches": {
+      "runs": [
+        {
+          "batch": 1,
+          "started": 3,
+          "exit_code": 0
+        },
+        {
+          "batch": 2,
+          "started": 708,
+          "exit_code": 0
+        },
+        {
+          "batch": 3,
+          "started": 746,
+          "exit_code": 1
+        },
+        {
+          "batch": 4,
+          "started": 570,
+          "exit_code": 0
+        },
+        {
+          "batch": 5,
+          "started": 635,
+          "exit_code": 0
+        },
+        {
+          "batch": 6,
+          "started": 526,
+          "exit_code": 0
+        },
+        {
+          "batch": 7,
+          "started": 851,
+          "exit_code": 0
+        }
+      ],
+      "exact_node_coverage": true,
+      "missing": 0,
+      "extra": 0
+    },
+    "cgroup": {
+      "memory.peak": "1078689792",
+      "memory.max": "2684354560",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "memory.swap.peak": "0",
+      "cpu.stat": "usage_usec 4968925067\nuser_usec 3872820653\nsystem_usec 1096104414\nnice_usec 0\nnr_periods 26091\nnr_throttled 3571\nthrottled_usec 46672235\nnr_bursts 0\nburst_usec 0",
+      "cpu.max": "200000 100000"
+    },
+    "pytest": {
+      "tests": 4039,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 53,
+      "exit_code": 1,
+      "workers": 2,
+      "selected_collected_tests": 4039,
+      "terminal_outcome_counts": {
+        "": 8062,
+        "passed": 3985,
+        "warnings": 27,
+        "skipped": 53,
+        "failed": 1
+      },
+      "xml_test_count_includes_subtests": true,
+      "xml_suite_reported_tests": 4039,
+      "xml_testcase_elements": 4039,
+      "tests_count_basis": "JUnit suite attributes, which can include subtests; not physical testcase elements."
+    },
+    "skipped_test_reasons": [
+      {
+        "name": "test_complete_safe_live_inference_path_when_authorized",
+        "class": "tests.test_google_adapter_contract",
+        "reason": "Skipping live inference test (ALLOW_LIVE_AI_CALLS_IN_TESTS!=1)"
+      },
+      {
+        "name": "test_exhaustive_multi_tenant_and_rbac_isolation",
+        "class": "tests.test_exhaustive_domain_multitenancy",
+        "reason": "Test requires PostgreSQL engine-level multi-tenant semantics"
+      },
+      {
+        "name": "test_native_concurrent_index_coverage_retry_and_conflict",
+        "class": "tests.test_master_native_index_coverage",
+        "reason": "Requires explicitly isolated local PostgreSQL fixture"
+      },
+      {
+        "name": "test_native_csv_http_atomicity_independent_reads_and_parallel_event_claims",
+        "class": "tests.test_master_native_csv_atomicity",
+        "reason": "Requires explicitly isolated local PostgreSQL fixture"
+      },
+      {
+        "name": "test_native_schema_upgrade_preserves_arrays_json_and_unknown_deadlines",
+        "class": "tests.test_master_native_schema_integrity",
+        "reason": "Requires explicitly isolated local PostgreSQL fixture"
+      },
+      {
+        "name": "test_real_transaction_settings_reset_on_pool_return",
+        "class": "tests.test_neon_database",
+        "reason": "Requires verified owned local PostgreSQL runner"
+      },
+      {
+        "name": "test_native_delivery_serializes_independent_event_loops_and_keeps_real_parents[sent]",
+        "class": "tests.test_master_native_delivery",
+        "reason": "Requires explicitly isolated local PostgreSQL fixture"
+      },
+      {
+        "name": "test_native_delivery_serializes_independent_event_loops_and_keeps_real_parents[failed]",
+        "class": "tests.test_master_native_delivery",
+        "reason": "Requires explicitly isolated local PostgreSQL fixture"
+      },
+      {
+        "name": "test_native_delivery_serializes_independent_event_loops_and_keeps_real_parents[scheduled]",
+        "class": "tests.test_master_native_delivery",
+        "reason": "Requires explicitly isolated local PostgreSQL fixture"
+      },
+      {
+        "name": "test_actual_isolated_clam_engine_clean_and_synthetic_signature_detection",
+        "class": "app.modules.security.tests.test_local_clamav_engine",
+        "reason": "Requires explicitly enabled isolated local ClamAV engine"
+      },
+      {
+        "name": "test_extended_security_boundaries_across_all_domains",
+        "class": "tests.test_extended_core_security_boundaries",
+        "reason": "Test requires PostgreSQL engine-level semantics"
+      },
+      {
+        "name": "test_native_workflow_http_ownership_approval_and_stored_role_denial",
+        "class": "tests.test_master_native_workflow_boundaries",
+        "reason": "Requires exact isolated local PostgreSQL fixture"
+      },
+      {
+        "name": "test_native_public_capture_preserves_crm_and_conversations_and_stale_owner_claim_is_denied",
+        "class": "tests.test_master_native_intake_authority",
+        "reason": "Requires explicitly isolated local PostgreSQL fixture"
+      },
+      {
+        "name": "test_native_foreign_parent_rejected_before_lead_or_acquisition_event[source_id]",
+        "class": "tests.test_master_native_intake_parents",
+        "reason": "Requires exact isolated local PostgreSQL fixture"
+      },
+      {
+        "name": "test_native_foreign_parent_rejected_before_lead_or_acquisition_event[campaign_id]",
+        "class": "tests.test_master_native_intake_parents",
+        "reason": "Requires exact isolated local PostgreSQL fixture"
+      },
+      {
+        "name": "test_native_foreign_parent_rejected_before_lead_or_acquisition_event[property_id]",
+        "class": "tests.test_master_native_intake_parents",
+        "reason": "Requires exact isolated local PostgreSQL fixture"
+      },
+      {
+        "name": "test_native_foreign_parent_rejected_before_lead_or_acquisition_event[campaign_foreign_source]",
+        "class": "tests.test_master_native_intake_parents",
+        "reason": "Requires exact isolated local PostgreSQL fixture"
+      },
+      {
+        "name": "test_invitation_security_comprehensive_matrix",
+        "class": "tests.test_invitation_security",
+        "reason": "Test requires PostgreSQL engine-level semantics"
+      },
+      {
+        "name": "test_real_workflow_timer_worker_creates_one_task_and_replay_is_empty",
+        "class": "tests.test_master_native_workflow_worker",
+        "reason": "Requires explicitly enabled exact local PostgreSQL/Redis worker fixture"
+      },
+      {
+        "name": "test_native_document_gates_persist_evidence_and_stop_invalid_parser",
+        "class": "tests.test_master_native_document_security",
+        "reason": "Requires exact local PostgreSQL and isolated local ClamAV engine"
+      },
+      {
+        "name": "test_residency_uses_canonical_regions_and_retained_policy_controls[postgresql]",
+        "class": "tests.test_regional_schema_contracts",
+        "reason": "requires guarded owned local PostgreSQL and a completed synthetic migration rehearsal"
+      },
+      {
+        "name": "test_inactive_and_other_tenant_residency_policies_are_not_selected[postgresql]",
+        "class": "tests.test_regional_schema_contracts",
+        "reason": "requires guarded owned local PostgreSQL and a completed synthetic migration rehearsal"
+      },
+      {
+        "name": "test_pipeline_order_labels_and_both_terminal_representations[postgresql]",
+        "class": "tests.test_regional_schema_contracts",
+        "reason": "requires guarded owned local PostgreSQL and a completed synthetic migration rehearsal"
+      },
+      {
+        "name": "test_pipeline_scope_is_enforced_before_and_after_cache_population[postgresql]",
+        "class": "tests.test_regional_schema_contracts",
+        "reason": "requires guarded owned local PostgreSQL and a completed synthetic migration rehearsal"
+      },
+      {
+        "name": "test_flag_config_persists_and_unbound_read_cannot_select_another_tenant[postgresql]",
+        "class": "tests.test_regional_schema_contracts",
+        "reason": "requires guarded owned local PostgreSQL and a completed synthetic migration rehearsal"
+      },
+      {
+        "name": "test_flag_rollout_cache_keeps_user_assignments_separate[postgresql]",
+        "class": "tests.test_regional_schema_contracts",
+        "reason": "requires guarded owned local PostgreSQL and a completed synthetic migration rehearsal"
+      },
+      {
+        "name": "test_pipeline_seed_requires_org_and_uses_its_enabled_configured_market[postgresql]",
+        "class": "tests.test_regional_schema_contracts",
+        "reason": "requires guarded owned local PostgreSQL and a completed synthetic migration rehearsal"
+      },
+      {
+        "name": "test_cross_worker_oauth_state_validation_via_redis",
+        "class": "tests.test_oauth_multiworker_security",
+        "reason": "Live Redis not reachable in current environment"
+      },
+      {
+        "name": "test_native_retrieval_hydration_respects_current_parent_policy",
+        "class": "tests.test_master_native_knowledge_permissions",
+        "reason": "Requires explicitly isolated local PostgreSQL fixture"
+      },
+      {
+        "name": "test_native_embedding_worker_writes_vectors_for_all_chunks_before_indexing",
+        "class": "tests.test_master_native_knowledge_permissions",
+        "reason": "Requires explicitly isolated local PostgreSQL fixture"
+      },
+      {
+        "name": "test_native_concurrent_snapshot_http_and_independent_database_proof",
+        "class": "tests.test_master_native_analytics",
+        "reason": "Requires explicitly isolated local PostgreSQL fixture"
+      },
+      {
+        "name": "test_real_parser_worker_commits_parse_and_publishes_actual_stage_messages",
+        "class": "tests.test_master_native_document_worker",
+        "reason": "Requires explicitly enabled exact local PostgreSQL/Redis parser worker"
+      },
+      {
+        "name": "test_live_gemini",
+        "class": "tests.test_gemini_direct",
+        "reason": "Manual direct integration test with live Gemini API"
+      },
+      {
+        "name": "test_database_check_only_on_missing_schema",
+        "class": "tests.test_database_bootstrap_and_migrations",
+        "reason": "Native PostgreSQL bootstrap; run with isolated local PostgreSQL ENV_FILE"
+      },
+      {
+        "name": "test_database_bootstrap_and_idempotence",
+        "class": "tests.test_database_bootstrap_and_migrations",
+        "reason": "Native PostgreSQL bootstrap; run with isolated local PostgreSQL ENV_FILE"
+      },
+      {
+        "name": "test_transaction_rollback_safety",
+        "class": "tests.test_database_bootstrap_and_migrations",
+        "reason": "Native PostgreSQL bootstrap; run with isolated local PostgreSQL ENV_FILE"
+      },
+      {
+        "name": "test_production_check_only_allowed_and_read_only",
+        "class": "tests.test_database_bootstrap_and_migrations",
+        "reason": "Native PostgreSQL bootstrap; run with isolated local PostgreSQL ENV_FILE"
+      },
+      {
+        "name": "test_pg_service_hold_race_and_repeated_history",
+        "class": "tests.test_master_transaction_boundaries",
+        "reason": "PostgreSQL row-lock certification requires an explicit local test database"
+      },
+      {
+        "name": "test_pg_invitation_competing_transactions_preserve_membership[accept]",
+        "class": "tests.test_master_transaction_boundaries",
+        "reason": "PostgreSQL row-lock certification requires an explicit local test database"
+      },
+      {
+        "name": "test_pg_invitation_competing_transactions_preserve_membership[revoke]",
+        "class": "tests.test_master_transaction_boundaries",
+        "reason": "PostgreSQL row-lock certification requires an explicit local test database"
+      },
+      {
+        "name": "test_pg_invitation_cannot_reactivate_suspended_account",
+        "class": "tests.test_master_transaction_boundaries",
+        "reason": "PostgreSQL row-lock certification requires an explicit local test database"
+      },
+      {
+        "name": "test_concurrent_invitation_acceptance_race",
+        "class": "tests.test_concurrent_invitation_acceptance",
+        "reason": "Test requires PostgreSQL engine-level row locking semantics"
+      },
+      {
+        "name": "test_invitation_security_tampering_and_edge_cases",
+        "class": "tests.test_concurrent_invitation_acceptance",
+        "reason": "Test requires PostgreSQL engine-level semantics"
+      },
+      {
+        "name": "test_lead_count_optimization_correctness_and_parity",
+        "class": "tests.test_lead_count_correctness",
+        "reason": "Test requires PostgreSQL engine-level semantics"
+      },
+      {
+        "name": "test_native_budget_http_validation_precision_and_valid_parent_references",
+        "class": "tests.test_master_native_budget_input",
+        "reason": "Requires exact isolated local PostgreSQL fixture"
+      },
+      {
+        "name": "test_real_periodic_worker_replays_one_snapshot_profile_and_issue",
+        "class": "tests.test_master_native_periodic_worker",
+        "reason": "Requires explicitly isolated local PostgreSQL and dedicated worker queue"
+      },
+      {
+        "name": "test_postgresql_concurrent_unit_hold_race",
+        "class": "tests.test_true_pg_concurrency_race",
+        "reason": "Test requires PostgreSQL engine-level concurrency semantics"
+      },
+      {
+        "name": "test_real_domain_event_worker_persists_history_and_replay_is_empty",
+        "class": "tests.test_master_native_domain_event_worker",
+        "reason": "Requires dedicated local PostgreSQL/Redis worker verification"
+      },
+      {
+        "name": "test_real_postgres_migration_lock_contention_commit_and_error_cleanup",
+        "class": "tests.test_migration_lock",
+        "reason": "Requires verified owned local PostgreSQL runner"
+      },
+      {
+        "name": "test_native_vector_filtering_and_dimension_integrity",
+        "class": "tests.test_master_vector_boundaries",
+        "reason": "Requires dedicated local PostgreSQL vector acceptance"
+      },
+      {
+        "name": "test_native_default_upgrade_does_not_invent_measurements_or_consent",
+        "class": "tests.test_master_native_explicit_defaults",
+        "reason": "Requires explicitly isolated local PostgreSQL fixture"
+      },
+      {
+        "name": "test_native_portal_http_maps_own_listing_and_preserves_unresolved_foreign_reference",
+        "class": "tests.test_master_native_portal_reference",
+        "reason": "Requires exact isolated local PostgreSQL fixture"
+      },
+      {
+        "name": "test_native_promise_replay_has_one_unknown_deadline_and_one_internal_review",
+        "class": "tests.test_master_native_commitment_integrity",
+        "reason": "Requires explicitly isolated local PostgreSQL fixture"
+      }
+    ],
+    "excluded_live_test": null,
+    "successful": false,
+    "phase_profiles": {
+      "phase-gw0": [
+        {
+          "test": "tests/test_part11_revenue_intelligence.py::TestAdversarialTenantIsolation::test_leakage_scoping_never_leaks_competitor_losses",
+          "phase": "setup",
+          "seconds": 5.5541,
+          "batch": "2",
+          "end_monotonic": 13445.328197057,
+          "process_cpu": 161.089612014,
+          "peak_rss_kib": 326632,
+          "involuntary_switches": 8032,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_part11_revenue_intelligence.py::TestAdversarialTenantIsolation::test_journey_reconstruction_rejects_cross_tenant_access",
+          "phase": "setup",
+          "seconds": 10.9801,
+          "batch": "2",
+          "end_monotonic": 13457.919640022,
+          "process_cpu": 173.241501916,
+          "peak_rss_kib": 326916,
+          "involuntary_switches": 8662,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_master_build_07_followup_workflow.py::TestNBAConvergenceAdapter::test_nba_adapter_human_active_takeover",
+          "phase": "setup",
+          "seconds": 6.5051,
+          "batch": "3",
+          "end_monotonic": 13807.076759161,
+          "process_cpu": 81.930869454,
+          "peak_rss_kib": 317192,
+          "involuntary_switches": 6144,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_part21_4_2_qualification_extraction.py::TestQualificationExtractionAPI::test_extract_endpoint_success",
+          "phase": "call",
+          "seconds": 57.7386,
+          "batch": "3",
+          "end_monotonic": 13936.566824285,
+          "process_cpu": 200.501790282,
+          "peak_rss_kib": 342452,
+          "involuntary_switches": 10892,
+          "outcome": "failed"
+        },
+        {
+          "test": "tests/test_part21_4_2_qualification_extraction.py::TestQualificationExtractionAPI::test_unauthorized_extract_endpoint",
+          "phase": "setup",
+          "seconds": 7.2703,
+          "batch": "3",
+          "end_monotonic": 13948.05813596,
+          "process_cpu": 210.895598338,
+          "peak_rss_kib": 345524,
+          "involuntary_switches": 17694,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_phase2c3d_longitudinal_shadow_operations.py::TestEvidenceIntegrityAndLineage::test_strict_synthetic_exclusion",
+          "phase": "setup",
+          "seconds": 6.0293,
+          "batch": "3",
+          "end_monotonic": 13962.409744611,
+          "process_cpu": 224.32115756,
+          "peak_rss_kib": 345552,
+          "involuntary_switches": 20403,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_phase2c3d_longitudinal_shadow_operations.py::TestEvidenceIntegrityAndLineage::test_audit_hash_chain_unbroken",
+          "phase": "setup",
+          "seconds": 5.1603,
+          "batch": "3",
+          "end_monotonic": 13969.190229991,
+          "process_cpu": 230.762662481,
+          "peak_rss_kib": 345552,
+          "involuntary_switches": 20444,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_master_work_item_integrity.py::test_task_rejects_invalid_parents_before_writing[missing_conversation]",
+          "phase": "setup",
+          "seconds": 6.6034,
+          "batch": "3",
+          "end_monotonic": 14100.751847443,
+          "process_cpu": 358.910458197,
+          "peak_rss_kib": 357440,
+          "involuntary_switches": 28801,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_part22_production_integration.py::TestEmergencyAutomationPause::test_global_emergency_pause_blocks_guard_chain",
+          "phase": "setup",
+          "seconds": 7.8954,
+          "batch": "5",
+          "end_monotonic": 14670.001077796,
+          "process_cpu": 27.883491101,
+          "peak_rss_kib": 308744,
+          "involuntary_switches": 447,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_tenant_matrix_security.py::test_proof_10_tenant_a_cannot_trigger_tenant_b_workflow",
+          "phase": "setup",
+          "seconds": 6.5689,
+          "batch": "5",
+          "end_monotonic": 14711.801700396,
+          "process_cpu": 68.61727602,
+          "peak_rss_kib": 310528,
+          "involuntary_switches": 3572,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_part3_qualification_matching.py::test_strict_hard_budget_ceiling_enforcement",
+          "phase": "setup",
+          "seconds": 7.103,
+          "batch": "5",
+          "end_monotonic": 14753.071992323,
+          "process_cpu": 109.031454351,
+          "peak_rss_kib": 319172,
+          "involuntary_switches": 6185,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_part9_universal_lead_acquisition.py::test_public_capture_controller_honeypot_and_token",
+          "phase": "setup",
+          "seconds": 8.4544,
+          "batch": "5",
+          "end_monotonic": 14965.04831143,
+          "process_cpu": 315.637542783,
+          "peak_rss_kib": 366464,
+          "involuntary_switches": 22646,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_part9_universal_lead_acquisition.py::test_public_conversation_lead_capture_bridge",
+          "phase": "setup",
+          "seconds": 6.2544,
+          "batch": "5",
+          "end_monotonic": 14973.758710381,
+          "process_cpu": 324.109578632,
+          "peak_rss_kib": 367424,
+          "involuntary_switches": 23386,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_part35_copilot.py::test_copilot_get_action_queue_execution",
+          "phase": "setup",
+          "seconds": 6.4258,
+          "batch": "5",
+          "end_monotonic": 14982.299783397,
+          "process_cpu": 332.365225681,
+          "peak_rss_kib": 369264,
+          "involuntary_switches": 24725,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_part35_copilot.py::test_copilot_explain_opportunity_execution",
+          "phase": "setup",
+          "seconds": 5.1709,
+          "batch": "5",
+          "end_monotonic": 14987.504654654,
+          "process_cpu": 337.432262763,
+          "peak_rss_kib": 369264,
+          "involuntary_switches": 24986,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_part35_copilot.py::test_copilot_action_opportunity_execution",
+          "phase": "setup",
+          "seconds": 7.3957,
+          "batch": "5",
+          "end_monotonic": 14994.934256393,
+          "process_cpu": 344.587004499,
+          "peak_rss_kib": 369264,
+          "involuntary_switches": 25185,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_master_build_04_property_intelligence.py::test_08_property_field_freshness_engine",
+          "phase": "setup",
+          "seconds": 8.8839,
+          "batch": "6",
+          "end_monotonic": 15123.128406586,
+          "process_cpu": 97.909726378,
+          "peak_rss_kib": 360956,
+          "involuntary_switches": 7835,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_part30_integration.py::test_integration_overdue_followup_appears_in_dashboard",
+          "phase": "setup",
+          "seconds": 6.9422,
+          "batch": "6",
+          "end_monotonic": 15180.009476913,
+          "process_cpu": 152.386993092,
+          "peak_rss_kib": 364448,
+          "involuntary_switches": 10696,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_part30_integration.py::test_integration_start_my_day_sequential_queue",
+          "phase": "setup",
+          "seconds": 5.6792,
+          "batch": "6",
+          "end_monotonic": 15220.698372607,
+          "process_cpu": 189.704446671,
+          "peak_rss_kib": 373120,
+          "involuntary_switches": 12792,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_part19_security.py::test_tenant_isolation_on_channel_partners",
+          "phase": "setup",
+          "seconds": 9.4496,
+          "batch": "6",
+          "end_monotonic": 15341.808624941,
+          "process_cpu": 306.571465796,
+          "peak_rss_kib": 407000,
+          "involuntary_switches": 18422,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_master_build_05_ai_gateway.py::TestMemoryService::test_record_and_retrieve",
+          "phase": "call",
+          "seconds": 6.4824,
+          "batch": "7",
+          "end_monotonic": 15395.530115832,
+          "process_cpu": 24.052854608,
+          "peak_rss_kib": 283220,
+          "involuntary_switches": 177,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_part32_unit.py::TestHealthEndpointRegistration::test_liveness_route_registered",
+          "phase": "call",
+          "seconds": 16.1114,
+          "batch": "7",
+          "end_monotonic": 15431.266325686,
+          "process_cpu": 59.171906963,
+          "peak_rss_kib": 340376,
+          "involuntary_switches": 975,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_part7_security_hardening.py::TestTenantIsolation::test_cross_tenant_opportunity_access_blocked",
+          "phase": "setup",
+          "seconds": 10.3419,
+          "batch": "7",
+          "end_monotonic": 15452.909815785,
+          "process_cpu": 79.890510069,
+          "peak_rss_kib": 354352,
+          "involuntary_switches": 3778,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_part7_security_hardening.py::TestTenantIsolation::test_tenant_isolation_ai_tool_lead_context",
+          "phase": "setup",
+          "seconds": 10.1823,
+          "batch": "7",
+          "end_monotonic": 15476.119239947,
+          "process_cpu": 101.987656354,
+          "peak_rss_kib": 354464,
+          "involuntary_switches": 5123,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_part10_ai_workforce.py::test_shared_memory_explicit_beats_inferred",
+          "phase": "setup",
+          "seconds": 7.128,
+          "batch": "7",
+          "end_monotonic": 15508.477573685,
+          "process_cpu": 133.381806803,
+          "peak_rss_kib": 354556,
+          "involuntary_switches": 6902,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_part10_ai_workforce.py::test_e2e_customer_delegation_turn",
+          "phase": "setup",
+          "seconds": 6.7429,
+          "batch": "7",
+          "end_monotonic": 15527.188380403,
+          "process_cpu": 151.670684312,
+          "peak_rss_kib": 354644,
+          "involuntary_switches": 7609,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_part10_ai_workforce.py::test_e2e_manager_command_turn",
+          "phase": "setup",
+          "seconds": 5.8029,
+          "batch": "7",
+          "end_monotonic": 15534.627556671,
+          "process_cpu": 158.781292226,
+          "peak_rss_kib": 354644,
+          "involuntary_switches": 8148,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_master_followup_dispatch.py::test_scheduled_execution_rechecks_current_scope_lifecycle_consent_and_approval[foreign_owner]",
+          "phase": "setup",
+          "seconds": 5.356,
+          "batch": "7",
+          "end_monotonic": 15573.847800931,
+          "process_cpu": 196.94272186,
+          "peak_rss_kib": 354732,
+          "involuntary_switches": 10165,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_master_followup_dispatch.py::test_scheduled_execution_rechecks_current_scope_lifecycle_consent_and_approval[deleted]",
+          "phase": "setup",
+          "seconds": 9.4509,
+          "batch": "7",
+          "end_monotonic": 15584.443705985,
+          "process_cpu": 207.035034683,
+          "peak_rss_kib": 354732,
+          "involuntary_switches": 11590,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_master_followup_dispatch.py::test_scheduled_execution_rechecks_current_scope_lifecycle_consent_and_approval[converted]",
+          "phase": "setup",
+          "seconds": 9.1495,
+          "batch": "7",
+          "end_monotonic": 15603.165365021,
+          "process_cpu": 224.60865964,
+          "peak_rss_kib": 354732,
+          "involuntary_switches": 12675,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_master_followup_dispatch.py::test_scheduled_execution_rechecks_current_scope_lifecycle_consent_and_approval[closed_won]",
+          "phase": "setup",
+          "seconds": 5.1341,
+          "batch": "7",
+          "end_monotonic": 15609.809950309,
+          "process_cpu": 231.145103916,
+          "peak_rss_kib": 354732,
+          "involuntary_switches": 12738,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_master_followup_dispatch.py::test_scheduled_execution_rechecks_current_scope_lifecycle_consent_and_approval[human]",
+          "phase": "setup",
+          "seconds": 5.4951,
+          "batch": "7",
+          "end_monotonic": 15617.073784054,
+          "process_cpu": 238.215393224,
+          "peak_rss_kib": 354732,
+          "involuntary_switches": 13338,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_master_followup_dispatch.py::test_scheduled_execution_rechecks_current_scope_lifecycle_consent_and_approval[responded]",
+          "phase": "setup",
+          "seconds": 7.7066,
+          "batch": "7",
+          "end_monotonic": 15626.142644189,
+          "process_cpu": 246.904262839,
+          "peak_rss_kib": 354732,
+          "involuntary_switches": 13923,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_master_followup_dispatch.py::test_scheduled_execution_rechecks_current_scope_lifecycle_consent_and_approval[approval]",
+          "phase": "setup",
+          "seconds": 6.7221,
+          "batch": "7",
+          "end_monotonic": 15635.625732925,
+          "process_cpu": 255.993956161,
+          "peak_rss_kib": 354732,
+          "involuntary_switches": 14721,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_master_followup_dispatch.py::test_scheduled_execution_rechecks_current_scope_lifecycle_consent_and_approval[revoked]",
+          "phase": "setup",
+          "seconds": 8.1349,
+          "batch": "7",
+          "end_monotonic": 15645.944759559,
+          "process_cpu": 265.967482072,
+          "peak_rss_kib": 354732,
+          "involuntary_switches": 15255,
+          "outcome": "passed"
+        }
+      ],
+      "phase-gw1": [
+        {
+          "test": "tests/test_part29_api.py::test_api_get_property_matches_alias",
+          "phase": "setup",
+          "seconds": 8.5825,
+          "batch": "2",
+          "end_monotonic": 13452.037803248,
+          "process_cpu": 167.77469823,
+          "peak_rss_kib": 414464,
+          "involuntary_switches": 7084,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_part29_api.py::test_api_lead_matches_pagination_limit_offset",
+          "phase": "setup",
+          "seconds": 6.1886,
+          "batch": "2",
+          "end_monotonic": 13460.002158958,
+          "process_cpu": 175.529347765,
+          "peak_rss_kib": 414976,
+          "involuntary_switches": 7390,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_master_build_12_observability.py::TestHealthAggregator::test_hlth_003_timeout_probe_returns_unhealthy",
+          "phase": "call",
+          "seconds": 5.0035,
+          "batch": "3",
+          "end_monotonic": 13755.417464159,
+          "process_cpu": 25.841756741,
+          "peak_rss_kib": 229252,
+          "involuntary_switches": 131,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_part2_property_intelligence.py::test_structured_search_without_gemini",
+          "phase": "setup",
+          "seconds": 7.1397,
+          "batch": "3",
+          "end_monotonic": 13809.630832846,
+          "process_cpu": 78.671029602,
+          "peak_rss_kib": 324044,
+          "involuntary_switches": 2324,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_part27_followup_automation.py::test_first_contact_sla_and_qualifying_contact",
+          "phase": "teardown",
+          "seconds": 5.4334,
+          "batch": "3",
+          "end_monotonic": 13896.743727141,
+          "process_cpu": 155.206621583,
+          "peak_rss_kib": 342544,
+          "involuntary_switches": 9398,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_part27_followup_automation.py::test_sla_breach_detection",
+          "phase": "setup",
+          "seconds": 6.8853,
+          "batch": "3",
+          "end_monotonic": 13909.381106996,
+          "process_cpu": 162.545952789,
+          "peak_rss_kib": 342544,
+          "involuntary_switches": 10223,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_part27_followup_automation.py::test_human_override_snooze_and_reschedule",
+          "phase": "setup",
+          "seconds": 19.354,
+          "batch": "3",
+          "end_monotonic": 13932.724810375,
+          "process_cpu": 183.016607222,
+          "peak_rss_kib": 343528,
+          "involuntary_switches": 13473,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_part27_followup_automation.py::test_stop_conditions_converted_and_opt_out",
+          "phase": "setup",
+          "seconds": 8.0575,
+          "batch": "3",
+          "end_monotonic": 13946.349056714,
+          "process_cpu": 195.385318003,
+          "peak_rss_kib": 344172,
+          "involuntary_switches": 17067,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_part27_followup_automation.py::test_hot_lead_escalation_service",
+          "phase": "setup",
+          "seconds": 6.1237,
+          "batch": "3",
+          "end_monotonic": 13954.202246945,
+          "process_cpu": 202.552032402,
+          "peak_rss_kib": 344172,
+          "involuntary_switches": 17853,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_part27_followup_automation.py::test_grounded_reengagement_draft",
+          "phase": "setup",
+          "seconds": 5.4726,
+          "batch": "3",
+          "end_monotonic": 13967.275847412,
+          "process_cpu": 214.844655349,
+          "peak_rss_kib": 345648,
+          "involuntary_switches": 21604,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_part27_followup_automation.py::test_daily_briefing_live_counts",
+          "phase": "setup",
+          "seconds": 5.701,
+          "batch": "3",
+          "end_monotonic": 13974.237890962,
+          "process_cpu": 221.536304932,
+          "peak_rss_kib": 345808,
+          "involuntary_switches": 22259,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_part29_copilot.py::test_copilot_shortlist_property_for_lead_execution",
+          "phase": "setup",
+          "seconds": 6.3932,
+          "batch": "3",
+          "end_monotonic": 14098.915472605,
+          "process_cpu": 343.056962245,
+          "peak_rss_kib": 370052,
+          "involuntary_switches": 28835,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_part21_9_security.py::TestCrossTenantIsolation::test_malformed_uuid_does_not_cause_server_error",
+          "phase": "setup",
+          "seconds": 7.0992,
+          "batch": "5",
+          "end_monotonic": 14667.188580021,
+          "process_cpu": 24.854053825,
+          "peak_rss_kib": 299212,
+          "involuntary_switches": 444,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_part21_9_security.py::TestCrossTenantIsolation::test_dead_letter_scoped_to_tenant",
+          "phase": "setup",
+          "seconds": 5.5823,
+          "batch": "5",
+          "end_monotonic": 14674.926081442,
+          "process_cpu": 32.450322681,
+          "peak_rss_kib": 299644,
+          "involuntary_switches": 570,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_master_build_04_conversation_engine.py::test_10_whatsapp_pipeline_full_happy_path",
+          "phase": "setup",
+          "seconds": 7.1049,
+          "batch": "5",
+          "end_monotonic": 14710.464972106,
+          "process_cpu": 67.226749405,
+          "peak_rss_kib": 302416,
+          "involuntary_switches": 3584,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_master_build_04_conversation_engine.py::test_12_handoff_gate_blocks_autonomous_dispatch",
+          "phase": "setup",
+          "seconds": 5.0096,
+          "batch": "5",
+          "end_monotonic": 14719.944351738,
+          "process_cpu": 76.417079519,
+          "peak_rss_kib": 304012,
+          "involuntary_switches": 4053,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_part25_copilot_security.py::test_tenant_isolation_lead_deletion",
+          "phase": "setup",
+          "seconds": 5.8813,
+          "batch": "5",
+          "end_monotonic": 14957.285363404,
+          "process_cpu": 308.267991663,
+          "peak_rss_kib": 443884,
+          "involuntary_switches": 18153,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_part25_copilot_security.py::test_prompt_injection_guardrails",
+          "phase": "setup",
+          "seconds": 8.2352,
+          "batch": "5",
+          "end_monotonic": 14965.619924885,
+          "process_cpu": 316.282563868,
+          "peak_rss_kib": 444260,
+          "involuntary_switches": 21202,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_part25_copilot_security.py::test_whatsapp_disabled_policy",
+          "phase": "setup",
+          "seconds": 6.6228,
+          "batch": "5",
+          "end_monotonic": 14972.327597936,
+          "process_cpu": 322.758454648,
+          "peak_rss_kib": 444324,
+          "involuntary_switches": 22694,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_part25_copilot_security.py::test_unauthenticated_request_rejected",
+          "phase": "setup",
+          "seconds": 8.0793,
+          "batch": "5",
+          "end_monotonic": 14980.581772456,
+          "process_cpu": 330.767101716,
+          "peak_rss_kib": 444324,
+          "involuntary_switches": 23008,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_part18_reservations_concurrency.py::test_expired_reservation_allows_rebooking",
+          "phase": "setup",
+          "seconds": 7.3159,
+          "batch": "5",
+          "end_monotonic": 14993.500548366,
+          "process_cpu": 343.282257801,
+          "peak_rss_kib": 446076,
+          "involuntary_switches": 24292,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_part18_reservations_concurrency.py::test_concurrent_simultaneous_reservation_race_condition",
+          "phase": "setup",
+          "seconds": 5.2078,
+          "batch": "5",
+          "end_monotonic": 14999.151060365,
+          "process_cpu": 348.772534167,
+          "peak_rss_kib": 446972,
+          "involuntary_switches": 24704,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_backup_restore.py::TestBackupAndRestorePipeline::test_isolated_database_restoration_and_verification",
+          "phase": "call",
+          "seconds": 5.2769,
+          "batch": "5",
+          "end_monotonic": 15005.147559692,
+          "process_cpu": 354.639327407,
+          "peak_rss_kib": 462336,
+          "involuntary_switches": 24848,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_part21_5_sales_action.py::test_pause_and_resume_followup",
+          "phase": "setup",
+          "seconds": 5.1254,
+          "batch": "6",
+          "end_monotonic": 15093.190607324,
+          "process_cpu": 68.62990911,
+          "peak_rss_kib": 306572,
+          "involuntary_switches": 3468,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_part21_5_sales_action.py::test_truthful_execution_reporting_without_fabrication",
+          "phase": "setup",
+          "seconds": 5.61,
+          "batch": "6",
+          "end_monotonic": 15119.10165062,
+          "process_cpu": 93.822066074,
+          "peak_rss_kib": 308620,
+          "involuntary_switches": 5214,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_part21_5_sales_action.py::test_api_follow_up_pause_and_resume",
+          "phase": "setup",
+          "seconds": 5.2978,
+          "batch": "6",
+          "end_monotonic": 15161.634906043,
+          "process_cpu": 135.057462154,
+          "peak_rss_kib": 331924,
+          "involuntary_switches": 7238,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_part29_security.py::test_security_idor_shortlist_cross_tenant_property_denied",
+          "phase": "setup",
+          "seconds": 6.1272,
+          "batch": "6",
+          "end_monotonic": 15180.214833252,
+          "process_cpu": 152.465185705,
+          "peak_rss_kib": 333004,
+          "involuntary_switches": 9390,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_part25_copilot_tools.py::test_delete_lead_destructive_tool",
+          "phase": "setup",
+          "seconds": 5.529,
+          "batch": "6",
+          "end_monotonic": 15221.336289358,
+          "process_cpu": 189.89864284,
+          "peak_rss_kib": 340492,
+          "involuntary_switches": 11637,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_part35_integration.py::test_action_execution_idempotency",
+          "phase": "setup",
+          "seconds": 8.4121,
+          "batch": "6",
+          "end_monotonic": 15342.866635691,
+          "process_cpu": 307.585974983,
+          "peak_rss_kib": 370664,
+          "involuntary_switches": 21008,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_route_uniqueness.py::test_openapi_operation_ids_unique",
+          "phase": "call",
+          "seconds": 6.9772,
+          "batch": "6",
+          "end_monotonic": 15350.199761695,
+          "process_cpu": 314.905556797,
+          "peak_rss_kib": 396484,
+          "involuntary_switches": 21026,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_global_infrastructure.py::TestConsentService::test_granted_consent_is_detected",
+          "phase": "setup",
+          "seconds": 7.1979,
+          "batch": "7",
+          "end_monotonic": 15393.284133801,
+          "process_cpu": 21.652882,
+          "peak_rss_kib": 282984,
+          "involuntary_switches": 360,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_part21_6_communication_providers.py::test_duplicate_execution_returns_existing_result",
+          "phase": "setup",
+          "seconds": 5.5031,
+          "batch": "7",
+          "end_monotonic": 15418.966962473,
+          "process_cpu": 46.489461576,
+          "peak_rss_kib": 297208,
+          "involuntary_switches": 1674,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_part21_6_communication_providers.py::test_duplicate_webhook_deduplication",
+          "phase": "setup",
+          "seconds": 6.277,
+          "batch": "7",
+          "end_monotonic": 15426.534641892,
+          "process_cpu": 53.849557869,
+          "peak_rss_kib": 299324,
+          "involuntary_switches": 2079,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_part21_6_communication_providers.py::test_tenant_isolation_execution_scoping",
+          "phase": "setup",
+          "seconds": 5.066,
+          "batch": "7",
+          "end_monotonic": 15433.465595909,
+          "process_cpu": 60.546620213,
+          "peak_rss_kib": 299704,
+          "involuntary_switches": 2345,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_master_build_11_security_governance.py::TestCanonicalRBACAndDualNotation::test_unenrolled_broker_has_zero_permissions",
+          "phase": "setup",
+          "seconds": 7.5733,
+          "batch": "7",
+          "end_monotonic": 15456.475025059,
+          "process_cpu": 82.884436061,
+          "peak_rss_kib": 302252,
+          "involuntary_switches": 4664,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_sprint1f_production_activation.py::test_g11_approval_gate_rejects_low_score",
+          "phase": "setup",
+          "seconds": 6.0864,
+          "batch": "7",
+          "end_monotonic": 15469.187520903,
+          "process_cpu": 95.1407833,
+          "peak_rss_kib": 303112,
+          "involuntary_switches": 5404,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_phase2c3a_enrollment.py::TestIdentityAndMappingGates::test_ra01_canonical_tenant_identity_proven",
+          "phase": "setup",
+          "seconds": 6.6842,
+          "batch": "7",
+          "end_monotonic": 15479.978619407,
+          "process_cpu": 105.359650237,
+          "peak_rss_kib": 317044,
+          "involuntary_switches": 6174,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_phase2c3a_enrollment.py::TestProviderBoundaryGates::test_ra07_provider_state_understood",
+          "phase": "setup",
+          "seconds": 5.8844,
+          "batch": "7",
+          "end_monotonic": 15504.567875868,
+          "process_cpu": 129.34447503,
+          "peak_rss_kib": 321908,
+          "involuntary_switches": 7418,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_phase2c3a_enrollment.py::TestEnrollmentApiAndSecurityGates::test_ra13_enrollment_endpoint_implemented",
+          "phase": "call",
+          "seconds": 9.9831,
+          "batch": "7",
+          "end_monotonic": 15531.638926387,
+          "process_cpu": 155.74108528,
+          "peak_rss_kib": 328280,
+          "involuntary_switches": 10023,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_razorpay_production.py::TestPaymentStateMachine::test_valid_forward_transitions",
+          "phase": "setup",
+          "seconds": 12.143,
+          "batch": "7",
+          "end_monotonic": 15587.425660035,
+          "process_cpu": 209.668876678,
+          "peak_rss_kib": 336092,
+          "involuntary_switches": 13851,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_razorpay_production.py::TestPaymentStateMachine::test_idempotent_no_op_allowed",
+          "phase": "setup",
+          "seconds": 9.7737,
+          "batch": "7",
+          "end_monotonic": 15602.360351916,
+          "process_cpu": 224.412750899,
+          "peak_rss_kib": 336176,
+          "involuntary_switches": 15671,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_razorpay_production.py::test_get_plans_catalog",
+          "phase": "setup",
+          "seconds": 5.9047,
+          "batch": "7",
+          "end_monotonic": 15616.617051066,
+          "process_cpu": 238.176871818,
+          "peak_rss_kib": 336800,
+          "involuntary_switches": 16451,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_razorpay_production.py::test_create_order_authoritative_pricing",
+          "phase": "setup",
+          "seconds": 8.0555,
+          "batch": "7",
+          "end_monotonic": 15625.645026093,
+          "process_cpu": 246.799777393,
+          "peak_rss_kib": 336820,
+          "involuntary_switches": 16887,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_razorpay_production.py::test_create_order_idempotency",
+          "phase": "setup",
+          "seconds": 6.9543,
+          "batch": "7",
+          "end_monotonic": 15637.51127419,
+          "process_cpu": 258.254342838,
+          "peak_rss_kib": 342884,
+          "involuntary_switches": 17468,
+          "outcome": "passed"
+        },
+        {
+          "test": "tests/test_razorpay_production.py::test_create_order_invalid_plan",
+          "phase": "setup",
+          "seconds": 7.5606,
+          "batch": "7",
+          "end_monotonic": 15647.641025757,
+          "process_cpu": 268.132680091,
+          "peak_rss_kib": 344088,
+          "involuntary_switches": 18148,
+          "outcome": "passed"
+        }
+      ]
+    }
+  },
+  "error": "Offline child checks failed",
+  "container_creation_acknowledged": true,
+  "owned_container_removed": true,
+  "container_cleanup_error": null,
+  "temporary_source_cleanup": "REMOVED",
+  "suite": "backend",
+  "scope": "Current allowlisted API source in cached exact dependency image; no pull/build, accounts, requests or database",
+  "limits": [
+    "Not a rebuilt release image or full backend/worker acceptance.",
+    "Constructor/interface checks and transport/normalization doubles do not prove live provider/model/account availability."
+  ],
+  "successful": false
+}

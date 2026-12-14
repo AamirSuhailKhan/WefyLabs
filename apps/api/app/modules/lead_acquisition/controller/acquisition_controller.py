@@ -332,7 +332,7 @@ async def website_lead_acquisition(
     # Validate: at least one of phone or email must be present
     if not dto.validate_contact_present():
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail="At least one of 'phone' or 'email' is required"
         )
 

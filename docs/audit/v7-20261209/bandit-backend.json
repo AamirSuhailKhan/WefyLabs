@@ -1,0 +1,33 @@
+{
+  "command": [
+    "C:\\Users\\aamir\\AppData\\Local\\Microsoft\\WindowsApps\\python.EXE",
+    "-m",
+    "bandit",
+    "-r",
+    "apps/api/app",
+    "-ll",
+    "-ii",
+    "-x",
+    "apps/api/app/tests,apps/api/tests",
+    "-f",
+    "json"
+  ],
+  "cwd": "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state",
+  "status": "PASS",
+  "started_at_utc": "2026-12-09T15:21:24.778395+00:00",
+  "scope": "Synthetic allowlisted environment; explicit empty ENV_FILE; no inherited application credentials",
+  "exit_code": 0,
+  "parent_timed_out": false,
+  "interrupted": false,
+  "duration_seconds": 63.808,
+  "observed_process_count": 3,
+  "owned_process_cleanup_verified": true,
+  "surviving_owned_pids": [],
+  "resource_observations": {
+    "total_memory_mb": 7975,
+    "minimum_available_memory_mb": 8,
+    "peak_observed_tree_rss_mb": 78,
+    "basis": "Periodic process/system samples; correlation only, not a crash cause or benchmark"
+  },
+  "finished_at_utc": "2026-12-09T15:22:28.594311+00:00"
+}

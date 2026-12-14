@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="12.274" timestamp="2026-12-12T12:36:23.337165+05:30" hostname="LAPTOP-MCIDT71B"><testcase classname="tests.test_part18_security_isolation" name="test_deal_creation_checks_parent_ownership" time="11.269"><failure message="Failed: DID NOT RAISE DealServiceError">..\..\..\..\OneDrive\Desktop\crm real state\apps\api\tests\test_part18_security_isolation.py:244: in test_deal_creation_checks_parent_ownership
+    with pytest.raises(DealServiceError, match="not found"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE DealServiceError</failure></testcase></testsuite></testsuites>

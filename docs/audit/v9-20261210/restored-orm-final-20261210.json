@@ -1,0 +1,19 @@
+{
+  "scope": "Actual application ORM/session/driver against the independently restored owned local synthetic database; forced read-only transaction; no API/browser or hosted certification",
+  "exit_code": 0,
+  "probe_input_encoding": "Explicit UTF-8 PowerShell OutputEncoding",
+  "successful": true,
+  "checks": {
+    "transaction_read_only": true,
+    "database_identity": true,
+    "migration_head": true,
+    "tenant_relationship": true,
+    "broker_relationship": true,
+    "unicode_name": true,
+    "unicode_array": true,
+    "json_roundtrip": true,
+    "null_preserved": true,
+    "timestamp_preserved": true,
+    "status_preserved": true
+  }
+}

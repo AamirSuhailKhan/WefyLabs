@@ -24,6 +24,7 @@ from __future__ import annotations
 import logging
 from dataclasses import dataclass
 from typing import Optional, Dict, List
+from uuid import UUID
 
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, and_
@@ -105,9 +106,8 @@ class TenantRegionResolver:
 
     Resolution order:
       1. DataResidencyPolicy for organization
-      2. DataResidencyPolicy for country
-      3. Country metadata default region
-      4. GLOBAL fallback
+      2. Country metadata default region (not a stored residency policy)
+      3. GLOBAL fallback
     """
 
     def __init__(self, db: AsyncSession):
@@ -131,8 +131,8 @@ class TenantRegionResolver:
 
         # 1. Check org-level policy
         stmt = select(DataResidencyPolicy).where(and_(
-            DataResidencyPolicy.organization_id == organization_id,
-            DataResidencyPolicy.is_active == True,
+            DataResidencyPolicy.organization_id == UUID(str(organization_id)),
+            DataResidencyPolicy.is_active.is_(True),
         )).limit(1)
         result = await self._db.execute(stmt)
         policy = result.scalar_one_or_none()
@@ -140,9 +140,9 @@ class TenantRegionResolver:
         if policy:
             resolution = RegionResolution(
                 organization_id=organization_id,
-                primary_region=policy.storage_region,
-                backup_region=None,
-                allowed_processing_regions=policy.allowed_transfer_regions or [policy.storage_region],
+                primary_region=policy.primary_region,
+                backup_region=policy.backup_region,
+                allowed_processing_regions=list(policy.allowed_processing_regions or [policy.primary_region]),
                 pii_encryption_required=policy.requires_encryption,
                 resolved_from="policy",
                 policy_id=str(policy.id),
@@ -150,29 +150,8 @@ class TenantRegionResolver:
             self._cache[cache_key] = resolution
             return resolution
 
-        # 2. Check country-level policy
-        if country_code:
-            stmt2 = select(DataResidencyPolicy).where(and_(
-                DataResidencyPolicy.organization_id.is_(None),
-                DataResidencyPolicy.is_active == True,
-            )).limit(1)
-            result2 = await self._db.execute(stmt2)
-            country_policy = result2.scalar_one_or_none()
-
-            if country_policy:
-                resolution = RegionResolution(
-                    organization_id=organization_id,
-                    primary_region=country_policy.storage_region,
-                    backup_region=None,
-                    allowed_processing_regions=country_policy.allowed_transfer_regions or [country_policy.storage_region],
-                    pii_encryption_required=country_policy.requires_encryption,
-                    resolved_from="country_default",
-                    policy_id=str(country_policy.id),
-                )
-                self._cache[cache_key] = resolution
-                return resolution
-
-        # 3. Infer from country code
+        # 0056 requires organization_id: there are no unscoped stored policies.
+        # Country metadata remains a fallback, never another tenant's policy.
         if country_code:
             default_region = self._country_to_region(country_code)
             metadata = REGION_METADATA.get(default_region, REGION_METADATA["GLOBAL"])
@@ -187,7 +166,7 @@ class TenantRegionResolver:
             self._cache[cache_key] = resolution
             return resolution
 
-        # 4. Global fallback
+        # Global fallback
         resolution = RegionResolution(
             organization_id=organization_id,
             primary_region="GLOBAL",

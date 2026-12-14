@@ -1,0 +1,53 @@
+{
+  "head": "d264e9bfa9c8a7fa3c8e50bf3e20d9b66ddae5e7",
+  "verified_files": {
+    "api": 1148,
+    "backend": 1456,
+    "web": 284,
+    "changes": 9
+  },
+  "mismatches": {
+    "api": [],
+    "backend": [],
+    "web": [],
+    "changes": []
+  },
+  "serial": {
+    "tests": 4039,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 53,
+    "exit_code": 0,
+    "workers": 0,
+    "selected_collected_tests": 4039,
+    "terminal_outcome_counts": {
+      "warnings": 25,
+      "": 8062,
+      "passed": 3986,
+      "skipped": 53
+    },
+    "xml_test_count_includes_subtests": true,
+    "xml_suite_reported_tests": 4039,
+    "xml_testcase_elements": 4039,
+    "tests_count_basis": "JUnit suite attributes, which can include subtests; not physical testcase elements."
+  },
+  "same_retry_inputs": true,
+  "cleanup": true,
+  "source_unchanged": true,
+  "same_skips_as_previous": true,
+  "evidence_sha256": {
+    "v11-receipt-api-source-manifest.json": "b2a853b27836a40572f27198097e700eddadbba88b410b531342372d87d74f70",
+    "v11-receipt-api.json": "f4d8a0b585f5ca6cba2c8ae682d64e164abbae470312e838598540e94d0dd929",
+    "v11-receipt-backend-interruption.json": "80ec3de4a018bf50fbf47987761a48c71b6a2969647f055c53e38da8e3a30144",
+    "v11-receipt-backend-invocation.json": "cf4571daebbd3c180c0ac647fb8645a552a1d2cbb0ad42c8924f31801de3ae6f",
+    "v11-receipt-backend-source-manifest.json": "4673669dc9c882234b0dbecfab16a906f55146084877ce06844337ce147403a2",
+    "v11-receipt-chrome-invocation.json": "5c7a25b7bc2971388f95e40ce9001bf15a311f3da15accfc27e8caabd49d475f",
+    "v11-receipt-chrome.json": "23e4301fc037f20d93f7f5289f2ad01bcea1b9303656bf5c5cdf9f2e77fed9ce",
+    "v11-receipt-linux.json": "f5ec3e208946310176070a78476b3a54ca83e11145e5f7925c6efc3e1c3427e7",
+    "v11-receipt-package-smoke.json": "ec255f5dc8dc68f357dd01684abeb27693e51776c660d60e7693744ea924f513",
+    "v11-receipt-package.json": "75e6befdf721ac1766cf33e0e53ef57fd1cb1f1de7499593fd304fb232ad426c",
+    "v11-receipt-retry-invocation.json": "7ff0b020716f0136a9e4712a5174cd81b2015aaa780a56c6a186e2d0b0e4ee05",
+    "v11-receipt-retry-source-manifest.json": "4673669dc9c882234b0dbecfab16a906f55146084877ce06844337ce147403a2",
+    "v11-receipt-retry.json": "ab3dedb76da1e4d6475435e65a1bacef69922548c05c8b852b5ae683b904fc0e"
+  }
+}

@@ -108,7 +108,7 @@ class MarketingCampaignService:
         """Create a new marketing campaign in DRAFT state."""
         if objective not in CampaignObjective.ALL:
             raise HTTPException(
-                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
                 detail=f"Invalid objective '{objective}'. Valid: {sorted(CampaignObjective.ALL)}"
             )
 

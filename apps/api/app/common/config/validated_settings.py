@@ -63,6 +63,12 @@ def normalize_database_url(value: str) -> str:
             raise ValueError
         if url.drivername == 'postgresql+asyncpg' and (not url.host or not url.database):
             raise ValueError
+        # An absolute DNS name may end in a dot. Canonicalize Neon endpoints
+        # before TLS, pooler and migration checks consume the engine URL.
+        # Otherwise that spelling bypasses the provider-specific boundaries.
+        host = (url.host or '').lower().removesuffix('.')
+        if url.drivername == 'postgresql+asyncpg' and host.endswith('.neon.tech'):
+            url = url.set(host=host)
         _ = url.port
         return url.render_as_string(hide_password=False)
     except Exception:

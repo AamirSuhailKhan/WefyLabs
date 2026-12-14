@@ -20,10 +20,47 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / 'scripts/launch'))
 from local_services import LABEL
 from safe_runtime import clean_environment
+from evidence_source import source_file_names
 
 PATHS = ['apps/api/app', 'apps/api/alembic', 'apps/api/scripts',
          'apps/api/alembic.ini', 'apps/api/entrypoint.sh', 'apps/api/requirements.txt',
          'apps/api/requirements.lock.txt', 'apps/api/Dockerfile.prod', 'apps/api/.dockerignore']
+
+
+def working_python_sources():
+    return [name for name in source_file_names('apps/api/app', 'apps/api/alembic', 'apps/api/scripts')
+            if name.endswith('.py')]
+
+
+def overlay_working_tree(context, manifest):
+    """Add new Python source and overlay current bytes on the verified archive."""
+    names = set(manifest)
+    discovered = working_python_sources()
+    names.update(Path(name).relative_to('apps/api').as_posix() for name in discovered)
+    changed, added = [], []
+    total = 0
+    for relative in sorted(names):
+        member = PurePosixPath(relative)
+        if member.is_absolute() or '..' in member.parts or any(part.startswith('.env') for part in member.parts):
+            raise ValueError('Unsafe working source member refused')
+        original = ROOT / 'apps/api' / relative
+        if (not original.is_file() or original.is_symlink()
+                or not original.resolve().is_relative_to(ROOT.resolve())):
+            raise ValueError('Working source member missing or nonregular')
+        raw = original.read_bytes()
+        total += len(raw)
+        if len(raw) > 10_000_000 or total > 100_000_000:
+            raise ValueError('Unexpected working source size')
+        digest = hashlib.sha256(raw).hexdigest()
+        if relative not in manifest:
+            added.append(relative)
+        elif digest != manifest[relative]:
+            changed.append(relative)
+        target = context / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(raw)
+        manifest[relative] = digest
+    return changed, added, total, discovered
 
 
 def main():
@@ -97,23 +134,17 @@ def main():
         if args.working_tree:
             # Retain the verified archive as the base, then replace only its
             # explicit non-secret API allowlist with actual current bytes.
-            changed=[]
-            for relative,previous_hash in list(manifest.items()):
-                original=ROOT/'apps/api'/relative
-                if not original.is_file() or original.is_symlink():raise ValueError('Working source member missing or nonregular')
-                raw=original.read_bytes()
-                if len(raw)>10_000_000:raise ValueError('Unexpected working source size')
-                digest=hashlib.sha256(raw).hexdigest()
-                if digest!=previous_hash:changed.append(relative)
-                (context/relative).write_bytes(raw);manifest[relative]=digest
+            changed, added, total, discovered = overlay_working_tree(context, manifest)
             result.update(source_kind='WORKING_TREE',working_copy_bytes_verified=True,
-                working_copy_changed_files=changed,
+                working_copy_changed_files=changed, working_copy_added_files=added,
                 scope='Local production Dockerfile build from a frozen allowlisted working copy; base commit recorded, current byte manifest verified. Not a clean committed shipping artifact. No push/deploy/provider actions.')
         else:result['source_kind']='COMMITTED_GIT_BLOBS'
         manifest_name = args.label + '-source-manifest.json'
         manifest_bytes = (json.dumps(manifest, sort_keys=True, indent=2) + '\n').encode('utf-8')
         (evidence / manifest_name).write_bytes(manifest_bytes)
-        assert verified_blobs == len(blobs) == len(manifest)
+        assert verified_blobs == len(blobs)
+        if not args.working_tree:
+            assert verified_blobs == len(manifest)
         result.update(source_file_count=len(manifest), context_bytes=total,
                       committed_blob_bytes_verified=not args.working_tree, verified_committed_blobs=verified_blobs,
                       source_manifest=manifest_name,
@@ -147,7 +178,9 @@ def main():
                           configured_user=actual['Config']['User'], image_bytes=actual['Size'])
             result['successful'] = verified and actual['Config']['User'] == 'appuser'
             if args.working_tree:
-                result['working_source_unchanged_during_build']=all(hashlib.sha256((ROOT/'apps/api'/name).read_bytes()).hexdigest()==digest for name,digest in manifest.items())
+                result['working_source_unchanged_during_build']=(discovered == working_python_sources() and all(
+                    (ROOT/'apps/api'/name).is_file() and not (ROOT/'apps/api'/name).is_symlink()
+                    and hashlib.sha256((ROOT/'apps/api'/name).read_bytes()).hexdigest()==digest for name,digest in manifest.items()))
                 result['successful']=result['successful'] and result['working_source_unchanged_during_build']
     except subprocess.TimeoutExpired:
         result.update(build_status='DEADLINE_BUILD_COMPLETION_UNVERIFIED', error_type='TimeoutExpired')

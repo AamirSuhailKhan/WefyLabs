@@ -14,6 +14,8 @@ from app.models.deal_models import (
     DealDocument, DealApprovalRequest, DealCommercialAuditLog,
 )
 from app.models.lead import Lead
+from app.models.property_models import PropertyListing
+from app.infrastructure.tenancy.scope import tenant_lead_filter
 from app.models.organization import Organization
 from app.models.outbox_models import OutboxEvent
 from app.common.redis.distributed_lock import RedisDistributedLock
@@ -25,6 +27,52 @@ def _stage_idx(stage: str) -> int:
 
 class DealServiceError(Exception):
     pass
+
+# Keep Python, PostgreSQL btrim and SQLite trim aligned for legacy receipts.
+_REFERENCE_SPACE = (" \t\n\r\v\f\x1c\x1d\x1e\x1f\x85\xa0\u1680"
+                    "\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009"
+                    "\u200a\u2028\u2029\u202f\u205f\u3000")
+
+_REVIEW_FIELDS = frozenset({
+    "settlement_provenance", "settlement_evidence_url", "reviewed_by_id", "reviewed_at",
+})
+
+
+def _validate_custom_splits(rows, gross, net, basis):
+    """Reconcile supplied allocations before they enter the commercial ledger."""
+    if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
+        raise DealServiceError("Commission splits must be objects")
+    for row in rows:
+        if _REVIEW_FIELDS.intersection(row):
+            raise DealServiceError("Settlement evidence cannot be supplied as an allocation")
+        if row.get("split_basis", basis) != basis:
+            raise DealServiceError("Inconsistent commission split basis")
+
+    def values(keys):
+        result = []
+        for row in rows:
+            supplied = [row[k] for k in keys if k in row]
+            if len(supplied) != 1:
+                raise DealServiceError("Each split requires one consistent allocation field")
+            try:
+                number = Decimal(str(supplied[0]))
+            except (ArithmeticError, ValueError):
+                raise DealServiceError("Invalid commission split number") from None
+            if not number.is_finite() or number < 0 or number > max(gross, Decimal(100)):
+                raise DealServiceError("Commission split number is out of range")
+            result.append(number)
+        return result
+
+    if sum(values(("split_percentage", "split_pct", "percentage"))) != 100:
+        raise DealServiceError("Commission split percentages must total 100")
+    # Legacy split_amount is a net allocation, including for gross-basis invoices.
+    expected = {"gross_amount": gross, "net_amount": net, "split_amount": net,
+                "amount": net if basis == "NET" else gross}
+    for key, total in expected.items():
+        if any(key in row for row in rows) and sum(values((key,))) != total:
+            raise DealServiceError(f"Commission splits do not reconcile {key}")
+    return [dict(row, split_basis=basis) for row in rows]
+
 
 class DealService:
     def __init__(self, db: AsyncSession):
@@ -77,13 +125,27 @@ class DealService:
             ed = ex.scalars().first()
             if ed:
                 return ed
-        lead_res = await self.db.execute(select(Lead).where(Lead.id == lead_uuid, Lead.deleted_at.is_(None)))
-        if not lead_res.scalars().first():
+        # Hold ownership stable through creation. Legacy rows require the same broker.
+        lead = await self.db.scalar(select(Lead.id).where(
+            Lead.id == lead_uuid, Lead.deleted_at.is_(None),
+            tenant_lead_filter(org_uuid, broker_uuid),
+        ).with_for_update(read=True))
+        if lead is None:
             raise DealServiceError(f"Lead {lead_id} not found")
+        listing_id = uuid.UUID(property_id) if property_id else None
+        if listing_id is not None:
+            listing = await self.db.scalar(select(PropertyListing.id).where(
+                PropertyListing.id == listing_id, PropertyListing.deleted_at.is_(None),
+                (PropertyListing.organization_id == org_uuid) | and_(
+                    PropertyListing.organization_id.is_(None), PropertyListing.broker_id == broker_uuid,
+                ),
+            ).with_for_update(read=True))
+            if listing is None:
+                raise DealServiceError(f"Property {property_id} not found")
         deal_ref = await self._generate_deal_reference(organization_id)
         deal = Deal(
             id=uuid.uuid4(), organization_id=org_uuid, broker_id=broker_uuid, lead_id=lead_uuid,
-            property_id=uuid.UUID(property_id) if property_id else None,
+            property_id=listing_id,
             deal_reference=deal_ref, deal_title=deal_title, current_stage=current_stage,
             agreed_price=agreed_price, currency=currency, commission_percentage=commission_percentage,
             tags=tags or [], notes=notes, idempotency_key=idempotency_key, status="ACTIVE",
@@ -313,12 +375,9 @@ class DealService:
         if deal.currency and currency.upper() != deal.currency.upper():
             raise DealServiceError(f"Currency mismatch: deal is denominated in {deal.currency}, but commission specified {currency}")
 
-        ex = await self.db.execute(select(DealCommission).where(DealCommission.deal_id == deal.id))
-        existing_comm = ex.scalars().first()
-        if existing_comm:
-            if idempotency_key or (invoice_reference and existing_comm.invoice_reference == invoice_reference):
-                return existing_comm
-            raise DealServiceError("Commission already recorded for this deal")
+        for value in (tax_deducted, tax_rate_percentage, other_deductions):
+            if value is not None and Decimal(str(value)) < 0:
+                raise DealServiceError("Commission deductions cannot be negative")
 
         # Exact Decimal commission arithmetic
         t_price = Decimal(str(transaction_price))
@@ -338,10 +397,16 @@ class DealService:
         if net < Decimal("0"):
             raise DealServiceError(f"Total deductions ({tax + other}) cannot exceed gross commission ({gross})")
 
-        # Commission Splits
-        if not commission_splits:
+        split_basis = split_basis.strip().upper()
+        if split_basis not in {"GROSS", "NET"}:
+            raise DealServiceError("Commission split basis must be GROSS or NET")
+        if commission_splits:
+            commission_splits = _validate_custom_splits(commission_splits, gross, net, split_basis)
+        else:
             broker_pct = Decimal(str(broker_split_percentage)) if broker_split_percentage is not None else Decimal("70.0")
             agency_pct = Decimal(str(agency_split_percentage)) if agency_split_percentage is not None else (Decimal("100.0") - broker_pct)
+            if not 0 <= broker_pct <= 100 or broker_pct + agency_pct != 100:
+                raise DealServiceError("Commission split percentages must be nonnegative and total 100")
             b_gross = (gross * broker_pct / Decimal("100")).quantize(Decimal("0.0001"))
             a_gross = (gross - b_gross).quantize(Decimal("0.0001"))
             b_net = (net * broker_pct / Decimal("100")).quantize(Decimal("0.0001"))
@@ -353,7 +418,8 @@ class DealService:
                     "split_percentage": float(broker_pct),
                     "gross_amount": float(b_gross),
                     "net_amount": float(b_net),
-                    "amount": float(b_gross)
+                    "split_basis": split_basis,
+                    "amount": float(b_net if split_basis == "NET" else b_gross)
                 },
                 {
                     "recipient_role": "AGENCY_POOL",
@@ -361,10 +427,45 @@ class DealService:
                     "split_percentage": float(agency_pct),
                     "gross_amount": float(a_gross),
                     "net_amount": float(a_net),
-                    "amount": float(a_gross)
+                    "split_basis": split_basis,
+                    "amount": float(a_net if split_basis == "NET" else a_gross)
                 }
             ]
 
+
+        # Lock the existing parent before testing for an absent commission.
+        # This also serializes retries across distinct API processes.
+        await self.db.execute(select(Deal.id).where(
+            Deal.organization_id == deal.organization_id, Deal.id == deal.id,
+        ).with_for_update())
+        existing = await self.db.scalar(select(DealCommission).where(
+            DealCommission.organization_id == deal.organization_id,
+            DealCommission.deal_id == deal.id,
+        ).execution_options(populate_existing=True))
+        if existing is not None:
+            audit = await self.db.scalar(select(DealCommercialAuditLog).where(
+                DealCommercialAuditLog.organization_id == deal.organization_id,
+                DealCommercialAuditLog.deal_id == deal.id,
+                DealCommercialAuditLog.event_type == "commission.recorded",
+            ))
+            same_key = audit and (audit.idempotency_key or None) == (idempotency_key or None)
+            # Settlement appends review metadata to the original split rows.
+            original_splits = []
+            for row in existing.commission_splits or []:
+                clean = {k: v for k, v in row.items() if k not in _REVIEW_FIELDS}
+                clean.setdefault("split_basis", (audit.new_state or {}).get("split_basis") if audit else None)
+                original_splits.append(clean)
+            if (same_key and (idempotency_key or invoice_reference)
+                    and audit.actor_id == str(actor_id)
+                    and (audit.new_state or {}).get("split_basis") == split_basis
+                    and existing.invoice_reference == invoice_reference
+                    and existing.transaction_price == t_price
+                    and existing.commission_percentage == c_pct
+                    and existing.gross_commission == gross and existing.tax_deducted == tax
+                    and existing.net_commission == net and existing.currency == currency.upper()
+                    and original_splits == commission_splits):
+                return existing
+            raise DealServiceError("Commission already recorded for this deal with different or missing replay evidence")
 
         now = datetime.now(timezone.utc)
         commission = DealCommission(
@@ -427,14 +528,18 @@ class DealService:
             OrganizationMember.organization_id == o_uuid,
             OrganizationMember.broker_id == b_uuid
         )
-        res = await self.db.execute(stmt)
-        role = res.scalars().first()
-        if role:
-            return str(role).lower()
-        from app.models.broker import Broker
-        b_res = await self.db.execute(select(Broker.role).where(Broker.id == b_uuid))
-        b_role = b_res.scalars().first()
-        return str(b_role).lower() if b_role else None
+        # A broker's global role cannot certify a tenant's receipts.
+        role = await self.db.scalar(stmt.with_for_update(read=True))
+        return str(role).strip().lower() if role else None
+
+    async def _locked_commission(self, deal):
+        # Reload after waiting even when a caller already loaded the relationship.
+        return await self.db.scalar(
+            select(DealCommission).where(
+                DealCommission.deal_id == deal.id,
+                DealCommission.organization_id == deal.organization_id,
+            ).with_for_update().execution_options(populate_existing=True)
+        )
 
     async def settle_commission(
         self,
@@ -445,7 +550,7 @@ class DealService:
         settled_amount=None,
         payment_reference=None,
         payment_mode="MANUAL_BANK_TRANSFER",
-        provenance="MANUAL_UNVERIFIED",
+        provenance=None,
         currency=None,
         settled_at=None,
         notes=None,
@@ -453,13 +558,7 @@ class DealService:
         idempotency_key=""
     ):
         deal = await self._get_deal_or_raise(deal_id, organization_id)
-        ex = await self.db.execute(
-            select(DealCommission).where(
-                DealCommission.deal_id == deal.id,
-                DealCommission.organization_id == deal.organization_id
-            )
-        )
-        comm = ex.scalars().first()
+        comm = await self._locked_commission(deal)
         if not comm:
             raise DealServiceError("No commission record found for this deal. Commission must be recorded before settlement.")
 
@@ -470,18 +569,61 @@ class DealService:
         if target_amount is None:
             raise DealServiceError("Settlement amount is required")
 
-        # Idempotency / Double-Settlement guard
-        received = Decimal(str(target_amount)).quantize(Decimal("0.0001"))
+        raw_mode = payment_mode.upper() if payment_mode else "MANUAL_BANK_TRANSFER"
+        requested_prov = (provenance or "MANUAL_UNVERIFIED").strip().upper()
+        if requested_prov == "PROVIDER_CONFIRMED":
+            # This human entry point receives no independently verified provider event.
+            raise DealServiceError("Cannot self-assert PROVIDER_CONFIRMED: verified provider evidence is required.")
+        if requested_prov not in {"MANUAL_UNVERIFIED", "MANUAL_REVIEWED"}:
+            raise DealServiceError("Unknown commission settlement provenance")
+        if not payment_reference or not payment_reference.strip():
+            raise DealServiceError("Payment reference is required")
+        payment_reference = payment_reference.strip(_REFERENCE_SPACE)
+        if not 2 <= len(payment_reference) <= 100 or "\x00" in payment_reference:
+            raise DealServiceError("Invalid payment reference")
+        if len(raw_mode) > 30:
+            raise DealServiceError("Payment mode exceeds storage limit")
+
+        received = Decimal(str(target_amount))
+        expected = comm.net_commission if comm.net_commission is not None else comm.gross_commission
         if comm.status in ("PAID", "RECORDED_UNVERIFIED"):
-            if comm.payment_reference == payment_reference and (comm.net_commission == received or comm.gross_commission == received):
-                return comm
-            raise DealServiceError(f"Commission for deal {deal_id} is already settled (Ref: {comm.payment_reference})")
+            if ((comm.payment_reference or "").strip(_REFERENCE_SPACE) != payment_reference or expected != received
+                    or comm.payment_mode != raw_mode):
+                raise DealServiceError(f"Commission for deal {deal_id} is already settled")
+            audit = await self.db.scalar(
+                select(DealCommercialAuditLog).where(
+                    DealCommercialAuditLog.organization_id == deal.organization_id,
+                    DealCommercialAuditLog.deal_id == deal.id,
+                    DealCommercialAuditLog.resource_id == str(comm.id),
+                    DealCommercialAuditLog.event_type.in_(("commission.settled", "commission.recorded_unverified")),
+                ).order_by(DealCommercialAuditLog.created_at.desc()).limit(1)
+            )
+            state = audit.new_state if audit and audit.new_state else {}
+            if (not audit or audit.actor_id != str(actor_id)
+                    or state.get("payment_reference") != comm.payment_reference
+                    or state.get("status") != comm.status
+                    or state.get("notes") != notes
+                    or state.get("settlement_evidence_url") != settlement_evidence_url
+                    or state.get("requested_provenance", requested_prov) != requested_prov
+                    or (provenance is not None and state.get("provenance") != requested_prov)
+                    or state.get("requested_settled_at") != (settled_at.isoformat() if settled_at else None)
+                    or not state.get("provenance")):
+                raise DealServiceError("Settlement replay conflicts with the recorded receipt")
+            comm._provenance = state["provenance"]
+            return comm
 
         # Anti-replay guard: Ensure the payment reference is not already used across the organization
         if payment_reference:
+            # Different commissions have different row locks. Serialize the absent
+            # reference check until commit, then read a fresh READ COMMITTED snapshot.
+            postgres = self.db.get_bind().dialect.name == "postgresql"
+            if postgres:
+                scope = f"commission:{deal.organization_id}:{payment_reference}"
+                await self.db.execute(select(func.pg_advisory_xact_lock(func.hashtextextended(scope, 0))))
+            trim = func.btrim if postgres else func.trim
             existing_ref_stmt = select(DealCommission).where(
                 DealCommission.organization_id == deal.organization_id,
-                DealCommission.payment_reference == payment_reference,
+                trim(DealCommission.payment_reference, _REFERENCE_SPACE) == payment_reference,
                 DealCommission.id != comm.id,
                 DealCommission.status.in_(["PAID", "RECORDED_UNVERIFIED"])
             )
@@ -497,7 +639,6 @@ class DealService:
         if received <= Decimal("0"):
             raise DealServiceError("Settlement amount must be positive")
 
-        expected = (comm.net_commission if comm.net_commission is not None else comm.gross_commission).quantize(Decimal("0.0001"))
         if received > expected:
             raise DealServiceError(f"Settlement amount ({received}) cannot exceed expected net commission ({expected})")
         if received != expected:
@@ -506,30 +647,17 @@ class DealService:
             )
 
         # Provenance truthfulness and authorized reviewer workflow enforcement
-        raw_mode = payment_mode.upper() if payment_mode else "MANUAL_BANK_TRANSFER"
-        requested_prov = (provenance or "MANUAL_UNVERIFIED").upper()
-        is_automated_provider = (
-            raw_mode.startswith("GATEWAY_") or
-            raw_mode.startswith("WEBHOOK_") or
-            raw_mode in ("RAZORPAY", "STRIPE")
-        )
         has_audit_evidence = bool(
             (notes and any(k in notes.upper() for k in ("VERIF", "REVIEW", "AUDIT", "STATEMENT"))) or
-            settlement_evidence_url
+            (settlement_evidence_url and settlement_evidence_url.strip())
         )
 
         actor_role = await self._get_actor_role(deal.organization_id, actor_id)
-        authorized_financial_roles = {"owner", "admin", "finance", "manager", "accountant", "financial_controller", "super_admin"}
+        authorized_financial_roles = {"owner", "admin", "manager"}
 
-        if requested_prov == "PROVIDER_CONFIRMED":
-            if not is_automated_provider:
-                raise DealServiceError(
-                    "Cannot self-assert PROVIDER_CONFIRMED: Automated gateway or webhook confirmation payload is required for provider confirmation."
-                )
-            prov = "PROVIDER_CONFIRMED"
-        elif requested_prov == "MANUAL_REVIEWED":
+        if requested_prov == "MANUAL_REVIEWED":
             # Actor must possess financial reviewer authorization
-            if actor_role and actor_role not in authorized_financial_roles:
+            if actor_role not in authorized_financial_roles:
                 raise DealServiceError(
                     f"Unauthorized reviewer: Role '{actor_role}' lacks financial reviewer authorization to certify manual settlement receipts."
                 )
@@ -542,7 +670,8 @@ class DealService:
         else:
             # If authorized reviewer workflow provides verified audit evidence, classify as MANUAL_REVIEWED;
             # otherwise manual receipts remain strictly MANUAL_UNVERIFIED / RECORDED_UNVERIFIED.
-            if actor_role in authorized_financial_roles and has_audit_evidence:
+            # Only legacy requests omitting provenance may infer review from evidence.
+            if provenance is None and actor_role in authorized_financial_roles and has_audit_evidence:
                 prov = "MANUAL_REVIEWED"
             else:
                 prov = "MANUAL_UNVERIFIED"
@@ -550,7 +679,7 @@ class DealService:
         mode = raw_mode
 
         # Enforce truthful distinction between verified receipt (PAID) and unverified manual entry (RECORDED_UNVERIFIED)
-        comm_status = "PAID" if prov in ("MANUAL_REVIEWED", "PROVIDER_CONFIRMED") else "RECORDED_UNVERIFIED"
+        comm_status = "PAID" if prov == "MANUAL_REVIEWED" else "RECORDED_UNVERIFIED"
 
         now = settled_at or datetime.now(timezone.utc)
         if now.tzinfo is None:
@@ -590,6 +719,8 @@ class DealService:
                 "paid_at": now.isoformat(),
                 "payment_reference": payment_reference,
                 "payment_mode": mode,
+                "requested_provenance": requested_prov,
+                "requested_settled_at": settled_at.isoformat() if settled_at else None,
                 "provenance": prov,
                 "amount_received": str(received),
                 "settlement_evidence_url": settlement_evidence_url,
@@ -655,13 +786,7 @@ class DealService:
 
     async def dispute_commission(self, deal_id, organization_id, actor_id, reason, idempotency_key=""):
         deal = await self._get_deal_or_raise(deal_id, organization_id)
-        ex = await self.db.execute(
-            select(DealCommission).where(
-                DealCommission.deal_id == deal.id,
-                DealCommission.organization_id == deal.organization_id
-            )
-        )
-        comm = ex.scalars().first()
+        comm = await self._locked_commission(deal)
         if not comm:
             raise DealServiceError("No commission record found for this deal")
 
@@ -689,13 +814,7 @@ class DealService:
 
     async def reverse_settlement(self, deal_id, organization_id, actor_id, reason, idempotency_key=""):
         deal = await self._get_deal_or_raise(deal_id, organization_id)
-        ex = await self.db.execute(
-            select(DealCommission).where(
-                DealCommission.deal_id == deal.id,
-                DealCommission.organization_id == deal.organization_id
-            )
-        )
-        comm = ex.scalars().first()
+        comm = await self._locked_commission(deal)
         if not comm:
             raise DealServiceError("No commission record found for this deal")
 
@@ -707,6 +826,13 @@ class DealService:
         comm.status = "PENDING"
         comm.paid_at = None
         comm.payment_reference = None
+        comm.payment_mode = None
+        if comm.commission_splits:
+            # Keep the historical evidence in the audit log, not the pending receipt.
+            comm.commission_splits = [
+                {k: v for k, v in row.items() if k not in _REVIEW_FIELDS}
+                if isinstance(row, dict) else row for row in comm.commission_splits
+            ]
         comm.updated_at = now
         deal.updated_at = now
 
@@ -727,7 +853,7 @@ class DealService:
             event_type=RevenueEventType.REFUND_ISSUED,
             lead_id=deal.lead_id,
             opportunity_id=deal.id,
-            amount=comm.net_commission or comm.gross_commission,
+            amount=comm.net_commission if comm.net_commission is not None else comm.gross_commission,
             currency=comm.currency,
             source="SETTLEMENT_REVERSAL",
             actor_id=actor_id,

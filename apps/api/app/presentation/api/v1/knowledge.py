@@ -171,7 +171,7 @@ async def upload_document(
     except KnowledgeQueueUnavailable as exc:
         raise HTTPException(503, {"message": str(exc), "document_id": exc.document_id, "job_id": exc.job_id}) from None
     except ValueError as exc:
-        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc))
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(exc))
 
     return KnowledgeUploadResponse(**result)
 

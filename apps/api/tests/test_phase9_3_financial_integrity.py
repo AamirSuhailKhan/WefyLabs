@@ -31,7 +31,8 @@ import uuid
 import pytest
 from httpx import AsyncClient, ASGITransport
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select
+from sqlalchemy import select, func
+from app.models.outbox_models import OutboxEvent
 
 from app.main import app
 from app.dependencies import get_db
@@ -233,6 +234,11 @@ async def test_phase9_3_financial_lifecycle_and_reconciliation(
         assert sum_settled["commission_pending"] == 0.0
         assert sum_settled["commission_earned"] == 324000.0
 
+        db_session.expunge_all()
+        paid_detail = await ac.get(f"/api/v1/deals/{deal_id}", headers=headers1)
+        assert paid_detail.status_code == 200
+        assert paid_detail.json()["commission"]["provenance"] == "MANUAL_REVIEWED"
+
         # Verify DB Persistence for DealCommission and RevenueEvent
         db_comm = (await db_session.execute(
             select(DealCommission).where(DealCommission.deal_id == uuid.UUID(deal_id))
@@ -262,6 +268,13 @@ async def test_phase9_3_financial_lifecycle_and_reconciliation(
         assert res_replay.json()["commission_status"] == "PAID"
         assert res_replay.json()["payment_reference"] == "UTR-HDFC-99081234"
 
+        assert res_replay.json()["provenance"] == "MANUAL_REVIEWED"
+        for change in ({"provenance": "MANUAL_UNVERIFIED"}, {"settled_amount": 360000}, {"notes": "different evidence"},
+                       {"payment_mode": "CASH"}, {"provenance": "PROVIDER_CONFIRMED"}):
+            conflict = await ac.post(f"/api/v1/deals/{deal_id}/commissions/settle",
+                                     json=settle_payload | change, headers=headers1)
+            assert conflict.status_code == 400
+
         # Re-check summary: commission_earned is NOT doubled
         res_sum_replay = await ac.get("/api/v1/deals/summary", headers=headers1)
         assert res_sum_replay.json()["commission_earned"] == 324000.0
@@ -276,6 +289,13 @@ async def test_phase9_3_financial_lifecycle_and_reconciliation(
         )
         assert res_reverse.status_code == 200
         assert res_reverse.json()["commission_status"] == "PENDING"
+        db_session.expunge_all()
+        refreshed = await ac.get(f"/api/v1/deals/{deal_id}", headers=headers1)
+        assert refreshed.status_code == 200
+        pending = refreshed.json()["commission"]
+        assert pending["provenance"] == "MANUAL_UNVERIFIED"
+        assert pending["payment_mode"] is None
+        assert all("reviewed_by_id" not in row for row in pending["commission_splits"])
 
         # Verify reversal in summary: commission_pending is back to ₹324,000, commission_earned back to 0
         res_sum_rev = await ac.get("/api/v1/deals/summary", headers=headers1)
@@ -375,6 +395,23 @@ async def test_phase9_3_financial_guardrails_and_precision(
         )
         assert res_excess_deduct.status_code == 400
         assert "cannot exceed gross commission" in res_excess_deduct.json()["detail"]
+
+        zero_deal = await ac.post("/api/v1/deals", headers=headers, json={
+            "lead_id": str(test_lead.id), "deal_title": "Zero net", "currency": "AED",
+        })
+        assert zero_deal.status_code == 201
+        zero = await ac.post(f"/api/v1/deals/{zero_deal.json()['id']}/commissions",
+                             headers=headers, json={"transaction_price": 1000, "currency": "AED",
+                             "commission_percentage": 2, "tax_deducted": 20, "split_basis": "NET"})
+        assert zero.status_code == 201
+        assert zero.json()["net_commission"] == 0
+        db_session.expunge_all()
+        detail = await ac.get(f"/api/v1/deals/{zero_deal.json()['id']}", headers=headers)
+        assert detail.status_code == 200
+        commission = detail.json()["commission"]
+        assert commission["net_commission"] == 0
+        assert commission["split_basis"] == "NET"
+        assert all(row["amount"] == 0 for row in commission["commission_splits"])
 
         # 3. Valid Commission Recording
         res_valid_comm = await ac.post(
@@ -540,7 +577,12 @@ async def test_phase9_3_tenant_isolation_on_financial_mutations(
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("receipt_notes", [
+    "Agent uploaded deposit slip screenshot",
+    "Verified against direct bank credit statement",
+])
 async def test_phase9_3_unverified_manual_settlement_and_provenance_separation(
+    receipt_notes,
     db_session: AsyncSession, test_broker: Broker, test_lead: Lead
 ):
     """
@@ -601,7 +643,7 @@ async def test_phase9_3_unverified_manual_settlement_and_provenance_separation(
             "payment_mode": "MANUAL_BANK_TRANSFER",
             "provenance": "MANUAL_UNVERIFIED",
             "currency": "INR",
-            "notes": "Agent uploaded deposit slip screenshot",
+            "notes": receipt_notes,
             "idempotency_key": "settle-unverif-001"
         }
         res_settle = await ac.post(f"/api/v1/deals/{deal_id}/commissions/settle", json=settle_payload, headers=headers)
@@ -749,6 +791,21 @@ async def test_phase9_3_anti_replay_duplicate_payment_reference_blocked(
         assert res_settle2.status_code == 400
         assert "has already been used in another settlement" in res_settle2.json()["detail"]
 
+        # The database comparison and the transaction lock must agree on the
+        # identity of a receipt that came from a pasted bank statement.
+        for index, reference in enumerate((" UTR-DUPLICATE-CHECK-999 ", "\tUTR-DUPLICATE-CHECK-999\n")):
+            duplicate = await ac.post(
+                f"/api/v1/deals/{deal2_id}/commissions/settle",
+                json={
+                    "settled_amount": 98000.0, "payment_reference": reference,
+                    "payment_mode": "MANUAL_BANK_TRANSFER", "currency": "INR",
+                    "provenance": "MANUAL_REVIEWED", "notes": "Verified against bank statement",
+                    "idempotency_key": f"settle-paste-{index}",
+                }, headers=headers,
+            )
+            assert duplicate.status_code == 400
+            assert "has already been used" in duplicate.json()["detail"]
+
 
 @pytest.mark.asyncio
 async def test_phase9_3_settlement_reviewer_authorization_and_role_escalation_blocked(
@@ -759,7 +816,7 @@ async def test_phase9_3_settlement_reviewer_authorization_and_role_escalation_bl
       1. Ordinary agent (role='agent') cannot certify manual receipts as MANUAL_REVIEWED (HTTP 403 Forbidden).
       2. Caller cannot self-assert PROVIDER_CONFIRMED without automated gateway/webhook evidence (HTTP 400).
       3. MANUAL_REVIEWED requires supporting document URL or verified bank statement notes (HTTP 400).
-      4. Authorized reviewer (role='finance') certifies MANUAL_REVIEWED with evidence, persisting audit metadata.
+      4. Authorized reviewer (role='admin') certifies MANUAL_REVIEWED with evidence, persisting audit metadata.
     """
     async def override_get_db():
         yield db_session
@@ -775,6 +832,8 @@ async def test_phase9_3_settlement_reviewer_authorization_and_role_escalation_bl
         password_hash="pw"
     )
     agent_member = OrganizationMember(organization_id=org.id, broker_id=agent_broker.id, role="agent")
+    test_lead.organization_id = org.id
+    test_lead.broker_id = agent_broker.id
 
     # Finance reviewer broker
     finance_broker = Broker(
@@ -783,7 +842,7 @@ async def test_phase9_3_settlement_reviewer_authorization_and_role_escalation_bl
         name="Fiona Finance",
         password_hash="pw"
     )
-    finance_member = OrganizationMember(organization_id=org.id, broker_id=finance_broker.id, role="finance")
+    finance_member = OrganizationMember(organization_id=org.id, broker_id=finance_broker.id, role="admin")
 
     db_session.add_all([org, agent_broker, agent_member, finance_broker, finance_member])
     await db_session.commit()
@@ -822,6 +881,17 @@ async def test_phase9_3_settlement_reviewer_authorization_and_role_escalation_bl
             },
             headers=agent_headers
         )
+
+        async def financial_state():
+            row = (await db_session.execute(select(
+                DealCommission.status, DealCommission.paid_at, DealCommission.payment_reference
+            ).where(DealCommission.deal_id == uuid.UUID(deal_id)))).one()
+            counts = [await db_session.scalar(select(func.count()).select_from(model))
+                      for model in (RevenueEvent, DealCommercialAuditLog, OutboxEvent)]
+            return tuple(row), counts
+
+        initial = await financial_state()
+        assert initial[0] == ("PENDING", None, None)
 
         # Attack 1: Ordinary agent attempts to self-certify receipt as MANUAL_REVIEWED -> Rejected with 403 Forbidden!
         res_agent_escalate = await ac.post(
@@ -876,6 +946,18 @@ async def test_phase9_3_settlement_reviewer_authorization_and_role_escalation_bl
         assert res_no_evidence.status_code == 400
         assert "Missing settlement evidence" in res_no_evidence.json()["detail"]
 
+        assert await financial_state() == initial
+        for mode in ("GATEWAY_CARD", "WEBHOOK_BANK", "STRIPE", "RAZORPAY"):
+            rejected = await ac.post(
+                f"/api/v1/deals/{deal_id}/commissions/settle",
+                json={"settled_amount": 196000, "payment_reference": "synthetic-ref",
+                      "payment_mode": mode, "provenance": "PROVIDER_CONFIRMED"},
+                headers=finance_headers,
+            )
+            assert rejected.status_code == 400
+            assert "Cannot self-assert" in rejected.json()["detail"]
+            assert await financial_state() == initial
+
         # Success Case: Authorized Finance reviewer certifies receipt as MANUAL_REVIEWED with verified statement notes & evidence URL
         res_legit_settle = await ac.post(
             f"/api/v1/deals/{deal_id}/commissions/settle",
@@ -910,3 +992,26 @@ async def test_phase9_3_settlement_reviewer_authorization_and_role_escalation_bl
         assert pay_event.payload.get("settlement_evidence_url") == "https://vault.wefylabs.com/receipts/hdfc-stmt-777.pdf"
 
 
+
+@pytest.mark.asyncio
+async def test_unsupported_finance_membership_cannot_settle(db_session, test_broker):
+    async def override_get_db():
+        yield db_session
+
+    app.dependency_overrides[get_db] = override_get_db
+    org = Organization(id=uuid.uuid4(), name="Synthetic", slug=uuid.uuid4().hex)
+    db_session.add_all([org, OrganizationMember(
+        organization_id=org.id, broker_id=test_broker.id, role="finance",
+    )])
+    await db_session.commit()
+    token = create_access_token({"sub": test_broker.email, "email": test_broker.email})
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        response = await client.post(
+            f"/api/v1/deals/{uuid.uuid4()}/commissions/settle",
+            headers={"Authorization": f"Bearer {token}", "X-WefyLabs-Organization-Id": str(org.id)},
+            json={"settled_amount": 100, "payment_reference": "synthetic-ref"},
+        )
+    assert response.status_code == 403
+    assert response.json()["detail"]["code"] == "INVALID_ORGANIZATION_ROLE"
+    for model in (DealCommission, RevenueEvent, DealCommercialAuditLog, OutboxEvent):
+        assert await db_session.scalar(select(func.count()).select_from(model)) == 0

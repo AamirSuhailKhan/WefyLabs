@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "scope": "New owned local PostgreSQL16 clones only; no hosted database or existing database downgrade",
+  "source_database": "neon_rehearsal_beb7a9e1640946ff81b49a56fac27eab",
+  "repository_heads": [
+    "0062_unknown_cost_evidence"
+  ],
+  "migration_count": 55,
+  "fresh_migration_seconds": 39.994,
+  "fresh_migration_to_head": true,
+  "schema_comparison": {
+    "count": 1026,
+    "kinds": {
+      "modify_default": 543,
+      "remove_constraint": 35,
+      "remove_index": 123,
+      "add_index": 302,
+      "remove_column": 19,
+      "remove_fk": 1,
+      "add_constraint": 3
+    }
+  },
+  "pool_exhaustion_bounded": true,
+  "statement_timeout_and_rollback_recovery": true,
+  "stale_connection_pre_ping_recovers": true,
+  "synthetic_unicode_json_null_timestamp_tenant_roundtrip": true,
+  "unique_and_foreign_key_enforced": true,
+  "interrupted_write_rolled_back": true,
+  "checked_out_after_drill": 0,
+  "local_checkout_select_return_ms": {
+    "samples": 100,
+    "p50": 4.245,
+    "p95": 8.594,
+    "p99": 9.338,
+    "errors": 0,
+    "scope": "localhost sequential pool checkout + SELECT 1 + rollback/return, including pre_ping; no concurrency or Neon comparison"
+  },
+  "restore_seconds": 18.23,
+  "restored_database": "neon_restored_beb7a9e1640946ff81b49a56fac27eab",
+  "table_count": 414,
+  "migration_head": "0062_unknown_cost_evidence",
+  "all_table_row_counts_and_hashes_match": true,
+  "constraints_sequences_extensions_match": true,
+  "sequence_count": 0,
+  "normalized_equivalent_array_casts": 18,
+  "dump_bytes": 1441117,
+  "dump_sha256": "73b9316a16d2114542e044651b74b7315d6c51a0a73b9d037b33c98225a5285d",
+  "dump_artifact": "backups\\neon\\neon_rehearsal_beb7a9e1640946ff81b49a56fac27eab.dump",
+  "database_bytes": null,
+  "extensions": [
+    {
+      "extname": "plpgsql",
+      "extversion": "1.0"
+    },
+    {
+      "extname": "vector",
+      "extversion": "0.8.7"
+    }
+  ]
+}

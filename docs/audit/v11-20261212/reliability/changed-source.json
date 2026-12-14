@@ -1,0 +1,12 @@
+{
+  "apps/web/package.json": "f8e0453319ff3bc2aa12f6e16df35d36c84496e3f5f0b840c867f4267d25a2bd",
+  "apps/web/package-lock.json": "0cd48866b751d20f27b4ef3523b84512e0be957d22a9eed9ee6653d2aed36940",
+  "scripts/research/v6_runtime/run_container_checks.py": "d4c43386b0a9e58c59208b84e71e8c05039b303c8d87e6e465f1934e50bc86eb",
+  "scripts/launch/run_web_checks.py": "ec75e72499622812d8d9c868abc2e730bc4697f23022d8476c83854ba5531a11",
+  "scripts/research/v6_runtime/run_actual_recovery_workflows.py": "21ab3c5349ad87383bfca5aff480a2ed44202778e6dce85d7bef9c1a26f8dd0d",
+  "apps/api/tests/test_part8_final_integration.py": "cc57c4170b4913e5d3392d6df4e6aec78d1d7096250b2b118d7b1473c0fcfc28",
+  "scripts/audit/v11_sqlite_check.py": "42b487da293aaa3e34840c547fe155cae896e3e085c996e9c5f5cfeb9795f6a2",
+  "apps/api/tests/test_performance_load.py": "64b37def5bee45bc86e9cecafa97048d855dbf2159133dbba17d66c77e9f0df2",
+  "tests/audit/test_v11_web_package.py": "73c2aeef74d7b5aa745042d0fa83b41ab99b242dd9b88bb6d2dc21e93385d3da",
+  "tests/audit/test_v11_backend_batches.py": "952cf92b89385c2c9b1f8da048e864bd186e1f11bf530ef2154c3d76e741cfaa"
+}

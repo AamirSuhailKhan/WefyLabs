@@ -1,0 +1,10 @@
+{
+  "apps/web/package.json": "78fbd50ae5fdb27bfc88c890e4159a87add59690160f9bacc8e6864d5cd77e10",
+  "apps/web/package-lock.json": "09e920f9590ed6918075394b41e3318cd5e1d50c9269b8deaa686abeb02681bb",
+  "scripts/research/v6_runtime/run_container_checks.py": "afd28dd8dcece7ba885ee3e7fe3a18dda32a7f8cc9a0e93a0d05d181411b0a8f",
+  "scripts/launch/run_web_checks.py": "8d74f110e7ee87a354f8d2a33eef32974f6c5009978b6106c3b78a6151e64d8a",
+  "scripts/research/v6_runtime/run_actual_recovery_workflows.py": "04d68a02d5c3cae377d8966e08e1ff2974e02db59a0d1c4b6f69094749caa3a0",
+  "apps/api/tests/test_part8_final_integration.py": "4cbaa351240b6af7be8d8c121948515a9692228f5a8151d5f2f8b411022f599f",
+  "scripts/audit/v11_sqlite_check.py": "8a9f777e92d1cc1ad815ec66eec9877b30d854df72d028fe0ea3547b10b11d53",
+  "apps/api/tests/test_performance_load.py": "329e06d3c69f6b2f854956d164eee8f3224833f925b5ecfff5a1a0d2e4d30ae1"
+}

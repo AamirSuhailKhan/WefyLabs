@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="8" skipped="0" tests="8" time="0.828" timestamp="2026-12-09T20:45:39.338272+05:30" hostname="LAPTOP-MCIDT71B"><testcase classname="tests.test_idempotency_response_authority" name="test_replay_requires_current_authority[anonymous]" time="0.099"><failure message="assert 200 == 401&#10; +  where 200 = &lt;Response [200 OK]&gt;.status_code">..\..\..\..\OneDrive\Desktop\crm real state\apps\api\tests\test_idempotency_response_authority.py:69: in test_replay_requires_current_authority
+    assert result.status_code == expected
+E   assert 200 == 401
+E    +  where 200 = &lt;Response [200 OK]&gt;.status_code</failure></testcase><testcase classname="tests.test_idempotency_response_authority" name="test_replay_requires_current_authority[different-user]" time="0.010"><failure message="AssertionError: assert 'workspace-a' == 'workspace-b'&#10;  &#10;  - workspace-b&#10;  ?           ^&#10;  + workspace-a&#10;  ?           ^">..\..\..\..\OneDrive\Desktop\crm real state\apps\api\tests\test_idempotency_response_authority.py:71: in test_replay_requires_current_authority
+    assert result.json()["workspace"] == "workspace-b"
+E   AssertionError: assert 'workspace-a' == 'workspace-b'
+E     
+E     - workspace-b
+E     ?           ^
+E     + workspace-a
+E     ?           ^</failure></testcase><testcase classname="tests.test_idempotency_response_authority" name="test_replay_requires_current_authority[revoked]" time="0.009"><failure message="assert 200 == 401&#10; +  where 200 = &lt;Response [200 OK]&gt;.status_code">..\..\..\..\OneDrive\Desktop\crm real state\apps\api\tests\test_idempotency_response_authority.py:69: in test_replay_requires_current_authority
+    assert result.status_code == expected
+E   assert 200 == 401
+E    +  where 200 = &lt;Response [200 OK]&gt;.status_code</failure></testcase><testcase classname="tests.test_idempotency_response_authority" name="test_replay_requires_current_authority[workspace-removed]" time="0.006"><failure message="assert 200 == 403&#10; +  where 200 = &lt;Response [200 OK]&gt;.status_code">..\..\..\..\OneDrive\Desktop\crm real state\apps\api\tests\test_idempotency_response_authority.py:69: in test_replay_requires_current_authority
+    assert result.status_code == expected
+E   assert 200 == 403
+E    +  where 200 = &lt;Response [200 OK]&gt;.status_code</failure></testcase><testcase classname="tests.test_idempotency_response_authority" name="test_key_cannot_substitute_a_different_request[method]" time="0.007"><failure message="AssertionError: assert 'POST' == 'PATCH'&#10;  &#10;  - PATCH&#10;  + POST">..\..\..\..\OneDrive\Desktop\crm real state\apps\api\tests\test_idempotency_response_authority.py:88: in test_key_cannot_substitute_a_different_request
+    assert result.json()["method"] == "PATCH"
+E   AssertionError: assert 'POST' == 'PATCH'
+E     
+E     - PATCH
+E     + POST</failure></testcase><testcase classname="tests.test_idempotency_response_authority" name="test_key_cannot_substitute_a_different_request[query]" time="0.006"><failure message="AssertionError: assert 'source=first' == 'source=second'&#10;  &#10;  - source=second&#10;  + source=first">..\..\..\..\OneDrive\Desktop\crm real state\apps\api\tests\test_idempotency_response_authority.py:90: in test_key_cannot_substitute_a_different_request
+    assert result.json()["query"] == "source=second"
+E   AssertionError: assert 'source=first' == 'source=second'
+E     
+E     - source=second
+E     + source=first</failure></testcase><testcase classname="tests.test_idempotency_response_authority" name="test_key_cannot_substitute_a_different_request[payload]" time="0.010"><failure message="assert '2' in '{&quot;value&quot;:1}'">..\..\..\..\OneDrive\Desktop\crm real state\apps\api\tests\test_idempotency_response_authority.py:92: in test_key_cannot_substitute_a_different_request
+    assert '2' in result.json()["payload"]
+E   assert '2' in '{"value":1}'</failure></testcase><testcase classname="tests.test_idempotency_response_authority" name="test_login_tokens_and_cookies_are_not_replayed" time="0.006"><failure message="AssertionError: assert 'alice' == 'bob'&#10;  &#10;  - bob&#10;  + alice">..\..\..\..\OneDrive\Desktop\crm real state\apps\api\tests\test_idempotency_response_authority.py:102: in test_login_tokens_and_cookies_are_not_replayed
+    assert second.json()["session"] == "bob"
+E   AssertionError: assert 'alice' == 'bob'
+E     
+E     - bob
+E     + alice</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,34 @@
+{
+  "run_at_utc": "2026-12-13T09:22:13.217106+00:00",
+  "source_before": {
+    "commit_sha": "d264e9bfa9c8a7fa3c8e50bf3e20d9b66ddae5e7",
+    "source_sha256": "22f3ddeb91803c1a3a8b90d3fec37154bad5c06c21699a9d25d780a30a3fdbfd",
+    "run_at_utc": "2026-12-13T09:14:32.485051+00:00"
+  },
+  "source_after": {
+    "commit_sha": "d264e9bfa9c8a7fa3c8e50bf3e20d9b66ddae5e7",
+    "source_sha256": "22f3ddeb91803c1a3a8b90d3fec37154bad5c06c21699a9d25d780a30a3fdbfd",
+    "run_at_utc": "2026-12-13T09:22:13.214807+00:00"
+  },
+  "allowlisted_source_manifest_sha256": "e00da97ff121ceeb47f0776ad09f6cc8517578fbaaf89f05401f717a0c7cf4a6",
+  "allowlisted_source_file_count": 1456,
+  "cached_dependency_image_id": "sha256:e79d0547913361538e3bbc9269f1bbcd855f9f7a93161cfb627b7dd8a998fb46",
+  "harness_sha256": "8ac5383dc01688ff035fdbf19b4c549bb7176c5a51cb790ecb67f3f6ecbec74f",
+  "harness_unchanged": true,
+  "source_storage": "native-volume",
+  "source_fill_helper_removed": true,
+  "owned_source_volume_removed": true,
+  "result": null,
+  "error": "Child did not produce a result; inspect the retained local log",
+  "container_creation_acknowledged": true,
+  "owned_container_removed": true,
+  "container_cleanup_error": null,
+  "temporary_source_cleanup": "REMOVED",
+  "suite": "backend",
+  "scope": "Current allowlisted API source in cached exact dependency image; no pull/build, accounts, requests or database",
+  "limits": [
+    "Not a rebuilt release image or full backend/worker acceptance.",
+    "Constructor/interface checks and transport/normalization doubles do not prove live provider/model/account availability."
+  ],
+  "successful": false
+}

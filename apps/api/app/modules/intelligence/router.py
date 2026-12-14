@@ -362,7 +362,7 @@ async def compute_benchmark_snapshot(
         snap = await service.compute_benchmark_snapshot(db, definition_id, start, now)
         if not snap:
             raise HTTPException(
-                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
                 detail="Cohort size is below the required privacy threshold (minimum 5 tenants required).",
             )
         return BenchmarkSnapshotResponse.model_validate(snap)
@@ -651,7 +651,7 @@ async def approve_policy(
             "message": "Policy approved. Run pilot cohort check, then activate.",
         }
     except ValueError as e:
-        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(e))
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(e))
 
 
 @router.post(
@@ -726,7 +726,7 @@ async def activate_policy(
             "message": "Policy activated. Rollout starts at 0% traffic and advances 10%/day.",
         }
     except ValueError as e:
-        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(e))
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(e))
 
 
 @router.post(
@@ -764,7 +764,7 @@ async def emergency_pause_rollout(
             "message": "Rollout controller paused. Use /activate to resume or /rollback to revert.",
         }
     except ValueError as e:
-        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(e))
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(e))
 
 
 @router.post(
@@ -806,7 +806,7 @@ async def rollback_policy(
             "message": "Policy rolled back. Traffic set to 0%. Create a new CANDIDATE to re-deploy.",
         }
     except ValueError as e:
-        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(e))
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(e))
 
 
 @router.get(
@@ -1034,7 +1034,7 @@ async def engage_leakage_candidate(
         await db.commit()
         return {"id": rec.id, "status": rec.status, "engaged_at": rec.engaged_at.isoformat()}
     except ValueError as e:
-        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(e))
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(e))
 
 
 @router.post(
@@ -1068,7 +1068,7 @@ async def resolve_leakage_candidate(
             "resolved_at": rec.resolved_at.isoformat() if rec.resolved_at else None,
         }
     except ValueError as e:
-        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(e))
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(e))
 
 
 @router.get(
@@ -1110,7 +1110,7 @@ async def acknowledge_dq_issue(
         await db.commit()
         return {"id": issue.id, "status": issue.status, "acknowledged_at": issue.acknowledged_at.isoformat()}
     except ValueError as e:
-        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(e))
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(e))
 
 
 @router.post(
@@ -1130,7 +1130,7 @@ async def in_review_dq_issue(
         await db.commit()
         return {"id": issue.id, "status": issue.status, "in_review_at": issue.in_review_at.isoformat()}
     except ValueError as e:
-        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(e))
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(e))
 
 
 @router.post(
@@ -1151,7 +1151,7 @@ async def resolve_dq_issue(
         await db.commit()
         return {"id": issue.id, "status": issue.status, "resolved_at": issue.resolved_at.isoformat()}
     except ValueError as e:
-        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(e))
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(e))
 
 
 @router.post(
@@ -1166,7 +1166,7 @@ async def ignore_dq_issue(
 ):
     org_id = _get_org_id(broker)
     if not payload.reason:
-        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="reason is required to ignore an issue")
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail="reason is required to ignore an issue")
     try:
         issue = await DataQualityOperationsService.ignore_issue(
             db, issue_id=issue_id, organization_id=org_id, actor_id=str(broker.id), reason=payload.reason
@@ -1174,7 +1174,7 @@ async def ignore_dq_issue(
         await db.commit()
         return {"id": issue.id, "status": issue.status, "ignored_reason": issue.ignored_reason}
     except ValueError as e:
-        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(e))
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(e))
 
 
 @router.post(
@@ -1195,7 +1195,7 @@ async def reopen_dq_issue(
         await db.commit()
         return {"id": issue.id, "status": issue.status, "reopened_at": issue.reopened_at.isoformat()}
     except ValueError as e:
-        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(e))
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(e))
 
 
 @router.get(
@@ -1255,7 +1255,7 @@ async def record_nba_feedback(
             "override_category": record.override_category,
         }
     except ValueError as e:
-        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(e))
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(e))
 
 
 @router.get(

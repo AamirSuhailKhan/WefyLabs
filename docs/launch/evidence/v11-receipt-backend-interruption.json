@@ -1,0 +1,23 @@
+{
+  "run_id": "f75ff00a74e5430c828561310e15f929",
+  "status": "INTERRUPTED",
+  "last_progress": "41%",
+  "exit_code": 255,
+  "oom_killed": false,
+  "junit_present": false,
+  "cleanup": [
+    [
+      true,
+      null
+    ],
+    [
+      true,
+      null
+    ],
+    [
+      true,
+      null
+    ],
+    "REMOVED"
+  ]
+}

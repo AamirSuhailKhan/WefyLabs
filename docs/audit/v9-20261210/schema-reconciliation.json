@@ -1,0 +1,43 @@
+{
+  "historical_preserved_count": 26,
+  "current_unmapped_preserved_count": 19,
+  "newly_mapped_existing_fields": [
+    {
+      "table": "data_residency_policies",
+      "column": "is_active"
+    },
+    {
+      "table": "data_residency_policies",
+      "column": "policy_key"
+    },
+    {
+      "table": "data_residency_policies",
+      "column": "requires_encryption"
+    },
+    {
+      "table": "market_feature_flags",
+      "column": "config_json"
+    },
+    {
+      "table": "regional_pipeline_stages",
+      "column": "is_terminal"
+    },
+    {
+      "table": "regional_pipeline_stages",
+      "column": "is_won"
+    },
+    {
+      "table": "regional_pipelines",
+      "column": "slug"
+    }
+  ],
+  "exactly_matches_preexisting_seven_mappings": true,
+  "historical_structural_count": 490,
+  "current_structural_count": 483,
+  "historical_combined_count": 1033,
+  "current_combined_count": 1026,
+  "database_only_defaults_both": 543,
+  "historical_arithmetic": "182 + 30 + 243 + 9 + 26 = 490; 490 + 543 = 1033",
+  "current_arithmetic": "182 + 30 + 243 + 9 + 19 = 483; 483 + 543 = 1026",
+  "scope": "Read-only comparison artifact authentication; no semantic classification or schema mutation"
+}

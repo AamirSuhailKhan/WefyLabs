@@ -1,0 +1,12 @@
+{
+  "checks": {
+    "before_fix_uses_preserved_source": true,
+    "before_after_same_test_bytes": true,
+    "before_exit_1_after_exit_0": true,
+    "post_fix_source_matches_current": true,
+    "image_contains_same_fixed_source": true,
+    "retained_dump_checksum_matches": true
+  },
+  "successful": true,
+  "scope": "Preserved pre-fix bytes, unchanged regression tests, corrected code, rebuilt artifact and retained backup checksum; no hosted proof"
+}

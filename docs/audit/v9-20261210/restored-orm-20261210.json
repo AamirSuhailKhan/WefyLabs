@@ -1,0 +1,18 @@
+{
+  "scope": "Actual application ORM/session/driver against the independently restored owned local synthetic database; forced read-only transaction; no API/browser or hosted certification",
+  "exit_code": 0,
+  "successful": false,
+  "checks": {
+    "transaction_read_only": true,
+    "database_identity": true,
+    "migration_head": true,
+    "tenant_relationship": true,
+    "broker_relationship": true,
+    "unicode_name": false,
+    "unicode_array": false,
+    "json_roundtrip": false,
+    "null_preserved": true,
+    "timestamp_preserved": true,
+    "status_preserved": true
+  }
+}

@@ -67,11 +67,15 @@ def engine():
 
 @pytest_asyncio.fixture(scope="session")
 async def tables(engine):
-    async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
-    yield
-    async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.drop_all)
+    try:
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+        yield
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.drop_all)
+    finally:
+        # Dropping tables does not close the pooled aiosqlite worker.
+        await engine.dispose()
 
 
 @pytest_asyncio.fixture

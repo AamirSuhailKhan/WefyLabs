@@ -1,0 +1,18 @@
+{
+  "command": [
+    "docker",
+    "build",
+    "--progress=plain",
+    "--build-arg",
+    "NEXT_PUBLIC_API_URL=http://127.0.0.1:8000/api/v1",
+    "--build-arg",
+    "BACKEND_INTERNAL_URL=http://127.0.0.1:8000",
+    "--tag",
+    "wefylabs-v11-web:7ebae95503ce",
+    "."
+  ],
+  "exit_code": 0,
+  "inputs": 284,
+  "manifest": "v11-receipt-chrome-invocation.json#frontend_file_hashes",
+  "image": "sha256:925a2371ae1b0d12cd7ffea98b2c17656abf2b0782dff7d928cadf306f178d08"
+}

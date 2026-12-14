@@ -1,0 +1,149 @@
+{
+  "status": "PASS",
+  "started_utc": "2026-12-10T08:50:35.676336+00:00",
+  "scope": "Actual API default entrypoint; owned local synthetic PG/Redis; internal network; provider and schema-write gates retained; HTTP boundary smoke only",
+  "build_label": "v9-neon-api-build-20261210",
+  "image_id": "sha256:6704e9bef5abde5e5419ecb114f1bbfdba278b1fb1c996ca466b61aa117e300e",
+  "source_files_verified": 1148,
+  "checks": [
+    {
+      "case": "liveness",
+      "method": "GET",
+      "path": "/health/liveness",
+      "expected": 200,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "case": "readiness",
+      "method": "GET",
+      "path": "/health/readiness",
+      "expected": 200,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "case": "docs_gate",
+      "method": "GET",
+      "path": "/openapi.json",
+      "expected": 503,
+      "status": 503,
+      "passed": true,
+      "error_code": "FEATURE_OUTSIDE_ACTIVE_SURFACE"
+    },
+    {
+      "case": "registration_gate",
+      "method": "POST",
+      "path": "/api/v1/auth/register",
+      "expected": 503,
+      "status": 503,
+      "passed": true,
+      "error_code": "FEATURE_OUTSIDE_ACTIVE_SURFACE"
+    },
+    {
+      "case": "trailing_alias_gate",
+      "method": "GET",
+      "path": "/api/v1/recovery/queue/",
+      "expected": 503,
+      "status": 503,
+      "passed": true,
+      "error_code": "FEATURE_OUTSIDE_ACTIVE_SURFACE"
+    },
+    {
+      "case": "wrong_method_gate",
+      "method": "POST",
+      "path": "/api/v1/recovery/queue",
+      "expected": 503,
+      "status": 503,
+      "passed": true,
+      "error_code": "FEATURE_OUTSIDE_ACTIVE_SURFACE"
+    },
+    {
+      "case": "legacy_execution_gate",
+      "method": "POST",
+      "path": "/api/v1/leads/11111111-1111-4111-8111-111111111111/sales-actions/22222222-2222-4222-8222-222222222222/execute",
+      "expected": 503,
+      "status": 503,
+      "passed": true,
+      "error_code": "FEATURE_OUTSIDE_ACTIVE_SURFACE"
+    },
+    {
+      "case": "workspace_auth",
+      "method": "GET",
+      "path": "/api/v1/recovery/workspaces",
+      "expected": 401,
+      "status": 401,
+      "passed": true
+    },
+    {
+      "case": "queue_auth",
+      "method": "GET",
+      "path": "/api/v1/recovery/queue",
+      "expected": 401,
+      "status": 401,
+      "passed": true
+    }
+  ],
+  "checker_sha256": "3ed138e1fd5dab74aa99a7eb80d834ec314898fb03044f40e796531f70c7f68f",
+  "startup_to_ready_seconds": 24.839,
+  "runtime_observations": {
+    "run_id": "be5be17edd0c49d68590e8ce734202e8",
+    "image_id": "sha256:6704e9bef5abde5e5419ecb114f1bbfdba278b1fb1c996ca466b61aa117e300e",
+    "api_container_name": "wefylabs-v6-preview-api-be5be17edd0c",
+    "runtime": "Actual image CMD/entrypoint; existing owned synthetic DB/Redis; no schema writes requested.",
+    "container_created": true,
+    "configuration_checks": {
+      "internal_network": true,
+      "only_owned_members": true,
+      "network_owner": true,
+      "api_only_owned_network": true,
+      "readonly_root": true,
+      "nonroot": true,
+      "only_tmpfs_no_host_mounts": true,
+      "default_image_command": true
+    },
+    "internal_network_verified": true,
+    "only_owned_network_members": true,
+    "api_uses_only_internal_network": true,
+    "api_has_no_published_port": true,
+    "read_only_root": true,
+    "nonroot_user": "appuser",
+    "no_host_mounts": true,
+    "default_image_command": [
+      "/app/entrypoint.sh"
+    ],
+    "loopback_relay_binding": true,
+    "relay_fixed_target": "api:8000",
+    "relay_has_application_credentials": false,
+    "relay_networks": [
+      "bridge",
+      "wefylabs-v6-preview-net-be5be17edd0c"
+    ],
+    "readiness": {
+      "status": "ready",
+      "degraded": false,
+      "database": "ok",
+      "cache": "ok",
+      "checks": {
+        "database": "ok",
+        "redis": "ok",
+        "rate_limiter": {
+          "backend": "redis",
+          "distributed": true,
+          "degraded": false
+        }
+      },
+      "version": "1.0.0"
+    }
+  },
+  "cleanup": {
+    "relay_container_removed": true,
+    "api_container_removed": true,
+    "owned_network_removed": true,
+    "private_temp_removed": true,
+    "existing_services_preserved": true,
+    "successful": true
+  },
+  "source_unchanged": true,
+  "finished_utc": "2026-12-10T08:51:08.886528+00:00"
+}

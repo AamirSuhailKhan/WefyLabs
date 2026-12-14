@@ -28,6 +28,7 @@ async def test_optional_auth_rejects_malformed_supplied_token(db: AsyncSession):
 
 @pytest.mark.asyncio
 async def test_wrong_algorithm_is_rejected(monkeypatch, db: AsyncSession):
+    monkeypatch.setattr(settings, "SUPABASE_JWT_SECRET", "synthetic-wrong-algorithm-only-" * 2)
     monkeypatch.setattr(settings, "JWT_ACCEPTED_ALGORITHMS", "HS256")
 
     token = jwt.encode(

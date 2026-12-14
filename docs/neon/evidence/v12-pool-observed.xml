@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="2" time="5.842" timestamp="2026-12-13T23:16:36.726022+05:30" hostname="LAPTOP-MCIDT71B"><testcase classname="OneDrive.Desktop.crm real state.scripts.audit.v12_pool_check" name="test_async_pool_released_on_owning_loop[reset_worker_event_loop]" time="1.779"><failure message="assert [None] == [&lt;ProactorEve... debug=False&gt;]&#10;  &#10;  At index 0 diff: None != &lt;ProactorEventLoop running=False closed=True debug=False&gt;&#10;  &#10;  Full diff:&#10;    [&#10;  -     &lt;ProactorEventLoop running=False closed=True debug=False&gt;,&#10;  +     None,&#10;    ]">..\..\..\..\OneDrive\Desktop\crm real state\scripts\audit\v12_pool_check.py:34: in test_async_pool_released_on_owning_loop
+    assert observed == [loop]
+E   assert [None] == [&lt;ProactorEve... debug=False&gt;]
+E     
+E     At index 0 diff: None != &lt;ProactorEventLoop running=False closed=True debug=False&gt;
+E     
+E     Full diff:
+E       [
+E     -     &lt;ProactorEventLoop running=False closed=True debug=False&gt;,
+E     +     None,
+E       ]</failure></testcase><testcase classname="OneDrive.Desktop.crm real state.scripts.audit.v12_pool_check" name="test_async_pool_released_on_owning_loop[close_worker_event_loop]" time="0.016"><failure message="assert [None] == [&lt;ProactorEve... debug=False&gt;]&#10;  &#10;  At index 0 diff: None != &lt;ProactorEventLoop running=False closed=True debug=False&gt;&#10;  &#10;  Full diff:&#10;    [&#10;  -     &lt;ProactorEventLoop running=False closed=True debug=False&gt;,&#10;  +     None,&#10;    ]">..\..\..\..\OneDrive\Desktop\crm real state\scripts\audit\v12_pool_check.py:34: in test_async_pool_released_on_owning_loop
+    assert observed == [loop]
+E   assert [None] == [&lt;ProactorEve... debug=False&gt;]
+E     
+E     At index 0 diff: None != &lt;ProactorEventLoop running=False closed=True debug=False&gt;
+E     
+E     Full diff:
+E       [
+E     -     &lt;ProactorEventLoop running=False closed=True debug=False&gt;,
+E     +     None,
+E       ]</failure></testcase></testsuite></testsuites>

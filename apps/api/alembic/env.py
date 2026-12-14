@@ -28,6 +28,7 @@ from alembic import context
 
 from app.config import settings
 from app.common.config.validated_settings import database_connection_options, migration_database_url
+from app.core.migration_lock import migration_lock
 
 # Import Base and ALL 401 models so Alembic can detect complete schema changes.
 from app.database import Base
@@ -70,7 +71,14 @@ def run_migrations_offline() -> None:
 
 
 def do_run_migrations(connection: Connection) -> None:
+    # Acquire before bootstrap DDL as well as revision reads. A session lock
+    # remains held across Alembic's per-revision and autocommit boundaries.
     external_transaction = connection.in_transaction()
+    with migration_lock(connection, timeout_seconds=settings.DATABASE_MIGRATION_LOCK_TIMEOUT / 1000):
+        _run_locked_migrations(connection, external_transaction=external_transaction)
+
+
+def _run_locked_migrations(connection: Connection, *, external_transaction: bool) -> None:
     target_schema = config.attributes.get("target_schema") or os.getenv("ALEMBIC_SCHEMA")
     if target_schema and not __import__("re").fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", target_schema):
         raise ValueError("Invalid Alembic target schema")

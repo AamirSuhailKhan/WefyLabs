@@ -1,0 +1,7 @@
+{
+  "initial_probe_result": "restored-orm-20261210.json",
+  "cause": "PowerShell OutputEncoding was us-ascii; expected Unicode literals were converted to question marks before Python received the probe",
+  "reproduction": "Literal cafe-with-accent / Japanese / Hindi / Arabic sent over default PowerShell native pipeline became ASCII question marks; ord values 63",
+  "remedy": "Set OutputEncoding to System.Text.UTF8Encoding(false) before passing source to Python; retain original failed probe",
+  "database_mutation": false
+}

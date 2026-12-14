@@ -22,6 +22,7 @@ from __future__ import annotations
 import hashlib
 import logging
 from typing import Any, Optional, Dict
+from uuid import UUID
 
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, and_
@@ -79,18 +80,18 @@ class MarketFlagService:
         Evaluate whether a feature flag is enabled for the given context.
         Evaluation order: Org override → Market flag → System default.
         """
-        cache_key = f"{flag_key}|{market_id}|{organization_id}"
+        cache_key = f"{flag_key}|{market_id}|{organization_id}|{user_id}"
         if cache_key in self._cache:
             return self._cache[cache_key]
 
         from app.models.global_models import MarketFeatureFlag
 
         # 1. Check org-level override (most specific)
-        if organization_id and market_id:
+        if organization_id:
             stmt = select(MarketFeatureFlag).where(and_(
                 MarketFeatureFlag.flag_key == flag_key,
-                MarketFeatureFlag.organization_id == organization_id,
-                MarketFeatureFlag.market_id == market_id,
+                MarketFeatureFlag.organization_id == UUID(str(organization_id)),
+                MarketFeatureFlag.market_id == UUID(str(market_id)) if market_id else MarketFeatureFlag.market_id.is_(None),
             )).limit(1)
             result = await self._db.execute(stmt)
             flag = result.scalar_one_or_none()
@@ -103,7 +104,7 @@ class MarketFlagService:
         if market_id:
             stmt = select(MarketFeatureFlag).where(and_(
                 MarketFeatureFlag.flag_key == flag_key,
-                MarketFeatureFlag.market_id == market_id,
+                MarketFeatureFlag.market_id == UUID(str(market_id)),
                 MarketFeatureFlag.organization_id.is_(None),
             )).limit(1)
             result = await self._db.execute(stmt)
@@ -131,11 +132,13 @@ class MarketFlagService:
         """
         from app.models.global_models import MarketFeatureFlag
 
+        # Current flag rows require an organization. Never search arbitrary tenants.
+        if not organization_id:
+            return None
         conditions = [MarketFeatureFlag.flag_key == flag_key]
-        if organization_id:
-            conditions.append(MarketFeatureFlag.organization_id == organization_id)
-        if market_id:
-            conditions.append(MarketFeatureFlag.market_id == market_id)
+        conditions.append(MarketFeatureFlag.organization_id == UUID(str(organization_id)))
+        conditions.append(MarketFeatureFlag.market_id == UUID(str(market_id))
+                          if market_id else MarketFeatureFlag.market_id.is_(None))
 
         stmt = select(MarketFeatureFlag).where(and_(*conditions)).limit(1)
         result = await self._db.execute(stmt)
@@ -156,10 +159,14 @@ class MarketFlagService:
         """Create or update a feature flag."""
         from app.models.global_models import MarketFeatureFlag
 
+        if not organization_id:
+            raise ValueError("Feature flag writes require organization_id")
+        org_uuid = UUID(str(organization_id))
+        market_uuid = UUID(str(market_id)) if market_id else None
         stmt = select(MarketFeatureFlag).where(and_(
             MarketFeatureFlag.flag_key == flag_key,
-            MarketFeatureFlag.market_id == market_id if market_id else MarketFeatureFlag.market_id.is_(None),
-            MarketFeatureFlag.organization_id == organization_id if organization_id else MarketFeatureFlag.organization_id.is_(None),
+            MarketFeatureFlag.market_id == market_uuid if market_uuid else MarketFeatureFlag.market_id.is_(None),
+            MarketFeatureFlag.organization_id == org_uuid,
         )).limit(1)
         result = await self._db.execute(stmt)
         existing = result.scalar_one_or_none()
@@ -173,8 +180,8 @@ class MarketFlagService:
             self._db.add(MarketFeatureFlag(
                 flag_key=flag_key,
                 is_enabled=is_enabled,
-                market_id=market_id,
-                organization_id=organization_id,
+                market_id=market_uuid,
+                organization_id=org_uuid,
                 rollout_percentage=rollout_percentage,
                 config_json=config_json,
             ))

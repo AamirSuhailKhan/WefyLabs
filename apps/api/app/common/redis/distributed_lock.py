@@ -13,6 +13,7 @@ from __future__ import annotations
 import functools
 import logging
 import time
+import threading
 import uuid
 from contextlib import contextmanager, asynccontextmanager
 from typing import Optional, Generator, AsyncGenerator, Callable, Any
@@ -30,6 +31,7 @@ end
 
 # In-memory lock fallback when Redis is unreachable
 _in_memory_locks: dict[str, tuple[str, float]] = {}
+_fallback_guard = threading.Lock()
 
 
 def _get_redis_sync():
@@ -56,7 +58,16 @@ class RedisDistributedLock:
         """
         token = str(uuid.uuid4())
         key = f"lock:{lock_name}"
-        redis_client = _get_redis_sync()
+        with _fallback_guard:
+            current = _in_memory_locks.get(key)
+            if current and current[1] > time.monotonic():
+                return False, None
+            _in_memory_locks.pop(key, None)
+        try:
+            redis_client = _get_redis_sync()
+        except Exception as exc:
+            logger.warning("Redis lock connector unavailable (%s)", type(exc).__name__)
+            redis_client = None
 
         if redis_client is not None:
             try:
@@ -68,23 +79,23 @@ class RedisDistributedLock:
                     logger.debug(f"[RedisLock] Could not acquire '{lock_name}' — already held")
                     return False, None
             except Exception as exc:
-                logger.warning(f"[RedisLock] Redis error acquiring '{lock_name}': {exc}")
+                logger.warning("Redis lock acquisition failed (%s)", type(exc).__name__)
                 if fail_closed:
                     return False, None
 
-        # In-memory fallback
-        now = time.time()
-        # Clean expired
-        if key in _in_memory_locks:
-            _, expiry = _in_memory_locks[key]
-            if now >= expiry:
-                del _in_memory_locks[key]
+        if fail_closed:
+            # The connector also returns None when Redis is unavailable.
+            return False, None
 
-        if key not in _in_memory_locks:
+        # In-memory fallback
+        with _fallback_guard:
+            now = time.monotonic()
+            current = _in_memory_locks.get(key)
+            if current and current[1] > now:
+                return False, None
             _in_memory_locks[key] = (token, now + ttl_seconds)
             logger.debug(f"[RedisLock Fallback] Acquired in-memory '{lock_name}'")
             return True, token
-        return False, None
 
     @classmethod
     def release(cls, lock_name: str, token: Optional[str]) -> bool:
@@ -95,21 +106,24 @@ class RedisDistributedLock:
             return False
 
         key = f"lock:{lock_name}"
-        redis_client = _get_redis_sync()
+        # A locally issued token still belongs to this process after reconnect.
+        with _fallback_guard:
+            current = _in_memory_locks.get(key)
+            if current and current[0] == token:
+                del _in_memory_locks[key]
+                return True
+        try:
+            redis_client = _get_redis_sync()
+        except Exception as exc:
+            logger.warning("Redis lock connector unavailable (%s)", type(exc).__name__)
+            return False
 
         if redis_client is not None:
             try:
                 res = redis_client.eval(_RELEASE_LUA, 1, key, token)
                 return bool(res)
             except Exception as exc:
-                logger.warning(f"[RedisLock] Redis error releasing '{lock_name}': {exc}")
-
-        # In-memory release
-        if key in _in_memory_locks:
-            current_token, _ = _in_memory_locks[key]
-            if current_token == token:
-                del _in_memory_locks[key]
-                return True
+                logger.warning("Redis lock release failed (%s)", type(exc).__name__)
         return False
 
 

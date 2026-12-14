@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="2" time="2.762" timestamp="2026-12-09T20:45:22.610311+05:30" hostname="LAPTOP-MCIDT71B"><testcase classname="tests.test_migration_lock" name="test_environment_holds_session_lock_before_bootstrap_and_through_migrations" time="0.406"><failure message="AssertionError: Bootstrap DDL ran without the migration session lock&#10;assert False&#10; +  where False = &lt;tests.test_migration_lock.ConnectionProbe object at 0x00000183BC8D63C0&gt;.locked">..\..\..\..\OneDrive\Desktop\crm real state\apps\api\tests\test_migration_lock.py:70: in test_environment_holds_session_lock_before_bootstrap_and_through_migrations
+    load_environment(monkeypatch, connection, migrate)
+..\..\..\..\OneDrive\Desktop\crm real state\apps\api\tests\test_migration_lock.py:58: in load_environment
+    spec.loader.exec_module(module)
+&lt;frozen importlib._bootstrap_external&gt;:759: in exec_module
+    ???
+&lt;frozen importlib._bootstrap&gt;:491: in _call_with_frames_removed
+    ???
+..\..\..\..\OneDrive\Desktop\crm real state\apps\api\alembic\env.py:157: in &lt;module&gt;
+    run_migrations_online()
+..\..\..\..\OneDrive\Desktop\crm real state\apps\api\alembic\env.py:149: in run_migrations_online
+    do_run_migrations(supplied_connection)
+..\..\..\..\OneDrive\Desktop\crm real state\apps\api\alembic\env.py:87: in do_run_migrations
+    connection.execute(text(f"""
+..\..\..\..\OneDrive\Desktop\crm real state\apps\api\tests\test_migration_lock.py:34: in execute
+    assert self.locked, 'Bootstrap DDL ran without the migration session lock'
+E   AssertionError: Bootstrap DDL ran without the migration session lock
+E   assert False
+E    +  where False = &lt;tests.test_migration_lock.ConnectionProbe object at 0x00000183BC8D63C0&gt;.locked</failure></testcase><testcase classname="tests.test_migration_lock" name="test_environment_releases_lock_when_migration_fails" time="0.015"><failure message="AssertionError: Bootstrap DDL ran without the migration session lock&#10;assert False&#10; +  where False = &lt;tests.test_migration_lock.ConnectionProbe object at 0x00000183BC912C10&gt;.locked">..\..\..\..\OneDrive\Desktop\crm real state\apps\api\tests\test_migration_lock.py:82: in test_environment_releases_lock_when_migration_fails
+    load_environment(monkeypatch, connection, fail)
+..\..\..\..\OneDrive\Desktop\crm real state\apps\api\tests\test_migration_lock.py:58: in load_environment
+    spec.loader.exec_module(module)
+&lt;frozen importlib._bootstrap_external&gt;:759: in exec_module
+    ???
+&lt;frozen importlib._bootstrap&gt;:491: in _call_with_frames_removed
+    ???
+..\..\..\..\OneDrive\Desktop\crm real state\apps\api\alembic\env.py:157: in &lt;module&gt;
+    run_migrations_online()
+..\..\..\..\OneDrive\Desktop\crm real state\apps\api\alembic\env.py:149: in run_migrations_online
+    do_run_migrations(supplied_connection)
+..\..\..\..\OneDrive\Desktop\crm real state\apps\api\alembic\env.py:87: in do_run_migrations
+    connection.execute(text(f"""
+..\..\..\..\OneDrive\Desktop\crm real state\apps\api\tests\test_migration_lock.py:34: in execute
+    assert self.locked, 'Bootstrap DDL ran without the migration session lock'
+E   AssertionError: Bootstrap DDL ran without the migration session lock
+E   assert False
+E    +  where False = &lt;tests.test_migration_lock.ConnectionProbe object at 0x00000183BC912C10&gt;.locked</failure></testcase></testsuite></testsuites>

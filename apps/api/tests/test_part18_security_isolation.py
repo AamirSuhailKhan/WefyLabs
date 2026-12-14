@@ -217,3 +217,31 @@ async def test_pipeline_list_and_summary_isolation(multi_tenant_session_factory)
         summary_a = await service.get_pipeline_summary(broker_id=broker_a, organization_id=org_a)
         assert summary_a["total_active_deals"] == 3
         assert summary_a["total_pipeline_value"] == 3000000.0
+
+
+@pytest.mark.asyncio
+async def test_deal_creation_checks_parent_ownership(multi_tenant_session_factory):
+    from sqlalchemy import func, select
+    from app.models.property_models import PropertyListing
+    from app.models.outbox_models import OutboxEvent
+    from app.models.deal_models import DealCommercialAuditLog, DealStageHistory
+
+    factory, broker, org, own, other, foreign_org, foreign = multi_tenant_session_factory
+    async with factory() as db:
+        lead = await db.get(Lead, uuid.UUID(foreign))
+        # Explicit tenant ownership takes precedence even with the same broker.
+        lead.organization_id = uuid.UUID(foreign_org)
+        lead.broker_id = uuid.UUID(broker)
+        listing = PropertyListing(
+            organization_id=uuid.UUID(foreign_org), broker_id=uuid.UUID(broker),
+            title="Synthetic foreign listing", description="Synthetic",
+            price=100, area_value=800, property_type="apartment", status="available",
+        )
+        db.add(listing)
+        await db.commit()
+        service = DealService(db)
+        for contact, prop in [(foreign, None), (own, str(listing.id))]:
+            with pytest.raises(DealServiceError, match="not found"):
+                await service.create_deal(contact, "Synthetic", broker, org, property_id=prop)
+        for model in (Deal, DealStageHistory, DealCommercialAuditLog, OutboxEvent):
+            assert await db.scalar(select(func.count()).select_from(model)) == 0

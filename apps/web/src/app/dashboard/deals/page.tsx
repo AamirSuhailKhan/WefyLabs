@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import { receiptDraft, receiptMessage } from '@/lib/commission-receipt';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   Briefcase, Plus, RefreshCw, X, Shield, Lock, CheckCircle2,
   AlertCircle, ArrowRight, DollarSign, Clock, FileText, UserCheck,
@@ -20,9 +21,9 @@ const IRREVERSIBLE_STAGES = new Set(['reservation', 'booking', 'closing']);
 function formatCurrency(amount?: number | null, currency: string = 'INR'): string {
   if (amount === null || amount === undefined || isNaN(amount)) return '—';
   if (currency === 'INR') {
-    return `₹ ${Number(amount).toLocaleString('en-IN', { maximumFractionDigits: 0 })}`;
+    return `₹ ${Number(amount).toLocaleString('en-IN', { maximumFractionDigits: 4 })}`;
   }
-  return `${currency} ${Number(amount).toLocaleString('en-US', { maximumFractionDigits: 0 })}`;
+  return `${currency} ${Number(amount).toLocaleString('en-US', { maximumFractionDigits: 4 })}`;
 }
 
 export default function DealsPage() {
@@ -98,14 +99,8 @@ export default function DealsPage() {
   });
 
   // Commission Settlement Form
-  const [settleForm, setSettleForm] = useState({
-    settled_amount: 0,
-    payment_reference: '',
-    payment_mode: 'MANUAL_BANK_TRANSFER',
-    provenance: 'MANUAL_UNVERIFIED',
-    settlement_evidence_url: '',
-    notes: 'Verified against bank settlement advice'
-  });
+  const [settleForm, setSettleForm] = useState(() => receiptDraft());
+  const detailRequest = useRef(0);
 
   // Closing Form
   const [closingForm, setClosingForm] = useState({
@@ -147,12 +142,15 @@ export default function DealsPage() {
 
   // Load Deal Detail Workspace
   const openDealWorkspace = async (dealId: string) => {
+    const request = ++detailRequest.current;
+    setActiveDealDetail(null);
     setActiveDealId(dealId);
     setIsLoadingDetail(true);
     setActionSuccess(null);
     setActionError(null);
     try {
       const detail = await api.dealOS.get(dealId);
+      if (request !== detailRequest.current) return;
       setActiveDealDetail(detail);
       // Prepopulate forms
       if (detail) {
@@ -178,31 +176,25 @@ export default function DealsPage() {
           ...prev,
           transaction_price: detail.agreed_price || 3450000,
           currency: detail.currency || (isIndia ? 'INR' : 'AED'),
-          commission_percentage: detail.commission_percentage || 2.0,
+          commission_percentage: detail.commission_percentage ?? 2.0,
           tax_rate_percentage: 0.0,
           split_basis: 'GROSS',
           broker_split_percentage: 70.0,
           agency_split_percentage: 30.0
         }));
-        if (detail.commission) {
-          setSettleForm({
-            settled_amount: detail.commission.net_commission || detail.commission.gross_commission || 0,
-            payment_reference: detail.commission.payment_reference || `UTR-${Date.now().toString().slice(-6)}`,
-            payment_mode: detail.commission.payment_mode ? detail.commission.payment_mode.split(' ')[0] : 'MANUAL_BANK_TRANSFER',
-            provenance: detail.commission.provenance || 'MANUAL_UNVERIFIED',
-            settlement_evidence_url: '',
-            notes: 'Verified against direct bank credit statement'
-          });
-        }
+        setSettleForm(receiptDraft(detail.commission));
       }
     } catch (err: any) {
+      if (request !== detailRequest.current) return;
       setActionError(err?.message || 'Failed to load deal detail');
     } finally {
-      setIsLoadingDetail(false);
+      if (request === detailRequest.current) setIsLoadingDetail(false);
     }
   };
 
   const closeDealWorkspace = () => {
+    detailRequest.current++;
+    setIsLoadingDetail(false);
     setActiveDealId(null);
     setActiveDealDetail(null);
     setDetailTab('overview');
@@ -387,6 +379,7 @@ export default function DealsPage() {
   // Commission Settlement & Revenue Realization
   const handleSettleCommission = async () => {
     if (!activeDealId) return;
+    const request = detailRequest.current;
     if (!settleForm.payment_reference.trim()) {
       setActionError('Payment reference (e.g. UTR / Cheque / Escrow Ref) is required');
       return;
@@ -394,7 +387,7 @@ export default function DealsPage() {
     setActionError(null);
     setActionSuccess(null);
     try {
-      await api.dealOS.settleCommission(activeDealId, {
+      const receipt = await api.dealOS.settleCommission(activeDealId, {
         settled_amount: Number(settleForm.settled_amount),
         payment_reference: settleForm.payment_reference.trim(),
         payment_mode: settleForm.payment_mode,
@@ -404,11 +397,15 @@ export default function DealsPage() {
         settlement_evidence_url: settleForm.settlement_evidence_url || undefined,
         idempotency_key: `settle-${activeDealId}-${Date.now()}`
       });
-      setActionSuccess('Commission settled! Realized revenue recognized with audited provenance.');
+      if (request !== detailRequest.current) return;
+      const message = receiptMessage(receipt);
       await openDealWorkspace(activeDealId);
+      if (detailRequest.current !== request + 1) return;
+      if (message) setActionSuccess(message);
+      else setActionError('Receipt status could not be confirmed. Check the ledger before retrying.');
       await loadData();
     } catch (err: any) {
-      setActionError(err?.message || 'Settlement recording failed');
+      if (request === detailRequest.current) setActionError(err?.message || 'Settlement recording failed');
     }
   };
 
@@ -1417,19 +1414,19 @@ export default function DealsPage() {
                           {/* Split Breakdown */}
                           {activeDealDetail.commission.commission_splits && (
                             <div className="space-y-1.5 pt-1">
-                              <span className="text-[11px] font-mono font-bold text-[#1A1A1A] block">70/30 Configured Split Allocation</span>
+                              <span className="text-[11px] font-mono font-bold text-[#1A1A1A] block">Commission allocation</span>
                               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                 {activeDealDetail.commission.commission_splits.map((split: any, idx: number) => (
                                   <div key={idx} className="flex justify-between items-center text-xs font-mono bg-[#FAF7F2] p-2.5 rounded border border-[#EAE7E1]">
                                     <div>
-                                      <span className="font-bold block">{split.recipient_role || split.role} ({split.split_percentage || split.percentage}%)</span>
-                                      <span className="text-[10px] text-[#6B6B6B]">ID: {split.recipient_id || 'AGENCY'}</span>
+                                      <span className="font-bold block">{split.recipient_role || split.role} ({split.split_percentage ?? split.split_pct ?? split.percentage}%)</span>
+                                      <span className="text-[10px] text-[#6B6B6B]">ID: {split.recipient_id ?? split.agent_id ?? 'Unavailable'}</span>
                                     </div>
                                     <div className="text-right">
                                       <span className="font-bold text-emerald-800 block">
-                                        Net: {formatCurrency(split.net_amount || split.amount, activeDealDetail.commission.currency)}
+                                        Net: {formatCurrency(split.net_amount ?? split.split_amount, activeDealDetail.commission.currency)}
                                       </span>
-                                      {split.gross_amount && (
+                                      {split.gross_amount != null && (
                                         <span className="text-[10px] text-[#6B6B6B]">
                                           Gross: {formatCurrency(split.gross_amount, activeDealDetail.commission.currency)}
                                         </span>
@@ -1447,7 +1444,7 @@ export default function DealsPage() {
                               <div className="flex justify-between items-center">
                                 <span className="text-xs font-mono font-bold text-emerald-950 flex items-center gap-1.5">
                                   <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                                  REVENUE REALIZED &amp; SETTLED
+                                  PAYMENT RECORDED
                                 </span>
                                 <div className="flex items-center gap-2">
                                   <span className={`px-2 py-0.5 rounded text-[10px] font-bold font-mono border ${
@@ -1455,7 +1452,7 @@ export default function DealsPage() {
                                       ? 'bg-emerald-200 text-emerald-900 border-emerald-400'
                                       : 'bg-blue-100 text-blue-900 border-blue-300'
                                   }`}>
-                                    PROVENANCE: {activeDealDetail.commission.provenance || 'MANUAL_REVIEWED'}
+                                    PROVENANCE: {activeDealDetail.commission.provenance || 'MANUAL_UNVERIFIED'}
                                   </span>
                                   <button
                                     onClick={handleReverseSettlement}
@@ -1518,7 +1515,7 @@ export default function DealsPage() {
                               <div className="flex justify-between items-center">
                                 <h4 className="text-xs font-mono font-bold text-[#1A1A1A] uppercase flex items-center gap-1.5">
                                   <DollarSign className="w-4 h-4 text-emerald-700" />
-                                  Record Settlement Receipt &amp; Realize Revenue
+                                  Record settlement receipt
                                 </h4>
                                 <button
                                   onClick={handleDisputeCommission}
@@ -1574,7 +1571,6 @@ export default function DealsPage() {
                                   >
                                     <option value="MANUAL_UNVERIFIED">MANUAL_UNVERIFIED — User Entry (Awaiting Audit Review)</option>
                                     <option value="MANUAL_REVIEWED">MANUAL_REVIEWED — Reviewed &amp; Verified by Accountant</option>
-                                    <option value="PROVIDER_CONFIRMED">PROVIDER_CONFIRMED — Automated Gateway / Direct Wire Advice</option>
                                   </select>
                                 </div>
                                 <div>
@@ -1583,7 +1579,7 @@ export default function DealsPage() {
                                     type="text"
                                     value={settleForm.notes}
                                     onChange={(e) => setSettleForm({ ...settleForm, notes: e.target.value })}
-                                    placeholder="Verified against bank credit statement"
+                                    placeholder="Enter review evidence, if available"
                                     className="w-full bg-white border border-[#D4D0C8] rounded px-2.5 py-1.5 text-xs font-mono"
                                   />
                                 </div>
@@ -1592,7 +1588,7 @@ export default function DealsPage() {
                                 onClick={handleSettleCommission}
                                 className="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg text-xs font-mono font-bold"
                               >
-                                Record Settlement &amp; Recognize Revenue
+                                Record receipt
                               </button>
                             </div>
                           )}

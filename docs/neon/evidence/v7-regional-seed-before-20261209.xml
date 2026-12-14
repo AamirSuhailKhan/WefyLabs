@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="2.728" timestamp="2026-12-09T20:48:17.542655+05:30" hostname="LAPTOP-MCIDT71B"><testcase classname="tests.test_regional_schema_contracts" name="test_pipeline_seed_requires_org_and_uses_its_enabled_configured_market" time="1.711"><failure message="sqlalchemy.exc.ArgumentError: Join target, typically a FROM expression, or ORM relationship attribute expected, got &lt;sqlalchemy.sql.selectable.Select object at 0x00000219035B6210&gt;.">..\..\..\..\OneDrive\Desktop\crm real state\apps\api\tests\test_regional_schema_contracts.py:196: in test_pipeline_seed_requires_org_and_uses_its_enabled_configured_market
+    await service.seed_default_pipelines()
+..\..\..\..\OneDrive\Desktop\crm real state\apps\api\app\modules\global_\pipelines\regional_pipeline_service.py:294: in seed_default_pipelines
+    .join(sa_select(Market).where(Market.is_enabled == True))
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;string&gt;:2: in join
+    ???
+..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\sql\base.py:284: in _generative
+    x = fn(self, *args, **kw)
+        ^^^^^^^^^^^^^^^^^^^^^
+..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\sql\selectable.py:5597: in join
+    join_target = coercions.expect(
+..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\sql\coercions.py:425: in expect
+    return impl._implicit_coercions(
+..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\sql\coercions.py:1262: in _implicit_coercions
+    self._raise_for_expected(element, argname, resolved)
+..\..\Python\pythoncore-3.14-64\Lib\site-packages\sqlalchemy\sql\coercions.py:519: in _raise_for_expected
+    raise exc.ArgumentError(msg, code=code) from err
+E   sqlalchemy.exc.ArgumentError: Join target, typically a FROM expression, or ORM relationship attribute expected, got &lt;sqlalchemy.sql.selectable.Select object at 0x00000219035B6210&gt;.</failure></testcase></testsuite></testsuites>

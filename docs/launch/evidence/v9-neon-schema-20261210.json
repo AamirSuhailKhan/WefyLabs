@@ -1,0 +1,50 @@
+{
+  "database_tables": 414,
+  "model_tables": 413,
+  "missing_model_tables": [],
+  "missing_columns": [],
+  "raw_difference_groups": 483,
+  "default_classification_counts": {
+    "ABSENT_BOTH": 5071,
+    "TEXT_IDENTICAL_NOT_SEMANTIC_REVIEWED": 475,
+    "DATABASE_ONLY_SERVER_DEFAULT": 543,
+    "TEXT_DIFFERENT_EQUIVALENCE_UNKNOWN": 23
+  },
+  "commit_sha": "d264e9bfa9c8a7fa3c8e50bf3e20d9b66ddae5e7",
+  "source_sha256": "37be10ccc7c52198df377ca44004acf6587b0d20b6bb048fc7cae4bb8116f53f",
+  "run_at_utc": "2026-12-10T08:47:14.798388+00:00",
+  "execution_status": "COMPLETED_READ_ONLY",
+  "transaction_read_only": "on",
+  "migration_heads": [
+    "0062_unknown_cost_evidence"
+  ],
+  "schema_difference_operations": 483,
+  "classification_counts": {
+    "UNIQUE_INDEX_REPRESENTATION_CANDIDATE": 30,
+    "INDEX_REVIEW_REQUIRED": 243,
+    "INDEX_SIGNATURE_NAME_CHANGE_CANDIDATE": 182,
+    "LEGACY_COLUMN_PRESERVE": 19,
+    "CONSTRAINT_PRESERVE_AND_REVIEW": 9
+  },
+  "default_columns_reviewed_as_metadata": 6112,
+  "semantic_defaults_reviewed": 0,
+  "audit_tool_sha256": "a966b5a6d708919a96a185ffac26c8e5280865e3998fb22b40b98bce7c479038",
+  "sqlalchemy": "2.0.51",
+  "alembic": "1.18.5",
+  "artifacts": {
+    "docs/launch/evidence/v9-neon-schema-20261210-defaults.json": "bfde9ac093117f8e3dddcc62a89024d69629c65588f88a0f0965cfa39e4c19a9",
+    "docs/launch/evidence/v9-neon-schema-20261210-differences.json": "0bd950e49d0c5bf84eaf495f3de52eeb87b06e5662c6a580a534925e33f8b1c7"
+  },
+  "scope": "Owned synthetic PostgreSQL catalog/metadata only. No migration, DDL, row change, default invocation or semantic-equivalence conclusion.",
+  "source_documentation": [
+    "https://alembic.sqlalchemy.org/en/latest/autogenerate.html",
+    "https://alembic.sqlalchemy.org/en/latest/api/runtime.html#alembic.runtime.environment.EnvironmentContext.configure.params.compare_server_default"
+  ],
+  "limits": [
+    "Every difference/default remains OPEN",
+    "Name/signature/unique-index candidates are not permission to drop/recreate objects",
+    "No generated migration was applied",
+    "No defaults evaluated for equality",
+    "No real customer/hosted/schema parity claim"
+  ]
+}

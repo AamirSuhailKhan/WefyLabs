@@ -1,0 +1,8 @@
+{
+  "status": "FAIL",
+  "stage": "pre-allocation build-label validation",
+  "error_type": "AssertionError",
+  "cause": "Smoke invocation expected a lowercase source-kind spelling instead of the build tool actual enum",
+  "resources_started": false,
+  "remedy": "Require successful current-working-tree build flag and all 1148 manifest hashes, using actual recorded enum"
+}

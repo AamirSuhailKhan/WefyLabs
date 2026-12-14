@@ -575,7 +575,7 @@ async def get_lead_journey(
     try:
         lid = uuid.UUID(lead_id)
     except ValueError:
-        raise HTTPException(status_code=getattr(status, "HTTP_422_UNPROCESSABLE_CONTENT", status.HTTP_422_UNPROCESSABLE_ENTITY), detail="Invalid lead UUID format.")
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail="Invalid lead UUID format.")
 
     svc = RevenueIntelligenceService(db, actor_id=current_broker.id)
     try:
@@ -624,7 +624,7 @@ async def get_property_journey(
     try:
         pid = uuid.UUID(property_id)
     except ValueError:
-        raise HTTPException(status_code=getattr(status, "HTTP_422_UNPROCESSABLE_CONTENT", status.HTTP_422_UNPROCESSABLE_ENTITY), detail="Invalid property UUID format.")
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail="Invalid property UUID format.")
 
     svc = RevenueIntelligenceService(db, actor_id=current_broker.id)
     try:
@@ -700,7 +700,7 @@ async def get_lead_propensity(
     try:
         lid = uuid.UUID(lead_id)
     except ValueError:
-        raise HTTPException(status_code=getattr(status, "HTTP_422_UNPROCESSABLE_CONTENT", status.HTTP_422_UNPROCESSABLE_ENTITY), detail="Invalid lead UUID format.")
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail="Invalid lead UUID format.")
 
     svc = RevenueIntelligenceService(db, actor_id=current_broker.id)
     try:

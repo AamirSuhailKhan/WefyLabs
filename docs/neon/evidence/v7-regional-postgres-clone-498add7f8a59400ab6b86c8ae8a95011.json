@@ -1,0 +1,7 @@
+{
+  "source_database": "neon_rehearsal_75e7003132c5400ab6bdbe6b10476a9a",
+  "database": "neon_regional_498add7f8a59400ab6b86c8ae8a95011",
+  "marker": "wefylabs-v7-regional:d970f47a235fb258:498add7f8a59400ab6b86c8ae8a95011",
+  "source_migration_head": "0062_unknown_cost_evidence",
+  "scope": "New retained owned local clone of actual migrated schema; per-test outer rollback; no source writes or create_all"
+}

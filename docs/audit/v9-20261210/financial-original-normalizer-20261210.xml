@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="13.952" timestamp="2026-12-10T15:07:01.487817+05:30" hostname="LAPTOP-MCIDT71B"><testcase classname="tests.test_phase9_3_financial_integrity" name="test_phase9_3_settlement_reviewer_authorization_and_role_escalation_blocked" time="6.322"><failure message="assert 403 == 400&#10; +  where 403 = &lt;Response [403 Forbidden]&gt;.status_code">..\..\..\..\OneDrive\Desktop\crm real state\apps\api\tests\test_phase9_3_financial_integrity.py:858: in test_phase9_3_settlement_reviewer_authorization_and_role_escalation_blocked
+    assert res_prov_confirmed_attack.status_code == 400
+E   assert 403 == 400
+E    +  where 403 = &lt;Response [403 Forbidden]&gt;.status_code</failure></testcase></testsuite></testsuites>

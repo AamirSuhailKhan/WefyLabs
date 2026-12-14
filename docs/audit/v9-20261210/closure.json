@@ -1,0 +1,35 @@
+{
+  "completed_utc": "2026-12-10T09:41:42.230098+00:00",
+  "scope": "Source/evidence/cleanup integrity closure only; not a green full suite, completed full audit or hosted/release approval",
+  "closure_checks": {
+    "preexisting_work_preserved": true,
+    "current_code_matches_tested_image": true,
+    "runtime_helper_matches_executed_checksum": true,
+    "full_source_stable": true,
+    "full_owned_process_cleanup": true,
+    "api_owned_cleanup": true,
+    "role_owned_cleanup": true,
+    "only_original_owned_pg_redis_running": true,
+    "credential_pattern_scan_clean": true,
+    "documentation_links_resolve": true,
+    "git_diff_check": true,
+    "head_unchanged": true,
+    "nothing_staged": true
+  },
+  "files_scanned": 74,
+  "findings": [],
+  "unreadable": [],
+  "document_link_count": 17,
+  "missing_links": [],
+  "image_source_file_count": 1148,
+  "full_backend_status": "FAIL",
+  "full_backend_counts": {
+    "passed": 3981,
+    "failed": 1,
+    "skipped": 53,
+    "warnings": 30
+  },
+  "hosted_neon": "HOSTED_NEON_ACCESS_BLOCKED",
+  "release": "L0 RED / L1 BLOCKED / L2 EXTERNAL_BLOCKED",
+  "closure_checks_passed": true
+}

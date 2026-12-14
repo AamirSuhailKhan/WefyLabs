@@ -1,0 +1,25 @@
+{
+  "command": [
+    "C:\\Program Files\\nodejs\\node.EXE",
+    "--experimental-strip-types",
+    "run-specs.mjs"
+  ],
+  "cwd": "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state\\apps\\web",
+  "status": "PASS",
+  "started_at_utc": "2026-12-10T07:32:38.167204+00:00",
+  "scope": "Synthetic allowlisted environment; explicit empty ENV_FILE; no inherited application credentials",
+  "exit_code": 0,
+  "parent_timed_out": false,
+  "interrupted": false,
+  "duration_seconds": 2.349,
+  "observed_process_count": 2,
+  "owned_process_cleanup_verified": true,
+  "surviving_owned_pids": [],
+  "resource_observations": {
+    "total_memory_mb": 7975,
+    "minimum_available_memory_mb": 527,
+    "peak_observed_tree_rss_mb": 251,
+    "basis": "Periodic process/system samples; correlation only, not a crash cause or benchmark"
+  },
+  "finished_at_utc": "2026-12-10T07:32:40.516737+00:00"
+}

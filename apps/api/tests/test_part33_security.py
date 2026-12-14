@@ -18,7 +18,7 @@ import uuid
 import pytest
 from httpx import AsyncClient, ASGITransport
 
-pytestmark = pytest.mark.asyncio
+# Async tests use the project-wide pytest-asyncio auto mode.
 
 
 @pytest.fixture(scope="module")

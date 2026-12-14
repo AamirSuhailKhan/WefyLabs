@@ -12,6 +12,7 @@ Solves the SQLAlchemy / asyncpg / Celery event loop lifecycle problem:
 
 import asyncio
 import logging
+import os
 import threading
 from typing import Any, Coroutine, Optional, TypeVar
 
@@ -21,6 +22,7 @@ T = TypeVar("T")
 
 # Thread-local storage to provide thread-isolated persistent event loops
 _local = threading.local()
+_pool_pid = os.getpid()
 
 
 def get_worker_event_loop() -> asyncio.AbstractEventLoop:
@@ -30,22 +32,28 @@ def get_worker_event_loop() -> asyncio.AbstractEventLoop:
     and disposes any stale connections in the SQLAlchemy pool.
     """
     loop = getattr(_local, "loop", None)
-    if loop is None or loop.is_closed():
+    inherited = _detach_inherited_pool()
+    if inherited or loop is None or loop.is_closed():
+        if not inherited and loop is not None:
+            # A closed loop can no longer service async driver I/O.
+            from app.database import engine
+            engine.sync_engine.dispose(close=False)
         loop = asyncio.new_event_loop()
         asyncio.set_event_loop(loop)
         _local.loop = loop
-        _dispose_engine_pool()
     return loop
 
 
-def _dispose_engine_pool() -> None:
-    """Safely disposes SQLAlchemy's underlying engine pool to drop stale connections."""
-    try:
-        from app.database import engine
-        if hasattr(engine, "sync_engine"):
-            engine.sync_engine.dispose()
-    except Exception as exc:
-        logger.debug(f"[AsyncRunner] Engine pool disposal notice: {exc}")
+def _detach_inherited_pool() -> bool:
+    """After fork discard the inherited pool without closing parent sockets."""
+    global _pool_pid
+    if _pool_pid == os.getpid():
+        return False
+    from app.database import engine
+    engine.sync_engine.dispose(close=False)
+    _pool_pid = os.getpid()
+    _local.loop = None
+    return True
 
 
 def run_async(coro: Coroutine[Any, Any, T]) -> T:
@@ -73,14 +81,7 @@ def reset_worker_event_loop() -> None:
     Called upon worker process initialization (e.g., Celery fork).
     Clears any inherited loop and disposes inherited database connection pools.
     """
-    _dispose_engine_pool()
-    loop = getattr(_local, "loop", None)
-    if loop is not None and not loop.is_closed():
-        try:
-            loop.close()
-        except Exception:
-            pass
-    _local.loop = None
+    close_worker_event_loop()
 
 
 def close_worker_event_loop() -> None:
@@ -88,11 +89,20 @@ def close_worker_event_loop() -> None:
     Called upon worker process shutdown.
     Disposes engine pool and closes the worker event loop.
     """
-    _dispose_engine_pool()
+    if _detach_inherited_pool():
+        return
     loop = getattr(_local, "loop", None)
-    if loop is not None and not loop.is_closed():
-        try:
-            loop.close()
-        except Exception:
-            pass
+    if loop is None:
+        return
+    from app.database import engine
+    if loop.is_closed():
+        engine.sync_engine.dispose(close=False)
+    else:
+        if loop.is_running():
+            raise RuntimeError("Cannot close a running worker event loop")
+        # Async drivers need both the owning loop and SQLAlchemy's greenlet
+        # bridge. Calling sync_engine.dispose() here strands the connection.
+        loop.run_until_complete(engine.dispose())
+        loop.close()
+        asyncio.set_event_loop(None)
     _local.loop = None

@@ -67,6 +67,7 @@ async def test_database_check_only_on_missing_schema(bootstrap_database):
 
 
 @pytest.mark.asyncio
+@pytest.mark.timeout(180)  # Full 55-revision migration measured 90s locally, plus replay and checks.
 async def test_database_bootstrap_and_idempotence(bootstrap_database):
     """Verify bootstrap verification, idempotence, pgvector index, and webhook deduplication."""
     test_schema = "phase7_test_disposable"
@@ -159,6 +160,7 @@ async def test_production_mutation_strictly_rejected():
 
 
 @pytest.mark.asyncio
+@pytest.mark.timeout(180)  # Creates a second empty database and runs all migrations before the read.
 async def test_production_check_only_allowed_and_read_only(bootstrap_database):
     """Verify that --check-only in production remains possible and read-only."""
     await initialize_database(target_schema="phase9_fresh_disposable", check_only=False)

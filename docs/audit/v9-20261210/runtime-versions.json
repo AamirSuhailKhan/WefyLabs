@@ -1,0 +1,16 @@
+{
+  "scope": "Owned local service versions/ownership only; no hosted target or data reads",
+  "postgres_server_version": "16.15 (Debian 16.15-1.pgdg12+2)",
+  "redis_executable_version": "Redis server v=7.4.10 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=d70b7db78d693e15",
+  "checks": [
+    {
+      "container": "wefylabs-v6-pg-79917495",
+      "owner_verified": true
+    },
+    {
+      "container": "wefylabs-v6-redis-79917495",
+      "owner_verified": true
+    }
+  ],
+  "docker_server_version": "29.6.2"
+}

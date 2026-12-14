@@ -1,0 +1,11 @@
+{
+  "apps/api/app/modules/deals/controller/deal_controller.py": "577d98903c31b342fad6331960d000e8747a7286db1861668a63f704d4129a26",
+  "apps/api/app/modules/deals/services/deal_service.py": "6df4058fe18946da79fdee08985202a5bcb1c682d8fe1f1c119edf48ad2e0d77",
+  "apps/api/tests/test_part18_deal_lifecycle.py": "045b57361d8b925f4fb827b41525ff3d5f7b48ba65a4c0d71e8a6f0768f2a935",
+  "apps/api/tests/test_phase9_3_financial_integrity.py": "04952a011031493aa999048fd85e1639eff6639e273ad173d10ded281d24cdb6",
+  "scripts/research/v6_runtime/run_container_checks.py": "afd28dd8dcece7ba885ee3e7fe3a18dda32a7f8cc9a0e93a0d05d181411b0a8f",
+  "apps/web/src/app/dashboard/deals/page.tsx": "27aa332f74dabdbc27a83b9c7ceecbf6755096e52288a84244aaa9723bce1d22",
+  "scripts/launch/run_web_checks.py": "8d74f110e7ee87a354f8d2a33eef32974f6c5009978b6106c3b78a6151e64d8a",
+  "apps/web/src/lib/commission-receipt.ts": "08bf7e15fccb4cf0a079911104516a1157ffab4b624c2d46845781c51c8ab6e9",
+  "apps/web/tests/commission-receipt.spec.ts": "71f20a6db0cff480caec8baf72e544ee9950c26c7e622bea642cce5997458302"
+}

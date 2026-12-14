@@ -1,15 +1,4 @@
-"""
-1000 Concurrent User Performance & Scaling Load Test Suite
-==========================================================
-Executes real concurrent async load tests across all critical path endpoints:
-- Ingestion Normalization
-- Property Search
-- Currency & Tax Engine (Zero Float Decimal Operations)
-- Policy & Quiet Hours Resolution
-- Calendar Availability Calculation
-- Token Authentication & Verification
-- 1000-User Mixed Workload Simulation
-"""
+"""In-process asyncio microbenchmarks with 1,000 tasks on one event loop."""
 import asyncio
 import time
 import math
@@ -41,7 +30,7 @@ def _percentile(values, p):
 
 
 class TestConcurrentLoadBenchmark:
-    """Executes 1000 concurrent user benchmark simulations."""
+    """Measure local operations including task scheduling and execution."""
 
     @pytest.mark.asyncio
     async def test_1000_concurrent_tax_and_currency_calculations(self):
@@ -106,8 +95,8 @@ class TestConcurrentLoadBenchmark:
         assert rps > 1000.0
 
     @pytest.mark.asyncio
-    async def test_1000_concurrent_mixed_workload_simulation(self):
-        """1000 concurrent mixed requests simulating peak broker & customer traffic."""
+    async def test_1000_concurrent_mixed_workload_simulation(self, request):
+        """Schedule 1,000 local tax, signing and phone operations."""
         price = Money.of("12000000", "INR")
 
         async def worker_tax():
@@ -144,5 +133,6 @@ class TestConcurrentLoadBenchmark:
         p99 = _percentile(latencies, 99)
         rps = 1000 / total_time
 
+        request.node.user_properties.extend([("operations_per_second", rps), ("p99_ms", p99)])
         assert p99 < 150.0
         assert rps > 1000.0

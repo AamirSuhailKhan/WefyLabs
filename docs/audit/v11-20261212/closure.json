@@ -1,0 +1,12 @@
+{
+  "backend_inputs": 1456,
+  "api_inputs": 1148,
+  "changed_files": 14,
+  "serial_parallel_focused_manifests_equal": true,
+  "verified_pins": 108,
+  "testcases": 4038,
+  "skips": 53,
+  "serial_container_removed": true,
+  "volume_removed": true,
+  "release_promoted": false
+}

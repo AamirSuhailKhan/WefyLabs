@@ -1,0 +1,28 @@
+{
+  "scope": "Standard-library offline static evidence processing; no application imports or database connections",
+  "runs": [
+    {
+      "command": [
+        "python",
+        "scripts/audit/v7_schema_review.py"
+      ],
+      "started_utc": "2026-12-09T15:21:57.005296+00:00",
+      "duration_seconds": 18.534,
+      "exit_code": 0,
+      "stdout": "{\"counts\": {\"combined_historical_candidates\": 1033, \"combined_semantic_classifications\": {\"INTENTIONAL_DATABASE_ONLY\": 1, \"ORM_METADATA_DEFECT\": 7, \"REQUIRES_MORE_EVIDENCE\": 1025}, \"database_only_client_kinds\": {\"CALLABLE_NOT_EXECUTED\": 114, \"ScalarElementColumnDefault\": 429}, \"database_only_defaults\": 543, \"direct_or_frozen_migration_provenance_unresolved\": 354, \"observed_structural_categories\": {\"CONSTRAINT_PRESERVE_AND_REVIEW\": 9, \"INDEX_REVIEW_REQUIRED\": 243, \"INDEX_SIGNATURE_NAME_CHANGE_CANDIDATE\": 182, \"LEGACY_COLUMN_PRESERVE\": 26, \"UNIQUE_INDEX_REPRESENTATION_CANDIDATE\": 30}, \"preserved_columns_now_directly_mapped\": 7, \"preserved_columns_subset_of_structural\": 26, \"structural\": 490, \"structural_operations\": {\"add_constraint\": 3, \"add_index\": 302, \"remove_column\": 26, \"remove_constraint\": 35, \"remove_fk\": 1, \"remove_index\": 123}, \"textual_default_comparisons_separate\": 23, \"textual_semantic_classifications\": {\"BUSINESS_POLICY_REVIEW\": 1, \"REPRESENTATION_EQUIVALENT\": 22}}, \"database_connections\": 0, \"defaults_executed\": 0, \"mode\": \"generate\", \"status\": \"PASS\"}",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "scripts/audit/v7_schema_review.py",
+        "--check"
+      ],
+      "started_utc": "2026-12-09T15:22:15.543509+00:00",
+      "duration_seconds": 14.465,
+      "exit_code": 0,
+      "stdout": "{\"counts\": {\"combined_historical_candidates\": 1033, \"combined_semantic_classifications\": {\"INTENTIONAL_DATABASE_ONLY\": 1, \"ORM_METADATA_DEFECT\": 7, \"REQUIRES_MORE_EVIDENCE\": 1025}, \"database_only_client_kinds\": {\"CALLABLE_NOT_EXECUTED\": 114, \"ScalarElementColumnDefault\": 429}, \"database_only_defaults\": 543, \"direct_or_frozen_migration_provenance_unresolved\": 354, \"observed_structural_categories\": {\"CONSTRAINT_PRESERVE_AND_REVIEW\": 9, \"INDEX_REVIEW_REQUIRED\": 243, \"INDEX_SIGNATURE_NAME_CHANGE_CANDIDATE\": 182, \"LEGACY_COLUMN_PRESERVE\": 26, \"UNIQUE_INDEX_REPRESENTATION_CANDIDATE\": 30}, \"preserved_columns_now_directly_mapped\": 7, \"preserved_columns_subset_of_structural\": 26, \"structural\": 490, \"structural_operations\": {\"add_constraint\": 3, \"add_index\": 302, \"remove_column\": 26, \"remove_constraint\": 35, \"remove_fk\": 1, \"remove_index\": 123}, \"textual_default_comparisons_separate\": 23, \"textual_semantic_classifications\": {\"BUSINESS_POLICY_REVIEW\": 1, \"REPRESENTATION_EQUIVALENT\": 22}}, \"database_connections\": 0, \"defaults_executed\": 0, \"mode\": \"check\", \"status\": \"PASS\"}",
+      "stderr": ""
+    }
+  ]
+}

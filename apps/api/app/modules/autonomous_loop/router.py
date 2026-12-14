@@ -860,7 +860,7 @@ async def enroll_pilot_tenant(
     # 4. Starting stage MUST be STAGE_1_SHADOW
     if body.starting_stage != "STAGE_1_SHADOW":
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail={"code": "INVALID_STAGE", "message": "Initial pilot enrollment MUST start at STAGE_1_SHADOW."}
         )
 
@@ -869,7 +869,7 @@ async def enroll_pilot_tenant(
     invalid_agents = [aid for aid in agent_ids if aid not in CANONICAL_SPECIALIST_AGENTS]
     if invalid_agents:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail={"code": "INVALID_AGENTS", "message": f"Unknown agent IDs: {invalid_agents}. Must be from canonical registry."}
         )
 
@@ -877,7 +877,7 @@ async def enroll_pilot_tenant(
     policy_ver = body.policy_version or "phase2-v1.0"
     if policy_ver not in CANONICAL_POLICY_VERSIONS:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail={"code": "INVALID_POLICY_VERSION", "message": f"Policy version '{policy_ver}' is not supported. Allowed: {sorted(list(CANONICAL_POLICY_VERSIONS))}"}
         )
 

@@ -86,7 +86,7 @@ def _parse_date(raw: Optional[str], field_name: str) -> Optional[datetime]:
         return dt
     except ValueError:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail=f"Invalid date format for {field_name}. Use ISO 8601.",
         )
 

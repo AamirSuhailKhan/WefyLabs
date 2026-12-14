@@ -1,0 +1,46 @@
+{
+  "commit_sha": "d264e9bfa9c8a7fa3c8e50bf3e20d9b66ddae5e7",
+  "source_sha256": "dc5118576df05c165dd411c730b09892d8b2c67c21e280b48864df0a81988b91",
+  "run_at_utc": "2026-12-13T08:12:12.269430+00:00",
+  "checks": [
+    {
+      "command": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 21.5
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "test"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 3.3
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "lint"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 11.84
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 182.61
+    }
+  ],
+  "scope": "Frozen frontend, npm ci without lifecycle scripts, local env files excluded",
+  "browser_e2e": "NOT INCLUDED",
+  "successful": true
+}

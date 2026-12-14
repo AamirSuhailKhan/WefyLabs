@@ -1,0 +1,15 @@
+{
+  "api_route_declaration": 971,
+  "ci": 3,
+  "configuration": 3,
+  "database_model": 413,
+  "frontend_error": 1,
+  "frontend_layout": 3,
+  "frontend_not-found": 1,
+  "frontend_page": 62,
+  "frontend_route": 1,
+  "integration_class": 98,
+  "job": 91,
+  "migration": 55,
+  "service_function": 679
+}

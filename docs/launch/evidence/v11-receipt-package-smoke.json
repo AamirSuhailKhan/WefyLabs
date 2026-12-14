@@ -1,0 +1,16 @@
+{
+  "image": "sha256:925a2371ae1b0d12cd7ffea98b2c17656abf2b0782dff7d928cadf306f178d08",
+  "container": "23b3c8d0a20f8079b5f8e79a55542674b8f897f0d025d165ee49f484a580e49f",
+  "network": "none",
+  "read_only": true,
+  "route": "/login",
+  "successful": true,
+  "uid": 1001,
+  "status": 200,
+  "html": true,
+  "scripts": 16,
+  "styles": 1,
+  "assets": 17,
+  "served": 17,
+  "removed": true
+}

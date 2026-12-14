@@ -1,0 +1,107 @@
+{
+  "client_date": "2026-12-10",
+  "timezone": "Asia/Calcutta",
+  "started_utc": "2026-12-10T08:42:01.079326+00:00",
+  "branch": "fix/batch-1-1-security-hardening",
+  "head": "d264e9bfa9c8a7fa3c8e50bf3e20d9b66ddae5e7",
+  "initial_status": [
+    " M apps/api/alembic/env.py",
+    " M apps/api/app/infrastructure/middleware/idempotency.py",
+    " M apps/api/app/main.py",
+    " M apps/api/app/models/global_models.py",
+    " M apps/api/app/modules/global_/data_residency/region_router.py",
+    " M apps/api/app/modules/global_/feature_flags/market_flag_service.py",
+    " M apps/api/app/modules/global_/pipelines/regional_pipeline_service.py",
+    " M scripts/launch/evidence_source.py",
+    " M scripts/research/v6_runtime/build_shipping_image.py",
+    " M scripts/research/v6_runtime/run_container_checks.py",
+    "?? apps/api/app/core/migration_lock.py",
+    "?? apps/api/tests/test_idempotency_response_authority.py",
+    "?? apps/api/tests/test_migration_lock.py",
+    "?? apps/api/tests/test_regional_schema_contracts.py",
+    "?? docs/audit/v7-20261209/",
+    "?? docs/launch/evidence/v7-web-20261209.json",
+    "?? docs/launch/evidence/v8-review-web-build-20261210.json",
+    "?? docs/neon/evidence/v7-idempotency-after.json",
+    "?? docs/neon/evidence/v7-idempotency-after.xml",
+    "?? docs/neon/evidence/v7-idempotency-before.json",
+    "?? docs/neon/evidence/v7-idempotency-before.xml",
+    "?? docs/neon/evidence/v7-local-rehearsal-20261209-allocation.json",
+    "?? docs/neon/evidence/v7-local-rehearsal-20261209-integrity.json",
+    "?? docs/neon/evidence/v7-local-rehearsal-20261209-process.json",
+    "?? docs/neon/evidence/v7-local-rehearsal-20261209-result.json",
+    "?? docs/neon/evidence/v7-local-rehearsal-20261209-schema-drift.txt",
+    "?? docs/neon/evidence/v7-migration-lock-after-20261209.json",
+    "?? docs/neon/evidence/v7-migration-lock-after-20261209.xml",
+    "?? docs/neon/evidence/v7-migration-lock-before-20261209.json",
+    "?? docs/neon/evidence/v7-migration-lock-before-20261209.xml",
+    "?? docs/neon/evidence/v7-migration-lock-postgres-20261209.json",
+    "?? docs/neon/evidence/v7-migration-lock-postgres-20261209.xml",
+    "?? docs/neon/evidence/v7-regional-after-20261209.json",
+    "?? docs/neon/evidence/v7-regional-after-20261209.xml",
+    "?? docs/neon/evidence/v7-regional-before-20261209.json",
+    "?? docs/neon/evidence/v7-regional-before-20261209.xml",
+    "?? docs/neon/evidence/v7-regional-seed-after-20261209.json",
+    "?? docs/neon/evidence/v7-regional-seed-after-20261209.xml",
+    "?? docs/neon/evidence/v7-regional-seed-before-20261209.json",
+    "?? docs/neon/evidence/v7-regional-seed-before-20261209.xml",
+    "?? docs/neon/evidence/v7-source-snapshots-20261209.json",
+    "?? docs/neon/evidence/v7-source-snapshots-20261209.xml",
+    "?? docs/neon/evidence/v7-source-snapshots-final-20261209.json",
+    "?? docs/neon/evidence/v7-source-snapshots-final-20261209.xml",
+    "?? docs/neon/evidence/v8-review-auth-20261210.json",
+    "?? docs/neon/evidence/v8-review-auth-20261210.xml",
+    "?? docs/neon/evidence/v9-neon-baseline-20261210.json",
+    "?? docs/neon/evidence/v9-neon-baseline-20261210.xml",
+    "?? scripts/audit/v7_inventory.py",
+    "?? scripts/audit/v7_run.py",
+    "?? scripts/audit/v7_schema_review.py",
+    "?? tests/audit/test_v7_source_snapshots.py"
+  ],
+  "initial_staged_status": [],
+  "backup": "backups\\v9-20261210\\worktree.zip",
+  "archive_sha256": "11aa4ea2b26f1f7ee64b1c04b25485448bfe4574d186c47534dc9088f1d03aff",
+  "file_count": 6135,
+  "manifest": "backups\\v9-20261210\\manifest.json",
+  "secret_path_metadata_only": {
+    ".env": {
+      "exists": true,
+      "ignored": true,
+      "tracked": false
+    },
+    ".env.pilot": {
+      "exists": true,
+      "ignored": true,
+      "tracked": false
+    },
+    "apps/api/.env": {
+      "exists": true,
+      "ignored": true,
+      "tracked": false
+    },
+    "apps/web/.env.local": {
+      "exists": true,
+      "ignored": true,
+      "tracked": false
+    },
+    "docs/launch/runtime.local.json": {
+      "exists": true,
+      "ignored": true,
+      "tracked": false
+    },
+    "docs/launch/demo.runtime.local.json": {
+      "exists": true,
+      "ignored": true,
+      "tracked": false
+    }
+  },
+  "runtime": {
+    "python": "Python 3.14.6",
+    "node": "v24.14.1"
+  },
+  "lockfiles": [
+    "apps/api/requirements.lock.txt",
+    "apps/web/package-lock.json",
+    "package-lock.json"
+  ]
+}

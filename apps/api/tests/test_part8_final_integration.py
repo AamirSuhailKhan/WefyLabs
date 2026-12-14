@@ -14,7 +14,6 @@ Runtime: in-process FastAPI TestClient + SQLite (async aiosqlite).
 """
 
 import uuid
-import asyncio
 import inspect
 import subprocess
 import pytest
@@ -39,13 +38,16 @@ def test_db_engine():
 
 @pytest_asyncio.fixture(scope="module")
 async def db_session(test_db_engine):
-    async with test_db_engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
-    factory = async_sessionmaker(test_db_engine, expire_on_commit=False)
-    async with factory() as session:
-        yield session
-    async with test_db_engine.begin() as conn:
-        await conn.run_sync(Base.metadata.drop_all)
+    try:
+        async with test_db_engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+        factory = async_sessionmaker(test_db_engine, expire_on_commit=False)
+        async with factory() as session:
+            yield session
+        async with test_db_engine.begin() as conn:
+            await conn.run_sync(Base.metadata.drop_all)
+    finally:
+        await test_db_engine.dispose()
 
 
 @pytest.fixture(scope="module")
@@ -540,32 +542,17 @@ class TestPhaseOSystemContracts:
             seen.add(oid)
         assert not duplicates, f"Duplicate OpenAPI operation IDs: {duplicates[:10]}"
 
-    def test_rbac_fails_closed_without_membership(self):
-        """VERIFIED: RBAC raises ForbiddenException when no org membership exists."""
+    @pytest.mark.asyncio
+    async def test_rbac_fails_closed_without_membership(self, db_session):
+        """A database failure must never count as a membership rejection."""
         from app.infrastructure.security.rbac import get_current_role
         from app.infrastructure.errors.exceptions import ForbiddenException
 
-        async def _check():
-            engine = create_async_engine("sqlite+aiosqlite:///:memory:")
-            async with engine.begin() as conn:
-                await conn.run_sync(Base.metadata.create_all)
-            factory = async_sessionmaker(engine, expire_on_commit=False)
-            async with factory() as session:
-                broker = MagicMock()
-                broker.id = uuid.uuid4()
-                tenant = MagicMock()
-                tenant.organization_id = uuid.uuid4()
-                try:
-                    await get_current_role(current_broker=broker, db=session, tenant=tenant)
-                    return False
-                except ForbiddenException:
-                    return True
-                except Exception:
-                    return True
-            await engine.dispose()
-
-        result = asyncio.get_event_loop().run_until_complete(_check())
-        assert result, "RBAC did NOT fail closed when no org membership exists!"
+        broker = MagicMock(id=uuid.uuid4())
+        tenant = MagicMock(organization_id=uuid.uuid4())
+        with pytest.raises(ForbiddenException) as denied:
+            await get_current_role(current_broker=broker, db=db_session, tenant=tenant)
+        assert denied.value.code == "ORGANIZATION_MEMBERSHIP_REQUIRED"
 
     def test_media_service_mock_state_is_documented(self):
         """NOT_VERIFIED (KNOWN BLOCKER): Media service defaults to mock backend."""

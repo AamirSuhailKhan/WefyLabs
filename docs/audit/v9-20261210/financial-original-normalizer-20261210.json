@@ -1,0 +1,19 @@
+{
+  "started_utc": "2026-12-10T09:36:51.420783+00:00",
+  "scope": "One financial test with preserved original normalizer active only in child memory; current source unchanged, synthetic SQLite, no external Python sockets/DNS",
+  "original_function_sha256": "132412e1208c07d2775880c157906c615056240b36d7ee687f5a3be2bac4db5d",
+  "source_before": {
+    "commit_sha": "d264e9bfa9c8a7fa3c8e50bf3e20d9b66ddae5e7",
+    "source_sha256": "37be10ccc7c52198df377ca44004acf6587b0d20b6bb048fc7cae4bb8116f53f",
+    "run_at_utc": "2026-12-10T09:36:56.548994+00:00"
+  },
+  "exit_code": 1,
+  "source_after": {
+    "commit_sha": "d264e9bfa9c8a7fa3c8e50bf3e20d9b66ddae5e7",
+    "source_sha256": "37be10ccc7c52198df377ca44004acf6587b0d20b6bb048fc7cae4bb8116f53f",
+    "run_at_utc": "2026-12-10T09:37:20.663827+00:00"
+  },
+  "finished_utc": "2026-12-10T09:37:20.663903+00:00",
+  "source_unchanged": true,
+  "status": "EXPECTED_SAME_FAILURE"
+}

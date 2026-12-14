@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="13.869" timestamp="2026-12-12T12:37:07.740814+05:30" hostname="LAPTOP-MCIDT71B"><testcase classname="tests.test_part18_deal_lifecycle" name="test_record_commission_validates_deductions_and_replay" time="11.787"><failure message="Failed: DID NOT RAISE DealServiceError">..\..\..\..\OneDrive\Desktop\crm real state\apps\api\tests\test_part18_deal_lifecycle.py:506: in test_record_commission_validates_deductions_and_replay
+    with pytest.raises(DealServiceError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE DealServiceError</failure></testcase></testsuite></testsuites>

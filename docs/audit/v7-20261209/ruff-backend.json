@@ -1,0 +1,27 @@
+{
+  "command": [
+    "scratch/local-audit-tooling-20261207/bin\\ruff.exe",
+    "check",
+    "apps/api",
+    "--output-format",
+    "json"
+  ],
+  "cwd": "C:\\Users\\aamir\\OneDrive\\Desktop\\crm real state",
+  "status": "FAIL",
+  "started_at_utc": "2026-12-09T15:21:24.774983+00:00",
+  "scope": "Synthetic allowlisted environment; explicit empty ENV_FILE; no inherited application credentials",
+  "exit_code": 1,
+  "parent_timed_out": false,
+  "interrupted": false,
+  "duration_seconds": 5.052,
+  "observed_process_count": 2,
+  "owned_process_cleanup_verified": true,
+  "surviving_owned_pids": [],
+  "resource_observations": {
+    "total_memory_mb": 7975,
+    "minimum_available_memory_mb": 6,
+    "peak_observed_tree_rss_mb": 177,
+    "basis": "Periodic process/system samples; correlation only, not a crash cause or benchmark"
+  },
+  "finished_at_utc": "2026-12-09T15:21:29.822122+00:00"
+}

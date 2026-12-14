@@ -1,0 +1,11 @@
+{
+  "scope": "Actual rebuilt working-tree image; network none; no app import/credentials/source mounts; pinned distribution compatibility only",
+  "image_id": "sha256:6704e9bef5abde5e5419ecb114f1bbfdba278b1fb1c996ca466b61aa117e300e",
+  "status": "PASS",
+  "exit_code": 0,
+  "python": "3.11.18",
+  "locked_distributions": 99,
+  "pin_mismatches": [],
+  "pip_check_exit": 0,
+  "owned_container_removed": true
+}
